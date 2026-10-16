@@ -5,12 +5,12 @@
   "displayCount": 157,
   "errors": [],
   "status": "passed",
-  "articleHtmlSha256": "3f7904b258d292062efb3079e34cce5b50319e94fec42c803dd940e12d234c9c",
+  "articleHtmlSha256": "3962243ef8c6895f767854534f20dc2b10492012a30cd0fd68c8ec8aed6be36f",
   "katexSha256": "a1747100e4a8324e2ffcde63547fc46b21bb247ec08d4ef89e874823221f5d67",
   "options": {
     "throwOnError": true,
     "strict": "error",
-    "trust": false
+    "trust": "Only href commands to exact reviewed #symbol-ID fragments"
   },
   "scope": "Formula parsing using the local KaTeX library; browser layout is separate"
 }

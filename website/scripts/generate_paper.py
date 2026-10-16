@@ -20,6 +20,8 @@ import sys
 import unicodedata
 from urllib.parse import quote, urlparse
 
+from navigation_links import indexed_navigation, linked_math, load_navigation
+
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 SITE_DIR = SCRIPT_DIR.parent
@@ -134,6 +136,7 @@ class PaperParser:
         self.references: list[dict] = []
         self.citations: list[dict] = []
         self.lean_annotations: list[dict] = []
+        self.equation_annotations: list[dict] = []
         self.bibliography: list[dict] = []
         self.section = 0
         self.subsection = 0
@@ -323,6 +326,13 @@ class PaperParser:
                 label, stop, _ = group_at(self.text, cmd_end)
                 self.bind(label, self.current_target, i)
                 i = stop
+                continue
+            if cmd == "leanequation":
+                flush(i)
+                label, stop, _ = group_at(self.text, cmd_end)
+                self.equation_annotations.append({"label": label, "line": self.line(i)})
+                i = stop
+                paragraph_start = i
                 continue
             if cmd == "leanref":
                 flush(i)
@@ -520,6 +530,7 @@ class PaperParser:
         return "".join(out)
 
     def math_tex(self, value: str) -> str:
+        value = linked_math(value)
         value = re.sub(r"\\label\s*\{[^{}]+\}|\\(?:notag|nonumber)\b", "", value)
         def replace_ref(match: re.Match) -> str:
             key = match.group(2)
@@ -767,6 +778,8 @@ def generate(source_path: Path, lean_root: Path, output_path: Path, config_path:
                           "lineCount": len(original.splitlines()), "byteSize": len(original_bytes)}
     anchors, anchor_warnings = selected_lean_anchors(lean_root, parser.label_map, config_path, parser.lean_annotations)
     parser.diagnostics.extend({"severity": "error", **item} for item in anchor_warnings)
+    navigation = load_navigation(config_path.with_name("navigation_links.json"))
+    symbols, equation_links, symbol_occurrences = indexed_navigation(navigation, parser, anchors)
     rendered = {node["_uid"]: parser.render(node) for node in root}
     abstract = next(node for node in root if node["kind"] == "abstract")
     abstract_html = "".join(parser.render(node) for node in abstract["children"])
@@ -848,6 +861,7 @@ def generate(source_path: Path, lean_root: Path, output_path: Path, config_path:
               "proofs": [{"id": n["id"], "title": plain_text(n["title"]), "proofOf": n.get("proofOf"), "source": n["source"]}
                          for n in parser.nodes if n["kind"] == "proof"],
               "math": math, "leanAnchors": anchors, "references": refs, "citations": citations,
+              "symbols": symbols, "equationLinks": equation_links, "symbolOccurrences": symbol_occurrences,
               "explicitLeanReferences": [{"qualifiedName": ref["qualifiedName"], "statementId": parser.uid_map[ref["statementUid"]]["id"], "line": ref["line"]} for ref in parser.lean_annotations],
               "bibliography": parser.bibliography,
               "diagnostics": {"sourceInventory": inventory, "parsedInventory": parsed_counts,

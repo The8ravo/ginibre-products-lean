@@ -354,7 +354,7 @@
       "one-face"
     ],
     "statementNotes": {
-      "one-face": "The first declarations count the original connected tree and cycle objects. The tree coefficient is then evaluated in closed form; the cycle generating function covers n >= 2 and its n=1 convention is linked separately. The final declarations give the corresponding uniform moving-window asymptotics."
+      "one-face": "The exact original tree and cycle counts, their closed coefficient formulas, the n=1 convention, and the uniform tree and cycle limits are separate linked results."
     }
   },
   {
@@ -1147,5 +1147,2759 @@
     "statementLabels": [
       "positive-kernel-split"
     ]
+  },
+  {
+    "file": "GinibreProducts/Model/Definitions.lean",
+    "name": "rawMatrix",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Model/Definitions.lean",
+    "name": "gaussianMeasure",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Model/Definitions.lean",
+    "name": "scaledMatrix",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Model/Definitions.lean",
+    "name": "productMatrix",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Model/Definitions.lean",
+    "name": "gramMatrix",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Model/ScaleComparison.lean",
+    "name": "factorRatio_edgeScale_bounds",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Model/Scales.lean",
+    "name": "lambda_one",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Model/Definitions.lean",
+    "name": "matchRatio",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Model/Definitions.lean",
+    "name": "matchedPower",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Model/Definitions.lean",
+    "name": "matchedPowers",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Model/Definitions.lean",
+    "name": "mixedTraceMoment",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Model/Definitions.lean",
+    "name": "mixedTraceIntegrand",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Model/WindowSupremum.lean",
+    "name": "uniformErrorSup",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Model/WindowSupremum.lean",
+    "name": "admissiblePowers",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Model/WindowSupremum.lean",
+    "name": "traceMomentError",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Probability/TraceExpansion.lean",
+    "name": "gramLetters",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Probability/TraceExpansion.lean",
+    "name": "traceLetters",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Probability/TraceExpansion.lean",
+    "name": "letterCoordinate",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Probability/WickQuotient.lean",
+    "name": "traceColorCompatible",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceGluing.lean",
+    "name": "traceFlagMap",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Cumulants/ConnectedQuotient.lean",
+    "name": "CompatibleTraceConnectedMatching",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceGraph.lean",
+    "name": "traceGraph",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/Flags.lean",
+    "name": "Side",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/Flags.lean",
+    "name": "sideFace",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/GraphIntegral.lean",
+    "name": "SideIncidence",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/Flags.lean",
+    "name": "Corner",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/Flags.lean",
+    "name": "cornerVertex",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/Flags.lean",
+    "name": "cornerFace",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TracePeakMark.lean",
+    "name": "tracePeakMark",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceReducedCore.lean",
+    "name": "peakCorner",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceReducedCore.lean",
+    "name": "TraceReducedCore",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceReducedCore.lean",
+    "name": "markedSide",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceReducedCore.lean",
+    "name": "mark",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/ActualMapClass.lean",
+    "name": "Isomorphic",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/Multigraph.lean",
+    "name": "defect",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/DegreeBounds.lean",
+    "name": "defect",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/Multigraph.lean",
+    "name": "degree",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceWeight.lean",
+    "name": "connectedGraphDefectCount",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Limits/ActualFixedGraphSector.lean",
+    "name": "fixedLiteralDefectCount",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Cumulants/Finite.lean",
+    "name": "jointCumulant",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/FussCatalan.lean",
+    "name": "fussCatalanSeries",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/FussCatalan.lean",
+    "name": "fussCatalanSeriesOver",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/CornerFactors.lean",
+    "name": "sideFactor",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/CornerFactors.lean",
+    "name": "pieceFactor",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/CornerFactors.lean",
+    "name": "upperCount",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/CornerFactors.lean",
+    "name": "exposedCount",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/TerminalColorIndex.lean",
+    "name": "literalBlockKernel",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/ChainMatrix.lean",
+    "name": "chainBlockMatrix",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/TerminalColorIndex.lean",
+    "name": "lowerColorChainEquiv",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/ChainMatrix.lean",
+    "name": "chainBlockEntry",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/TerminalColorIndex.lean",
+    "name": "literalBlockKernel_eq_chainBlockMatrix",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/ChainMatrix.lean",
+    "name": "chainTurningMatrix",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/TerminalColorIndex.lean",
+    "name": "literalLowerTurn_eq_chainTurningMatrix",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "bivariateFussChain",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/ChainMatrix.lean",
+    "name": "matrixFormalBlockChain",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/EndChainMass.lean",
+    "name": "EndChainData",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/MixedEdgeWeights.lean",
+    "name": "DirectionalEndData",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/SideFiniteFactors.lean",
+    "name": "endChainTerminalColor",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/TerminalColorIndex.lean",
+    "name": "endChainTerminalFin",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/SideFiniteFactors.lean",
+    "name": "endChainCorners",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/MixedEdgeWeights.lean",
+    "name": "MixedEdgeData",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/DirectChainBounds.lean",
+    "name": "DirectChainData",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/MixedEdgeWeights.lean",
+    "name": "BlockData",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/CornerFactors.lean",
+    "name": "exposed",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/CornerFactors.lean",
+    "name": "upperIndicator",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Limits/LiteralFullSeries.lean",
+    "name": "graphLiteralFullEdgeSeries",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/LiteralEdgeCoefficient.lean",
+    "name": "withKernel",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/LiteralEdgeCoefficient.lean",
+    "name": "series",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/FaceLattice.lean",
+    "name": "LiteralSideCounts",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/FaceLattice.lean",
+    "name": "AdmissibleFaceCounts",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/FaceLattice.lean",
+    "name": "sideCountFiberEquiv",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/FaceLattice.lean",
+    "name": "sideCount",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/ContourCounting.lean",
+    "name": "contourSeries_eq_fussCatalanSeries",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "bivariateFussLeft",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "bivariateUMap",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "bivariateFussRight",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "bivariateVMap",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Model/Definitions.lean",
+    "name": "rho",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/CriticalMass.lean",
+    "name": "rho_mul_tau_pow_K",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Model/Definitions.lean",
+    "name": "tau",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/CriticalMass.lean",
+    "name": "tsum_fussCatalan_critical",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/CriticalMass.lean",
+    "name": "tsum_fussCatalanSeriesOver_pow_critical",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/Theta.lean",
+    "name": "thetaLower",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/Theta.lean",
+    "name": "sub_mul_thetaLower",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/Theta.lean",
+    "name": "thetaLower_self",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/ChainMatrix.lean",
+    "name": "chainFormalMatrix",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/TerminalColorIndex.lean",
+    "name": "lowerColorChainEquiv_one_based",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/TerminalColorIndex.lean",
+    "name": "lowerColorChainEquiv_turning_exponent",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/Theta.lean",
+    "name": "chainContinuant",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/ChainMatrix.lean",
+    "name": "chainTridiagonal_det",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/Theta.lean",
+    "name": "chainContinuant_self",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "fussCatalanBSeries",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "fussCatalanBCoefficient",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "fussCatalanBCoefficient_zero",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "bivariateFussPsi",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "bivariateFussPsi_coeff",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "bivariateFussPsi_factor",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "bivariateCoeff",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "bivariateFussRegular",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "bivariateFussMultiplier",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/ChainCriticalMass.lean",
+    "name": "bivariateFussMultiplier_expansion",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "chainEndpointMass",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/ChainCriticalMass.lean",
+    "name": "endpointMass",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/ChainCriticalMass.lean",
+    "name": "endpointMass_bounds",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "chainRegularCriticalValue",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/ChainCriticalMass.lean",
+    "name": "regularMassMatrix",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/ChainCriticalMass.lean",
+    "name": "multiplierMassMatrix",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/Convolution.lean",
+    "name": "sideWeight",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/Convolution.lean",
+    "name": "summable_sideWeight",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/SideSumDefinition.lean",
+    "name": "graphEdgeWeight",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Main/TrivalentScaling.lean",
+    "name": "bCoefficientPrefactor",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Main/TrivalentScaling.lean",
+    "name": "bCoefficientLeading_eq_prefactor",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/FussBounds.lean",
+    "name": "normalizedFussPowerCoefficient",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/FussBounds.lean",
+    "name": "tsum_normalizedFussPowerCoefficient",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/FussBounds.lean",
+    "name": "fussPowerBoundConstant",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/GraphCoefficientEnvelope.lean",
+    "name": "literalFixedRegularCoefficient",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/GraphFaceCoefficientEnvelope.lean",
+    "name": "literalFaceCoefficient",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/GraphFaceCoefficientEnvelope.lean",
+    "name": "regularModeOfFinset",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Limits/LiteralSingularGraph.lean",
+    "name": "literalSingularGraphMass",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/LiteralEdgeCoefficient.lean",
+    "name": "multiplierAmplitude",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/LeadingGraphMass.lean",
+    "name": "multiplierAmplitude_eq_endChainWeights",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/Convolution.lean",
+    "name": "singularSideWeight",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/Convolution.lean",
+    "name": "sideWeight_add_le",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/SingularFaceBound.lean",
+    "name": "faceGrowthTarget",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/GraphIntegral.lean",
+    "name": "FaceSide",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/GraphIntegral.lean",
+    "name": "sideLength",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/GraphIntegral.lean",
+    "name": "FreeSide",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/GraphIntegral.lean",
+    "name": "faceSimplex",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/GraphIntegral.lean",
+    "name": "free_dimension_add_faces",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/GraphIntegral.lean",
+    "name": "graphIntegrand",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/GraphIntegral.lean",
+    "name": "rawGraphKernel",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/SideSumDefinition.lean",
+    "name": "graphSideSum",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/SideSumDefinition.lean",
+    "name": "normalizedGraphSideSum",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/MovingRiemannLimit.lean",
+    "name": "side_sum_limit_comp",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/LeadingGraphMass.lean",
+    "name": "leadingGraphMass",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/VertexFactorization.lean",
+    "name": "retainedGraphMass",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/LiteralSingularCoefficient.lean",
+    "name": "singularSeries",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Limits/LiteralSingularGraph.lean",
+    "name": "literalSingularGraphSideSum",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Limits/LiteralTrivalentGraph.lean",
+    "name": "literalAllSingularGraphSector",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Limits/LiteralFixedGraphBound.lean",
+    "name": "literalMarkedGraphSector",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Limits/LiteralFullSeries.lean",
+    "name": "literalRegularGraphCount",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Limits/LiteralFullSeries.lean",
+    "name": "literalMarkedGraphSector_eq_lambda_normalized_count",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Limits/LiteralFullGraphSector.lean",
+    "name": "literalFullGraphSector",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Limits/LiteralFullSeries.lean",
+    "name": "literalFullGraphSector_eq_fullSeries",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Limits/LiteralFixedGraphComparison.lean",
+    "name": "literalTrivalentGraphProfile",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Main/DefectTruncation.lean",
+    "name": "defectTerm",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Limits/ActualFixedGraphSector.lean",
+    "name": "fixedLiteralDefectSector",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Limits/ActualFixedGraphSector.lean",
+    "name": "defectTerm_eq_fixedLiteralDefectSector_of_count",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceWeight.lean",
+    "name": "connectedGraphDefectImage",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceWeight.lean",
+    "name": "connectedGraphDefectCount_pos_iff_mem_image",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Main/DefectTruncation.lean",
+    "name": "imageTail",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Main/DefectTruncation.lean",
+    "name": "imageTail_eq_ge_succ",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Main/DefectTruncation.lean",
+    "name": "defectCount_eq_zero_of_not_mem_image",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Tails/ConnectedUniformTail.lean",
+    "name": "connectedGraphDefectCount_eq_zero_of_edgeCount_lt",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Main/DefectTails.lean",
+    "name": "moderateImageTail",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Main/DefectTails.lean",
+    "name": "imageTail_eq_moderate_add_filteredHigh",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Main/DefectTruncation.lean",
+    "name": "UniformImageTails",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Tails/ModerateTail.lean",
+    "name": "moderateMajorant",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Tails/FactorialTail.lean",
+    "name": "factorialMajorant",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Tails/FactorialTail.lean",
+    "name": "factorialBase",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Tails/AlternatingCycles.lean",
+    "name": "matchingRowPolynomial",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Tails/MatchingPolynomial.lean",
+    "name": "matchingPolynomial",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Tails/ReferenceTransitivity.lean",
+    "name": "matchingRowPolynomial_eq_matchingPolynomial",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Tails/AlternatingCycles.lean",
+    "name": "alternatingCycleCount",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Tails/ReleasedMatchingChain.lean",
+    "name": "matchingTransitionPolynomial",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Probability/LayerMatchings.lean",
+    "name": "lowerBoundaryMatching",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Probability/LayerMatchings.lean",
+    "name": "upperBoundaryMatching",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Probability/LayerMatchings.lean",
+    "name": "actualFiniteMatchingChain",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/ColorBounds.lean",
+    "name": "minusCount",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/ColorBounds.lean",
+    "name": "adjacentMinusCount",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceTreeCounting.lean",
+    "name": "connectedGraphDefectCount_oneTrace_tree",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceTreeCounting.lean",
+    "name": "connectedGraphDefectCount_oneTrace_tree_closed",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/GenericCycleLog.lean",
+    "name": "genericCycleTraceLog",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/CycleEndToEnd.lean",
+    "name": "cycleBivariateOperator",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/MatrixTraceLog.lean",
+    "name": "genericCycleTraceLog_eq_neg_logOf_det_one_sub",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/CycleLog.lean",
+    "name": "cycleTraceLog",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/CycleEndToEnd.lean",
+    "name": "cycleDiagonalOperator",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/MatrixTraceLog.lean",
+    "name": "cycleTraceLog_eq_neg_logOf_det_one_sub",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/CycleEndToEnd.lean",
+    "name": "cycleBlockOperator",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceCycleBlocks.lean",
+    "name": "cycleLowerCount",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceCycleFiniteCuts.lean",
+    "name": "turns",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/CycleLog.lean",
+    "name": "oneFaceCycleFromTrace",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/CycleLog.lean",
+    "name": "oneFaceCutWeight",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/CycleLog.lean",
+    "name": "twoFaceCycleFromTrace",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/CycleLog.lean",
+    "name": "twoVariableCycleTraceLogCoefficient",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/CycleLog.lean",
+    "name": "twoFaceCutWeight",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Exceptional/TreeAsymptotic.lean",
+    "name": "oneFaceTreeCoefficient",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/FussCatalan.lean",
+    "name": "fussCatalanCoefficient",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Exceptional/TreeAsymptotic.lean",
+    "name": "oneFaceTreeCoefficient_eq_fussCatalan",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Exceptional/CycleCoefficients.lean",
+    "name": "oneFaceCycleCoefficient",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Exceptional/CycleCoefficients.lean",
+    "name": "twoFaceCycleCoefficient",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Exceptional/CycleCoefficients.lean",
+    "name": "twoFaceCycleClosedForm",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Exceptional/TreeAsymptotic.lean",
+    "name": "oneFaceTreeTerm",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Main/ActualTreeComparison.lean",
+    "name": "defectTerm_neg_one_eq_oneFaceTreeTerm",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Exceptional/CycleUniform.lean",
+    "name": "oneFaceCycleTerm",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Main/ActualCycleComparison.lean",
+    "name": "defectTerm_zero_eq_oneFaceCycleTerm",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Exceptional/CycleUniform.lean",
+    "name": "twoFaceCycleTerm",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Exceptional/CycleClosedAsymptotic.lean",
+    "name": "twoFaceCycleClosedTerm",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Exceptional/TreeUniform.lean",
+    "name": "oneFaceTreeCriticalProfile",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Main/ActualTreeComparison.lean",
+    "name": "treeCriticalProfile",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Main/ActualCycleComparison.lean",
+    "name": "cycleCriticalProfile",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Exceptional/CycleClosedAsymptotic.lean",
+    "name": "twoFaceCycleCriticalProfile",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Exceptional/CycleClosedAsymptotic.lean",
+    "name": "twoFaceCycleCriticalProfile_scale",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/BinomialCDF.lean",
+    "name": "cycleBinomialLaw",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/BinomialCDF.lean",
+    "name": "cycleTrials",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/BinomialCDF.lean",
+    "name": "cycleSuccessProb",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/BinomialCDF.lean",
+    "name": "cycleBinomialCDF",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/BinomialCDF.lean",
+    "name": "cycleBinomialCDF_eq_sum",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Exceptional/CycleBinomialCDF.lean",
+    "name": "oneFaceCycleCoefficient_eq_half_binomialCDF",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Exceptional/CycleBinomial.lean",
+    "name": "twoFaceCycleBinomialTermNat",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Exceptional/CycleBinomial.lean",
+    "name": "twoFaceCycleBinomial_ratio",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/Stirling.lean",
+    "name": "choose_uniform_stirling_relative_error",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Exceptional/TreeAsymptotic.lean",
+    "name": "oneFaceTreeTerm_pointwise_bound",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Main/ProfileComparison.lean",
+    "name": "normalizedPowers",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Main/ProfileComparison.lean",
+    "name": "normalizedPowers_matched_eventually_dist_lt",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Model/Definitions.lean",
+    "name": "powerWindow",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Main/TraceTransfer.lean",
+    "name": "tracePowerWindow",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Main/ProfileComparison.lean",
+    "name": "timeBox",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Model/Scales.lean",
+    "name": "edgeScale_matchRatio",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Main/TargetEquivalence.lean",
+    "name": "mainTheoremStatement_iff_mainSupremumStatement",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Main/TargetEquivalence.lean",
+    "name": "MainSupremumStatement",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Probability/TraceExpansion.lean",
+    "name": "gramLetters_prod",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Probability/RealWick.lean",
+    "name": "integral_model_coordinateProduct_eq_sum_matchings",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Cumulants/Finite.lean",
+    "name": "jointCumulant_satisfies_relation",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Probability/WickQuotient.lean",
+    "name": "traceNormalization_eq",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceGraph.lean",
+    "name": "traceGraph_vertexCount",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Cumulants/ConnectedQuotient.lean",
+    "name": "jointCumulant_traceSubsetMoment_univ_eq_compatible_connected_quotient_sum",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Cumulants/Finite.lean",
+    "name": "jointCumulant_partitionSum_nonempty",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Cumulants/Finite.lean",
+    "name": "partitionSum",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Cumulants/TraceCumulants.lean",
+    "name": "traceSubsetMoment_eq_partitionSum",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceGraph.lean",
+    "name": "traceGraph_defect",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceWeight.lean",
+    "name": "jointCumulant_eq_grouped_graph_defect_sum",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceEulerSupport.lean",
+    "name": "connectedGraphDefectImage_ge_face_sub_two",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceWeightConnected.lean",
+    "name": "jointCumulant_eq_tree_cycle_positive_defects",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TracePositiveClassFibre.lean",
+    "name": "connectedGraphDefectCount_eq_sum_classFibres",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Limits/ActualClassCountSum.lean",
+    "name": "connectedGraphDefectCount_eq_sum_presented",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/FussCatalan.lean",
+    "name": "constantCoeff_fussCatalanSeries",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/FussCatalan.lean",
+    "name": "existsUnique_fussCatalanSeries",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/FussCatalan.lean",
+    "name": "fussCatalanSeriesOver_equation",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/FussCoefficients.lean",
+    "name": "fussCatalanCoefficient_weighted",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/FussCatalan.lean",
+    "name": "coeff_fussCatalanSeriesOver",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/CornerFactors.lean",
+    "name": "Admissible",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/CornerFactors.lean",
+    "name": "sideFactor_monotone",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/CornerFactors.lean",
+    "name": "sideFactor_lower",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/CornerFactors.lean",
+    "name": "sideFactor_upper",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/CornerFactors.lean",
+    "name": "pieceFactor_eq_counts",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/CornerFactors.lean",
+    "name": "pieceFactor_eq_sidePieceFactors",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/CornerFactors.lean",
+    "name": "block_factor",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/LiteralMiddleChainSeries.lean",
+    "name": "sum_middleChoices_pieceFactor",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/LiteralMiddleChainSeries.lean",
+    "name": "bivariateCoeff_prefix_fussChain",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/LiteralOpenChainCoding.lean",
+    "name": "endpointWordsDataEquiv",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/LiteralOpenChainCoding.lean",
+    "name": "ExteriorChainData",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/CornerFactors.lean",
+    "name": "decreasingEnd_factor",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/CornerFactors.lean",
+    "name": "increasingEnd_factor",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Limits/LiteralFullSeries.lean",
+    "name": "fullSeries",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Limits/LiteralFullSeries.lean",
+    "name": "literalUnsplitGraphCoefficient",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "bivariateDividedDifference_identity",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/ChainMatrix.lean",
+    "name": "chainResolvent_det",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/CycleEndToEnd.lean",
+    "name": "cycleBivariateOperator_det",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/CycleDiagonalDet.lean",
+    "name": "cycleDiagonal_chainDet",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/ChainMatrix.lean",
+    "name": "chainTridiagonal",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/ChainMatrix.lean",
+    "name": "chainDiagonal",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/ChainMatrix.lean",
+    "name": "chainTridiagonal_mul_block",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Limits/PsiCoefficient.lean",
+    "name": "normalizedPsiCoefficient_eq",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/FussBounds.lean",
+    "name": "normalizedFussPowerCoefficient_bound",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/FussBounds.lean",
+    "name": "normalizedFussPowerCoefficient_tail_bound",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "fussCatalanBCoefficient_succ",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Limits/SingularProductAsymptotic.lean",
+    "name": "normalizedBCoefficient_le_prefactor_sideWeight",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/BivariateCoefficientConvolution.lean",
+    "name": "bCoefficientPrefactor_le_inverse_colorCount",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/BivariateCoefficientConvolution.lean",
+    "name": "bivariateWeightedTerm_mul_fussPsi_bound",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/ChainCoefficientBounds.lean",
+    "name": "bivariateFussMultiplier_coefficient_bound_all",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Limits/SingularEdgeConvolution.lean",
+    "name": "psiCoefficientConvolution_error",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/BivariateCoefficientConvolution.lean",
+    "name": "bivariateWeightedTerm_mul_range",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Limits/SingularProductAsymptotic.lean",
+    "name": "raw_singularWeight_error",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Limits/LiteralFullSeries.lean",
+    "name": "sum_literalFixedRegularCoefficient_eq_fullSeries",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/GraphFaceCoefficientEnvelope.lean",
+    "name": "literalFaceCoefficient_bound_of_faceOwnership",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/GraphFaceCoefficientEnvelope.lean",
+    "name": "graphLiteralEdgeKernel_eq_mixedGraphEdgeWeight",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/MixedColorEnvelope.lean",
+    "name": "global_minus_adjacent_bound",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/MixedColorEnvelope.lean",
+    "name": "graphSignEnvelope_eq_zpow",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/MixedColorEnvelope.lean",
+    "name": "summed_graphSignEnvelope_le_pow",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Limits/LiteralFixedGraphBound.lean",
+    "name": "literalMarkedGraphSector_normalized_le",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/DefectScaling.lean",
+    "name": "defect_scaling_le",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Limits/LiteralFullGraphSector.lean",
+    "name": "exists_uniform_literal_regular_sector_bound",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Main/TrivalentScaling.lean",
+    "name": "trivalent_cancellation_rpow",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Main/TrivalentScaling.lean",
+    "name": "trivalent_dimensional_cancellation_rpow",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Main/UniformAssembly.lean",
+    "name": "uniformlyCloseOn_finset_sum",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Limits/ActualClassCountSum.lean",
+    "name": "count_eq_fixedLiteralDefectCount_of_presented",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Tails/ActualMapBound.lean",
+    "name": "card_actualMapClasses_le",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Tails/ConnectedUniformTail.lean",
+    "name": "connectedGraphDefectImage_le_edgeCount",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Probability/LayerEndpointBridge.lean",
+    "name": "actual_finite_sum_distance_eq_defect",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Probability/LayerEndpointBridge.lean",
+    "name": "actual_finite_sum_distance_eq_add",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/CycleCutPacketEquiv.lean",
+    "name": "oneCutFibrePacketEquiv",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/CycleEndToEnd.lean",
+    "name": "oneFaceCycleFromTrace_cycleDiagonalOperator",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/MatrixTraceLog.lean",
+    "name": "oneFaceCycleFromTrace_eq_neg_logOf_det_one_sub",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/CycleCutPacketEquiv.lean",
+    "name": "twoFalseCutFibrePacketEquiv",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceCycleReflection.lean",
+    "name": "traceTwoFaceOrientationEquiv",
+    "labels": [],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/CycleEndToEnd.lean",
+    "name": "twoFaceCycleFromTrace_cycleBivariateOperator",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/MatrixTraceLog.lean",
+    "name": "twoFaceCycleFromTrace_eq_neg_logOf_det_one_sub",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Series/CycleOneFaceBridge.lean",
+    "name": "oneFaceCycleCoefficient_eq_diagonalLog",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Exceptional/TreeUniform.lean",
+    "name": "oneFaceTreeTerm_window_error",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Exceptional/TreeScale.lean",
+    "name": "tree_prefactor_eq_critical_scale",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Estimates/BinomialUniform.lean",
+    "name": "uniform_cycle_binomial_half",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Main/ActualCycleComparison.lean",
+    "name": "defectTerm_zero_uniformlyCloseOn_profile",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Exceptional/CycleBinomial.lean",
+    "name": "twoFaceCycle_binomial_telescope",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Main/DefectTruncation.lean",
+    "name": "fullConnected_uniformlyCloseOn_of_truncations",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Main/ExactCountReduction.lean",
+    "name": "fixedDefect_matched_bounds_of_counts",
+    "labels": [],
+    "statementLabels": [],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true
   }
 ]

@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-10-16T11:03:28Z",
+  "scope": "Real browser checks of the notation and equation navigation; not a Lean compilation certificate",
+  "previewUrl": "http://127.0.0.1:33816/",
+  "viewportWidth": 433,
+  "documentScrollWidth": 433,
+  "sourceSha256": "bf0f639cbc59135e0745d82937a3caee8eba091b739441794e716610f2794e6f",
+  "inlineSymbolLinks": 462,
+  "equationButtons": 71,
+  "renderedFormulaErrors": 0,
+  "checks": [
+    "An inline trace-normalization symbol opens its definition correspondence.",
+    "The GinibreProducts.lambda source target opens the actual declaration at Model/Definitions.lean:46 with source hash and signature.",
+    "Closing the source returns to its correspondence, and closing that correspondence returns to the reader.",
+    "Equation (1.1) opens its four exact normalization definitions.",
+    "The notation key lists 123 symbols and 71 equation correspondences.",
+    "Searching psi puts the positive singular divided-difference kernel before incidental Upsilon matches; result buttons expose descriptive accessible names.",
+    "The unnumbered Fuss-Catalan displayed equation opens its four formal equation/constant-coefficient/uniqueness declarations.",
+    "Equation (4.14) displays its Component scope and three original public declarations.",
+    "Direct symbol/equation/source fragments restore their corresponding dialogs.",
+    "The reader has no whole-page horizontal overflow at the current narrow viewport."
+  ]
+}

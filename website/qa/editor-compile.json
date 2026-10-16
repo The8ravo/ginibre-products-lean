@@ -1,10 +1,8 @@
 {
   "status": "success",
-  "checkedUtc": "2026-10-16T02:54:07.1497184Z",
-  "method": "Codex desktop editor built-in compile_latex_document",
-  "message": "The current source compiled successfully with the desktop editor compiler.",
+  "compiler": "Built-in current-document compiler",
   "source": "product RMT.tex",
-  "sourceSha256": "3A6BC9AD48CAC8F26EF4A6DCAAAFDA923CD4B0637443257A71F15FA2FA89614A",
-  "exportedPdfUnchanged": true,
-  "exportedPdfSha256": "B95B9EC076F9A2F7217391B9E77F7120A5C87469B47958D4C24DD8DD552FFED2"
+  "sourceSha256": "BF0F639CBC59135E0745D82937A3CAEE8EBA091B739441794E716610F2794E6F",
+  "scope": "Existing open source compiled successfully; no separate PDF exported",
+  "recordedUtc": "2026-10-16T11:00:20.7973242Z"
 }

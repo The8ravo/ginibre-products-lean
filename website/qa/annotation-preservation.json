@@ -1,7 +1,7 @@
 {
   "status": "passed",
   "originalSha256": "d097105515674bbd44b86a4f3cdcd91ae1d4ad34c38b381eab38711b54a1d0a2",
-  "annotatedSha256": "3a6bc9ad48cac8f26ef4a6dcaaafda923cd4b0637443257a71f15fa2fa89614a",
+  "annotatedSha256": "bf0f639cbc59135e0745d82937a3caee8eba091b739441794e716610f2794e6f",
   "recoveredOriginalSha256": "d097105515674bbd44b86a4f3cdcd91ae1d4ad34c38b381eab38711b54a1d0a2",
   "originalRecoveredExactly": true,
   "byteExactRecovery": true,
@@ -202,5 +202,6 @@
         "GinibreProducts.twoFaceCycleClosedTerm_relative_error"
       ]
     }
-  ]
+  ],
+  "navigationReceipt": "qa/navigation-preservation.json"
 }

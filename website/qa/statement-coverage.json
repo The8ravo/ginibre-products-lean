@@ -4,23 +4,23 @@
   "scope": "All numbered manuscript correspondences checked against exact source declarations, lines, signatures and hashes; formal compilation evidence is separate",
   "manuscript": {
     "fileName": "product RMT.tex",
-    "sha256": "3a6bc9ad48cac8f26ef4a6dcaaafda923cd4b0637443257a71f15fa2fa89614a",
-    "lineCount": 1421,
-    "byteSize": 86535,
+    "sha256": "bf0f639cbc59135e0745d82937a3caee8eba091b739441794e716610f2794e6f",
+    "lineCount": 1684,
+    "byteSize": 110387,
     "originalSha256": "d097105515674bbd44b86a4f3cdcd91ae1d4ad34c38b381eab38711b54a1d0a2",
     "recoveredOriginalSha256": "d097105515674bbd44b86a4f3cdcd91ae1d4ad34c38b381eab38711b54a1d0a2",
     "originalRecoveredByteExactly": true,
     "mathematicalContentChanged": false
   },
-  "paperSha256": "08ecef382209ba7e079a46b8f66195d7466d1c03931ccedc9691cc1a94ea6224",
+  "paperSha256": "0306b0af3baaea33218a2dad10f8e4d344018dce79bf8646ecb358dd604a30d6",
   "proofDataSha256": "a7913d3a7bca027274535c7ac4a6e2143b26903bb6c3a087c2aeb17ba62ca3a2",
   "statementCount": 19,
   "mappedStatementCount": 19,
   "unmappedStatements": [],
   "explicitReferenceCount": 79,
-  "selectedAnchorCount": 94,
+  "selectedAnchorCount": 400,
   "retainedModuleCount": 531,
-  "sourceFileCount": 52,
+  "sourceFileCount": 130,
   "lineAndHashChecks": "passed",
   "statements": [
     {
@@ -34,8 +34,8 @@
       ],
       "sectionId": "section-1",
       "source": {
-        "line": 76,
-        "endLine": 87
+        "line": 102,
+        "endLine": 117
       },
       "uses": [
         "same-edge-coordinate",
@@ -175,8 +175,8 @@
       ],
       "sectionId": "full-diagram-section",
       "source": {
-        "line": 146,
-        "endLine": 161
+        "line": 188,
+        "endLine": 208
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -335,8 +335,8 @@
       ],
       "sectionId": "full-diagram-section",
       "source": {
-        "line": 211,
-        "endLine": 214
+        "line": 266,
+        "endLine": 269
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -463,8 +463,8 @@
       ],
       "sectionId": "full-diagram-section",
       "source": {
-        "line": 226,
-        "endLine": 234
+        "line": 281,
+        "endLine": 293
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -654,8 +654,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 404,
-        "endLine": 407
+        "line": 519,
+        "endLine": 522
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -783,8 +783,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 434,
-        "endLine": 446
+        "line": 557,
+        "endLine": 573
       },
       "uses": [
         "pruning-diagram-subsection",
@@ -983,8 +983,8 @@
       ],
       "sectionId": "uniform-analysis-section",
       "source": {
-        "line": 497,
-        "endLine": 511
+        "line": 628,
+        "endLine": 650
       },
       "uses": [
         "block-preimage-series",
@@ -1113,8 +1113,8 @@
       ],
       "sectionId": "uniform-analysis-section",
       "source": {
-        "line": 577,
-        "endLine": 605
+        "line": 724,
+        "endLine": 761
       },
       "uses": [
         "chain-matrix-entry"
@@ -1562,8 +1562,8 @@
       ],
       "sectionId": "uniform-analysis-section",
       "source": {
-        "line": 635,
-        "endLine": 654
+        "line": 791,
+        "endLine": 821
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -1724,8 +1724,8 @@
       ],
       "sectionId": "uniform-analysis-section",
       "source": {
-        "line": 676,
-        "endLine": 694
+        "line": 843,
+        "endLine": 870
       },
       "uses": [
         "exact-marked-coefficients",
@@ -1923,8 +1923,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 760,
-        "endLine": 775
+        "line": 940,
+        "endLine": 963
       },
       "uses": [
         "chain-coefficient-bounds",
@@ -2120,8 +2120,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 861,
-        "endLine": 873
+        "line": 1053,
+        "endLine": 1069
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -2215,8 +2215,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 894,
-        "endLine": 907
+        "line": 1090,
+        "endLine": 1107
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -2342,8 +2342,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 917,
-        "endLine": 927
+        "line": 1117,
+        "endLine": 1127
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -2469,8 +2469,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 965,
-        "endLine": 973
+        "line": 1165,
+        "endLine": 1173
       },
       "uses": [
         "grouped-defect-decomposition",
@@ -2574,8 +2574,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 1032,
-        "endLine": 1040
+        "line": 1244,
+        "endLine": 1256
       },
       "uses": [
         "side-convolution-bound",
@@ -2640,8 +2640,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 1099,
-        "endLine": 1120
+        "line": 1319,
+        "endLine": 1352
       },
       "uses": [
         "grouped-defect-decomposition",
@@ -2808,8 +2808,8 @@
       ],
       "sectionId": "wishart-section",
       "source": {
-        "line": 1246,
-        "endLine": 1264
+        "line": 1487,
+        "endLine": 1515
       },
       "uses": [
         "tree-pruning-preimages",
@@ -2827,7 +2827,7 @@
         "GinibreProducts.oneFaceCycleCoefficient_one"
       ],
       "leanNotes": [
-        "The first declarations count the original connected tree and cycle objects. The tree coefficient is then evaluated in closed form; the cycle generating function covers n >= 2 and its n=1 convention is linked separately. The final declarations give the corresponding uniform moving-window asymptotics."
+        "The exact original tree and cycle counts, their closed coefficient formulas, the n=1 convention, and the uniform tree and cycle limits are separate linked results."
       ],
       "annotationSource": "tex",
       "proofIds": [
@@ -2888,7 +2888,7 @@
             "one-face"
           ],
           "statementNotes": {
-            "one-face": "The first declarations count the original connected tree and cycle objects. The tree coefficient is then evaluated in closed form; the cycle generating function covers n >= 2 and its n=1 convention is linked separately. The final declarations give the corresponding uniform moving-window asymptotics."
+            "one-face": "The exact original tree and cycle counts, their closed coefficient formulas, the n=1 convention, and the uniform tree and cycle limits are separate linked results."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -3070,8 +3070,8 @@
       ],
       "sectionId": "wishart-section",
       "source": {
-        "line": 1324,
-        "endLine": 1337
+        "line": 1575,
+        "endLine": 1596
       },
       "uses": [
         "matrix-determinant",

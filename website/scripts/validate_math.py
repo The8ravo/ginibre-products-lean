@@ -78,14 +78,19 @@ class FormulaIndex(HTMLParser):
 NODE_VALIDATOR = r"""
 const fs = require('fs');
 const katex = require(process.argv[1]);
-const formulas = JSON.parse(fs.readFileSync(0, 'utf8'));
+const input = JSON.parse(fs.readFileSync(0, 'utf8'));
+const formulas = input.formulas;
+const allowedSymbols = new Set(input.symbolIds.map(id => '#symbol-' + id));
 const errors = [];
 for (let i = 0; i < formulas.length; i++) {
   const formula = formulas[i];
   try {
     katex.renderToString(formula.tex, {
       displayMode: formula.display, throwOnError: true,
-      trust: false, strict: 'error', output: 'htmlAndMathml'
+      trust: (context) => {
+        if (context.command === '\\href' && allowedSymbols.has(context.url)) return true;
+        throw new Error('Unapproved trusted math command or navigation URL');
+      }, strict: 'error', output: 'htmlAndMathml'
     });
   } catch (error) {
     errors.push({index: i, ...formula, message: error.message});
@@ -112,13 +117,15 @@ def main():
     index = FormulaIndex()
     index.feed(paper["articleHtml"])
     process = subprocess.run([str(node), "-e", NODE_VALIDATOR, str(args.katex.resolve())],
-                             input=json.dumps(index.formulas), text=True, encoding="utf-8",
+                             input=json.dumps({"formulas": index.formulas,
+                                               "symbolIds": [entry["id"] for entry in paper.get("symbols", [])]}), text=True, encoding="utf-8",
                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True)
     report = json.loads(process.stdout)
     report.update({"status": "passed" if not report["errors"] else "failed",
                    "articleHtmlSha256": hashlib.sha256(paper["articleHtml"].encode("utf-8")).hexdigest(),
                    "katexSha256": hashlib.sha256(args.katex.read_bytes()).hexdigest(),
-                   "options": {"throwOnError": True, "strict": "error", "trust": False},
+                   "options": {"throwOnError": True, "strict": "error",
+                               "trust": "Only href commands to exact reviewed #symbol-ID fragments"},
                    "scope": "Formula parsing using the local KaTeX library; browser layout is separate"})
     (SCRIPT_DIR / "math-validation.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     paper["diagnostics"]["mathValidation"] = {key: value for key, value in report.items() if key != "errors"}

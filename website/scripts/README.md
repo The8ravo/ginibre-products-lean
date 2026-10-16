@@ -13,6 +13,8 @@ python scripts/generate_paper.py
 python scripts/test_generate_paper.py
 python scripts/validate_math.py
 python scripts/audit_statement_coverage.py
+python scripts/audit_navigation_coverage.py
+python scripts/test_navigation_links.py
 ```
 
 The generator walks the website's ancestors for a directory containing both
@@ -62,6 +64,9 @@ the validator has checked the newly generated HTML.
 | `math` | Every display row: `{id, number, labels, tex, renderTex, source}`. `tex` retains its formula; `renderTex` only removes numbering controls and wraps align rows in KaTeX's `aligned` environment. Equation numbers are external HTML text. |
 | `leanAnchors` | Selected declarations: `{id, qualifiedName, name, kind, file, line, sourceEndLine, signature, signatureScope, sourceSha256, manuscriptLabels, statementLabels, statementNotes, retainedModule, role, note, verification}`. Definitions may include `definitionSource`. The signature is exact source text; section variables and typeclass context remain in the linked module. File paths are relative to the Lean repository root. |
 | `explicitLeanReferences` | Every `\\leanref{qualified.name}` annotation, with its exact statement ID and manuscript line. These references override fallback label mappings. |
+| `symbols` | Reviewed notation entries, exact declaration IDs, scope/conversion notes, role, TeX spelling, source lines, and inline occurrence counts. A glossary-only entry has count zero. |
+| `equationLinks` | Reviewed formula correspondences with the actual equation-row ID, optional original number, role, scope note, exact declaration IDs, and TeX annotation line. Unnumbered targets also bind their unannotated formula SHA256. |
+| `symbolOccurrences` | Each explicit `\\leansymbol{ID}{original TeX}` call, with its current source line and unchanged formula fragment. |
 | `references` | Every exact `ref`/`eqref` occurrence, including its source line and resolved target. |
 | `citations` | Every citation occurrence and resolution status. |
 | `bibliography` | List of `{key, label, id, tex, source, html}`. The original arXiv link is retained. Do not append these entries again when rendering `sections[].html`. |
@@ -173,10 +178,57 @@ network connection.
 
 The current content contains six sections, 19 statements, 16 proofs, 100
 labels, 60 numbered equations, 97 resolved cross-references, one bibliography
-entry, and 94 selected Lean anchors. Every numbered item is mapped: 79
+entry, and 400 selected Lean anchors. Every numbered item is mapped: 79
 explicit statement references cover all 19 items, with supporting definitions
 included in the source index. All 22 content tests pass. All 841 formulas (684 inline and 157
 display rows) parse successfully with the local KaTeX 0.19.0 library using
-`throwOnError: true`, `strict: error`, and `trust: false`.
+`throwOnError: true` and `strict: error`. The only trusted math extension is
+`href` to an exact reviewed `#symbol-ID` fragment; arbitrary URLs, other
+trusted commands, and unknown fragments are rejected.
+
+## Symbols and displayed equations
+
+`navigation_links.json` is the reviewed map for 123 notation entries and 71
+formula correspondences: all 60 numbered equations and 11 unnumbered defining
+displays. It does not claim that every formula has a single literal Lean
+theorem. Component notes retain changes of normalization, zero-based indices,
+coefficient representations, and hypotheses. The original matching count and
+the separately defined generating coefficient are kept distinct.
+
+The TeX uses `\leansymbol{ID}{original math}` inside formulas and
+`\leanequation{LABEL}` after mapped displays. Its removable macro and equation
+annotation blocks leave the mathematical manuscript byte-identical to the
+designated original after stripping. The current source has 462 clickable
+symbol occurrences; the key also includes glossary-only objects and composed
+expressions. Whole composite estimates are not automatically linked over the
+top of their constituent named symbols.
+
+To refresh annotations from the existing reviewed `match` spellings:
+
+```powershell
+python scripts/annotate_navigation.py --source "../product RMT.tex" --original "../development/manuscript-original-before-lean-annotations/product RMT.tex"
+```
+
+This is an intentional in-place annotation command. It first checks the
+designated original bytes, removes its previous navigation annotations, adds
+the reviewed links, and checks exact original recovery before saving. The
+ordinary content generator remains read-only. `match` spellings are annotation
+helper inputs; `scopeLabels` are descriptive research context, not runtime
+regular-expression scope rules. Generic or overloaded variables and incidental
+substrings should not be added as global matches.
+
+Regenerate the paper, validate its formulas, then run both correspondence
+audits and the navigation tests. `audit_navigation_coverage.py` checks the exact
+current map, all annotation targets, source hashes and signatures, and the
+formula hashes of unnumbered displays. `qa/navigation-coverage.json` is source
+and document evidence; the separate 531-module Lean certificate retains its
+own scope. `frontend-tests/test-navigation.cjs` exercises lookup, fragment
+trust, roles, source actions, the key, equation controls, and overlay history.
+
+The reader routes `#symbol-ID`, `#equation-LABEL`, and
+`#lean/decl/QUALIFIED_NAME` are shared by the website and TeX/PDF hyperlinks.
+The current manuscript is compiled in its existing document editor. The
+artifact-specific `qa/pdf-qa.json` remains a dated record for its own named PDF
+and source hash; it does not attest a different later source snapshot.
 `math-validation.json` records the HTML and KaTeX hashes. This syntactic
 validation does not replace the frontend's separate browser/layout review.

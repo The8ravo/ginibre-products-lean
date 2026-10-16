@@ -10,6 +10,7 @@ import sys
 
 sys.dont_write_bytecode = True
 from generate_paper import DEFAULT_LEAN, DEFAULT_TEX, SCRIPT_DIR, SITE_DIR, PaperParser, selected_lean_anchors
+from navigation_links import strip_navigation_annotations
 
 PREAMBLE = r"""
 % BEGIN LEAN REFERENCE MACRO (annotation only)
@@ -20,6 +21,7 @@ PREAMBLE = r"""
 
 
 def remove_annotations(value):
+    value = strip_navigation_annotations(value)
     value = re.sub(r"\n% BEGIN LEAN REFERENCE MACRO \(annotation only\)\n.*?% END LEAN REFERENCE MACRO\n", "", value, flags=re.S)
     return re.sub(r"\n% BEGIN LEAN REFERENCES [^\n]+\n.*?% END LEAN REFERENCES\n", "", value, flags=re.S)
 

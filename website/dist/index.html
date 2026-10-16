@@ -58,7 +58,7 @@
           <h1 id="paper-title">High trace moments of<br class="title-break"> real Ginibre products</h1>
           <div id="paper-authors" class="paper-authors"><span>Dang-Zheng Liu</span><span class="author-separator">&amp;</span><span>Guangyi Zou</span></div>
           <div id="paper-affiliations" class="paper-affiliations"></div>
-          <div class="paper-meta"><a href="downloads/ginibre-products.pdf" target="_blank" rel="noopener">Read the PDF <span aria-hidden="true">↗</span></a><span class="meta-divider"></span><a href="downloads/product-RMT.tex" download>Manuscript source <span aria-hidden="true">↗</span></a><span class="meta-divider"></span><a href="#lean">Explore the Lean source <span aria-hidden="true">↗</span></a></div>
+          <div class="paper-meta"><a href="downloads/ginibre-products.pdf" target="_blank" rel="noopener">Read the PDF <span aria-hidden="true">↗</span></a><span class="meta-divider"></span><a href="downloads/product-RMT.tex" download>Manuscript source <span aria-hidden="true">↗</span></a><span class="meta-divider"></span><a href="#lean">Explore the Lean source <span aria-hidden="true">↗</span></a><span class="meta-divider"></span><a id="notation-key" href="#notation" aria-haspopup="dialog" aria-controls="correspondence-dialog">Notation key</a></div>
         </div>
         <article id="paper-article" class="paper-article" aria-label="Full manuscript">
           <div class="paper-loading" role="status"><span class="loading-rule"></span>Loading the manuscript…</div>
@@ -104,6 +104,24 @@
     <div id="source-status" class="source-status" aria-live="polite"></div>
   </dialog>
 
+  <dialog id="correspondence-dialog" class="correspondence-dialog" aria-labelledby="correspondence-title" aria-describedby="correspondence-description">
+    <div class="correspondence-dialog-header">
+      <div class="correspondence-dialog-heading"><span id="correspondence-kicker" class="eyebrow">Paper &amp; Lean</span><h2 id="correspondence-title" tabindex="-1">Notation key</h2><p id="correspondence-description">Search the mapped symbols and equations, then open their exact Lean declarations.</p></div>
+      <button id="close-correspondence" class="icon-button" aria-label="Close correspondence"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="correspondence-dialog-body">
+      <button id="correspondence-back" class="text-button correspondence-back" hidden><span aria-hidden="true">←</span> Notation key</button>
+      <div id="correspondence-detail" hidden></div>
+      <div id="notation-index">
+        <label class="field-search notation-search-field"><span class="sr-only">Search mapped symbols and equations</span><input id="notation-search" type="search" autocomplete="off" spellcheck="false" placeholder="Find a symbol, equation, or declaration"></label>
+        <div id="notation-count" class="notation-count" role="status" aria-live="polite"></div>
+        <div id="notation-results" class="notation-results"></div>
+      </div>
+    </div>
+    <div class="correspondence-dialog-footer">Exact source correspondence <span><kbd>Esc</kbd> to close</span></div>
+  </dialog>
+
+  <div id="symbol-tooltip" class="symbol-tooltip" role="tooltip" hidden></div>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   <noscript><p class="noscript">Enable JavaScript to read the full manuscript and browse its source. You can also <a href="downloads/product-RMT.tex">download the manuscript</a>.</p></noscript>
 </body>

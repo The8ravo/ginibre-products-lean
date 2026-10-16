@@ -34,44 +34,70 @@
 
 % BEGIN LEAN REFERENCE MACRO (annotation only)
 \providecommand{\leanref}[1]{%
-  \par\noindent{\footnotesize\textsf{Lean: }\nolinkurl{#1}}\par}
+  \par\noindent{\footnotesize\textsf{Lean: }\href{https://ginibre-products-paper.zouguangyi2001.chatgpt.site/\#lean/decl/#1}{\nolinkurl{#1}}}\par}
 % END LEAN REFERENCE MACRO
+
+% BEGIN LEAN NAVIGATION MACROS (annotation only)
+\providecommand{\leansymbol}[2]{\href{https://ginibre-products-paper.zouguangyi2001.chatgpt.site/\#symbol-#1}{#2}}
+\providecommand{\leanequation}[1]{%
+  \par\noindent{\scriptsize\hfill\href{https://ginibre-products-paper.zouguangyi2001.chatgpt.site/\#equation-#1}{Lean correspondence\ifcsname r@#1\endcsname\ (\ref*{#1})\fi}}\par}
+% END LEAN NAVIGATION MACROS
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We compare high traces of a product of \(K\) real Ginibre matrices of size \(N\times N\) with those of a single real Wishart matrix. The number of factors may grow with the matrix size, subject only to \(K/N\to0\). Define \(\alpha_K=[2(K+1)]^{1/3}/K\). At powers of order \(\alpha_KN^{2/3}\), every fixed mixed moment of the normalized traces agrees with its Wishart counterpart up to \(o(1)\), uniformly when the rescaled powers stay in a compact subset of \((0,\infty)\). Real Wick pairings glue the trace polygons. After separating tree and cycle cases, we sum hanging trees and degree-two chains. Among the remaining reduced graphs, only trivalent graphs, whose vertices all have degree three, survive at this scale. An exact sum of their local color weights removes the dependence on \(K\), and a uniform tail estimate justifies summation over all graphs.
+We compare high traces of a product of \(K\) real Ginibre matrices of size \(N\times N\) with those of a single real Wishart matrix. The number of factors may grow with the matrix size, subject only to \(K/N\to0\). Define \(\leansymbol{model-alpha}{\alpha_K}=[2(K+1)]^{1/3}/K\). At powers of order \(\alpha_KN^{2/3}\), every fixed mixed moment of the normalized traces agrees with its Wishart counterpart up to \(o(1)\), uniformly when the rescaled powers stay in a compact subset of \((0,\infty)\). Real Wick pairings glue the trace polygons. After separating tree and cycle cases, we sum hanging trees and degree-two chains. Among the remaining reduced graphs, only trivalent graphs, whose vertices all have degree three, survive at this scale. An exact sum of their local color weights removes the dependence on \(K\), and a uniform tail estimate justifies summation over all graphs.
 \end{abstract}
 
 \section{The high trace comparison}
 
 Let the matrix size \(N\) tend to infinity through the positive integers, and let \(K=K_N\geq1\) be an integer with \(K/N\to0\). Let \(G_1,\ldots,G_K\) be independent \(N\times N\) matrices with independent standard real Gaussian entries. The superscript \(\top\) denotes transpose. For \(1\leq a\leq K\), set
 \[
- X_a=N^{-1/2}G_a,\qquad P_N=X_1\cdots X_K,\qquad Q_N=P_NP_N^\top.
+ \leansymbol{model-scaled-matrix}{X_a}=N^{-1/2}\leansymbol{model-raw-gaussian-matrix}{G_a},\qquad \leansymbol{model-product-matrix}{P_N}=X_1\cdots X_K,\qquad \leansymbol{model-gram-matrix}{Q_N}=P_NP_N^\top.
 \]
+% BEGIN LEAN EQUATION LINKS paper-math-005
+\leanequation{navigation-model-matrices}
+% END LEAN EQUATION LINKS
+
 Write \(\operatorname{Tr}\) for the unnormalized matrix trace, and \(\mathbb E\) and \(\mathbb P\) for expectation and probability. For a positive integer \(n\), define the normalized trace and its normalization scales by
 \begin{equation}
- \lambda_K=\frac{(K+1)^{K+1}}{K^K},\qquad
- \alpha_K=\frac{[2(K+1)]^{1/3}}K,\qquad
- a_N=\alpha_KN^{2/3},\qquad
- T_{N,K}(n)=\lambda_K^{-n}\operatorname{Tr}Q_N^n.
+ \leansymbol{model-lambda}{\lambda_K}=\frac{(K+1)^{K+1}}{K^K},\qquad
+ \leansymbol{model-alpha}{\alpha_K}=\frac{[2(K+1)]^{1/3}}K,\qquad
+ \leansymbol{model-edge-scale}{a_N}=\alpha_KN^{2/3},\qquad
+ \leansymbol{model-normalized-trace}{T_{N,K}(n)}=\leansymbol{model-lambda}{\lambda_K}^{-n}\operatorname{Tr}\leansymbol{model-gram-matrix}{Q_N}^n.
  \label{normalizations}
 \end{equation}
-For positive quantities, \(A_N\asymp B_N\) means that their ratio is bounded above and below by positive constants independent of \(N\). Thus \(a_N\asymp(N/K)^{2/3}\to\infty\), even when \(K\) grows. Constants \(C,c>0\) may change between bounds and are independent of \(N,K\) unless a dependence is stated; subscripts on constants, \(O\) and \(\asymp\) indicate their allowed dependence. For comparison, let \(G\) be a standard real \(N\times N\) Ginibre matrix. For a positive integer \(m\), set
+% BEGIN LEAN EQUATION LINKS paper-math-008
+\leanequation{normalizations}
+% END LEAN EQUATION LINKS
+
+For positive quantities, \(A_N\asymp B_N\) means that their ratio is bounded above and below by positive constants independent of \(N\). Thus \(\leansymbol{model-edge-scale}{a_N}\asymp(N/K)^{2/3}\to\infty\), even when \(K\) grows. Constants \(C,c>0\) may change between bounds and are independent of \(N,K\) unless a dependence is stated; subscripts on constants, \(O\) and \(\asymp\) indicate their allowed dependence. For comparison, let \(G\) be a standard real \(N\times N\) Ginibre matrix. For a positive integer \(m\), set
 \[
- W_N=N^{-1}GG^\top,\qquad T_{N,1}(m)=4^{-m}\operatorname{Tr}W_N^m.
+ \leansymbol{model-wishart-matrix}{W_N}=N^{-1}GG^\top,\qquad \leansymbol{model-normalized-trace}{T_{N,1}}(m)=4^{-m}\operatorname{Tr}\leansymbol{model-wishart-matrix}{W_N}^m.
 \]
-At \(K=1\), the scale is \(\alpha_1=2^{2/3}\). Set
+% BEGIN LEAN EQUATION LINKS paper-math-011
+\leanequation{navigation-wishart-model}
+% END LEAN EQUATION LINKS
+
+At \(K=1\), the scale is \(\leansymbol{model-alpha}{\alpha_1}=2^{2/3}\). Set
 \[
- c_K=\frac{\alpha_1}{\alpha_K}
+ \leansymbol{model-match-ratio}{c_K}=\frac{\leansymbol{model-alpha}{\alpha_1}}{\leansymbol{model-alpha}{\alpha_K}}
      =K\left(\frac2{K+1}\right)^{1/3}.
 \]
+% BEGIN LEAN EQUATION LINKS paper-math-014
+\leanequation{navigation-match-ratio}
+% END LEAN EQUATION LINKS
+
 The matching Wishart power is \(\lfloor c_Kn\rfloor\). Indeed,
 \begin{equation}
  \frac{\lfloor c_Kn\rfloor}{\alpha_1N^{2/3}}
  =\frac{n}{\alpha_KN^{2/3}}+O(N^{-2/3}).
  \label{same-edge-coordinate}
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-017
+\leanequation{same-edge-coordinate}
+% END LEAN EQUATION LINKS
+
 
 \begin{theorem}[Comparison with a real Wishart matrix]
 \label{main-theorem}
@@ -79,11 +105,15 @@ Let \(K=K_N=o(N)\). For every fixed \(s\geq1\) and \(0<\varepsilon<M<\infty\),
 \begin{equation}
 \label{main-limit}
 \sup_{\substack{n\in\mathbb Z_{>0}^s\\
-\varepsilon\leq n_j/a_N\leq M\ (1\leq j\leq s)}}
+\varepsilon\leq n_j/\leansymbol{model-edge-scale}{a_N}\leq M\ (1\leq j\leq s)}}
 \left|\mathbb E\prod_{j=1}^sT_{N,K}(n_j)
 -\mathbb E\prod_{j=1}^sT_{N,1}(\lfloor c_Kn_j\rfloor)\right|
 \longrightarrow0.
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-021
+\leanequation{main-limit}
+% END LEAN EQUATION LINKS
+
 \end{theorem}
 % BEGIN LEAN REFERENCES main-theorem
 \leanref{GinibreProducts.mainTheorem}
@@ -110,18 +140,26 @@ Fix the number of traces \(s\), their powers \(n=(n_1,\ldots,n_s)\in\mathbb Z_{>
 
 \subsection{From trace polygons to ribbon graphs}
 
-Represent \(\operatorname{Tr}Q_N^{n_r}\) by an oriented polygon with \(2Kn_r\) boundary edges. Number the \(p\) factors \(Q_N\) consecutively, face by face. The factor numbered \(t\) has boundary word
+Represent \(\operatorname{Tr}\leansymbol{model-gram-matrix}{Q_N}^{n_r}\) by an oriented polygon with \(2Kn_r\) boundary edges. Number the \(p\) factors \(\leansymbol{model-gram-matrix}{Q_N}\) consecutively, face by face. The factor numbered \(t\) has boundary word
 \begin{equation}
  (t,1,+),\ldots,(t,K,+),(t,K,-),\ldots,(t,1,-).
  \label{one-Q-trace-word}
 \end{equation}
-Here \((t,a,+)\) comes from \(X_a\) in \(P_N\), and \((t,a,-)\) comes from \(X_a^\top\) in \(P_N^\top\). Both have color \(a\). Give each edge a matrix arrow from the row index of its \(X_a\)-entry to the column index. The arrow follows the face orientation on a \(+\)-edge and opposes it on a \(-\)-edge.
+% BEGIN LEAN EQUATION LINKS paper-math-033
+\leanequation{one-Q-trace-word}
+% END LEAN EQUATION LINKS
+
+Here \((t,a,+)\) comes from \(\leansymbol{model-scaled-matrix}{X_a}\) in \(\leansymbol{model-product-matrix}{P_N}\), and \((t,a,-)\) comes from \(\leansymbol{model-scaled-matrix}{X_a}^\top\) in \(\leansymbol{model-product-matrix}{P_N}^\top\). Both have color \(a\). Give each edge a matrix arrow from the row index of its \(\leansymbol{model-scaled-matrix}{X_a}\)-entry to the column index. The arrow follows the face orientation on a \(+\)-edge and opposes it on a \(-\)-edge.
 
 For each color, pair its \(2p\) polygon edges and glue each pair with matrix arrows aligned: row endpoints are identified with row endpoints, and column endpoints with column endpoints. This is exactly the identification prescribed by
 \[
- \mathbb E(X_a)_{ij}(X_b)_{k\ell}
+ \mathbb E(\leansymbol{model-scaled-matrix}{X_a})_{ij}(X_b)_{k\ell}
  =N^{-1}\delta_{ab}\delta_{ik}\delta_{j\ell}.
 \]
+% BEGIN LEAN EQUATION LINKS paper-math-037
+\leanequation{navigation-entry-covariance}
+% END LEAN EQUATION LINKS
+
 Here \(\delta_{ij}\) is one when \(i=j\) and zero otherwise. Give the row and column endpoints of a color-\(a\) edge the vertex colors \(a-1\) and \(a\), respectively. Thus colors are preserved by gluing, and every edge joins consecutive colors.
 
 The glued polygons form a closed surface, possibly disconnected or nonorientable. Their boundaries form an embedded graph whose complementary faces are the original polygon interiors. We call this a colored \emph{ribbon graph}; its data include the cyclic orders at vertices and the identifications of the two sides of each edge strip (cf.~\cite{liu2025edge}). In the real case these identifications must be retained even when a strip is twisted. Face orientation always means the orientation inherited from its polygon, not a choice of orientation of the whole surface.
@@ -130,34 +168,43 @@ A \emph{side} of an edge is one of the two long boundary segments of its strip, 
 
 A \emph{half-edge} is an incidence of an edge with a vertex; a loop has two half-edges at its supporting vertex. The degree of a vertex is its number of half-edges, so a loop counts twice. A \emph{boundary circuit} is a component of the boundary of the ribbon neighborhood, traversed in the face orientation. Its image in the graph may visit a vertex or traverse an edge more than once. A \emph{corner} is the position between two consecutive edge-side traversals at a vertex, or equivalently between consecutive half-edges in its cyclic order.
 
-A \emph{color-\(K\) corner} is a visit to a color-\(K\) vertex along a boundary circuit; its adjacent vertex colors are \(K-1,K,K-1\). Each \(Q_N\)-word contains exactly one such corner. We count these corners with multiplicity, rather than counting distinct vertices. For example, the boundary circuit of the tree with vertex colors \(0,1,0\) has two color-\(1\) corners at its single color-\(1\) vertex.
+A \emph{color-\(K\) corner} is a visit to a color-\(K\) vertex along a boundary circuit; its adjacent vertex colors are \(K-1,K,K-1\). Each \(\leansymbol{model-gram-matrix}{Q_N}\)-word contains exactly one such corner. We count these corners with multiplicity, rather than counting distinct vertices. For example, the boundary circuit of the tree with vertex colors \(0,1,0\) has two color-\(1\) corners at its single color-\(1\) vertex.
 
-Face \(r\) has a \emph{marked point} at the color-\(K\) corner between the \(+\) and \(-\) color-\(K\) edges of its first \(Q_N\)-word. Thus the marked point specifies a corner on the boundary circuit, not just a graph vertex. The face labels, orientations and marked points recover the original polygon-edge labels by reading the repeated word \eqref{one-Q-trace-word} from the specified corner.
+Face \(r\) has a \emph{marked point} at the color-\(K\) corner between the \(+\) and \(-\) color-\(K\) edges of its first \(\leansymbol{model-gram-matrix}{Q_N}\)-word. Thus the marked point specifies a corner on the boundary circuit, not just a graph vertex. The face labels, orientations and marked points recover the original polygon-edge labels by reading the repeated word \eqref{one-Q-trace-word} from the specified corner.
 
-Write \(\mathscr R_K(n)\) for these gluings and \(\mathscr R_K^{\mathrm{conn}}(n)\) for the connected ones, with each original Wick gluing counted once. For a graph \(\Upsilon\), write \(V(\Upsilon)\) and \(E(\Upsilon)\) for its vertex and edge sets.
+Write \(\leansymbol{ribbon-wick-gluings}{\mathscr R_K(n)}\) for these gluings and \(\leansymbol{ribbon-connected-wick-gluings}{\mathscr R_K^{\mathrm{conn}}(n)}\) for the connected ones, with each original Wick gluing counted once. For a graph \(\Upsilon\), write \(V(\Upsilon)\) and \(E(\Upsilon)\) for its vertex and edge sets.
 
 Let \(\Pi_s\) be the set of partitions of \(\{1,\ldots,s\}\); a partition \(\tau\) has \(|\tau|\) blocks. For random variables \(Z_1,\ldots,Z_s\) with the required moments, their joint cumulant is
 \[
- \kappa(Z_1,\ldots,Z_s)
+ \leansymbol{ribbon-joint-cumulant}{\kappa}(Z_1,\ldots,Z_s)
  =\sum_{\tau\in\Pi_s}(-1)^{|\tau|-1}(|\tau|-1)!
        \prod_{B\in\tau}\mathbb E\prod_{r\in B}Z_r.
 \]
+% BEGIN LEAN EQUATION LINKS paper-math-047
+\leanequation{navigation-joint-cumulant-definition}
+% END LEAN EQUATION LINKS
+
 
 \begin{proposition}[Wick expansion]
 \label{exact-wick-formula}
 \label{connected-wick-cumulant}
 One has
 \begin{align}
- \mathbb E\prod_{r=1}^s\operatorname{Tr}Q_N^{n_r}
- &=\sum_{\Upsilon\in\mathscr R_K(n)}
+ \mathbb E\prod_{r=1}^s\operatorname{Tr}\leansymbol{model-gram-matrix}{Q_N}^{n_r}
+ &=\sum_{\Upsilon\in\leansymbol{ribbon-wick-gluings}{\mathscr R_K(n)}}
  N^{|V(\Upsilon)|-Kp},
  \label{factorization-moment}\\
- \kappa\bigl(\operatorname{Tr}Q_N^{n_1},\ldots,
-              \operatorname{Tr}Q_N^{n_s}\bigr)
- &=\sum_{\Upsilon\in\mathscr R_K^{\mathrm{conn}}(n)}
+ \leansymbol{ribbon-joint-cumulant}{\kappa}\bigl(\operatorname{Tr}\leansymbol{model-gram-matrix}{Q_N}^{n_1},\ldots,
+              \operatorname{Tr}\leansymbol{model-gram-matrix}{Q_N}^{n_s}\bigr)
+ &=\sum_{\Upsilon\in\leansymbol{ribbon-connected-wick-gluings}{\mathscr R_K^{\mathrm{conn}}(n)}}
  N^{|V(\Upsilon)|-Kp}.
  \label{connected-cumulant-expansion}
 \end{align}
+% BEGIN LEAN EQUATION LINKS paper-math-051
+\leanequation{factorization-moment}
+\leanequation{connected-cumulant-expansion}
+% END LEAN EQUATION LINKS
+
 \end{proposition}
 % BEGIN LEAN REFERENCES exact-wick-formula
 \leanref{GinibreProducts.TraceExpansion.mixedTraceMoment_eq_sum_matchings}
@@ -181,16 +228,20 @@ Thus disconnected gluings cancel and connected gluings remain once.
 We will recover mixed moments at the end from the inverse relation
 \begin{equation}
  \mathbb E\prod_{j=1}^s Z_j
- =\sum_{\tau\in\Pi_s}\prod_{B\in\tau}\kappa(Z_j:j\in B).
+ =\sum_{\tau\in\Pi_s}\prod_{B\in\tau}\leansymbol{ribbon-joint-cumulant}{\kappa}(Z_j:j\in B).
  \label{cumulant-convention}
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-061
+\leanequation{cumulant-convention}
+% END LEAN EQUATION LINKS
+
 
 \subsection{Removing trees and degree two chains}
 \label{pruning-diagram-subsection}
 
 Prune a connected gluing by repeatedly deleting degree-one vertices and their incident edges, then discarding isolated vertices. This removes exactly its attached trees, independently of the deletion order. When a nonempty pruned graph remains, the removed branches in each of its corners form a plane tree rooted at the supporting vertex, with the inherited order of branches. Contract the contour of this tree to that corner and carry any marked point on the contour to the same corner. Marks in different corners remain distinct even when the corners have the same supporting vertex.
 
-If nothing remains, the original graph is a tree. If the remaining graph is a cycle, we also set it aside. In every other case, suppress all degree-two vertices: replace each maximal chain between vertices of degree at least three by a single edge. The endpoints may coincide, so loops and multiple edges are allowed. Forget the colors and the internal chain data, but keep the cyclic orders, the strip identifications, and the labeled oriented faces. The resulting \emph{reduced graph} is denoted by \(S\). Throughout the analysis of a fixed reduced graph, write \(E=|E(S)|\), \(V=|V(S)|\), and \(\deg_S(v)\) for the degree of its vertex \(v\). Thus \(E(S),V(S)\) are sets, whereas \(E,V\) are their sizes.
+If nothing remains, the original graph is a tree. If the remaining graph is a cycle, we also set it aside. In every other case, suppress all degree-two vertices: replace each maximal chain between vertices of degree at least three by a single edge. The endpoints may coincide, so loops and multiple edges are allowed. Forget the colors and the internal chain data, but keep the cyclic orders, the strip identifications, and the labeled oriented faces. The resulting \emph{reduced graph} is denoted by \(S\). Throughout the analysis of a fixed reduced graph, write \(E=|E(S)|\), \(V=|V(S)|\), and \(\leansymbol{ribbon-degree}{\deg_S(v)}\) for the degree of its vertex \(v\). Thus \(E(S),V(S)\) are sets, whereas \(E,V\) are their sizes.
 
 Both operations preserve the carrying surface and remove equally many edges and vertices. If \(\chi\) is the Euler characteristic of this surface, Euler's formula shows that the integer
 \begin{equation}
@@ -198,6 +249,10 @@ Both operations preserve the carrying surface and remove equally many edges and 
    =s-\chi
  \label{topological-index}
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-067
+\leanequation{topological-index}
+% END LEAN EQUATION LINKS
+
 is unchanged. Trees have \(h=-1\), cycles have \(h=0\), and a nonempty reduced graph of minimum degree three has \(h=|E(S)|-|V(S)|>0\). For an orientable surface of genus \(g\), \(h=2g+s-2\); for a nonorientable surface with \(c\) crosscaps, \(h=c+s-2\).
 
 During pruning and suppression, assign the original corners to reduced sides as follows:
@@ -210,7 +265,7 @@ Every original color-\(K\) corner, and hence every marked point, is assigned to 
 
 \begin{definition}[Marked reduced graphs and their counts]
 \label{reduced-diagram-definition}
-A \emph{marked reduced graph} is a pair \((S,\zeta)\), where \(S\) is a reduced graph with labeled oriented faces and \(\zeta=(\zeta_1,\ldots,\zeta_s)\) marks one point in an edge-side interior on each face boundary circuit. A mark is considered up to movement within that side: only the side containing it is part of the reduced data. We also write \(\zeta_r\) for this side. For fixed \(K,n\), let \(\mathfrak F_{K,S,\zeta}(n)\) count the original connected Wick gluings that reduce to \(S\) and whose marked point on face \(r\) is assigned to the side \(\zeta_r\).
+A \emph{marked reduced graph} is a pair \((S,\zeta)\), where \(S\) is a reduced graph with labeled oriented faces and \(\zeta=(\zeta_1,\ldots,\zeta_s)\) marks one point in an edge-side interior on each face boundary circuit. A mark is considered up to movement within that side: only the side containing it is part of the reduced data. We also write \(\leansymbol{ribbon-reduced-marked-side}{\zeta_r}\) for this side. For fixed \(K,n\), let \(\leansymbol{ribbon-reconstruction-fibre}{\mathfrak F_{K,S,\zeta}(n)}\) count the original connected Wick gluings that reduce to \(S\) and whose marked point on face \(r\) is assigned to the side \(\leansymbol{ribbon-reduced-marked-side}{\zeta_r}\).
 \end{definition}
 % BEGIN LEAN REFERENCES reduced-diagram-definition
 \leanref{GinibreProducts.Ribbon.ActualMapClass.MarkedMap}
@@ -228,8 +283,12 @@ Isomorphisms of \((S,\zeta)\) preserve the ribbon data, face labels, face orient
 Write \(E=|E(S)|\), \(V=|V(S)|\), and \(h=E-V>0\). Then
 \[
  1\leq V\leq2h,\qquad h+1\leq E\leq3h,\qquad
- 3h-E=\sum_{v\in V(S)}(\deg_S(v)-3).
+ 3h-E=\sum_{v\in V(S)}(\leansymbol{ribbon-degree}{\deg_S(v)}-3).
 \]
+% BEGIN LEAN EQUATION LINKS paper-math-082
+\leanequation{navigation-reduced-size-bounds}
+% END LEAN EQUATION LINKS
+
 A graph is called \emph{trivalent} if every vertex has degree three. Thus \(E=3h\) exactly for trivalent reduced graphs.
 \end{lemma}
 % BEGIN LEAN REFERENCES reduced-graph-lemma
@@ -242,7 +301,7 @@ A graph is called \emph{trivalent} if every vertex has degree three. Thus \(E=3h
 
 
 \begin{proof}
-The degree sum gives \(\sum_v(\deg_S(v)-2)=2E-2V=2h\). Each summand is at least one, so \(V\leq2h\); the bounds on \(E\) follow from \(E=V+h\). Finally, \(\sum_v(\deg_S(v)-3)=2E-3V=3h-E\).
+The degree sum gives \(\sum_v(\leansymbol{ribbon-degree}{\deg_S(v)}-2)=2E-2V=2h\). Each summand is at least one, so \(V\leq2h\); the bounds on \(E\) follow from \(E=V+h\). Finally, \(\sum_v(\leansymbol{ribbon-degree}{\deg_S(v)}-3)=2E-3V=3h-E\).
 \end{proof}
 
 \subsection{Grouping the connected expansion}
@@ -251,24 +310,36 @@ The degree sum gives \(\sum_v(\deg_S(v)-2)=2E-2V=2h\). Each summand is at least 
 
 To group the counts by the topological index \(h\), write
 \[
- C_{K,h}(n)
- =\#\{\Upsilon\in\mathscr R_K^{\mathrm{conn}}(n):
+ \leansymbol{ribbon-defect-count}{C_{K,h}(n)}
+ =\#\{\Upsilon\in\leansymbol{ribbon-connected-wick-gluings}{\mathscr R_K^{\mathrm{conn}}(n)}:
                    |E(\Upsilon)|-|V(\Upsilon)|=h\}.
 \]
+% BEGIN LEAN EQUATION LINKS paper-math-089
+\leanequation{navigation-defect-count-definition}
+% END LEAN EQUATION LINKS
+
 The connected expansion becomes
 \begin{equation}
- \kappa\bigl(T_{N,K}(n_1),\ldots,T_{N,K}(n_s)\bigr)
- =\sum_{h\geq s-2}N^{-h}\lambda_K^{-p}C_{K,h}(n),
+ \leansymbol{ribbon-joint-cumulant}{\kappa}\bigl(\leansymbol{model-normalized-trace}{T_{N,K}}(n_1),\ldots,\leansymbol{model-normalized-trace}{T_{N,K}}(n_s)\bigr)
+ =\sum_{h\geq s-2}N^{-h}\leansymbol{model-lambda}{\lambda_K}^{-p}\leansymbol{ribbon-defect-count}{C_{K,h}(n)},
  \label{normalized-surface-cumulant-expansion}
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-092
+\leanequation{normalized-surface-cumulant-expansion}
+% END LEAN EQUATION LINKS
+
 since a connected closed surface has Euler characteristic at most two. For \(h>0\), there are no tree or cycle terms, and
 \begin{equation}
- C_{K,h}(n)
- =\sum_{[(S,\zeta)]:\,|E(S)|-|V(S)|=h}
-       \mathfrak F_{K,S,\zeta}(n).
+ \leansymbol{ribbon-defect-count}{C_{K,h}(n)}
+ =\sum_{\leansymbol{ribbon-marked-reduced-class}{[(S,\zeta)]}:\,|E(S)|-|V(S)|=h}
+       \leansymbol{ribbon-reconstruction-fibre}{\mathfrak F_{K,S,\zeta}(n)}.
  \label{grouped-defect-decomposition}
 \end{equation}
-The exceptional values \(h=-1,0\) are computed in Section~\ref{exceptional-diagram-subsection}. We now construct the local generating functions that count \(\mathfrak F_{K,S,\zeta}\).
+% BEGIN LEAN EQUATION LINKS paper-math-095
+\leanequation{grouped-defect-decomposition}
+% END LEAN EQUATION LINKS
+
+The exceptional values \(h=-1,0\) are computed in Section~\ref{exceptional-diagram-subsection}. We now construct the local generating functions that count \(\leansymbol{ribbon-reconstruction-fibre}{\mathfrak F_{K,S,\zeta}}\).
 
 \section{Reconstructing a gluing from its reduced graph}
 \label{diagram-reduction-section}
@@ -282,39 +353,55 @@ For a local edge calculation, \(u,v\) are the variables of its two sides, listed
 
 In an original boundary circuit the colors change direction only at \(0\) and \(K\). After pruning, a corner may turn at an intermediate color. To recover the deleted tree there, first follow its first branch to the extreme color required by the original boundary word and back. This determines a path inside the tree. Further rooted plane trees can be attached in the corners along this path. The path and these attached trees are counted separately; in particular, a path towards color \(0\) need not reach color \(K\).
 
-In each such corner, insert a rooted plane tree by identifying its root with the supporting vertex; the corner specifies its first branch. There may be any number of ordered branches, including none. Its contour starts and ends at the same position in the periodic color word \(0,1,\ldots,K,\ldots,1,0\), so it contains a whole number of periods. At an intermediate color, this starting position also specifies whether the next step increases or decreases. Moving the marked starting corner of a nonempty tree contour by the fixed number of steps between two such positions is a bijection; the trivial trees correspond separately. Hence the generating series for an attached tree is the same at every starting position. Denote it by \(F_K(z)\), where \(z\) counts color-\(K\) corners.
+In each such corner, insert a rooted plane tree by identifying its root with the supporting vertex; the corner specifies its first branch. There may be any number of ordered branches, including none. Its contour starts and ends at the same position in the periodic color word \(0,1,\ldots,K,\ldots,1,0\), so it contains a whole number of periods. At an intermediate color, this starting position also specifies whether the next step increases or decreases. Moving the marked starting corner of a nonempty tree contour by the fixed number of steps between two such positions is a bijection; the trivial trees correspond separately. Hence the generating series for an attached tree is the same at every starting position. Denote it by \(\leansymbol{trees-fuss-series}{F_K(z)}\), where \(z\) counts color-\(K\) corners.
 
-View a branch as entered through its parent edge, which is not included in the branch weight. Its other incident edges are the children, in contour order. At an intermediate color the original boundary passes monotonically, so the children alternate between lower and upper colors. For a branch entered from below at color \(i\in\{1,\ldots,K\}\), follow the first upward child until color \(K\). The remaining children at each visited vertex form a rooted plane tree in the corresponding corner. The corner at color \(K\) contributes \(z\), so the branch has weight \(zF_K^{K-i+1}\). For a branch entered from above at \(i\in\{0,\ldots,K-1\}\), follow the first downward child to \(0\). This gives weight \(F_K^{i+1}\), without a factor \(z\) from the path.
+View a branch as entered through its parent edge, which is not included in the branch weight. Its other incident edges are the children, in contour order. At an intermediate color the original boundary passes monotonically, so the children alternate between lower and upper colors. For a branch entered from below at color \(i\in\{1,\ldots,K\}\), follow the first upward child until color \(K\). The remaining children at each visited vertex form a rooted plane tree in the corresponding corner. The corner at color \(K\) contributes \(z\), so the branch has weight \(zF_K^{K-i+1}\). For a branch entered from above at \(i\in\{0,\ldots,K-1\}\), follow the first downward child to \(0\). This gives weight \(\leansymbol{series-fuss-catalan}{F_K}^{i+1}\), without a factor \(z\) from the path.
 
-A nontrivial attached tree starting at color \(0\) consists of its first branch, entered at color \(1\), followed by the remaining ordered branches. Their weights are \(zF_K^K\) and \(F_K\), respectively. Hence
+A nontrivial attached tree starting at color \(0\) consists of its first branch, entered at color \(1\), followed by the remaining ordered branches. Their weights are \(zF_K^K\) and \(\leansymbol{series-fuss-catalan}{F_K}\), respectively. Hence
 \[
- F_K(z)=1+zF_K(z)^{K+1},\qquad F_K(0)=1.
+ \leansymbol{trees-fuss-series}{F_K(z)}=1+zF_K(z)^{K+1},\qquad \leansymbol{series-fuss-catalan}{F_K}(0)=1.
 \]
+% BEGIN LEAN EQUATION LINKS paper-math-106
+\leanequation{navigation-fuss-tree-equation}
+% END LEAN EQUATION LINKS
+
 This decomposition determines a unique formal power series. For a series \(A(z)\), write \([z^m]A(z)\) for the coefficient of \(z^m\); for a power series it is zero when \(m<0\). Lagrange inversion gives
 \begin{equation}
- [z^m]F_K(z)=\frac{1}{Km+1}\binom{(K+1)m}{m},\qquad m\geq0.
+ [z^m]\leansymbol{trees-fuss-series}{F_K(z)}=\frac{1}{Km+1}\binom{(K+1)m}{m},\qquad m\geq0.
  \label{Fuss-Catalan-coefficients}
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-109
+\leanequation{Fuss-Catalan-coefficients}
+% END LEAN EQUATION LINKS
+
 For \(m\geq1\), the intermediate expression is \(m^{-1}\binom{(K+1)m}{m-1}\); the constant coefficient is one.
 
-Now consider a corner of the pruned graph at a vertex of color \(i\), and read its two adjacent steps in the face orientation. A monotone passage has both steps increasing or both decreasing; the trees in that corner contribute \(F_K\). At a lower turn \((i+1,i,i+1)\), the path to \(0\) and back exposes one corner at each color \(0,\ldots,i\), giving \(F_K^{i+1}\). At an upper turn \((i-1,i,i-1)\), the path to \(K\) and back exposes the corners at colors \(i,\ldots,K\) and one color-\(K\) corner on the path, giving \(zF_K^{K-i+1}\). At \(i=0\) or \(i=K\), respectively, the path has length zero. The three factors are
+Now consider a corner of the pruned graph at a vertex of color \(i\), and read its two adjacent steps in the face orientation. A monotone passage has both steps increasing or both decreasing; the trees in that corner contribute \(\leansymbol{series-fuss-catalan}{F_K}\). At a lower turn \((i+1,i,i+1)\), the path to \(0\) and back exposes one corner at each color \(0,\ldots,i\), giving \(\leansymbol{series-fuss-catalan}{F_K}^{i+1}\). At an upper turn \((i-1,i,i-1)\), the path to \(K\) and back exposes the corners at colors \(i,\ldots,K\) and one color-\(K\) corner on the path, giving \(zF_K^{K-i+1}\). At \(i=0\) or \(i=K\), respectively, the path has length zero. The three factors are
 \begin{equation}
 \begin{array}{c|c|c}
  \text{passage at color }i&\text{exposed corners}&\text{corner factor}\\
  \hline
- \text{monotone }(1\leq i<K)&1&F_K(z)\\[1mm]
- \text{lower turn }(0\leq i<K)&i+1&F_K(z)^{i+1}\\[1mm]
+ \text{monotone }(1\leq i<K)&1&\leansymbol{trees-fuss-series}{F_K(z)}\\[1mm]
+ \text{lower turn }(0\leq i<K)&i+1&\leansymbol{trees-fuss-series}{F_K(z)}^{i+1}\\[1mm]
  \text{upper turn }(1\leq i\leq K)&K-i+1&zF_K(z)^{K-i+1}
 \end{array}
 \label{corner-tree-table}
 \end{equation}
-In the last row, the factor \(z\) counts the color-\(K\) corner of the path; the powers of \(F_K\) count the trees attached along it. These account for disjoint parts of the reconstructed boundary circuit.
+% BEGIN LEAN EQUATION LINKS paper-math-113
+\leanequation{corner-tree-table}
+% END LEAN EQUATION LINKS
+
+In the last row, the factor \(z\) counts the color-\(K\) corner of the path; the powers of \(\leansymbol{series-fuss-catalan}{F_K}\) count the trees attached along it. These account for disjoint parts of the reconstructed boundary circuit.
 
 The same table applies to every retained-vertex corner. At an internal degree-two vertex of a chain, the two sides have the same number of exposed corners and the same turning type. A fixed chain piece with \(t\) upper turns and \(d\) exposed corners on each side therefore has weight
 \begin{equation}
- (uv)^t\bigl(F_K(u)F_K(v)\bigr)^d.
+ (uv)^t\bigl(\leansymbol{series-fuss-in-u}{F_K(u)}\leansymbol{series-fuss-in-v}{F_K(v)}\bigr)^d.
  \label{tree-generating-function-over-a-piece}
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-117
+\leanequation{tree-generating-function-over-a-piece}
+% END LEAN EQUATION LINKS
+
 Only the corners at vertices assigned to this piece are included. The attached trees are chosen independently in the distinct corners.
 
 \subsection{Blocks and the sum over chain lengths}
@@ -328,32 +415,48 @@ If its lower colors are \(i,k\in\{0,\ldots,K-1\}\), its upper color \(j\) satisf
 \]
 For counting a block, exclude its two lower endpoints. Its interior has \(j-i-1\) monotone vertices before the upper turn, \(j-k-1\) after it, and \(K-j+1\) exposed corners at the upper turn. The total number of exposed corners per side is therefore \(K+j-i-k-1\). Summing the upper color gives
 \begin{equation}
- B_{ik}(u,v)=\sum_{j=\max\{i,k\}+1}^K
-       uv\bigl(F_K(u)F_K(v)\bigr)^{K+j-i-k-1}.
+ \leansymbol{local-block-entry}{B_{ik}(u,v)}=\sum_{j=\max\{i,k\}+1}^K
+       uv\bigl(\leansymbol{series-fuss-in-u}{F_K(u)}\leansymbol{series-fuss-in-v}{F_K(v)}\bigr)^{K+j-i-k-1}.
  \label{block-preimage-series}
 \end{equation}
-Write \(\mathsf B_K=(B_{ik})_{0\leq i,k<K}\). A lower turn shared by two blocks has weight \((F_K(u)F_K(v))^{i+1}\), so introduce the diagonal matrix
+% BEGIN LEAN EQUATION LINKS paper-math-126
+\leanequation{block-preimage-series}
+% END LEAN EQUATION LINKS
+
+Write \(\leansymbol{local-block-matrix}{\mathsf B_K}=(\leansymbol{local-block-entry}{B_{ik}})_{0\leq i,k<K}\). A lower turn shared by two blocks has weight \((\leansymbol{series-fuss-in-u}{F_K(u)}\leansymbol{series-fuss-in-v}{F_K(v)})^{i+1}\), so introduce the diagonal matrix
 \begin{equation}
- \mathsf D_K(u,v)=\operatorname{diag}
-       \bigl((F_K(u)F_K(v))^{i+1}:0\leq i<K\bigr).
+ \leansymbol{local-lower-turn-matrix}{\mathsf D_K(u,v)}=\operatorname{diag}
+       \bigl((\leansymbol{series-fuss-in-u}{F_K(u)}\leansymbol{series-fuss-in-v}{F_K(v)})^{i+1}:0\leq i<K\bigr).
  \label{lower-turning-generating-matrix}
 \end{equation}
-These matrices separate two disjoint parts: \(\mathsf B_K\) counts a block interior, while \(\mathsf D_K\) counts the lower turn joining two interiors.
+% BEGIN LEAN EQUATION LINKS paper-math-129
+\leanequation{lower-turning-generating-matrix}
+% END LEAN EQUATION LINKS
 
-Write \(D_i\) for the \(i\)-th diagonal entry of \(\mathsf D_K\). In matrix products we suppress the arguments \((u,v)\). For \(L\geq1\) blocks with lower colors \(i_0,\ldots,i_L\), the weight is
+These matrices separate two disjoint parts: \(\leansymbol{local-block-matrix}{\mathsf B_K}\) counts a block interior, while \(\leansymbol{local-lower-turn-matrix}{\mathsf D_K}\) counts the lower turn joining two interiors.
+
+Write \(D_i\) for the \(i\)-th diagonal entry of \(\leansymbol{local-lower-turn-matrix}{\mathsf D_K}\). In matrix products we suppress the arguments \((u,v)\). For \(L\geq1\) blocks with lower colors \(i_0,\ldots,i_L\), the weight is
 \[
  B_{i_0i_1}D_{i_1}B_{i_1i_2}\cdots
               D_{i_{L-1}}B_{i_{L-1}i_L},
 \]
-The two exterior lower turns are not included. Summing the intermediate colors is matrix multiplication, and gives \(\mathsf B_K(\mathsf D_K\mathsf B_K)^{L-1}\). Conversely, the colors and the trees chosen independently in the block interiors and at the joining lower turns determine one chain, so this product has no extra multiplicity.
+% BEGIN LEAN EQUATION LINKS paper-math-133
+\leanequation{navigation-block-sequence-weight}
+% END LEAN EQUATION LINKS
+
+The two exterior lower turns are not included. Summing the intermediate colors is matrix multiplication, and gives \(\leansymbol{local-block-matrix}{\mathsf B_K}(\leansymbol{local-lower-turn-matrix}{\mathsf D_K}\leansymbol{local-block-matrix}{\mathsf B_K})^{L-1}\). Conversely, the colors and the trees chosen independently in the block interiors and at the joining lower turns determine one chain, so this product has no extra multiplicity.
 
 Let \(I\) denote the \(K\times K\) identity matrix. Summing all nonempty block sequences gives the \emph{chain matrix}
 \[
-\mathsf M_K(u,v)
- =\sum_{L\geq1}\mathsf B_K(\mathsf D_K\mathsf B_K)^{L-1}
- =\mathsf B_K(I-\mathsf D_K\mathsf B_K)^{-1}.
+\leansymbol{local-chain-matrix}{\mathsf M_K(u,v)}
+ =\sum_{L\geq1}\leansymbol{local-block-matrix}{\mathsf B_K}(\leansymbol{local-lower-turn-matrix}{\mathsf D_K}\leansymbol{local-block-matrix}{\mathsf B_K})^{L-1}
+ =\leansymbol{local-block-matrix}{\mathsf B_K}(I-\leansymbol{local-lower-turn-matrix}{\mathsf D_K}\leansymbol{local-block-matrix}{\mathsf B_K})^{-1}.
 \]
-The inverse is a formal power series: every entry of \(\mathsf B_K\) is divisible by \(uv\), so only finitely many block lengths contribute to a fixed coefficient. The entry \((\mathsf M_K)_{ik}\) sums all block sequences with exterior lower colors \(i,k\), still excluding those two lower turns. This is the only unbounded chain-length sum in the construction. For example, when \(K=2\), the block \(0,1,2,1,0\) has weight \(uv(F_K(u)F_K(v))^3\). Two such blocks, including their joining lower turn, have weight \((uv)^2(F_K(u)F_K(v))^7\). The two exterior lower turns are still excluded.
+% BEGIN LEAN EQUATION LINKS paper-math-137
+\leanequation{navigation-nonempty-chain-matrix}
+% END LEAN EQUATION LINKS
+
+The inverse is a formal power series: every entry of \(\leansymbol{local-block-matrix}{\mathsf B_K}\) is divisible by \(uv\), so only finitely many block lengths contribute to a fixed coefficient. The entry \((\leansymbol{local-chain-matrix}{\mathsf M_K})_{ik}\) sums all block sequences with exterior lower colors \(i,k\), still excluding those two lower turns. This is the only unbounded chain-length sum in the construction. For example, when \(K=2\), the block \(0,1,2,1,0\) has weight \(uv(\leansymbol{series-fuss-in-u}{F_K(u)}\leansymbol{series-fuss-in-v}{F_K(v)})^3\). Two such blocks, including their joining lower turn, have weight \((uv)^2(\leansymbol{series-fuss-in-u}{F_K(u)}\leansymbol{series-fuss-in-v}{F_K(v)})^7\). The two exterior lower turns are still excluded.
 
 \subsection{End chains and edge factors}
 \label{end-chain-encoding-preimages}
@@ -363,11 +466,15 @@ Let \(e\) be a reduced edge, and name its half-edges \(x,y\), keeping them disti
  x\;--\;\text{left end chain}\;--\;
  \text{block sequence}\;--\;\text{right end chain}\;--\;y.
 \]
-Keep the color sequences and strip identifications of the two end chains, and sum the middle part by \(\mathsf M_K\). If there are fewer than two internal lower turns, keep the entire chain instead; call this a \emph{direct chain}. In either case, \(\delta_e\) denotes the retained edge data, which do not include attached trees. When there is a block sequence, write \(\delta_x,\delta_y\) for the end-chain data and \(i_x,i_y\) for their terminal lower colors. These data belong to the two half-edges of \(e\), even when their supporting vertices coincide.
+% BEGIN LEAN EQUATION LINKS paper-math-142
+\leanequation{navigation-open-chain-split}
+% END LEAN EQUATION LINKS
+
+Keep the color sequences and strip identifications of the two end chains, and sum the middle part by \(\leansymbol{local-chain-matrix}{\mathsf M_K}\). If there are fewer than two internal lower turns, keep the entire chain instead; call this a \emph{direct chain}. In either case, \(\leansymbol{local-edge-data}{\delta_e}\) denotes the retained edge data, which do not include attached trees. When there is a block sequence, write \(\leansymbol{local-end-data}{\delta_x,\delta_y}\) for the end-chain data and \(\leansymbol{local-terminal-lower-colors}{i_x,i_y}\) for their terminal lower colors. These data belong to the two half-edges of \(e\), even when their supporting vertices coincide.
 
 The end-chain weights include the exterior lower turns of the block sequence but omit the corners at the retained vertices. Denote their weights by \(L_{\delta_x}\) and \(R_{\delta_y}\), omitting the fixed \(K\) from finite-factor subscripts. These weights are obtained directly from \eqref{tree-generating-function-over-a-piece}. The local passage at an exterior lower turn is read in the full chain, including the first step into the block sequence.
 
-Read an end chain outwards from a retained vertex of color \(c\). Throughout this subsection write \(f=F_K(u),g=F_K(v)\). Use \(-\) for a decreasing first step and \(+\) for an increasing one, always read outwards from the retained vertex. If the first step decreases to its terminal lower color \(i<c\), there are \(c-i-1\) monotone vertices and \(i+1\) exposed corners at the lower turn. If the first step increases, the chain reaches an upper color \(j>c\) and then decreases to a lower color \(i<j\). Thus
+Read an end chain outwards from a retained vertex of color \(c\). Throughout this subsection write \(f=\leansymbol{series-fuss-in-u}{F_K(u)},g=\leansymbol{series-fuss-in-v}{F_K(v)}\). Use \(-\) for a decreasing first step and \(+\) for an increasing one, always read outwards from the retained vertex. If the first step decreases to its terminal lower color \(i<c\), there are \(c-i-1\) monotone vertices and \(i+1\) exposed corners at the lower turn. If the first step increases, the chain reaches an upper color \(j>c\) and then decreases to a lower color \(i<j\). Thus
 \begin{equation}
 \begin{array}{c|c|c}
  \text{first step from }c&\text{color sequence}&\text{end-chain factor}\\
@@ -377,21 +484,29 @@ Read an end chain outwards from a retained vertex of color \(c\). Throughout thi
 \end{array}
 \label{end-chain-factors}
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-147
+\leanequation{end-chain-factors}
+% END LEAN EQUATION LINKS
+
 In both rows the initial retained vertex is omitted and the terminal lower turn is included. Reading the right end outwards gives its factor by the same rule.
 
 For a direct chain, let \(t\) and \(d\) count its internal upper turns and exposed corners per side. Its corner-table product is \((uv)^t(fg)^d\); this is one when the chain is a single edge.
 
 Using these exterior lower colors in the block-sequence case, define the full edge factor by
 \begin{equation}
- G_{\delta_e}(u,v)=
+ G_{\leansymbol{local-edge-data}{\delta_e}}(u,v)=
  \begin{cases}
- L_{\delta_x}(u,v)(\mathsf M_K(u,v))_{i_xi_y}
+ L_{\delta_x}(u,v)(\leansymbol{local-chain-matrix}{\mathsf M_K(u,v)})_{i_xi_y}
                     R_{\delta_y}(u,v),&\text{with a block sequence},\\[1mm]
  (uv)^t(fg)^d,&\text{for a direct chain}.
  \end{cases}
  \label{decorated-edge-preimage-series}
 \end{equation}
-The factors count disjoint parts of the chain: retained endpoints belong to neither end chain, the two exterior lower turns belong to the end chains, and all other lower turns between blocks belong to \(\mathsf M_K\). Therefore multiplication counts all ways to restore the chain and its trees inside the edge strip. Conversely, cutting the restored chain at its first and last internal lower turns recovers the same factors. For a direct chain, only the attached trees remain to be chosen.
+% BEGIN LEAN EQUATION LINKS paper-math-152
+\leanequation{decorated-edge-preimage-series}
+% END LEAN EQUATION LINKS
+
+The factors count disjoint parts of the chain: retained endpoints belong to neither end chain, the two exterior lower turns belong to the end chains, and all other lower turns between blocks belong to \(\leansymbol{local-chain-matrix}{\mathsf M_K}\). Therefore multiplication counts all ways to restore the chain and its trees inside the edge strip. Conversely, cutting the restored chain at its first and last internal lower turns recovers the same factors. For a direct chain, only the attached trees remain to be chosen.
 
 An end chain has no internal lower turn, and a direct chain has at most one. Their colors lie in \(\{0,\ldots,K\}\), so for fixed \(K\) there are only finitely many choices of edge data. Their number may grow with \(K\); that growth will be controlled in Section~\ref{fixed-diagram-limit-subsection}.
 
@@ -403,7 +518,7 @@ An end chain has no internal lower turn, and a direct chain has at most one. The
 
 \begin{definition}[Compatible decorations]
 \label{compatible-decoration-definition}
-A \emph{decoration} of \(S\) is a choice \(\delta=(\delta_e:e\in E(S))\) of edge data for every edge, subject to the following compatibility conditions. The vertex colors specified by the half-edges at each retained vertex agree. Their first steps, inserted in the prescribed cyclic order, determine its corners. The side identifications of every recorded strip agree with those of \(S\), so the reconstructed strips follow its labeled oriented boundary circuits. The two half-edges of a loop are treated separately. Write \(\operatorname{Dec}_K(S)\) for the set of compatible decorations. These data contain neither attached trees nor marked-point choices.
+A \emph{decoration} of \(S\) is a choice \(\delta=(\leansymbol{local-edge-data}{\delta_e}:e\in E(S))\) of edge data for every edge, subject to the following compatibility conditions. The vertex colors specified by the half-edges at each retained vertex agree. Their first steps, inserted in the prescribed cyclic order, determine its corners. The side identifications of every recorded strip agree with those of \(S\), so the reconstructed strips follow its labeled oriented boundary circuits. The two half-edges of a loop are treated separately. Write \(\leansymbol{local-decorations}{\operatorname{Dec}_K(S)}\) for the set of compatible decorations. These data contain neither attached trees nor marked-point choices.
 \end{definition}
 % BEGIN LEAN REFERENCES compatible-decoration-definition
 \leanref{GinibreProducts.Decorations.MixedGraphDecoration}
@@ -413,36 +528,48 @@ A \emph{decoration} of \(S\) is a choice \(\delta=(\delta_e:e\in E(S))\) of edge
 
 \end{samepage}
 
-Each side \(\sigma\) is assigned the retained-vertex corner immediately preceding it in the face orientation. Let \(d_\sigma\) count the corners exposed in its reconstruction, and let \(t_\sigma=1\) for an upper turn and zero otherwise. The edge data determine both numbers. Give each side its own variable \(z_\sigma\), write \(z_e^u,z_e^v\) for the two variables at edge \(e\), and put \(\mathbf z=(z_\sigma)_\sigma\). Before choosing the marked points, the generating function for the decoration is
+Each side \(\sigma\) is assigned the retained-vertex corner immediately preceding it in the face orientation. Let \(\leansymbol{local-exposed-corner-count}{d_\sigma}\) count the corners exposed in its reconstruction, and let \(\leansymbol{local-upper-path-indicator}{t_\sigma}=1\) for an upper turn and zero otherwise. The edge data determine both numbers. Give each side its own variable \(z_\sigma\), write \(z_e^u,z_e^v\) for the two variables at edge \(e\), and put \(\mathbf z=(z_\sigma)_\sigma\). Before choosing the marked points, the generating function for the decoration is
 \begin{equation}
- H_\delta(\mathbf z)
- =\prod_\sigma z_\sigma^{t_\sigma}F_K(z_\sigma)^{d_\sigma}
-  \prod_{e\in E(S)}G_{\delta_e}(z_e^u,z_e^v).
+ \leansymbol{local-unmarked-reconstruction-series}{H_\delta(\mathbf z)}
+ =\prod_\sigma z_\sigma^{\leansymbol{local-upper-path-indicator}{t_\sigma}}\leansymbol{series-fuss-catalan}{F_K}(z_\sigma)^{\leansymbol{local-exposed-corner-count}{d_\sigma}}
+  \prod_{e\in E(S)}G_{\leansymbol{local-edge-data}{\delta_e}}(z_e^u,z_e^v).
  \label{unmarked-reconstruction-product}
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-160
+\leanequation{unmarked-reconstruction-product}
+% END LEAN EQUATION LINKS
+
 The edge factors include all internal chain corners, and the first product includes the retained-vertex corners. Thus every corner is counted once.
 
 For fixed face powers \(n\), let \(m_\sigma\) count the color-\(K\) corners assigned to side \(\sigma\), and write \(m=(m_\sigma)_\sigma\). The allowed side counts form the finite set
 \begin{equation}
- \Lambda_S(n)=\left\{m\in\mathbb Z_{\geq0}^{2E}:
+ \leansymbol{local-side-count-lattice}{\Lambda_S(n)}=\left\{m\in\mathbb Z_{\geq0}^{2E}:
        \sum_{\sigma\text{ on face }r}m_\sigma=n_r
                  \quad(1\leq r\leq s)\right\}.
  \label{side-count-lattice}
 \end{equation}
-Write \(m_e^u,m_e^v\) for the two counts at edge \(e\). A reconstructed graph with counts \(m\) has exactly \(m_{\zeta_r}\) possible marked points on the prescribed side of face \(r\). Write \(\mathbf z^m=\prod_\sigma z_\sigma^{m_\sigma}\); \([\mathbf z^m]H\) denotes the coefficient of this monomial in \(H\).
+% BEGIN LEAN EQUATION LINKS paper-math-164
+\leanequation{side-count-lattice}
+% END LEAN EQUATION LINKS
+
+Write \(m_e^u,m_e^v\) for the two counts at edge \(e\). A reconstructed graph with counts \(m\) has exactly \(\leansymbol{local-marked-side-count}{m_{\zeta_r}}\) possible marked points on the prescribed side of face \(r\). Write \(\mathbf z^m=\prod_\sigma z_\sigma^{m_\sigma}\); \([\mathbf z^m]H\) denotes the coefficient of this monomial in \(H\).
 
 \begin{proposition}[Reconstruction and marked-point choices]
 \label{exact-reconstruction}
 \label{marked-side-pointing-identity}
 For every marked reduced graph \((S,\zeta)\),
 \begin{equation}
- \mathfrak F_{K,S,\zeta}(n)
- =\sum_{\delta\in\operatorname{Dec}_K(S)}
-    \sum_{m\in\Lambda_S(n)}
-      \left(\prod_{r=1}^s m_{\zeta_r}\right)
-      [\mathbf z^m]H_\delta(\mathbf z).
+ \leansymbol{ribbon-reconstruction-fibre}{\mathfrak F_{K,S,\zeta}(n)}
+ =\sum_{\delta\in\leansymbol{local-decorations}{\operatorname{Dec}_K(S)}}
+    \sum_{m\in\leansymbol{local-side-count-lattice}{\Lambda_S(n)}}
+      \left(\prod_{r=1}^s \leansymbol{local-marked-side-count}{m_{\zeta_r}}\right)
+      [\mathbf z^m]\leansymbol{local-unmarked-reconstruction-series}{H_\delta(\mathbf z)}.
  \label{exact-marked-coefficients}
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-169
+\leanequation{exact-marked-coefficients}
+% END LEAN EQUATION LINKS
+
 \end{proposition}
 % BEGIN LEAN REFERENCES exact-reconstruction
 \leanref{GinibreProducts.Ribbon.TracePositiveClassFibre.presentedMatchingEquiv}
@@ -456,7 +583,7 @@ For every marked reduced graph \((S,\zeta)\),
 \begin{proof}
 Fix a decoration. For each edge, choose its block sequence and the trees at the joining lower turns, then restore the trees in its block interiors and end chains; for a direct chain, restore the trees along that chain. Finally restore the trees in the retained-vertex corners. The common colors, cyclic orders and strip identifications prescribe how these pieces join. This reconstructs a colored graph from the fixed representative of \(S\), before the marked points are chosen, with all twists preserved.
 
-Choose one color-\(K\) corner on side \(\zeta_r\) for each face. There are \(\prod_r m_{\zeta_r}\) choices. The corner-to-side assignment in Section~\ref{pruning-diagram-subsection} includes marked points in attached trees, on chain interiors, and at retained vertices. It assigns each color-\(K\) corner once, so these choices give exactly the marked points assigned to the sides \(\zeta\).
+Choose one color-\(K\) corner on side \(\leansymbol{ribbon-reduced-marked-side}{\zeta_r}\) for each face. There are \(\prod_r \leansymbol{local-marked-side-count}{m_{\zeta_r}}\) choices. The corner-to-side assignment in Section~\ref{pruning-diagram-subsection} includes marked points in attached trees, on chain interiors, and at retained vertices. It assigns each color-\(K\) corner once, so these choices give exactly the marked points assigned to the sides \(\zeta\).
 
 The marked point and orientation of each face recover its original polygon labels by reading the repeated word \eqref{one-Q-trace-word}. Conversely, pruning and suppressing a labeled Wick gluing recover \(S\), its decoration, all restored chains and trees, and the chosen marked points. Because \((S,\zeta)\) has no nontrivial automorphism, passing to its isomorphism class neither identifies distinct choices nor duplicates a gluing. The construction is therefore a bijection.
 
@@ -466,30 +593,34 @@ Finally, fixed \(K\) gives finitely many choices of edge data. Every complete bl
 \section{The chain kernel and its coefficients}
 \label{uniform-analysis-section}
 
-The exact reconstruction reduces the problem to estimating the coefficients of \(H_\delta\). The finite end-chain and corner factors have summable coefficients after normalization. The chain matrix is different: its leading part depends on the sum of the two side lengths. We isolate that part explicitly, then obtain estimates uniform in \(K\) and in the local color choices.
+The exact reconstruction reduces the problem to estimating the coefficients of \(\leansymbol{local-unmarked-reconstruction-series}{H_\delta}\). The finite end-chain and corner factors have summable coefficients after normalization. The chain matrix is different: its leading part depends on the sum of the two side lengths. We isolate that part explicitly, then obtain estimates uniform in \(K\) and in the local color choices.
 
 \subsection{The explicit chain kernel}
 \label{chain-kernel-analysis}
 
 Use the critical values
 \[
-\rho_K=\lambda_K^{-1}=\frac{K^K}{(K+1)^{K+1}},\qquad
- \tau_K=F_K(\rho_K)=\frac{K+1}K.
+\leansymbol{series-critical-radius}{\rho_K}=\leansymbol{model-lambda}{\lambda_K}^{-1}=\frac{K^K}{(K+1)^{K+1}},\qquad
+ \leansymbol{series-critical-tree-value}{\tau_K}=\leansymbol{series-fuss-catalan}{F_K}(\leansymbol{series-critical-radius}{\rho_K})=\frac{K+1}K.
 \]
-The \emph{critical value} of a local factor means its value when all of its generating variables are set to \(\rho_K\). The scale from the introduction satisfies
+The \emph{critical value} of a local factor means its value when all of its generating variables are set to \(\leansymbol{series-critical-radius}{\rho_K}\). The scale from the introduction satisfies
 \begin{equation}
- \sqrt2\,a_N^{-3/2}\leq\frac{K+1}N\leq4a_N^{-3/2},
+ \sqrt2\,\leansymbol{model-edge-scale}{a_N}^{-3/2}\leq\frac{K+1}N\leq4\leansymbol{model-edge-scale}{a_N}^{-3/2},
  \label{edge-scale-relation}
 \end{equation}
-since \(\bigl((K+1)/N\bigr)a_N^{3/2}=\sqrt2\bigl((K+1)/K\bigr)^{3/2}\) and \(1\leq (K+1)/K\leq2\).
+% BEGIN LEAN EQUATION LINKS paper-math-183
+\leanequation{edge-scale-relation}
+% END LEAN EQUATION LINKS
 
-For the matrix calculation, write \(f=F_K(u)\), \(g=F_K(v)\). It is simpler to index lower colors by their distance from the top:
+since \(\bigl((K+1)/N\bigr)\leansymbol{model-edge-scale}{a_N}^{3/2}=\sqrt2\bigl((K+1)/K\bigr)^{3/2}\) and \(1\leq (K+1)/K\leq2\).
+
+For the matrix calculation, write \(f=\leansymbol{series-fuss-in-u}{F_K(u)}\), \(g=\leansymbol{series-fuss-in-v}{F_K(v)}\). It is simpler to index lower colors by their distance from the top:
 \[
- \widehat M_{ab}=(\mathsf M_K)_{K-a,K-b},\qquad 1\leq a,b\leq K.
+ \leansymbol{series-reversed-chain-entry}{\widehat M_{ab}}=(\leansymbol{local-chain-matrix}{\mathsf M_K})_{K-a,K-b},\qquad 1\leq a,b\leq K.
 \]
 For an integer \(\ell\geq0\), define
 \[
-\Theta_\ell(f,g)=\sum_{j=0}^{\ell}f^{\ell-j}g^j
+\leansymbol{series-theta}{\Theta_\ell}(f,g)=\sum_{j=0}^{\ell}f^{\ell-j}g^j
      =\frac{f^{\ell+1}-g^{\ell+1}}{f-g},\qquad \Theta_{-1}=0.
 \]
 The finite sum defines it also at \(f=g\).
@@ -498,15 +629,23 @@ The finite sum defines it also at \(f=g\).
 \label{chain-matrix-inverse}
 For \(1\leq a,b\leq K\), put \(m=\min\{a,b\}\), \(r=\max\{a,b\}\). Then
 \begin{equation}
-\widehat M_{ab}(u,v)=uv\Theta_{m-1}(f,g)\frac{uf^r-vg^r}{u-v}.
+\leansymbol{series-reversed-chain-entry}{\widehat M_{ab}}(u,v)=uv\Theta_{m-1}(f,g)\frac{uf^r-vg^r}{u-v}.
 \label{chain-matrix-entry}
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-195
+\leanequation{chain-matrix-entry}
+% END LEAN EQUATION LINKS
+
 Moreover,
 \begin{equation}
-\det(I-\mathsf D_K(u,v)\mathsf B_K(u,v))
+\det(I-\leansymbol{local-lower-turn-matrix}{\mathsf D_K(u,v)}\leansymbol{local-block-matrix}{\mathsf B_K}(u,v))
 =f^{K+1}g^{K+1}\frac{u-v}{f-g}.
 \label{matrix-determinant}
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-198
+\leanequation{matrix-determinant}
+% END LEAN EQUATION LINKS
+
 The quotients on the diagonal are understood by continuity.
 \end{proposition}
 % BEGIN LEAN REFERENCES chain-matrix-inverse
@@ -519,14 +658,14 @@ The quotients on the diagonal are understood by continuity.
 \begin{proof}
 In the reversed indices, \eqref{block-preimage-series} and \eqref{lower-turning-generating-matrix} give
 \[
-(\mathsf B_K)_{K-a,K-b}=uv(fg)^r\sum_{j=0}^{m-1}(fg)^j,
-\qquad (\mathsf D_K)_{K-a,K-a}=(fg)^{K+1-a}.
+(\leansymbol{local-block-matrix}{\mathsf B_K})_{K-a,K-b}=uv(fg)^r\sum_{j=0}^{m-1}(fg)^j,
+\qquad (\leansymbol{local-lower-turn-matrix}{\mathsf D_K})_{K-a,K-a}=(fg)^{K+1-a}.
 \]
 To see why the inverse is tridiagonal, factor \((fg)^a\) from row \(a\) and \((fg)^b\) from column \(b\) of the reversed block matrix. After also removing \(uv\), its entry is
 \[
  \sum_{j=1}^{\min(a,b)}(fg)^{-j}.
 \]
-Taking consecutive row and column differences reduces this matrix to the diagonal with entries \((fg)^{-a}\). Undoing these differences in the inverse leaves only the main and neighboring diagonals. The same factorization gives \(\det\mathsf B_K=\prod_{a=1}^Kuv(fg)^a\). For this calculation, matrix inverses are taken in the fraction field of the formal power-series ring. Using \(uv(fg)^{K+1}=(f-1)(g-1)\) and \(\mathsf M_K^{-1}=\mathsf B_K^{-1}-\mathsf D_K\), multiplying the inverse of \((\widehat M_{ab})_{a,b=1}^K\) on the left by \(\operatorname{diag}(uv(fg)^a)_{a=1}^K\) gives
+Taking consecutive row and column differences reduces this matrix to the diagonal with entries \((fg)^{-a}\). Undoing these differences in the inverse leaves only the main and neighboring diagonals. The same factorization gives \(\det\leansymbol{local-block-matrix}{\mathsf B_K}=\prod_{a=1}^Kuv(fg)^a\). For this calculation, matrix inverses are taken in the fraction field of the formal power-series ring. Using \(uv(fg)^{K+1}=(f-1)(g-1)\) and \(\leansymbol{local-chain-matrix}{\mathsf M_K}^{-1}=\leansymbol{local-block-matrix}{\mathsf B_K}^{-1}-\leansymbol{local-lower-turn-matrix}{\mathsf D_K}\), multiplying the inverse of \((\leansymbol{series-reversed-chain-entry}{\widehat M_{ab}})_{a,b=1}^K\) on the left by \(\operatorname{diag}(uv(fg)^a)_{a=1}^K\) gives
 \begin{equation}
 \begin{pmatrix}
 f+g&-1&&&\\
@@ -537,18 +676,22 @@ f+g&-1&&&\\
 \end{pmatrix}.
 \label{tridiagonal-H}
 \end{equation}
-For \(K=1\), this means the one-entry matrix \((f+g-fg)\). The determinants of the leading square blocks of sizes \(0,\ldots,K-1\) are \(\Theta_0,\ldots,\Theta_{K-1}\). The determinant of the last \(\ell\) rows and columns is \(\Theta_\ell-fg\Theta_{\ell-1}\). These identities follow by expanding along the last row.
+% BEGIN LEAN EQUATION LINKS paper-math-209
+\leanequation{tridiagonal-H}
+% END LEAN EQUATION LINKS
 
-Thus the determinant in \eqref{matrix-determinant} equals the determinant of \eqref{tridiagonal-H}, namely \(\Theta_K-fg\Theta_{K-1}\). Also,
+For \(K=1\), this means the one-entry matrix \((f+g-fg)\). The determinants of the leading square blocks of sizes \(0,\ldots,K-1\) are \(\Theta_0,\ldots,\leansymbol{series-theta}{\Theta_{K-1}}\). The determinant of the last \(\ell\) rows and columns is \(\leansymbol{series-theta}{\Theta_\ell}-fg\Theta_{\ell-1}\). These identities follow by expanding along the last row.
+
+Thus the determinant in \eqref{matrix-determinant} equals the determinant of \eqref{tridiagonal-H}, namely \(\leansymbol{series-theta}{\Theta_K}-fg\leansymbol{series-theta}{\Theta_{K-1}}\). Also,
 \[
-(f-g)(\Theta_K-fg\Theta_{K-1})
+(f-g)(\leansymbol{series-theta}{\Theta_K}-fg\leansymbol{series-theta}{\Theta_{K-1}})
 =f^{K+1}(1-g)+g^{K+1}(f-1)=f^{K+1}g^{K+1}(u-v),
 \]
 where the last equality uses \(uf^{K+1}=f-1\) and \(vg^{K+1}=g-1\). This proves \eqref{matrix-determinant}. The cofactor formula gives
 \[
-\widehat M_{ab}
+\leansymbol{series-reversed-chain-entry}{\widehat M_{ab}}
 =uv(fg)^r\Theta_{m-1}
-\frac{\Theta_{K-r}-fg\Theta_{K-r-1}}{\Theta_K-fg\Theta_{K-1}}.
+\frac{\Theta_{K-r}-fg\Theta_{K-r-1}}{\leansymbol{series-theta}{\Theta_K}-fg\leansymbol{series-theta}{\Theta_{K-1}}}.
 \]
 Using the same two identities simplifies this expression to \eqref{chain-matrix-entry}.
 \end{proof}
@@ -557,51 +700,64 @@ Using the same two identities simplifies this expression to \eqref{chain-matrix-
 \noindent\textit{The two coefficient scales.}
 Let \(x,y\) be the nonnegative integer exponents of \(u,v\) in a coefficient. We split each matrix entry into two nonnegative series. One has coefficients of order \((x+y)^{-3/2}\); the other has the smaller product bound \((x+1)^{-3/2}(y+1)^{-3/2}\).
 
-Define the coefficients \(b_{K,m}\) by
+Define the coefficients \(\leansymbol{series-b-coefficients}{b_{K,m}}\) by
 \[
- zF_K(z)^K=1-F_K(z)^{-1}
- =\sum_{m\geq1}b_{K,m}z^m,\qquad b_{K,0}=0.
+ zF_K(z)^K=1-\leansymbol{trees-fuss-series}{F_K(z)}^{-1}
+ =\sum_{m\geq1}\leansymbol{series-b-coefficients}{b_{K,m}}z^m,\qquad b_{K,0}=0.
 \]
 The divided difference
 \[
- \psi_K(u,v)=\frac{v(f-g)}{fg(u-v)}
+ \leansymbol{series-psi-kernel}{\psi_K}(u,v)=\frac{v(f-g)}{fg(u-v)}
  =v\frac{uF_K(u)^K-vF_K(v)^K}{u-v}
 \]
 therefore satisfies
 \begin{equation}
-[u^xv^y]\psi_K(u,v)
-=\mathbf1_{\{x\geq0,\ y\geq1\}}b_{K,x+y}.
+\leansymbol{series-bivariate-coefficient}{[u^xv^y]}\leansymbol{series-psi-kernel}{\psi_K}(u,v)
+=\mathbf1_{\{x\geq0,\ y\geq1\}}\leansymbol{series-b-coefficients}{b_{K,x+y}}.
 \label{critical-coefficient}
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-227
+\leanequation{critical-coefficient}
+% END LEAN EQUATION LINKS
+
 
 \begin{lemma}[Positive chain-kernel split]
 \label{positive-kernel-split}
 For \(1\leq a,b\leq K\), put \(m=\min\{a,b\}\), \(r=\max\{a,b\}\), and define
 \begin{align*}
-P_{K,ab}(u,v)&=uvfg\Theta_{m-1}(f,g)\Theta_{r-1}(f,g),\\
-\widehat M^{\mathrm{reg}}_{ab}(u,v)&=uvf^r\Theta_{m-1}(f,g),\\
-\widehat M^{\mathrm{sing}}_{ab}(u,v)&=P_{K,ab}(u,v)\psi_K(u,v).
+\leansymbol{series-singular-multiplier}{P_{K,ab}}(u,v)&=uvfg\Theta_{m-1}(f,g)\Theta_{r-1}(f,g),\\
+\leansymbol{series-regular-kernel}{\widehat M^{\mathrm{reg}}_{ab}}(u,v)&=uvf^r\Theta_{m-1}(f,g),\\
+\leansymbol{series-singular-kernel}{\widehat M^{\mathrm{sing}}_{ab}}(u,v)&=\leansymbol{series-singular-multiplier}{P_{K,ab}}(u,v)\leansymbol{series-psi-kernel}{\psi_K}(u,v).
 \end{align*}
 Then the chain entry splits into nonnegative series:
 \begin{equation}
- \widehat M_{ab}=\widehat M^{\mathrm{reg}}_{ab}
-                         +\widehat M^{\mathrm{sing}}_{ab}.
+ \leansymbol{series-reversed-chain-entry}{\widehat M_{ab}}=\leansymbol{series-regular-kernel}{\widehat M^{\mathrm{reg}}_{ab}}
+                         +\leansymbol{series-singular-kernel}{\widehat M^{\mathrm{sing}}_{ab}}.
  \label{positive-kernel-decomposition}
 \end{equation}
-Define the endpoint mass \(\ell_{K,a}=\rho_Ka\tau_K^a\), for \(1\leq a\leq K\), and let \(d_{K,ab}\) be the critical value of \(\widehat M^{\mathrm{reg}}_{ab}\). The finite multiplier and the regular part satisfy
+% BEGIN LEAN EQUATION LINKS paper-math-236
+\leanequation{positive-kernel-decomposition}
+% END LEAN EQUATION LINKS
+
+Define the endpoint mass \(\leansymbol{series-endpoint-mass}{\ell_{K,a}}=\rho_Ka\leansymbol{series-critical-tree-value}{\tau_K}^a\), for \(1\leq a\leq K\), and let \(\leansymbol{series-regular-mass}{d_{K,ab}}\) be the critical value of \(\leansymbol{series-regular-kernel}{\widehat M^{\mathrm{reg}}_{ab}}\). The finite multiplier and the regular part satisfy
 \begin{align}
-P_{K,ab}(\rho_K,\rho_K)
-&=\ell_{K,a}\ell_{K,b},
+\leansymbol{series-singular-multiplier}{P_{K,ab}}(\leansymbol{series-critical-radius}{\rho_K},\leansymbol{series-critical-radius}{\rho_K})
+&=\leansymbol{series-endpoint-mass}{\ell_{K,a}}\leansymbol{series-endpoint-mass}{\ell_{K,b}},
 \label{singular-endpoint-mass}\\
-d_{K,ab}=\widehat M^{\mathrm{reg}}_{ab}(\rho_K,\rho_K)
-&=\rho_K^2m\tau_K^{a+b-1}.
+\leansymbol{series-regular-mass}{d_{K,ab}}=\leansymbol{series-regular-kernel}{\widehat M^{\mathrm{reg}}_{ab}}(\leansymbol{series-critical-radius}{\rho_K},\leansymbol{series-critical-radius}{\rho_K})
+&=\leansymbol{series-critical-radius}{\rho_K}^2m\leansymbol{series-critical-tree-value}{\tau_K}^{a+b-1}.
 \label{regular-entry-mass}
 \end{align}
+% BEGIN LEAN EQUATION LINKS paper-math-239
+\leanequation{singular-endpoint-mass}
+\leanequation{regular-entry-mass}
+% END LEAN EQUATION LINKS
+
 In particular,
 \[
-0\leq\ell_{K,a}\leq \frac{a}{K+1}\leq1,\qquad 0\leq d_{K,ab}\leq\frac{1}{K+1}.
+0\leq\leansymbol{series-endpoint-mass}{\ell_{K,a}}\leq \frac{a}{K+1}\leq1,\qquad 0\leq \leansymbol{series-regular-mass}{d_{K,ab}}\leq\frac{1}{K+1}.
 \]
-Each row and column sum of \((d_{K,ab})\) is at most an absolute constant, and the sum of all entries is at most \(C(K+1)\).
+Each row and column sum of \((\leansymbol{series-regular-mass}{d_{K,ab}})\) is at most an absolute constant, and the sum of all entries is at most \(C(K+1)\).
 \end{lemma}
 % BEGIN LEAN REFERENCES positive-kernel-split
 \leanref{GinibreProducts.bivariateFussChain_split}
@@ -624,9 +780,9 @@ Each row and column sum of \((d_{K,ab})\) is at most an absolute constant, and t
 In \eqref{chain-matrix-entry}, write \(uf^r-vg^r=f^r(u-v)+v(f^r-g^r)\) and use
 \[
 f^r-g^r=(f-g)\Theta_{r-1}(f,g),\qquad
-\frac{v(f-g)}{u-v}=fg\psi_K(u,v).
+\frac{v(f-g)}{u-v}=fg\leansymbol{series-psi-kernel}{\psi_K}(u,v).
 \]
-This proves the decomposition and coefficient positivity. At \(u=v=\rho_K\), use \(\Theta_j(\tau_K,\tau_K)=(j+1)\tau_K^j\) to obtain \eqref{singular-endpoint-mass} and \eqref{regular-entry-mass}. The bounds follow from \(\rho_K\tau_K^K=\frac{1}{K+1}\) and \(1\leq a,b\leq K\). Summing \(d_{K,ab}\leq\frac{1}{K+1}\) gives the row, column, and total bounds.
+This proves the decomposition and coefficient positivity. At \(u=v=\leansymbol{series-critical-radius}{\rho_K}\), use \(\Theta_j(\leansymbol{series-critical-tree-value}{\tau_K},\leansymbol{series-critical-tree-value}{\tau_K})=(j+1)\leansymbol{series-critical-tree-value}{\tau_K}^j\) to obtain \eqref{singular-endpoint-mass} and \eqref{regular-entry-mass}. The bounds follow from \(\leansymbol{series-critical-radius}{\rho_K}\leansymbol{series-critical-tree-value}{\tau_K}^K=\frac{1}{K+1}\) and \(1\leq a,b\leq K\). Summing \(\leansymbol{series-regular-mass}{d_{K,ab}}\leq\frac{1}{K+1}\) gives the row, column, and total bounds.
 \end{proof}
 
 \subsection{Uniform coefficient estimates}
@@ -634,22 +790,33 @@ The following estimates are uniform in \(K\). They also control the end-chain an
 
 \begin{lemma}[Uniform coefficients]
 \label{uniform-fuss-estimates}
-For \(m\geq0\), put \(w_m=(m+1)^{-3/2}\), and define \(b_K=\sqrt K/(\sqrt{2\pi}\,(K+1)^{3/2})\). For each fixed \(c_0<\infty\), there is \(C=C(c_0)\) such that, for \(K\geq1\), \(\nu,m,M\in\mathbb Z_{\geq0}\), and \(\nu\leq c_0(K+1)\),
+For \(m\geq0\), put \(\leansymbol{series-side-weight}{w_m}=(m+1)^{-3/2}\), and define \(\leansymbol{series-b-leading-prefactor}{b_K}=\sqrt K/(\sqrt{2\pi}\,(K+1)^{3/2})\). For each fixed \(c_0<\infty\), there is \(C=\leansymbol{series-fuss-estimate-constant}{C(c_0)}\) such that, for \(K\geq1\), \(\nu,m,M\in\mathbb Z_{\geq0}\), and \(\nu\leq c_0(K+1)\),
 \begin{align}
-\tau_K^{-\nu}\rho_K^m[z^m]F_K(z)^\nu&\leq Cw_m,
+\leansymbol{series-critical-tree-value}{\tau_K}^{-\nu}\leansymbol{series-critical-radius}{\rho_K}^m[z^m]\leansymbol{trees-fuss-series}{F_K(z)}^\nu&\leq Cw_m,
 \label{uniform-F-power}\\
-\sum_{m>M}\tau_K^{-\nu}\rho_K^m[z^m]F_K(z)^\nu&\leq C(M+1)^{-1/2}.
+\sum_{m>M}\leansymbol{series-critical-tree-value}{\tau_K}^{-\nu}\leansymbol{series-critical-radius}{\rho_K}^m[z^m]\leansymbol{trees-fuss-series}{F_K(z)}^\nu&\leq C(M+1)^{-1/2}.
 \label{uniform-F-tail}
 \end{align}
+% BEGIN LEAN EQUATION LINKS paper-math-255
+\leanequation{uniform-F-power}
+\leanequation{uniform-F-tail}
+% END LEAN EQUATION LINKS
+
 Moreover, for \(m\geq1\),
 \begin{align}
-b_{K,m}&=\frac{K}{(K+1)((K+1)m-1)}\binom{(K+1)m}{m},
+\leansymbol{series-b-coefficients}{b_{K,m}}&=\frac{K}{(K+1)((K+1)m-1)}\binom{(K+1)m}{m},
 \label{B-coefficient}\\
-\rho_K^mb_{K,m}&\leq\frac{C}{K+1}(m+1)^{-3/2},
+\leansymbol{series-critical-radius}{\rho_K}^mb_{K,m}&\leq\frac{C}{K+1}(m+1)^{-3/2},
 \label{B-upper-bound}\\
-\rho_K^mb_{K,m}&=b_Km^{-3/2}\bigl(1+O(m^{-1})\bigr).
+\leansymbol{series-critical-radius}{\rho_K}^mb_{K,m}&=b_Km^{-3/2}\bigl(1+O(m^{-1})\bigr).
 \label{B-asymptotic}
 \end{align}
+% BEGIN LEAN EQUATION LINKS paper-math-259
+\leanequation{B-coefficient}
+\leanequation{B-upper-bound}
+\leanequation{B-asymptotic}
+% END LEAN EQUATION LINKS
+
 The last error is uniform in \(K\).
 \end{lemma}
 % BEGIN LEAN REFERENCES uniform-fuss-estimates
@@ -661,36 +828,45 @@ The last error is uniform in \(K\).
 
 
 \begin{proof}
-For \(\nu=0\), the first two estimates follow from \(F_K^0=1\). For \(\nu\geq1\), Lagrange inversion gives
+For \(\nu=0\), the first two estimates follow from \(\leansymbol{series-fuss-catalan}{F_K}^0=1\). For \(\nu\geq1\), Lagrange inversion gives
 \[
-[z^m]F_K(z)^\nu=\frac{\nu}{(K+1)m+\nu}\binom{(K+1)m+\nu}{m}.
+[z^m]\leansymbol{trees-fuss-series}{F_K(z)}^\nu=\frac{\nu}{(K+1)m+\nu}\binom{(K+1)m+\nu}{m}.
 \]
 If \(X\) is binomial with parameters \((K+1)m+\nu\) and \(\frac{1}{K+1}\), then
 \[
-\tau_K^{-\nu}\rho_K^m[z^m]F_K(z)^\nu
+\leansymbol{series-critical-tree-value}{\tau_K}^{-\nu}\leansymbol{series-critical-radius}{\rho_K}^m[z^m]\leansymbol{trees-fuss-series}{F_K(z)}^\nu
 =\frac{\nu}{(K+1)m+\nu}\mathbb P(X=m).
 \]
-For \(m\geq1\), Stirling's bounds give \(\mathbb P(X=m)\leq C(m+1)^{-1/2}\), while \(\nu/((K+1)m+\nu)\leq C/(m+1)\). This proves \eqref{uniform-F-power}; summing proves \eqref{uniform-F-tail}. Finally, \(b_{K,m}=[z^{m-1}]F_K(z)^K\). Apply the same formula and Stirling's bounds to obtain \eqref{B-coefficient}--\eqref{B-asymptotic}.
+For \(m\geq1\), Stirling's bounds give \(\mathbb P(X=m)\leq C(m+1)^{-1/2}\), while \(\nu/((K+1)m+\nu)\leq C/(m+1)\). This proves \eqref{uniform-F-power}; summing proves \eqref{uniform-F-tail}. Finally, \(\leansymbol{series-b-coefficients}{b_{K,m}}=[z^{m-1}]\leansymbol{trees-fuss-series}{F_K(z)}^K\). Apply the same formula and Stirling's bounds to obtain \eqref{B-coefficient}--\eqref{B-asymptotic}.
 \end{proof}
 
 \begin{lemma}[Coefficients of the chain kernel]
 \label{chain-coefficient-bounds}
 Uniformly for \(K\geq1\), \(1\leq a,b\leq K\), and integers \(x,y\geq0\),
 \begin{align}
-\rho_K^{x+y}[u^xv^y]\widehat M^{\mathrm{sing}}_{ab}(u,v)
-&\leq\frac{C}{K+1} \ell_{K,a}\ell_{K,b}w_{x+y},
+\leansymbol{series-critical-radius}{\rho_K}^{x+y}\leansymbol{series-bivariate-coefficient}{[u^xv^y]}\leansymbol{series-singular-kernel}{\widehat M^{\mathrm{sing}}_{ab}}(u,v)
+&\leq\frac{C}{K+1} \leansymbol{series-endpoint-mass}{\ell_{K,a}}\leansymbol{series-endpoint-mass}{\ell_{K,b}}\leansymbol{series-side-weight}{w_{x+y}},
 \label{singular-entry-bound}\\
-\rho_K^{x+y}[u^xv^y]\widehat M^{\mathrm{reg}}_{ab}(u,v)
-&\leq C d_{K,ab}w_xw_y.
+\leansymbol{series-critical-radius}{\rho_K}^{x+y}\leansymbol{series-bivariate-coefficient}{[u^xv^y]}\leansymbol{series-regular-kernel}{\widehat M^{\mathrm{reg}}_{ab}}(u,v)
+&\leq C \leansymbol{series-regular-mass}{d_{K,ab}}w_xw_y.
 \label{regular-entry-bound}
 \end{align}
+% BEGIN LEAN EQUATION LINKS paper-math-274
+\leanequation{singular-entry-bound}
+\leanequation{regular-entry-bound}
+% END LEAN EQUATION LINKS
+
 As \(\min\{x,y\}\to\infty\),
 \begin{equation}
-\rho_K^{x+y}[u^xv^y]\widehat M^{\mathrm{sing}}_{ab}(u,v)
-=b_K\ell_{K,a}\ell_{K,b}(x+y)^{-3/2}(1+o(1)),
+\leansymbol{series-critical-radius}{\rho_K}^{x+y}\leansymbol{series-bivariate-coefficient}{[u^xv^y]}\leansymbol{series-singular-kernel}{\widehat M^{\mathrm{sing}}_{ab}}(u,v)
+=\leansymbol{series-b-leading-prefactor}{b_K}\leansymbol{series-endpoint-mass}{\ell_{K,a}}\leansymbol{series-endpoint-mass}{\ell_{K,b}}(x+y)^{-3/2}(1+o(1)),
 \label{singular-entry-asymptotic}
 \end{equation}
-uniformly in \(a,b,K\). These estimates also hold after multiplying by the end-chain factors and corner factors assigned to the two sides on a fixed graph \(S\). Their values at \(\rho_K\) multiply the right sides, and the constants may depend on the degrees in \(S\). The marked-point factors are supplied separately by \eqref{exact-marked-coefficients}.
+% BEGIN LEAN EQUATION LINKS paper-math-278
+\leanequation{singular-entry-asymptotic}
+% END LEAN EQUATION LINKS
+
+uniformly in \(a,b,K\). These estimates also hold after multiplying by the end-chain factors and corner factors assigned to the two sides on a fixed graph \(S\). Their values at \(\leansymbol{series-critical-radius}{\rho_K}\) multiply the right sides, and the constants may depend on the degrees in \(S\). The marked-point factors are supplied separately by \eqref{exact-marked-coefficients}.
 \end{lemma}
 % BEGIN LEAN REFERENCES chain-coefficient-bounds
 \leanref{GinibreProducts.bivariateFussRegular_uniform_coefficient_bound}
@@ -702,11 +878,11 @@ uniformly in \(a,b,K\). These estimates also hold after multiplying by the end-c
 
 
 \begin{proof}
-Normalize the coefficients of \(P_{K,ab}\) by setting
+Normalize the coefficients of \(\leansymbol{series-singular-multiplier}{P_{K,ab}}\) by setting
 \[
-t_{ij}=\frac{\rho_K^{i+j}[u^iv^j]P_{K,ab}(u,v)}{\ell_{K,a}\ell_{K,b}}.
+t_{ij}=\frac{\leansymbol{series-critical-radius}{\rho_K}^{i+j}[u^iv^j]\leansymbol{series-singular-multiplier}{P_{K,ab}}(u,v)}{\leansymbol{series-endpoint-mass}{\ell_{K,a}}\leansymbol{series-endpoint-mass}{\ell_{K,b}}}.
 \]
-They are nonnegative and sum to one. The expression for \(P_{K,ab}\) is a sum of monomials times \(F_K(u)^\mu F_K(v)^\nu\), with nonnegative integer exponents \(\mu,\nu\leq2K\). Lemma~\ref{uniform-fuss-estimates} therefore gives \(t_{ij}\leq Cw_iw_j\) and a uniform tail bound. The normalized regular part has the same product bound. Convolving with \eqref{critical-coefficient}, and using \(\sum_{j=0}^m w_jw_{m-j}\leq Cw_m\), gives \eqref{singular-entry-bound} and \eqref{regular-entry-bound}.
+They are nonnegative and sum to one. The expression for \(\leansymbol{series-singular-multiplier}{P_{K,ab}}\) is a sum of monomials times \(\leansymbol{series-fuss-in-u}{F_K(u)}^\mu \leansymbol{series-fuss-in-v}{F_K(v)}^\nu\), with nonnegative integer exponents \(\mu,\nu\leq2K\). Lemma~\ref{uniform-fuss-estimates} therefore gives \(t_{ij}\leq Cw_iw_j\) and a uniform tail bound. The normalized regular part has the same product bound. Convolving with \eqref{critical-coefficient}, and using \(\sum_{j=0}^m w_jw_{m-j}\leq Cw_m\), gives \eqref{singular-entry-bound} and \eqref{regular-entry-bound}.
 
 For the asymptotic formula, put \(n=x+y\) within this proof. On \(i+j\leq n/2\), \eqref{B-asymptotic} differs from \(b_Kn^{-3/2}\) by a relative error at most \(C(i+j+1)/n\). The bound \(t_{ij}\leq Cw_iw_j\) gives
 \[
@@ -727,16 +903,20 @@ The end-chain factors have powers \(O(K+1)\), and the retained-vertex corner fac
 \subsection{Separating the leading edge terms}
 \label{edge-split-subsection}
 
-In each reconstruction product \(H_\delta\), split every chain-matrix entry into its singular and regular parts. A direct chain has only the smaller product bound. We collect terms according to the set \(J\) of edges on which the leading kernel is absent.
+In each reconstruction product \(\leansymbol{local-unmarked-reconstruction-series}{H_\delta}\), split every chain-matrix entry into its singular and regular parts. A direct chain has only the smaller product bound. We collect terms according to the set \(J\) of edges on which the leading kernel is absent.
 
-Precisely, for \(J\subseteq E(S)\), let \(H_{K,S}^J\) be the sum over decorations with the following rule: on an edge outside \(J\), use a block sequence and its singular part; on an edge in \(J\), use either a block sequence and its regular part or a direct chain. Retain the same end-chain and corner factors in every product. All coefficients are nonnegative, and the exact formula becomes
+Precisely, for \(J\subseteq E(S)\), let \(\leansymbol{series-fixed-regular-series}{H_{K,S}^J}\) be the sum over decorations with the following rule: on an edge outside \(J\), use a block sequence and its singular part; on an edge in \(J\), use either a block sequence and its regular part or a direct chain. Retain the same end-chain and corner factors in every product. All coefficients are nonnegative, and the exact formula becomes
 \begin{equation}
- \mathfrak F_{K,S,\zeta}(n)
- =\sum_{J\subseteq E(S)}\sum_{m\in\Lambda_S(n)}
-     \left(\prod_{r=1}^s m_{\zeta_r}\right)
-     [\mathbf z^m]H_{K,S}^J(\mathbf z).
+ \leansymbol{ribbon-reconstruction-fibre}{\mathfrak F_{K,S,\zeta}(n)}
+ =\sum_{J\subseteq E(S)}\sum_{m\in\leansymbol{local-side-count-lattice}{\Lambda_S(n)}}
+     \left(\prod_{r=1}^s \leansymbol{local-marked-side-count}{m_{\zeta_r}}\right)
+     [\mathbf z^m]\leansymbol{series-fixed-regular-series}{H_{K,S}^J}(\mathbf z).
  \label{split-marked-coefficients}
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-298
+\leanequation{split-marked-coefficients}
+% END LEAN EQUATION LINKS
+
 Thus \(J=\varnothing\) is the all-singular contribution. In particular, we can sum over decorations before estimating the contribution of any fixed set \(J\).
 
 \section{Summing over decorations and graphs}
@@ -746,32 +926,40 @@ The estimates of Section~\ref{uniform-analysis-section} hold uniformly over deco
 
 \subsection{Summing the local color choices}
 
-Suppose every edge of a decoration \(\delta\) has a block sequence. At its half-edges \(x,y\), let \(i_x,i_y\) be the terminal lower colors of the end chains. Collect the critical values of the end-chain factors and endpoint masses into
+Suppose every edge of a decoration \(\delta\) has a block sequence. At its half-edges \(x,y\), let \(\leansymbol{local-terminal-lower-colors}{i_x,i_y}\) be the terminal lower colors of the end chains. Collect the critical values of the end-chain factors and endpoint masses into
 \[
-W_\delta=
- \prod_\sigma\rho_K^{t_\sigma}\tau_K^{d_\sigma}
+\leansymbol{series-decoration-leading-weight}{W_\delta}=
+ \prod_\sigma\leansymbol{series-critical-radius}{\rho_K}^{\leansymbol{local-upper-path-indicator}{t_\sigma}}\leansymbol{series-critical-tree-value}{\tau_K}^{\leansymbol{local-exposed-corner-count}{d_\sigma}}
  \prod_{e\in E(S)}
-       L_{\delta_x}(\rho_K,\rho_K)
-       R_{\delta_y}(\rho_K,\rho_K)
+       L_{\delta_x}(\leansymbol{series-critical-radius}{\rho_K},\leansymbol{series-critical-radius}{\rho_K})
+       R_{\delta_y}(\leansymbol{series-critical-radius}{\rho_K},\leansymbol{series-critical-radius}{\rho_K})
        \ell_{K,K-i_x}\ell_{K,K-i_y}.
 \]
-In each edge factor, \(x,y\) refer to that edge. The weight \(W_\delta\) contains all local critical values except the scalar singular coefficient \(b_K\) on each edge.
+In each edge factor, \(x,y\) refer to that edge. The weight \(\leansymbol{series-decoration-leading-weight}{W_\delta}\) contains all local critical values except the scalar singular coefficient \(\leansymbol{series-b-leading-prefactor}{b_K}\) on each edge.
 
 \begin{lemma}[Sum over compatible decorations]
 \label{decoration-sum-bound}
-Let \(S\) be a connected ribbon graph with minimum degree at least three, \(E\) edges, \(V\) vertices, and \(h=E-V>0\). Fix its labeled oriented faces and marked sides \(\zeta\). For every \(J\subseteq E(S)\) and \(m\in\Lambda_S(n)\),
+Let \(S\) be a connected ribbon graph with minimum degree at least three, \(E\) edges, \(V\) vertices, and \(h=E-V>0\). Fix its labeled oriented faces and marked sides \(\zeta\). For every \(J\subseteq E(S)\) and \(m\in\leansymbol{local-side-count-lattice}{\Lambda_S(n)}\),
 \begin{align}
-&\rho_K^p[\mathbf z^m]H_{K,S}^J(\mathbf z) \leq C_s^E (K+1)^h
-\prod_{e\notin J}w_{m_e^u+m_e^v}
+&\leansymbol{series-critical-radius}{\rho_K}^p[\mathbf z^m]\leansymbol{series-fixed-regular-series}{H_{K,S}^J}(\mathbf z) \leq C_s^E (K+1)^h
+\prod_{e\notin J}\leansymbol{series-side-weight}{w_{m_e^u+m_e^v}}
 \prod_{e\in J}w_{m_e^u}w_{m_e^v}.
 \label{decoration-coefficient-bound}
 \end{align}
+% BEGIN LEAN EQUATION LINKS paper-math-310
+\leanequation{decoration-coefficient-bound}
+% END LEAN EQUATION LINKS
+
 If every vertex of \(S\) has degree three, then
 \begin{equation}
-\sum_{\substack{\delta\in\operatorname{Dec}_K(S)\\\text{every edge has a block sequence}}}W_\delta
+\sum_{\substack{\delta\in\leansymbol{local-decorations}{\operatorname{Dec}_K(S)}\\\text{every edge has a block sequence}}}\leansymbol{series-decoration-leading-weight}{W_\delta}
 =\left(\frac{(K+1)^2}{2}\right)^V.
 \label{critical-level-sum}
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-313
+\leanequation{critical-level-sum}
+% END LEAN EQUATION LINKS
+
 \end{lemma}
 % BEGIN LEAN REFERENCES decoration-sum-bound
 \leanref{GinibreProducts.Decorations.literalFaceCoefficient_bound}
@@ -784,13 +972,13 @@ If every vertex of \(S\) has degree three, then
 
 \begin{proof}
 \noindent\textit{Bounding the sum over colors.}
-For an edge containing a block sequence, use Lemma~\ref{chain-coefficient-bounds} and \(\ell_{K,a}\leq1\), \(d_{K,ab}\leq (K+1)^{-1}\). Its singular term is bounded by \(C(K+1)^{-1}w_{m_e^u+m_e^v}\), and its regular term by \(C(K+1)^{-1}w_{m_e^u}w_{m_e^v}\). An edge without a block sequence has a fixed color sequence. Its generating function is a monomial times powers of \(F_K(u)\) and \(F_K(v)\), so it gives \(w_{m_e^u}w_{m_e^v}\). The same coefficient estimates apply to the end-chain and corner factors. We therefore need to bound the sum of their critical values.
+For an edge containing a block sequence, use Lemma~\ref{chain-coefficient-bounds} and \(\leansymbol{series-endpoint-mass}{\ell_{K,a}}\leq1\), \(\leansymbol{series-regular-mass}{d_{K,ab}}\leq (K+1)^{-1}\). Its singular term is bounded by \(C(K+1)^{-1}\leansymbol{series-side-weight}{w_{m_e^u+m_e^v}}\), and its regular term by \(C(K+1)^{-1}w_{m_e^u}w_{m_e^v}\). An edge without a block sequence has a fixed color sequence. Its generating function is a monomial times powers of \(\leansymbol{series-fuss-in-u}{F_K(u)}\) and \(\leansymbol{series-fuss-in-v}{F_K(v)}\), so it gives \(w_{m_e^u}w_{m_e^v}\). The same coefficient estimates apply to the end-chain and corner factors. We therefore need to bound the sum of their critical values.
 
-At a vertex \(v\), let \(a_v\) count the half-edges whose first step away from \(v\) decreases, and let \(b_v\) count the cyclically consecutive pairs of such half-edges. Count the two half-edges of a loop separately. Each pair counted by \(b_v\) gives an upper-turn corner, and hence a factor \(\rho_K\).
+At a vertex \(v\), let \(a_v\) count the half-edges whose first step away from \(v\) decreases, and let \(b_v\) count the cyclically consecutive pairs of such half-edges. Count the two half-edges of a loop separately. Each pair counted by \(b_v\) gives an upper-turn corner, and hence a factor \(\leansymbol{series-critical-radius}{\rho_K}\).
 
-An end chain next to a block sequence has no internal lower turn. If its first step decreases, only its terminal lower color is free, which costs at most \(K+1\). If its first step increases, both the terminal lower color and the upper turning color are free, but the upper turn gives \(\rho_K^2\). Since \(\rho_K\leq (K+1)^{-1}\), these choices cost at most a constant.
+An end chain next to a block sequence has no internal lower turn. If its first step decreases, only its terminal lower color is free, which costs at most \(K+1\). If its first step increases, both the terminal lower color and the upper turning color are free, but the upper turn gives \(\leansymbol{series-critical-radius}{\rho_K}^2\). Since \(\leansymbol{series-critical-radius}{\rho_K}\leq (K+1)^{-1}\), these choices cost at most a constant.
 
-For an edge without a block sequence, fix its endpoint colors and its first-step signs at both ends, always read outwards. The turning colors determine the chain, and there is at most one internal lower turn. Every free turning color costs at most \(K+1\), while each upper turn contributes \(\rho_K^2\leq (K+1)^{-2}\). The possibilities are
+For an edge without a block sequence, fix its endpoint colors and its first-step signs at both ends, always read outwards. The turning colors determine the chain, and there is at most one internal lower turn. Every free turning color costs at most \(K+1\), while each upper turn contributes \(\leansymbol{series-critical-radius}{\rho_K}^2\leq (K+1)^{-2}\). The possibilities are
 \[
 \begin{array}{c|c|c}
  \text{first-step signs}&\text{internal turns}&\text{color-sum bound}\\
@@ -807,10 +995,14 @@ Let \(d\) be the number of direct-chain edges in the decoration. Including the \
 V-d+\sum_{v\in V(S)}(a_v-b_v).
 \label{decoration-color-exponent}
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-324
+\leanequation{decoration-color-exponent}
+% END LEAN EQUATION LINKS
 
-For a cyclic sequence of \(r\geq3\) signs, the number of minus signs minus the number of consecutive minus--minus pairs is at most \(r-2\). For a nonconstant sequence, this difference counts the runs of minus signs; the two constant sequences also satisfy the bound. Thus \(a_v-b_v\leq\deg_S(v)-2\), and \eqref{decoration-color-exponent} is at most
+
+For a cyclic sequence of \(r\geq3\) signs, the number of minus signs minus the number of consecutive minus--minus pairs is at most \(r-2\). For a nonconstant sequence, this difference counts the runs of minus signs; the two constant sequences also satisfy the bound. Thus \(a_v-b_v\leq\leansymbol{ribbon-degree}{\deg_S(v)}-2\), and \eqref{decoration-color-exponent} is at most
 \[
-V-d+\sum_v(\deg_S(v)-2)
+V-d+\sum_v(\leansymbol{ribbon-degree}{\deg_S(v)}-2)
 =2E-V-d.
 \]
 There are \(E-d\) edges with a block sequence. Their factors \((K+1)^{-1}\) leave at most \((K+1)^{E-V}=(K+1)^h\). The matrix arrows and the identifications of the two sides contribute at most \(C^E\). Crucially, each side receives only one retained corner, regardless of the degree of its vertex. Together with the two end chains and the finite multiplier of the chain kernel, its total tree-series exponent is at most \(8(K+1)\), and its monomial shift is bounded by an absolute constant. Lemma~\ref{uniform-fuss-estimates} therefore costs only a constant per side even when vertex degrees grow. This proves \eqref{decoration-coefficient-bound}.
@@ -818,25 +1010,25 @@ There are \(E-d\) edges with a block sequence. Their factors \((K+1)^{-1}\) leav
 \smallskip\noindent\textit{Computing the critical weight at vertices of degree three.}
 Suppose that every vertex of \(S\) has degree three and every edge contributes its singular term. By \eqref{singular-endpoint-mass}, the two endpoint factors of each edge separate. It remains to compute the sum at one vertex.
 
-Fix its color \(c\in\{0,\ldots,K\}\). For an incident end chain, write \(-\) if its first step away from the vertex decreases, and \(+\) if it increases. Sum over its terminal lower color, including the factor \(\ell_{K,a}\) from \eqref{singular-endpoint-mass}. The two cases in \eqref{end-chain-factors} give, respectively,
+Fix its color \(c\in\{0,\ldots,K\}\). For an incident end chain, write \(-\) if its first step away from the vertex decreases, and \(+\) if it increases. Sum over its terminal lower color, including the factor \(\leansymbol{series-endpoint-mass}{\ell_{K,a}}\) from \eqref{singular-endpoint-mass}. The two cases in \eqref{end-chain-factors} give, respectively,
 \begin{align*}
- \sum_{i=0}^{c-1}\tau_K^{2c}\ell_{K,K-i}
- &=c\tau_K^c,\\
+ \sum_{i=0}^{c-1}\leansymbol{series-critical-tree-value}{\tau_K}^{2c}\ell_{K,K-i}
+ &=c\leansymbol{series-critical-tree-value}{\tau_K}^c,\\
  \sum_{j=c+1}^K\sum_{i=0}^{j-1}
-      \rho_K^2\tau_K^{2(K+j-c)}\ell_{K,K-i}
- &=\frac{K-c}{K}\tau_K^{-c-1}.
+      \leansymbol{series-critical-radius}{\rho_K}^2\leansymbol{series-critical-tree-value}{\tau_K}^{2(K+j-c)}\ell_{K,K-i}
+ &=\frac{K-c}{K}\leansymbol{series-critical-tree-value}{\tau_K}^{-c-1}.
 \end{align*}
 Here one uses
 \[
-\sum_{a=m}^K a\tau_K^a
-=K(K-m+1)\tau_K^m.
+\sum_{a=m}^K a\leansymbol{series-critical-tree-value}{\tau_K}^a
+=K(K-m+1)\leansymbol{series-critical-tree-value}{\tau_K}^m.
 \]
 For the corner between two consecutive half-edges, \eqref{corner-tree-table} gives
 \[
 \begin{array}{c|cccc}
 \text{first steps}&(-,-)&(-,+)&(+,-)&(+,+)\\
 \hline
-\text{critical value}&K^{-1}\tau_K^{-c}&\tau_K&\tau_K&\tau_K^{c+1}.
+\text{critical value}&K^{-1}\leansymbol{series-critical-tree-value}{\tau_K}^{-c}&\leansymbol{series-critical-tree-value}{\tau_K}&\leansymbol{series-critical-tree-value}{\tau_K}&\leansymbol{series-critical-tree-value}{\tau_K}^{c+1}.
 \end{array}
 \]
 Multiply the three end-chain values and the three corner values. The all-minus choice, the all-plus choice, and the two types of mixed choices give
@@ -869,6 +1061,10 @@ Let \(n,\ell_1,\ell_2\in\mathbb Z_{\geq0}\), and put \(c=\ell_1/4\). Then
 \left[e\left(1+\frac n{c+1}\right)\right]^c.
 \label{side-convolution-estimate}
 \end{align}
+% BEGIN LEAN EQUATION LINKS paper-math-352
+\leanequation{side-convolution-estimate}
+% END LEAN EQUATION LINKS
+
 For \(c=0\), the right-hand side is \(C^{\ell_2}\).
 \end{lemma}
 % BEGIN LEAN REFERENCES side-convolution-bound
@@ -897,13 +1093,17 @@ Fix \((S,\zeta)\) and positive face totals \(x=(x_1,\ldots,x_s)\). Assign a nonn
 
 To define the measure \(dy\) on this constrained set, omit one side coordinate per face and express it as that face total minus the other coordinates. Use ordinary Lebesgue measure in the remaining \(2E-s\) coordinates. The \emph{graph integral} is
 \begin{equation}
-I_{S,\zeta}(x)
+\leansymbol{limits-graph-integral}{I_{S,\zeta}(x)}
  =\int_{\substack{y_\sigma\geq0\\
            \sum_{\sigma\text{ on face }r}y_\sigma=x_r\ (1\leq r\leq s)}}
-       \left(\prod_{r=1}^s y_{\zeta_r}\right)
+       \left(\prod_{r=1}^s y_{\leansymbol{ribbon-reduced-marked-side}{\zeta_r}}\right)
        \prod_{e\in E(S)}(y_e^u+y_e^v)^{-3/2}\,dy.
  \label{graph-integral}
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-368
+\leanequation{graph-integral}
+% END LEAN EQUATION LINKS
+
 \end{definition}
 % BEGIN LEAN REFERENCES graph-integral-definition
 \leanref{GinibreProducts.Estimates.graphIntegral}
@@ -912,16 +1112,16 @@ I_{S,\zeta}(x)
 % END LEAN REFERENCES
 
 
-Changing the omitted coordinate has absolute Jacobian one, so this measure agrees with the side-count lattice \eqref{side-count-lattice} and is independent of that choice. For a vector of powers \(n\), we write \(n/a_N=(n_1/a_N,\ldots,n_s/a_N)\).
+Changing the omitted coordinate has absolute Jacobian one, so this measure agrees with the side-count lattice \eqref{side-count-lattice} and is independent of that choice. For a vector of powers \(n\), we write \(n/\leansymbol{model-edge-scale}{a_N}=(n_1/\leansymbol{model-edge-scale}{a_N},\ldots,n_s/\leansymbol{model-edge-scale}{a_N})\).
 
 \begin{lemma}[The side-length sum]
 \label{moving-fiber-riemann}
-Let \(K=K_N=o(N)\) and fix \((S,\zeta)\). Uniformly for \(n/a_N\) in a compact subset of \((0,\infty)^s\),
+Let \(K=K_N=o(N)\) and fix \((S,\zeta)\). Uniformly for \(n/\leansymbol{model-edge-scale}{a_N}\) in a compact subset of \((0,\infty)^s\),
 \[
-a_N^{-E/2}\sum_{m\in\Lambda_S(n)}
-       \left(\prod_{r=1}^s m_{\zeta_r}\right)
-       \prod_{e\in E(S)}w_{m_e^u+m_e^v}
- =I_{S,\zeta}(n/a_N)+o(1).
+\leansymbol{model-edge-scale}{a_N}^{-E/2}\sum_{m\in\leansymbol{local-side-count-lattice}{\Lambda_S(n)}}
+       \left(\prod_{r=1}^s \leansymbol{local-marked-side-count}{m_{\zeta_r}}\right)
+       \prod_{e\in E(S)}\leansymbol{series-side-weight}{w_{m_e^u+m_e^v}}
+ =\leansymbol{limits-graph-integral}{I_{S,\zeta}}(n/\leansymbol{model-edge-scale}{a_N})+o(1).
 \]
 The integral is finite and continuous on \((0,\infty)^s\).
 \end{lemma}
@@ -935,27 +1135,27 @@ The integral is finite and continuous on \((0,\infty)^s\).
 \begin{proof}
 Let \(U\) denote the fixed compact set of face totals. There are \(2E-s\) free side variables, \(s\) marked-point factors, and \(E\) edge factors of degree \(-3/2\). Their total scaling is
 \[
- a_N^{2E-s}\,a_N^s\,a_N^{-3E/2}=a_N^{E/2}.
+ \leansymbol{model-edge-scale}{a_N}^{2E-s}\,\leansymbol{model-edge-scale}{a_N}^s\,\leansymbol{model-edge-scale}{a_N}^{-3E/2}=\leansymbol{model-edge-scale}{a_N}^{E/2}.
 \]
-Fix \(\eta>0\). On a region where every side count is at least \(\eta a_N\), ordinary Riemann sums apply uniformly in the face totals on a compact set.
+Fix \(\eta>0\). On a region where every side count is at least \(\eta \leansymbol{model-edge-scale}{a_N}\), ordinary Riemann sums apply uniformly in the face totals on a compact set.
 
 It remains to control the boundary. Use
 \[
  (a+b+1)^{-3/2}\leq(a+1)^{-3/4}(b+1)^{-3/4}.
 \]
-The resulting sums separate by face after bounding a marked-point factor by its face total. If a face has \(d\) sides, its normalized contribution is a simplex sum with exponents \(-3/4\), all greater than \(-1\). To see that this control is uniform near the boundary, fix one side with \(m\leq\eta a_N\), where \(\eta<\tfrac12\min_{x\in U,r}x_r\). When \(d\geq2\),
+The resulting sums separate by face after bounding a marked-point factor by its face total. If a face has \(d\) sides, its normalized contribution is a simplex sum with exponents \(-3/4\), all greater than \(-1\). To see that this control is uniform near the boundary, fix one side with \(m\leq\eta \leansymbol{model-edge-scale}{a_N}\), where \(\eta<\tfrac12\min_{x\in U,r}x_r\). When \(d\geq2\),
 \[
- \sum_{m\leq\eta a_N}(m+1)^{-3/4}
-       \leq C(\eta a_N+1)^{1/4},
+ \sum_{m\leq\eta \leansymbol{model-edge-scale}{a_N}}(m+1)^{-3/4}
+       \leq C(\eta \leansymbol{model-edge-scale}{a_N}+1)^{1/4},
 \]
-and the remaining \(d-1\) side factors, whose total is of order \(a_N\), have convolution bounded by \(C_Sa_N^{(d-1)/4-1}\). Multiplying by the face total for its marked point and by the bounds for the other faces gives
+and the remaining \(d-1\) side factors, whose total is of order \(\leansymbol{model-edge-scale}{a_N}\), have convolution bounded by \(C_Sa_N^{(d-1)/4-1}\). Multiplying by the face total for its marked point and by the bounds for the other faces gives
 \[
- a_N^{-E/2}
- \sum_{\substack{m\in\Lambda_S(n)\\
-                 \min_\sigma m_\sigma\leq\eta a_N}}
- \left(\prod_r m_{\zeta_r}\right)
- \prod_e w_{m_e^u+m_e^v}
- \leq C_{S,U}(\eta+a_N^{-1})^{1/4}.
+ \leansymbol{model-edge-scale}{a_N}^{-E/2}
+ \sum_{\substack{m\in\leansymbol{local-side-count-lattice}{\Lambda_S(n)}\\
+                 \min_\sigma m_\sigma\leq\eta \leansymbol{model-edge-scale}{a_N}}}
+ \left(\prod_r \leansymbol{local-marked-side-count}{m_{\zeta_r}}\right)
+ \prod_e \leansymbol{series-side-weight}{w_{m_e^u+m_e^v}}
+ \leq C_{S,U}(\eta+\leansymbol{model-edge-scale}{a_N}^{-1})^{1/4}.
 \]
 A one-side face cannot meet this boundary region. The analogous integral bound is \(C_{S,U}\eta^{1/4}\). Combining this with the interior Riemann sum proves the limit. The same dominating powers, with face totals in a compact subset of \((0,\infty)^s\), give continuity.
 \end{proof}
@@ -964,11 +1164,11 @@ A one-side face cannot meet this boundary region. The analogous integral bound i
 
 \begin{theorem}[Limit for a fixed ribbon graph]
 \label{fixed-diagram-limit}
-Fix a connected ribbon graph \(S\) and marked sides \(\zeta\) in \eqref{grouped-defect-decomposition}, and put \(h=|E(S)|-|V(S)|>0\). Let \(K=K_N=o(N)\). Uniformly when \(x=n/a_N\) stays in a compact subset of \((0,\infty)^s\),
+Fix a connected ribbon graph \(S\) and marked sides \(\zeta\) in \eqref{grouped-defect-decomposition}, and put \(h=|E(S)|-|V(S)|>0\). Let \(K=K_N=o(N)\). Uniformly when \(x=n/\leansymbol{model-edge-scale}{a_N}\) stays in a compact subset of \((0,\infty)^s\),
 \[
-N^{-h}\lambda_K^{-p}\mathfrak F_{K,S,\zeta}(n)
-=\mathbf1_{\{\deg_S(v)=3\ \text{for all }v\}}
-\frac{I_{S,\zeta}(x)}{(8\pi^{3/2})^h}+o(1).
+N^{-h}\leansymbol{model-lambda}{\lambda_K}^{-p}\leansymbol{ribbon-reconstruction-fibre}{\mathfrak F_{K,S,\zeta}(n)}
+=\mathbf1_{\{\leansymbol{ribbon-degree}{\deg_S(v)}=3\ \text{for all }v\}}
+\frac{\leansymbol{limits-graph-integral}{I_{S,\zeta}(x)}}{(8\pi^{3/2})^h}+o(1).
 \]
 \end{theorem}
 % BEGIN LEAN REFERENCES fixed-diagram-limit
@@ -978,37 +1178,45 @@ N^{-h}\lambda_K^{-p}\mathfrak F_{K,S,\zeta}(n)
 
 
 \begin{proof}
-Let \(U\) denote the fixed compact set of rescaled powers, and fix \(J\subseteq E(S)\). For an edge outside \(J\), the summed coefficient bound \eqref{decoration-coefficient-bound} gives the kernel \(w_{m_e^u+m_e^v}\). An edge in \(J\) instead gives the summable product \(w_{m_e^u}w_{m_e^v}\). Splitting the first kernel into two powers of exponent \(-3/4\), and summing by face, bounds the coefficient sum with the marked-point factors for this \(J\), after multiplication by \(N^{-h}\rho_K^p\), by
+Let \(U\) denote the fixed compact set of rescaled powers, and fix \(J\subseteq E(S)\). For an edge outside \(J\), the summed coefficient bound \eqref{decoration-coefficient-bound} gives the kernel \(\leansymbol{series-side-weight}{w_{m_e^u+m_e^v}}\). An edge in \(J\) instead gives the summable product \(w_{m_e^u}w_{m_e^v}\). Splitting the first kernel into two powers of exponent \(-3/4\), and summing by face, bounds the coefficient sum with the marked-point factors for this \(J\), after multiplication by \(N^{-h}\leansymbol{series-critical-radius}{\rho_K}^p\), by
 \begin{equation}
  C_{S,U}N^{-h}(K+1)^ha_N^{(E-|J|)/2}
- \leq C_{S,U}a_N^{-(3h-E+|J|)/2}.
+ \leq C_{S,U}\leansymbol{model-edge-scale}{a_N}^{-(3h-E+|J|)/2}.
  \label{nonleading-graph-bound}
 \end{equation}
-This follows from Lemma~\ref{side-convolution-bound}; for a fixed graph its constants depend only on \(S\). The second inequality uses \eqref{edge-scale-relation}. Since \(3h-E\geq0\) and \(a_N\to\infty\), this contribution vanishes unless \(S\) is trivalent and \(J=\varnothing\).
+% BEGIN LEAN EQUATION LINKS paper-math-398
+\leanequation{nonleading-graph-bound}
+% END LEAN EQUATION LINKS
 
-It remains to evaluate that leading case. For one decoration \(\delta\), write \(H_\delta^{\mathrm{sing}}\) for its all-singular product. Normalize every finite end-chain and corner factor by its critical value. These normalized coefficients have uniformly summable tails by Lemma~\ref{uniform-fuss-estimates}. The uniform chain-kernel asymptotic \eqref{singular-entry-asymptotic}, followed by the side-length Riemann sum, therefore gives
+This follows from Lemma~\ref{side-convolution-bound}; for a fixed graph its constants depend only on \(S\). The second inequality uses \eqref{edge-scale-relation}. Since \(3h-E\geq0\) and \(\leansymbol{model-edge-scale}{a_N}\to\infty\), this contribution vanishes unless \(S\) is trivalent and \(J=\varnothing\).
+
+It remains to evaluate that leading case. For one decoration \(\delta\), write \(\leansymbol{limits-singular-decoration-product}{H_\delta^{\mathrm{sing}}}\) for its all-singular product. Normalize every finite end-chain and corner factor by its critical value. These normalized coefficients have uniformly summable tails by Lemma~\ref{uniform-fuss-estimates}. The uniform chain-kernel asymptotic \eqref{singular-entry-asymptotic}, followed by the side-length Riemann sum, therefore gives
 \[
- \rho_K^p\sum_{m\in\Lambda_S(n)}
-    \left(\prod_r m_{\zeta_r}\right)
-    [\mathbf z^m]H_\delta^{\mathrm{sing}}(\mathbf z)
- =a_N^{E/2}b_K^E W_\delta
-       \bigl(I_{S,\zeta}(x)+o(1)\bigr).
+ \leansymbol{series-critical-radius}{\rho_K}^p\sum_{m\in\leansymbol{local-side-count-lattice}{\Lambda_S(n)}}
+    \left(\prod_r \leansymbol{local-marked-side-count}{m_{\zeta_r}}\right)
+    [\mathbf z^m]\leansymbol{limits-singular-decoration-product}{H_\delta^{\mathrm{sing}}}(\mathbf z)
+ =\leansymbol{model-edge-scale}{a_N}^{E/2}\leansymbol{series-b-leading-prefactor}{b_K}^E \leansymbol{series-decoration-leading-weight}{W_\delta}
+       \bigl(\leansymbol{limits-graph-integral}{I_{S,\zeta}(x)}+o(1)\bigr).
 \]
-For precision, first restrict every side count to be at least \(\eta a_N\). The local asymptotics are uniform there; convolution by the normalized finite factors multiplies the limit by their total mass, one. The coefficient upper bounds and the boundary estimate in Lemma~\ref{moving-fiber-riemann} then permit \(\eta\downarrow0\). The resulting error is uniform \emph{after factoring out} \(a_N^{E/2}b_K^EW_\delta\). This weighted error, rather than an unweighted error for each decoration, can be summed even as the number of color choices grows with \(K\).
+For precision, first restrict every side count to be at least \(\eta \leansymbol{model-edge-scale}{a_N}\). The local asymptotics are uniform there; convolution by the normalized finite factors multiplies the limit by their total mass, one. The coefficient upper bounds and the boundary estimate in Lemma~\ref{moving-fiber-riemann} then permit \(\eta\downarrow0\). The resulting error is uniform \emph{after factoring out} \(\leansymbol{model-edge-scale}{a_N}^{E/2}\leansymbol{series-b-leading-prefactor}{b_K}^EW_\delta\). This weighted error, rather than an unweighted error for each decoration, can be summed even as the number of color choices grows with \(K\).
 
-Now sum \(W_\delta\) using \eqref{critical-level-sum}. Since a trivalent graph has \(E=3h\) and \(V=2h\), the full leading contribution is
+Now sum \(\leansymbol{series-decoration-leading-weight}{W_\delta}\) using \eqref{critical-level-sum}. Since a trivalent graph has \(E=3h\) and \(V=2h\), the full leading contribution is
 \[
- N^{-h}a_N^{3h/2}b_K^{3h}
+ N^{-h}\leansymbol{model-edge-scale}{a_N}^{3h/2}\leansymbol{series-b-leading-prefactor}{b_K}^{3h}
        \left(\frac{(K+1)^2}{2}\right)^{2h}
-       \bigl(I_{S,\zeta}(x)+o(1)\bigr).
+       \bigl(\leansymbol{limits-graph-integral}{I_{S,\zeta}(x)}+o(1)\bigr).
 \]
 All dependence on \(K\) cancels in the exact identity
 \begin{equation}
- b_K^{3h}\left(\frac{(K+1)^2}{2}\right)^{2h}\alpha_K^{3h/2}
+ \leansymbol{series-b-leading-prefactor}{b_K}^{3h}\left(\frac{(K+1)^2}{2}\right)^{2h}\leansymbol{model-alpha}{\alpha_K}^{3h/2}
        =(8\pi^{3/2})^{-h}.
  \label{trivalent-cancellation}
 \end{equation}
-Together with \(a_N=\alpha_KN^{2/3}\), this proves the theorem.
+% BEGIN LEAN EQUATION LINKS paper-math-409
+\leanequation{trivalent-cancellation}
+% END LEAN EQUATION LINKS
+
+Together with \(\leansymbol{model-edge-scale}{a_N}=\alpha_KN^{2/3}\), this proves the theorem.
 \end{proof}
 
 For fixed \(h,s\), the reduced graphs in \eqref{grouped-defect-decomposition} have at most \(3h\) edges, so only finitely many pairs \((S,\zeta)\) occur. The underlying trivalent isomorphism classes are independent of \(K\): each can be realized by replacing every edge by sufficiently many copies of
@@ -1017,13 +1225,17 @@ For fixed \(h,s\), the reduced graphs in \eqref{grouped-defect-decomposition} ha
 \]
 and placing a marked point at a color-\(K\) corner on each marked side. The strip identifications, labeled oriented faces and marked sides remain unchanged. Summing the fixed-graph limit gives
 \begin{equation}
- N^{-h}\lambda_K^{-p}C_{K,h}(n)
+ N^{-h}\leansymbol{model-lambda}{\lambda_K}^{-p}\leansymbol{ribbon-defect-count}{C_{K,h}(n)}
  =\frac1{(8\pi^{3/2})^h}
-   \sum_{\substack{[(S,\zeta)]:\ S\text{ trivalent}\\|E(S)|-|V(S)|=h}}
-       I_{S,\zeta}(n/a_N)+o(1),
+   \sum_{\substack{\leansymbol{ribbon-marked-reduced-class}{[(S,\zeta)]}:\ S\text{ trivalent}\\|E(S)|-|V(S)|=h}}
+       \leansymbol{limits-graph-integral}{I_{S,\zeta}}(n/\leansymbol{model-edge-scale}{a_N})+o(1),
  \label{fixed-genus-limit-equation}
 \end{equation}
-where the sum uses the same marked isomorphism classes as \eqref{grouped-defect-decomposition}. The convergence is locally uniform for \(n/a_N\in(0,\infty)^s\). This step sums finitely many graphs; a separate tail bound is still needed to sum over \(h\).
+% BEGIN LEAN EQUATION LINKS paper-math-416
+\leanequation{fixed-genus-limit-equation}
+% END LEAN EQUATION LINKS
+
+where the sum uses the same marked isomorphism classes as \eqref{grouped-defect-decomposition}. The convergence is locally uniform for \(n/\leansymbol{model-edge-scale}{a_N}\in(0,\infty)^s\). This step sums finitely many graphs; a separate tail bound is still needed to sum over \(h\).
 
 \subsection{A bound summable over all graphs}
 \label{all-reduced-diagrams-subsection}
@@ -1033,10 +1245,14 @@ The fixed-graph argument does not yet justify summation over \(h\). We now keep 
 \label{one-pattern-bound}
 Let \(S\) be a connected ribbon graph with minimum degree at least three, marked sides \(\zeta\), \(E\) edges, and \(h=E-|V(S)|>0\). For \(J\subseteq E(S)\), put \(k=E-|J|\). Then
 \begin{equation}
-\rho_K^p\sum_{m\in\Lambda_S(n)}\left(\prod_r m_{\zeta_r}\right)[\mathbf z^m]H_{K,S}^J(\mathbf z)
+\leansymbol{series-critical-radius}{\rho_K}^p\sum_{m\in\leansymbol{local-side-count-lattice}{\Lambda_S(n)}}\left(\prod_r \leansymbol{local-marked-side-count}{m_{\zeta_r}}\right)[\mathbf z^m]\leansymbol{series-fixed-regular-series}{H_{K,S}^J}(\mathbf z)
 \leq C_s^E(K+1)^h(p+E)^{k/2}(k+1)^{-k/2+s/2}.
 \label{one-diagram-bound}
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-423
+\leanequation{one-diagram-bound}
+% END LEAN EQUATION LINKS
+
 \end{proposition}
 % BEGIN LEAN REFERENCES one-pattern-bound
 \leanref{GinibreProducts.Limits.literalMarkedGraphSector_le_oneGraph}
@@ -1069,10 +1285,14 @@ Combining these bounds with \eqref{decoration-coefficient-bound} proves \eqref{o
 \noindent\textit{Counting the ribbon graphs.}
 The number of isomorphism classes of connected ribbon graphs with \(s\) labeled oriented faces, marked sides \(\zeta\), minimum degree at least three, \(E\) edges, and \(E-V=h\) satisfies
 \begin{equation}
-\#\{[(S,\zeta)]:|E(S)|=E,\ E-V=h\}
+\#\{\leansymbol{ribbon-marked-reduced-class}{[(S,\zeta)]}:|E(S)|=E,\ E-V=h\}
 \leq C_s^EE^{h+s}.
 \label{real-map-count}
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-440
+\leanequation{real-map-count}
+% END LEAN EQUATION LINKS
+
 To prove this, label the \(2E\) half-edges. A permutation whose cycles give the vertices has \(V\) cycles, all of length at least three. The number of such permutations is
 \[
 \frac{(2E)!}{V!}
@@ -1098,25 +1318,37 @@ This proves \eqref{real-map-count}.
 
 \begin{theorem}[Uniform graph bound]
 \label{all-graph-bound}
-Let \(K=o(N)\), and let \(U\) have compact closure contained in \((0,\infty)^s\). Suppose \(n/a_N\in U\). There is \(C=C(s,U)\) such that
+Let \(K=o(N)\), and let \(U\) have compact closure contained in \((0,\infty)^s\). Suppose \(n/\leansymbol{model-edge-scale}{a_N}\in U\). There is \(C=C(s,U)\) such that
 \begin{equation}
-N^{-h}\lambda_K^{-p}C_{K,h}(n)
+N^{-h}\leansymbol{model-lambda}{\lambda_K}^{-p}\leansymbol{ribbon-defect-count}{C_{K,h}(n)}
 \leq C^h(h+1)^{-h/2+3s/2+2},
 \qquad 1\leq h\leq6p.
 \label{moderate-defect-bound}
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-457
+\leanequation{moderate-defect-bound}
+% END LEAN EQUATION LINKS
+
 Moreover,
 \begin{equation}
-\sup_{n/a_N\in U}\sum_{h>6p}N^{-h}\lambda_K^{-p}C_{K,h}(n)
+\sup_{n/\leansymbol{model-edge-scale}{a_N}\in U}\sum_{h>6p}N^{-h}\leansymbol{model-lambda}{\lambda_K}^{-p}\leansymbol{ribbon-defect-count}{C_{K,h}(n)}
 \longrightarrow0.
 \label{large-defect-tail}
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-460
+\leanequation{large-defect-tail}
+% END LEAN EQUATION LINKS
+
 Consequently, for an integer cut-off \(H\),
 \begin{equation}
 \lim_{H\to\infty}\limsup_{N\to\infty}
-\sup_{n/a_N\in U}\sum_{h\geq H}N^{-h}\lambda_K^{-p}C_{K,h}(n)=0.
+\sup_{n/\leansymbol{model-edge-scale}{a_N}\in U}\sum_{h\geq H}N^{-h}\leansymbol{model-lambda}{\lambda_K}^{-p}\leansymbol{ribbon-defect-count}{C_{K,h}(n)}=0.
 \label{all-graph-tail}
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-463
+\leanequation{all-graph-tail}
+% END LEAN EQUATION LINKS
+
 \end{theorem}
 % BEGIN LEAN REFERENCES all-graph-bound
 \leanref{GinibreProducts.ActualPositiveCounts.positiveDefectCounts}
@@ -1128,17 +1360,17 @@ Consequently, for an integer cut-off \(H\),
 
 \begin{proof}
 \noindent\textit{The range \(h\leq6p\).}
-In \eqref{grouped-defect-decomposition}, sum \eqref{one-diagram-bound} over the \(2^E\) sets \(J\). Then use \eqref{real-map-count} and sum over \(h+1\leq E\leq3h\). Since \(p\asymp_Ua_N\) and \(a_N\geq c_Uh\), \eqref{edge-scale-relation} gives
+In \eqref{grouped-defect-decomposition}, sum \eqref{one-diagram-bound} over the \(2^E\) sets \(J\). Then use \eqref{real-map-count} and sum over \(h+1\leq E\leq3h\). Since \(p\asymp_Ua_N\) and \(\leansymbol{model-edge-scale}{a_N}\geq c_Uh\), \eqref{edge-scale-relation} gives
 \[
-N^{-h}\lambda_K^{-p}C_{K,h}(n)
+N^{-h}\leansymbol{model-lambda}{\lambda_K}^{-p}\leansymbol{ribbon-defect-count}{C_{K,h}(n)}
 \leq C^hh^{s+2}
 \max_{0\leq k\leq3h}
-a_N^{-(3h-k)/2}h^h(k+1)^{-k/2+s/2}.
+\leansymbol{model-edge-scale}{a_N}^{-(3h-k)/2}h^h(k+1)^{-k/2+s/2}.
 \]
-Replace \(a_N\) by its lower bound \(c_Uh\). Set \(x=(k+1)/h\) and use \(x\log(1/x)\leq e^{-1}\). This gives \eqref{moderate-defect-bound}.
+Replace \(\leansymbol{model-edge-scale}{a_N}\) by its lower bound \(c_Uh\). Set \(x=(k+1)/h\) and use \(x\log(1/x)\leq e^{-1}\). This gives \eqref{moderate-defect-bound}.
 
 \smallskip\noindent\textit{The range \(h>6p\).}
-We bound this range directly by counting real Wick matchings. Label the \(p\) factors \(Q_N\) consecutively, face by face, as in Section~\ref{full-diagram-section}. Let \(\gamma\) send each factor to the next one on its face, cyclically. For each color, its polygon edges are indexed by
+We bound this range directly by counting real Wick matchings. Label the \(p\) factors \(\leansymbol{model-gram-matrix}{Q_N}\) consecutively, face by face, as in Section~\ref{full-diagram-section}. Let \(\gamma\) send each factor to the next one on its face, cyclically. For each color, its polygon edges are indexed by
 \[
  \mathcal H=\{1,\ldots,p\}\times\{+,-\}.
 \]
@@ -1148,31 +1380,35 @@ A perfect matching is a partition of \(\mathcal H\) into two-element sets. For \
 \qquad
 \eta_{K+1}(t,+)=(t,-).
 \]
-For two perfect matchings \(\eta,\eta'\), let \(d(\eta,\eta')\) be \(p\) minus the number of alternating cycles in their union. The two matching edges are kept separate, so a common pair gives a cycle of length two. The color-\(a\) index vertices are the alternating cycles of \(\eta_a\cup\eta_{a+1}\). Therefore
+For two perfect matchings \(\eta,\eta'\), let \(\leansymbol{limits-matching-distance}{d(\eta,\eta')}\) be \(p\) minus the number of alternating cycles in their union. The two matching edges are kept separate, so a common pair gives a cycle of length two. The color-\(a\) index vertices are the alternating cycles of \(\eta_a\cup\eta_{a+1}\). Therefore
 \begin{equation}
 \sum_{a=0}^K d(\eta_a,\eta_{a+1})
 =(K+1)p-|V(\Upsilon)|=p+h.
 \label{matching-defect-identity}
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-477
+\leanequation{matching-defect-identity}
+% END LEAN EQUATION LINKS
+
 
 For a fixed perfect matching \(\eta\), sum over all perfect matchings \(\pi\) of \(\mathcal H\) and define
 \[
-P_p(z)=\sum_{\pi}z^{d(\eta,\pi)}.
+\leansymbol{limits-matching-row-polynomial}{P_p(z)}=\sum_{\pi}z^{d(\eta,\pi)}.
 \]
 Relabeling \(\mathcal H\) shows that this polynomial does not depend on \(\eta\). It satisfies
 \[
-P_p(z)=\prod_{j=1}^{p-1}(1+2jz).
+\leansymbol{limits-matching-row-polynomial}{P_p(z)}=\prod_{j=1}^{p-1}(1+2jz).
 \]
 Indeed, add the last pair of \(\eta\). The two new points are either paired together or inserted into one of the \(p-1\) old pairs in one of two orders. The first choice leaves \(d\) unchanged, and each of the other \(2(p-1)\) choices increases it by one. Hence
 \[
-P_p(z)=(1+2(p-1)z)P_{p-1}(z),
+\leansymbol{limits-matching-row-polynomial}{P_p(z)}=(1+2(p-1)z)P_{p-1}(z),
 \qquad P_1(z)=1.
 \]
 
 Drop the prescribed value of \(\eta_{K+1}\) and the connectedness condition. Successive summation over the matchings gives
 \[
 \sum_{\eta_1,\ldots,\eta_{K+1}}
-z^{\sum_{a=0}^K d(\eta_a,\eta_{a+1})}=P_p(z)^{K+1}.
+z^{\sum_{a=0}^K d(\eta_a,\eta_{a+1})}=\leansymbol{limits-matching-row-polynomial}{P_p(z)}^{K+1}.
 \]
 For nonnegative \(a_j\),
 \[
@@ -1180,20 +1416,20 @@ For nonnegative \(a_j\),
 \]
 Together with \eqref{matching-defect-identity}, this gives
 \[
-C_{K,h}(n)
-\leq[z^{p+h}]P_p(z)^{K+1}
+\leansymbol{ribbon-defect-count}{C_{K,h}(n)}
+\leq[z^{p+h}]\leansymbol{limits-matching-row-polynomial}{P_p(z)}^{K+1}
 \leq\frac{((K+1)p(p-1))^{p+h}}{(p+h)!}.
 \]
-Since \(\lambda_K\geq2(K+1)\), Stirling's lower bound implies
+Since \(\leansymbol{model-lambda}{\lambda_K}\geq2(K+1)\), Stirling's lower bound implies
 \[
-N^{-h}\lambda_K^{-p}C_{K,h}(n)
+N^{-h}\leansymbol{model-lambda}{\lambda_K}^{-p}\leansymbol{ribbon-defect-count}{C_{K,h}(n)}
 \leq2^{-p}\left(\frac{K+1}N\right)^h
 \left(\frac{ep^2}{p+h}\right)^{p+h}.
 \]
 
 It remains to sum these bounds. Before applying Stirling's formula, write the upper bound as
 \[
-M_h=\rho_K^pN^{-h}
+\leansymbol{limits-factorial-majorant}{M_h}=\leansymbol{series-critical-radius}{\rho_K}^pN^{-h}
 \frac{((K+1)p(p-1))^{p+h}}{(p+h)!}.
 \]
 The relations \(p\asymp_Ua_N\) and \eqref{edge-scale-relation} give
@@ -1202,11 +1438,11 @@ M_{6p+1}\leq(C_Up^{-2})^p.
 \]
 Also,
 \[
-\frac{M_{h+1}}{M_h}
+\frac{M_{h+1}}{\leansymbol{limits-factorial-majorant}{M_h}}
 =\frac{(K+1)p(p-1)}{N(p+h+1)}
 =O_U(p^{-1/2}).
 \]
-Thus \(\sum_{h>6p}M_h\to0\), which proves \eqref{large-defect-tail}. The right-hand side of \eqref{moderate-defect-bound} is summable in \(h\). Combining the two ranges proves \eqref{all-graph-tail}.
+Thus \(\sum_{h>6p}\leansymbol{limits-factorial-majorant}{M_h}\to0\), which proves \eqref{large-defect-tail}. The right-hand side of \eqref{moderate-defect-bound} is summable in \(h\). Combining the two ranges proves \eqref{all-graph-tail}.
 \end{proof}
 
 \section{Completing the Wishart comparison}
@@ -1224,43 +1460,58 @@ Trees have \(h=-1\), and pruned cycles have \(h=0\). Since every polygon edge is
 \text{cycle}&2&2&0.
 \end{array}
 \]
-The cycle cases lie on the projective plane and the sphere, respectively. Since \(\mathsf B_K(0,0)=0\), the logarithm below is the formal power-series logarithm at constant term one. Define
+The cycle cases lie on the projective plane and the sphere, respectively. Since \(\leansymbol{local-block-matrix}{\mathsf B_K}(0,0)=0\), the logarithm below is the formal power-series logarithm at constant term one. Define
 \[
-\mathcal L_K(u,v) := \sum_{r\geq1}\frac{1}{r} \operatorname{Tr}\bigl((\mathsf D_K(u,v)\mathsf B_K(u,v))^r\bigr) = -\log\det\bigl(I-\mathsf D_K(u,v)\mathsf B_K(u,v)\bigr).
+\leansymbol{cycle-trace-log}{\mathcal L_K(u,v)} := \sum_{r\geq1}\frac{1}{r} \operatorname{Tr}\bigl((\leansymbol{local-lower-turn-matrix}{\mathsf D_K(u,v)}\leansymbol{local-block-matrix}{\mathsf B_K}(u,v))^r\bigr) = -\log\det\bigl(I-\leansymbol{local-lower-turn-matrix}{\mathsf D_K(u,v)}\leansymbol{local-block-matrix}{\mathsf B_K}(u,v)\bigr).
 \]
-Fix the number \(r\) of lower turns on the pruned cycle. We count with the original face marks retained and an additional marked cut at a corner of a lower turn. Starting there, read one circuit of the pruned cycle in the direction induced by the first face. The resulting sequence of \(r\) blocks has weight \(\operatorname{Tr}((\mathsf D_K\mathsf B_K)^r)\). Each lower-turn factor and each block interior occurs once, and the attached trees are already included.
+Fix the number \(r\) of lower turns on the pruned cycle. We count with the original face marks retained and an additional marked cut at a corner of a lower turn. Starting there, read one circuit of the pruned cycle in the direction induced by the first face. The resulting sequence of \(r\) blocks has weight \(\operatorname{Tr}((\leansymbol{local-lower-turn-matrix}{\mathsf D_K}\leansymbol{local-block-matrix}{\mathsf B_K})^r)\). Each lower-turn factor and each block interior occurs once, and the attached trees are already included.
 
 For a one-face cycle, the regular neighborhood is a M\"obius band. Each lower turn has two corners on the face boundary circuit, so a gluing with its original marked point admits exactly \(2r\) marked cuts. The face boundary circuit traverses the pruned cycle twice. After one circuit of the pruned cycle, the two sides are interchanged; conversely, closing a cut chain with this interchange reconstructs one marked one-face cycle. Set \(u=v=z\), since both sides belong to the same face. A coefficient of degree \(n\) has \(n\) color-\(K\) corners at which to place the original marked point. Thus the contribution with \(r\) blocks is \(n/(2r)\) times the corresponding coefficient of the trace above.
 
-For a two-face cycle, the regular neighborhood is an annulus. Mark the cut on face 1; there are exactly \(r\) choices. Its orientation fixes the direction in which the pruned cycle is read. The prescribed orientation of face 2 may agree or disagree with that direction, giving two distinct real Wick gluing classes. In either case the corner table gives the same cut-chain generating function \(\operatorname{Tr}((\mathsf D_K(u,v)\mathsf B_K(u,v))^r)\). There are \(n_1n_2\) choices of the two original marked points. Summing over \(r\) therefore gives
+For a two-face cycle, the regular neighborhood is an annulus. Mark the cut on face 1; there are exactly \(r\) choices. Its orientation fixes the direction in which the pruned cycle is read. The prescribed orientation of face 2 may agree or disagree with that direction, giving two distinct real Wick gluing classes. In either case the corner table gives the same cut-chain generating function \(\operatorname{Tr}((\leansymbol{local-lower-turn-matrix}{\mathsf D_K(u,v)}\leansymbol{local-block-matrix}{\mathsf B_K}(u,v))^r)\). There are \(n_1n_2\) choices of the two original marked points. Summing over \(r\) therefore gives
 \begin{align}
- C_{K,0}(n)
- &=\frac n2[z^n]\mathcal L_K(z,z),
+ \leansymbol{one-face-cycle-count}{C_{K,0}(n)}
+ &=\frac n2[z^n]\leansymbol{cycle-trace-log-diagonal}{\mathcal L_K(z,z)},
  \label{one-face-cycle-series}\\
- C_{K,0}(n_1,n_2)
- &=2n_1n_2[u^{n_1}v^{n_2}]\mathcal L_K(u,v).
+ \leansymbol{two-face-cycle-count}{C_{K,0}(n_1,n_2)}
+ &=2n_1n_2[u^{n_1}v^{n_2}]\leansymbol{cycle-trace-log}{\mathcal L_K(u,v)}.
  \label{two-face-cycle-series}
 \end{align}
+% BEGIN LEAN EQUATION LINKS paper-math-521
+\leanequation{one-face-cycle-series}
+\leanequation{two-face-cycle-series}
+% END LEAN EQUATION LINKS
+
 The cuts are marked corners on the boundary circuits of the pruned cycle; the original face marks may lie at any color-\(K\) corners after the trees are restored. Every automorphism preserving a face orientation and its marked corner is trivial. Each gluing with its original face marks therefore has exactly the stated number of cuts, even when its block sequence without a specified starting point is periodic. No freeness assumption on cyclic block sequences is needed.
 
 \begin{proposition}[One face]
 \label{one-face}
 For \(n\geq1\),
 \begin{align}
-C_{K,-1}(n) &= \frac{1}{Kn+1}\binom{(K+1)n}{n},
+\leansymbol{one-face-tree-count}{C_{K,-1}(n)} &= \frac{1}{Kn+1}\binom{(K+1)n}{n},
 \label{one-face-tree-exact}
 \\
-C_{K,0}(n) &= \frac{K(K+1)}{2} [t^{n-2}] \frac{(1+t)^{(K+1)n-1}}{1-Kt}.
+\leansymbol{one-face-cycle-count}{C_{K,0}(n)} &= \frac{K(K+1)}{2} [t^{n-2}] \frac{(1+t)^{(K+1)n-1}}{1-Kt}.
 \label{one-face-cycle-exact}
 \end{align}
-The coefficient in \eqref{one-face-cycle-exact} is zero when \(n=1\). If \(K=K_N=o(N)\), then, locally uniformly for \(x=n/a_N\in(0,\infty)\),
+% BEGIN LEAN EQUATION LINKS paper-math-527
+\leanequation{one-face-tree-exact}
+\leanequation{one-face-cycle-exact}
+% END LEAN EQUATION LINKS
+
+The coefficient in \eqref{one-face-cycle-exact} is zero when \(n=1\). If \(K=K_N=o(N)\), then, locally uniformly for \(x=n/\leansymbol{model-edge-scale}{a_N}\in(0,\infty)\),
 \begin{align}
-N\lambda_K^{-n}C_{K,-1}(n) &= \frac{1}{2\sqrt\pi\,x^{3/2}}+o(1),
+N\leansymbol{model-lambda}{\lambda_K}^{-n}\leansymbol{one-face-tree-count}{C_{K,-1}(n)} &= \frac{1}{2\sqrt\pi\,x^{3/2}}+o(1),
 \label{one-face-tree-limit}
 \\
-\lambda_K^{-n}C_{K,0}(n) &= \frac14+o(1).
+\leansymbol{model-lambda}{\lambda_K}^{-n}\leansymbol{one-face-cycle-count}{C_{K,0}(n)} &= \frac14+o(1).
 \label{one-face-cycle-limit}
 \end{align}
+% BEGIN LEAN EQUATION LINKS paper-math-531
+\leanequation{one-face-tree-limit}
+\leanequation{one-face-cycle-limit}
+% END LEAN EQUATION LINKS
+
 \end{proposition}
 % BEGIN LEAN REFERENCES one-face
 \leanref{GinibreProducts.fussCatalanCoefficient_closed}
@@ -1277,38 +1528,38 @@ N\lambda_K^{-n}C_{K,-1}(n) &= \frac{1}{2\sqrt\pi\,x^{3/2}}+o(1),
 For a tree, cut its contour at the marked color-\(K\) corner, in the face orientation. This gives a nontrivial rooted plane tree whose contour contains \(n\) periods; conversely, such a tree recovers the labeled polygon. By the invariance under changing the starting color position in Section~\ref{tree-pruning-preimages},
 
 \[
-C_{K,-1}(n)=[z^n]F_K(z),
+\leansymbol{one-face-tree-count}{C_{K,-1}(n)}=[z^n]\leansymbol{trees-fuss-series}{F_K(z)},
 \]
 which is \eqref{one-face-tree-exact}.
 
 We next compute the cycle term. Let
 \[
-X=F_K(z)-1, \qquad X=z(1+X)^{K+1}.
+X=\leansymbol{trees-fuss-series}{F_K(z)}-1, \qquad X=z(1+X)^{K+1}.
 \]
 Taking \(u=v=z\) in \eqref{matrix-determinant} gives
 \[
-\det\bigl(I-\mathsf D_K(z,z)\mathsf B_K(z,z)\bigr) = F_K(z)^K\bigl((K+1)-KF_K(z)\bigr) = (1+X)^K(1-KX).
+\det\bigl(I-\leansymbol{local-lower-turn-matrix}{\mathsf D_K}(z,z)\leansymbol{local-block-matrix}{\mathsf B_K}(z,z)\bigr) = \leansymbol{trees-fuss-series}{F_K(z)}^K\bigl((K+1)-KF_K(z)\bigr) = (1+X)^K(1-KX).
 \]
 Consequently,
 \[
-\mathcal L_K(z,z) = -K\log(1+X)-\log(1-KX).
+\leansymbol{cycle-trace-log-diagonal}{\mathcal L_K(z,z)} = -K\log(1+X)-\log(1-KX).
 \]
 Lagrange inversion and \eqref{one-face-cycle-series} give
 \begin{align*}
-C_{K,0}(n) &= \frac K2[t^{n-1}] \left( \frac{(1+t)^{(K+1)n}}{1-Kt} -(1+t)^{(K+1)n-1} \right)\\
+\leansymbol{one-face-cycle-count}{C_{K,0}(n)} &= \frac K2[t^{n-1}] \left( \frac{(1+t)^{(K+1)n}}{1-Kt} -(1+t)^{(K+1)n-1} \right)\\
 &= \frac{K(K+1)}{2}[t^{n-2}] \frac{(1+t)^{(K+1)n-1}}{1-Kt},
 \end{align*}
 which proves \eqref{one-face-cycle-exact}.
 
 Uniform Stirling bounds give
 \[
-\frac{1}{Kn+1}\binom{(K+1)n}{n} = \lambda_K^n \frac{\sqrt{K+1}}{\sqrt{2\pi}\,K^{3/2}} n^{-3/2}\bigl(1+O(n^{-1})\bigr).
+\frac{1}{Kn+1}\binom{(K+1)n}{n} = \leansymbol{model-lambda}{\lambda_K}^n \frac{\sqrt{K+1}}{\sqrt{2\pi}\,K^{3/2}} n^{-3/2}\bigl(1+O(n^{-1})\bigr).
 \]
-Together with the definition of \(\alpha_K\), this proves \eqref{one-face-tree-limit}.
+Together with the definition of \(\leansymbol{model-alpha}{\alpha_K}\), this proves \eqref{one-face-tree-limit}.
 
-For the second limit, let \(Y_{K,n}\) have the binomial distribution with \((K+1)n-1\) trials and success probability \(\frac{1}{K+1}\). Expanding the last factor in \eqref{one-face-cycle-exact} gives the exact identity
+For the second limit, let \(\leansymbol{one-face-cycle-binomial-law}{Y_{K,n}}\) have the binomial distribution with \((K+1)n-1\) trials and success probability \(\frac{1}{K+1}\). Expanding the last factor in \eqref{one-face-cycle-exact} gives the exact identity
 \[
-\lambda_K^{-n}C_{K,0}(n) = \frac12\mathbb P\{Y_{K,n}\leq n-2\}.
+\leansymbol{model-lambda}{\lambda_K}^{-n}\leansymbol{one-face-cycle-count}{C_{K,0}(n)} = \frac12\mathbb P\{\leansymbol{one-face-cycle-binomial-law}{Y_{K,n}}\leq n-2\}.
 \]
 The mean is \(n-(K+1)^{-1}\), and the variance is
 \[
@@ -1316,7 +1567,7 @@ The mean is \(n-(K+1)^{-1}\), and the variance is
 \]
 uniformly for \(K\geq1\). The uniform Berry--Esseen bound therefore gives
 \[
-\mathbb P\{Y_{K,n}\leq n-2\} = \frac12+O(n^{-1/2}).
+\mathbb P\{\leansymbol{one-face-cycle-binomial-law}{Y_{K,n}}\leq n-2\} = \frac12+O(n^{-1/2}).
 \]
 This proves \eqref{one-face-cycle-limit}.
 \end{proof}
@@ -1325,15 +1576,23 @@ This proves \eqref{one-face-cycle-limit}.
 \label{two-faces}
 For \(n_1,n_2\geq1\),
 \begin{align}
-C_{K,0}(n_1,n_2) &= 2\sum_{\ell=1}^{\min\{n_1,Kn_2\}} \ell \binom{(K+1)n_1}{n_1-\ell} \binom{(K+1)n_2}{n_2+\ell} \notag\\
+\leansymbol{two-face-cycle-count}{C_{K,0}(n_1,n_2)} &= 2\sum_{\ell=1}^{\min\{n_1,Kn_2\}} \ell \binom{(K+1)n_1}{n_1-\ell} \binom{(K+1)n_2}{n_2+\ell} \notag\\
 &= \frac{2Kn_1n_2}{(K+1)(n_1+n_2)} \binom{(K+1)n_1}{n_1} \binom{(K+1)n_2}{n_2}.
 \label{two-faces-exact}
 \end{align}
+% BEGIN LEAN EQUATION LINKS paper-math-569
+\leanequation{two-faces-exact}
+% END LEAN EQUATION LINKS
+
 Uniformly for \(K\geq1\), as \(n_1,n_2\to\infty\) with \(n_1/n_2\) in a compact subset of \((0,\infty)\),
 \begin{equation}
-\lambda_K^{-n_1-n_2}C_{K,0}(n_1,n_2) = \frac{\sqrt{n_1n_2}}{\pi(n_1+n_2)} \left(1+O(n_1^{-1}+n_2^{-1})\right).
+\leansymbol{model-lambda}{\lambda_K}^{-n_1-n_2}\leansymbol{two-face-cycle-count}{C_{K,0}(n_1,n_2)} = \frac{\sqrt{n_1n_2}}{\pi(n_1+n_2)} \left(1+O(n_1^{-1}+n_2^{-1})\right).
 \label{two-faces-asymptotic}
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-573
+\leanequation{two-faces-asymptotic}
+% END LEAN EQUATION LINKS
+
 \end{proposition}
 % BEGIN LEAN REFERENCES two-faces
 \leanref{GinibreProducts.twoFaceCycleTerm_uniform_on_window}
@@ -1346,11 +1605,11 @@ Uniformly for \(K\geq1\), as \(n_1,n_2\to\infty\) with \(n_1/n_2\) in a compact 
 \begin{proof}
 By \eqref{matrix-determinant},
 \[
-\mathcal L_K(u,v) = \log\frac{F_K(u)-F_K(v)}{u-v} -(K+1)\log F_K(u)-(K+1)\log F_K(v).
+\leansymbol{cycle-trace-log}{\mathcal L_K(u,v)} = \log\frac{\leansymbol{series-fuss-in-u}{F_K(u)}-\leansymbol{series-fuss-in-v}{F_K(v)}}{u-v} -(K+1)\log \leansymbol{series-fuss-in-u}{F_K(u)}-(K+1)\log \leansymbol{series-fuss-in-v}{F_K(v)}.
 \]
 The last two terms have no mixed coefficient. Put
 \[
-X=F_K(u)-1, \qquad Y=F_K(v)-1.
+X=\leansymbol{series-fuss-in-u}{F_K(u)}-1, \qquad Y=\leansymbol{series-fuss-in-v}{F_K(v)}-1.
 \]
 Expanding first in \(u\), with Laurent-series coefficients in \(v\), and using Lagrange inversion gives
 \begin{align*}
@@ -1359,24 +1618,24 @@ Expanding first in \(u\), with Laurent-series coefficients in \(v\), and using L
 \end{align*}
 Since
 \[
-[u^{n_1}v^{n_2}] \log\frac{F_K(u)-F_K(v)}{u-v} = -\sum_{\ell\geq1}\frac1\ell [u^{n_1}]X^\ell[v^{n_2}]Y^{-\ell},
+[u^{n_1}v^{n_2}] \log\frac{\leansymbol{series-fuss-in-u}{F_K(u)}-\leansymbol{series-fuss-in-v}{F_K(v)}}{u-v} = -\sum_{\ell\geq1}\frac1\ell [u^{n_1}]X^\ell[v^{n_2}]Y^{-\ell},
 \]
-formula \eqref{two-face-cycle-series} gives the first line of \eqref{two-faces-exact}. To evaluate the finite sum, write \(A_\ell=\binom{(K+1)n_1}{n_1-\ell}\binom{(K+1)n_2}{n_2+\ell}\). The ratio of consecutive binomial coefficients gives
+formula \eqref{two-face-cycle-series} gives the first line of \eqref{two-faces-exact}. To evaluate the finite sum, write \(\leansymbol{two-face-binomial-product}{A_\ell}=\binom{(K+1)n_1}{n_1-\ell}\binom{(K+1)n_2}{n_2+\ell}\). The ratio of consecutive binomial coefficients gives
 \[
  (Kn_1+\ell+1)(n_2+\ell+1)A_{\ell+1}
- =(n_1-\ell)(Kn_2-\ell)A_\ell.
+ =(n_1-\ell)(Kn_2-\ell)\leansymbol{two-face-binomial-product}{A_\ell}.
 \]
-Subtracting this from \((Kn_1+\ell)(n_2+\ell)A_\ell\) yields
+Subtracting this from \((Kn_1+\ell)(n_2+\ell)\leansymbol{two-face-binomial-product}{A_\ell}\) yields
 \begin{align*}
- (K+1)(n_1+n_2)\ell A_\ell
- &=(Kn_1+\ell)(n_2+\ell)A_\ell\\
+ (K+1)(n_1+n_2)\ell \leansymbol{two-face-binomial-product}{A_\ell}
+ &=(Kn_1+\ell)(n_2+\ell)\leansymbol{two-face-binomial-product}{A_\ell}\\
  &\quad-(Kn_1+\ell+1)(n_2+\ell+1)A_{\ell+1}.
 \end{align*}
 Sum over \(\ell\geq0\). The last boundary term vanishes outside the binomial support, and the first is \(Kn_1n_2A_0\). This gives the second line of \eqref{two-faces-exact}.
 
 Finally, uniformly for \(K\geq1\),
 \[
-\binom{(K+1)n}{n} = \lambda_K^n \sqrt{\frac{K+1}{2\pi Kn}} \bigl(1+O(n^{-1})\bigr).
+\binom{(K+1)n}{n} = \leansymbol{model-lambda}{\lambda_K}^n \sqrt{\frac{K+1}{2\pi Kn}} \bigl(1+O(n^{-1})\bigr).
 \]
 Substitution in \eqref{two-faces-exact} proves \eqref{two-faces-asymptotic}.
 \end{proof}
@@ -1384,27 +1643,31 @@ Substitution in \eqref{two-faces-exact} proves \eqref{two-faces-asymptotic}.
 \subsection{Proof of the Wishart comparison}
 \label{wishart-comparison-subsection}
 
-When \(K=1\), \(Q_N\) has the same law as \(W_N\), and \(\lambda_1=4\). The word \((t,1,+),(t,1,-)\), its Wick pairings, marked points and strip identifications are precisely those of real Wishart. All preceding formulas therefore apply with the same counting convention.
+When \(K=1\), \(\leansymbol{model-gram-matrix}{Q_N}\) has the same law as \(\leansymbol{model-wishart-matrix}{W_N}\), and \(\leansymbol{model-lambda}{\lambda_1}=4\). The word \((t,1,+),(t,1,-)\), its Wick pairings, marked points and strip identifications are precisely those of real Wishart. All preceding formulas therefore apply with the same counting convention.
 
 \begin{proof}[Proof of Theorem~\ref{main-theorem}]
-Fix \(s\) and \(0<\varepsilon<M<\infty\). Define the vectors \(x=(x_j)_{j=1}^s\), \(\widehat n=(\widehat n_j)_{j=1}^s\), and \(\widehat x=(\widehat x_j)_{j=1}^s\) coordinatewise by
+Fix \(s\) and \(0<\varepsilon<M<\infty\). Define the vectors \(x=(x_j)_{j=1}^s\), \(\leansymbol{matched-power-vector}{\widehat n}=(\leansymbol{matched-power-vector}{\widehat n}_j)_{j=1}^s\), and \(\leansymbol{matched-normalized-power-vector}{\widehat x}=(\leansymbol{matched-normalized-power-vector}{\widehat x}_j)_{j=1}^s\) coordinatewise by
 \[
  x_j=\frac{n_j}{\alpha_KN^{2/3}},\qquad
- \widehat n_j=\lfloor c_Kn_j\rfloor,\qquad
- \widehat x_j=\frac{\widehat n_j}{\alpha_1N^{2/3}}.
+ \leansymbol{matched-power-vector}{\widehat n}_j=\lfloor c_Kn_j\rfloor,\qquad
+ \leansymbol{matched-normalized-power-vector}{\widehat x}_j=\frac{\leansymbol{matched-power-vector}{\widehat n}_j}{\alpha_1N^{2/3}}.
 \]
-By \eqref{same-edge-coordinate}, \(\widehat x=x+O(N^{-2/3})\), uniformly on \([\varepsilon,M]^s\). For all large \(N\), both vectors lie in one fixed compact subset of \((0,\infty)^s\).
+By \eqref{same-edge-coordinate}, \(\leansymbol{matched-normalized-power-vector}{\widehat x}=x+O(N^{-2/3})\), uniformly on \([\varepsilon,M]^s\). For all large \(N\), both vectors lie in one fixed compact subset of \((0,\infty)^s\).
 
-For each fixed \(h>0\), equation \eqref{fixed-genus-limit-equation} expresses the two connected contributions as the same finite sum of graph integrals, evaluated at \(x\) and \(\widehat x\). Their continuity from Lemma~\ref{moving-fiber-riemann} gives a difference of \(o(1)\), uniformly. The exceptional limits \eqref{one-face-tree-limit}, \eqref{one-face-cycle-limit} and \eqref{two-faces-asymptotic} are also continuous and independent of \(K\), giving the same comparison for \(h=-1,0\).
+For each fixed \(h>0\), equation \eqref{fixed-genus-limit-equation} expresses the two connected contributions as the same finite sum of graph integrals, evaluated at \(x\) and \(\leansymbol{matched-normalized-power-vector}{\widehat x}\). Their continuity from Lemma~\ref{moving-fiber-riemann} gives a difference of \(o(1)\), uniformly. The exceptional limits \eqref{one-face-tree-limit}, \eqref{one-face-cycle-limit} and \eqref{two-faces-asymptotic} are also continuous and independent of \(K\), giving the same comparison for \(h=-1,0\).
 
 Sum first over \(h<H\), with fixed \(H\geq1\). This finite sum of differences tends to zero as \(N\to\infty\). The uniform tail bound \eqref{all-graph-tail} applies to both \(K=K_N\) and \(K=1\); taking \(H\to\infty\) therefore gives
 \begin{equation}
- \kappa\bigl(T_{N,K}(n_1),\ldots,T_{N,K}(n_s)\bigr)
- -\kappa\bigl(T_{N,1}(\widehat n_1),\ldots,
-                         T_{N,1}(\widehat n_s)\bigr)
+ \leansymbol{ribbon-joint-cumulant}{\kappa}\bigl(\leansymbol{model-normalized-trace}{T_{N,K}}(n_1),\ldots,\leansymbol{model-normalized-trace}{T_{N,K}}(n_s)\bigr)
+ -\leansymbol{ribbon-joint-cumulant}{\kappa}\bigl(\leansymbol{model-normalized-trace}{T_{N,1}}(\leansymbol{matched-power-vector}{\widehat n}_1),\ldots,
+                         \leansymbol{model-normalized-trace}{T_{N,1}}(\leansymbol{matched-power-vector}{\widehat n}_s)\bigr)
  \longrightarrow0
  \label{cumulant-comparison}
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-610
+\leanequation{cumulant-comparison}
+% END LEAN EQUATION LINKS
+
 uniformly on the stated range. The finite-part and tail bounds also show that these cumulants are uniformly bounded.
 
 Finally apply the moment--cumulant identity \eqref{cumulant-convention}. By \eqref{cumulant-comparison} for each block and uniform boundedness, corresponding products of cumulants differ by \(o(1)\). The finite partition sum gives \eqref{main-limit}.

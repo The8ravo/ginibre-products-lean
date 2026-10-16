@@ -6,7 +6,9 @@ the academic layout of the Axiom prime-gaps paper site, with an original
 Ginibre identity and the complete manuscript rather than a summary.
 
 The site includes the PDF, annotated manuscript source, cross-references,
-79 exact Lean references covering all 19 numbered statements, a searchable source explorer, actual module imports,
+79 exact Lean references covering all 19 numbered statements, 462 clickable
+symbol occurrences, a searchable key with 123 notation entries, 71 equation
+correspondences, a searchable source explorer, actual module imports,
 and a verification record tied to the exact published Lean sources.
 The two main proofs are `GinibreProducts.mainTheorem` and
 `GinibreProducts.mainSupremum`.
@@ -36,7 +38,10 @@ python scripts/test_generate_paper.py
 python scripts/validate_math.py
 python scripts/test_proof_data.py
 python scripts/audit_statement_coverage.py
+python scripts/audit_navigation_coverage.py
+python scripts/test_navigation_links.py
 node frontend-tests/test-render.cjs
+node frontend-tests/test-navigation.cjs
 ```
 
 The content generator preserves the original numbering and reports unknown
@@ -48,7 +53,20 @@ The TeX annotations preserve every original mathematical line. Their source
 audit checks exact declaration names, signatures, current lines and file hashes.
 The website distinguishes definitions, specifications, direct proofs and
 composed results. `qa/annotation-preservation.json`, `qa/statement-coverage.json`
-and `qa/pdf-qa.json` record the content, source and 27-page PDF checks.
+and `qa/pdf-qa.json` record the content, source and artifact-specific PDF checks.
+`qa/navigation-preservation.json` and `qa/navigation-coverage.json` bind the
+symbol/equation links to the current TeX and exact Lean source signatures.
+The editor's current-source compilation is recorded separately; the PDF
+receipt identifies the exact PDF and source snapshot that it checked.
+
+Click an underlined symbol to read its formal correspondence and open the
+exact Lean definition. Each mapped display has a compact **Lean** control;
+the note distinguishes definitions, identities, and composed results. The
+**Notation key** searches both symbols and equations. PDF/TeX annotations
+use stable `#symbol-ID`, `#equation-LABEL`, and `#lean/decl/QUALIFIED_NAME`
+routes into this same private reader. Generic variables are not all assigned
+an unrelated definition, and an unsupported quantitative rate is not
+presented as proved by a qualitative limit.
 
 `build_proof_data.py` derives the actual local import closure and copies its
 source files with SHA-256 hashes and declaration line numbers. A verified

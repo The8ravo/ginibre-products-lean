@@ -17,6 +17,7 @@ sys.dont_write_bytecode = True
 from generate_paper import DEFAULT_LEAN, DEFAULT_TEX, PaperParser, SCRIPT_DIR, SITE_DIR, discover_default_inputs, lean_declarations, strip_comments
 from annotate_manuscript import remove_annotations
 from validate_math import resolve_node
+from navigation_links import unwrap_symbols
 
 TEST_SOURCE = None
 TEST_LEAN_ROOT = DEFAULT_LEAN
@@ -302,7 +303,7 @@ class ActualManuscriptTests(unittest.TestCase):
         original = PaperParser(recovered.decode("utf-8"))
         original.parse()
         self.assertEqual([n["tex"] for n in original.nodes if n["kind"] in {"equation", "display"}],
-                         [n["tex"] for n in self.parser.nodes if n["kind"] in {"equation", "display"}])
+                         [unwrap_symbols(n["tex"]) for n in self.parser.nodes if n["kind"] in {"equation", "display"}])
 
 
 class LeanSourceIndexTests(unittest.TestCase):
