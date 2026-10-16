@@ -100,6 +100,7 @@ theorem natCard_planEdgeForests (hs : 0 < s) (D : EdgeSubdivisionColors.Plan P K
     natCard_actualSideForests K (planSideCorners D (e, true)) (fun _ => 0)
       (planSideCorners_admissible hs D (e, true))]
 
+omit [NeZero K] in
 /-- The owner series is the natural-count series of the actual side list. -/
 theorem planSideCorners_owner_product (hs : 0 < s) (D : EdgeSubdivisionColors.Plan P K)
     (p : (P).Pair × Bool) :

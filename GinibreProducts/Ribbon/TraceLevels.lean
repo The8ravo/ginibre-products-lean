@@ -30,7 +30,7 @@ theorem traceFlagLevelNat_le {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
     traceFlagLevelNat K n M f ≤ K := by
   have hc := (slotColor K n f.1).isLt
   cases he : (traceSignedPairing K n M).rawEndpoint f <;>
-    simp [traceFlagLevelNat, he] <;> omega
+    simp [traceFlagLevelNat, he]
 
 /-- The actual level takes values from `0` through `K`. -/
 def traceFlagLevel {s : ℕ} (K : ℕ) (n : Fin s → ℕ)

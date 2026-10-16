@@ -19,6 +19,7 @@ attribute [local instance] Classical.propDecidable
 variable {Face Edge : Type*} [Fintype Face] [DecidableEq Face]
   [Fintype Edge] [DecidableEq Edge]
 
+omit [DecidableEq Edge] in
 /-- The real boundary cutoff is exactly its integer floor, including equality
 at the cutoff and zero side counts. -/
 theorem normalizedGraphBoundarySideSum_eq_floor (d : Face → ℕ)
@@ -42,6 +43,7 @@ theorem normalizedGraphBoundarySideSum_eq_floor (d : Face → ℕ)
       fun h => hm (hcut.mpr h)
     simp only [if_neg hm, if_neg hm']
 
+omit [DecidableEq Edge] in
 /-- Fixing the small side removes one quarter from the total face exponent.
 The identity uses all `d f + 1` side occurrences, including marked sides. -/
 theorem boundary_face_exponent (d : Face → ℕ)
@@ -60,6 +62,8 @@ theorem boundary_face_exponent (d : Face → ℕ)
     Finset.sum_erase_add _ _ (Finset.mem_univ f)
   rw [← Finset.sum_div]
   linarith
+
+omit [DecidableEq Edge] in
 
 /-- Uniform upper perimeter bounds control each face term after the exact
 edge normalization.  No lower bound on an individual side is used. -/
@@ -117,7 +121,7 @@ theorem normalized_boundary_face_term_le (d : Face → ℕ)
 /-- The actual normalized singular graph boundary has a uniform fourth-root
 bound on a compact positive perimeter range. -/
 theorem normalizedGraphBoundarySideSum_compact_bound (d : Face → ℕ)
-    (S : SideIncidence (Edge := Edge) d) (ε M : ℝ) (hε : 0 < ε) (hM : 0 < M) :
+    (S : SideIncidence (Edge := Edge) d) (ε M : ℝ) (_hε : 0 < ε) (hM : 0 < M) :
     ∃ C : ℝ, 0 < C ∧ ∀ (a η : ℝ) (n : Face → ℕ),
       1 ≤ a → 0 ≤ η → η ≤ ε / 4 →
       (∀ f, ε ≤ (n f : ℝ) / a ∧ (n f : ℝ) / a ≤ M) →

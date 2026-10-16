@@ -110,6 +110,7 @@ noncomputable instance fintypeTotalGrade (T : α → ℕ → Type v)
 /-- The series defined from the actual finite carrier in each grade. -/
 def gradeSeries (T : α → ℕ → Type v) (a : α) : PowerSeries ℕ :=
   PowerSeries.mk fun n => Nat.card (T a n)
+omit [Fintype α] in
 
 @[simp] theorem coeff_gradeSeries (T : α → ℕ → Type v) (a : α) (n : ℕ) :
     PowerSeries.coeff n (gradeSeries T a) = Nat.card (T a n) := by

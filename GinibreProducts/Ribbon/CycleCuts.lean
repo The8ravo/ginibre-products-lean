@@ -275,8 +275,8 @@ def oneFaceLowerCutsEquiv (e : M.Face ≃ PUnit) (level : M.Vertex → ℕ) (r :
     M.LowerCornerCutsOnFace level r ≃ M.LowerCornerCuts level where
   toFun q := ⟨q.val, q.property.1⟩
   invFun q := ⟨q.val, q.property, e.injective (Subsingleton.elim _ _)⟩
-  left_inv q := Subtype.ext rfl
-  right_inv q := Subtype.ext rfl
+  left_inv _q := Subtype.ext rfl
+  right_inv _q := Subtype.ext rfl
 
 /-- On either of two faces each actual lower vertex supplies one cut. -/
 def twoFaceLowerCutsEquiv

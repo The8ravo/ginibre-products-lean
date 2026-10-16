@@ -569,7 +569,7 @@ theorem exists_suppression_to_minDegree_three (G : FiniteMultigraph)
     exact ⟨H, .step D hred, hconnH, hminH⟩
 termination_by Fintype.card G.Vertex
 decreasing_by
-  have hvcard := D.graph_card_vertex_add_one
+  have _hvcard := D.graph_card_vertex_add_one
   omega
 
 /-- Prune the actual incidences and then apply finitely many actual splices.

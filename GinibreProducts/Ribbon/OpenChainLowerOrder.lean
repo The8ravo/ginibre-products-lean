@@ -65,10 +65,12 @@ variable [NeZero L] (W : RankedWord K r L)
 def lowerPosition : Fin r ↪o Fin L :=
   (lowerPositions W.colors).orderEmbOfFin W.lower_card
 
+omit [NeZero L] in
 theorem lowerPosition_mem (t : Fin r) :
     W.lowerPosition t ∈ lowerPositions W.colors :=
   Finset.orderEmbOfFin_mem _ _ t
 
+omit [NeZero L] in
 theorem lowerPosition_isLower (t : Fin r) :
     IsLower W.colors (W.lowerPosition t).val :=
   (mem_lowerPositions _ _).mp (W.lowerPosition_mem t)
@@ -80,9 +82,11 @@ def endpoint (q : Fin (r + 2)) : ℕ :=
       (W.lowerPosition ⟨q.val - 1, by omega⟩).val
     else L
 
+omit [NeZero L] in
 @[simp] theorem endpoint_zero : W.endpoint 0 = 0 := by
   simp [endpoint]
 
+omit [NeZero L] in
 @[simp] theorem endpoint_internal (t : Fin r) :
     W.endpoint t.succ.castSucc = (W.lowerPosition t).val := by
   have hz : t.succ.castSucc.val ≠ 0 := by simp
@@ -98,6 +102,7 @@ def endpoint (q : Fin (r + 2)) : ℕ :=
     omega
   exact congrArg (fun u : Fin r => (W.lowerPosition u).val) he
 
+omit [NeZero L] in
 @[simp] theorem endpoint_last : W.endpoint (Fin.last (r + 1)) = L := by
   unfold endpoint
   rw [dif_neg (by simp), dif_neg (by simp)]
@@ -259,7 +264,7 @@ theorem gap_eq_canonicalLength (t : Fin (r + 1)) :
   have h := length_identity_of_peak_color (W.segment_unitSteps t)
     (W.segment_valleyFree t) (W.hasPeakColor t)
   dsimp [segmentColor] at h
-  simp only [Nat.add_zero, W.partition.start_add_gap t] at h
+  simp only [W.partition.start_add_gap t] at h
   change W.partition.gap t = 2 * W.peakNat t -
     W.colors.extend (W.partition.start t) - W.colors.extend (W.partition.stop t)
   omega

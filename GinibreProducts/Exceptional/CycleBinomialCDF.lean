@@ -154,7 +154,7 @@ private theorem cycleBinomialMassRat_cast (K n j : ℕ) :
   have hb : (K : ℝ) + 1 ≠ 0 := by positivity
   have hcomplement : (1 : ℝ) - 1 / ((K : ℝ) + 1) =
       (K : ℝ) / ((K : ℝ) + 1) := by
-    field_simp [hb] <;> ring
+    field_simp [hb] ; ring
   simp only [one_div] at hcomplement
   simp [cycleBinomialMassRat, cycleBinomialMass, cycleSuccessProb_coe,
     hcomplement, Nat.cast_add, Nat.cast_one]

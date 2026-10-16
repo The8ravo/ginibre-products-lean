@@ -51,6 +51,7 @@ def rootedPacketsEquivWordPackets (τ : Bool) (n : Fin (faceCount τ) → ℕ) :
   left_inv P := by rcases P with ⟨⟨N, W, ⟨P, hlow, hpow⟩⟩, hcard⟩; rfl
   right_inv T := by rcases T with ⟨⟨N, ⟨W, hlow, hcard⟩⟩, ⟨P, hpow⟩⟩; rfl
 
+omit [NeZero K] in
 theorem decodedWord_eq_heightWord (B : RootedBlockData K r) (hr : 0 < r) :
     ((wordsEquivData K r hr).symm B).2.val = RootedBlockData.heightWord B hr := by
   change ((wordAtEquivBlockList K r (RootedBlockData.totalLength B) hr).symm
@@ -77,6 +78,7 @@ def coordinateEquiv (B : RootedBlockData K r) (hr : 0 < r) :
       CycleColoredContours.Coordinate (RootedBlockData.totalLength B) :=
   Equiv.prodCongr (RootedBlockData.occurrenceEquiv B hr) (Equiv.refl Bool)
 
+omit [NeZero K] in
 theorem coordinate_corner (B : RootedBlockData K r) (hr : 0 < r)
     (a : CornerOccurrence B × Bool) :
     (RootedBlockData.heightWord B hr).corner (coordinateEquiv B hr a).1 =

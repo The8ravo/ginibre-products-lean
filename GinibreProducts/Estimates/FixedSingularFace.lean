@@ -94,7 +94,6 @@ theorem singularFaceConvolution_fixed_bound (singular : ℕ)
         ((n : ℝ) + 1) * (((n : ℝ) + 1) ^ (c - 1)) := by
       rw [Real.rpow_sub_one hbase.ne' c]
       field_simp [hbase.ne']
-      <;> ring
     have hmarked := nat_mul_mixedFaceConvolution_le singular 0 n
     simp only [mixedFaceConvolution_zero_regular, Nat.add_zero] at hmarked
     have hface := faceGrowthTarget_le_fixed_power singular n

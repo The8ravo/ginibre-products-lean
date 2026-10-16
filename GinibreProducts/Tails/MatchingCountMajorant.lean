@@ -70,7 +70,7 @@ theorem fixedTerminalMatchingChainCount_one_eq_zero
                 simpa only [Nat.cast_one] using hbound
         _ = 0 := by
           have hn : 1 + h ≠ 0 := by omega
-          simp [hn]
+          simp []
     · exact Nat.cast_nonneg _
   exact_mod_cast hzero
 

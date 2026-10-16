@@ -218,7 +218,6 @@ theorem face_convolution_arithmetic_bound (sides n : ℕ) (hs : 0 < sides) :
       _ = b ^ c := by
         rw [Real.rpow_sub_one hb.ne' c]
         field_simp [hb.ne']
-        <;> ring
   have hface : b ^ c ≤ a ^ c * T ^ c := by
     calc
       b ^ c ≤ (a * T) ^ c := Real.rpow_le_rpow hb.le hb_le hc0

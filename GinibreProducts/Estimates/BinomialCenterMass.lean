@@ -39,7 +39,7 @@ private lemma center_exponent_left {K n : ℕ} (hn : 0 < n) :
   simp only [Nat.add_mul, one_mul]
   omega
 
-private lemma center_exponent_right {K n : ℕ} (hK : 0 < K) (hn : 0 < n) :
+private lemma center_exponent_right {K n : ℕ} (_hK : 0 < K) (_hn : 0 < n) :
     (K + 1) * n - 1 - n = K * n - 1 := by
   simp only [Nat.add_mul, one_mul]
   omega

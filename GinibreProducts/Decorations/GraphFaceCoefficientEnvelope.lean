@@ -47,6 +47,7 @@ def literalFaceCoefficient (K : ℕ) (d n : Face → ℕ)
     (m : Estimates.LiteralSideCounts d n) : ℝ :=
   literalFixedRegularCoefficient P cornerOwner K (regularModeOfFinset P J)
     (fun p : P.Pair × Bool => m.val (S.sides p))
+omit [Fintype Face] [DecidableEq Face] [Fintype P.flagMap.Corner] in
 
 theorem literalFaceCoefficient_nonneg {K : ℕ} (hK : 0 < K)
     (d n : Face → ℕ) (S : Estimates.SideIncidence (Edge := P.Pair) d)
@@ -55,6 +56,7 @@ theorem literalFaceCoefficient_nonneg {K : ℕ} (hK : 0 < K)
   literalFixedRegularCoefficient_nonneg P cornerOwner hK (regularModeOfFinset P J)
     (fun p : P.Pair × Bool => m.val (S.sides p))
 
+omit [Fintype Face] [DecidableEq Face] [Fintype P.flagMap.Corner] in
 /-- The empty regular-edge set gives exactly the all-singular array on
 the same original face-side counts. -/
 theorem literalFaceCoefficient_empty_regular (K : ℕ) (d n : Face → ℕ)
@@ -78,6 +80,7 @@ theorem literalFaceCoefficient_empty_regular (K : ℕ) (d n : Face → ℕ)
     apply Finset.prod_congr rfl
     intro e _
     rfl
+omit [Fintype Dart] [Fintype Face] [DecidableEq Face] [Fintype P.RotationOrbit] [Fintype P.Pair] [Fintype P.flagMap.Corner] in
 
 theorem graphLiteralEdgeKernel_eq_mixedGraphEdgeWeight {d : Face → ℕ}
     (S : Estimates.SideIncidence (Edge := P.Pair) d) (J : Finset P.Pair)
@@ -87,6 +90,8 @@ theorem graphLiteralEdgeKernel_eq_mixedGraphEdgeWeight {d : Face → ℕ}
         Limits.mixedGraphEdgeWeight S J m e := by
   by_cases he : e ∈ J <;>
     simp [regularModeOfFinset, graphLiteralEdgeKernel, Limits.mixedGraphEdgeWeight, he]
+
+omit [Fintype Face] [DecidableEq Face] in
 
 /-- The full local envelope consumed by the marked face-lattice estimate,
 for the concrete finite array and with no coefficient-envelope input. -/
@@ -103,6 +108,8 @@ theorem literalFaceCoefficient_bound {K : ℕ} (hK : 0 < K)
     hdeg (fun p : P.Pair × Bool => m.val (S.sides p))
   simp_rw [graphLiteralEdgeKernel_eq_mixedGraphEdgeWeight P S J m.val] at h
   simpa only [literalFaceCoefficient, Fintype.card_eq_nat_card] using h
+
+omit [Fintype Face] [DecidableEq Face] in
 
 /-- The same coefficient envelope with the face-preserving owner supplied
 as part of the actual reconstruction data. -/

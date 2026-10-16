@@ -55,11 +55,13 @@ variable (B : BlockList K r L)
 def length (t : Fin r) : ℕ :=
   canonicalLength (B.lower t).val (B.lower (finRotate r t)).val (B.upper t).val
 
+omit [NeZero L] [NeZero r] in
 theorem length_two_le (t : Fin r) : 2 ≤ B.length t := by
   have h := max_lt_iff.mp (B.upper_gt t)
   unfold length canonicalLength
   omega
 
+omit [NeZero L] [NeZero r] in
 theorem length_pos (t : Fin r) : 0 < B.length t := by
   have h := B.length_two_le t
   omega
@@ -67,12 +69,14 @@ theorem length_pos (t : Fin r) : 0 < B.length t := by
 def partition : CycleBlockPartition.RootedPartition r L :=
   CycleBlockPartition.RootedPartition.fromGaps B.length B.length_pos B.length_sum
 
+omit [NeZero L] [NeZero r] in
 @[simp] theorem gap_eq_length (t : Fin r) : B.partition.gap t = B.length t :=
   CycleBlockPartition.RootedPartition.gap_fromGaps B.length B.length_pos B.length_sum t
 
 def pointEquiv : (Σ t : Fin r, Fin (B.partition.gap t)) ≃ ZMod L :=
   B.partition.positionEquiv.trans (positionEquiv L)
 
+omit [NeZero r] in
 @[simp] theorem pointEquiv_apply (t : Fin r) (q : Fin (B.partition.gap t)) :
     B.pointEquiv ⟨t, q⟩ = ((B.partition.start t + q.val : ℕ) : ZMod L) := rfl
 
@@ -88,17 +92,20 @@ def colors (z : ZMod L) : Fin (K + 1) :=
   let x := B.pointEquiv.symm z
   B.blockColor x.1 x.2.val
 
+omit [NeZero r] in
 @[simp] theorem colors_point (t : Fin r) (q : Fin (B.partition.gap t)) :
     B.colors (B.pointEquiv ⟨t, q⟩) = B.blockColor t q.val := by
   exact congrArg (fun x : Σ t : Fin r, Fin (B.partition.gap t) =>
     B.blockColor x.1 x.2.val) (B.pointEquiv.symm_apply_apply ⟨t, q⟩)
 
+omit [NeZero r] in
 theorem colors_point_val (t : Fin r) (q : Fin (B.partition.gap t)) :
     (B.colors (B.pointEquiv ⟨t, q⟩)).val =
       canonicalColor (B.lower t).val (B.upper t).val q.val := by
   rw [B.colors_point]
   rfl
 
+omit [NeZero r] in
 theorem colors_point_zero (t : Fin r) :
     (B.colors (B.pointEquiv ⟨t, ⟨0, B.partition.gap_pos t⟩⟩)).val = (B.lower t).val := by
   rw [B.colors_point_val, canonicalColor_zero]
@@ -246,14 +253,16 @@ theorem isLower_point_iff (t : Fin r) (q : Fin (B.partition.gap t)) :
 
 def lowerEmbedding : Fin r ↪ Fin L where
   toFun t := B.partition.positionEquiv ⟨t, ⟨0, B.partition.gap_pos t⟩⟩
-  inj' t u h := congrArg Sigma.fst (B.partition.positionEquiv.injective h)
+  inj' _t _u h := congrArg Sigma.fst (B.partition.positionEquiv.injective h)
 
+omit [NeZero L] [NeZero r] in
 @[simp] theorem lowerEmbedding_val (t : Fin r) :
     (B.lowerEmbedding t).val = B.partition.start t := by
   change (B.partition.positionEquiv ⟨t, ⟨0, B.partition.gap_pos t⟩⟩).val =
     B.partition.start t
   simp only [CycleBlockPartition.RootedPartition.positionEquiv_apply_val, Nat.add_zero]
 
+omit [NeZero L] [NeZero r] in
 theorem lowerEmbedding_strictMono : StrictMono B.lowerEmbedding := by
   intro t u htu
   change (B.lowerEmbedding t).val < (B.lowerEmbedding u).val
@@ -356,6 +365,7 @@ theorem toRootedWord_peakColor (t : Fin r) : B.toRootedWord.peakColor t = B.uppe
   unfold length canonicalLength at hlen
   omega
 
+omit [NeZero L] [NeZero r] in
 @[ext] theorem ext {B C : BlockList K r L}
     (hlower : B.lower = C.lower) (hupper : B.upper = C.upper) : B = C := by
   cases B
@@ -402,6 +412,7 @@ theorem toBlockList_colors : W.toBlockList.colors = W.colors := by
   rw [hp]
   exact (W.colors_eq_canonical t q.val hq).symm
 
+omit [NeZero L] [NeZero r] in
 @[ext] theorem ext {W V : RootedWord K r L} (hc : W.colors = V.colors) : W = V := by
   cases W
   cases V
@@ -412,6 +423,7 @@ theorem toBlockList_toRootedWord : W.toBlockList.toRootedWord = W := by
   apply RootedWord.ext
   exact W.toBlockList_colors
 
+omit [NeZero r] in
 /-- Different ranks retain different original occurrences even when their
 colours or entire neighbouring colour patterns are equal. -/
 theorem lowerEnumeration_distinct {t u : Fin r} (h : t ≠ u) :

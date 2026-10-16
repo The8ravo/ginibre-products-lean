@@ -81,16 +81,20 @@ def mixedGraphEdgeMassProduct {K : ℕ} (mode : P.Pair → Bool)
 def mixedGraphColorSignTerm {K : ℕ} (mode : P.Pair → Bool)
     (colors : P.RotationOrbit → Fin (K + 1)) (sign : Dart → Bool) : ℝ :=
   mixedGraphEdgeMassProduct P mode colors sign * mixedGraphCornerProduct P colors sign
+omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.Pair] in
 
 theorem mixedGraphCornerProduct_nonneg {K : ℕ} (hK : 0 < K)
     (colors : P.RotationOrbit → Fin (K + 1)) (sign : Dart → Bool) :
     0 ≤ mixedGraphCornerProduct P colors sign := by
   exact Finset.prod_nonneg fun q _ => retainedCornerFactor_nonneg hK _ _
+omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.flagMap.Corner] in
 
 theorem mixedGraphEdgeMassProduct_nonneg {K : ℕ} (hK : 0 < K)
     (mode : P.Pair → Bool) (colors : P.RotationOrbit → Fin (K + 1))
     (sign : Dart → Bool) : 0 ≤ mixedGraphEdgeMassProduct P mode colors sign := by
   exact Finset.prod_nonneg fun e _ => mixedEdgeMass_nonneg hK _ _ _ _ _
+
+omit [Fintype Dart] [Fintype P.RotationOrbit] in
 
 theorem mixedGraphWeight_nonneg {K : ℕ} (hK : 0 < K) (mode : P.Pair → Bool)
     (δ : MixedGraphDecoration P K mode) : 0 ≤ mixedGraphWeight P mode δ := by
@@ -101,6 +105,8 @@ theorem mixedGraphWeight_nonneg {K : ℕ} (hK : 0 < K) (mode : P.Pair → Bool)
 theorem mixedGraphMass_nonneg {K : ℕ} (hK : 0 < K) (mode : P.Pair → Bool) :
     0 ≤ mixedGraphMass P K mode :=
   Finset.sum_nonneg fun δ _ => mixedGraphWeight_nonneg P hK mode δ
+
+omit [Fintype Dart] [Fintype P.RotationOrbit] in
 
 theorem mixedGraphColorSignTerm_nonneg {K : ℕ} (hK : 0 < K)
     (mode : P.Pair → Bool) (colors : P.RotationOrbit → Fin (K + 1))
@@ -129,6 +135,7 @@ theorem mixedGraphMass_eq_color_sign_sum (K : ℕ) (mode : P.Pair → Bool) :
   rw [← Finset.sum_mul, ← Fintype.prod_sum]
   rfl
 
+omit [Fintype P.RotationOrbit] [Fintype P.Pair] in
 /-- Corner orbits are reindexed by their genuine dart occurrences. -/
 theorem mixedGraphCornerProduct_eq_dart_product {K : ℕ}
     (colors : P.RotationOrbit → Fin (K + 1)) (sign : Dart → Bool) :
@@ -142,6 +149,8 @@ theorem mixedGraphCornerProduct_eq_dart_product {K : ℕ}
 
 def mixedGraphCornerDampingProduct (K : ℕ) (sign : Dart → Bool) : ℝ :=
   ∏ d : Dart, cornerSignDamping K (sign d) (sign (P.rotation d))
+
+omit [Fintype P.RotationOrbit] [Fintype P.Pair] in
 
 theorem mixedGraphCornerProduct_bound {K : ℕ} (hK : 0 < K)
     (colors : P.RotationOrbit → Fin (K + 1)) (sign : Dart → Bool) :
@@ -164,6 +173,7 @@ def mixedGraphEdgeEnvelopeProduct (K : ℕ) (sign : Dart → Bool) : ℝ :=
   ∏ e : P.Pair, mixedEdgeColorConstant * (((K : ℝ) + 1)⁻¹ *
     (if sign (P.pairEndpoint e false) then (K : ℝ) + 1 else 1) *
     (if sign (P.pairEndpoint e true) then (K : ℝ) + 1 else 1))
+omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.flagMap.Corner] in
 
 theorem mixedGraphEdgeEnvelopeProduct_nonneg (K : ℕ) (sign : Dart → Bool) :
     0 ≤ mixedGraphEdgeEnvelopeProduct P K sign := by
@@ -172,6 +182,7 @@ theorem mixedGraphEdgeEnvelopeProduct_nonneg (K : ℕ) (sign : Dart → Bool) :
   exact Finset.prod_nonneg fun e _ =>
     mul_nonneg mixedEdgeColorConstant_nonneg
       (mul_nonneg (mul_nonneg (inv_nonneg.mpr (by positivity)) (hr _)) (hr _))
+omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.flagMap.Corner] in
 
 theorem mixedGraphEdgeMassProduct_bound {K : ℕ} (hK : 0 < K)
     (mode : P.Pair → Bool) (colors : P.RotationOrbit → Fin (K + 1))
@@ -183,6 +194,7 @@ theorem mixedGraphEdgeMassProduct_bound {K : ℕ} (hK : 0 < K)
   · intro e _
     exact mixedEdgeMass_bound hK _ _ _ _ _
 
+omit [Fintype P.RotationOrbit] [Fintype P.flagMap.Corner] in
 /-- Endpoint and corner products give exactly the actual graph sign
 envelope.  Both incidences of each edge are retained, also for loops. -/
 theorem mixedGraphEnvelope_product_identity (K : ℕ) (sign : Dart → Bool) :
@@ -199,6 +211,8 @@ theorem mixedGraphEnvelope_product_identity (K : ℕ) (sign : Dart → Bool) :
   simp only [Fintype.card_eq_nat_card, cornerSignDamping, pow_mul, mul_pow,
     zpow_neg, zpow_natCast, inv_pow]
   ring
+
+omit [Fintype P.RotationOrbit] in
 
 theorem mixedGraphColorSignTerm_bound {K : ℕ} (hK : 0 < K)
     (mode : P.Pair → Bool) (colors : P.RotationOrbit → Fin (K + 1))

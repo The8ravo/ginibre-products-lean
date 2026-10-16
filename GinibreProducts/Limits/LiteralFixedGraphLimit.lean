@@ -26,6 +26,8 @@ variable {Dart Face : Type} [Fintype Dart] [Fintype Face] [DecidableEq Face]
 local instance literalFixedLimitDartsFintype (v : P.RotationOrbit) :
     Fintype (P.DartsAt v) := by classical exact Subtype.fintype _
 
+omit [Fintype P.flagMap.Corner] in
+
 /-- The empty regular-edge set is exactly the actual all-block singular
 coefficient sum, including every finite end and retained-corner factor. -/
 theorem literalMarkedGraphSector_zero_regular (K : ℕ) (d n : Face → ℕ)

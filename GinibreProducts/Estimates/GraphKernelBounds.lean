@@ -11,6 +11,8 @@ noncomputable section
 variable {Face Edge : Type*} [Fintype Face] [DecidableEq Face]
   [Fintype Edge] [DecidableEq Edge]
 
+omit [DecidableEq Face] [DecidableEq Edge] in
+
 /-- Free lattice coordinates, marked-point factors, and edge singularities
 give exactly the exponent `E / 2` in the side-length sum. -/
 theorem side_sum_scaling_degree (d : Face → ℕ)
@@ -21,6 +23,7 @@ theorem side_sum_scaling_degree (d : Face → ℕ)
       2 * (Fintype.card Edge : ℝ) := by
     exact_mod_cast free_dimension_add_faces d S
   linarith
+omit [DecidableEq Face] [DecidableEq Edge] in
 
 theorem product_edge_side_powers (d : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) (l : FaceSide d → ℝ) (p : ℝ) :
@@ -28,8 +31,10 @@ theorem product_edge_side_powers (d : Face → ℕ)
       ∏ σ : FaceSide d, (l σ) ^ p := by
   calc
     _ = ∏ q : Edge × Bool, (l (S.sides q)) ^ p := by
-      simp [Fintype.prod_prod_type, Fintype.prod_bool, mul_comm]
+      simp [Fintype.prod_prod_type, mul_comm]
     _ = _ := S.sides.prod_comp (fun σ => (l σ) ^ p)
+
+omit [DecidableEq Face] [DecidableEq Edge] in
 
 theorem rawGraphKernel_le_sidePowerEnvelope (d : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) (x : Face → ℝ)
@@ -61,6 +66,8 @@ theorem rawGraphKernel_le_sidePowerEnvelope (d : Face → ℕ)
     (Finset.prod_nonneg (fun f _ =>
       (hz ⟨f, none⟩).le.trans (sideLength_le_perimeter d x hsimplex ⟨f, none⟩)))
 
+omit [DecidableEq Face] [DecidableEq Edge] in
+
 theorem graphIntegrand_le_sidePowerEnvelope (d : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) (x : Face → ℝ) (z : FreeSide d → ℝ) :
     graphIntegrand d S x z ≤ (∏ f, x f) * sidePowerEnvelope d x z := by
@@ -68,6 +75,7 @@ theorem graphIntegrand_le_sidePowerEnvelope (d : Face → ℕ)
   · rw [graphIntegrand, if_pos hz]
     exact rawGraphKernel_le_sidePowerEnvelope d S x hz
   · simp [graphIntegrand, sidePowerEnvelope, hz]
+omit [DecidableEq Face] in
 
 theorem sidePowerEnvelope_nonneg (d : Face → ℕ) (x : Face → ℝ)
     (z : FreeSide d → ℝ) : 0 ≤ sidePowerEnvelope d x z := by
@@ -86,7 +94,7 @@ theorem singular_edge_shift_le_side_powers {a b : ℝ} (ha : 0 ≤ a) (hb : 0 �
     (show b + 1 ≤ a + b + 1 by linarith) (by norm_num : (-3 / 4 : ℝ) ≤ 0)
   calc
     _ = (a + b + 1) ^ (-3 / 4 : ℝ) * (a + b + 1) ^ (-3 / 4 : ℝ) := by
-      rw [← Real.rpow_add hr]; congr 1 <;> norm_num
+      rw [← Real.rpow_add hr]; congr 1 ; norm_num
     _ ≤ _ := mul_le_mul h₁ h₂ (Real.rpow_nonneg hr.le _)
       (Real.rpow_nonneg (by linarith : 0 ≤ a + 1) _)
 

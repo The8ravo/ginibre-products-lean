@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "status": "APPLIED_FROZEN_FOR_ROOT_EIGHT_PROCESS_RESTART",
+  "appliedUtc": "2026-10-16T02:41:31.967505+00:00",
+  "authorization": "Root confirmed run 96691 terminal and all workers drained at 216 accepted modules; authorized two observed omits plus bounded gap_pos/start_add_gap omits after dependency review.",
+  "source": "GinibreProducts/Ribbon/CycleBlockLowerOrder.lean",
+  "beforeSha256": "700B9E4CE25D266800D394DEB37D46DD8AB4FE6C90500B8A369C00BE67687C11",
+  "afterSha256": "7C07083BAE429D7D25CBDDB057634731D413B14B73A04AB53EFC8DCBB4D46C6B",
+  "beforeBytes": 11256,
+  "afterBytes": 11332,
+  "lineEnding": "LF preserved",
+  "edits": [
+    {
+      "declaration": "GinibreProducts.Ribbon.CycleBlockWords.RootedWord.endPosition_gt",
+      "beforeLine": 160,
+      "anchor": "theorem endPosition_gt",
+      "insertion": "omit [NeZero L] in",
+      "compilerDiagnosticObserved": true,
+      "bodyOrAttributesChanged": false
+    },
+    {
+      "declaration": "GinibreProducts.Ribbon.CycleBlockWords.RootedWord.gap_pos",
+      "beforeLine": 165,
+      "anchor": "theorem gap_pos",
+      "insertion": "omit [NeZero L] in",
+      "compilerDiagnosticObserved": false,
+      "bodyOrAttributesChanged": false
+    },
+    {
+      "declaration": "GinibreProducts.Ribbon.CycleBlockWords.RootedWord.start_add_gap",
+      "beforeLine": 170,
+      "anchor": "theorem start_add_gap",
+      "insertion": "omit [NeZero L] in",
+      "compilerDiagnosticObserved": false,
+      "bodyOrAttributesChanged": false
+    },
+    {
+      "declaration": "GinibreProducts.Ribbon.CycleBlockWords.RootedWord.noLower_between",
+      "beforeLine": 183,
+      "anchor": "theorem noLower_between",
+      "insertion": "omit [NeZero L] in",
+      "compilerDiagnosticObserved": true,
+      "bodyOrAttributesChanged": false
+    }
+  ],
+  "dependencyReview": {
+    "observedEndPositionGt": "The compiler reported NeZero L unused; proof uses endpoint_strictMono and endpoint_castSucc, already independent of NeZero L. Formula uses only finite ordered endpoint positions.",
+    "observedNoLowerBetween": "The compiler reported NeZero L unused; proof uses finite lowerPositions/orderIsoOfFin, endpoint bounds and Nat inequalities. ZMod L and its natural cast exist without NeZero L.",
+    "boundedGapPosCertainty": "After endPosition_gt loses NeZero L, gap_pos has no remaining such dependency: its formula is 0 < W.gap t; gap unfolds to Nat subtraction of endPosition and lowerPosition; the unchanged proof obtains endPosition_gt t, unfolds gap, then omega uses that strict Nat bound. No cyclic orbit, finiteness instance for ZMod L, division, or NeZero fact appears.",
+    "boundedStartAddGapCertainty": "After endPosition_gt loses NeZero L, start_add_gap has no remaining such dependency: its formula is the Nat identity start+(stop-start)=stop; the unchanged proof obtains endPosition_gt t, unfolds gap, then omega uses that Nat bound. No NeZero-dependent term appears in its type or proof.",
+    "projectExplicitAtCallsForAllFour": [],
+    "positionalProofParameterRemoved": false,
+    "namedArgumentCallerUpdateRequired": false,
+    "bodiesAndAttributesIdenticalByRoundTripInsertionCheck": true
+  },
+  "leanCompilerInvoked": false,
+  "gitInvoked": false,
+  "otherLeanOrVerificationInputsEdited": false,
+  "installerEdited": false,
+  "rootValidationRequired": true
+}

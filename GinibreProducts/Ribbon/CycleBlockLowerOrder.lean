@@ -71,6 +71,7 @@ variable [NeZero L] (W : RootedWord K r L)
 def lowerPosition : Fin r ↪o Fin L :=
   (lowerPositions W.colors).orderEmbOfFin W.lower_card
 
+omit [NeZero L] in
 theorem lowerPosition_mem (t : Fin r) : W.lowerPosition t ∈ lowerPositions W.colors :=
   Finset.orderEmbOfFin_mem _ _ t
 
@@ -127,10 +128,12 @@ def peakColor (t : Fin r) : Fin (K + 1) :=
 def endpoint (q : Fin (r + 1)) : ℕ :=
   if h : q.val < r then (W.lowerPosition ⟨q.val, h⟩).val else L
 
+omit [NeZero L] in
 @[simp] theorem endpoint_castSucc (t : Fin r) :
     W.endpoint t.castSucc = (W.lowerPosition t).val := by
   simp only [endpoint, Fin.val_castSucc, dif_pos t.isLt]
 
+omit [NeZero L] in
 @[simp] theorem endpoint_last : W.endpoint (Fin.last r) = L := by
   simp [endpoint]
 
@@ -138,6 +141,7 @@ theorem endpoint_zero [NeZero r] : W.endpoint 0 = 0 := by
   simp only [endpoint, Fin.val_zero, dif_pos (Nat.pos_of_ne_zero (NeZero.ne r))]
   exact congrArg Fin.val W.lowerPosition_zero
 
+omit [NeZero L] in
 theorem endpoint_strictMono : StrictMono W.endpoint := by
   intro a b hab
   have hav : a.val < b.val := hab
@@ -153,28 +157,33 @@ def endPosition (t : Fin r) : ℕ := W.endpoint t.succ
 
 def gap (t : Fin r) : ℕ := W.endPosition t - (W.lowerPosition t).val
 
+omit [NeZero L] in
 theorem endPosition_gt (t : Fin r) :
     (W.lowerPosition t).val < W.endPosition t := by
   have h := W.endpoint_strictMono (show t.castSucc < t.succ by simp)
   simpa only [endpoint_castSucc, endPosition] using h
 
+omit [NeZero L] in
 theorem gap_pos (t : Fin r) : 0 < W.gap t := by
   have h := W.endPosition_gt t
   unfold gap
   omega
 
+omit [NeZero L] in
 theorem start_add_gap (t : Fin r) :
     (W.lowerPosition t).val + W.gap t = W.endPosition t := by
   have h := W.endPosition_gt t
   unfold gap
   omega
 
+omit [NeZero L] in
 theorem endPosition_le (t : Fin r) : W.endPosition t ≤ L := by
   unfold endPosition endpoint
   split_ifs with h
   · exact Nat.le_of_lt (W.lowerPosition ⟨t.succ.val, h⟩).isLt
   · exact le_rfl
 
+omit [NeZero L] in
 theorem noLower_between (t : Fin r) (q : ℕ)
     (hstart : (W.lowerPosition t).val < q) (hend : q < W.endPosition t) :
     ¬ IsLower W.colors (q : ZMod L) := by

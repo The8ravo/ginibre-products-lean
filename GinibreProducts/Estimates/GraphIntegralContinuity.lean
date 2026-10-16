@@ -16,6 +16,8 @@ noncomputable section
 variable {Face Edge : Type*} [Fintype Face] [DecidableEq Face]
   [Fintype Edge] [DecidableEq Edge]
 
+omit [DecidableEq Edge] in
+
 theorem continuousOn_graphIntegral_window (d : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) (ε M : ℝ)
     (hε : 0 < ε) (hεM : ε ≤ M) :
@@ -35,6 +37,8 @@ theorem continuousOn_graphIntegral_window (d : Face → ℕ)
   have hx' : ∀ f, ε ≤ x f ∧ x f ≤ M := fun f => ⟨hx.1 f, hx.2 f⟩
   rw [Real.dist_eq]
   exact (hbound x hx' η hη (by linarith)).trans_lt hsmall
+
+omit [DecidableEq Edge] in
 
 /-- Continuity at every strictly positive perimeter vector.  The finite box
 chosen around a point has strictly positive lower endpoint, including when
@@ -75,11 +79,15 @@ theorem continuousAt_graphIntegral (d : Face → ℕ)
   exact (continuousOn_graphIntegral_window d S ε M hε hεM).continuousAt
     (pi_Icc_mem_nhds hεlt hMgt)
 
+omit [DecidableEq Edge] in
+
 theorem continuousOn_graphIntegral (d : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) :
     ContinuousOn (graphIntegral d S) {x : Face → ℝ | ∀ f, 0 < x f} := by
   intro x hx
   exact (continuousAt_graphIntegral d S x hx).continuousWithinAt
+
+omit [DecidableEq Edge] in
 
 theorem exists_uniform_graphIntegral_bound (d : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) (ε M : ℝ)

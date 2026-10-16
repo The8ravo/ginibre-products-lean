@@ -41,6 +41,7 @@ theorem regularizedEdgeWeight_rescaled {a : ℝ} (ha : 0 < a) (r s : ℕ) :
 variable {Face Edge : Type*} [Fintype Face] [DecidableEq Face]
   [Fintype Edge] [DecidableEq Edge]
 
+omit [DecidableEq Face] [DecidableEq Edge] in
 /-- Exact homogeneity of the regularized kernel on every admissible count
 array.  No positivity of the side counts is required. -/
 theorem regularizedRawGraphKernel_rescaledFaceCounts (d : Face → ℕ)
@@ -100,6 +101,8 @@ theorem regularizedRawGraphKernel_rescaledFaceCounts (d : Face → ℕ)
               sideCount d n m (S.sides (e, true)))) := by ring
     _ = _ := by rw [← Real.rpow_add ha, hexp]
 
+omit [DecidableEq Face] [DecidableEq Edge] in
+
 /-- The free-coordinate normalization is exactly the manuscript's edge
 normalization on every actual count array. -/
 theorem normalized_regularizedRawGraphKernel_rescaledFaceCounts (d : Face → ℕ)
@@ -121,6 +124,7 @@ theorem normalized_regularizedRawGraphKernel_rescaledFaceCounts (d : Face → �
   rw [regularizedRawGraphKernel_rescaledFaceCounts d S n ha m,
     ← mul_assoc, ← Real.rpow_add ha, hexp]
 
+omit [DecidableEq Edge] in
 /-- Reindex the literal finite side-count sum by the omitted-side coordinates. -/
 theorem graphSideSum_eq_sum_admissibleFaceCounts (d : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) (n : Face → ℕ) :
@@ -136,6 +140,8 @@ theorem graphSideSum_eq_sum_admissibleFaceCounts (d : Face → ℕ)
       (∏ f, (m.val ⟨f, none⟩ : ℝ)) *
         ∏ e, graphEdgeWeight
           (m.val (S.sides (e, false)) + m.val (S.sides (e, true))))).symm
+
+omit [DecidableEq Edge] in
 
 /-- The actual normalized graph side sum is the finite Riemann sum of the
 literal regularized graph kernel in rescaled free coordinates. -/

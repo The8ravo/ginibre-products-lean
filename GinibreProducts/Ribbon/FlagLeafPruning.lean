@@ -405,7 +405,7 @@ theorem removed_iff_mem_edgeFlags [DecidableEq α] (f : α) :
     D.removed f ↔ f ∈ M.edgeFlags D.c := by
   simp only [removed, FlagMap.edgeFlags, Finset.mem_insert, Finset.mem_singleton]
   rw [M.commute02 D.c]
-  simp only [a, b, tip, or_assoc, or_left_comm, or_comm]
+  simp only [a, b, tip, or_left_comm]
 
 theorem card_alive_lt [Fintype α] : Fintype.card D.Alive < Fintype.card α := by
   exact Fintype.card_subtype_lt (x := D.c) (by

@@ -59,8 +59,8 @@ theorem card_boundedCode_type (R P : Finset (Permutations n)) :
         (Fin n → Bool) × (Fin s → Fin n × Bool)) =
       R.card * P.card * 2 ^ n * (2 * n) ^ s := by
   classical
-  simp [Fintype.card_prod, Fintype.card_fun, Fintype.card_coe,
-    mul_comm, mul_left_comm, mul_assoc]
+  simp [Fintype.card_prod, Fintype.card_coe,
+    mul_comm, mul_assoc]
 
 /-- Every class of admissible labeled presentations injects into the finite
 array of rotation, pairing, twist, and mark choices. -/

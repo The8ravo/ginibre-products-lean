@@ -1,0 +1,37 @@
+{
+  "status": "in_progress",
+  "originalWarnings": 529,
+  "baselineModules": 543,
+  "retainedModules": 531,
+  "mainDependencyModules": 528,
+  "rootImportsBefore": 95,
+  "rootImportsAfter": 1,
+  "retiredOptionalModules": [
+    "GinibreProducts.Model.Wishart",
+    "GinibreProducts.Probability.Integrability",
+    "GinibreProducts.Probability.CoordinateConstraints",
+    "GinibreProducts.Pairings.WickEquiv",
+    "GinibreProducts.Ribbon.FlagExamples",
+    "GinibreProducts.Ribbon.Reconstruction",
+    "GinibreProducts.Main.OneFactor",
+    "GinibreProducts.Tests.Matchings",
+    "GinibreProducts.Tests.WickMatchings",
+    "GinibreProducts.Tests.WishartMoment",
+    "Audit.Imports",
+    "Audit.Axioms"
+  ],
+  "removedPrivateHelpers": [
+    "Euler.invariant_pow",
+    "TracePositiveWordPlan.pairedStart_eq",
+    "WordLevel.rawLevel_flag"
+  ],
+  "removedNotation": "LD",
+  "mainTheoremSourceUnchanged": true,
+  "manuscriptSha256": "D097105515674BBD44B86A4F3CDCD91AE1D4AD34C38B381EAB38711B54A1D0A2",
+  "formalizationPlanSha256": "EB6A181AF12B3EDDF0D74546DE5ABA99BFFE7113F0BBDB6BA4850BAE49375675",
+  "sourceOnlyReview": "verification/cleanup-post-edit-review.md",
+  "freshClosureVerified": false,
+  "githubPrivateRepository": "https://github.com/The8ravo/ginibre-products-lean",
+  "siteProjectId": "appgprj_6ad16e4634948191a792f07536ef839d",
+  "updatedUtc": "2026-10-16T01:05:53.4432232Z"
+}

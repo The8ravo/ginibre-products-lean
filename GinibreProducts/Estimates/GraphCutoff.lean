@@ -54,20 +54,25 @@ def graphSideCutoff (d : Face → ℕ) (η : ℝ) (x : Face → ℝ)
     (z : FreeSide d → ℝ) : ℝ :=
   ∏ σ : FaceSide d, sideCutoff η (sideLength d x z σ)
 
+omit [DecidableEq Face] in
+
 theorem continuous_joint_graphSideCutoff (d : Face → ℕ) (η : ℝ) :
     Continuous (fun p : (Face → ℝ) × (FreeSide d → ℝ) =>
       graphSideCutoff d η p.1 p.2) := by
-  exact continuous_finset_prod _
+  exact continuous_finsetProd _
     (fun σ _ => (continuous_sideCutoff η).comp (continuous_joint_sideLength d σ))
+omit [DecidableEq Face] in
 
 theorem graphSideCutoff_nonneg (d : Face → ℕ) (η : ℝ) (x : Face → ℝ)
     (z : FreeSide d → ℝ) : 0 ≤ graphSideCutoff d η x z :=
-  Finset.prod_nonneg (fun σ _ => sideCutoff_nonneg _ _)
+  Finset.prod_nonneg (fun _σ _ => sideCutoff_nonneg _ _)
+omit [DecidableEq Face] in
 
 theorem graphSideCutoff_le_one (d : Face → ℕ) (η : ℝ) (x : Face → ℝ)
     (z : FreeSide d → ℝ) : graphSideCutoff d η x z ≤ 1 :=
-  Finset.prod_le_one (fun σ _ => sideCutoff_nonneg _ _)
-    (fun σ _ => sideCutoff_le_one _ _)
+  Finset.prod_le_one (fun _σ _ => sideCutoff_nonneg _ _)
+    (fun _σ _ => sideCutoff_le_one _ _)
+omit [DecidableEq Face] in
 
 theorem sideLength_gt_of_graphSideCutoff_ne_zero (d : Face → ℕ)
     {η : ℝ} (hη : 0 < η) (x : Face → ℝ) {z : FreeSide d → ℝ}
@@ -75,6 +80,7 @@ theorem sideLength_gt_of_graphSideCutoff_ne_zero (d : Face → ℕ)
     η < sideLength d x z σ :=
   lt_of_sideCutoff_ne_zero hη
     ((Finset.prod_ne_zero_iff.mp hz) σ (Finset.mem_univ σ))
+omit [DecidableEq Face] in
 
 theorem graphSideCutoff_eq_one (d : Face → ℕ) {η : ℝ} (hη : 0 < η)
     (x : Face → ℝ) {z : FreeSide d → ℝ}
@@ -98,11 +104,13 @@ def regularizedClippedGraphKernel (d : Face → ℕ)
   (∏ f, sideLength d x z ⟨f, none⟩) *
     ∏ e, (max η (sideLength d x z (S.sides (e, false))) +
       max η (sideLength d x z (S.sides (e, true))) + (τ : ℝ)) ^ (-3 / 2 : ℝ)
+omit [DecidableEq Face] [DecidableEq Edge] in
 
 @[simp] theorem regularizedRawGraphKernel_zero (d : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) (x : Face → ℝ) (z : FreeSide d → ℝ) :
     regularizedRawGraphKernel d S 0 x z = rawGraphKernel d S x z := by
   simp [regularizedRawGraphKernel, rawGraphKernel]
+omit [DecidableEq Face] [DecidableEq Edge] in
 
 theorem continuous_joint_regularizedClippedGraphKernel (d : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) {η : ℝ} (hη : 0 < η) :
@@ -113,8 +121,8 @@ theorem continuous_joint_regularizedClippedGraphKernel (d : Face → ℕ)
         sideLength d p.2.1 p.2.2 σ) :=
     (continuous_joint_sideLength d σ).comp continuous_snd
   apply Continuous.mul
-  · exact continuous_finset_prod _ (fun f _ => hs ⟨f, none⟩)
-  · apply continuous_finset_prod
+  · exact continuous_finsetProd _ (fun f _ => hs ⟨f, none⟩)
+  · apply continuous_finsetProd
     intro e _
     apply Continuous.rpow_const
     · exact ((continuous_const.max (hs (S.sides (e, false)))).add
@@ -135,12 +143,16 @@ def graphCutoffKernel (d : Face → ℕ) (S : SideIncidence (Edge := Edge) d)
     (η : ℝ) (x : Face → ℝ) (z : FreeSide d → ℝ) : ℝ :=
   gatedGraphKernel d S η 0 x z
 
+omit [DecidableEq Edge] [DecidableEq Face] in
+
 theorem continuous_joint_gatedGraphKernel (d : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) {η : ℝ} (hη : 0 < η) :
     Continuous (fun p : ℝ≥0 × ((Face → ℝ) × (FreeSide d → ℝ)) =>
       gatedGraphKernel d S η p.1 p.2.1 p.2.2) :=
   ((continuous_joint_graphSideCutoff d η).comp continuous_snd).mul
     (continuous_joint_regularizedClippedGraphKernel d S hη)
+
+omit [DecidableEq Face] [DecidableEq Edge] in
 
 set_option maxHeartbeats 1000000 in
 theorem continuous_joint_graphCutoffKernel (d : Face → ℕ)
@@ -150,6 +162,7 @@ theorem continuous_joint_graphCutoffKernel (d : Face → ℕ)
   have hzero : Continuous (fun p : (Face → ℝ) × (FreeSide d → ℝ) =>
       ((0 : ℝ≥0), p)) := continuous_const.prodMk continuous_id
   exact (continuous_joint_gatedGraphKernel d S hη).comp hzero
+omit [DecidableEq Face] [DecidableEq Edge] in
 
 theorem sideLength_gt_of_gatedGraphKernel_ne_zero (d : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) {η : ℝ} (hη : 0 < η) (τ : ℝ≥0)
@@ -158,6 +171,8 @@ theorem sideLength_gt_of_gatedGraphKernel_ne_zero (d : Face → ℕ)
   apply sideLength_gt_of_graphSideCutoff_ne_zero d hη x _ σ
   exact (mul_ne_zero_iff.mp hz).1
 
+omit [DecidableEq Edge] [DecidableEq Face] in
+
 theorem support_gatedGraphKernel_subset_positiveFaceFiber (d : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) {η : ℝ} (hη : 0 < η) (τ : ℝ≥0)
     (x : Face → ℝ) :
@@ -165,12 +180,16 @@ theorem support_gatedGraphKernel_subset_positiveFaceFiber (d : Face → ℕ)
   intro z hz σ
   exact hη.trans (sideLength_gt_of_gatedGraphKernel_ne_zero d S hη τ x hz σ)
 
+omit [DecidableEq Face] [DecidableEq Edge] in
+
 theorem gatedGraphKernel_eq_zero_of_not_positiveFaceFiber (d : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) {η : ℝ} (hη : 0 < η) (τ : ℝ≥0)
     (x : Face → ℝ) {z : FreeSide d → ℝ} (hz : z ∉ positiveFaceFiber d x) :
     gatedGraphKernel d S η τ x z = 0 := by
   by_contra hn
   exact hz (support_gatedGraphKernel_subset_positiveFaceFiber d S hη τ x hn)
+
+omit [DecidableEq Face] [DecidableEq Edge] in
 
 theorem support_gatedGraphKernel_subset_coordinateBox (d : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) {η : ℝ} (hη : 0 < η) (τ : ℝ≥0)
@@ -183,6 +202,7 @@ theorem support_gatedGraphKernel_subset_coordinateBox (d : Face → ℕ)
   refine ⟨fun q => (hpos ⟨q.1, some q.2⟩).le, fun q => ?_⟩
   have hle := sideLength_le_perimeter d x hsimplex ⟨q.1, some q.2⟩
   exact hle.trans ((hx q.1).trans (by linarith))
+omit [DecidableEq Face] [DecidableEq Edge] in
 
 theorem regularizedClippedGraphKernel_eq_regularizedRawGraphKernel (d : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) (η : ℝ) (τ : ℝ≥0) (x : Face → ℝ)
@@ -194,6 +214,8 @@ theorem regularizedClippedGraphKernel_eq_regularizedRawGraphKernel (d : Face →
   intro e _
   rw [max_eq_right (hz (S.sides (e, false))), max_eq_right (hz (S.sides (e, true)))]
 
+omit [DecidableEq Face] [DecidableEq Edge] in
+
 theorem gatedGraphKernel_eq_regularizedRawGraphKernel (d : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) {η : ℝ} (hη : 0 < η) (τ : ℝ≥0)
     (x : Face → ℝ) {z : FreeSide d → ℝ}
@@ -203,6 +225,8 @@ theorem gatedGraphKernel_eq_regularizedRawGraphKernel (d : Face → ℕ)
   apply regularizedClippedGraphKernel_eq_regularizedRawGraphKernel
   intro σ
   exact (show η ≤ 2 * η by linarith).trans (hz σ)
+
+omit [DecidableEq Face] [DecidableEq Edge] in
 
 theorem graphCutoffKernel_eq_rawGraphKernel (d : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) {η : ℝ} (hη : 0 < η)

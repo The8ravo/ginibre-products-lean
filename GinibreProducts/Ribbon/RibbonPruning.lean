@@ -98,8 +98,8 @@ theorem ribbonLeafIncidenceStep_natural {S : Finset G.Vertex} {v : G.Vertex}
 has an actual ribbon realization with the transported boundary data. -/
 theorem exists_ribbon_after_reduction_natural {S T : Finset G.Vertex}
     (red : G.LowDegreeReduction S T) :
-    ∀ (hconn : G.IsInducedConnected S) (htwo : G.IsTwoClosed T)
-      (hne : T.Nonempty) (F : FiniteOrientedRibbon)
+    ∀ (_hconn : G.IsInducedConnected S) (_htwo : G.IsTwoClosed T)
+      (_hne : T.Nonempty) (F : FiniteOrientedRibbon)
       (e : IncidenceEquiv F.graph (G.inducedGraph S)),
     ∃ H : FiniteOrientedRibbon,
       ∃ eH : IncidenceEquiv H.graph (G.inducedGraph T),
@@ -196,7 +196,7 @@ theorem exists_ribbon_twoCore (F : FiniteOrientedRibbon)
     (hconn : F.graph.Connected) (hne : F.graph.twoCoreVertices.Nonempty) :
     ∃ H : FiniteOrientedRibbon,
       Nonempty (RibbonPruningTransport F H) ∧
-      ∃ e : FiniteMultigraph.IncidenceEquiv H.graph
+      ∃ _e : FiniteMultigraph.IncidenceEquiv H.graph
           (F.graph.inducedGraph F.graph.twoCoreVertices),
         (∀ v, 2 ≤ H.graph.degree v) ∧ H.graph.defect = F.graph.defect := by
   obtain ⟨H, t, e, _, _, hdegree, hdefect⟩ :=

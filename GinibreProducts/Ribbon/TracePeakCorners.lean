@@ -145,9 +145,7 @@ theorem tracePeakCornerAtBlock_isLevelK {s : ℕ}
     IsTraceLevelKCorner K n M h j
       (tracePeakCornerAtBlock K n M j hK q) := by
   constructor
-  · change (traceCornerSlotEquiv K n M
-      (tracePeakCornerAtBlock K n M j hK q)).1 = j
-    rw [traceCornerSlotEquiv_peakCornerAtBlock]
+  · rw [traceCornerSlotEquiv_peakCornerAtBlock]
     exact traceSlotLayersEquiv_symm_face K n (traceTopFactor K hK) j q true
   · rw [traceCornerLevelNat_eq_slot]
     simp only [traceCornerSlotEquiv_peakCornerAtBlock, slotColor,

@@ -144,7 +144,6 @@ theorem bCoefficientPrefactor_le_inverse_colorCount {K : ℕ} (hK : 0 < K) :
   have hid : (1 / ((K : ℝ) + 1)) ^ 2 *
       (2 * Real.pi * ((K : ℝ) + 1) ^ 3) = 2 * Real.pi * ((K : ℝ) + 1) := by
     field_simp [hM.ne']
-    <;> ring
   rw [hid]
   exact hlin
 
@@ -182,7 +181,7 @@ theorem bivariateWeightedTerm_mul_fussPsi_bound {K : ℕ} (hK : 0 < K)
     (bivariateFussPsi K) ha (by positivity : 0 ≤ 12 / ((K : ℝ) + 1)) hA
     (fun i j => mul_nonneg (bivariateFussPsi_nonnegative (R := ℝ) K i j)
       (pow_nonneg (rho_pos hK).le _)) (bivariateFussPsi_weightedTerm_bound hK) x y
-  convert h using 1 <;> ring
+  convert h using 1 ; ring
 
 end
 end GinibreProducts.Decorations

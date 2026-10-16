@@ -1,0 +1,78 @@
+# Ginibre products: the paper and its Lean formalization
+
+This website presents the original manuscript *High trace moments of real
+Ginibre products* by Dang-Zheng Liu and Guangyi Zou. Its paper reader follows
+the academic layout of the Axiom prime-gaps paper site, with an original
+Ginibre identity and the complete manuscript rather than a summary.
+
+The site includes the PDF, annotated manuscript source, cross-references,
+79 exact Lean references covering all 19 numbered statements, a searchable source explorer, actual module imports,
+and a verification record tied to the exact published Lean sources.
+The two main proofs are `GinibreProducts.mainTheorem` and
+`GinibreProducts.mainSupremum`.
+
+## Preview locally
+
+There is no package installation or JavaScript build step. From this
+`website` directory, serve the supplied `dist` folder:
+
+```powershell
+python -m http.server 8766 --bind 127.0.0.1 --directory dist
+```
+
+Open `http://127.0.0.1:8766/`. An HTTP server is needed for the source and
+content files loaded by the reader. All fonts, formulas, scripts, and
+downloads are supplied locally; there is no analytics service or external
+runtime asset request.
+
+## Regenerate from the Lean repository
+
+With this directory saved as `website` inside the Lean project, run:
+
+```powershell
+python scripts/build_proof_data.py --project .. --output dist
+python scripts/generate_paper.py --source "../product RMT.tex" --lean-root ..
+python scripts/test_generate_paper.py
+python scripts/validate_math.py
+python scripts/test_proof_data.py
+python scripts/audit_statement_coverage.py
+node frontend-tests/test-render.cjs
+```
+
+The content generator preserves the original numbering and reports unknown
+constructs, missing labels, and unresolved references. The math validator
+checks every formula with the bundled KaTeX library. See `scripts/README.md`
+for its schema and command options.
+
+The TeX annotations preserve every original mathematical line. Their source
+audit checks exact declaration names, signatures, current lines and file hashes.
+The website distinguishes definitions, specifications, direct proofs and
+composed results. `qa/annotation-preservation.json`, `qa/statement-coverage.json`
+and `qa/pdf-qa.json` record the content, source and 27-page PDF checks.
+
+`build_proof_data.py` derives the actual local import closure and copies its
+source files with SHA-256 hashes and declaration line numbers. A verified
+badge requires the successful fresh-build record, both closed main targets,
+the permitted axioms, the same complete source closure, all eight checker
+input hashes, and matching compiler/audit log hashes. A changed or incomplete
+record produces a pending badge and exposes no stale certificate download.
+
+Run the Lean project's `verification/CheckMainClosure.ps1` before regenerating
+the final verification data. The website itself does not run Lean, and a
+source-navigation link alone is not a proof certificate. “Uses” links are
+actual manuscript cross-references. Explorer dependency links are source
+module imports.
+
+## Private publication
+
+`.openai/hosting.json` identifies the existing Sites project and its `dist`
+static output. The deployed site is restricted to the owner's account by
+Sites access controls. The GitHub repository is separately private. Search
+engine exclusion is also included in the HTML and `robots.txt`.
+
+Publish through the Sites source workflow: push the exact source commit,
+package that same commit, then save and deploy with the owner-private
+operation. Keep source credentials in memory only. The hosting configuration
+contains no password or token.
+
+The third-party KaTeX license is preserved under `dist/vendor/katex/LICENSE`.

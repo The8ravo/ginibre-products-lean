@@ -38,6 +38,7 @@ def faceCountsGridEquiv (d n : Face → ℕ) (B : ℕ) (hB : ∀ f, n f ≤ B) :
     funext q
     apply Fin.ext
     rfl
+omit [Fintype Face] [DecidableEq Face] in
 
 @[simp] theorem faceCountsGridEquiv_apply_val (d n : Face → ℕ) (B : ℕ)
     (hB : ∀ f, n f ≤ B) (m : AdmissibleFaceCounts d n) (q : FreeSide d) :

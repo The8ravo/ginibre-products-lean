@@ -37,6 +37,8 @@ def normalizedCutoffGraphSideSum (d : Face → ℕ)
       gatedGraphKernel d S η τ (fun f => (n f : ℝ) / a)
         (rescaledFaceCounts d n a m)
 
+omit [DecidableEq Face] [DecidableEq Edge] in
+
 /-- A grid point at which the cutoff kernel is nonzero satisfies the exact
 face inequalities.  This justifies extension by zero to the full box grid. -/
 theorem faceGridAdmissible_of_gatedGraphKernel_ne_zero
@@ -56,6 +58,8 @@ theorem faceGridAdmissible_of_gatedGraphKernel_ne_zero
   have hcast : (∑ i : Fin (d f), ((m ⟨f, i⟩).val : ℝ)) ≤ (n f : ℝ) :=
     (div_le_div_iff_of_pos_right ha).mp hf
   exact_mod_cast hcast
+
+omit [DecidableEq Edge] in
 
 /-- The cutoff sum may be extended to a rectangular integer grid, with no
 extra boundary contribution. -/
@@ -104,10 +108,11 @@ theorem sum_gatedGraphKernel_eq_uniformFaceGrid (d n : Face → ℕ)
         _ = _ := (faceCountsGridEquiv d n B hB).sum_comp (fun m => F m.val)
     _ = _ := hsplit
 
+omit [Fintype Face] [DecidableEq Face] in
 /-- The single rectangular grid contains every actual face count in a compact
 perimeter window. -/
 theorem faceCounts_le_naturalGridBound (n : Face → ℕ)
-    {a M : ℝ} (ha : 2 ≤ a) (hM : 0 ≤ M)
+    {a M : ℝ} (ha : 2 ≤ a) (_hM : 0 ≤ M)
     (hn : ∀ f, (n f : ℝ) / a ≤ M) (f : Face) :
     n f ≤ Nat.floor ((naturalMeshIndex a : ℝ) * (2 * M + 1)) := by
   have ha0 : 0 < a := by linarith
@@ -117,6 +122,7 @@ theorem faceCounts_le_naturalGridBound (n : Face → ℕ)
   apply Nat.le_floor
   nlinarith
 
+omit [Fintype Face] [DecidableEq Face] in
 /-- The box coordinate, after the small dilation, is exactly the physical
 coordinate of the original integer count. -/
 theorem dilated_naturalGridCoordinate (d : Face → ℕ) {a : ℝ} (ha : 2 ≤ a)
@@ -138,6 +144,8 @@ theorem naturalMesh_normalization (D : ℕ) {a : ℝ} (ha : 2 ≤ a) :
   unfold naturalMeshRatio
   rw [div_pow]
   field_simp [ha0.ne', hb0]
+
+omit [DecidableEq Edge] in
 
 /-- Exact identity between the physical cutoff face sum and the actual
 integer-lattice quadrature on one fixed box. -/

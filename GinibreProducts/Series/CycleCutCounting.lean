@@ -65,7 +65,7 @@ Applying this identity to original real Wick gluings additionally requires
 a bijection identifying their orientation classes with this Boolean index;
 that geometric identification is not proved by this algebraic identity. -/
 theorem two_real_orientation_classes (w : ℚ) :
-    (∑ b : Bool, w) = 2 * w := by
+    (∑ _b : Bool, w) = 2 * w := by
   simp
 
 end

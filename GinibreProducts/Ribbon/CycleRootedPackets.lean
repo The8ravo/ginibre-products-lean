@@ -30,6 +30,7 @@ private def castMatching {s : ℕ} {m n : Fin s → ℕ} (h : m = n)
     (M : Probability.PerfectMatching (MixedTraceSlots K m)) :
     Probability.PerfectMatching (MixedTraceSlots K n) := h ▸ M
 
+omit [NeZero K] in
 private theorem castMatching_compatible {s : ℕ} {m n : Fin s → ℕ} (h : m = n)
     (M : Probability.PerfectMatching (MixedTraceSlots K m))
     (hM : WickQuotient.traceColorCompatible K m M) :
@@ -37,6 +38,7 @@ private theorem castMatching_compatible {s : ℕ} {m n : Fin s → ℕ} (h : m =
   subst n
   exact hM
 
+omit [NeZero K] in
 private theorem castMatching_connected {s : ℕ} {m n : Fin s → ℕ} (h : m = n)
     (M : Probability.PerfectMatching (MixedTraceSlots K m))
     (hM : (traceGraph K m M).Connected) :
@@ -44,6 +46,7 @@ private theorem castMatching_connected {s : ℕ} {m n : Fin s → ℕ} (h : m = 
   subst n
   exact hM
 
+omit [NeZero K] in
 private theorem castMatching_defect {s : ℕ} {m n : Fin s → ℕ} (h : m = n)
     (M : Probability.PerfectMatching (MixedTraceSlots K m))
     (hM : (traceGraph K m M).defect = 0) :

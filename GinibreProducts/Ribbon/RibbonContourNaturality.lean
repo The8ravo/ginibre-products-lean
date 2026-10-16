@@ -88,10 +88,6 @@ def pullback (e : FlagIso F.map H.map) : LevelData F K where
       strip f := by rw [e.map2, D.rawColoring.strip] }
   level v := D.level (e.vertexEquiv v)
   unitSteps f := by
-    change (D.level (e.vertexEquiv (Quotient.mk _ f))).val + 1 =
-        (D.level (e.vertexEquiv (Quotient.mk _ (F.map.r0 f)))).val ∨
-      (D.level (e.vertexEquiv (Quotient.mk _ (F.map.r0 f)))).val + 1 =
-        (D.level (e.vertexEquiv (Quotient.mk _ f))).val
     rw [e.vertexEquiv_mk, e.vertexEquiv_mk, e.map0]
     exact D.unitSteps (e.equiv f)
   raw_eq_level f := by
@@ -159,7 +155,7 @@ theorem pullback_down (a : F.orientation.StartFlag) :
 
 theorem pullback_passage (a : F.orientation.StartFlag) :
     (D.pullback e).passage a = D.passage (D.startEquiv e hO a) := by
-  simp only [passage, D.pullback_down e hO, D.pullback_previous e hO] <;> rfl
+  simp only [passage, D.pullback_down e hO, D.pullback_previous e hO]; rfl
 
 theorem pullback_corner (a : F.orientation.StartFlag) :
     (D.pullback e).corner a = D.corner (D.startEquiv e hO a) := by
@@ -271,6 +267,7 @@ def expandedSlotEquiv (m : H.orientation.StartFlag → ℕ) :
     (congrArg (fun L => L + 1)
       (D.pullback_residualLength e hO a (m (D.startEquiv e hO a)))))
 
+omit [NeZero K] in
 @[simp] theorem expandedSlotEquiv_apply (m : H.orientation.StartFlag → ℕ)
     (a : F.orientation.StartFlag)
     (i : Fin ((D.pullback e).residualLength a (m (D.startEquiv e hO a)) + 1)) :
@@ -279,11 +276,13 @@ def expandedSlotEquiv (m : H.orientation.StartFlag → ℕ) :
         (congrArg (fun L => L + 1)
           (D.pullback_residualLength e hO a (m (D.startEquiv e hO a)))) i⟩ := rfl
 
+omit [NeZero K] in
 @[simp] theorem expandedSlotEquiv_val (m : H.orientation.StartFlag → ℕ)
     (x : SignedPairing.BoundarySlots
       (fun a => (D.pullback e).residualLength a (m (D.startEquiv e hO a)))) :
     (D.expandedSlotEquiv e hO m x).2.val = x.2.val := rfl
 
+omit [NeZero K] in
 theorem expandedSlotEquiv_interior (m : H.orientation.StartFlag → ℕ)
     (a : F.orientation.StartFlag)
     (i : Fin ((D.pullback e).residualLength a (m (D.startEquiv e hO a)))) :
@@ -293,6 +292,7 @@ theorem expandedSlotEquiv_interior (m : H.orientation.StartFlag → ℕ)
   apply Sigma.ext rfl
   exact heq_of_eq (Fin.ext rfl)
 
+omit [NeZero K] in
 theorem expandedSlotEquiv_succ (m : H.orientation.StartFlag → ℕ)
     (a : F.orientation.StartFlag)
     (i : Fin ((D.pullback e).residualLength a (m (D.startEquiv e hO a)))) :
@@ -302,6 +302,7 @@ theorem expandedSlotEquiv_succ (m : H.orientation.StartFlag → ℕ)
   apply Sigma.ext rfl
   exact heq_of_eq (Fin.ext rfl)
 
+omit [NeZero K] in
 theorem expandedSlotEquiv_last (m : H.orientation.StartFlag → ℕ)
     (a : F.orientation.StartFlag) :
     D.expandedSlotEquiv e hO m
@@ -314,6 +315,7 @@ theorem expandedSlotEquiv_last (m : H.orientation.StartFlag → ℕ)
     apply Fin.ext
     exact D.pullback_residualLength e hO a (m (D.startEquiv e hO a))
 
+omit [NeZero K] in
 theorem expandedSlotEquiv_zero (m : H.orientation.StartFlag → ℕ)
     (a : F.orientation.StartFlag) :
     D.expandedSlotEquiv e hO m ⟨a, 0⟩ = ⟨D.startEquiv e hO a, 0⟩ := by
@@ -385,6 +387,7 @@ theorem expandedPairing_relabel (m : H.orientation.StartFlag → ℕ)
     rw [SignedPairing.relabel_transpose]
     exact D.expandedPairing_transpose e hO m T x
 
+omit [NeZero K] in
 theorem expandedNext_naturality (m : H.orientation.StartFlag → ℕ)
     (x : SignedPairing.BoundarySlots
       (fun a => (D.pullback e).residualLength a (m (D.startEquiv e hO a)))) :
@@ -405,6 +408,7 @@ theorem expandedNext_naturality (m : H.orientation.StartFlag → ℕ)
       D.expandedSlotEquiv_succ, D.expandedSlotEquiv_interior,
       SignedPairing.boundaryExpandNext_apply_interior]
 
+omit [NeZero K] in
 theorem expandedNext_relabel (m : H.orientation.StartFlag → ℕ) :
     (D.expandedSlotEquiv e hO m).permCongr
         (SignedPairing.boundaryExpandNext
@@ -418,6 +422,7 @@ theorem expandedNext_relabel (m : H.orientation.StartFlag → ℕ) :
   rw [Equiv.permCongr_apply, Equiv.symm_apply_apply]
   exact D.expandedNext_naturality e hO m x
 
+omit [NeZero K] in
 theorem expandedPhase_naturality (m : H.orientation.StartFlag → ℕ)
     (x : SignedPairing.BoundarySlots
       (fun a => (D.pullback e).residualLength a (m (D.startEquiv e hO a)))) :

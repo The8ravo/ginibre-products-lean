@@ -1,5 +1,9 @@
-param([switch]$ListOnly)
+param([switch]$ListOnly, [ValidateRange(1,12)][int]$Jobs = 12,
+  [switch]$Resume, [switch]$AllowWarnings)
 $ErrorActionPreference = 'Stop'
+$projectUtf8 = [System.Text.UTF8Encoding]::new($false)
+[Console]::OutputEncoding = $projectUtf8
+$OutputEncoding = $projectUtf8
 $projectDir = $PSScriptRoot
 $moduleSources = @{}
 Get-ChildItem -LiteralPath $projectDir -File -Filter '*.lean' | ForEach-Object {
@@ -36,11 +40,14 @@ if ($LASTEXITCODE -ne 0 -or $actualMathlibRevision.Trim() -ne $expectedMathlibRe
   throw 'The cached mathlib checkout does not match the pinned project revision.'
 }
 Write-Output ('Pinned mathlib: ' + $actualMathlibRevision.Trim())
-foreach ($moduleName in $orderedModules) {
-  $compiledPath = Join-Path $projectDir ('.lake\build\lib\lean\' + $moduleName.Replace('.', '\') + '.olean')
-  New-Item -ItemType Directory -Path ([System.IO.Path]::GetDirectoryName($compiledPath)) -Force | Out-Null
-  Write-Output "Checking $moduleName"
-  & (Join-Path $projectDir 'CheckLean.ps1') -Source $moduleSources[$moduleName] -Output $compiledPath
-  if ($LASTEXITCODE -ne 0) { throw "Lean failed for $moduleName (exit $LASTEXITCODE)." }
+$python = Get-Command python -ErrorAction Stop
+$projectPowerShell = Join-Path $PSHOME 'pwsh.exe'
+if (-not (Test-Path -LiteralPath $projectPowerShell)) {
+  $projectPowerShell = Join-Path $PSHOME 'powershell.exe'
 }
-Write-Output "Verified $($orderedModules.Count) local modules, including the root audit closure."
+$buildArguments = @('-X', 'utf8', (Join-Path $projectDir 'verification/BuildLean.py'),
+  '--project', $projectDir, '--pwsh', $projectPowerShell, '--jobs', $Jobs)
+if ($Resume) { $buildArguments += '--resume' }
+if ($AllowWarnings) { $buildArguments += '--allow-warnings' }
+& $python.Source @buildArguments
+if ($LASTEXITCODE -ne 0) { throw ('Lean closure build failed (exit ' + $LASTEXITCODE + ').') }

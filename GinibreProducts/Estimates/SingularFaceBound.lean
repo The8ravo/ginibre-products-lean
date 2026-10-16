@@ -213,7 +213,6 @@ private theorem face_block_arithmetic_bound
               (b.factorial : ℝ)) := by
         rw [hfacEq]
         field_simp [hbpos.ne', hfac.ne']
-        <;> ring
       rw [hq] at harith
       have hqpred : b + 1 - 1 = b := by omega
       rw [hqpred] at harith

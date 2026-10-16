@@ -106,7 +106,7 @@ theorem directCodeBound_eq_edgeColorFactor (K : ℕ) (a b : Bool) :
   have hM : (K : ℝ) + 1 ≠ 0 := by positivity
   cases a <;> cases b <;> simp only [directCodeBound, Bool.false_eq_true,
     if_false, if_true]
-  all_goals field_simp [hM] <;> ring
+  all_goals field_simp [hM]
 
 /-- The exact two-end block sum satisfies the same powers of the endpoint
 directions as the direct-chain table. -/

@@ -20,6 +20,7 @@ open Estimates
 variable {Face Edge : Type*} [Fintype Face] [DecidableEq Face]
   [Fintype Edge] [DecidableEq Edge]
 
+omit [DecidableEq Face] [DecidableEq Edge] in
 /-- The two separate edge-end counts sum to the original face perimeters. -/
 theorem sum_edge_side_counts (d n : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) (m : LiteralSideCounts d n) :
@@ -36,6 +37,8 @@ theorem sum_edge_side_counts (d n : Face → ℕ)
       rw [Fintype.sum_sigma]
       exact Finset.sum_congr rfl (fun f _ => m.property f)
 
+omit [DecidableEq Face] [DecidableEq Edge] in
+
 /-- Critical reweighting of the actual edge coefficient product is exact,
 without any positivity or convergence assumption on the formal series. -/
 theorem prod_bivariateWeightedTerm_eq_total (d n : Face → ℕ)
@@ -50,6 +53,8 @@ theorem prod_bivariateWeightedTerm_eq_total (d n : Face → ℕ)
   rw [Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum,
     sum_edge_side_counts d n S m]
   ring
+
+omit [DecidableEq Edge] in
 
 /-- The mark multiplicities retain the same common critical power on the
 entire actual finite side-count fibre. -/
@@ -69,6 +74,8 @@ theorem marked_bivariateWeightedTerm_sum_eq_total (d n : Face → ℕ)
   apply Finset.sum_congr rfl
   intro m _
   ring
+
+omit [DecidableEq Edge] in
 
 /-- At the actual critical radius the common reweighting is exactly the
 normalization in the Gaussian trace defect term. -/

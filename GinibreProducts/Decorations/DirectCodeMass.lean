@@ -101,14 +101,14 @@ theorem directCodeMass_minus_plus_eq (K : ℕ) (x y : Fin (K + 1)) :
       1 + ((K : ℝ) + 1) ^ 2 * rho K ^ 2 := by
   rw [directCodeMass_eq_sum_ite, sum_turningCode]
   simp [codeCompatible, minimalUpperCount, DirectTurningCode.firstPeak,
-    DirectTurningCode.lastPeak] <;> ring
+    DirectTurningCode.lastPeak] ; ring
 
 theorem directCodeMass_plus_minus_eq (K : ℕ) (x y : Fin (K + 1)) :
     directCodeMass K x y false true =
       1 + ((K : ℝ) + 1) ^ 2 * rho K ^ 2 := by
   rw [directCodeMass_eq_sum_ite, sum_turningCode]
   simp [codeCompatible, minimalUpperCount, DirectTurningCode.firstPeak,
-    DirectTurningCode.lastPeak] <;> ring
+    DirectTurningCode.lastPeak] ; ring
 
 /-- If both ends increase outward, the two constructors have `K + 1` and
 `(K + 1)^3` unrestricted colour codes, respectively. -/
@@ -117,7 +117,7 @@ theorem directCodeMass_plus_plus_eq (K : ℕ) (x y : Fin (K + 1)) :
       ((K : ℝ) + 1) * rho K ^ 2 + ((K : ℝ) + 1) ^ 3 * rho K ^ 4 := by
   rw [directCodeMass_eq_sum_ite, sum_turningCode]
   simp [codeCompatible, minimalUpperCount, DirectTurningCode.firstPeak,
-    DirectTurningCode.lastPeak] <;> ring
+    DirectTurningCode.lastPeak] ; ring
 
 /-- The critical point is no larger than the inverse number of colours. -/
 theorem rho_le_color_inv {K : ℕ} (hK : 0 < K) :

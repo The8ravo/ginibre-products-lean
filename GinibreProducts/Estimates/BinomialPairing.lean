@@ -25,7 +25,7 @@ private lemma success_failure_ratio (K : ℕ) :
       1 - ((cycleSuccessProb K : unitInterval) : ℝ) := by
   simp only [cycleSuccessProb_coe]
   have h : (K : ℝ) + 1 ≠ 0 := by positivity
-  field_simp <;> ring
+  field_simp ; ring
 
 /-- The exact adjacent-mass recurrence, including the `j = T` boundary. -/
 lemma cycleBinomialMass_succ_mul (K n j : ℕ) :
@@ -218,7 +218,7 @@ lemma cyclePairedCubicAllowance_nonneg (n r : ℕ) :
   unfold cyclePairedCubicAllowance
   positivity
 
-private lemma paired_cubic_increment {n r : ℝ} (hn : 0 < n) (hr : 0 ≤ r) :
+private lemma paired_cubic_increment {n r : ℝ} (_hn : 0 < n) (hr : 0 ≤ r) :
     4 * r ^ 3 / n ^ 2 + 4 * (r + 1) ^ 2 / n ^ 2 ≤
       4 * (r + 1) ^ 3 / n ^ 2 := by
   have hnum : 4 * r ^ 3 + 4 * (r + 1) ^ 2 ≤ 4 * (r + 1) ^ 3 := by
@@ -411,7 +411,7 @@ lemma cycleBinomialMass_paired_deficit_bound (K n r : ℕ) (hK : 0 < K)
   induction r with
   | zero =>
       have hcenter := cycleBinomialMass_central_eq K n hK hn
-      simp only [Nat.sub_zero, Nat.zero_add] at hcenter ⊢
+      simp only [Nat.sub_zero] at hcenter ⊢
       rw [hcenter]
       simp [cyclePairedCubicAllowance]
   | succ r ih =>
@@ -499,12 +499,12 @@ lemma cycleBinomialMass_paired_deficit_bound (K n r : ℕ) (hK : 0 < K)
           nlinarith
         have hcoef := paired_coefficient_allowance hKone hnreal
           (Nat.cast_nonneg r)
-          (by convert hsmallR using 1 <;> ring)
+          (by convert hsmallR using 1)
         have hprev := ih hr'
         unfold cyclePairedCubicAllowance at hprev ⊢
         convert paired_deficit_step hXU hYU hA hB hprev
-          (by convert hcoef using 1 <;> push_cast <;> ring)
-          (cycleBinomialMass_nonneg K n (n + r)) using 1 <;> push_cast <;> ring
+          (by convert hcoef using 1)
+          (cycleBinomialMass_nonneg K n (n + r)) using 1 ; push_cast ; ring
       · have hlarge : n < 2 * (r + 1) := by omega
         have hnreal : (0 : ℝ) < n := Nat.cast_pos.mpr hn
         have ha : (1 : ℝ) ≤ ((r + 1 : ℕ) : ℝ) := by

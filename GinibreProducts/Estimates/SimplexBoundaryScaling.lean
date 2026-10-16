@@ -32,6 +32,8 @@ def simplexQuarterClosedBoundaryEnvelope (L η : ℝ) (z : I → ℝ) : ℝ := b
   classical
   exact if ∃ j : Option I, simplexSideLength L z j ≤ η then simplexQuarterEnvelope L z else 0
 
+omit [DecidableEq I] in
+
 theorem measurableSet_simplexClosedSmallSide (L η : ℝ) :
     MeasurableSet {z : I → ℝ | ∃ j : Option I, simplexSideLength L z j ≤ η} := by
   have heq : {z : I → ℝ | ∃ j : Option I, simplexSideLength L z j ≤ η} =
@@ -53,6 +55,8 @@ theorem integrable_simplexQuarterClosedBoundaryEnvelope {L : ℝ} (hL : 0 < L) (
     simp only [Set.indicator_apply, Set.mem_setOf_eq, simplexQuarterClosedBoundaryEnvelope]
   exact heq ▸ h
 
+omit [DecidableEq I] in
+
 theorem simplexQuarterBoundaryEnvelope_nonneg (η : ℝ) (z : I → ℝ) :
     0 ≤ simplexQuarterBoundaryEnvelope η z := by
   classical
@@ -61,6 +65,8 @@ theorem simplexQuarterBoundaryEnvelope_nonneg (η : ℝ) (z : I → ℝ) :
   · exact simplexQuarterEnvelope_nonneg _ _
   · exact le_rfl
 
+omit [DecidableEq I] in
+
 theorem simplexQuarterClosedBoundaryEnvelope_nonneg (L η : ℝ) (z : I → ℝ) :
     0 ≤ simplexQuarterClosedBoundaryEnvelope L η z := by
   classical
@@ -68,6 +74,7 @@ theorem simplexQuarterClosedBoundaryEnvelope_nonneg (L η : ℝ) (z : I → ℝ)
   split_ifs
   · exact simplexQuarterEnvelope_nonneg _ _
   · exact le_rfl
+omit [DecidableEq I] in
 
 theorem simplexQuarterClosedBoundaryEnvelope_eq_zero_of_nonpos (L : ℝ) {η : ℝ}
     (hη : η ≤ 0) : simplexQuarterClosedBoundaryEnvelope (I := I) L η = 0 := by
@@ -80,6 +87,8 @@ theorem simplexQuarterClosedBoundaryEnvelope_eq_zero_of_nonpos (L : ℝ) {η : �
     simp only [simplexQuarterClosedBoundaryEnvelope, if_neg hs, Pi.zero_apply]
   · simp only [simplexQuarterClosedBoundaryEnvelope, simplexQuarterEnvelope, if_neg hz,
       ite_self, Pi.zero_apply]
+
+omit [DecidableEq I] in
 
 theorem simplexQuarterClosedBoundaryEnvelope_le_scaledOpen {L η : ℝ}
     (hL : 0 < L) (hη : 0 < η) (z : I → ℝ) :

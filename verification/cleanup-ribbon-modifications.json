@@ -1,0 +1,5352 @@
+{
+  "schema_version": 1,
+  "scope": "stage GinibreProducts/Ribbon/*.lean only",
+  "source_edit_status": "FROZEN_FOR_ROOT_COMPILER",
+  "lean_checks_run": false,
+  "production_edited": false,
+  "baseline_log": "verification/main-closure-fresh-build.log",
+  "baseline_log_sha256": "7E4F8341653CE4E194AFB649C2F31642F8109156AC1401D392E720A61482D7A7",
+  "generated_utc": "2026-10-16T00:34:12.121718+00:00",
+  "warning_count_in_scope": 219,
+  "changed_file_count": 79,
+  "files": [
+    {
+      "source": "GinibreProducts/Ribbon/ActualMapClass.lean",
+      "before_sha256": "93FC6FA15497A707EBD0E9FC2BD482FD656830D56DE0B0D0249BE6E3C0C561CF",
+      "after_sha256": "A1BE66AB340D8C4FB03A0E823CA7F22C4FBD445549B14099B695E69E05C3164B",
+      "before_bytes": 4554,
+      "after_bytes": 4551,
+      "edit_records": 1
+    },
+    {
+      "source": "GinibreProducts/Ribbon/AttachedTreeFlagMap.lean",
+      "before_sha256": "F60404D3C638BF907DD2E742FDD570F12CFFA17A7343C7037FCDA6734194C02E",
+      "after_sha256": "FA9A64EFEBABBBB299F6EAC5E4EBB10277FE997C2106565BD6136F517F15DC99",
+      "before_bytes": 46899,
+      "after_bytes": 46902,
+      "edit_records": 2
+    },
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryGap.lean",
+      "before_sha256": "39E190D404A6367B44CA473072311A84FF7FBB76886CFA668CBFD1864B0FA05F",
+      "after_sha256": "20829F1C14D1E1666BDA789E7A07DD5713B353B2491DC81D23A768E05353BDAE",
+      "before_bytes": 9222,
+      "after_bytes": 9229,
+      "edit_records": 5
+    },
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryPhaseWord.lean",
+      "before_sha256": "FBE3ACD52525FAC0D9A1653A63927D40B5D2A633F3038FFB3C58A6AE6101AB08",
+      "after_sha256": "D8BCBCC9F6B0812EA42D93C4D4FB2BF984F3ED9EF8214327D74E8FA100DB8AE0",
+      "before_bytes": 13322,
+      "after_bytes": 13398,
+      "edit_records": 4
+    },
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryTraceDecoder.lean",
+      "before_sha256": "CCB495AAE8123CE07E9C6624123E6567F4BD57AEBBEF5203FBF7954987C8D6FF",
+      "after_sha256": "0A7FD225658BF26203D477C46EC2D8282CA000B4130BDF6696EA98EBB2337792",
+      "before_bytes": 18382,
+      "after_bytes": 18403,
+      "edit_records": 1
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CoreForest.lean",
+      "before_sha256": "96A2CF3D3A1685E15B47BE422F7CCBBA3E61FBB29292D1D5FFC888F239B9DBF5",
+      "after_sha256": "108E730E366280EE7CE612AD72013F15B43EB0D9192DD9E26839DB915CE3548D",
+      "before_bytes": 18916,
+      "after_bytes": 18906,
+      "edit_records": 2
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleBlockContourCounting.lean",
+      "before_sha256": "1B51B354B4EF37FC712D31F4BDE5D0C54D251C9D069AC3808F68527EF7DC80DD",
+      "after_sha256": "79941960DF852FDE704612CC693AC18DCA7D97B0ECF723AEE7B0702A9E2FA2ED",
+      "before_bytes": 9787,
+      "after_bytes": 9825,
+      "edit_records": 2
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleBlockLowerOrder.lean",
+      "before_sha256": "D990199E888E62F0ED59DA438A6F6AC833709353D9E2C33640F558436F5DAA1F",
+      "after_sha256": "700B9E4CE25D266800D394DEB37D46DD8AB4FE6C90500B8A369C00BE67687C11",
+      "before_bytes": 11161,
+      "after_bytes": 11256,
+      "edit_records": 5
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleBlockWords.lean",
+      "before_sha256": "90036057267453EAA5EAE0ABA214266FC2F1AC448675989CBE0B3C26432DAF53",
+      "after_sha256": "E0D5DEBE7848643E38DBD4625C64B0561E769FFC04CCA1609F1292816681A0D5",
+      "before_bytes": 18372,
+      "after_bytes": 18483,
+      "edit_records": 5
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleColorBlocks.lean",
+      "before_sha256": "492B540CD29BFD20CE915D10DDE99F57C0226A25866656FEB9A7574541FEAB9C",
+      "after_sha256": "6F29C6BAD30AE0D9B43CE322D2B0D14CC76B7E8E0D6052BCBD072EC732E4674C",
+      "before_bytes": 15180,
+      "after_bytes": 15238,
+      "edit_records": 4
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "before_sha256": "91D9EEE544EC2ECD7B81751796A8ADE163328A72305B439EFEE7EF497C1C99D1",
+      "after_sha256": "E0F0EE6A9C3A14D829CD95A560C0D7A21855C4889F267E29743F231182A2E3EE",
+      "before_bytes": 24221,
+      "after_bytes": 24506,
+      "edit_records": 15
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleCuts.lean",
+      "before_sha256": "7D573AA4D1AF2492B7C6BC72BE1308CB41E3E5F052C4081F320CCCFC47E5B678",
+      "after_sha256": "CA9E9E34F8555452443903BE728FFA15EAEC6D6E439689760F6AE28521B3CEB0",
+      "before_bytes": 16052,
+      "after_bytes": 16054,
+      "edit_records": 2
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleFaceOrientation.lean",
+      "before_sha256": "D3B127CE37F1B1FE097470750C7788AC37B3645DEC25AEBD2F8B2A8FC87DF62B",
+      "after_sha256": "4730BDF72215BCDD374DCA12F032EEB12753B755D0CD1894F5B0D05C65146FAB",
+      "before_bytes": 3389,
+      "after_bytes": 3452,
+      "edit_records": 3
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleFlagModel.lean",
+      "before_sha256": "82A007672930004D9D292985BB4243D3A8758122B37483B0427C54FEAD58E1EE",
+      "after_sha256": "3D74E8AFDFBDD5C56B997D0FD84A1BEA9B73EC9F94F337E817DCA2B51852495D",
+      "before_bytes": 27509,
+      "after_bytes": 27570,
+      "edit_records": 12
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleNormalForm.lean",
+      "before_sha256": "C14AED260E0910CDD7AD377D02AB74EECE3ED1314E5053F0A6EE144EE613DF30",
+      "after_sha256": "DA88A88D7D17095FC0D8AEC2EE7E1BCAA1001BDA7E848D481BF2686357A762BF",
+      "before_bytes": 13793,
+      "after_bytes": 13856,
+      "edit_records": 3
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleOrientationCoordinates.lean",
+      "before_sha256": "5B74BE8FC00678E41D21F454CFA4BD6644242790A38B94005E5BCB89F911B980",
+      "after_sha256": "E076E75E3493630DE8ACA651CF6B6BFCEA92CCAECDE441A2AAE6E60892301398",
+      "before_bytes": 12577,
+      "after_bytes": 12619,
+      "edit_records": 2
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CyclePacketExtensionality.lean",
+      "before_sha256": "4A75A13336F21FF32B20C579B1A8042A363F7B64D9BC0005DE9A516D5B7858EA",
+      "after_sha256": "46038F617D6A9FB1D4B839ECFA92983A1276B098694AD71D0AA9354192AB371E",
+      "before_bytes": 8571,
+      "after_bytes": 8590,
+      "edit_records": 1
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CyclePacketFaces.lean",
+      "before_sha256": "6EDF0DFA5C8C00F7F0079E6252CC873EBCA2375A0354520AA1079BDFF636B528",
+      "after_sha256": "28547194CEB87DF7E9ACBBD6E56F0259EB9667B5DECA073569A339266C7A7823",
+      "before_bytes": 3306,
+      "after_bytes": 3363,
+      "edit_records": 3
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CyclePacketLevels.lean",
+      "before_sha256": "4F309D19CD518EDE1048BF9935023AB73A62D9428E4018148E2E07156E9C702F",
+      "after_sha256": "8E60AABE025CD9CC03EE4F639E9F3F42D804D105D94737CCAEE8000BF31CE480",
+      "before_bytes": 5901,
+      "after_bytes": 5920,
+      "edit_records": 1
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CyclePacketRoot.lean",
+      "before_sha256": "4DDCFCBB3F5130E9CCB7F2DD18D4DE385DAD0810CB1081A2E12C67F346018667",
+      "after_sha256": "8471A1B989119BD29908E3759CC99BB2A0B87799662A67C1D85041A6D0719D8B",
+      "before_bytes": 7353,
+      "after_bytes": 7391,
+      "edit_records": 2
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleReduction.lean",
+      "before_sha256": "D38C626991D0670B59CF7E8C8374D95FABEF2441F593B29B79E7113AD6C3DB62",
+      "after_sha256": "2015C7BDE580BD4BF2181D5C20094988F68AEF9B0CEBBD07D8F88E5EB2C42B17",
+      "before_bytes": 9861,
+      "after_bytes": 9862,
+      "edit_records": 1
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleRootedBlockCorners.lean",
+      "before_sha256": "428E3D01F934088597C9F27C21B2B13C1420ACB3F28764E7F7156900DF49543F",
+      "after_sha256": "2B2BE1187627EDDFAE978CC2523BDDBA57F367A594E9D3303E352C68D262DCEB",
+      "before_bytes": 6668,
+      "after_bytes": 6653,
+      "edit_records": 1
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleRootedPacketCounting.lean",
+      "before_sha256": "2CE9A6ED45602E61C4BE3BA343E824FC8C4E59CC759F347B6FA74F9F624E3D73",
+      "after_sha256": "939EBAEA4D4EC0906607AEC1BA062263AD3242FD24D2217880AB556964488BDD",
+      "before_bytes": 9526,
+      "after_bytes": 9564,
+      "edit_records": 2
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleRootedPackets.lean",
+      "before_sha256": "4A14D108A22FBC06B6DB92F4CA641331586B61D88B11944A2C602504A166CBCD",
+      "after_sha256": "97528CFCB88805F49BD2C0AE8D4E98821FA75A4F2422E48FE031CA83EA6A2237",
+      "before_bytes": 3718,
+      "after_bytes": 3775,
+      "edit_records": 3
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleTraceDecoding.lean",
+      "before_sha256": "63E60222E22199A670ECCBA0E3D42CC1A83EB9A2192A5DA9BB4B2E74E19914DE",
+      "after_sha256": "FB71AE2A1F8EC29C507AFC403C255BA3B500CACBA08CCC936D2EBC222C356371",
+      "before_bytes": 12016,
+      "after_bytes": 12111,
+      "edit_records": 5
+    },
+    {
+      "source": "GinibreProducts/Ribbon/DirectEnumeration.lean",
+      "before_sha256": "D49C6411630ABEA86E6FB4D7224897B80825F55014A5B90ECCFF2F6B1627E88F",
+      "after_sha256": "44ABE08904082460B81C56E2E9329D2DA2FCC6D0BB52FC4B7BFDE4611510015E",
+      "before_bytes": 13319,
+      "after_bytes": 13321,
+      "edit_records": 2
+    },
+    {
+      "source": "GinibreProducts/Ribbon/EdgeSubdivision.lean",
+      "before_sha256": "CC4FB0CB271FB6DA3A1B06374AD2922548C40DEDF3EC934717B5A30AC7BFCCF9",
+      "after_sha256": "EE5D861D74BE9B6D2E11B6883525345D447B8B27B65FE5B1D4824F1F4CAD1B4E",
+      "before_bytes": 16239,
+      "after_bytes": 16221,
+      "edit_records": 2
+    },
+    {
+      "source": "GinibreProducts/Ribbon/EdgeSubdivisionEndpointColors.lean",
+      "before_sha256": "E53F1A7541EFAC240FFD5012952DD75B54E697A0083F53B0322A6B703A2FD2CD",
+      "after_sha256": "B8BCE6B8A184A03BDD07945016C4CE03C2BE5EF80E967C5487A79C8B97C3485E",
+      "before_bytes": 4305,
+      "after_bytes": 4351,
+      "edit_records": 2
+    },
+    {
+      "source": "GinibreProducts/Ribbon/EdgeSubdivisionLevels.lean",
+      "before_sha256": "7F91F3BC726258871CE5FCB68906C5C1B80C54885944CAAC5B8C7581980955C7",
+      "after_sha256": "F6AC0283E4B04D9328683222512C108BF3F6B294CD2B7C06DD16116201464191",
+      "before_bytes": 9578,
+      "after_bytes": 9601,
+      "edit_records": 1
+    },
+    {
+      "source": "GinibreProducts/Ribbon/EdgeSubdivisionRigidity.lean",
+      "before_sha256": "453E132B87705B55973D0DB181D7005081075229DC2EE93DE82E8A0AA3B3281E",
+      "after_sha256": "8533A2A856628EF58A9B8A5A90897BD493EF7594DB7A64FE0F53F62915712EE8",
+      "before_bytes": 11769,
+      "after_bytes": 11790,
+      "edit_records": 1
+    },
+    {
+      "source": "GinibreProducts/Ribbon/Euler.lean",
+      "before_sha256": "35D14C1329E4B6C2C9CAB22CA9B91FC0A84AF74934A4A8A4AE1325DA56A3593F",
+      "after_sha256": "7C3B185016F0494F65ACD884E59BFEEC0270E441C2E6475E054FB40EF3DF6F6B",
+      "before_bytes": 35530,
+      "after_bytes": 35221,
+      "edit_records": 9
+    },
+    {
+      "source": "GinibreProducts/Ribbon/FirstReturn.lean",
+      "before_sha256": "513C37DA61D98DD513CF163C08B029C01824ECAEFE2FAEADA9F3B840630B6672",
+      "after_sha256": "435C8A7D8D966C8E350D59819F27D33CA35F65AD5C2DD9C8477E5E13F54B579B",
+      "before_bytes": 9554,
+      "after_bytes": 9594,
+      "edit_records": 2
+    },
+    {
+      "source": "GinibreProducts/Ribbon/FlagDegreeOne.lean",
+      "before_sha256": "E8D43B1FE79F1EB4D54A36B7C1B085A6EAE923A38038D971969017AECAC89E84",
+      "after_sha256": "6AFA0EBD3239197BF1A1931DEB32BDC5EC0845357BF113292026FD406EF72951",
+      "before_bytes": 3085,
+      "after_bytes": 3127,
+      "edit_records": 2
+    },
+    {
+      "source": "GinibreProducts/Ribbon/FlagLeafPruning.lean",
+      "before_sha256": "33FB7AD2F1E686B08E48824772F1AB18235CD14AC9A497DA0C2BBC91352B2097",
+      "after_sha256": "373ACD07A1F12D914AB5EC66C18B6DADC1755F0ED0B92032FA2F3F9A459AB8EE",
+      "before_bytes": 14706,
+      "after_bytes": 14687,
+      "edit_records": 1
+    },
+    {
+      "source": "GinibreProducts/Ribbon/FlagSuppressionNaturality.lean",
+      "before_sha256": "7E2BB376DF79D3085C5A3F0DFBBF2F791B68271759AADA95B747769918D15BAC",
+      "after_sha256": "AF12859BA1F74F7C21B4595BE729F4ABE2F50959B1F61F2164FF8D3DDC4F7E9F",
+      "before_bytes": 5950,
+      "after_bytes": 5780,
+      "edit_records": 3
+    },
+    {
+      "source": "GinibreProducts/Ribbon/LeafHistoryDefect.lean",
+      "before_sha256": "AF3081E1F498505598832F9E2ADD8401274CB95307F142EC19F65A461B0F15D0",
+      "after_sha256": "A9A4CB3FCC276198398407E2D660B1973A14D4A7797E2544F6893A50E7EC6FB9",
+      "before_bytes": 1055,
+      "after_bytes": 1056,
+      "edit_records": 1
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainBlocks.lean",
+      "before_sha256": "EF17801726837F0B54F7B2D473C95B931512286AE161FF6842843E9CBA9CB76C",
+      "after_sha256": "478466D327909DFBDEAB6F8CE0B93847DA52B7D4F06A41FD8B7F80D6D8A6216B",
+      "before_bytes": 22290,
+      "after_bytes": 22480,
+      "edit_records": 10
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainCanonicalCorners.lean",
+      "before_sha256": "DC3721D10862ABA855D002B180821D441B6C4239BC28B6F0DF320A7331FEFCE9",
+      "after_sha256": "C9F1D26ABC597980085973FF79980A606DE562BA37204739A863EA950C548AD9",
+      "before_bytes": 7822,
+      "after_bytes": 7785,
+      "edit_records": 7
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainCornerIntervals.lean",
+      "before_sha256": "8DADC8F92EE8767284137A9B70649D13498E8220F2C2C648ABA3C4989D727EF6",
+      "after_sha256": "74DE159F22A17EAC1080F7461B06C0F90B6D439B38301CB3CA05C1B291C22F94",
+      "before_bytes": 8003,
+      "after_bytes": 7940,
+      "edit_records": 3
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainCornerLists.lean",
+      "before_sha256": "62ADA6F08A5118118458F7C47F8088FBEC8B1F95AFA71E0CD8F5907B2A13D5FF",
+      "after_sha256": "E51B9546D8C146C0333BE90F60EA4FC9B744C3D07AA8D0078AF9B9DDE56E5500",
+      "before_bytes": 6884,
+      "after_bytes": 6941,
+      "edit_records": 3
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainLowerOrder.lean",
+      "before_sha256": "403F1C5C88080EDFEAEAF89AD02FC488301E2701A259386C44C3758552BEE446",
+      "after_sha256": "426340D3EAE54ACDC847E176D10DD2FA64D37A3EF60213BBDAD1EB45E18402D3",
+      "before_bytes": 11349,
+      "after_bytes": 11411,
+      "edit_records": 5
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OrientedPresentation.lean",
+      "before_sha256": "7EB508252FA0D253FEC6EC720E73E15FA29B51604F4EB3963C5E2B32FC9E17AF",
+      "after_sha256": "8443A9B2B7CF5EFD075818E340440783B5BBF66139B6E3B437E8B548C0C9AB07",
+      "before_bytes": 12163,
+      "after_bytes": 11929,
+      "edit_records": 4
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OwnedBoundaryMarks.lean",
+      "before_sha256": "0D8391B8CD71DB6C660723D4169938765231DBF0DD077904B0D181EC746CD3EB",
+      "after_sha256": "1CEC1DFF12E070B3CBDE9FEAEDBE1A5A05CAFECE91AF15D40AC7BEA329EEF45B",
+      "before_bytes": 5354,
+      "after_bytes": 5392,
+      "edit_records": 2
+    },
+    {
+      "source": "GinibreProducts/Ribbon/PositiveTraceCodedPacketForests.lean",
+      "before_sha256": "3101C922303956AF6968E7B60E9E959F2BD93EB432A7537BE2165390B9ED9031",
+      "after_sha256": "86E574D4D74DBD71FE811114ABA14F8409BDB4B4EE453FDEDA9650254411D31D",
+      "before_bytes": 10155,
+      "after_bytes": 10193,
+      "edit_records": 2
+    },
+    {
+      "source": "GinibreProducts/Ribbon/PositiveTracePlanCornerCoordinates.lean",
+      "before_sha256": "7AAE2A3DF87198DB6B8EF1A940D8CC6D0CA2B136036FDF80CBA69FD69814C69A",
+      "after_sha256": "569907E587A6C1A66311BD91584DE9B3A43440E8AAC3E6D182A1CAE06299BA39",
+      "before_bytes": 11583,
+      "after_bytes": 11531,
+      "edit_records": 1
+    },
+    {
+      "source": "GinibreProducts/Ribbon/PositiveTracePlanRows.lean",
+      "before_sha256": "30C701A7DE75926BFFF9763CD1C58A879C87594DA9E2CB520BE63827719D5424",
+      "after_sha256": "69B2D17981361AEF7313E3D4BEAC716F0D130A033171308F56CAEF546EEE0F23",
+      "before_bytes": 8510,
+      "after_bytes": 8529,
+      "edit_records": 1
+    },
+    {
+      "source": "GinibreProducts/Ribbon/PruningCornerComponents.lean",
+      "before_sha256": "37C07101AEFF26AD8E756F9BB071816C2F6923C0C39689C9EF2F2C2BAE2086E5",
+      "after_sha256": "DCC4E24450E83FD1AD91636D8A964D2622F26C4E31B24C6B2BCA9F3A9AB1FD89",
+      "before_bytes": 18363,
+      "after_bytes": 18366,
+      "edit_records": 2
+    },
+    {
+      "source": "GinibreProducts/Ribbon/PruningFirstReturn.lean",
+      "before_sha256": "B570C80FCD25BCCE68497D9874C1E4A52FDE8DFC546CF9B3A242F6160CEBC0D6",
+      "after_sha256": "BD158E1BA663E8AC4DA0C7A855BFC7DC6DAFD6F700A52111F14DC83B7D034435",
+      "before_bytes": 9019,
+      "after_bytes": 9021,
+      "edit_records": 1
+    },
+    {
+      "source": "GinibreProducts/Ribbon/PruningHistory.lean",
+      "before_sha256": "448BDB8B432F2B7D21F7A74F3BB0A996EED43A56E4B066560D8AFBEA6DE334B8",
+      "after_sha256": "FCA558A9424D2BCBDB1335A5EA8DC378FA34682089EC65433791CCE0ED9758E5",
+      "before_bytes": 5341,
+      "after_bytes": 5344,
+      "edit_records": 2
+    },
+    {
+      "source": "GinibreProducts/Ribbon/PruningTransport.lean",
+      "before_sha256": "B8A5F61CD6FDFA9633CFFA02488CFBBA14252235DF278226CACEF18F89926664",
+      "after_sha256": "F69CBBDC13C3785463C1737426A22D6A9D512012DC0BB1D61DEB210806EE64C9",
+      "before_bytes": 11268,
+      "after_bytes": 11272,
+      "edit_records": 4
+    },
+    {
+      "source": "GinibreProducts/Ribbon/RibbonColoredContours.lean",
+      "before_sha256": "28040FCC1944367C53BCB31368A6A95F829B3361A5B1E58F716511B36448CE54",
+      "after_sha256": "DE2CE2B03772DB5275651B5722EEAC10D9ECA86E619728B14D09A04795FECB58",
+      "before_bytes": 23880,
+      "after_bytes": 23765,
+      "edit_records": 2
+    },
+    {
+      "source": "GinibreProducts/Ribbon/RibbonContourNaturality.lean",
+      "before_sha256": "57FDB9AEC22C9FE24DCF85FC1BA76E28FA36A952591CDE913808ED4DD13E0F5A",
+      "after_sha256": "8BAFF1867D9A6C40B4D1E4B8FB4010E59BCF026AD90A75BAC9499AF9BCBA85E7",
+      "before_bytes": 22342,
+      "after_bytes": 22209,
+      "edit_records": 12
+    },
+    {
+      "source": "GinibreProducts/Ribbon/RibbonContourRowEquiv.lean",
+      "before_sha256": "C54D544D09E1A51D827A52BA0EFC37EC4B09DAD8334B99530CAC079FFEF29452",
+      "after_sha256": "AEE122F1453AD16818B1B451A59B943BC302F04E7DCB5A3832E13F3B04531324",
+      "before_bytes": 27286,
+      "after_bytes": 27305,
+      "edit_records": 1
+    },
+    {
+      "source": "GinibreProducts/Ribbon/RibbonPruning.lean",
+      "before_sha256": "C052B5F299EA59EA2D228348052585A9F4D13E04299CFB0B1F858AC16ED41A8F",
+      "after_sha256": "6C32EF01BF88C2DFF71553A61B9A2B5F856B9E5AAD4A292F170CF33FC3700386",
+      "before_bytes": 8969,
+      "after_bytes": 8973,
+      "edit_records": 3
+    },
+    {
+      "source": "GinibreProducts/Ribbon/SignedLeaf.lean",
+      "before_sha256": "F0AF97A117ECC53D6EF5DCEB8C4A6805D1CA0ED6064805B9CFE974B5E8784E9C",
+      "after_sha256": "5C12ABF2D74DDABAEE837BCABB90E7876091D79AEF43484FE52BF98F454F8F77",
+      "before_bytes": 11490,
+      "after_bytes": 11469,
+      "edit_records": 1
+    },
+    {
+      "source": "GinibreProducts/Ribbon/StartPresentation.lean",
+      "before_sha256": "A77F0B2529016988A1631C55862E319B6F0745F99915BAD5A89AAF8D0E3585B0",
+      "after_sha256": "6FB58EE1CE9676BCB4F0CDBD6FB91A04D4F906AC2DD5F36E706004B263D5BC29",
+      "before_bytes": 2145,
+      "after_bytes": 2121,
+      "edit_records": 1
+    },
+    {
+      "source": "GinibreProducts/Ribbon/Suppression.lean",
+      "before_sha256": "D04ED1D193A0473304474A70E8C4298D6010B251F3ABF64F505FF9CF70FA0B10",
+      "after_sha256": "FEAF8B407DEBAF29AD768DFD6630D12E257CF7DD6FAEF7F49A9FA84C0E740A13",
+      "before_bytes": 24754,
+      "after_bytes": 24755,
+      "edit_records": 1
+    },
+    {
+      "source": "GinibreProducts/Ribbon/SuppressionFirstReturn.lean",
+      "before_sha256": "15322C41BB41690CD9F02272E6D424E5D7CD17EC5B2EBA049A528A463C33191C",
+      "after_sha256": "0380D517A9E43B8995C632E99B195124B5584D1301E51EA23ADBFA268DEE3519",
+      "before_bytes": 13620,
+      "after_bytes": 13622,
+      "edit_records": 1
+    },
+    {
+      "source": "GinibreProducts/Ribbon/SuppressionHighCarrier.lean",
+      "before_sha256": "36635ED133E855441F82E9FAEB91280E7615B72E63982B36EFDCAAEDEA03524E",
+      "after_sha256": "5356C59D7CE2E4F347D69B58211308D0D201A449D485FED0C8524DBA810DF304",
+      "before_bytes": 12743,
+      "after_bytes": 12744,
+      "edit_records": 1
+    },
+    {
+      "source": "GinibreProducts/Ribbon/SuppressionSubdivisionExtraction.lean",
+      "before_sha256": "AD1028F1CD33B6801C926765427238D9749D1DF75D6CF1BD38C4571F2864E748",
+      "after_sha256": "21D27582CAFBB76928AC787ADA270E74CB5D6182B628C3263B3B367EBDC0F524",
+      "before_bytes": 6543,
+      "after_bytes": 6547,
+      "edit_records": 1
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceBoundaryPeakPhase.lean",
+      "before_sha256": "0E3A492EABC7F3F79E095B2CB8FC766E1FD97C71702A9B7CEA999C05E0F8C881",
+      "after_sha256": "06D17A1FF9111F92FC490CA5865E9F17F488AD994CC6B84DF14EC7F643A2E9D2",
+      "before_bytes": 2973,
+      "after_bytes": 2972,
+      "edit_records": 2
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceBoundaryPhases.lean",
+      "before_sha256": "9EC7D6FFED9F4C71F144F040F918FFA1B5C94E9706F809F24B9EC8ED738CAF43",
+      "after_sha256": "D26BE152B60C6818D6EF7F11D063C5CFA24B4FAEF39EC5BB204737B56ABF33D2",
+      "before_bytes": 17566,
+      "after_bytes": 17456,
+      "edit_records": 6
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceCornerMarks.lean",
+      "before_sha256": "FEA77B2E53B27F5387E057591FB227A809CA83BCC6F9986BCB8C49077CF9B4A1",
+      "after_sha256": "7F6ECBF5C010AB52E6577F39123B646978F35C6137533B62C8092EBE6CC1F6CE",
+      "before_bytes": 6336,
+      "after_bytes": 6338,
+      "edit_records": 2
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceCornerRows.lean",
+      "before_sha256": "55A72D7C7632954969BD7341E93FD259447357E84286C5F75848D7EF31A4667A",
+      "after_sha256": "4D83835CBE26BCE374CCE0A8B82C5F88D802F712A267A4EAB32F54858E127095",
+      "before_bytes": 24654,
+      "after_bytes": 24757,
+      "edit_records": 13
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceCycleForward.lean",
+      "before_sha256": "92D0C670829026963EEE2F6DF69BC62CA7B03DD5AB0CF9E73C268A43587E3689",
+      "after_sha256": "DF9324AC0963BD6F0DD09E0CE309FEB26D8D038ECAA782B5AF5A664A2202096C",
+      "before_bytes": 24181,
+      "after_bytes": 24200,
+      "edit_records": 1
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceCycleRows.lean",
+      "before_sha256": "5163C3C3A66F4D095677C84BD5F57BF53D46F86A263A89885CB0EED5324BD4FC",
+      "after_sha256": "85500F5D549EE62B4FCCDF8D799F0F18B5426E1DF4E6525564FF555CAA46EB77",
+      "before_bytes": 16262,
+      "after_bytes": 16319,
+      "edit_records": 3
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceExpansionFaces.lean",
+      "before_sha256": "60C7B6BAE7CA7D03B32A4641449268EE323672D1655C9F1B63FBB7C4017E7EAB",
+      "after_sha256": "EBE1BA84C58663576FE054F79342FF58F5CCF53DEC25270F06CBD9C9B35FA457",
+      "before_bytes": 4971,
+      "after_bytes": 5028,
+      "edit_records": 3
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceExpansionLetters.lean",
+      "before_sha256": "6AFDE790F685EAE7DA35B51429B89D03FBFD41CA0A73C1F83359628DE273473E",
+      "after_sha256": "FFD490381863E0FF300D16FE743F069932218DE77E3D32EFA876C3DE8A63FF7D",
+      "before_bytes": 4369,
+      "after_bytes": 4407,
+      "edit_records": 2
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceForestExpansion.lean",
+      "before_sha256": "4BF4D9EEA7B16E0BC4A9FA5AFD88A7228E113D4AE1E46EEC40CC3C45A0199029",
+      "after_sha256": "101A154D484E12E1C6E601329F19CDB494288B0C1C588333D38B7B5D0F7D51A5",
+      "before_bytes": 7346,
+      "after_bytes": 7350,
+      "edit_records": 1
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceGluing.lean",
+      "before_sha256": "5321BF73D65FDB5CAC739C95FC4906D5F87878C7471D4B57AD457449D170F22E",
+      "after_sha256": "2CF4483F14713ED116DBFE7B2B47044FB373A7EA1E1F22A3DA938FAF71531BD7",
+      "before_bytes": 21880,
+      "after_bytes": 21879,
+      "edit_records": 1
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceLevels.lean",
+      "before_sha256": "C8058F411D8BA4E1F9195ADCE61CA96B5870E1E357150152E85B80BD12A80E18",
+      "after_sha256": "C9B3D92E500FD982D177EEF615A00405DD6FD07F10C5AB4237FBB75F253C32ED",
+      "before_bytes": 8465,
+      "after_bytes": 8455,
+      "edit_records": 1
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceOwnedExpansionMarks.lean",
+      "before_sha256": "0FA50A59170C1C873C7E809EF5B4419562E874AE27E75F971EBBC66152F09DC4",
+      "after_sha256": "E7AE63A0C972A9C6855142294D6849F374F8513CE3C1DA39694ED918F403CBB9",
+      "before_bytes": 12419,
+      "after_bytes": 12457,
+      "edit_records": 2
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TracePeakCorners.lean",
+      "before_sha256": "E89A87125C2C797596A1C291134D243365F94FDC6956C2515575F598EE6B6DF8",
+      "after_sha256": "04EFAD9907058F2F39DBEA6B915791ECB08D56EE328747F73C1E45E5F88ED317",
+      "before_bytes": 10094,
+      "after_bytes": 10004,
+      "edit_records": 3
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TracePositivePacketEncoding.lean",
+      "before_sha256": "1101AFCF0D94B9073F28522BEA49A210E26922E69998656369EB9386041649E4",
+      "after_sha256": "D384EEC61D4602D1C87829D298E0D3442343E6D222979DE5352FF3B4A920AA1E",
+      "before_bytes": 12017,
+      "after_bytes": 12093,
+      "edit_records": 4
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TracePositiveWordPlan.lean",
+      "before_sha256": "3F33043892AA6B3747B0C132307FAD34A9FD5C1D2F1E699AA8C97305D5C1FB34",
+      "after_sha256": "313AAEFB11DFD2CBF3DC7B91DF3C59AB09B7D623EA006F64FE0C0B78CABE1904",
+      "before_bytes": 24725,
+      "after_bytes": 24532,
+      "edit_records": 4
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TracePruning.lean",
+      "before_sha256": "49F7B5B4823645C21BA864BC1B27976B714842D292271021A7E2E7A0F194F963",
+      "after_sha256": "9607B266C42808E0A816F5E0E349F547787AB15750172364B31E0AAE0DBB83AF",
+      "before_bytes": 6482,
+      "after_bytes": 6484,
+      "edit_records": 2
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TreeNormalForm.lean",
+      "before_sha256": "BBF8981EB4888886CD4748A669664DE4DE5EB48EE1863776961F47E0B4183809",
+      "after_sha256": "E8EF38841927617827C14DFCEB18F34103739E97AC7C221702FBD871D869CCF5",
+      "before_bytes": 7729,
+      "after_bytes": 7730,
+      "edit_records": 1
+    },
+    {
+      "source": "GinibreProducts/Ribbon/ValleyFreeEnumeration.lean",
+      "before_sha256": "EAC74FA778B82FC9DF4BB532C2506ADCA19110189A832F76A39DA97BCFB5BD65",
+      "after_sha256": "28B869569C01F05A0A68EE622BD0BD97B513BD4B08F2797BE4556E4E8731BB33",
+      "before_bytes": 8487,
+      "after_bytes": 8488,
+      "edit_records": 1
+    },
+    {
+      "source": "GinibreProducts/Ribbon/WordLevel.lean",
+      "before_sha256": "3493B0AA1641C58E06A4B4142F4206011E45AFFD9744C2478A828C7EC926E0B8",
+      "after_sha256": "CFF7DE2CB43CA954D3A608865D079BE44C0C629895973445380B8E094E448154",
+      "before_bytes": 9717,
+      "after_bytes": 9423,
+      "edit_records": 8
+    }
+  ],
+  "edits": [
+    {
+      "source": "GinibreProducts/Ribbon/ActualMapClass.lean",
+      "old_line": 24,
+      "old": "  simp [StandardFlags, Fintype.card_prod] <;> omega",
+      "new": "  simp [StandardFlags, Fintype.card_prod]; omega",
+      "operations": [
+        "replace unnecessary sequence focus"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/AttachedTreeFlagMap.lean",
+      "old_line": 98,
+      "old": "    ∀ (hconn : G.IsInducedConnected S) (htwo : G.IsTwoClosed T)",
+      "new": "    ∀ (_hconn : G.IsInducedConnected S) (_htwo : G.IsTwoClosed T)",
+      "operations": [
+        "mark unused binder explicitly",
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0349",
+        "W0350"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/AttachedTreeFlagMap.lean",
+      "old_line": 99,
+      "old": "      (hne : T.Nonempty) (F : FiniteOrientedRibbon)",
+      "new": "      (_hne : T.Nonempty) (F : FiniteOrientedRibbon)",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0351"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryGap.lean",
+      "old_line": 64,
+      "operation": "declaration-local omit",
+      "inserted": "omit hb in",
+      "warning_ids": [
+        "W0078"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryGap.lean",
+      "old_line": 70,
+      "old": "  apply arrival_of_length_certificate (endpoint_mem p A b a n hb hfirst hend)",
+      "new": "  apply arrival_of_length_certificate (endpoint_mem p A b a n hfirst hend)",
+      "operations": [
+        "caller after omitting unused hb"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryGap.lean",
+      "old_line": 85,
+      "operation": "declaration-local omit",
+      "inserted": "omit hend in",
+      "warning_ids": [
+        "W0079"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryGap.lean",
+      "old_line": 104,
+      "old": "  · exact no_repeat p A b a n hb hfirst hend (by omega) (by omega) (by omega) hval",
+      "new": "  · exact no_repeat p A b n hb hfirst (by omega) (by omega) (by omega) hval",
+      "operations": [
+        "caller after omitting unused hend and its unused endpoint a"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryGap.lean",
+      "old_line": 105,
+      "old": "  · exact no_repeat p A b a n hb hfirst hend (by omega) (by omega) (by omega) hval.symm",
+      "new": "  · exact no_repeat p A b n hb hfirst (by omega) (by omega) (by omega) hval.symm",
+      "operations": [
+        "caller after omitting unused hend and its unused endpoint a"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryPhaseWord.lean",
+      "old_line": 25,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0327"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryPhaseWord.lean",
+      "old_line": 33,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0328"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryPhaseWord.lean",
+      "old_line": 59,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0329"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryPhaseWord.lean",
+      "old_line": 62,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0330"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryTraceDecoder.lean",
+      "old_line": 155,
+      "operation": "declaration-local omit",
+      "inserted": "omit [Fintype α] in",
+      "warning_ids": [
+        "W0331"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CoreForest.lean",
+      "old_line": 100,
+      "old": "    (hx : x ∈ S) (hy : y ∈ G.inducedComponent S x) :",
+      "new": "    (_hx : x ∈ S) (hy : y ∈ G.inducedComponent S x) :",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0313"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CoreForest.lean",
+      "old_line": 128,
+      "old": "          simp [deleteVertex, and_assoc]",
+      "new": "          simp [deleteVertex]",
+      "operations": [
+        "remove_unused_simp_list_element"
+      ],
+      "warning_ids": [
+        "W0314"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleBlockContourCounting.lean",
+      "old_line": 140,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0526"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleBlockContourCounting.lean",
+      "old_line": 149,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0527"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleBlockLowerOrder.lean",
+      "old_line": 74,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero L] in",
+      "warning_ids": [
+        "W0431"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleBlockLowerOrder.lean",
+      "old_line": 130,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero L] in",
+      "warning_ids": [
+        "W0432"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleBlockLowerOrder.lean",
+      "old_line": 134,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero L] in",
+      "warning_ids": [
+        "W0433"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleBlockLowerOrder.lean",
+      "old_line": 141,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero L] in",
+      "warning_ids": [
+        "W0434"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleBlockLowerOrder.lean",
+      "old_line": 172,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero L] in",
+      "warning_ids": [
+        "W0435"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleBlockWords.lean",
+      "old_line": 58,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero L] [NeZero r] in",
+      "warning_ids": [
+        "W0436"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleBlockWords.lean",
+      "old_line": 249,
+      "old": "  inj' t u h := congrArg Sigma.fst (B.partition.positionEquiv.injective h)",
+      "new": "  inj' _t _u h := congrArg Sigma.fst (B.partition.positionEquiv.injective h)",
+      "operations": [
+        "mark unused binder explicitly",
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0437",
+        "W0438"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleBlockWords.lean",
+      "old_line": 359,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero L] [NeZero r] in",
+      "warning_ids": [
+        "W0439"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleBlockWords.lean",
+      "old_line": 405,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero L] [NeZero r] in",
+      "warning_ids": [
+        "W0440"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleBlockWords.lean",
+      "old_line": 415,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero r] in",
+      "warning_ids": [
+        "W0441"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleColorBlocks.lean",
+      "old_line": 123,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero L] in",
+      "warning_ids": [
+        "W0427"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleColorBlocks.lean",
+      "old_line": 148,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero L] in",
+      "warning_ids": [
+        "W0428"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleColorBlocks.lean",
+      "old_line": 174,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero L] in",
+      "warning_ids": [
+        "W0429"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleColorBlocks.lean",
+      "old_line": 193,
+      "old": "theorem arc_valleyFree {c : ZMod L → Fin (K + 1)} (hc : CyclicUnitSteps c)",
+      "new": "theorem arc_valleyFree {c : ZMod L → Fin (K + 1)} (_hc : CyclicUnitSteps c)",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0430"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "old_line": 177,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0451"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "old_line": 195,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0452"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "old_line": 200,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0453"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "old_line": 205,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0454"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "old_line": 209,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0455"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "old_line": 212,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0456"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "old_line": 239,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0457"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "old_line": 392,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0458"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "old_line": 395,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0459"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "old_line": 398,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0460"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "old_line": 408,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0461"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "old_line": 426,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0462"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "old_line": 457,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0463"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "old_line": 464,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0464"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "old_line": 477,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0465"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleCuts.lean",
+      "old_line": 278,
+      "old": "  left_inv q := Subtype.ext rfl",
+      "new": "  left_inv _q := Subtype.ext rfl",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0425"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleCuts.lean",
+      "old_line": 279,
+      "old": "  right_inv q := Subtype.ext rfl",
+      "new": "  right_inv _q := Subtype.ext rfl",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0426"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleFaceOrientation.lean",
+      "old_line": 22,
+      "operation": "declaration-local omit",
+      "inserted": "omit [Fintype α] in",
+      "warning_ids": [
+        "W0446"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleFaceOrientation.lean",
+      "old_line": 35,
+      "operation": "declaration-local omit",
+      "inserted": "omit [Fintype α] in",
+      "warning_ids": [
+        "W0447"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleFaceOrientation.lean",
+      "old_line": 73,
+      "operation": "declaration-local omit",
+      "inserted": "omit [Fintype α] in",
+      "warning_ids": [
+        "W0448"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleFlagModel.lean",
+      "old_line": 76,
+      "operation": "declaration-local omit",
+      "inserted": "omit [Fintype α] in",
+      "warning_ids": [
+        "W0414"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleFlagModel.lean",
+      "old_line": 119,
+      "operation": "declaration-local omit",
+      "inserted": "omit [Fintype α] in",
+      "warning_ids": [
+        "W0415"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleFlagModel.lean",
+      "old_line": 206,
+      "operation": "declaration-local omit",
+      "inserted": "omit [Fintype α] in",
+      "warning_ids": [
+        "W0416"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleFlagModel.lean",
+      "old_line": 256,
+      "old": "  cases hτ : M.degreeTwoCycleHolonomy root",
+      "new": "  cases M.degreeTwoCycleHolonomy root",
+      "operations": [
+        "remove unused cases equation"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleFlagModel.lean",
+      "old_line": 257,
+      "old": "  · simp only [hτ, Bool.false_eq_true, ↓reduceIte, pow_zero, Equiv.Perm.one_apply]",
+      "new": "  · simp only [Bool.false_eq_true, ↓reduceIte, pow_zero, Equiv.Perm.one_apply]",
+      "operations": [
+        "remove_unused_simp_list_element"
+      ],
+      "warning_ids": [
+        "W0417"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleFlagModel.lean",
+      "old_line": 258,
+      "old": "  · simp only [hτ, ↓reduceIte, pow_zero, Equiv.Perm.one_apply]",
+      "new": "  · simp only [↓reduceIte, pow_zero, Equiv.Perm.one_apply]",
+      "operations": [
+        "remove_unused_simp_list_element"
+      ],
+      "warning_ids": [
+        "W0418"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleFlagModel.lean",
+      "old_line": 368,
+      "old": "  map0 x := (M.degreeTwoCycleFlagEquiv hdegree hconn root).apply_symm_apply _",
+      "new": "  map0 _x := (M.degreeTwoCycleFlagEquiv hdegree hconn root).apply_symm_apply _",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0419"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleFlagModel.lean",
+      "old_line": 369,
+      "old": "  map1 x := (M.degreeTwoCycleFlagEquiv hdegree hconn root).apply_symm_apply _",
+      "new": "  map1 _x := (M.degreeTwoCycleFlagEquiv hdegree hconn root).apply_symm_apply _",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0420"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleFlagModel.lean",
+      "old_line": 370,
+      "old": "  map2 x := (M.degreeTwoCycleFlagEquiv hdegree hconn root).apply_symm_apply _",
+      "new": "  map2 _x := (M.degreeTwoCycleFlagEquiv hdegree hconn root).apply_symm_apply _",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0421"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleFlagModel.lean",
+      "old_line": 410,
+      "operation": "declaration-local omit",
+      "inserted": "omit [Fintype α] in",
+      "warning_ids": [
+        "W0422"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleFlagModel.lean",
+      "old_line": 574,
+      "old": "  · simp only [hτ, Bool.false_eq_true, ↓reduceIte]",
+      "new": "  · simp only [Bool.false_eq_true, ↓reduceIte]",
+      "operations": [
+        "remove_unused_simp_list_element"
+      ],
+      "warning_ids": [
+        "W0423"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleFlagModel.lean",
+      "old_line": 580,
+      "old": "  · simp only [hτ, ↓reduceIte]",
+      "new": "  · simp only [↓reduceIte]",
+      "operations": [
+        "remove_unused_simp_list_element"
+      ],
+      "warning_ids": [
+        "W0424"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleNormalForm.lean",
+      "old_line": 92,
+      "operation": "declaration-local omit",
+      "inserted": "omit [Fintype α] in",
+      "warning_ids": [
+        "W0442"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleNormalForm.lean",
+      "old_line": 123,
+      "operation": "declaration-local omit",
+      "inserted": "omit [Fintype α] in",
+      "warning_ids": [
+        "W0443"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleNormalForm.lean",
+      "old_line": 129,
+      "operation": "declaration-local omit",
+      "inserted": "omit [Fintype α] in",
+      "warning_ids": [
+        "W0444"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleOrientationCoordinates.lean",
+      "old_line": 35,
+      "operation": "declaration-local omit",
+      "inserted": "omit [Fintype α] in",
+      "warning_ids": [
+        "W0449"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleOrientationCoordinates.lean",
+      "old_line": 231,
+      "operation": "declaration-local omit",
+      "inserted": "omit [Fintype α] in",
+      "warning_ids": [
+        "W0450"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CyclePacketExtensionality.lean",
+      "old_line": 26,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0513"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CyclePacketFaces.lean",
+      "old_line": 33,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0518"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CyclePacketFaces.lean",
+      "old_line": 41,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0519"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CyclePacketFaces.lean",
+      "old_line": 67,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0520"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CyclePacketLevels.lean",
+      "old_line": 16,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0510"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CyclePacketRoot.lean",
+      "old_line": 17,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0511"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CyclePacketRoot.lean",
+      "old_line": 32,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0512"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleReduction.lean",
+      "old_line": 128,
+      "old": "      ∃ c : C.Flag, Fintype.card C.Flag = 4 ∧",
+      "new": "      ∃ _c : C.Flag, Fintype.card C.Flag = 4 ∧",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0445"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleRootedBlockCorners.lean",
+      "old_line": 102,
+      "old": "  cases hpass : W.passage i <;> simp only [hpass, reduceCtorEq, ↓reduceIte]",
+      "new": "  cases W.passage i <;> simp only [reduceCtorEq, ↓reduceIte]",
+      "operations": [
+        "remove unused cases equation",
+        "remove unused simp argument"
+      ],
+      "warning_ids": [
+        "W0521"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleRootedPacketCounting.lean",
+      "old_line": 54,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0528"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleRootedPacketCounting.lean",
+      "old_line": 80,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0529"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleRootedPackets.lean",
+      "old_line": 33,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0507"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleRootedPackets.lean",
+      "old_line": 40,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0508"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleRootedPackets.lean",
+      "old_line": 47,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0509"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleTraceDecoding.lean",
+      "old_line": 49,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0502"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleTraceDecoding.lean",
+      "old_line": 55,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0503"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleTraceDecoding.lean",
+      "old_line": 66,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0504"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleTraceDecoding.lean",
+      "old_line": 71,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0505"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleTraceDecoding.lean",
+      "old_line": 76,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0506"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/DirectEnumeration.lean",
+      "old_line": 32,
+      "old": "    (hp : p ≤ L)",
+      "new": "    (_hp : p ≤ L)",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0126"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/DirectEnumeration.lean",
+      "old_line": 245,
+      "old": "    (hpeak : HasPeakColor c L m) (hL : 0 < L)",
+      "new": "    (hpeak : HasPeakColor c L m) (_hL : 0 < L)",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0127"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/EdgeSubdivision.lean",
+      "old_line": 269,
+      "old": "      cases hd : P.edgeHolonomy a <;> simp [hd, edgeSubdivisionFlagEmbedding]",
+      "new": "      cases P.edgeHolonomy a <;> simp [edgeSubdivisionFlagEmbedding]",
+      "operations": [
+        "remove unused cases equation",
+        "remove unused simp argument"
+      ],
+      "warning_ids": [
+        "W0304"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/EdgeSubdivision.lean",
+      "old_line": 278,
+      "old": "      cases hd : P.edgeHolonomy a <;> simp [hd, edgeSubdivisionFlagEmbedding]",
+      "new": "      cases P.edgeHolonomy a <;> simp [edgeSubdivisionFlagEmbedding]",
+      "operations": [
+        "remove unused cases equation",
+        "remove unused simp argument"
+      ],
+      "warning_ids": [
+        "W0305"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/EdgeSubdivisionEndpointColors.lean",
+      "old_line": 69,
+      "operation": "declaration-local omit",
+      "inserted": "omit [Fintype Dart] in",
+      "warning_ids": [
+        "W0321"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/EdgeSubdivisionEndpointColors.lean",
+      "old_line": 78,
+      "operation": "declaration-local omit",
+      "inserted": "omit [Fintype Dart] in",
+      "warning_ids": [
+        "W0322"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/EdgeSubdivisionLevels.lean",
+      "old_line": 30,
+      "operation": "declaration-local omit",
+      "inserted": "omit [Fintype Dart] in",
+      "warning_ids": [
+        "W0320"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/EdgeSubdivisionRigidity.lean",
+      "old_line": 121,
+      "operation": "declaration-local omit",
+      "inserted": "omit [Fintype α] in",
+      "warning_ids": [
+        "W0319"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/Euler.lean",
+      "old_line": 75,
+      "old": "private theorem invariant_pow {α : Type*} (τ : Equiv.Perm α)",
+      "new": "",
+      "operations": [
+        "remove confirmed unreferenced private helper"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/Euler.lean",
+      "old_line": 76,
+      "old": "    (f : EuclideanSpace ℝ α) (hf : ∀ x, f (τ x) = f x) (m : ℕ) (x : α) :",
+      "new": "",
+      "operations": [
+        "remove confirmed unreferenced private helper"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/Euler.lean",
+      "old_line": 77,
+      "old": "    f ((τ ^ m) x) = f x := by",
+      "new": "",
+      "operations": [
+        "remove confirmed unreferenced private helper"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/Euler.lean",
+      "old_line": 78,
+      "old": "  induction m generalizing x with",
+      "new": "",
+      "operations": [
+        "remove confirmed unreferenced private helper"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/Euler.lean",
+      "old_line": 79,
+      "old": "  | zero => simp",
+      "new": "",
+      "operations": [
+        "remove confirmed unreferenced private helper"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/Euler.lean",
+      "old_line": 80,
+      "old": "  | succ m ih =>",
+      "new": "",
+      "operations": [
+        "remove confirmed unreferenced private helper"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/Euler.lean",
+      "old_line": 81,
+      "old": "      rw [pow_succ, Equiv.Perm.mul_apply, ih]",
+      "new": "",
+      "operations": [
+        "remove confirmed unreferenced private helper"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/Euler.lean",
+      "old_line": 82,
+      "old": "      exact hf x",
+      "new": "",
+      "operations": [
+        "remove confirmed unreferenced private helper"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/Euler.lean",
+      "old_line": 83,
+      "old": "",
+      "new": "",
+      "operations": [
+        "remove confirmed unreferenced private helper"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/FirstReturn.lean",
+      "old_line": 149,
+      "operation": "declaration-local omit",
+      "inserted": "omit [Finite α] in",
+      "warning_ids": [
+        "W0074"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/FirstReturn.lean",
+      "old_line": 201,
+      "operation": "declaration-local omit",
+      "inserted": "omit [Finite α] in",
+      "warning_ids": [
+        "W0075"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/FlagDegreeOne.lean",
+      "old_line": 11,
+      "operation": "declaration-local omit",
+      "inserted": "omit [Fintype α] in",
+      "warning_ids": [
+        "W0058"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/FlagDegreeOne.lean",
+      "old_line": 20,
+      "operation": "declaration-local omit",
+      "inserted": "omit [Fintype α] in",
+      "warning_ids": [
+        "W0059"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/FlagLeafPruning.lean",
+      "old_line": 408,
+      "old": "  simp only [a, b, tip, or_assoc, or_left_comm, or_comm]",
+      "new": "  simp only [a, b, tip, or_left_comm]",
+      "operations": [
+        "remove_unused_simp_list_element",
+        "remove_unused_simp_list_element"
+      ],
+      "warning_ids": [
+        "W0056",
+        "W0057"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/FlagSuppressionNaturality.lean",
+      "old_line": 16,
+      "old": "    change D.center (e.equiv (M.r1 f)) ↔ D.center (e.equiv f)",
+      "new": "",
+      "operations": [
+        "remove reported no-op change"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/FlagSuppressionNaturality.lean",
+      "old_line": 20,
+      "old": "    change D.center (e.equiv (M.r2 f)) ↔ D.center (e.equiv f)",
+      "new": "",
+      "operations": [
+        "remove reported no-op change"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/FlagSuppressionNaturality.lean",
+      "old_line": 24,
+      "old": "    change ¬ D.center (e.equiv (M.r0 f))",
+      "new": "",
+      "operations": [
+        "remove reported no-op change"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/LeafHistoryDefect.lean",
+      "old_line": 27,
+      "old": "theorem IsLeafPruning.face_card (history : t.IsLeafPruning) :",
+      "new": "theorem IsLeafPruning.face_card (_history : t.IsLeafPruning) :",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0334"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainBlocks.lean",
+      "old_line": 46,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero L] in",
+      "warning_ids": [
+        "W0294"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainBlocks.lean",
+      "old_line": 97,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero L] in",
+      "warning_ids": [
+        "W0295"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainBlocks.lean",
+      "old_line": 107,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero L] in",
+      "warning_ids": [
+        "W0296"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainBlocks.lean",
+      "old_line": 124,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero L] in",
+      "warning_ids": [
+        "W0297"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainBlocks.lean",
+      "old_line": 127,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero L] in",
+      "warning_ids": [
+        "W0298"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainBlocks.lean",
+      "old_line": 308,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero L] in",
+      "warning_ids": [
+        "W0299"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainBlocks.lean",
+      "old_line": 401,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero L] in",
+      "warning_ids": [
+        "W0300"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainBlocks.lean",
+      "old_line": 422,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero L] in",
+      "warning_ids": [
+        "W0301"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainBlocks.lean",
+      "old_line": 465,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero L] in",
+      "warning_ids": [
+        "W0302"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainBlocks.lean",
+      "old_line": 475,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero L] in",
+      "warning_ids": [
+        "W0303"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainCanonicalCorners.lean",
+      "old_line": 32,
+      "old": "theorem canonical_corner_falling {a b m p : ℕ} (ha : a ≤ m) (hb : b ≤ m)",
+      "new": "theorem canonical_corner_falling {a b m p : ℕ} (ha : a ≤ m) (_hb : b ≤ m)",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0385"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainCanonicalCorners.lean",
+      "old_line": 49,
+      "old": "theorem canonical_corner_peak {a b m : ℕ} (ha : a < m) (hb : b < m) :",
+      "new": "theorem canonical_corner_peak {a b m : ℕ} (ha : a < m) (_hb : b < m) :",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0386"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainCanonicalCorners.lean",
+      "old_line": 82,
+      "old": "    List.map_map, Function.comp_apply, monotoneRun]",
+      "new": "    List.map_map, monotoneRun]",
+      "operations": [
+        "remove_unused_simp_list_element"
+      ],
+      "warning_ids": [
+        "W0387"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainCanonicalCorners.lean",
+      "old_line": 92,
+      "old": "    (hpeak : m - a ≤ lo) (hlo : lo ≤ canonicalLength a b m) :",
+      "new": "    (hpeak : m - a ≤ lo) (_hlo : lo ≤ canonicalLength a b m) :",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0388"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainCanonicalCorners.lean",
+      "old_line": 96,
+      "old": "  simp only [cornerRange, List.range'_eq_map_range, List.map_map, Function.comp_apply]",
+      "new": "  simp only [cornerRange, List.range'_eq_map_range, List.map_map]",
+      "operations": [
+        "remove_unused_simp_list_element"
+      ],
+      "warning_ids": [
+        "W0389"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainCanonicalCorners.lean",
+      "old_line": 129,
+      "old": "    (hpos : 0 < canonicalLength a b m) :",
+      "new": "    (_hpos : 0 < canonicalLength a b m) :",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0390"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainCanonicalCorners.lean",
+      "old_line": 158,
+      "old": "theorem canonicalInterior_add_lower_eq_end {c i m : ℕ} (hc : c ≤ m) (hi : i < m) :",
+      "new": "theorem canonicalInterior_add_lower_eq_end {c i m : ℕ} (_hc : c ≤ m) (hi : i < m) :",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0391"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainCornerIntervals.lean",
+      "old_line": 78,
+      "old": "    List.range'_eq_map_range, List.map_map, Function.comp_apply, Decorations.directCorners]",
+      "new": "    List.range'_eq_map_range, List.map_map, Decorations.directCorners]",
+      "operations": [
+        "remove_unused_simp_list_element"
+      ],
+      "warning_ids": [
+        "W0382"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainCornerIntervals.lean",
+      "old_line": 92,
+      "old": "    List.map_map, Function.comp_apply]",
+      "new": "    List.map_map]",
+      "operations": [
+        "remove_unused_simp_list_element"
+      ],
+      "warning_ids": [
+        "W0383"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainCornerIntervals.lean",
+      "old_line": 102,
+      "old": "    List.map_map, Function.comp_apply]",
+      "new": "    List.map_map]",
+      "operations": [
+        "remove_unused_simp_list_element"
+      ],
+      "warning_ids": [
+        "W0384"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainCornerLists.lean",
+      "old_line": 22,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero L] in",
+      "warning_ids": [
+        "W0392"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainCornerLists.lean",
+      "old_line": 88,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero L] in",
+      "warning_ids": [
+        "W0393"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainCornerLists.lean",
+      "old_line": 93,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero L] in",
+      "warning_ids": [
+        "W0394"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainLowerOrder.lean",
+      "old_line": 68,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero L] in",
+      "warning_ids": [
+        "W0289"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainLowerOrder.lean",
+      "old_line": 83,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero L] in",
+      "warning_ids": [
+        "W0290"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainLowerOrder.lean",
+      "old_line": 86,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero L] in",
+      "warning_ids": [
+        "W0291"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainLowerOrder.lean",
+      "old_line": 101,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero L] in",
+      "warning_ids": [
+        "W0292"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainLowerOrder.lean",
+      "old_line": 262,
+      "old": "  simp only [Nat.add_zero, W.partition.start_add_gap t] at h",
+      "new": "  simp only [W.partition.start_add_gap t] at h",
+      "operations": [
+        "remove_unused_simp_list_element"
+      ],
+      "warning_ids": [
+        "W0293"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OrientedPresentation.lean",
+      "old_line": 40,
+      "old": "    change decide (level (Quotient.mk M.vertexSetoid (M.r0 (M.r0 f))) <",
+      "new": "",
+      "operations": [
+        "remove reported no-op change"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OrientedPresentation.lean",
+      "old_line": 41,
+      "old": "        level (Quotient.mk M.vertexSetoid (M.r0 f))) =",
+      "new": "",
+      "operations": [
+        "remove reported no-op change"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OrientedPresentation.lean",
+      "old_line": 42,
+      "old": "      !decide (level (Quotient.mk M.vertexSetoid (M.r0 f)) <",
+      "new": "",
+      "operations": [
+        "remove reported no-op change"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OrientedPresentation.lean",
+      "old_line": 43,
+      "old": "        level (Quotient.mk M.vertexSetoid f))",
+      "new": "",
+      "operations": [
+        "remove reported no-op change"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OwnedBoundaryMarks.lean",
+      "old_line": 43,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0332"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OwnedBoundaryMarks.lean",
+      "old_line": 63,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0333"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/PositiveTraceCodedPacketForests.lean",
+      "old_line": 40,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0412"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/PositiveTraceCodedPacketForests.lean",
+      "old_line": 161,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0413"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/PositiveTracePlanCornerCoordinates.lean",
+      "old_line": 61,
+      "old": "local notation \"LD\" => PositiveTracePacket.levels D",
+      "new": "",
+      "operations": [
+        "remove unused LD local notation"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/PositiveTracePlanRows.lean",
+      "old_line": 103,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0411"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/PruningCornerComponents.lean",
+      "old_line": 149,
+      "old": "    ∀ (hconn : G.IsInducedConnected S) (htwo : G.IsTwoClosed T)",
+      "new": "    ∀ (_hconn : G.IsInducedConnected S) (_htwo : G.IsTwoClosed T)",
+      "operations": [
+        "mark unused binder explicitly",
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0315",
+        "W0316"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/PruningCornerComponents.lean",
+      "old_line": 150,
+      "old": "      (hne : T.Nonempty) (F : FiniteOrientedRibbon)",
+      "new": "      (_hne : T.Nonempty) (F : FiniteOrientedRibbon)",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0317"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/PruningFirstReturn.lean",
+      "old_line": 28,
+      "old": "  inj' f g h := Subtype.ext (t.inclusion.injective (congrArg Subtype.val h))",
+      "new": "  inj' _f _g h := Subtype.ext (t.inclusion.injective (congrArg Subtype.val h))",
+      "operations": [
+        "mark unused binder explicitly",
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0311",
+        "W0312"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/PruningHistory.lean",
+      "old_line": 36,
+      "old": "    ∀ (hconn : G.IsInducedConnected S) (htwo : G.IsTwoClosed T)",
+      "new": "    ∀ (_hconn : G.IsInducedConnected S) (_htwo : G.IsTwoClosed T)",
+      "operations": [
+        "mark unused binder explicitly",
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0064",
+        "W0065"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/PruningHistory.lean",
+      "old_line": 37,
+      "old": "      (hne : T.Nonempty) (F : FiniteOrientedRibbon)",
+      "new": "      (_hne : T.Nonempty) (F : FiniteOrientedRibbon)",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0066"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/PruningTransport.lean",
+      "old_line": 259,
+      "old": "      left_inv := fun v => Subtype.ext (Subtype.ext rfl)",
+      "new": "      left_inv := fun _v => Subtype.ext (Subtype.ext rfl)",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0052"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/PruningTransport.lean",
+      "old_line": 260,
+      "old": "      right_inv := fun v => Subtype.ext rfl }",
+      "new": "      right_inv := fun _v => Subtype.ext rfl }",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0053"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/PruningTransport.lean",
+      "old_line": 270,
+      "old": "      left_inv := fun d => Subtype.ext (Subtype.ext rfl)",
+      "new": "      left_inv := fun _d => Subtype.ext (Subtype.ext rfl)",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0054"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/PruningTransport.lean",
+      "old_line": 271,
+      "old": "      right_inv := fun d => Subtype.ext rfl }",
+      "new": "      right_inv := fun _d => Subtype.ext rfl }",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0055"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/RibbonColoredContours.lean",
+      "old_line": 142,
+      "old": "  change D.rawColoring.raw",
+      "new": "",
+      "operations": [
+        "remove reported no-op change"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/RibbonColoredContours.lean",
+      "old_line": 143,
+      "old": "    (InvolutionPairColoring.start F.map.r0 F.orientation.endpoint (F.map.r2 a.val)) = _",
+      "new": "",
+      "operations": [
+        "remove reported no-op change"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/RibbonContourNaturality.lean",
+      "old_line": 91,
+      "old": "    change (D.level (e.vertexEquiv (Quotient.mk _ f))).val + 1 =",
+      "new": "",
+      "operations": [
+        "remove reported no-op change"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/RibbonContourNaturality.lean",
+      "old_line": 92,
+      "old": "        (D.level (e.vertexEquiv (Quotient.mk _ (F.map.r0 f)))).val ∨",
+      "new": "",
+      "operations": [
+        "remove reported no-op change"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/RibbonContourNaturality.lean",
+      "old_line": 93,
+      "old": "      (D.level (e.vertexEquiv (Quotient.mk _ (F.map.r0 f)))).val + 1 =",
+      "new": "",
+      "operations": [
+        "remove reported no-op change"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/RibbonContourNaturality.lean",
+      "old_line": 94,
+      "old": "        (D.level (e.vertexEquiv (Quotient.mk _ f))).val",
+      "new": "",
+      "operations": [
+        "remove reported no-op change"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/RibbonContourNaturality.lean",
+      "old_line": 162,
+      "old": "  simp only [passage, D.pullback_down e hO, D.pullback_previous e hO] <;> rfl",
+      "new": "  simp only [passage, D.pullback_down e hO, D.pullback_previous e hO]; rfl",
+      "operations": [
+        "replace unnecessary sequence focus"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/RibbonContourNaturality.lean",
+      "old_line": 274,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0337"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/RibbonContourNaturality.lean",
+      "old_line": 282,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0338"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/RibbonContourNaturality.lean",
+      "old_line": 287,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0339"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/RibbonContourNaturality.lean",
+      "old_line": 296,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0340"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/RibbonContourNaturality.lean",
+      "old_line": 305,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0341"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/RibbonContourNaturality.lean",
+      "old_line": 317,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0342"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/RibbonContourNaturality.lean",
+      "old_line": 421,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0343"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/RibbonContourRowEquiv.lean",
+      "old_line": 418,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0381"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/RibbonPruning.lean",
+      "old_line": 101,
+      "old": "    ∀ (hconn : G.IsInducedConnected S) (htwo : G.IsTwoClosed T)",
+      "new": "    ∀ (_hconn : G.IsInducedConnected S) (_htwo : G.IsTwoClosed T)",
+      "operations": [
+        "mark unused binder explicitly",
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0060",
+        "W0061"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/RibbonPruning.lean",
+      "old_line": 102,
+      "old": "      (hne : T.Nonempty) (F : FiniteOrientedRibbon)",
+      "new": "      (_hne : T.Nonempty) (F : FiniteOrientedRibbon)",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0062"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/RibbonPruning.lean",
+      "old_line": 199,
+      "old": "      ∃ e : FiniteMultigraph.IncidenceEquiv H.graph",
+      "new": "      ∃ _e : FiniteMultigraph.IncidenceEquiv H.graph",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0063"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/SignedLeaf.lean",
+      "old_line": 183,
+      "old": "    and_false, false_and, and_true, or_false, false_or, or_comm]",
+      "new": "    and_false, and_true, false_or, or_comm]",
+      "operations": [
+        "remove_unused_simp_list_element",
+        "remove_unused_simp_list_element"
+      ],
+      "warning_ids": [
+        "W0171",
+        "W0172"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/StartPresentation.lean",
+      "old_line": 25,
+      "old": "    Equiv.symm_apply_apply, Equiv.apply_symm_apply]",
+      "new": "    Equiv.apply_symm_apply]",
+      "operations": [
+        "remove_unused_simp_list_element"
+      ],
+      "warning_ids": [
+        "W0307"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/Suppression.lean",
+      "old_line": 572,
+      "old": "  have hvcard := D.graph_card_vertex_add_one",
+      "new": "  have _hvcard := D.graph_card_vertex_add_one",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0020"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/SuppressionFirstReturn.lean",
+      "old_line": 27,
+      "old": "  inj' f g h := Subtype.ext (t.inclusion.injective (congrArg Subtype.val h))",
+      "new": "  inj' _f _g h := Subtype.ext (t.inclusion.injective (congrArg Subtype.val h))",
+      "operations": [
+        "mark unused binder explicitly",
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0076",
+        "W0077"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/SuppressionHighCarrier.lean",
+      "old_line": 178,
+      "old": "    (hminF : ∀ v, 2 ≤ F.graph.degree v) (hminH : ∀ v, 3 ≤ H.graph.degree v)",
+      "new": "    (_hminF : ∀ v, 2 ≤ F.graph.degree v) (hminH : ∀ v, 3 ≤ H.graph.degree v)",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0080"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/SuppressionSubdivisionExtraction.lean",
+      "old_line": 26,
+      "old": "def intervalEndpointAlgebra :",
+      "new": "theorem intervalEndpointAlgebra :",
+      "operations": [
+        "proposition declaration"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceBoundaryPeakPhase.lean",
+      "old_line": 36,
+      "old": "    simp only [ginibreLetter, h, ↓reduceDIte, Bool.toNat_false, Bool.toNat_true,",
+      "new": "    (simp only [ginibreLetter, h, ↓reduceDIte, Bool.toNat_false, Bool.toNat_true,",
+      "operations": [
+        "scope branch-local sequential tactics"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceBoundaryPeakPhase.lean",
+      "old_line": 37,
+      "old": "      Nat.add_zero] <;> omega",
+      "new": "      Nat.add_zero]; omega)",
+      "operations": [
+        "replace unnecessary sequence focus"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceBoundaryPhases.lean",
+      "old_line": 122,
+      "old": "  cases traceTranspose K n t <;> simp <;> omega",
+      "new": "  cases traceTranspose K n t <;> (simp; omega)",
+      "operations": [
+        "scope branch-local sequential tactics"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceBoundaryPhases.lean",
+      "old_line": 130,
+      "old": "  cases traceTranspose K n t <;> simp <;> omega",
+      "new": "  cases traceTranspose K n t <;> (simp; omega)",
+      "operations": [
+        "scope branch-local sequential tactics"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceBoundaryPhases.lean",
+      "old_line": 154,
+      "old": "      change ((2 * K - 1 - a.val : ℕ) : ZMod (2 * K)) =",
+      "new": "",
+      "operations": [
+        "remove reported no-op change"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceBoundaryPhases.lean",
+      "old_line": 155,
+      "old": "        -((a.val + 1 : ℕ) : ZMod (2 * K))",
+      "new": "",
+      "operations": [
+        "remove reported no-op change"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceBoundaryPhases.lean",
+      "old_line": 169,
+      "old": "  rw [traceSlotPhase_eq_signed_startLevel K n M t, ht] <;> rfl",
+      "new": "  rw [traceSlotPhase_eq_signed_startLevel K n M t, ht]; rfl",
+      "operations": [
+        "replace unnecessary sequence focus"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceBoundaryPhases.lean",
+      "old_line": 179,
+      "old": "  rw [traceSlotPhase_eq_signed_startLevel K n M t, ht] <;> rfl",
+      "new": "  rw [traceSlotPhase_eq_signed_startLevel K n M t, ht]; rfl",
+      "operations": [
+        "replace unnecessary sequence focus"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceCornerMarks.lean",
+      "old_line": 28,
+      "old": "        {u : PUnit.{1} // phase + (L : ZMod (2 * K)) = (K : ZMod (2 * K))} where",
+      "new": "        {_u : PUnit.{1} // phase + (L : ZMod (2 * K)) = (K : ZMod (2 * K))} where",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0356"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceCornerMarks.lean",
+      "old_line": 123,
+      "old": "        {u : PUnit.{1} // (t.traceRetainedLevel h a).val = K} := by",
+      "new": "        {_u : PUnit.{1} // (t.traceRetainedLevel h a).val = K} := by",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0357"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceCornerRows.lean",
+      "old_line": 84,
+      "old": "    (PartialColorKMark K phase L ⊕ {u : PUnit.{1} // P}) ≃",
+      "new": "    (PartialColorKMark K phase L ⊕ {_u : PUnit.{1} // P}) ≃",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0359"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceCornerRows.lean",
+      "old_line": 139,
+      "old": "    (PartialColorKMark K phase L ⊕ {u : PUnit.{1} // c.color = K}) ≃",
+      "new": "    (PartialColorKMark K phase L ⊕ {_u : PUnit.{1} // c.color = K}) ≃",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0360"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceCornerRows.lean",
+      "old_line": 166,
+      "old": "    (x : PartialColorKMark K phase L ⊕ {u : PUnit.{1} // c.color = K}) :",
+      "new": "    (x : PartialColorKMark K phase L ⊕ {_u : PUnit.{1} // c.color = K}) :",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0361"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceCornerRows.lean",
+      "old_line": 211,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0362"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceCornerRows.lean",
+      "old_line": 215,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0363"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceCornerRows.lean",
+      "old_line": 223,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0364"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceCornerRows.lean",
+      "old_line": 246,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0365"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceCornerRows.lean",
+      "old_line": 273,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0366"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceCornerRows.lean",
+      "old_line": 413,
+      "old": "    {u : PUnit.{1} //",
+      "new": "    {_u : PUnit.{1} //",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0367"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceCornerRows.lean",
+      "old_line": 415,
+      "old": "      {u : PUnit.{1} // (D.ribbonLevelData.startLevel a).val = K} :=",
+      "new": "      {_u : PUnit.{1} // (D.ribbonLevelData.startLevel a).val = K} :=",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0368"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceCornerRows.lean",
+      "old_line": 422,
+      "old": "          {u : PUnit.{1} // (D.ribbonLevelData.startLevel a).val = K}) :=",
+      "new": "          {_u : PUnit.{1} // (D.ribbonLevelData.startLevel a).val = K}) :=",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0369"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceCornerRows.lean",
+      "old_line": 438,
+      "old": "        {u : PUnit.{1} // (D.ribbonLevelData.startLevel a).val = K}) ≃",
+      "new": "        {_u : PUnit.{1} // (D.ribbonLevelData.startLevel a).val = K}) ≃",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0370"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceCornerRows.lean",
+      "old_line": 449,
+      "old": "        {u : PUnit.{1} // (D.ribbonLevelData.startLevel a).val = K}) :",
+      "new": "        {_u : PUnit.{1} // (D.ribbonLevelData.startLevel a).val = K}) :",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0371"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceCycleForward.lean",
+      "old_line": 93,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0517"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceCycleRows.lean",
+      "old_line": 48,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0514"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceCycleRows.lean",
+      "old_line": 55,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0515"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceCycleRows.lean",
+      "old_line": 338,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0516"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceExpansionFaces.lean",
+      "old_line": 30,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0372"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceExpansionFaces.lean",
+      "old_line": 35,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0373"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceExpansionFaces.lean",
+      "old_line": 44,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0374"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceExpansionLetters.lean",
+      "old_line": 56,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0352"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceExpansionLetters.lean",
+      "old_line": 71,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0353"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceForestExpansion.lean",
+      "old_line": 76,
+      "old": "def expansionBlockLengthEq (a : H.orientation.StartFlag) :",
+      "new": "theorem expansionBlockLengthEq (a : H.orientation.StartFlag) :",
+      "operations": [
+        "proposition declaration"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceGluing.lean",
+      "old_line": 434,
+      "old": "  simpa only [signedTraceVertexSetoid_eq_traceEndpointSetoid,",
+      "new": "  simp only [signedTraceVertexSetoid_eq_traceEndpointSetoid,",
+      "operations": [
+        "use_suggested_simp"
+      ],
+      "warning_ids": [
+        "W0051"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceLevels.lean",
+      "old_line": 33,
+      "old": "    simp [traceFlagLevelNat, he] <;> omega",
+      "new": "    simp [traceFlagLevelNat, he]",
+      "operations": [
+        "remove_reported_no_op_tactic"
+      ],
+      "warning_ids": [
+        "W0069",
+        "W0070"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceOwnedExpansionMarks.lean",
+      "old_line": 35,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0375"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceOwnedExpansionMarks.lean",
+      "old_line": 151,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0376"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TracePeakCorners.lean",
+      "old_line": 148,
+      "old": "  · change (traceCornerSlotEquiv K n M",
+      "new": "",
+      "operations": [
+        "remove reported no-op change"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TracePeakCorners.lean",
+      "old_line": 149,
+      "old": "      (tracePeakCornerAtBlock K n M j hK q)).1 = j",
+      "new": "",
+      "operations": [
+        "remove reported no-op change"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TracePeakCorners.lean",
+      "old_line": 150,
+      "old": "    rw [traceCornerSlotEquiv_peakCornerAtBlock]",
+      "new": "  · rw [traceCornerSlotEquiv_peakCornerAtBlock]",
+      "operations": [
+        "retain branch after deleting no-op change"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TracePositivePacketEncoding.lean",
+      "old_line": 79,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0377"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TracePositivePacketEncoding.lean",
+      "old_line": 94,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0378"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TracePositivePacketEncoding.lean",
+      "old_line": 98,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0379"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TracePositivePacketEncoding.lean",
+      "old_line": 151,
+      "operation": "declaration-local omit",
+      "inserted": "omit [NeZero K] in",
+      "warning_ids": [
+        "W0380"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TracePositiveWordPlan.lean",
+      "old_line": 88,
+      "old": "private theorem pairedStart_eq (a : A.core.reduced.orientation.StartFlag) :",
+      "new": "",
+      "operations": [
+        "remove confirmed unreferenced private helper"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TracePositiveWordPlan.lean",
+      "old_line": 89,
+      "old": "    A.pairedStart a = A.core.reduced.orientation.normalizedStart (A.core.reduced.map.r2 a.val) :=",
+      "new": "",
+      "operations": [
+        "remove confirmed unreferenced private helper"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TracePositiveWordPlan.lean",
+      "old_line": 90,
+      "old": "  Subtype.ext rfl",
+      "new": "",
+      "operations": [
+        "remove confirmed unreferenced private helper"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TracePositiveWordPlan.lean",
+      "old_line": 91,
+      "old": "",
+      "new": "",
+      "operations": [
+        "remove confirmed unreferenced private helper"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TracePruning.lean",
+      "old_line": 98,
+      "old": "  left_inv c := Subtype.ext (Subtype.ext rfl)",
+      "new": "  left_inv _c := Subtype.ext (Subtype.ext rfl)",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0072"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TracePruning.lean",
+      "old_line": 99,
+      "old": "  right_inv c := Subtype.ext rfl",
+      "new": "  right_inv _c := Subtype.ext rfl",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0073"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TreeNormalForm.lean",
+      "old_line": 95,
+      "old": "    (hconn : M.toMultigraph.Connected)",
+      "new": "    (_hconn : M.toMultigraph.Connected)",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0173"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/ValleyFreeEnumeration.lean",
+      "old_line": 93,
+      "old": "def canonicalWord {K a b m : ℕ} (ha : a ≤ m) (hb : b ≤ m) (hm : m ≤ K) :",
+      "new": "def canonicalWord {K a b m : ℕ} (ha : a ≤ m) (_hb : b ≤ m) (hm : m ≤ K) :",
+      "operations": [
+        "mark unused binder explicitly"
+      ],
+      "warning_ids": [
+        "W0125"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/WordLevel.lean",
+      "old_line": 199,
+      "old": "private theorem rawLevel_flag {K : ℕ} (c : MatrixLetter K) (b : Bool) :",
+      "new": "",
+      "operations": [
+        "remove confirmed unreferenced private helper"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/WordLevel.lean",
+      "old_line": 200,
+      "old": "    c.1.val + Bool.toNat (Bool.xor b c.2) =",
+      "new": "",
+      "operations": [
+        "remove confirmed unreferenced private helper"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/WordLevel.lean",
+      "old_line": 201,
+      "old": "      if b then letterEndLevel c else letterStartLevel c := by",
+      "new": "",
+      "operations": [
+        "remove confirmed unreferenced private helper"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/WordLevel.lean",
+      "old_line": 202,
+      "old": "  rcases c with ⟨a, t⟩",
+      "new": "",
+      "operations": [
+        "remove confirmed unreferenced private helper"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/WordLevel.lean",
+      "old_line": 203,
+      "old": "  cases b <;> cases t <;> rfl",
+      "new": "",
+      "operations": [
+        "remove confirmed unreferenced private helper"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/WordLevel.lean",
+      "old_line": 204,
+      "old": "",
+      "new": "",
+      "operations": [
+        "remove confirmed unreferenced private helper"
+      ],
+      "warning_ids": []
+    },
+    {
+      "source": "GinibreProducts/Ribbon/WordLevel.lean",
+      "old_line": 220,
+      "old": "        traceNext_symm_apply,",
+      "new": "        ",
+      "operations": [
+        "remove_unused_simp_list_element"
+      ],
+      "warning_ids": [
+        "W0067"
+      ]
+    },
+    {
+      "source": "GinibreProducts/Ribbon/WordLevel.lean",
+      "old_line": 233,
+      "old": "        traceNext_apply,",
+      "new": "        ",
+      "operations": [
+        "remove_unused_simp_list_element"
+      ],
+      "warning_ids": [
+        "W0068"
+      ]
+    }
+  ],
+  "unresolved_risks": [
+    "No Lean checker has been run. Root must compile changed modules topologically and fresh-build closed targets.",
+    "Declaration-local omit removes only compiler-reported unused section parameters; no explicit @ callers found.",
+    "Unused named declaration parameters were prefixed with underscore after checking in-project named argument callers."
+  ],
+  "preserved": "Main theorem targets, mathematical types and substantive assumptions; no linter-disabling options added.",
+  "frozen_utc": "2026-10-16T00:35:24.413073+00:00",
+  "main_theorem_source_sha256_unchanged": "710433484D6C9C2F5F453133F8FA735497DFD0DE343A139DB92AE6B88B405D77",
+  "warning_resolutions": [
+    {
+      "warning_id": "W0020",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/Suppression.lean",
+      "old_line": 572,
+      "edit_indexes": [
+        180
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0051",
+      "category": "unnecessary_simpa",
+      "source": "GinibreProducts/Ribbon/TraceGluing.lean",
+      "old_line": 434,
+      "edit_indexes": [
+        217
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0052",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/PruningTransport.lean",
+      "old_line": 259,
+      "edit_indexes": [
+        156
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0053",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/PruningTransport.lean",
+      "old_line": 260,
+      "edit_indexes": [
+        157
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0054",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/PruningTransport.lean",
+      "old_line": 270,
+      "edit_indexes": [
+        158
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0055",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/PruningTransport.lean",
+      "old_line": 271,
+      "edit_indexes": [
+        159
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0056",
+      "category": "unused_simp_argument",
+      "source": "GinibreProducts/Ribbon/FlagLeafPruning.lean",
+      "old_line": 408,
+      "edit_indexes": [
+        108
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0057",
+      "category": "unused_simp_argument",
+      "source": "GinibreProducts/Ribbon/FlagLeafPruning.lean",
+      "old_line": 408,
+      "edit_indexes": [
+        108
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0058",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/FlagDegreeOne.lean",
+      "old_line": 11,
+      "edit_indexes": [
+        106
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0059",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/FlagDegreeOne.lean",
+      "old_line": 20,
+      "edit_indexes": [
+        107
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0060",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/RibbonPruning.lean",
+      "old_line": 101,
+      "edit_indexes": [
+        175
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0061",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/RibbonPruning.lean",
+      "old_line": 101,
+      "edit_indexes": [
+        175
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0062",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/RibbonPruning.lean",
+      "old_line": 102,
+      "edit_indexes": [
+        176
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0063",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/RibbonPruning.lean",
+      "old_line": 199,
+      "edit_indexes": [
+        177
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0064",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/PruningHistory.lean",
+      "old_line": 36,
+      "edit_indexes": [
+        154
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0065",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/PruningHistory.lean",
+      "old_line": 36,
+      "edit_indexes": [
+        154
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0066",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/PruningHistory.lean",
+      "old_line": 37,
+      "edit_indexes": [
+        155
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0067",
+      "category": "unused_simp_argument",
+      "source": "GinibreProducts/Ribbon/WordLevel.lean",
+      "old_line": 220,
+      "edit_indexes": [
+        242
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0068",
+      "category": "unused_simp_argument",
+      "source": "GinibreProducts/Ribbon/WordLevel.lean",
+      "old_line": 233,
+      "edit_indexes": [
+        243
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0069",
+      "category": "no_op_tactic",
+      "source": "GinibreProducts/Ribbon/TraceLevels.lean",
+      "old_line": 33,
+      "edit_indexes": [
+        218
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0070",
+      "category": "unreachable_tactic",
+      "source": "GinibreProducts/Ribbon/TraceLevels.lean",
+      "old_line": 33,
+      "edit_indexes": [
+        218
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0071",
+      "category": "no_op_tactic",
+      "source": "GinibreProducts/Ribbon/TracePeakCorners.lean",
+      "old_line": 148,
+      "edit_indexes": [
+        221
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0072",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/TracePruning.lean",
+      "old_line": 98,
+      "edit_indexes": [
+        232
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0073",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/TracePruning.lean",
+      "old_line": 99,
+      "edit_indexes": [
+        233
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0074",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/FirstReturn.lean",
+      "old_line": 149,
+      "edit_indexes": [
+        104
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0075",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/FirstReturn.lean",
+      "old_line": 201,
+      "edit_indexes": [
+        105
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0076",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/SuppressionFirstReturn.lean",
+      "old_line": 27,
+      "edit_indexes": [
+        181
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0077",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/SuppressionFirstReturn.lean",
+      "old_line": 27,
+      "edit_indexes": [
+        181
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0078",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/BoundaryGap.lean",
+      "old_line": 64,
+      "edit_indexes": [
+        3
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0079",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/BoundaryGap.lean",
+      "old_line": 85,
+      "edit_indexes": [
+        5
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0080",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/SuppressionHighCarrier.lean",
+      "old_line": 178,
+      "edit_indexes": [
+        182
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0087",
+      "category": "unnecessary_sequence_focus",
+      "source": "GinibreProducts/Ribbon/ActualMapClass.lean",
+      "old_line": 24,
+      "edit_indexes": [
+        0
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0125",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/ValleyFreeEnumeration.lean",
+      "old_line": 93,
+      "edit_indexes": [
+        235
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0126",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/DirectEnumeration.lean",
+      "old_line": 32,
+      "edit_indexes": [
+        87
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0127",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/DirectEnumeration.lean",
+      "old_line": 245,
+      "edit_indexes": [
+        88
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0171",
+      "category": "unused_simp_argument",
+      "source": "GinibreProducts/Ribbon/SignedLeaf.lean",
+      "old_line": 183,
+      "edit_indexes": [
+        178
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0172",
+      "category": "unused_simp_argument",
+      "source": "GinibreProducts/Ribbon/SignedLeaf.lean",
+      "old_line": 183,
+      "edit_indexes": [
+        178
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0173",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/TreeNormalForm.lean",
+      "old_line": 95,
+      "edit_indexes": [
+        234
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0289",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/OpenChainLowerOrder.lean",
+      "old_line": 68,
+      "edit_indexes": [
+        136
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0290",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/OpenChainLowerOrder.lean",
+      "old_line": 83,
+      "edit_indexes": [
+        137
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0291",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/OpenChainLowerOrder.lean",
+      "old_line": 86,
+      "edit_indexes": [
+        138
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0292",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/OpenChainLowerOrder.lean",
+      "old_line": 101,
+      "edit_indexes": [
+        139
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0293",
+      "category": "unused_simp_argument",
+      "source": "GinibreProducts/Ribbon/OpenChainLowerOrder.lean",
+      "old_line": 262,
+      "edit_indexes": [
+        140
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0294",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/OpenChainBlocks.lean",
+      "old_line": 46,
+      "edit_indexes": [
+        113
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0295",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/OpenChainBlocks.lean",
+      "old_line": 97,
+      "edit_indexes": [
+        114
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0296",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/OpenChainBlocks.lean",
+      "old_line": 107,
+      "edit_indexes": [
+        115
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0297",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/OpenChainBlocks.lean",
+      "old_line": 124,
+      "edit_indexes": [
+        116
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0298",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/OpenChainBlocks.lean",
+      "old_line": 127,
+      "edit_indexes": [
+        117
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0299",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/OpenChainBlocks.lean",
+      "old_line": 308,
+      "edit_indexes": [
+        118
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0300",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/OpenChainBlocks.lean",
+      "old_line": 401,
+      "edit_indexes": [
+        119
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0301",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/OpenChainBlocks.lean",
+      "old_line": 424,
+      "edit_indexes": [
+        120
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0302",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/OpenChainBlocks.lean",
+      "old_line": 465,
+      "edit_indexes": [
+        121
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0303",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/OpenChainBlocks.lean",
+      "old_line": 476,
+      "edit_indexes": [
+        122
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0304",
+      "category": "unused_simp_argument",
+      "source": "GinibreProducts/Ribbon/EdgeSubdivision.lean",
+      "old_line": 269,
+      "edit_indexes": [
+        89
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0305",
+      "category": "unused_simp_argument",
+      "source": "GinibreProducts/Ribbon/EdgeSubdivision.lean",
+      "old_line": 278,
+      "edit_indexes": [
+        90
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0306",
+      "category": "no_op_tactic",
+      "source": "GinibreProducts/Ribbon/OrientedPresentation.lean",
+      "old_line": 40,
+      "edit_indexes": [
+        141
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0307",
+      "category": "unused_simp_argument",
+      "source": "GinibreProducts/Ribbon/StartPresentation.lean",
+      "old_line": 25,
+      "edit_indexes": [
+        179
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0311",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/PruningFirstReturn.lean",
+      "old_line": 28,
+      "edit_indexes": [
+        153
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0312",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/PruningFirstReturn.lean",
+      "old_line": 28,
+      "edit_indexes": [
+        153
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0313",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/CoreForest.lean",
+      "old_line": 100,
+      "edit_indexes": [
+        13
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0314",
+      "category": "unused_simp_argument",
+      "source": "GinibreProducts/Ribbon/CoreForest.lean",
+      "old_line": 128,
+      "edit_indexes": [
+        14
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0315",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/PruningCornerComponents.lean",
+      "old_line": 149,
+      "edit_indexes": [
+        151
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0316",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/PruningCornerComponents.lean",
+      "old_line": 149,
+      "edit_indexes": [
+        151
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0317",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/PruningCornerComponents.lean",
+      "old_line": 150,
+      "edit_indexes": [
+        152
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0318",
+      "category": "no_op_tactic",
+      "source": "GinibreProducts/Ribbon/RibbonColoredContours.lean",
+      "old_line": 142,
+      "edit_indexes": [
+        160
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0319",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/EdgeSubdivisionRigidity.lean",
+      "old_line": 123,
+      "edit_indexes": [
+        94
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0320",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/EdgeSubdivisionLevels.lean",
+      "old_line": 30,
+      "edit_indexes": [
+        93
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0321",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/EdgeSubdivisionEndpointColors.lean",
+      "old_line": 69,
+      "edit_indexes": [
+        91
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0322",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/EdgeSubdivisionEndpointColors.lean",
+      "old_line": 78,
+      "edit_indexes": [
+        92
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0323",
+      "category": "no_op_tactic",
+      "source": "GinibreProducts/Ribbon/FlagSuppressionNaturality.lean",
+      "old_line": 16,
+      "edit_indexes": [
+        109
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0324",
+      "category": "no_op_tactic",
+      "source": "GinibreProducts/Ribbon/FlagSuppressionNaturality.lean",
+      "old_line": 20,
+      "edit_indexes": [
+        110
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0325",
+      "category": "no_op_tactic",
+      "source": "GinibreProducts/Ribbon/FlagSuppressionNaturality.lean",
+      "old_line": 24,
+      "edit_indexes": [
+        111
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0326",
+      "category": "proposition_definition",
+      "source": "GinibreProducts/Ribbon/SuppressionSubdivisionExtraction.lean",
+      "old_line": 24,
+      "edit_indexes": [
+        183
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0327",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/BoundaryPhaseWord.lean",
+      "old_line": 25,
+      "edit_indexes": [
+        8
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0328",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/BoundaryPhaseWord.lean",
+      "old_line": 33,
+      "edit_indexes": [
+        9
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0329",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/BoundaryPhaseWord.lean",
+      "old_line": 59,
+      "edit_indexes": [
+        10
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0330",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/BoundaryPhaseWord.lean",
+      "old_line": 62,
+      "edit_indexes": [
+        11
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0331",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/BoundaryTraceDecoder.lean",
+      "old_line": 155,
+      "edit_indexes": [
+        12
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0332",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/OwnedBoundaryMarks.lean",
+      "old_line": 43,
+      "edit_indexes": [
+        145
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0333",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/OwnedBoundaryMarks.lean",
+      "old_line": 63,
+      "edit_indexes": [
+        146
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0334",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/LeafHistoryDefect.lean",
+      "old_line": 27,
+      "edit_indexes": [
+        112
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0335",
+      "category": "no_op_tactic",
+      "source": "GinibreProducts/Ribbon/RibbonContourNaturality.lean",
+      "old_line": 91,
+      "edit_indexes": [
+        162
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0336",
+      "category": "unnecessary_sequence_focus",
+      "source": "GinibreProducts/Ribbon/RibbonContourNaturality.lean",
+      "old_line": 162,
+      "edit_indexes": [
+        166
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0337",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/RibbonContourNaturality.lean",
+      "old_line": 274,
+      "edit_indexes": [
+        167
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0338",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/RibbonContourNaturality.lean",
+      "old_line": 282,
+      "edit_indexes": [
+        168
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0339",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/RibbonContourNaturality.lean",
+      "old_line": 287,
+      "edit_indexes": [
+        169
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0340",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/RibbonContourNaturality.lean",
+      "old_line": 296,
+      "edit_indexes": [
+        170
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0341",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/RibbonContourNaturality.lean",
+      "old_line": 305,
+      "edit_indexes": [
+        171
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0342",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/RibbonContourNaturality.lean",
+      "old_line": 317,
+      "edit_indexes": [
+        172
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0343",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/RibbonContourNaturality.lean",
+      "old_line": 421,
+      "edit_indexes": [
+        173
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0344",
+      "category": "unnecessary_sequence_focus",
+      "source": "GinibreProducts/Ribbon/TraceBoundaryPhases.lean",
+      "old_line": 122,
+      "edit_indexes": [
+        186
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0345",
+      "category": "unnecessary_sequence_focus",
+      "source": "GinibreProducts/Ribbon/TraceBoundaryPhases.lean",
+      "old_line": 130,
+      "edit_indexes": [
+        187
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0346",
+      "category": "no_op_tactic",
+      "source": "GinibreProducts/Ribbon/TraceBoundaryPhases.lean",
+      "old_line": 154,
+      "edit_indexes": [
+        188
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0347",
+      "category": "unnecessary_sequence_focus",
+      "source": "GinibreProducts/Ribbon/TraceBoundaryPhases.lean",
+      "old_line": 169,
+      "edit_indexes": [
+        190
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0348",
+      "category": "unnecessary_sequence_focus",
+      "source": "GinibreProducts/Ribbon/TraceBoundaryPhases.lean",
+      "old_line": 179,
+      "edit_indexes": [
+        191
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0349",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/AttachedTreeFlagMap.lean",
+      "old_line": 98,
+      "edit_indexes": [
+        1
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0350",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/AttachedTreeFlagMap.lean",
+      "old_line": 98,
+      "edit_indexes": [
+        1
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0351",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/AttachedTreeFlagMap.lean",
+      "old_line": 99,
+      "edit_indexes": [
+        2
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0352",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/TraceExpansionLetters.lean",
+      "old_line": 56,
+      "edit_indexes": [
+        214
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0353",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/TraceExpansionLetters.lean",
+      "old_line": 71,
+      "edit_indexes": [
+        215
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0354",
+      "category": "proposition_definition",
+      "source": "GinibreProducts/Ribbon/TraceForestExpansion.lean",
+      "old_line": 76,
+      "edit_indexes": [
+        216
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0355",
+      "category": "unnecessary_sequence_focus",
+      "source": "GinibreProducts/Ribbon/TraceBoundaryPeakPhase.lean",
+      "old_line": 37,
+      "edit_indexes": [
+        185
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0356",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/TraceCornerMarks.lean",
+      "old_line": 28,
+      "edit_indexes": [
+        192
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0357",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/TraceCornerMarks.lean",
+      "old_line": 123,
+      "edit_indexes": [
+        193
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0359",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/TraceCornerRows.lean",
+      "old_line": 84,
+      "edit_indexes": [
+        194
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0360",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/TraceCornerRows.lean",
+      "old_line": 139,
+      "edit_indexes": [
+        195
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0361",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/TraceCornerRows.lean",
+      "old_line": 166,
+      "edit_indexes": [
+        196
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0362",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/TraceCornerRows.lean",
+      "old_line": 211,
+      "edit_indexes": [
+        197
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0363",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/TraceCornerRows.lean",
+      "old_line": 215,
+      "edit_indexes": [
+        198
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0364",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/TraceCornerRows.lean",
+      "old_line": 223,
+      "edit_indexes": [
+        199
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0365",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/TraceCornerRows.lean",
+      "old_line": 246,
+      "edit_indexes": [
+        200
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0366",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/TraceCornerRows.lean",
+      "old_line": 273,
+      "edit_indexes": [
+        201
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0367",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/TraceCornerRows.lean",
+      "old_line": 413,
+      "edit_indexes": [
+        202
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0368",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/TraceCornerRows.lean",
+      "old_line": 415,
+      "edit_indexes": [
+        203
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0369",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/TraceCornerRows.lean",
+      "old_line": 422,
+      "edit_indexes": [
+        204
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0370",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/TraceCornerRows.lean",
+      "old_line": 438,
+      "edit_indexes": [
+        205
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0371",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/TraceCornerRows.lean",
+      "old_line": 449,
+      "edit_indexes": [
+        206
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0372",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/TraceExpansionFaces.lean",
+      "old_line": 30,
+      "edit_indexes": [
+        211
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0373",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/TraceExpansionFaces.lean",
+      "old_line": 35,
+      "edit_indexes": [
+        212
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0374",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/TraceExpansionFaces.lean",
+      "old_line": 44,
+      "edit_indexes": [
+        213
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0375",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/TraceOwnedExpansionMarks.lean",
+      "old_line": 35,
+      "edit_indexes": [
+        219
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0376",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/TraceOwnedExpansionMarks.lean",
+      "old_line": 151,
+      "edit_indexes": [
+        220
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0377",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/TracePositivePacketEncoding.lean",
+      "old_line": 79,
+      "edit_indexes": [
+        224
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0378",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/TracePositivePacketEncoding.lean",
+      "old_line": 94,
+      "edit_indexes": [
+        225
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0379",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/TracePositivePacketEncoding.lean",
+      "old_line": 98,
+      "edit_indexes": [
+        226
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0380",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/TracePositivePacketEncoding.lean",
+      "old_line": 151,
+      "edit_indexes": [
+        227
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0381",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/RibbonContourRowEquiv.lean",
+      "old_line": 418,
+      "edit_indexes": [
+        174
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0382",
+      "category": "unused_simp_argument",
+      "source": "GinibreProducts/Ribbon/OpenChainCornerIntervals.lean",
+      "old_line": 78,
+      "edit_indexes": [
+        130
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0383",
+      "category": "unused_simp_argument",
+      "source": "GinibreProducts/Ribbon/OpenChainCornerIntervals.lean",
+      "old_line": 92,
+      "edit_indexes": [
+        131
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0384",
+      "category": "unused_simp_argument",
+      "source": "GinibreProducts/Ribbon/OpenChainCornerIntervals.lean",
+      "old_line": 102,
+      "edit_indexes": [
+        132
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0385",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/OpenChainCanonicalCorners.lean",
+      "old_line": 32,
+      "edit_indexes": [
+        123
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0386",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/OpenChainCanonicalCorners.lean",
+      "old_line": 49,
+      "edit_indexes": [
+        124
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0387",
+      "category": "unused_simp_argument",
+      "source": "GinibreProducts/Ribbon/OpenChainCanonicalCorners.lean",
+      "old_line": 82,
+      "edit_indexes": [
+        125
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0388",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/OpenChainCanonicalCorners.lean",
+      "old_line": 92,
+      "edit_indexes": [
+        126
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0389",
+      "category": "unused_simp_argument",
+      "source": "GinibreProducts/Ribbon/OpenChainCanonicalCorners.lean",
+      "old_line": 96,
+      "edit_indexes": [
+        127
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0390",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/OpenChainCanonicalCorners.lean",
+      "old_line": 129,
+      "edit_indexes": [
+        128
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0391",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/OpenChainCanonicalCorners.lean",
+      "old_line": 158,
+      "edit_indexes": [
+        129
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0392",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/OpenChainCornerLists.lean",
+      "old_line": 22,
+      "edit_indexes": [
+        133
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0393",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/OpenChainCornerLists.lean",
+      "old_line": 88,
+      "edit_indexes": [
+        134
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0394",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/OpenChainCornerLists.lean",
+      "old_line": 93,
+      "edit_indexes": [
+        135
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0411",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/PositiveTracePlanRows.lean",
+      "old_line": 104,
+      "edit_indexes": [
+        150
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0412",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/PositiveTraceCodedPacketForests.lean",
+      "old_line": 42,
+      "edit_indexes": [
+        147
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0413",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/PositiveTraceCodedPacketForests.lean",
+      "old_line": 161,
+      "edit_indexes": [
+        148
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0414",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleFlagModel.lean",
+      "old_line": 76,
+      "edit_indexes": [
+        51
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0415",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleFlagModel.lean",
+      "old_line": 119,
+      "edit_indexes": [
+        52
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0416",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleFlagModel.lean",
+      "old_line": 206,
+      "edit_indexes": [
+        53
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0417",
+      "category": "unused_simp_argument",
+      "source": "GinibreProducts/Ribbon/CycleFlagModel.lean",
+      "old_line": 257,
+      "edit_indexes": [
+        55
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0418",
+      "category": "unused_simp_argument",
+      "source": "GinibreProducts/Ribbon/CycleFlagModel.lean",
+      "old_line": 258,
+      "edit_indexes": [
+        56
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0419",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/CycleFlagModel.lean",
+      "old_line": 368,
+      "edit_indexes": [
+        57
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0420",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/CycleFlagModel.lean",
+      "old_line": 369,
+      "edit_indexes": [
+        58
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0421",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/CycleFlagModel.lean",
+      "old_line": 370,
+      "edit_indexes": [
+        59
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0422",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleFlagModel.lean",
+      "old_line": 410,
+      "edit_indexes": [
+        60
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0423",
+      "category": "unused_simp_argument",
+      "source": "GinibreProducts/Ribbon/CycleFlagModel.lean",
+      "old_line": 574,
+      "edit_indexes": [
+        61
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0424",
+      "category": "unused_simp_argument",
+      "source": "GinibreProducts/Ribbon/CycleFlagModel.lean",
+      "old_line": 580,
+      "edit_indexes": [
+        62
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0425",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/CycleCuts.lean",
+      "old_line": 278,
+      "edit_indexes": [
+        46
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0426",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/CycleCuts.lean",
+      "old_line": 279,
+      "edit_indexes": [
+        47
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0427",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleColorBlocks.lean",
+      "old_line": 123,
+      "edit_indexes": [
+        27
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0428",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleColorBlocks.lean",
+      "old_line": 149,
+      "edit_indexes": [
+        28
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0429",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleColorBlocks.lean",
+      "old_line": 175,
+      "edit_indexes": [
+        29
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0430",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/CycleColorBlocks.lean",
+      "old_line": 193,
+      "edit_indexes": [
+        30
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0431",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleBlockLowerOrder.lean",
+      "old_line": 74,
+      "edit_indexes": [
+        17
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0432",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleBlockLowerOrder.lean",
+      "old_line": 130,
+      "edit_indexes": [
+        18
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0433",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleBlockLowerOrder.lean",
+      "old_line": 134,
+      "edit_indexes": [
+        19
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0434",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleBlockLowerOrder.lean",
+      "old_line": 141,
+      "edit_indexes": [
+        20
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0435",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleBlockLowerOrder.lean",
+      "old_line": 172,
+      "edit_indexes": [
+        21
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0436",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleBlockWords.lean",
+      "old_line": 58,
+      "edit_indexes": [
+        22
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0437",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/CycleBlockWords.lean",
+      "old_line": 249,
+      "edit_indexes": [
+        23
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0438",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/CycleBlockWords.lean",
+      "old_line": 249,
+      "edit_indexes": [
+        23
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0439",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleBlockWords.lean",
+      "old_line": 359,
+      "edit_indexes": [
+        24
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0440",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleBlockWords.lean",
+      "old_line": 405,
+      "edit_indexes": [
+        25
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0441",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleBlockWords.lean",
+      "old_line": 417,
+      "edit_indexes": [
+        26
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0442",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleNormalForm.lean",
+      "old_line": 92,
+      "edit_indexes": [
+        63
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0443",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleNormalForm.lean",
+      "old_line": 123,
+      "edit_indexes": [
+        64
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0444",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleNormalForm.lean",
+      "old_line": 129,
+      "edit_indexes": [
+        65
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0445",
+      "category": "unused_named_variable",
+      "source": "GinibreProducts/Ribbon/CycleReduction.lean",
+      "old_line": 128,
+      "edit_indexes": [
+        75
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0446",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleFaceOrientation.lean",
+      "old_line": 22,
+      "edit_indexes": [
+        48
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0447",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleFaceOrientation.lean",
+      "old_line": 35,
+      "edit_indexes": [
+        49
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0448",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleFaceOrientation.lean",
+      "old_line": 75,
+      "edit_indexes": [
+        50
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0449",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleOrientationCoordinates.lean",
+      "old_line": 35,
+      "edit_indexes": [
+        66
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0450",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleOrientationCoordinates.lean",
+      "old_line": 231,
+      "edit_indexes": [
+        67
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0451",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "old_line": 177,
+      "edit_indexes": [
+        31
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0452",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "old_line": 195,
+      "edit_indexes": [
+        32
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0453",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "old_line": 200,
+      "edit_indexes": [
+        33
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0454",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "old_line": 205,
+      "edit_indexes": [
+        34
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0455",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "old_line": 209,
+      "edit_indexes": [
+        35
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0456",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "old_line": 212,
+      "edit_indexes": [
+        36
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0457",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "old_line": 239,
+      "edit_indexes": [
+        37
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0458",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "old_line": 392,
+      "edit_indexes": [
+        38
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0459",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "old_line": 395,
+      "edit_indexes": [
+        39
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0460",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "old_line": 398,
+      "edit_indexes": [
+        40
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0461",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "old_line": 408,
+      "edit_indexes": [
+        41
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0462",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "old_line": 427,
+      "edit_indexes": [
+        42
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0463",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "old_line": 457,
+      "edit_indexes": [
+        43
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0464",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "old_line": 464,
+      "edit_indexes": [
+        44
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0465",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "old_line": 477,
+      "edit_indexes": [
+        45
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0502",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleTraceDecoding.lean",
+      "old_line": 49,
+      "edit_indexes": [
+        82
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0503",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleTraceDecoding.lean",
+      "old_line": 55,
+      "edit_indexes": [
+        83
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0504",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleTraceDecoding.lean",
+      "old_line": 66,
+      "edit_indexes": [
+        84
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0505",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleTraceDecoding.lean",
+      "old_line": 71,
+      "edit_indexes": [
+        85
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0506",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleTraceDecoding.lean",
+      "old_line": 76,
+      "edit_indexes": [
+        86
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0507",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleRootedPackets.lean",
+      "old_line": 33,
+      "edit_indexes": [
+        79
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0508",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleRootedPackets.lean",
+      "old_line": 40,
+      "edit_indexes": [
+        80
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0509",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleRootedPackets.lean",
+      "old_line": 47,
+      "edit_indexes": [
+        81
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0510",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CyclePacketLevels.lean",
+      "old_line": 16,
+      "edit_indexes": [
+        72
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0511",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CyclePacketRoot.lean",
+      "old_line": 18,
+      "edit_indexes": [
+        73
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0512",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CyclePacketRoot.lean",
+      "old_line": 32,
+      "edit_indexes": [
+        74
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0513",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CyclePacketExtensionality.lean",
+      "old_line": 26,
+      "edit_indexes": [
+        68
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0514",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/TraceCycleRows.lean",
+      "old_line": 48,
+      "edit_indexes": [
+        208
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0515",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/TraceCycleRows.lean",
+      "old_line": 55,
+      "edit_indexes": [
+        209
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0516",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/TraceCycleRows.lean",
+      "old_line": 338,
+      "edit_indexes": [
+        210
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0517",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/TraceCycleForward.lean",
+      "old_line": 93,
+      "edit_indexes": [
+        207
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0518",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CyclePacketFaces.lean",
+      "old_line": 34,
+      "edit_indexes": [
+        69
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0519",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CyclePacketFaces.lean",
+      "old_line": 41,
+      "edit_indexes": [
+        70
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0520",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CyclePacketFaces.lean",
+      "old_line": 68,
+      "edit_indexes": [
+        71
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0521",
+      "category": "unused_simp_argument",
+      "source": "GinibreProducts/Ribbon/CycleRootedBlockCorners.lean",
+      "old_line": 102,
+      "edit_indexes": [
+        76
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0526",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleBlockContourCounting.lean",
+      "old_line": 140,
+      "edit_indexes": [
+        15
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0527",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleBlockContourCounting.lean",
+      "old_line": 149,
+      "edit_indexes": [
+        16
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0528",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleRootedPacketCounting.lean",
+      "old_line": 54,
+      "edit_indexes": [
+        77
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    },
+    {
+      "warning_id": "W0529",
+      "category": "unused_section_variables",
+      "source": "GinibreProducts/Ribbon/CycleRootedPacketCounting.lean",
+      "old_line": 80,
+      "edit_indexes": [
+        78
+      ],
+      "status": "source_edit_applied_compiler_pending"
+    }
+  ],
+  "warning_counts_by_category": {
+    "unused_named_variable": 55,
+    "unnecessary_simpa": 1,
+    "unused_simp_argument": 21,
+    "unused_section_variables": 123,
+    "no_op_tactic": 9,
+    "unreachable_tactic": 1,
+    "unnecessary_sequence_focus": 7,
+    "proposition_definition": 2
+  },
+  "unresolved_original_warning_sites": [],
+  "static_validation": {
+    "changed_source_hashes_match": true,
+    "baseline_production_hashes_match": true,
+    "no_new_forbidden_proof_tokens_or_linter_options": true,
+    "comment_delimiter_balance_unchanged": true,
+    "no_doc_comment_directly_before_omit": true,
+    "named_argument_callers_require_non_ribbon_updates": false,
+    "explicit_at_callers_for_omitted_declarations_found": false
+  },
+  "removed_private_helpers": [
+    "GinibreProducts.Ribbon.Euler.invariant_pow (private)",
+    "GinibreProducts.Ribbon.TracePositiveWordPlan.pairedStart_eq (private)",
+    "GinibreProducts.Ribbon.WordLevel.rawLevel_flag (private)"
+  ],
+  "removed_unused_notation": "LD in PositiveTracePlanCornerCoordinates.lean",
+  "normalization_note": "Root will normalize retained sources to LF in a separate pass with a separate hash manifest; these exact after hashes describe this edit pass before normalization."
+}

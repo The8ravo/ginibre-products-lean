@@ -1,0 +1,16 @@
+{
+  "version": "0.19.0",
+  "count": 841,
+  "inlineCount": 684,
+  "displayCount": 157,
+  "errors": [],
+  "status": "passed",
+  "articleHtmlSha256": "3f7904b258d292062efb3079e34cce5b50319e94fec42c803dd940e12d234c9c",
+  "katexSha256": "a1747100e4a8324e2ffcde63547fc46b21bb247ec08d4ef89e874823221f5d67",
+  "options": {
+    "throwOnError": true,
+    "strict": "error",
+    "trust": false
+  },
+  "scope": "Formula parsing using the local KaTeX library; browser layout is separate"
+}

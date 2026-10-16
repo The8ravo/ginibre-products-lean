@@ -25,7 +25,7 @@ every side-start occurrence, including when the interval is empty. -/
 def partialMarksWithTerminalEquiv (K L : ℕ) [NeZero K] (phase : ZMod (2 * K)) :
     PartialColorKMark K phase (L + 1) ≃
       PartialColorKMark K phase L ⊕
-        {u : PUnit.{1} // phase + (L : ZMod (2 * K)) = (K : ZMod (2 * K))} where
+        {_u : PUnit.{1} // phase + (L : ZMod (2 * K)) = (K : ZMod (2 * K))} where
   toFun i := if hi : i.val.val < L then
       Sum.inl ⟨⟨i.val.val, hi⟩, i.property⟩
     else Sum.inr ⟨PUnit.unit, by
@@ -120,7 +120,7 @@ def tracePeakCornerDecomposition (history : t.IsLeafPruning)
     (h : WickQuotient.traceColorCompatible K n M) (a : H.map.Side) :
     CornerAssignment.CornersOn (t.tracePeakOwner h) a ≃
       PartialColorKMark K (t.traceIntervalPhase a) (t.traceIntervalLength a) ⊕
-        {u : PUnit.{1} // (t.traceRetainedLevel h a).val = K} := by
+        {_u : PUnit.{1} // (t.traceRetainedLevel h a).val = K} := by
   have hlen : t.traceIntervalLength a + 1 =
       t.cornerGapLength (H.orientation.sideStartEquiv a) := by
     dsimp [traceIntervalLength]

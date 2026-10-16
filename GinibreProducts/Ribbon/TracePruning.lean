@@ -95,8 +95,8 @@ def tracePeakFaceFiberEquiv (h : WickQuotient.traceColorCompatible K n M)
   invFun c :=
     let hc := (isTraceLevelKCorner_iff_faceLevel K n M h j c.val).mp c.property
     ⟨⟨c.val, hc.2⟩, hc.1⟩
-  left_inv c := Subtype.ext (Subtype.ext rfl)
-  right_inv c := Subtype.ext rfl
+  left_inv _c := Subtype.ext (Subtype.ext rfl)
+  right_inv _c := Subtype.ext rfl
 
 local instance traceOriginalCornerFintype : Fintype (traceFlagMap K n M).Corner :=
   Quotient.fintype (traceFlagMap K n M).cornerSetoid

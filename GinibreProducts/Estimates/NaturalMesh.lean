@@ -112,7 +112,7 @@ theorem naturalMesh_coordinate {a : ℝ} (ha : 2 ≤ a) (m : ℝ) :
     Nat.cast_ne_zero.mpr (Nat.ne_of_gt (naturalMeshIndex_pos ha))
   have ha0 : a ≠ 0 := ne_of_gt (lt_of_lt_of_le (by norm_num : (0 : ℝ) < 2) ha)
   unfold naturalMeshRatio
-  field_simp [hb, ha0] <;> ring
+  field_simp [hb, ha0]
 
 theorem naturalMeshParameters_tendsto :
     Tendsto naturalMeshParameters atTop (𝓝 naturalMeshLimitParameters) := by

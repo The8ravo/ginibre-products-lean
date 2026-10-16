@@ -92,7 +92,7 @@ theorem oneEdge_card_flags_eq_four (hedge : M.toMultigraph.edgeCount = 1) :
 
 /-- A defect-minus-one, single-edge graph has two actual vertices. -/
 theorem tree_oneEdge_card_vertex
-    (hconn : M.toMultigraph.Connected)
+    (_hconn : M.toMultigraph.Connected)
     (hdefect : M.toMultigraph.defect = -1)
     (hedge : M.toMultigraph.edgeCount = 1) :
     Fintype.card M.toMultigraph.Vertex = 2 :=

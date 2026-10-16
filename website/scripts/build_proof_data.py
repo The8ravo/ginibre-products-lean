@@ -1,0 +1,172 @@
+"""Build the private site's source index from actual Lean files and imports."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import shutil
+from pathlib import Path
+
+IMPORT = re.compile(r"^import\s+([A-Za-z0-9_.]+)\s*$")
+DECL = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?P<mods>(?:(?:private|protected|noncomputable|unsafe|partial)\s+)*)(?P<kind>theorem|lemma|def|abbrev|structure|class|inductive|instance)\s+(?P<name>[\w'.]+)")
+
+
+def certificate_matches(project: Path, receipt: dict, modules: list[dict]) -> bool:
+    """Accept a build record only for this exact current source closure."""
+    if not (receipt.get("status") == "verified"
+            and receipt.get("compilerExitCode") == 0
+            and receipt.get("mainTheoremProved") is True
+            and receipt.get("mainSupremumProved") is True
+            and receipt.get("sourceClosureFreshlyBuilt") is True
+            and receipt.get("auditedClosedTargets") == 2
+            and receipt.get("modulesVerified") == len(modules)
+            and receipt.get("mathlibTrackedTreeClean") is True
+            and receipt.get("mathlibRevision") == "520045ab14e26149ee970e2e617ca04b09bde5d6"
+            and set(receipt.get("permittedAxioms", [])) == {"propext", "Classical.choice", "Quot.sound"}):
+        return False
+    artifacts = receipt.get("artifacts", [])
+    expected = {module["name"]: module for module in modules}
+    if len(artifacts) != len(expected) or {a.get("module") for a in artifacts} != set(expected):
+        return False
+    for entry in artifacts:
+        module = expected[entry["module"]]
+        if entry.get("source") != module["path"] or entry.get("sourceSha256", "").lower() != module["sha256"]:
+            return False
+    tools = receipt.get("tools", [])
+    expected_tools = {"CheckProject.ps1", "CheckLean.ps1", "lean-toolchain", "lakefile.toml",
+                      "lake-manifest.json", "verification/VerifyAxiomAudit.ps1", "verification/CheckMainClosure.ps1",
+                      "verification/BuildLean.py"}
+    if len(tools) != len(expected_tools) or {entry.get("path") for entry in tools} != expected_tools:
+        return False
+    for entry in tools:
+        path = project / entry["path"]
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != entry.get("sha256", "").lower():
+            return False
+    for path_key, hash_key in (("buildLog", "buildLogSha256"), ("auditLog", "auditLogSha256")):
+        relative = receipt.get(path_key)
+        if not relative or relative.startswith(("/", "\\")) or ".." in Path(relative).parts:
+            return False
+        path = project / relative
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != receipt.get(hash_key, "").lower():
+            return False
+    return True
+
+
+def publish_verification_downloads(project: Path, output: Path, receipt_path: Path,
+                                   receipt: dict, fresh: bool) -> None:
+    """Publish fresh records, or remove only the two generated stale downloads."""
+    downloads = output / "downloads"
+    downloads.mkdir(parents=True, exist_ok=True)
+    certificate = downloads / "verification.json"
+    build_log = downloads / "verification-build.log"
+    if fresh:
+        shutil.copyfile(receipt_path, certificate)
+        shutil.copyfile(project / receipt["buildLog"], build_log)
+    else:
+        certificate.unlink(missing_ok=True)
+        build_log.unlink(missing_ok=True)
+
+
+def build(project: Path, output: Path) -> dict:
+    available = {p.relative_to(project).with_suffix("").as_posix().replace("/", "."): p
+                 for folder in (project / "GinibreProducts", project / "Audit")
+                 for p in folder.rglob("*.lean")}
+    available.update({p.stem: p for p in project.glob("*.lean")})
+    imports = {name: [m.group(1) for line in path.read_text(encoding="utf-8-sig").splitlines()
+                      if (m := IMPORT.match(line))] for name, path in available.items()}
+    ordered, visiting, done = [], set(), set()
+
+    def visit(name: str) -> None:
+        if name in done:
+            return
+        if name in visiting:
+            raise ValueError(f"Import cycle: {name}")
+        visiting.add(name)
+        for dep in imports[name]:
+            if dep in available:
+                visit(dep)
+        visiting.remove(name)
+        done.add(name)
+        ordered.append(name)
+
+    visit("Audit")
+    modules, by_name = [], {}
+    for name in ordered:
+        path = available[name]
+        relative = path.relative_to(project).as_posix()
+        source = path.read_text(encoding="utf-8-sig")
+        lines, stack, declarations = source.splitlines(), [], []
+        for i, line in enumerate(lines):
+            stripped = line.strip()
+            namespace = re.fullmatch(r"namespace\s+([\w.]+)", stripped)
+            if namespace:
+                stack.append(namespace.group(1))
+                continue
+            if re.fullmatch(r"(?:noncomputable\s+)?section(?:\s+\w+)?", stripped):
+                stack.append(None)
+                continue
+            if re.fullmatch(r"end(?:\s+[\w.]+)?", stripped):
+                if stack:
+                    stack.pop()
+                continue
+            match = DECL.match(line)
+            if not match:
+                continue
+            short = match.group("name")
+            prefix = ".".join(part for part in stack if part)
+            full = short if short.startswith("GinibreProducts.") else ".".join(p for p in (prefix, short) if p)
+            signature_lines = []
+            for follow in lines[i:i + 36]:
+                signature_lines.append(follow)
+                if ":=" in follow or re.search(r"\bwhere\s*$", follow):
+                    break
+            signature = "\n".join(signature_lines).split(":=", 1)[0].strip()
+            item = {"name": full, "line": i + 1, "kind": match.group("kind"),
+                    "signature": signature, "private": "private" in match.group("mods")}
+            declarations.append(item)
+            if not item["private"]:
+                by_name[full] = {**item, "module": name, "path": relative}
+        destination = output / "sources" / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(path, destination)
+        modules.append({"name": name, "path": relative, "lineCount": len(lines),
+                        "category": name.split(".")[1] if name.startswith("GinibreProducts.") else "Audit",
+                        "imports": [dep for dep in imports[name] if dep in done],
+                        "sourceUrl": "sources/" + relative,
+                        "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                        "declarations": declarations})
+    main = []
+    for name, title in (("GinibreProducts.mainTheorem", "Uniform Gaussian comparison"),
+                        ("GinibreProducts.mainSupremum", "Literal finite-supremum formulation")):
+        item = by_name.get(name)
+        if item is None:
+            raise ValueError(f"Missing public main theorem {name}")
+        main.append({**item, "title": title})
+    result = {"schemaVersion": 1,
+              "repository": {"url": "https://github.com/The8ravo/ginibre-products-lean", "branch": "main", "visibility": "private"},
+              "mainDeclarations": main, "modules": modules,
+              "stats": {"modules": len(modules), "declarations": sum(len(m["declarations"]) for m in modules),
+                        "declarationCountKind": "named source declarations", "leanVersion": "4.32.1",
+                        "mathlibRevision": "520045ab14e26149ee970e2e617ca04b09bde5d6"}}
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "proof-data.json").write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
+    receipt_path = project / "verification" / "main-completion-verified.json"
+    receipt = json.loads(receipt_path.read_text(encoding="utf-8-sig")) if receipt_path.exists() else {"status": "pending"}
+    fresh = certificate_matches(project, receipt, modules)
+    summary = {k: receipt[k] for k in ("status", "checkedUtc", "compilerExitCode", "modulesVerified", "auditedClosedTargets",
+                                        "permittedAxioms", "mathlibRevision", "mathlibTrackedTreeClean", "sourceClosureFreshlyBuilt") if k in receipt}
+    if not fresh:
+        summary.update(status="pending", sourceClosureFreshlyBuilt=False)
+    summary.update(certificateUrl="downloads/verification.json", buildLogUrl="downloads/verification-build.log")
+    (output / "verification.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    publish_verification_downloads(project, output, receipt_path, receipt, fresh)
+    return {"modules": len(modules), "declarations": result["stats"]["declarations"], "verification": summary["status"]}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--project", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    print(json.dumps(build(args.project.resolve(), args.output.resolve())))

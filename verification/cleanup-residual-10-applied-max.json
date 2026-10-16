@@ -1,0 +1,687 @@
+{
+  "schema_version": 1,
+  "owner": "/root/reuse_audit_max",
+  "recorded_utc": "2026-10-16T03:24:15.2807424Z",
+  "status": "applied_sources_frozen_pending_root_compilation",
+  "authorization": "Root confirmed run58230 terminal exit1 expected warnings-only,531/531 compiled,28 warning modules,no compiler errors,all workers drained; authorized all14 non-Ribbon modules and confirmed cascades, including two actual unused simp argument removals.",
+  "originating_run_id": "a50d742b-be14-40df-a275-0c2dd03df5dd",
+  "evidence_manifest": "verification/batch10-warning-proposals-nonribbon.json",
+  "evidence_sha256_before": "268BB8811A5021AE39CACA87CEC0C251B3B342C519E69C09BC05170B561E8034",
+  "evidence_sha256_after": "268BB8811A5021AE39CACA87CEC0C251B3B342C519E69C09BC05170B561E8034",
+  "evidence_preserved_byte_exact": true,
+  "applied_proposals": 29,
+  "changed_lean_files": 14,
+  "local_omit_proposals": 27,
+  "actual_unused_simp_argument_removals": 2,
+  "actual_warning_declarations": 22,
+  "dependency_confirmed_additional_declarations": 7,
+  "files": [
+    {
+      "path": "GinibreProducts/Decorations/LeadingGraphMass.lean",
+      "sha256_before": "37B08FB523830296CA20D465A3455D764503B374A7C28E59A07DC9EB0E589DD5",
+      "sha256_after": "83D7C9B48ACA157D0E3CC0FF3D25BEDB9580C36B7FAE75B15DB306AEC4030E09",
+      "proposal_count": 2,
+      "applied_proposal_ids": [
+        "batch10-leading_prod_owned_corners",
+        "batch10-retainedGraphMass_eq_leadingColorSign_sum"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Decorations/LiteralOpenChainCounting.lean",
+      "sha256_before": "8A133EE05AAD685B9B5FF31CD6DF005F9B87CFA9CA9C5CB4C5F4B26B46E67757",
+      "sha256_after": "FCB3E208EC8EA9AD5BDC611C6B0B3970D658E96A60AA2CE9DF6BBFC88EE46162",
+      "proposal_count": 6,
+      "applied_proposal_ids": [
+        "batch10-bigradeSeries_cornerForestPair",
+        "batch10-bivariateNatCast_cornerForestSeries",
+        "batch10-pieceFactor_assemble",
+        "batch10-pairedSideSeries_eq_pieceFactor",
+        "batch10-literalDirectCornerSeries_eq",
+        "batch10-openChainForest_series"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Estimates/CutoffComparison.lean",
+      "sha256_before": "7FE905D7B491C077149508F8F2ECBD2DD01ACA00FF69555B3DB8931838E9CD2D",
+      "sha256_after": "595F4273EC900F926481777B91263C99F84301A9BA7757DAA0E5BD113D2A60BF",
+      "proposal_count": 3,
+      "applied_proposal_ids": [
+        "batch10-normalizedGraphBoundarySideSum_eq_rescaledKernel_sum",
+        "batch10-normalizedGraphSideSum_sub_cutoff_nonneg",
+        "batch10-abs_normalizedGraphSideSum_sub_cutoff_le_boundary"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Estimates/CutoffSideSumLimit.lean",
+      "sha256_before": "702198E6A20066D80D07EB310AB2F9C5CF6D40A737C25B6E2E0DD86D604F8CC1",
+      "sha256_after": "12BE8F8A02C1EC16A93D8B0775AF75E34DDA1EC670E4CFF06BD6C5E37AE59A59",
+      "proposal_count": 2,
+      "applied_proposal_ids": [
+        "batch10-normalizedCutoffGraphSideSum_uniform_limit",
+        "batch10-normalizedCutoffGraphSideSum_uniform_limit_comp"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Estimates/GraphBoundaryRescaling.lean",
+      "sha256_before": "B1F24CA13EF2D43482E161A2D742A8BB641C218AD3E2E54362288A5A1866F99D",
+      "sha256_after": "436A9EEF9E7A980D92B9A27EF662E686BD8FA0519FFB104FFAE9C6E568AE9891",
+      "proposal_count": 1,
+      "applied_proposal_ids": [
+        "batch10-normalized_boundary_face_term_le"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Estimates/GraphIntegralBoundary.lean",
+      "sha256_before": "3CDF78EE19D9910961A009DB72FCC11275EA96436FDE96834B3EC6559203BA9C",
+      "sha256_after": "495DBCC833D3C1D40AC908F98B10DF3EAE689E1FDB62C5326841F2A009281099",
+      "proposal_count": 3,
+      "applied_proposal_ids": [
+        "batch10-integrable_graphBoundaryEnvelope",
+        "batch10-integral_graphBoundaryEnvelope_eq_mul",
+        "batch10-exists_uniform_graphIntegral_cutoff_bound"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Limits/GraphCriticalReweighting.lean",
+      "sha256_before": "566EF897D986EDD8CBE4121ECF48FB28A3F4C205ACAA42736665D37F9C317ED9",
+      "sha256_after": "16CB3AE7B6C55CFEF27B4C891C52868E00A2561065B2969666FD44463BF9C8A3",
+      "proposal_count": 3,
+      "applied_proposal_ids": [
+        "batch10-prod_bivariateWeightedTerm_eq_total",
+        "batch10-marked_bivariateWeightedTerm_sum_eq_total",
+        "batch10-marked_bivariateWeightedTerm_sum_eq_lambda_normalized"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Limits/GraphSideSumBound.lean",
+      "sha256_before": "1B3CA176ADAECAC99E3FEA6B2ED7A1859A8A29D291527994BF61A28A2714C253",
+      "sha256_after": "EF5DBB285569E063527368246FE55F4475AB76B425BA3FCA296067B52EFCB3C9",
+      "proposal_count": 1,
+      "applied_proposal_ids": [
+        "batch10-normalizedGraphSideSum_nonneg"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Limits/LiteralFixedGraphLimit.lean",
+      "sha256_before": "C9915038C26437BCB65EB3275BD2A8EF891A3035D613AFF5585B87B38BD3E072",
+      "sha256_after": "92A98694D22D5719864BC02119EC00A75894E3B55EACF76516FCF629F03F78AF",
+      "proposal_count": 1,
+      "applied_proposal_ids": [
+        "batch10-literalMarkedGraphSector_zero_regular"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Limits/LiteralFullSeries.lean",
+      "sha256_before": "CEC106E337DC15C019F7250F494815D2DF5FA3D8FC914047373028FAD68520C4",
+      "sha256_after": "4B215795ED9F5C85120B1F15AB21C7FBA730DEDB0D0E29FF2E5C96C4199F1276",
+      "proposal_count": 3,
+      "applied_proposal_ids": [
+        "batch10-sum_literalFixedRegularCoefficient_eq_fullSeries",
+        "batch10-literalFullGraphSector_eq_fullSeries",
+        "batch10-literalFullGraphSector_eq_lambda_normalized_count"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Series/CycleEndToEnd.lean",
+      "sha256_before": "1BCB5878B3B5B6CDE742F426315C6D87C124F9B3E051BAF74E8B62C7A8C8C0C9",
+      "sha256_after": "8325C29FD4F798A76E90347B4063C81F6E40EBF6D9C616525E1EC6FFDFB344F7",
+      "proposal_count": 1,
+      "applied_proposal_ids": [
+        "batch10-cycleBivariateV_ne_zero-unused-bivariateVMap"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Series/CycleMixedCoefficient.lean",
+      "sha256_before": "54B827DA32470A35DE890E331B9B3B7CEC29AB95B11AE9529FBC499A5CD086C8",
+      "sha256_after": "81ED36A785720F3B07EACF829088A79E9EAB0127893B0E58A2B2A72839314EE5",
+      "proposal_count": 1,
+      "applied_proposal_ids": [
+        "batch10-cycle_bivariateV_ne_zero-unused-bivariateVMap"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Series/CycleWords.lean",
+      "sha256_before": "A6B9497929CF352745895D7B9CD92897A8AC0943E7FC49A8209581B4D867E6D1",
+      "sha256_after": "A6803A0E4589C3532F94B35137560BF3B70E9686B0D42BC3D16E0B34FCBAD79C",
+      "proposal_count": 1,
+      "applied_proposal_ids": [
+        "batch10-matrix_trace_pow_eq_sum_rootedCycleWords_relabel"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Series/MatrixTraceLog.lean",
+      "sha256_before": "C39127AB97D1E7A905A0114C2EA719931666064AC515877979B2378700F79184",
+      "sha256_after": "F2F43EA732C61B9240429B19ED14DAB02D3B35415B81E0CE780EFBB6E25CE6E4",
+      "proposal_count": 1,
+      "applied_proposal_ids": [
+        "batch10-coeff_trace_mul_matrixGeometricSeries"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    }
+  ],
+  "applied_proposals_detail": [
+    {
+      "id": "batch10-leading_prod_owned_corners",
+      "path": "GinibreProducts/Decorations/LeadingGraphMass.lean",
+      "declaration": "_private.GinibreProducts.Decorations.LeadingGraphMass.0.GinibreProducts.Decorations.leading_prod_owned_corners",
+      "original_line": 151,
+      "basis": "actual_warning",
+      "action": "declaration_local_omit",
+      "omitted_instances": [
+        "[Fintype P.RotationOrbit]"
+      ],
+      "exact_anchor": "private theorem leading_prod_owned_corners {K : ℕ}\n",
+      "exact_replacement": "omit [Fintype P.RotationOrbit] in\n\nprivate theorem leading_prod_owned_corners {K : ℕ}\n",
+      "dependency_review": "Two exact actual warnings only. Preserve Pair enumeration for actual all-block mixed edge choices and RotationOrbit/Dart enumeration for color-sign sums.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch10-retainedGraphMass_eq_leadingColorSign_sum",
+      "path": "GinibreProducts/Decorations/LeadingGraphMass.lean",
+      "declaration": "GinibreProducts.Decorations.retainedGraphMass_eq_leadingColorSign_sum",
+      "original_line": 262,
+      "basis": "actual_warning",
+      "action": "declaration_local_omit",
+      "omitted_instances": [
+        "[Fintype P.Pair]"
+      ],
+      "exact_anchor": "/-- The dependent pushforward applies to actual dart end records, whose",
+      "exact_replacement": "omit [Fintype P.Pair] in\n\n/-- The dependent pushforward applies to actual dart end records, whose",
+      "dependency_review": "Two exact actual warnings only. Preserve Pair enumeration for actual all-block mixed edge choices and RotationOrbit/Dart enumeration for color-sign sums.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch10-normalizedGraphBoundarySideSum_eq_rescaledKernel_sum",
+      "path": "GinibreProducts/Estimates/CutoffComparison.lean",
+      "declaration": "GinibreProducts.Estimates.normalizedGraphBoundarySideSum_eq_rescaledKernel_sum",
+      "original_line": 19,
+      "basis": "actual_warning",
+      "action": "declaration_local_omit",
+      "omitted_instances": [
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "/-- Exact rescaled-kernel representation of the literal restricted lattice",
+      "exact_replacement": "omit [DecidableEq Edge] in\n\n/-- Exact rescaled-kernel representation of the literal restricted lattice",
+      "dependency_review": "Two actual Edge diagnostics plus confirmed final error-bound cascade. Final proof only uses newly narrowed local rescaled/nonnegative identities and batch09 instance-free kernel error. Retain DecidableEq Face for actual dependent count enumeration.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch10-normalizedGraphSideSum_sub_cutoff_nonneg",
+      "path": "GinibreProducts/Estimates/CutoffComparison.lean",
+      "declaration": "GinibreProducts.Estimates.normalizedGraphSideSum_sub_cutoff_nonneg",
+      "original_line": 60,
+      "basis": "actual_warning",
+      "action": "declaration_local_omit",
+      "omitted_instances": [
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "/-- The cutoff does not exceed the literal normalized lattice sum. -/",
+      "exact_replacement": "omit [DecidableEq Edge] in\n\n/-- The cutoff does not exceed the literal normalized lattice sum. -/",
+      "dependency_review": "Two actual Edge diagnostics plus confirmed final error-bound cascade. Final proof only uses newly narrowed local rescaled/nonnegative identities and batch09 instance-free kernel error. Retain DecidableEq Face for actual dependent count enumeration.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch10-abs_normalizedGraphSideSum_sub_cutoff_le_boundary",
+      "path": "GinibreProducts/Estimates/CutoffComparison.lean",
+      "declaration": "GinibreProducts.Estimates.abs_normalizedGraphSideSum_sub_cutoff_le_boundary",
+      "original_line": 76,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "action": "declaration_local_omit",
+      "omitted_instances": [
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "/-- The normalized cutoff error is bounded by the actual weighted lattice",
+      "exact_replacement": "omit [DecidableEq Edge] in\n\n/-- The normalized cutoff error is bounded by the actual weighted lattice",
+      "dependency_review": "Two actual Edge diagnostics plus confirmed final error-bound cascade. Final proof only uses newly narrowed local rescaled/nonnegative identities and batch09 instance-free kernel error. Retain DecidableEq Face for actual dependent count enumeration.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch10-normalizedCutoffGraphSideSum_uniform_limit",
+      "path": "GinibreProducts/Estimates/CutoffSideSumLimit.lean",
+      "declaration": "GinibreProducts.Estimates.normalizedCutoffGraphSideSum_uniform_limit",
+      "original_line": 25,
+      "basis": "actual_warning",
+      "action": "declaration_local_omit",
+      "omitted_instances": [
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "/-- The cutoff side sum converges uniformly over all integer perimeters whose",
+      "exact_replacement": "omit [DecidableEq Edge] in\n\n/-- The cutoff side sum converges uniformly over all integer perimeters whose",
+      "dependency_review": "Actual uniform-limit warning plus direct composition wrapper cascade. Retain Face decidability for actual admissible count-fibre sums.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch10-normalizedCutoffGraphSideSum_uniform_limit_comp",
+      "path": "GinibreProducts/Estimates/CutoffSideSumLimit.lean",
+      "declaration": "GinibreProducts.Estimates.normalizedCutoffGraphSideSum_uniform_limit_comp",
+      "original_line": 57,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "action": "declaration_local_omit",
+      "omitted_instances": [
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "/-- The same actual finite-sum limit along any diverging real scale. -/",
+      "exact_replacement": "omit [DecidableEq Edge] in\n\n/-- The same actual finite-sum limit along any diverging real scale. -/",
+      "dependency_review": "Actual uniform-limit warning plus direct composition wrapper cascade. Retain Face decidability for actual admissible count-fibre sums.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch10-normalized_boundary_face_term_le",
+      "path": "GinibreProducts/Estimates/GraphBoundaryRescaling.lean",
+      "declaration": "GinibreProducts.Estimates.normalized_boundary_face_term_le",
+      "original_line": 68,
+      "basis": "actual_warning",
+      "action": "declaration_local_omit",
+      "omitted_instances": [
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "/-- Uniform upper perimeter bounds control each face term after the exact",
+      "exact_replacement": "omit [DecidableEq Edge] in\n\n/-- Uniform upper perimeter bounds control each face term after the exact",
+      "dependency_review": "Only actual Edge omission on normalized face term. Do not omit from final compact boundary estimate: it still consumes integerGraphBoundarySideSum_bound with actual Edge membership decisions. Face erase products genuinely retain DecidableEq Face.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch10-integrable_graphBoundaryEnvelope",
+      "path": "GinibreProducts/Estimates/GraphIntegralBoundary.lean",
+      "declaration": "GinibreProducts.Estimates.integrable_graphBoundaryEnvelope",
+      "original_line": 27,
+      "basis": "actual_warning",
+      "action": "declaration_local_omit",
+      "omitted_instances": [
+        "[DecidableEq Face]"
+      ],
+      "exact_anchor": "theorem integrable_graphBoundaryEnvelope (d : Face → ℕ) (x : Face → ℝ)\n",
+      "exact_replacement": "omit [DecidableEq Face] in\n\ntheorem integrable_graphBoundaryEnvelope (d : Face → ℕ) (x : Face → ℝ)\n",
+      "dependency_review": "Three actual warnings only. Uniform graph-integral boundary theorem keeps Face decidability through the actual marked-face boundary estimate; remove only reported Edge instance there.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch10-integral_graphBoundaryEnvelope_eq_mul",
+      "path": "GinibreProducts/Estimates/GraphIntegralBoundary.lean",
+      "declaration": "GinibreProducts.Estimates.integral_graphBoundaryEnvelope_eq_mul",
+      "original_line": 35,
+      "basis": "actual_warning",
+      "action": "declaration_local_omit",
+      "omitted_instances": [
+        "[DecidableEq Face]"
+      ],
+      "exact_anchor": "theorem integral_graphBoundaryEnvelope_eq_mul (d : Face → ℕ)\n",
+      "exact_replacement": "omit [DecidableEq Face] in\n\ntheorem integral_graphBoundaryEnvelope_eq_mul (d : Face → ℕ)\n",
+      "dependency_review": "Three actual warnings only. Uniform graph-integral boundary theorem keeps Face decidability through the actual marked-face boundary estimate; remove only reported Edge instance there.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch10-exists_uniform_graphIntegral_cutoff_bound",
+      "path": "GinibreProducts/Estimates/GraphIntegralBoundary.lean",
+      "declaration": "GinibreProducts.Estimates.exists_uniform_graphIntegral_cutoff_bound",
+      "original_line": 44,
+      "basis": "actual_warning",
+      "action": "declaration_local_omit",
+      "omitted_instances": [
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "/-- The actual graph integral and the fixed-box cutoff integral have a",
+      "exact_replacement": "omit [DecidableEq Edge] in\n\n/-- The actual graph integral and the fixed-box cutoff integral have a",
+      "dependency_review": "Three actual warnings only. Uniform graph-integral boundary theorem keeps Face decidability through the actual marked-face boundary estimate; remove only reported Edge instance there.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch10-normalizedGraphSideSum_nonneg",
+      "path": "GinibreProducts/Limits/GraphSideSumBound.lean",
+      "declaration": "GinibreProducts.Limits.normalizedGraphSideSum_nonneg",
+      "original_line": 31,
+      "basis": "actual_warning",
+      "action": "declaration_local_omit",
+      "omitted_instances": [
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "theorem normalizedGraphSideSum_nonneg (d : Face → ℕ)\n",
+      "exact_replacement": "omit [DecidableEq Edge] in\n\ntheorem normalizedGraphSideSum_nonneg (d : Face → ℕ)\n",
+      "dependency_review": "Exact actual unused Edge instance. Preserve the genuine Edge membership instance on normalizedGraphSideSum_fixed_compact_bound, whose proof consumes mixedGraphSideSum_le_prod_face S empty.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch10-prod_bivariateWeightedTerm_eq_total",
+      "path": "GinibreProducts/Limits/GraphCriticalReweighting.lean",
+      "declaration": "GinibreProducts.Limits.prod_bivariateWeightedTerm_eq_total",
+      "original_line": 42,
+      "basis": "actual_warning",
+      "action": "declaration_local_omit",
+      "omitted_instances": [
+        "[DecidableEq Face]",
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "/-- Critical reweighting of the actual edge coefficient product is exact,",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\n/-- Critical reweighting of the actual edge coefficient product is exact,",
+      "dependency_review": "Pointwise product reweighting has actual two-instance warning. The two marked finite-sum wrappers lose Edge instance transitively but retain genuine DecidableEq Face for LiteralSideCounts enumeration.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch10-marked_bivariateWeightedTerm_sum_eq_total",
+      "path": "GinibreProducts/Limits/GraphCriticalReweighting.lean",
+      "declaration": "GinibreProducts.Limits.marked_bivariateWeightedTerm_sum_eq_total",
+      "original_line": 57,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "action": "declaration_local_omit",
+      "omitted_instances": [
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "/-- The mark multiplicities retain the same common critical power on the",
+      "exact_replacement": "omit [DecidableEq Edge] in\n\n/-- The mark multiplicities retain the same common critical power on the",
+      "dependency_review": "Pointwise product reweighting has actual two-instance warning. The two marked finite-sum wrappers lose Edge instance transitively but retain genuine DecidableEq Face for LiteralSideCounts enumeration.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch10-marked_bivariateWeightedTerm_sum_eq_lambda_normalized",
+      "path": "GinibreProducts/Limits/GraphCriticalReweighting.lean",
+      "declaration": "GinibreProducts.Limits.marked_bivariateWeightedTerm_sum_eq_lambda_normalized",
+      "original_line": 76,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "action": "declaration_local_omit",
+      "omitted_instances": [
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "/-- At the actual critical radius the common reweighting is exactly the",
+      "exact_replacement": "omit [DecidableEq Edge] in\n\n/-- At the actual critical radius the common reweighting is exactly the",
+      "dependency_review": "Pointwise product reweighting has actual two-instance warning. The two marked finite-sum wrappers lose Edge instance transitively but retain genuine DecidableEq Face for LiteralSideCounts enumeration.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch10-literalMarkedGraphSector_zero_regular",
+      "path": "GinibreProducts/Limits/LiteralFixedGraphLimit.lean",
+      "declaration": "GinibreProducts.Limits.literalMarkedGraphSector_zero_regular",
+      "original_line": 31,
+      "basis": "actual_warning",
+      "action": "declaration_local_omit",
+      "omitted_instances": [
+        "[Fintype P.flagMap.Corner]"
+      ],
+      "exact_anchor": "/-- The empty regular-edge set is exactly the actual all-block singular",
+      "exact_replacement": "omit [Fintype P.flagMap.Corner] in\n\n/-- The empty regular-edge set is exactly the actual all-block singular",
+      "dependency_review": "Only actual Corner instance on zero-regular identity. Trivalent/defect-limit proofs retain genuine retained-mass inputs.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch10-sum_literalFixedRegularCoefficient_eq_fullSeries",
+      "path": "GinibreProducts/Limits/LiteralFullSeries.lean",
+      "declaration": "GinibreProducts.Decorations.sum_literalFixedRegularCoefficient_eq_fullSeries",
+      "original_line": 91,
+      "basis": "actual_warning",
+      "action": "declaration_local_omit",
+      "omitted_instances": [
+        "[Fintype P.flagMap.Corner]"
+      ],
+      "exact_anchor": "/-- Summing every fixed regular-edge set recovers precisely the full",
+      "exact_replacement": "omit [Fintype P.flagMap.Corner] in\n\n/-- Summing every fixed regular-edge set recovers precisely the full",
+      "dependency_review": "Actual Corner omission for exact regular-subset expansion; two exact full-sector identities then lose Corner transitively. Their products sum actual modes/edge records and never enumerate retained Corner. Keep other actual finite count/mode instances.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch10-literalFullGraphSector_eq_fullSeries",
+      "path": "GinibreProducts/Limits/LiteralFullSeries.lean",
+      "declaration": "GinibreProducts.Limits.literalFullGraphSector_eq_fullSeries",
+      "original_line": 196,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "action": "declaration_local_omit",
+      "omitted_instances": [
+        "[Fintype P.flagMap.Corner]"
+      ],
+      "exact_anchor": "theorem literalFullGraphSector_eq_fullSeries (K : ℕ) (d n : Face → ℕ)\n",
+      "exact_replacement": "omit [Fintype P.flagMap.Corner] in\n\ntheorem literalFullGraphSector_eq_fullSeries (K : ℕ) (d n : Face → ℕ)\n",
+      "dependency_review": "Actual Corner omission for exact regular-subset expansion; two exact full-sector identities then lose Corner transitively. Their products sum actual modes/edge records and never enumerate retained Corner. Keep other actual finite count/mode instances.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch10-literalFullGraphSector_eq_lambda_normalized_count",
+      "path": "GinibreProducts/Limits/LiteralFullSeries.lean",
+      "declaration": "GinibreProducts.Limits.literalFullGraphSector_eq_lambda_normalized_count",
+      "original_line": 222,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "action": "declaration_local_omit",
+      "omitted_instances": [
+        "[Fintype P.flagMap.Corner]"
+      ],
+      "exact_anchor": "/-- The full literal graph array has exactly the original trace's critical",
+      "exact_replacement": "omit [Fintype P.flagMap.Corner] in\n\n/-- The full literal graph array has exactly the original trace's critical",
+      "dependency_review": "Actual Corner omission for exact regular-subset expansion; two exact full-sector identities then lose Corner transitively. Their products sum actual modes/edge records and never enumerate retained Corner. Keep other actual finite count/mode instances.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch10-coeff_trace_mul_matrixGeometricSeries",
+      "path": "GinibreProducts/Series/MatrixTraceLog.lean",
+      "declaration": "GinibreProducts.coeff_trace_mul_matrixGeometricSeries",
+      "original_line": 67,
+      "basis": "actual_warning",
+      "action": "declaration_local_omit",
+      "omitted_instances": [
+        "[Algebra ℚ R]"
+      ],
+      "exact_anchor": "/-- Multiplication by a formal matrix geometric series is coefficientwise a",
+      "exact_replacement": "omit [Algebra ℚ R] in\n\n/-- Multiplication by a formal matrix geometric series is coefficientwise a",
+      "dependency_review": "Only actual Algebra Q R omission on geometric-series trace coefficient identity. Following logarithm/derivative results explicitly use algebraMap Q R and keep the rational algebra instance.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch10-matrix_trace_pow_eq_sum_rootedCycleWords_relabel",
+      "path": "GinibreProducts/Series/CycleWords.lean",
+      "declaration": "GinibreProducts.matrix_trace_pow_eq_sum_rootedCycleWords_relabel",
+      "original_line": 150,
+      "basis": "actual_warning",
+      "action": "declaration_local_omit",
+      "omitted_instances": [
+        "[DecidableEq I]"
+      ],
+      "exact_anchor": "/-- The rooted letters may use any equivalent finite color index set;",
+      "exact_replacement": "omit [DecidableEq I] in\n\n/-- The rooted letters may use any equivalent finite color index set;",
+      "dependency_review": "Only actual DecidableEq I omission on relabeled rooted-word trace identity. Matrix powers still index J and retain explicit DecidableEq J. Last theorem has no local downstream cascade.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch10-cycle_bivariateV_ne_zero-unused-bivariateVMap",
+      "path": "GinibreProducts/Series/CycleMixedCoefficient.lean",
+      "declaration": "cycle_bivariateV_ne_zero",
+      "original_line": 282,
+      "basis": "actual_warning",
+      "action": "remove_unused_simp_argument",
+      "omitted_instances": null,
+      "exact_anchor": "simp [bivariateV, bivariateVMap] at hh",
+      "exact_replacement": "simp [bivariateV] at hh",
+      "dependency_review": "Remove only compiler-confirmed unused bivariateVMap simp argument in the private nonzero proof. Mathematical statement and all other tactics unchanged.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch10-cycleBivariateV_ne_zero-unused-bivariateVMap",
+      "path": "GinibreProducts/Series/CycleEndToEnd.lean",
+      "declaration": "cycleBivariateV_ne_zero",
+      "original_line": 108,
+      "basis": "actual_warning",
+      "action": "remove_unused_simp_argument",
+      "omitted_instances": null,
+      "exact_anchor": "simp [bivariateV, bivariateVMap] at hh",
+      "exact_replacement": "simp [bivariateV] at hh",
+      "dependency_review": "Same actual unused bivariateVMap simp argument in the private nonzero proof; no other proof changes.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch10-bigradeSeries_cornerForestPair",
+      "path": "GinibreProducts/Decorations/LiteralOpenChainCounting.lean",
+      "declaration": "GinibreProducts.Decorations.LiteralOpenChainCounting.bigradeSeries_cornerForestPair",
+      "original_line": 48,
+      "basis": "actual_warning",
+      "action": "declaration_local_omit",
+      "omitted_instances": [
+        "[Fintype α]"
+      ],
+      "exact_anchor": "theorem bigradeSeries_cornerForestPair (phase : α → Bool → ZMod (2 * K))\n",
+      "exact_replacement": "omit [Fintype α] in\n\ntheorem bigradeSeries_cornerForestPair (phase : α → Bool → ZMod (2 * K))\n",
+      "dependency_review": "Five exact actual diagnostics. The pure formal identity openChainForest_series also loses NeZero K after pairedSideSeries_eq_pieceFactor omission; its remaining inputs are already NeZero-free append/map/ring identities. Actual contour/forest cardinality theorems retain genuine NeZero K and finite allocation/index instances.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch10-bivariateNatCast_cornerForestSeries",
+      "path": "GinibreProducts/Decorations/LiteralOpenChainCounting.lean",
+      "declaration": "GinibreProducts.Decorations.LiteralOpenChainCounting.bivariateNatCast_cornerForestSeries",
+      "original_line": 90,
+      "basis": "actual_warning",
+      "action": "declaration_local_omit",
+      "omitted_instances": [
+        "[NeZero K]"
+      ],
+      "exact_anchor": "theorem bivariateNatCast_cornerForestSeries (c : Corner) :\n",
+      "exact_replacement": "omit [NeZero K] in\n\ntheorem bivariateNatCast_cornerForestSeries (c : Corner) :\n",
+      "dependency_review": "Five exact actual diagnostics. The pure formal identity openChainForest_series also loses NeZero K after pairedSideSeries_eq_pieceFactor omission; its remaining inputs are already NeZero-free append/map/ring identities. Actual contour/forest cardinality theorems retain genuine NeZero K and finite allocation/index instances.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch10-pieceFactor_assemble",
+      "path": "GinibreProducts/Decorations/LiteralOpenChainCounting.lean",
+      "declaration": "GinibreProducts.Decorations.LiteralOpenChainCounting.pieceFactor_assemble",
+      "original_line": 241,
+      "basis": "actual_warning",
+      "action": "declaration_local_omit",
+      "omitted_instances": [
+        "[NeZero K]"
+      ],
+      "exact_anchor": "theorem pieceFactor_assemble (u v f g : R) (n : ℕ) :\n",
+      "exact_replacement": "omit [NeZero K] in\n\ntheorem pieceFactor_assemble (u v f g : R) (n : ℕ) :\n",
+      "dependency_review": "Five exact actual diagnostics. The pure formal identity openChainForest_series also loses NeZero K after pairedSideSeries_eq_pieceFactor omission; its remaining inputs are already NeZero-free append/map/ring identities. Actual contour/forest cardinality theorems retain genuine NeZero K and finite allocation/index instances.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch10-pairedSideSeries_eq_pieceFactor",
+      "path": "GinibreProducts/Decorations/LiteralOpenChainCounting.lean",
+      "declaration": "GinibreProducts.Decorations.LiteralOpenChainCounting.pairedSideSeries_eq_pieceFactor",
+      "original_line": 263,
+      "basis": "actual_warning",
+      "action": "declaration_local_omit",
+      "omitted_instances": [
+        "[NeZero K]"
+      ],
+      "exact_anchor": "theorem pairedSideSeries_eq_pieceFactor (cs : List Corner) :\n",
+      "exact_replacement": "omit [NeZero K] in\n\ntheorem pairedSideSeries_eq_pieceFactor (cs : List Corner) :\n",
+      "dependency_review": "Five exact actual diagnostics. The pure formal identity openChainForest_series also loses NeZero K after pairedSideSeries_eq_pieceFactor omission; its remaining inputs are already NeZero-free append/map/ring identities. Actual contour/forest cardinality theorems retain genuine NeZero K and finite allocation/index instances.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch10-literalDirectCornerSeries_eq",
+      "path": "GinibreProducts/Decorations/LiteralOpenChainCounting.lean",
+      "declaration": "GinibreProducts.Decorations.LiteralOpenChainCounting.literalDirectCornerSeries_eq",
+      "original_line": 409,
+      "basis": "actual_warning",
+      "action": "declaration_local_omit",
+      "omitted_instances": [
+        "[NeZero K]"
+      ],
+      "exact_anchor": "theorem literalDirectCornerSeries_eq (d : LiteralDirectEdgeData K) (side : Bool) :\n",
+      "exact_replacement": "omit [NeZero K] in\n\ntheorem literalDirectCornerSeries_eq (d : LiteralDirectEdgeData K) (side : Bool) :\n",
+      "dependency_review": "Five exact actual diagnostics. The pure formal identity openChainForest_series also loses NeZero K after pairedSideSeries_eq_pieceFactor omission; its remaining inputs are already NeZero-free append/map/ring identities. Actual contour/forest cardinality theorems retain genuine NeZero K and finite allocation/index instances.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch10-openChainForest_series",
+      "path": "GinibreProducts/Decorations/LiteralOpenChainCounting.lean",
+      "declaration": "GinibreProducts.Decorations.LiteralOpenChainCounting.openChainForest_series",
+      "original_line": 338,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "action": "declaration_local_omit",
+      "omitted_instances": [
+        "[NeZero K]"
+      ],
+      "exact_anchor": "theorem openChainForest_series {i j : Fin K} (before after : Bool → List Corner)\n",
+      "exact_replacement": "omit [NeZero K] in\n\ntheorem openChainForest_series {i j : Fin K} (before after : Bool → List Corner)\n",
+      "dependency_review": "Five exact actual diagnostics. The pure formal identity openChainForest_series also loses NeZero K after pairedSideSeries_eq_pieceFactor omission; its remaining inputs are already NeZero-free append/map/ring identities. Actual contour/forest cardinality theorems retain genuine NeZero K and finite allocation/index instances.",
+      "caller_edits_needed": false
+    }
+  ],
+  "main_theorem_guard": {
+    "path": "GinibreProducts/Main/Theorem.lean",
+    "sha256_before": "710433484D6C9C2F5F453133F8FA735497DFD0DE343A139DB92AE6B88B405D77",
+    "sha256_after": "710433484D6C9C2F5F453133F8FA735497DFD0DE343A139DB92AE6B88B405D77",
+    "unchanged": true
+  },
+  "compiler_run": false,
+  "tools_edited": false,
+  "git_run": false,
+  "ribbon_edited": false,
+  "mathematical_statements_explicit_arguments_attributes_preserved": true,
+  "proof_bodies_preserved_except_two_actual_unused_simp_argument_lists": true,
+  "sequence_focus_audit_no_repairs_needed": true,
+  "validation": [
+    "All14 source hashes and29 unique sequential anchors validated before any source write.",
+    "Every after hash equals the recorded in-memory preview.",
+    "Reverse replacements recover each original source byte-exactly.",
+    "All14 sources preserve UTF-8 without BOM and LF.",
+    "Only proof-body changes are the two compiler-confirmed unused bivariateVMap simp list removals.",
+    "Exact main theorem and frozen final proposal evidence unchanged.",
+    "No compiler,Git,verification input/tool,Ribbon or other source edits."
+  ]
+}

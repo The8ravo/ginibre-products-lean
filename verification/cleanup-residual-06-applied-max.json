@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-10-16T02:08:13.6031714Z",
+  "owner": "/root/reuse_audit_max",
+  "status": "applied_sources_frozen_pending_root_compilation",
+  "authorization": "Root request after run43881 terminal exit1 with all workers drained, 117 accepted modules and exactly three unused-section-variable warnings.",
+  "scope": [
+    "GinibreProducts/Estimates/SimplexChart.lean",
+    "verification/cleanup-residual-06-applied-max.json"
+  ],
+  "compiler_run": false,
+  "tools_edited": false,
+  "git_run": false,
+  "source": {
+    "path": "GinibreProducts/Estimates/SimplexChart.lean",
+    "sha256_before": "1007C08C3C03F67117A8F90F0CAE15289165978167A4BEABC409E5158BB6553B",
+    "sha256_after": "5F858E6AC0E12A8F7C5E5332F1F39121FBDC64F9369B159C7F0A890C47189FAA",
+    "encoding": "UTF-8 without BOM",
+    "line_endings_before": "LF",
+    "line_endings_after": "LF",
+    "only_omit_insertions_verified_by_reverse_replacement": true
+  },
+  "edits": [
+    {
+      "declaration": "GinibreProducts.Estimates.simplexChartSwap_involutive",
+      "original_line": 50,
+      "declaration_line_after": 52,
+      "change": "Insert declaration-local omit [Fintype I] in.",
+      "direct_caller_review": "Same file simplexChartLinear_comp_self, simplexChartLinearEquiv.left_inv/right_inv, simplexChartMeasurableEquiv.left_inv/right_inv; Estimates/FaceChart.faceChartSwap_involutive. All six uses pass original mathematical arguments positionally; no explicit instance supplied and no caller edit required."
+    },
+    {
+      "declaration": "GinibreProducts.Estimates.simplexChartLinear_apply",
+      "original_line": 75,
+      "declaration_line_after": 79,
+      "change": "Insert declaration-local omit [Fintype I] in before the existing simp attribute.",
+      "direct_caller_review": "No explicitly named direct source caller. Existing simp attribute and proposition remain unchanged."
+    },
+    {
+      "declaration": "GinibreProducts.Estimates.simplexChartSwap_eq_translate",
+      "original_line": 94,
+      "declaration_line_after": 100,
+      "change": "Insert declaration-local omit [Fintype I] in.",
+      "direct_caller_review": "Same file simplexChartAffineEquiv_apply uses positional application, measurePreserving_simplexChartSwap uses a reverse simp rewrite; no explicit instance supplied and no caller edit required."
+    }
+  ],
+  "explicit_parameters_and_targets_preserved": true,
+  "proof_bodies_and_attributes_unchanged": true,
+  "main_theorem_guard": {
+    "path": "GinibreProducts/Main/Theorem.lean",
+    "sha256_before": "710433484D6C9C2F5F453133F8FA735497DFD0DE343A139DB92AE6B88B405D77",
+    "sha256_after": "710433484D6C9C2F5F453133F8FA735497DFD0DE343A139DB92AE6B88B405D77",
+    "unchanged": true
+  },
+  "further_edits": [],
+  "validation": [
+    "Exact frozen source/main SHA256 checked.",
+    "Three unique exact anchors checked.",
+    "Reverse replacement confirms only omit insertions.",
+    "Direct callers reviewed with exact-name source scan.",
+    "No compiler, Git, checker tools or other Lean source edits."
+  ]
+}

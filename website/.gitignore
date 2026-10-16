@@ -1,0 +1,11 @@
+node_modules/
+paper-build/
+vendor-package/
+*.tgz
+*.tar.gz
+.sites-runtime/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]

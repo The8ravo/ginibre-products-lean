@@ -1,0 +1,182 @@
+# Manuscript content generation
+
+These scripts read `product RMT.tex` and selected Lean sources. They do not
+change either input, invoke Lean, install packages, or use a network service.
+They write `dist/paper.json`, a separate annotated manuscript review copy,
+and audit receipts under `scripts` and `qa`. Python 3.10 or newer uses only
+the standard library.
+
+From a clone's `website` directory (or the current staging site's directory), run:
+
+```powershell
+python scripts/generate_paper.py
+python scripts/test_generate_paper.py
+python scripts/validate_math.py
+python scripts/audit_statement_coverage.py
+```
+
+The generator walks the website's ancestors for a directory containing both
+`product RMT.tex` and `GinibreProducts/Main/Theorem.lean`. That repository is
+the default manuscript/source root, so the same scripts work after cloning
+to another directory or computer. An incomplete clone requires explicit
+paths instead of silently reading an unrelated Desktop manuscript.
+
+Only the current staging layout, recognized by an ancestor's
+`work/GinibreProducts/GinibreProducts/Main/Theorem.lean`, has a fallback to
+the current user's `Desktop/product RMT/product RMT.tex`. No private username
+or absolute machine path is stored in the scripts. The generator's
+`--source`, `--lean-root`, `--output`, and `--anchors` options always override
+discovery. For example, from a repository root:
+
+```powershell
+python website/scripts/generate_paper.py --source "product RMT.tex" --lean-root . --output website/dist/paper.json
+python website/scripts/validate_math.py --node node
+```
+
+`validate_math.py` uses an explicit `--node` executable first, then `node` on
+PATH. Only if neither is available does it use an already installed local
+runtime bundle under the current user's home directory. If none is found,
+it asks for `--node`; it never installs or downloads a runtime. The KaTeX
+default is the already supplied local `dist/vendor/katex/katex.js`, which
+can be changed with `--katex`. All validation stays offline.
+
+Run the generator again after Lean source cleanup, then run the formula
+validator. Declaration lines and SHA256 hashes are extracted anew; they are
+never copied from the old blueprint's verification narrative. A generator
+rerun intentionally clears the previous formula-validation diagnostic until
+the validator has checked the newly generated HTML.
+
+## Stable `paper.json` schema, version 1
+
+| Field | Content |
+| --- | --- |
+| `metadata` | `title`, escaped `titleHtml`, `authors: [{name, affiliations: [text]}]`, manuscript `date`, and `source: {fileName, sha256, lineCount, byteSize}`. |
+| `abstractHtml` | Abstract paragraphs, with raw escaped TeX delimiters for local KaTeX. No duplicated title or authors. |
+| `sections` | Six ordered objects: `{id, number, title, titleHtml, level: 1, labels, source, html, blocks}`. `html` includes that section's h2, subsections, statements, proofs, paragraphs, equations, and lists. The bibliography is already at the end of the sixth section. |
+| `sections[].blocks` | Ordered top-level content blocks: `{id, kind, source, html}`. Statement and proof HTML retains its nested paragraphs and formulas. |
+| `toc` | Flat ordered heading list: `{id, number, title, titleHtml, level, parentId, starred, labels}`. The unnumbered “How the proof works” heading has `number: null`. |
+| `articleHtml` | Complete central-paper content, including `<header class="paper-title">`, abstract, all sections, and references. Use this **or** a custom metadata header plus `abstractHtml` and `sections[].html`; do not render both. |
+| `labels` | Map of each exact source label to `{id, kind, number, display, source: {line}}`. Aliases retain their own HTML anchors while `id` identifies their shared block. |
+| `statements` | Nineteen objects: `{id, kind, title, titleHtml, number, labels, sectionId, source, uses, usesKind, leanAnchorIds, leanNotes, annotationSource, proofIds}`. Shared theorem numbering follows the source preamble. Explicit TeX annotations supply the ordered links; shared notes explain split formal proofs or representation differences. |
+| `proofs` | Sixteen objects: `{id, title, proofOf, source}`. The final separately placed proof correctly targets `main-theorem`. |
+| `math` | Every display row: `{id, number, labels, tex, renderTex, source}`. `tex` retains its formula; `renderTex` only removes numbering controls and wraps align rows in KaTeX's `aligned` environment. Equation numbers are external HTML text. |
+| `leanAnchors` | Selected declarations: `{id, qualifiedName, name, kind, file, line, sourceEndLine, signature, signatureScope, sourceSha256, manuscriptLabels, statementLabels, statementNotes, retainedModule, role, note, verification}`. Definitions may include `definitionSource`. The signature is exact source text; section variables and typeclass context remain in the linked module. File paths are relative to the Lean repository root. |
+| `explicitLeanReferences` | Every `\\leanref{qualified.name}` annotation, with its exact statement ID and manuscript line. These references override fallback label mappings. |
+| `references` | Every exact `ref`/`eqref` occurrence, including its source line and resolved target. |
+| `citations` | Every citation occurrence and resolution status. |
+| `bibliography` | List of `{key, label, id, tex, source, html}`. The original arXiv link is retained. Do not append these entries again when rendering `sections[].html`. |
+| `diagnostics` | Source/parsed environment inventories, content counts, unresolved references, unsupported constructs, and the narrow scope of the Lean source index. `mathValidation` is added by the local formula validator. |
+
+Semantic content hooks for the frontend:
+
+- `.paper-statement[data-statement-id]` matches `statements[].id`.
+- `.statement-title`, `.paper-proof[data-proof-of]`, `.proof-title`, and `.qed`.
+- `.paper-heading[data-level]`, `.paper-ref[data-label]`, `.paper-cite`.
+- `.math` holds escaped `\(...\)` or `\[...\]` delimiters; it contains no
+  generated executable markup.
+- `.equation-row[id]` holds `.math` and, when numbered, `.equation-number`.
+- Additional exact labels on the same source object use `.paper-anchor[id]`.
+
+`uses` means **manuscript cross-references actually present in the statement
+or its proof**. It is not a fabricated Lean proof-dependency graph.
+`leanAnchors[].verification` is always `source-index-only`: this generator
+does not infer a compilation certificate from a file's presence. A target
+proposition such as `MainTheoremStatement` is marked `role: specification`
+and is not presented as a proof of that proposition. Related supporting
+components are explicitly distinguished from full statement proofs. The
+separate repository verification/source graph may supply stronger evidence.
+The main statement lists the unconditional `GinibreProducts.mainTheorem`
+and `GinibreProducts.mainSupremum` proof declarations first; its proposition
+definition is retained as a secondary specification link.
+
+## Explicit manuscript annotations
+
+The reviewed manuscript contains `\leanref{fully.qualified.name}` calls
+immediately after all 19 numbered statements. The small preamble macro
+prints each exact name with `\nolinkurl` for safe line breaking in the PDF.
+The website parser records these calls as source annotations and renders
+the names through its correspondence footer. They do not become extra
+mathematical text or duplicate paragraphs in `articleHtml`.
+
+To prepare a new review copy from an **unannotated** original, use:
+
+```powershell
+python scripts/annotate_manuscript.py --source "../original-unannotated.tex" --output scripts/annotated-product-RMT.tex
+```
+
+This command never writes to its input. It refuses an already annotated
+input or an output path equal to its input, and verifies that removing only
+its annotation blocks recovers the original bytes exactly. The receipt is
+`qa/annotation-preservation.json`. Author review and integration into the
+main TeX file are separate steps.
+
+For the staged review copy, the complete content checks are:
+
+```powershell
+python scripts/generate_paper.py --source scripts/annotated-product-RMT.tex
+python scripts/test_generate_paper.py --source scripts/annotated-product-RMT.tex
+python scripts/validate_math.py
+python scripts/audit_statement_coverage.py --source scripts/annotated-product-RMT.tex
+```
+
+After the reviewed annotations are integrated into the repository's
+`product RMT.tex`, the default commands at the start of this document use
+that manuscript. Explicit `--source` and `--lean-root` paths remain available.
+
+`lean_anchors.json` supplies reviewed roles and correspondence notes; the
+explicit TeX names supply each statement's actual ordered links. Unknown
+explicit names are looked up in the retained source closure and must
+resolve exactly, or generation reports an error. A newly resolved name
+without curated metadata is conservatively a `component`, not a complete
+proof. The roles `proof`, `component`, `definition`, and `specification` are
+kept distinct. In particular, Definitions 2.2, 3.1, and 5.3 link actual
+carriers or definitions rather than receiving theorem-proof badges.
+
+`qa/statement-coverage.json` contains all 19 statements, their shared notes,
+and their exact declarations, source signatures, file/line locations, and
+SHA256 hashes. It checks those hashes against both the current local Lean
+files and the separately generated `dist/proof-data.json` retained module
+closure. Refresh that source graph after any Lean cleanup before rerunning
+this audit. This check does not compile Lean or replace the repository's
+separate verification certificate.
+
+## Parsing and completeness
+
+The parser handles this manuscript's document metadata, affiliations,
+abstract, numbered and starred section headings, the four shared statement
+environments, proof titles, inline/display mathematics, `equation`, `align`,
+`align*`, nested arrays/matrices/cases, `notag`, labels, cross-references,
+emphasis, TeX text accents, itemized lists, transparent `samepage` wrappers,
+and the explicit bibliography. Comments are removed without shifting source
+offsets. Text and attributes are HTML-escaped; URLs require HTTP(S).
+
+Unknown text commands remain visibly escaped and are reported. Unknown
+block environments remain literal TeX and produce an error. Missing or
+duplicate labels and unresolved references are errors. Unsupported syntax is
+never silently discarded. The current original manuscript has no unsupported
+constructs or unresolved references.
+
+The content tests check shared numbering, skipped align numbers, nested
+math row breaks, escaping, accent conversion, unknown-construct retention,
+all section/statement/proof/label inventories, every content node's presence
+exactly once, unique anchors, all local fragment links, preservation of every
+display formula and the inline formula count, the separately placed main
+proof, the bibliography, the unchanged manuscript hash, and every selected
+Lean source line/hash. They also check explicit annotation ownership,
+complete numbered-statement coverage, definition/proof roles, byte-exact
+original recovery, namespaces, same-line attributes, and local `letI` in
+source signatures. Six mocked reproducibility tests check
+repository-relative discovery, the gated staging fallback, explicit and
+PATH Node precedence, and the requirement that a fallback runtime actually
+exist. They do not need a second checkout, temporary source files, or a
+network connection.
+
+The current content contains six sections, 19 statements, 16 proofs, 100
+labels, 60 numbered equations, 97 resolved cross-references, one bibliography
+entry, and 94 selected Lean anchors. Every numbered item is mapped: 79
+explicit statement references cover all 19 items, with supporting definitions
+included in the source index. All 22 content tests pass. All 841 formulas (684 inline and 157
+display rows) parse successfully with the local KaTeX 0.19.0 library using
+`throwOnError: true`, `strict: error`, and `trust: false`.
+`math-validation.json` records the HTML and KaTeX hashes. This syntactic
+validation does not replace the frontend's separate browser/layout review.

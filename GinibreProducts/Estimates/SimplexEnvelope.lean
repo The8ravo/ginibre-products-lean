@@ -76,10 +76,13 @@ theorem simplexPivotChart_positive (p : Option I) {z : I → ℝ}
   intro j
   rw [simplexSideLength_pivotChart]
   exact hz _
+omit [DecidableEq I] in
 
 theorem sum_simplexSideLength (L : ℝ) (z : I → ℝ) :
     (∑ j : Option I, simplexSideLength L z j) = L := by
   simp [Fintype.sum_option, simplexSideLength]
+
+omit [DecidableEq I] in
 
 theorem exists_simplexPivot (z : I → ℝ) :
     ∃ p : Option I, simplexPivotLower I ≤ simplexSideLength 1 z p := by
@@ -97,6 +100,7 @@ theorem exists_simplexPivot (z : I → ℝ) :
     exact mul_inv_cancel₀ hc
   rw [sum_simplexSideLength, hsumc] at hsumlt
   exact (lt_irrefl _ hsumlt)
+omit [DecidableEq I] in
 
 theorem simplexPositive_mem_unitBox {z : I → ℝ}
     (hz : ∀ j : Option I, 0 < simplexSideLength 1 z j) :
@@ -116,6 +120,7 @@ theorem simplexQuarterProduct_pivotChart (p : Option I) (z : I → ℝ) :
   simp_rw [simplexSideLength_pivotChart]
   exact (simplexPivotPerm p).prod_comp
     (fun j : Option I => (simplexSideLength 1 z j) ^ (-3 / 4 : ℝ))
+omit [DecidableEq I] in
 
 theorem simplexQuarterEnvelope_nonneg (L : ℝ) (z : I → ℝ) :
     0 ≤ simplexQuarterEnvelope L z := by
@@ -124,12 +129,15 @@ theorem simplexQuarterEnvelope_nonneg (L : ℝ) (z : I → ℝ) :
   split_ifs with hz
   · exact Finset.prod_nonneg (fun j _ => Real.rpow_nonneg (hz j).le _)
   · exact le_rfl
+omit [DecidableEq I] in
 
 theorem continuous_simplexSideLength (L : ℝ) (j : Option I) :
     Continuous (fun z : I → ℝ => simplexSideLength L z j) := by
   cases j with
   | none => dsimp [simplexSideLength]; fun_prop
   | some i => exact continuous_apply i
+
+omit [DecidableEq I] in
 
 theorem measurableSet_simplexPositive (L : ℝ) :
     MeasurableSet {z : I → ℝ | ∀ j : Option I, 0 < simplexSideLength L z j} := by
@@ -141,6 +149,8 @@ theorem measurableSet_simplexPositive (L : ℝ) :
   apply MeasurableSet.iInter
   intro j
   exact measurableSet_lt measurable_const (continuous_simplexSideLength L j).measurable
+
+omit [DecidableEq I] in
 
 theorem measurable_simplexQuarterEnvelope (L : ℝ) :
     Measurable (simplexQuarterEnvelope (I := I) L) := by
@@ -245,6 +255,8 @@ theorem simplexBoundaryBoxSum_nonneg (η : ℝ) (z : I → ℝ) :
     0 ≤ simplexBoundaryBoxSum η z := by
   exact Finset.sum_nonneg (fun p _ => Finset.sum_nonneg (fun i _ => boxQuarterKernel_nonneg _ _))
 
+omit [DecidableEq I] in
+
 theorem measurableSet_simplexSmallSide (η : ℝ) :
     MeasurableSet {z : I → ℝ | ∃ j : Option I, simplexSideLength 1 z j < η} := by
   have heq : {z : I → ℝ | ∃ j : Option I, simplexSideLength 1 z j < η} =
@@ -255,6 +267,8 @@ theorem measurableSet_simplexSmallSide (η : ℝ) :
   apply MeasurableSet.iUnion
   intro j
   exact measurableSet_lt (continuous_simplexSideLength 1 j).measurable measurable_const
+
+omit [DecidableEq I] in
 
 theorem measurable_simplexQuarterBoundaryEnvelope (η : ℝ) :
     Measurable (simplexQuarterBoundaryEnvelope (I := I) η) := by
@@ -333,6 +347,7 @@ theorem simplexQuarterBoundaryEnvelope_le_boxSum (η : ℝ) (hη : η < simplexP
       exact mul_nonneg hc (simplexBoundaryBoxSum_nonneg η z)
   · rw [simplexQuarterBoundaryEnvelope, if_neg hs]
     exact mul_nonneg hc (simplexBoundaryBoxSum_nonneg η z)
+omit [Fintype I] in
 
 private theorem unitBoxUpdate_nonneg (i : I) {η : ℝ} (hη : 0 ≤ η) :
     ∀ j : I, 0 ≤ Function.update (fun _ : I => (1 : ℝ)) i η j := by

@@ -50,10 +50,12 @@ def sideLength (d : Face → ℕ) (x : Face → ℝ) (z : FreeSide d → ℝ)
   match σ with
   | ⟨f, none⟩ => x f - ∑ i : Fin (d f), z ⟨f, i⟩
   | ⟨f, some i⟩ => z ⟨f, i⟩
+omit [Fintype Face] [DecidableEq Face] in
 
 @[simp] theorem sideLength_marked (d : Face → ℕ) (x : Face → ℝ)
     (z : FreeSide d → ℝ) (f : Face) :
     sideLength d x z ⟨f, none⟩ = x f - ∑ i : Fin (d f), z ⟨f, i⟩ := rfl
+omit [Fintype Face] [DecidableEq Face] in
 
 @[simp] theorem sideLength_free (d : Face → ℕ) (x : Face → ℝ)
     (z : FreeSide d → ℝ) (f : Face) (i : Fin (d f)) :
@@ -73,12 +75,14 @@ the boundary explicitly; a later integrability proof must control its approach
 to this boundary. -/
 def positiveFaceFiber (d : Face → ℕ) (x : Face → ℝ) : Set (FreeSide d → ℝ) :=
   {z | ∀ σ : FaceSide d, 0 < sideLength d x z σ}
+omit [Fintype Face] [DecidableEq Face] in
 
 theorem sum_sideLength (d : Face → ℕ) (x : Face → ℝ)
     (z : FreeSide d → ℝ) (f : Face) :
     (∑ i : Option (Fin (d f)), sideLength d x z ⟨f, i⟩) = x f := by
   simp [Fintype.sum_option, sideLength]
 
+omit [Fintype Face] [DecidableEq Face] in
 /-- A maximal side is uniformly separated from zero when the perimeter is.
 This allows a finite cover by charts in which the omitted singular factor is
 bounded.  The statement also covers one-side faces. -/
@@ -95,6 +99,7 @@ theorem exists_large_sideLength (d : Face → ℕ) (x : Face → ℝ)
     _ ≤ ∑ _j : Option (Fin (d f)), sideLength d x z ⟨f, i⟩ :=
       Finset.sum_le_sum (fun j hj => hi j hj)
     _ = sideLength d x z ⟨f, i⟩ * ((d f : ℝ) + 1) := by simp [mul_comm]
+omit [Fintype Face] [DecidableEq Face] in
 
 theorem mem_faceSimplex_iff_sideLength_nonneg (d : Face → ℕ)
     (x : Face → ℝ) (z : FreeSide d → ℝ) :
@@ -107,11 +112,13 @@ theorem mem_faceSimplex_iff_sideLength_nonneg (d : Face → ℕ)
     | some i => exact (hz f).1 i
   · intro hz f
     exact ⟨fun i => hz ⟨f, some i⟩, sub_nonneg.mp (hz ⟨f, none⟩)⟩
+omit [Fintype Face] [DecidableEq Face] in
 
 theorem positiveFaceFiber_subset_faceSimplex (d : Face → ℕ) (x : Face → ℝ) :
     positiveFaceFiber d x ⊆ faceSimplex d x := by
   intro z hz
   exact (mem_faceSimplex_iff_sideLength_nonneg d x z).mpr (fun σ => (hz σ).le)
+omit [Fintype Face] [DecidableEq Face] in
 
 theorem sideLength_le_perimeter (d : Face → ℕ) (x : Face → ℝ)
     {z : FreeSide d → ℝ} (hz : z ∈ faceSimplex d x) (σ : FaceSide d) :
@@ -120,6 +127,7 @@ theorem sideLength_le_perimeter (d : Face → ℕ) (x : Face → ℝ)
   exact Finset.single_le_sum
     (fun i _ => (mem_faceSimplex_iff_sideLength_nonneg d x z).mp hz ⟨σ.1, i⟩)
     (Finset.mem_univ σ.2)
+omit [Fintype Face] [DecidableEq Face] in
 
 theorem one_side_face_length (d : Face → ℕ) (x : Face → ℝ)
     (z : FreeSide d → ℝ) (f : Face) (hf : d f = 0) :
@@ -130,6 +138,7 @@ theorem one_side_face_length (d : Face → ℕ) (x : Face → ℝ)
 /-- Independent scaling on the free coordinates belonging to each face. -/
 def scaleFaceCoordinates (d : Face → ℕ) (x : Face → ℝ)
     (z : FreeSide d → ℝ) : FreeSide d → ℝ := fun q => x q.1 * z q
+omit [Fintype Face] [DecidableEq Face] in
 
 theorem sideLength_scaleFaceCoordinates (d : Face → ℕ) (x : Face → ℝ)
     (z : FreeSide d → ℝ) (σ : FaceSide d) :
@@ -139,15 +148,16 @@ theorem sideLength_scaleFaceCoordinates (d : Face → ℕ) (x : Face → ℝ)
   cases i with
   | none => simp [sideLength, scaleFaceCoordinates, Finset.mul_sum, mul_sub]
   | some i => rfl
+omit [Fintype Face] [DecidableEq Face] in
 
 theorem scaleFaceCoordinates_mem_iff (d : Face → ℕ) (x : Face → ℝ)
     (hx : ∀ f, 0 < x f) (z : FreeSide d → ℝ) :
     scaleFaceCoordinates d x z ∈ faceSimplex d x ↔
       z ∈ standardFaceSimplex d := by
   rw [mem_faceSimplex_iff_sideLength_nonneg]
-  change (∀ σ : FaceSide d, 0 ≤ sideLength d x (scaleFaceCoordinates d x z) σ) ↔ _
   simp only [sideLength_scaleFaceCoordinates, mul_nonneg_iff_of_pos_left (hx _)]
   exact (mem_faceSimplex_iff_sideLength_nonneg d (fun _ => 1) z).symm
+omit [Fintype Face] [DecidableEq Face] in
 
 theorem scaleFaceCoordinates_positive_iff (d : Face → ℕ) (x : Face → ℝ)
     (hx : ∀ f, 0 < x f) (z : FreeSide d → ℝ) :
@@ -157,6 +167,7 @@ theorem scaleFaceCoordinates_positive_iff (d : Face → ℕ) (x : Face → ℝ)
   simp only [sideLength_scaleFaceCoordinates, mul_pos_iff_of_pos_left (hx _)]
   rfl
 
+omit [DecidableEq Face] [DecidableEq Edge] in
 /-- The free dimension is exactly the number of sides minus the number of
 face constraints, without using truncated natural subtraction. -/
 theorem free_dimension_add_faces (d : Face → ℕ) (S : SideIncidence (Edge := Edge) d) :
@@ -171,6 +182,7 @@ theorem free_dimension_add_faces (d : Face → ℕ) (S : SideIncidence (Edge := 
 
 /-- Face scaling contributes one factor `x f` per retained side. -/
 def faceJacobian (d : Face → ℕ) (x : Face → ℝ) : ℝ := ∏ f, (x f) ^ d f
+omit [DecidableEq Face] in
 
 theorem faceJacobian_pos (d : Face → ℕ) (x : Face → ℝ) (hx : ∀ f, 0 < x f) :
     0 < faceJacobian d x := Finset.prod_pos (fun f _ => pow_pos (hx f) _)
@@ -210,9 +222,10 @@ theorem singular_edge_le_side_powers {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     (by norm_num : (-3 / 4 : ℝ) ≤ 0)
   calc
     _ = (a + b) ^ (-3 / 4 : ℝ) * (a + b) ^ (-3 / 4 : ℝ) := by
-      rw [← Real.rpow_add (add_pos ha hb)]; congr 1 <;> norm_num
+      rw [← Real.rpow_add (add_pos ha hb)]; congr 1 ; norm_num
     _ ≤ _ := mul_le_mul h₁ h₂ (Real.rpow_nonneg (add_pos ha hb).le _)
       (Real.rpow_nonneg ha.le _)
+omit [DecidableEq Face] [DecidableEq Edge] in
 
 theorem graphIntegrand_nonneg (d : Face → ℕ) (S : SideIncidence (Edge := Edge) d)
     (x : Face → ℝ) (z : FreeSide d → ℝ) : 0 ≤ graphIntegrand d S x z := by

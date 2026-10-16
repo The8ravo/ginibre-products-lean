@@ -180,7 +180,7 @@ theorem removed_iff_signed_side (s : α) (b : Bool) :
     D.removed (s, b) ↔ s = a ∨ s = P.partner a := by
   rw [LocalLeafData.removed, hc, D.signed_tip a hc, D.signed_a a hc, D.signed_b a hc]
   cases b <;> simp only [Prod.mk.injEq, Bool.false_eq_true, Bool.true_eq_false,
-    and_false, false_and, and_true, or_false, false_or, or_comm]
+    and_false, and_true, false_or, or_comm]
 
 def signedFlagEquiv : D.Alive ≃ P.SurvivingSide a × Bool where
   toFun f := (⟨f.val.1, by

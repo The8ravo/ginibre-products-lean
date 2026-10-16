@@ -431,7 +431,7 @@ theorem signedTraceVertexCount_eq_traceVertexCount {s : ℕ}
     (M : Probability.PerfectMatching (MixedTraceSlots K n)) :
     Fintype.card (Quotient (signedTraceVertexSetoid K n M)) =
       WickQuotient.traceVertexCount K n M := by
-  simpa only [signedTraceVertexSetoid_eq_traceEndpointSetoid,
+  simp only [signedTraceVertexSetoid_eq_traceEndpointSetoid,
     WickQuotient.traceVertexCount]
 
 /-- Keep the given trace label on each individual polygon-side occurrence. -/

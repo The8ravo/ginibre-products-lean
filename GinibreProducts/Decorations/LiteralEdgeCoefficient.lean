@@ -340,10 +340,6 @@ theorem multiplierSeries_eq_sum_sideFiniteSeries :
           d.termSeries (.multiplier d.leftIndex d.rightIndex i j) := by
   unfold multiplierSeries
   rw [bivariateFussMultiplier_eq_finiteChainTerms]
-  change d.withKernel
-      (∑ i : Fin (min d.leftIndex.val d.rightIndex.val + 1),
-        ∑ j : Fin (max d.leftIndex.val d.rightIndex.val + 1),
-          finiteChainTermSeries (.multiplier d.leftIndex d.rightIndex i j)) = _
   unfold withKernel
   simp_rw [Finset.mul_sum]
   apply Finset.sum_congr rfl

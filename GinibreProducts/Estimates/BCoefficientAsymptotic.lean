@@ -115,7 +115,7 @@ theorem normalizedBCoefficient_relative_error {K m : ℕ}
     rw [abs_of_nonneg (by linarith : 0 ≤ d - 1)]
     dsimp [d]
     field_simp [hTsubpos.ne']
-    <;> ring
+    ring
   have hq : |q - 1| ≤ 1 / (3 * (m : ℝ)) :=
     binomialStirlingCorrection_error hK hm
   have hratio : |d * q - 1| ≤ 2 / (m : ℝ) := by

@@ -24,7 +24,7 @@ private theorem majorant_power_algebra (x y z : ℝ) (p h : ℕ)
         ((z / 3) ^ (p + h)) =
       (x / y) ^ h * (3 * z) ^ (p + h) := by
   have hdiv : (x * z ^ 2) / (z / 3) = x * (3 * z) := by
-    field_simp [hz] <;> ring
+    field_simp [hz]
   have hcancel : (x⁻¹) ^ p * x ^ p = 1 := by
     rw [← mul_pow, inv_mul_cancel₀ hx, one_pow]
   have hxy : x ^ h * (y⁻¹) ^ h = (x / y) ^ h := by
@@ -81,7 +81,7 @@ theorem factorialMajorant_le_ratio_power {N K p h : ℕ}
     dsimp [y]
     have hrho0 : 0 ≤ rho K := (rho_pos hK).le
     have hbase0 : 0 ≤ factorialBase K p := factorialBase_nonneg K p hp
-    gcongr <;> first | exact hrho | exact hbase | positivity
+    gcongr
   have hupper : 0 ≤ (x⁻¹) ^ p * (y⁻¹) ^ h *
       (x * z ^ 2) ^ (p + h) := by positivity
   calc
@@ -155,11 +155,11 @@ theorem factorialMajorant_initial_le {N K p : ℕ} {D : ℝ}
     calc
       3 ^ (7 * p + 1) * (r ^ 2 * z ^ 3) ^ (3 * p) * (r * z)
           ≤ (3 ^ 8) ^ p * (r ^ 2 * z ^ 3) ^ (3 * p) * (r * z) := by
-            gcongr <;> first | exact hpow3 | positivity
+            gcongr
       _ ≤ (3 ^ 8) ^ p * D ^ (3 * p) * (r * z) := by
-        gcongr <;> first | exact hpowD | positivity
+        gcongr
       _ ≤ (3 ^ 8) ^ p * D ^ (3 * p) * 1 := by
-        gcongr <;> first | exact hsmall | positivity
+        gcongr
       _ = (3 ^ 8 * D ^ 3) ^ p := by
         rw [mul_pow, pow_mul]
         ring

@@ -415,6 +415,7 @@ abbrev RowContour (a : F.orientation.StartFlag) :=
 abbrev GradedRowContour (a : F.orientation.StartFlag) :=
   Sigma fun n => CornerContourAtPeaks K (D.incomingPhase a) (D.corner a) n
 
+omit [NeZero K] in
 theorem incomingPhase_eq_cornerPeriodPhase (a : F.orientation.StartFlag) :
     D.incomingPhase a = cornerPeriodPhase K (D.incomingPhase a) (D.corner a) := by
   cases h : D.passage a with

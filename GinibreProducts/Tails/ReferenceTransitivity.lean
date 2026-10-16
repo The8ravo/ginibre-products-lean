@@ -85,7 +85,7 @@ private noncomputable def pairRepresentativeBoolEquiv (p : ℕ)
     cases b
     · simp [hx]
     · have h' : ¬ M.partner x < x := lt_asymm hx
-      simp [matchingPartnerPartner, hx, h']
+      simp [matchingPartnerPartner, h']
   right_inv := by
     intro x
     by_cases h : x < M.partner x

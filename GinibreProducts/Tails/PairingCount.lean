@@ -47,7 +47,7 @@ noncomputable def edgeRepresentativeBoolEquiv {n : ℕ} (M : PerfectMatching n) 
     cases b
     · simp [hx]
     · have h' : ¬ M.partner x < x := lt_asymm hx
-      simp [M.partner_partner, hx, h']
+      simp [M.partner_partner, h']
   right_inv := by
     intro x
     by_cases h : x < M.partner x

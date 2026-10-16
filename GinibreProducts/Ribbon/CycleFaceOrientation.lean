@@ -19,6 +19,7 @@ variable {α : Type} [Fintype α] {M : FlagMap α} (O : FaceOrientation M)
 def stripRoleDifference (f : α) : Bool :=
   Bool.xor (O.endpoint f) (O.endpoint (M.r2 f))
 
+omit [Fintype α] in
 theorem stripRoleDifference_r0 (f : α) :
     O.stripRoleDifference (M.r0 f) = O.stripRoleDifference f := by
   unfold stripRoleDifference
@@ -32,6 +33,7 @@ theorem stripRoleDifference_r1
   rw [← M.commute12_of_degree_two f (hdegree _), O.corner, O.corner]
   cases O.endpoint f <;> cases O.endpoint (M.r2 f) <;> rfl
 
+omit [Fintype α] in
 theorem stripRoleDifference_r2 (f : α) :
     O.stripRoleDifference (M.r2 f) = O.stripRoleDifference f := by
   unfold stripRoleDifference
@@ -70,6 +72,7 @@ theorem endpoint_r2_from_root
   unfold stripRoleDifference
   cases O.endpoint f <;> cases O.endpoint (M.r2 f) <;> rfl
 
+omit [Fintype α] in
 /-- A literal oriented pass ending at the other strip flag forces equal
 endpoint roles there.  The pass length remains the full occurrence count. -/
 theorem stripRoleDifference_eq_false_of_pass (root : O.StartFlag) (n : ℕ)

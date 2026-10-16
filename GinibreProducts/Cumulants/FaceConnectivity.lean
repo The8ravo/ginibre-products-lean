@@ -25,18 +25,22 @@ def FaceAdjacent (M : PerfectMatching (FaceSlots S t)) (a b : ι) : Prop :=
 /-- Faces belong to the same component when a chain of matching edges joins them. -/
 def FaceRelated (M : PerfectMatching (FaceSlots S t)) : ι → ι → Prop :=
   Relation.EqvGen (FaceAdjacent M)
+omit [DecidableEq ι] in
 
 theorem faceAdjacent_symm (M : PerfectMatching (FaceSlots S t)) {a b : ι}
     (h : FaceAdjacent M a b) : FaceAdjacent M b a := by
   obtain ⟨x, hx, hy⟩ := h
   exact ⟨M.partner x, hy, by simpa [M.involutive x] using hx⟩
+omit [DecidableEq ι] in
 
 theorem faceRelated_refl (M : PerfectMatching (FaceSlots S t)) (a : ι) :
     FaceRelated M a a := Relation.EqvGen.refl a
+omit [DecidableEq ι] in
 
 theorem faceRelated_symm (M : PerfectMatching (FaceSlots S t)) {a b : ι}
     (h : FaceRelated M a b) : FaceRelated M b a :=
   Relation.EqvGen.symm a b h
+omit [DecidableEq ι] in
 
 theorem faceRelated_trans (M : PerfectMatching (FaceSlots S t)) {a b c : ι}
     (hab : FaceRelated M a b) (hbc : FaceRelated M b c) : FaceRelated M a c :=
@@ -102,6 +106,7 @@ theorem faceRelated_mem_iff_of_respects (P : Finpartition t)
   rw [← P.part_eq_iff_mem hB, ← P.part_eq_iff_mem hB,
     part_eq_of_faceRelated P M hP h]
 
+omit [DecidableEq ι] in
 /-- Map a chain by mapping each of its matching-edge steps. -/
 theorem faceRelated_of_adjacent_map {u : Finset ι}
     (M : PerfectMatching (FaceSlots S t)) (N : PerfectMatching (FaceSlots S u))
@@ -113,6 +118,7 @@ theorem faceRelated_of_adjacent_map {u : Finset ι}
   | symm a b h ih => exact faceRelated_symm N ih
   | trans a b c hab hbc ihab ihbc => exact faceRelated_trans N ihab ihbc
 
+omit [DecidableEq ι] in
 /-- Slot embeddings commuting with partners send local face paths to global paths. -/
 theorem faceRelated_map_slots {u : Finset ι}
     (M : PerfectMatching (FaceSlots S t)) (N : PerfectMatching (FaceSlots S u))
@@ -271,11 +277,13 @@ theorem connected_iff_componentPart_eq (M : PerfectMatching (FaceSlots S t)) :
     exact (componentPart_eq_iff M ha hb).2 (h a ha b hb)
   · intro h a ha b hb
     exact (componentPart_eq_iff M ha hb).1 (h a ha b hb)
+omit [DecidableEq ι] in
 
 theorem connected_empty (M : PerfectMatching (FaceSlots S (∅ : Finset ι))) :
     Connected M := by
   intro a ha
   exact False.elim (Finset.notMem_empty a ha)
+omit [DecidableEq ι] in
 
 theorem connected_singleton {a : ι}
     (M : PerfectMatching (FaceSlots S ({a} : Finset ι))) : Connected M := by

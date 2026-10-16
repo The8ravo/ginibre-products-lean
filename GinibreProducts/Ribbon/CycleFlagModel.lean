@@ -73,6 +73,7 @@ theorem degreeTwoVertexSquare_injective
   cases b <;> cases c <;> cases d <;> cases e <;>
     simp_all [degreeTwoVertexSquare]
 
+omit [Fintype α] in
 theorem degreeTwoVertexSquare_vertex (f : α) (b c : Bool) :
     (Quotient.mk M.vertexSetoid (M.degreeTwoVertexSquare f (b, c)) : M.Vertex) =
       Quotient.mk M.vertexSetoid f := by
@@ -116,6 +117,7 @@ theorem degreeTwoVertexSquare_r1
   · change M.r2 f = M.r1 (M.r2 (M.r1 f))
     rw [M.commute12_of_degree_two (M.r1 f) (hdegree _), M.involutive1]
 
+omit [Fintype α] in
 theorem degreeTwoVertexSquare_r2 (f : α) (b c : Bool) :
     M.degreeTwoVertexSquare f (b, !c) = M.r2 (M.degreeTwoVertexSquare f (b, c)) := by
   cases b <;> cases c
@@ -203,6 +205,7 @@ theorem degreeTwoCycleFlag_r2 (root : α)
       M.r2 (M.degreeTwoCycleFlag root (i, b, c)) :=
   M.degreeTwoVertexSquare_r2 _ b c
 
+omit [Fintype α] in
 theorem degreeTwoCycleFlagAt_step (root : α) (n : ℕ) (c : Bool) :
     M.r0 (M.degreeTwoCycleFlagAt root n false c) =
       M.degreeTwoCycleFlagAt root (n + 1) true c := by
@@ -214,6 +217,7 @@ theorem degreeTwoCycleFlagAt_step (root : α) (n : ℕ) (c : Bool) :
   · exact hs
   · exact (M.commute02 _).trans (congrArg M.r2 hs)
 
+omit [Fintype α] in
 theorem degreeTwoCycleFlagAt_step_back (root : α) (n : ℕ) (c : Bool) :
     M.r0 (M.degreeTwoCycleFlagAt root (n + 1) true c) =
       M.degreeTwoCycleFlagAt root n false c := by
@@ -253,9 +257,9 @@ theorem degreeTwoCycleFlagAt_wrap
         (if M.degreeTwoCycleHolonomy root then !c else c) := by
   unfold degreeTwoCycleFlagAt
   rw [M.degreeTwoCycleHolonomy_return hdegree hconn root]
-  cases hτ : M.degreeTwoCycleHolonomy root
-  · simp only [hτ, Bool.false_eq_true, ↓reduceIte, pow_zero, Equiv.Perm.one_apply]
-  · simp only [hτ, ↓reduceIte, pow_zero, Equiv.Perm.one_apply]
+  cases M.degreeTwoCycleHolonomy root
+  · simp only [Bool.false_eq_true, ↓reduceIte, pow_zero, Equiv.Perm.one_apply]
+  · simp only [↓reduceIte, pow_zero, Equiv.Perm.one_apply]
     exact M.degreeTwoVertexSquare_r2_base hdegree root b c
 
 theorem degreeTwoCycleFlag_step
@@ -365,9 +369,9 @@ noncomputable def degreeTwoCycleModelIso
     (hconn : M.toMultigraph.Connected) (root : α) :
     FlagIso (M.degreeTwoCycleModel hdegree hconn root) M where
   equiv := M.degreeTwoCycleFlagEquiv hdegree hconn root
-  map0 x := (M.degreeTwoCycleFlagEquiv hdegree hconn root).apply_symm_apply _
-  map1 x := (M.degreeTwoCycleFlagEquiv hdegree hconn root).apply_symm_apply _
-  map2 x := (M.degreeTwoCycleFlagEquiv hdegree hconn root).apply_symm_apply _
+  map0 _x := (M.degreeTwoCycleFlagEquiv hdegree hconn root).apply_symm_apply _
+  map1 _x := (M.degreeTwoCycleFlagEquiv hdegree hconn root).apply_symm_apply _
+  map2 _x := (M.degreeTwoCycleFlagEquiv hdegree hconn root).apply_symm_apply _
 
 theorem degreeTwoCycleModel_r0
     (hdegree : ∀ v, M.toMultigraph.degree v = 2)
@@ -407,6 +411,7 @@ theorem degreeTwoFlagNext_pow_r2
       rw [ih, M.commute02]
       exact M.commute12_of_degree_two _ (hdegree _)
 
+omit [Fintype α] in
 theorem degreeTwoFlagNext_pow_face (n : ℕ) (f : α) :
     M.faceSetoid f (((M.r1 * M.r0) ^ n) f) := by
   induction n with
@@ -571,13 +576,13 @@ theorem degreeTwoCycleFlagNext_period
     rw [M.degreeTwoNext_period_eq_vertexCard hdegree hconn] at hh
     exact hh
   cases hτ : M.degreeTwoCycleHolonomy root
-  · simp only [hτ, Bool.false_eq_true, ↓reduceIte]
+  · simp only [Bool.false_eq_true, ↓reduceIte]
     have hp : Function.IsPeriodicPt P N root := by
       have hh := M.degreeTwoCycleHolonomy_return hdegree hconn root
       change ((M.r1 * M.r0) ^ Fintype.card M.toMultigraph.Vertex) root = root
       simpa only [hτ, Bool.false_eq_true, ↓reduceIte] using hh
     exact Nat.dvd_antisymm hp.minimalPeriod_dvd hNm
-  · simp only [hτ, ↓reduceIte]
+  · simp only [↓reduceIte]
     have hp : Function.IsPeriodicPt P (2 * N) root :=
       M.degreeTwoCycleFlagNext_double_return hdegree hconn root
     have hmle : m ≤ 2 * N := hp.minimalPeriod_le (by omega)

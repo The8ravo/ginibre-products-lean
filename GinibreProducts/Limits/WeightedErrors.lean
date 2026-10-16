@@ -63,8 +63,8 @@ theorem abs_mul_sum_sub_of_mass_identity (s : Finset D) (A W : D → ℝ)
 /-- A relative error on each positive factor gives the expected product upper
 bound. Zero comparison weights are allowed. -/
 theorem prod_le_of_relative_error (s : Finset D) (A B : D → ℝ)
-    {ε : ℝ} (hε : 0 ≤ ε)
-    (hA : ∀ i ∈ s, 0 ≤ A i) (hB : ∀ i ∈ s, 0 ≤ B i)
+    {ε : ℝ} (_hε : 0 ≤ ε)
+    (hA : ∀ i ∈ s, 0 ≤ A i) (_hB : ∀ i ∈ s, 0 ≤ B i)
     (hApprox : ∀ i ∈ s, |A i - B i| ≤ ε * B i) :
     (∏ i ∈ s, A i) ≤ (1 + ε) ^ s.card * ∏ i ∈ s, B i := by
   calc

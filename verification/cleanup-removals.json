@@ -1,0 +1,3078 @@
+{
+  "schemaVersion": 1,
+  "status": "prepared_not_executed",
+  "generatedUtc": "2026-10-16T01:50:50.3850867Z",
+  "stageRoot": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\work\\GinibreProducts",
+  "productionRoot": "C:\\Users\\Guangyi Zou\\Desktop\\product RMT",
+  "archiveRelativeRoot": "development/retired-before-cleanup",
+  "baselineTag": "verified-before-cleanup",
+  "baselineCertificate": "verification/verified-before-cleanup.json",
+  "baselineCertificateSha256": "882C3C61AA8E5F097C23C106019AB626D3618D82812A609A5BAC9EB512A1CE13",
+  "baselineCount": 543,
+  "retainedCount": 531,
+  "retiredCount": 12,
+  "mainDependencyCount": 528,
+  "stagingSourceCountAtPreparation": 611,
+  "stagingSourcesNotCopiedAtPreparation": 80,
+  "closedTargets": [
+    "GinibreProducts.mainTheorem : MainTheoremStatement",
+    "GinibreProducts.mainSupremum : MainSupremumStatement"
+  ],
+  "stagingGate": {
+    "checkpoint": "verification/parallel-checkpoint.json",
+    "complete": true,
+    "warningsAsErrors": true,
+    "acceptedModules": 531,
+    "validatedCacheReuseAllowed": true,
+    "sourceObjectAndDependencyHashesRequired": true,
+    "currentEightInputAndPowerShellFingerprintRequired": true,
+    "oldFinalCertificateIsGate": false
+  },
+  "deploymentPolicy": [
+    "Copy only the explicit 531-source Audit closure.",
+    "Move exactly the 12 baseline retired source files; preserve relative paths.",
+    "Copy the eight bound verification inputs and only the supplemental allowlist.",
+    "Never copy .lake, compiled objects, old final staging certificates or staging build/audit logs.",
+    "Never invoke Lean, Python, Git, or another shell from the installer.",
+    "Require a separate fresh Desktop CheckMainClosure after installation.",
+    "Leave TeX, formalization-plan documents, website, and STATUS updates to their owners."
+  ],
+  "buildInputs": [
+    "CheckProject.ps1",
+    "CheckLean.ps1",
+    "lean-toolchain",
+    "lakefile.toml",
+    "lake-manifest.json",
+    "verification/VerifyAxiomAudit.ps1",
+    "verification/CheckMainClosure.ps1",
+    "verification/BuildLean.py"
+  ],
+  "buildInputDestinationBaselines": [
+    {
+      "path": "CheckProject.ps1",
+      "sha256": "D17C6052618D9005221285E430812D4CCC8E7A4880A99A789DA1647521FEA954"
+    },
+    {
+      "path": "CheckLean.ps1",
+      "sha256": "3D926284FD4D4FEA3D2CF66E513618771B6F2567C40A54B57C4F5765A6D666A6"
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "8E3538E0AB5F81A3EE04927D8838C8C674E0E112838B4B3CE87EC218143276AF"
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "A650573080E22010114E9008A7409AC1F5BE7FE68965AD24792972D4B944535C"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "EB38F782239B7BBBF9930EB427D24B7E05D7DA906A33CD62581EF87768C1A6D6"
+    },
+    {
+      "path": "verification/VerifyAxiomAudit.ps1",
+      "sha256": "ED223E6346B6DE6C40B208C40351E65697EBD0AFE82D8383818D6A5823690ADE"
+    },
+    {
+      "path": "verification/CheckMainClosure.ps1",
+      "sha256": "6237BD854D75C67B05EAEC45700E7BA13254888C3E41AB5F6997CA611BCDBB24"
+    },
+    {
+      "path": "verification/BuildLean.py",
+      "sha256": null
+    }
+  ],
+  "supplementalFiles": [
+    {
+      "path": ".gitignore",
+      "destinationSha256BeforePlan": "1844E4642FA402C1D2AA763B7D1BA4CE910075635FF6BE1670E2D5F3D03E8B7D",
+      "requiredAtInstall": true
+    },
+    {
+      "path": ".gitattributes",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "README.md",
+      "destinationSha256BeforePlan": "E28411E3BA67E2825059AD8FDB7DC50977EB2D086978A44F812035D359347A68",
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/verified-before-cleanup.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/cleanup-summary.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/cleanup-edits-max.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/cleanup-ribbon-modifications.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/cleanup-residual-applied-max.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/cleanup-residual-02-applied-max.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/cleanup-residual-03-applied-max.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/cleanup-residual-04-applied-max.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/cleanup-residual-05-applied-max.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/cleanup-residual-06-applied-max.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/cleanup-residual-07-applied-max.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/cleanup-residual-08-applied-max.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/cleanup-residual-09-applied-max.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/cleanup-residual-10-applied-max.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/cleanup-residual-11-applied-max.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/cleanup-residual-12-applied-max.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/cleanup-ribbon-residual-08-applied-max.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/cleanup-ribbon-residual-09-applied-max.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/cleanup-ribbon-residual-10-applied-max.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/cleanup-ribbon-residual-11-applied-max.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/cleanup-ribbon-residual-proposals.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/cleanup-redundancy-review.md",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/cleanup-post-edit-review.md",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/theorem-statement-fidelity-audit.md",
+      "destinationSha256BeforePlan": "C41EBA8A0E72223201233500E1064EBD063419C58B888B47E4D41A6C18AC085D",
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/statement-correspondence-review.md",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/cleanup-report.md",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/cleanup-removals.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/InstallCleanProject.ps1",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/test_build_scheduler.py",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/MigrateConcurrencyCache.py",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/concurrency-upgrade-migration.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/concurrency-migration-independent-review.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/MigrateMemoryAdmissionCache.py",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/memory-tuning-migration.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/migration-independent-review.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/BenchmarkLeanThreads.ps1",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/thread-benchmark.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/build-performance-review.md",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/parallel-resource-samples.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/parallel-resource-12-samples.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/MigrateProcessCapCache.py",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/process-cap-migration.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/process-cap-independent-review.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/MigrateCheckpointWriteCache.py",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/checkpoint-write-migration.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    },
+    {
+      "path": "verification/checkpoint-write-independent-review.json",
+      "destinationSha256BeforePlan": null,
+      "requiredAtInstall": true
+    }
+  ],
+  "retainedModules": [
+    {
+      "module": "GinibreProducts.Ribbon.Flags",
+      "source": "GinibreProducts/Ribbon/Flags.lean",
+      "baselineSourceSha256": "F718023701BCE6D90C0626E06C727CC7AF2C12E80FFBBCACE5EC41F0E8895FEB"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.FaceOrientation",
+      "source": "GinibreProducts/Ribbon/FaceOrientation.lean",
+      "baselineSourceSha256": "7628B19B388EE36392B782E646BC84D1BA7403A2F0CB86C1A97A8A4993FAA280"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.FlagOrbits",
+      "source": "GinibreProducts/Ribbon/FlagOrbits.lean",
+      "baselineSourceSha256": "6C9DE6E035BF219F65A28CE1B9350B574D9E4674AF05F69F6722D3FD0CB21537"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.DegreeBounds",
+      "source": "GinibreProducts/Ribbon/DegreeBounds.lean",
+      "baselineSourceSha256": "FB490AEFDF9004C898D145742C2E44CF1001421BE729D6257935CEBC4F75F69C"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.Multigraph",
+      "source": "GinibreProducts/Ribbon/Multigraph.lean",
+      "baselineSourceSha256": "AD586A9089C3233A55822A008AD0595D2E0E80A44D891A6032C79E8819097603"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.FlagMultigraph",
+      "source": "GinibreProducts/Ribbon/FlagMultigraph.lean",
+      "baselineSourceSha256": "1DDF11C0172EE0799D3083CA0AFE7C8509C2AE46270EF3C718BB33008CD40E5B"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.Core",
+      "source": "GinibreProducts/Ribbon/Core.lean",
+      "baselineSourceSha256": "1BE0F0F83B89109BFC81B0F1F6C7784FBA89435EA8AF002B3BA75A981BD1FF64"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.IncidenceEquiv",
+      "source": "GinibreProducts/Ribbon/IncidenceEquiv.lean",
+      "baselineSourceSha256": "CC93575797FE0A8D053728EA1F3282B10B72E2012CCB19DBF0945B8E3847A867"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PruningTransport",
+      "source": "GinibreProducts/Ribbon/PruningTransport.lean",
+      "baselineSourceSha256": "B8A5F61CD6FDFA9633CFFA02488CFBBA14252235DF278226CACEF18F89926664"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.FlagLeafPruning",
+      "source": "GinibreProducts/Ribbon/FlagLeafPruning.lean",
+      "baselineSourceSha256": "33FB7AD2F1E686B08E48824772F1AB18235CD14AC9A497DA0C2BBC91352B2097"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.FlagLeafFaces",
+      "source": "GinibreProducts/Ribbon/FlagLeafFaces.lean",
+      "baselineSourceSha256": "9B187C439A177180367CFCE047E3BCBBD147B2584E54DDE8ECA1C389FF557B20"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.FlagDegreeOne",
+      "source": "GinibreProducts/Ribbon/FlagDegreeOne.lean",
+      "baselineSourceSha256": "E8D43B1FE79F1EB4D54A36B7C1B085A6EAE923A38038D971969017AECAC89E84"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.FlagLeafConstructors",
+      "source": "GinibreProducts/Ribbon/FlagLeafConstructors.lean",
+      "baselineSourceSha256": "3034D6F2C2AF1E7169952CF80EDA8663F16270404D8122F366B58B00D97AC7DF"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.FlagLeafPredicates",
+      "source": "GinibreProducts/Ribbon/FlagLeafPredicates.lean",
+      "baselineSourceSha256": "8727C4D7199EEE29FEB4D2652981E75EC7273827BF2A05510E0929753B0FF595"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.FlagLeafGraph",
+      "source": "GinibreProducts/Ribbon/FlagLeafGraph.lean",
+      "baselineSourceSha256": "E9B3B74B811FF960ACB189011D1D5AEDD66E7E0DC6B820CD375CBB3DBEFB6E25"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.RibbonPruning",
+      "source": "GinibreProducts/Ribbon/RibbonPruning.lean",
+      "baselineSourceSha256": "C052B5F299EA59EA2D228348052585A9F4D13E04299CFB0B1F858AC16ED41A8F"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PruningHistory",
+      "source": "GinibreProducts/Ribbon/PruningHistory.lean",
+      "baselineSourceSha256": "448BDB8B432F2B7D21F7A74F3BB0A996EED43A56E4B066560D8AFBEA6DE334B8"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.OrientedCorners",
+      "source": "GinibreProducts/Ribbon/OrientedCorners.lean",
+      "baselineSourceSha256": "A171A361D192785AA23AE322DF0A1995985642BA1B6A6CB08FCCD0783277404A"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.FlagCorners",
+      "source": "GinibreProducts/Ribbon/FlagCorners.lean",
+      "baselineSourceSha256": "73ECFB2655DF4D6A121973F4AFA9AEF16A0A962637049C2CC54DEDE4FBD3A855"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.SignedPairingQuotients",
+      "source": "GinibreProducts/Ribbon/SignedPairingQuotients.lean",
+      "baselineSourceSha256": "571EA058A49350FD9DF1DEB46D3B7AFF4DE3EAF093D6313E1F5873CF8D41BF70"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CornerAssignment",
+      "source": "GinibreProducts/Ribbon/CornerAssignment.lean",
+      "baselineSourceSha256": "6BC0AE333B86FB2325D1E720ABA077534BDE9E61A981A54208A057E2648DF467"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PruningCorners",
+      "source": "GinibreProducts/Ribbon/PruningCorners.lean",
+      "baselineSourceSha256": "A54EB9E2EF5F5FE487A69B4AA73F59D3928B25B54A7825B6ECE4E88E7EDB2E32"
+    },
+    {
+      "module": "GinibreProducts.Model.Definitions",
+      "source": "GinibreProducts/Model/Definitions.lean",
+      "baselineSourceSha256": "FFDCAEF83913BB6CA1F7A524A8E84E669B68B78233E3048A6A5E4651CF62A46F"
+    },
+    {
+      "module": "GinibreProducts.Probability.TraceExpansion",
+      "source": "GinibreProducts/Probability/TraceExpansion.lean",
+      "baselineSourceSha256": "533D9BC98B5B4CF53E65C8B2CDDEBEC2F10AC20BE89CE2626928DC9053290E3F"
+    },
+    {
+      "module": "GinibreProducts.Probability.GaussianPolynomial",
+      "source": "GinibreProducts/Probability/GaussianPolynomial.lean",
+      "baselineSourceSha256": "7EEF77167CF0E1ECB70B16D0328511E584B59F02393175BDEC6DB31212DB1892"
+    },
+    {
+      "module": "GinibreProducts.Probability.WickMatching",
+      "source": "GinibreProducts/Probability/WickMatching.lean",
+      "baselineSourceSha256": "F316FC89015303F23BAEDB85D2F3D3809D4F786B128CFB933D40D8A6B93E8A2D"
+    },
+    {
+      "module": "GinibreProducts.Probability.RealWick",
+      "source": "GinibreProducts/Probability/RealWick.lean",
+      "baselineSourceSha256": "9ABA20274AAA577A91585581CD5F106F09B61703C3498A2C6048FE70E2DA8236"
+    },
+    {
+      "module": "GinibreProducts.Probability.TraceWick",
+      "source": "GinibreProducts/Probability/TraceWick.lean",
+      "baselineSourceSha256": "4F560BB86418F82F275E114276401B1894DC813D022B099085EC6ACC7B4E6561"
+    },
+    {
+      "module": "GinibreProducts.Probability.TraceIncidence",
+      "source": "GinibreProducts/Probability/TraceIncidence.lean",
+      "baselineSourceSha256": "3FA5C8FCB733D75B78252CA9B46114374EBDA0E783BD9A8DFC9F4E7B6C4F9D85"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceBoundary",
+      "source": "GinibreProducts/Ribbon/TraceBoundary.lean",
+      "baselineSourceSha256": "624CBB1896E55818E4CFB4C9D5C31D0CE70DA290D0339404F249A6D05A09747B"
+    },
+    {
+      "module": "GinibreProducts.Probability.MatchingIndicators",
+      "source": "GinibreProducts/Probability/MatchingIndicators.lean",
+      "baselineSourceSha256": "4ACAEAFFA3D5A3A1F359A302160525AE99510D8E5D7D15A221E09216EFE6CFA9"
+    },
+    {
+      "module": "GinibreProducts.Pairings.IndicatorCard",
+      "source": "GinibreProducts/Pairings/IndicatorCard.lean",
+      "baselineSourceSha256": "278AC318B73BF342D6D91F2030C236450CF6D34943CEE9AFC046EE70EBAE6D87"
+    },
+    {
+      "module": "GinibreProducts.Pairings.QuotientAssignments",
+      "source": "GinibreProducts/Pairings/QuotientAssignments.lean",
+      "baselineSourceSha256": "2920231D6F5F720602832DD9A874DDB8262B0ADDD85429CA15C3270E5856C627"
+    },
+    {
+      "module": "GinibreProducts.Probability.WickQuotient",
+      "source": "GinibreProducts/Probability/WickQuotient.lean",
+      "baselineSourceSha256": "A31198583F37315C6C8C4A770F7CB284083970830FE66C581CF37C16827BC016"
+    },
+    {
+      "module": "GinibreProducts.Cumulants.Finite",
+      "source": "GinibreProducts/Cumulants/Finite.lean",
+      "baselineSourceSha256": "DA8EB477659AF1DB1D9D147A6E37830510C3F976FF8E87404B16DDC6CBC6462A"
+    },
+    {
+      "module": "GinibreProducts.Cumulants.MatchingGluing",
+      "source": "GinibreProducts/Cumulants/MatchingGluing.lean",
+      "baselineSourceSha256": "C9C1C2EE856082C163F55D8F03777FBD0DA482B5858587EE7400DEA8644EFB9F"
+    },
+    {
+      "module": "GinibreProducts.Cumulants.FaceConnectivity",
+      "source": "GinibreProducts/Cumulants/FaceConnectivity.lean",
+      "baselineSourceSha256": "1CB79AB858CAABA1D18B438C626C4427814A8A512DF18D40BF439BD1DC940DCC"
+    },
+    {
+      "module": "GinibreProducts.Cumulants.MatchingWeights",
+      "source": "GinibreProducts/Cumulants/MatchingWeights.lean",
+      "baselineSourceSha256": "DCB9942F7EBB67ACB8E8B2FCA086786BC27F759FB1C2A7A66CE85F30E5806831"
+    },
+    {
+      "module": "GinibreProducts.Cumulants.PairingComponents",
+      "source": "GinibreProducts/Cumulants/PairingComponents.lean",
+      "baselineSourceSha256": "0C36E93F71B4BFA8FB7AE641F5872635EB657F52CFD64B2BA0B509A0FD2EA178"
+    },
+    {
+      "module": "GinibreProducts.Cumulants.FaceMap",
+      "source": "GinibreProducts/Cumulants/FaceMap.lean",
+      "baselineSourceSha256": "086C2CA89F3072BA0FA6DECE7B1C42817A39706DE3368BCC5D2C33C15D36C946"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceGluing",
+      "source": "GinibreProducts/Ribbon/TraceGluing.lean",
+      "baselineSourceSha256": "5321BF73D65FDB5CAC739C95FC4906D5F87878C7471D4B57AD457449D170F22E"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.WordLevel",
+      "source": "GinibreProducts/Ribbon/WordLevel.lean",
+      "baselineSourceSha256": "3493B0AA1641C58E06A4B4142F4206011E45AFFD9744C2478A828C7EC926E0B8"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceLevels",
+      "source": "GinibreProducts/Ribbon/TraceLevels.lean",
+      "baselineSourceSha256": "C8058F411D8BA4E1F9195ADCE61CA96B5870E1E357150152E85B80BD12A80E18"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceFaceOrbit",
+      "source": "GinibreProducts/Ribbon/TraceFaceOrbit.lean",
+      "baselineSourceSha256": "E18825E9B60E7952C5086A9FA01FD89DD52481B8E21D3BDB403A111F184825D6"
+    },
+    {
+      "module": "GinibreProducts.Probability.TraceSlotLayers",
+      "source": "GinibreProducts/Probability/TraceSlotLayers.lean",
+      "baselineSourceSha256": "62C1BB078A024AF2432881DBD3E882B158AF38AA9054E2B54C3EF04EA5FBA943"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TracePeakMark",
+      "source": "GinibreProducts/Ribbon/TracePeakMark.lean",
+      "baselineSourceSha256": "9A35478FABC530E177E84408C2782552DC0E809029B99CA9082670EDEBA5DFFC"
+    },
+    {
+      "module": "GinibreProducts.Tails.MatchingInsertion",
+      "source": "GinibreProducts/Tails/MatchingInsertion.lean",
+      "baselineSourceSha256": "9E48FA61C333026D8D1ECD375F9AB374A5660B0AF683D36910705F2046D4133E"
+    },
+    {
+      "module": "GinibreProducts.Tails.AlternatingCycles",
+      "source": "GinibreProducts/Tails/AlternatingCycles.lean",
+      "baselineSourceSha256": "C6C2D2036C20085A2C85C486F4399A20BCFBC81818566FB2027C8440146FFE47"
+    },
+    {
+      "module": "GinibreProducts.Probability.LayerMatchings",
+      "source": "GinibreProducts/Probability/LayerMatchings.lean",
+      "baselineSourceSha256": "28D49D18A3AC0460361945BCC2238A68BBB1928D0E365A20EFDD96D98C472E40"
+    },
+    {
+      "module": "GinibreProducts.Probability.LayerCorners",
+      "source": "GinibreProducts/Probability/LayerCorners.lean",
+      "baselineSourceSha256": "18EC4E65CA9C7B4C79E1C7863FDD5543055FD4466750F54FE41F99701A2F73EC"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TracePeakOccurrenceCore",
+      "source": "GinibreProducts/Ribbon/TracePeakOccurrenceCore.lean",
+      "baselineSourceSha256": "217C0149223D14804593151C2BDA03319AD34DAD157FC50254754D4E2F40F436"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TracePeakCorners",
+      "source": "GinibreProducts/Ribbon/TracePeakCorners.lean",
+      "baselineSourceSha256": "E89A87125C2C797596A1C291134D243365F94FDC6956C2515575F598EE6B6DF8"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TracePruning",
+      "source": "GinibreProducts/Ribbon/TracePruning.lean",
+      "baselineSourceSha256": "49F7B5B4823645C21BA864BC1B27976B714842D292271021A7E2E7A0F194F963"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceVertexEquiv",
+      "source": "GinibreProducts/Ribbon/TraceVertexEquiv.lean",
+      "baselineSourceSha256": "0A4ACB57210E023F744A5AE353A21ED155A980018DAA03AA3EE4CCF21AF7BB40"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceGraph",
+      "source": "GinibreProducts/Ribbon/TraceGraph.lean",
+      "baselineSourceSha256": "EE71B6D8D0ADD3FDD88E67AED67F61CD53F2517E7630970685F9D20F15BE58F4"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceCorePruning",
+      "source": "GinibreProducts/Ribbon/TraceCorePruning.lean",
+      "baselineSourceSha256": "D0D5D57BA1489AC110AF20E2D391679A80BCDA28E9B6A9D9C342B7FCB6FB53EF"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.Suppression",
+      "source": "GinibreProducts/Ribbon/Suppression.lean",
+      "baselineSourceSha256": "D04ED1D193A0473304474A70E8C4298D6010B251F3ABF64F505FF9CF70FA0B10"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.FlagSuppression",
+      "source": "GinibreProducts/Ribbon/FlagSuppression.lean",
+      "baselineSourceSha256": "3FD16A83E7B80159AC8ED8FD3B9CB6515A5DB42EDCDEA80E74729B02256C5011"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.FlagSuppressionGraph",
+      "source": "GinibreProducts/Ribbon/FlagSuppressionGraph.lean",
+      "baselineSourceSha256": "0F80BD444C7D84053610CF55A6BE94553359C69591B7C13D4BB1B07A67F20FE7"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.FlagSuppressionReduction",
+      "source": "GinibreProducts/Ribbon/FlagSuppressionReduction.lean",
+      "baselineSourceSha256": "C02B7BE90B8D3AA3BE38ABEEB3C858B6FE2D4493045B80287662ADF2B49125AD"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.SuppressionTransport",
+      "source": "GinibreProducts/Ribbon/SuppressionTransport.lean",
+      "baselineSourceSha256": "ECB3CE92466325B06CC8448F02A0C49A76D4C56CDD6B1F06BCD9430B4274E808"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.FirstReturn",
+      "source": "GinibreProducts/Ribbon/FirstReturn.lean",
+      "baselineSourceSha256": "513C37DA61D98DD513CF163C08B029C01824ECAEFE2FAEADA9F3B840630B6672"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.FirstArrival",
+      "source": "GinibreProducts/Ribbon/FirstArrival.lean",
+      "baselineSourceSha256": "8B379F7F166F7A1292A6BB403D53A793A30406383568827886775A5050442A05"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.FlagIso",
+      "source": "GinibreProducts/Ribbon/FlagIso.lean",
+      "baselineSourceSha256": "25F82B1A43C32C8965717569252D70948116C66415416E9DEBCBCD16B73C4F01"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.SuppressionFirstReturn",
+      "source": "GinibreProducts/Ribbon/SuppressionFirstReturn.lean",
+      "baselineSourceSha256": "15322C41BB41690CD9F02272E6D424E5D7CD17EC5B2EBA049A528A463C33191C"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.BoundaryGap",
+      "source": "GinibreProducts/Ribbon/BoundaryGap.lean",
+      "baselineSourceSha256": "39E190D404A6367B44CA473072311A84FF7FBB76886CFA668CBFD1864B0FA05F"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.ArrivalSegment",
+      "source": "GinibreProducts/Ribbon/ArrivalSegment.lean",
+      "baselineSourceSha256": "F5D7612932C967B67B924D6110D97A90ED5B0F730E357611DEEC4C54FFBF6916"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.SuppressionHighCarrier",
+      "source": "GinibreProducts/Ribbon/SuppressionHighCarrier.lean",
+      "baselineSourceSha256": "36635ED133E855441F82E9FAEB91280E7615B72E63982B36EFDCAAEDEA03524E"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.FlagConnectivity",
+      "source": "GinibreProducts/Ribbon/FlagConnectivity.lean",
+      "baselineSourceSha256": "75EB06DACAA8650611AA72BEDD43DA9383DF8CB7A92DC17797F4EE4652C8682C"
+    },
+    {
+      "module": "GinibreProducts.Tails.MapCount",
+      "source": "GinibreProducts/Tails/MapCount.lean",
+      "baselineSourceSha256": "77183C0AED612868AD37ED958A3391363AC3DED71E74C4B99915D4E74F374923"
+    },
+    {
+      "module": "GinibreProducts.Tails.MapCountFinalArithmetic",
+      "source": "GinibreProducts/Tails/MapCountFinalArithmetic.lean",
+      "baselineSourceSha256": "C68EE2BAF4B31A72DC2C84085AE3D25FF9990614CAE00B0B8B0952AAA087526A"
+    },
+    {
+      "module": "GinibreProducts.Tails.FreeOrbit",
+      "source": "GinibreProducts/Tails/FreeOrbit.lean",
+      "baselineSourceSha256": "0BD1DF82880DCFC64BB0CE04F23DA8EDA5F43DE7B7C92C19615FBAF417773C5F"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.VertexPresentation",
+      "source": "GinibreProducts/Ribbon/VertexPresentation.lean",
+      "baselineSourceSha256": "1B95DCDC807E7E96545E443141043A3BD21AF66C123800839D55E27433398551"
+    },
+    {
+      "module": "GinibreProducts.Tails.RelabelAction",
+      "source": "GinibreProducts/Tails/RelabelAction.lean",
+      "baselineSourceSha256": "9E908C8160587407441ABAA6359204FA2AD26B8B8A99C54B7B0CD10E1ACC3996"
+    },
+    {
+      "module": "GinibreProducts.Tails.LabeledDescriptionBound",
+      "source": "GinibreProducts/Tails/LabeledDescriptionBound.lean",
+      "baselineSourceSha256": "5DCBEF33BC169F607DA5F2F60EF5FCF4B831E1BB2CEF47221AA2D3496310B900"
+    },
+    {
+      "module": "GinibreProducts.Tails.SignedMapEnumeration",
+      "source": "GinibreProducts/Tails/SignedMapEnumeration.lean",
+      "baselineSourceSha256": "B40BBCEA0EECDA0949C3FF47EF2D901425C79FB5301A17BDE69C92AD49F79852"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.ActualMapClass",
+      "source": "GinibreProducts/Ribbon/ActualMapClass.lean",
+      "baselineSourceSha256": "93FC6FA15497A707EBD0E9FC2BD482FD656830D56DE0B0D0249BE6E3C0C561CF"
+    },
+    {
+      "module": "GinibreProducts.Tails.ActualMapProjection",
+      "source": "GinibreProducts/Tails/ActualMapProjection.lean",
+      "baselineSourceSha256": "D1360D3DF53C457F334FD68E5B14970533DE95269EDE8D61EED74EBCE18CC0F5"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.VertexParity",
+      "source": "GinibreProducts/Ribbon/VertexParity.lean",
+      "baselineSourceSha256": "4B4534F6DDF3CA00E04FBF4727025CE7BDDEBCD7D8770A21A03E4A64F85E667F"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.VertexPresentationEquiv",
+      "source": "GinibreProducts/Ribbon/VertexPresentationEquiv.lean",
+      "baselineSourceSha256": "703D130F6463B43DC396B4A1BB432769C13BD1AE9D82DAD7291D0A7894653CDF"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.FlagIsoDegree",
+      "source": "GinibreProducts/Ribbon/FlagIsoDegree.lean",
+      "baselineSourceSha256": "2B520608A8633380B6BB6615C75C6AD2131BE765086BFCE0A3B6E8210DFA4902"
+    },
+    {
+      "module": "GinibreProducts.Tails.ActualMapSurjection",
+      "source": "GinibreProducts/Tails/ActualMapSurjection.lean",
+      "baselineSourceSha256": "704E086A2550C0424DF3FDC142D09F168C5F5AD347A276D8CE9E61DEF7CC465C"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceReducedCore",
+      "source": "GinibreProducts/Ribbon/TraceReducedCore.lean",
+      "baselineSourceSha256": "D6C10B64669FF4582F5FD575311940BCB9BF5658600A7EAC88AB15241F6A53D4"
+    },
+    {
+      "module": "GinibreProducts.Cumulants.MatchingDecorations",
+      "source": "GinibreProducts/Cumulants/MatchingDecorations.lean",
+      "baselineSourceSha256": "9FB10EFFC1980CBC54012BCD720705DE2B2633495789919CFF3A90AA774C5326"
+    },
+    {
+      "module": "GinibreProducts.Cumulants.TraceCumulants",
+      "source": "GinibreProducts/Cumulants/TraceCumulants.lean",
+      "baselineSourceSha256": "CFCF6B6499EC18294C43CA4D6F64EA28BFFA08929E3B55FDA13AF207DE796315"
+    },
+    {
+      "module": "GinibreProducts.Cumulants.TraceFullTransport",
+      "source": "GinibreProducts/Cumulants/TraceFullTransport.lean",
+      "baselineSourceSha256": "640CECA0F53FF91E854ACAFE22D865A1D1DDA79AA5153EE56AD2D99E7CFA89BF"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceConnected",
+      "source": "GinibreProducts/Ribbon/TraceConnected.lean",
+      "baselineSourceSha256": "4D1A893B710294FC60473CA0A5FDEA273C5A38E2C6564312F8A27FB1FC483730"
+    },
+    {
+      "module": "GinibreProducts.Cumulants.ConnectedQuotient",
+      "source": "GinibreProducts/Cumulants/ConnectedQuotient.lean",
+      "baselineSourceSha256": "874EEF86BBFD4A108833E23297A9520F1C05C1DBBAC9E2200F42A242E0BA46BE"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceWeight",
+      "source": "GinibreProducts/Ribbon/TraceWeight.lean",
+      "baselineSourceSha256": "3BC54DF0D5E3EADBF7CAF3297E7305A29F575C43E65BA4FC7E2AB970C954AA1A"
+    },
+    {
+      "module": "GinibreProducts.Tails.VertexCycles",
+      "source": "GinibreProducts/Tails/VertexCycles.lean",
+      "baselineSourceSha256": "14F02EDC37F976DFF67A01A2E66085F202720AD74CAA08601EA3D8C83D1B3F8F"
+    },
+    {
+      "module": "GinibreProducts.Pairings.Basic",
+      "source": "GinibreProducts/Pairings/Basic.lean",
+      "baselineSourceSha256": "A7507C423AFFF5897AA11EEBEE32ED782905610047C9DDD3902DAD28EB2A10A7"
+    },
+    {
+      "module": "GinibreProducts.Tails.PairingCount",
+      "source": "GinibreProducts/Tails/PairingCount.lean",
+      "baselineSourceSha256": "E83161F9B1BF43ED73F62F8A88FDCE02632CBCCB25B2C97589BB0B43ABEACD31"
+    },
+    {
+      "module": "GinibreProducts.Tails.ConcreteMapBound",
+      "source": "GinibreProducts/Tails/ConcreteMapBound.lean",
+      "baselineSourceSha256": "37A5AE548F0D8FB331C89FC0B0760623F081AB44D4EC577783E707BA75255EEE"
+    },
+    {
+      "module": "GinibreProducts.Tails.ActualMapBound",
+      "source": "GinibreProducts/Tails/ActualMapBound.lean",
+      "baselineSourceSha256": "854134E236604D9D0B68D3DD316C144FA326C1FF2BB1588F32764F0E064544C1"
+    },
+    {
+      "module": "GinibreProducts.Tails.PresentationEdgeRange",
+      "source": "GinibreProducts/Tails/PresentationEdgeRange.lean",
+      "baselineSourceSha256": "7B2D19EFCAB5830B7A5FD302A7DC04DFAF30A2C85FB3086B6B8DEE3417148AF9"
+    },
+    {
+      "module": "GinibreProducts.Tails.ModerateEdgeRange",
+      "source": "GinibreProducts/Tails/ModerateEdgeRange.lean",
+      "baselineSourceSha256": "367DADBF00C17B80149A59C661A3433A234944CEDD97CF19007FC671B0F15CDF"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.Euler",
+      "source": "GinibreProducts/Ribbon/Euler.lean",
+      "baselineSourceSha256": "35D14C1329E4B6C2C9CAB22CA9B91FC0A84AF74934A4A8A4AE1325DA56A3593F"
+    },
+    {
+      "module": "GinibreProducts.Tails.ActualMapEdgeRange",
+      "source": "GinibreProducts/Tails/ActualMapEdgeRange.lean",
+      "baselineSourceSha256": "C8341D3D1B49673C2EB56142725B8F7F21F85F9F7B0F792A3DC18E1AC2922F24"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TracePositiveClassFibre",
+      "source": "GinibreProducts/Ribbon/TracePositiveClassFibre.lean",
+      "baselineSourceSha256": "C729DB23709A3A55937F7D68EB08EEFB590A57B26B7B9ED1277DBF82EA14C5E7"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.MarkedFlagIsoUniqueness",
+      "source": "GinibreProducts/Ribbon/MarkedFlagIsoUniqueness.lean",
+      "baselineSourceSha256": "E6BE5B05D9E7E399440924747CB81509251E25EBDE8C99B36E93A03FADAF8B8C"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceClassFibrePresentation",
+      "source": "GinibreProducts/Ribbon/TraceClassFibrePresentation.lean",
+      "baselineSourceSha256": "F6C3991F02246E943B8F084CE6C81C63CB4CA3101DA21B51A6EA1BFE5B460E83"
+    },
+    {
+      "module": "GinibreProducts.Estimates.GraphIntegral",
+      "source": "GinibreProducts/Estimates/GraphIntegral.lean",
+      "baselineSourceSha256": "5D491186A620E9E0DC602718CCB113DF10BC3409D48C4C472876CD2B7834EB18"
+    },
+    {
+      "module": "GinibreProducts.Estimates.FaceLattice",
+      "source": "GinibreProducts/Estimates/FaceLattice.lean",
+      "baselineSourceSha256": "4711F9461159A929DD664E985540F709EA33F9D2FE3122FA224AC032EB49B078"
+    },
+    {
+      "module": "GinibreProducts.Estimates.Convolution",
+      "source": "GinibreProducts/Estimates/Convolution.lean",
+      "baselineSourceSha256": "EE48512F04FF0D94D583700D061B923906C2D89B2FFE4FAEF672E56B6894559B"
+    },
+    {
+      "module": "GinibreProducts.Limits.GraphConvolution",
+      "source": "GinibreProducts/Limits/GraphConvolution.lean",
+      "baselineSourceSha256": "90A9D4A7F181526AB1CAFC75AC545F7D3C9FD29126DD80E541358AC102C230F2"
+    },
+    {
+      "module": "GinibreProducts.Estimates.SingularRegularStability",
+      "source": "GinibreProducts/Estimates/SingularRegularStability.lean",
+      "baselineSourceSha256": "191BEEB534C14C5D39A5E6CE6718D337832CAAAE09CFFFF07C6511788BE5507A"
+    },
+    {
+      "module": "GinibreProducts.Estimates.SingularConvolution",
+      "source": "GinibreProducts/Estimates/SingularConvolution.lean",
+      "baselineSourceSha256": "375F55E97077B7F78564D0EE30B81253DDC3B664A22B941E2DA81080C4945D63"
+    },
+    {
+      "module": "GinibreProducts.Estimates.KernelReordering",
+      "source": "GinibreProducts/Estimates/KernelReordering.lean",
+      "baselineSourceSha256": "99D7ABE8E883A98DFA4636FD4729F64C9DD7D9A5819BD58B0788B780A1BCCD01"
+    },
+    {
+      "module": "GinibreProducts.Limits.FaceConvolution",
+      "source": "GinibreProducts/Limits/FaceConvolution.lean",
+      "baselineSourceSha256": "220E73D9BC2A5DD5FA9788171CF3D997A2931260B804529D8D4C817FDDCF48A3"
+    },
+    {
+      "module": "GinibreProducts.Estimates.QuarterBinomial",
+      "source": "GinibreProducts/Estimates/QuarterBinomial.lean",
+      "baselineSourceSha256": "A1302C886BC59CAD4A1A52A73FCD8E90A66083707F5E47EDDE70DDDF28A2D21D"
+    },
+    {
+      "module": "GinibreProducts.Estimates.SingularBinomial",
+      "source": "GinibreProducts/Estimates/SingularBinomial.lean",
+      "baselineSourceSha256": "C3C3185BD53505FF681AE6E4E36A2561F49697C02D21E74E65E8E2D8145AE0EA"
+    },
+    {
+      "module": "GinibreProducts.Estimates.QuarterSmall",
+      "source": "GinibreProducts/Estimates/QuarterSmall.lean",
+      "baselineSourceSha256": "33ECF1D109057DA312A469AA1306EBB9CB030540EC6004A0E312ABE9DFCB5286"
+    },
+    {
+      "module": "GinibreProducts.Estimates.FaceArithmetic",
+      "source": "GinibreProducts/Estimates/FaceArithmetic.lean",
+      "baselineSourceSha256": "A40B0971858ADA48563D2CBAA9BBA100842137B9675E442E788B215581710E47"
+    },
+    {
+      "module": "GinibreProducts.Estimates.SingularFaceBound",
+      "source": "GinibreProducts/Estimates/SingularFaceBound.lean",
+      "baselineSourceSha256": "5EC0393716C53FA6847A8C2BA91F8702989E2A4692BC0A04C0E5A9BE57AA8884"
+    },
+    {
+      "module": "GinibreProducts.Limits.GraphFaceBound",
+      "source": "GinibreProducts/Limits/GraphFaceBound.lean",
+      "baselineSourceSha256": "F3C67408B00ABBA2495BEDE600B672806C91969494F5961F552C819C0D1482D8"
+    },
+    {
+      "module": "GinibreProducts.Tails.FaceProductCollapse",
+      "source": "GinibreProducts/Tails/FaceProductCollapse.lean",
+      "baselineSourceSha256": "01391285F5DC19FDB7488244A52DED0BD91E38BE58AFD781B4C0D3E875430AC1"
+    },
+    {
+      "module": "GinibreProducts.Limits.GraphGrowthCollapse",
+      "source": "GinibreProducts/Limits/GraphGrowthCollapse.lean",
+      "baselineSourceSha256": "3361759A2909A4C6969FF9AF86E937FB96C27DB2CEDD49C914ADFBE5D049177A"
+    },
+    {
+      "module": "GinibreProducts.Model.Scales",
+      "source": "GinibreProducts/Model/Scales.lean",
+      "baselineSourceSha256": "9C625802CACD24AFE7888D67866A2DB4AFAA594C7C4783512CFC9B518E03BBC3"
+    },
+    {
+      "module": "GinibreProducts.Model.ScaleAsymptotics",
+      "source": "GinibreProducts/Model/ScaleAsymptotics.lean",
+      "baselineSourceSha256": "55CE7A0E29240FCF0111F3857E5E1BC53DCF3C7441631DB20BD4E107E19DD469"
+    },
+    {
+      "module": "GinibreProducts.Model.ScaleComparison",
+      "source": "GinibreProducts/Model/ScaleComparison.lean",
+      "baselineSourceSha256": "D383081DC38425FE460410A4AAD7D5348E34AA96BCC565E80D2F64820FBC75AF"
+    },
+    {
+      "module": "GinibreProducts.Estimates.DefectScaling",
+      "source": "GinibreProducts/Estimates/DefectScaling.lean",
+      "baselineSourceSha256": "2146AB0C0FC4F8D499B2F725EBC93A0403904C9A24701B1500C2F4ED6DCC4084"
+    },
+    {
+      "module": "GinibreProducts.Main.UniformAssembly",
+      "source": "GinibreProducts/Main/UniformAssembly.lean",
+      "baselineSourceSha256": "4C50BDFFD79B15A3DDCD41FA4B268E7CBAC714CE0A806D72132D43689D66B1EE"
+    },
+    {
+      "module": "GinibreProducts.Limits.RegularEdgeVanishing",
+      "source": "GinibreProducts/Limits/RegularEdgeVanishing.lean",
+      "baselineSourceSha256": "E729E43A9F87AA04A6F735AF4F5391B800F589032120AE04ECCC76246FE324D2"
+    },
+    {
+      "module": "GinibreProducts.Limits.FixedGraphSectorBound",
+      "source": "GinibreProducts/Limits/FixedGraphSectorBound.lean",
+      "baselineSourceSha256": "17F240D3064B32BDB9CFC192070195288BD518BEEC212527402D007D29D53561"
+    },
+    {
+      "module": "GinibreProducts.Decorations.VertexCorners",
+      "source": "GinibreProducts/Decorations/VertexCorners.lean",
+      "baselineSourceSha256": "2A8CE132542F1FAC49AEA3D7B11B38F7F2CB5AA3C1FF35FCD382768D6341D02A"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CornerFactors",
+      "source": "GinibreProducts/Ribbon/CornerFactors.lean",
+      "baselineSourceSha256": "880DF45AB7ABCB35115252995E69FA4B5AB11AB7E09A228EA9218C23BD85106B"
+    },
+    {
+      "module": "GinibreProducts.Series.FussCatalan",
+      "source": "GinibreProducts/Series/FussCatalan.lean",
+      "baselineSourceSha256": "3F724E32B77D66085EE4B9E8F98E3608BB7D7D31B0D0F723064B279344B3834E"
+    },
+    {
+      "module": "GinibreProducts.Series.FussCoefficients",
+      "source": "GinibreProducts/Series/FussCoefficients.lean",
+      "baselineSourceSha256": "E89FFD6AF5E66080393D6F7D091C1246C2491B21795DBA0E3AB1076AB449002E"
+    },
+    {
+      "module": "GinibreProducts.Series.CriticalMass",
+      "source": "GinibreProducts/Series/CriticalMass.lean",
+      "baselineSourceSha256": "E6E9DC6C0C0BA24429A334896F199022C8731685B88158DB7DC8E93E443CC031"
+    },
+    {
+      "module": "GinibreProducts.Series.Theta",
+      "source": "GinibreProducts/Series/Theta.lean",
+      "baselineSourceSha256": "FC5006E7491A68898552D0E7CE82911367F0041D07089EFB0135272BA2FDB733"
+    },
+    {
+      "module": "GinibreProducts.Series.ChainMatrix",
+      "source": "GinibreProducts/Series/ChainMatrix.lean",
+      "baselineSourceSha256": "9FB1113A8ED9E5FB7BB13E4A1F13A711845B3151770AE1D374EDCF5D3C4E2B58"
+    },
+    {
+      "module": "GinibreProducts.Series.BivariateChain",
+      "source": "GinibreProducts/Series/BivariateChain.lean",
+      "baselineSourceSha256": "DFA0E6D206C0813B10A5A96BF2F8F65962D121EC6A764BBFB59D7C510F9C541B"
+    },
+    {
+      "module": "GinibreProducts.Series.ChainCriticalMass",
+      "source": "GinibreProducts/Series/ChainCriticalMass.lean",
+      "baselineSourceSha256": "D02EDB5CE22EB119AEFFE267B7E1027768AAB4FF9D0C5EE024F9D9FBA9D17B8B"
+    },
+    {
+      "module": "GinibreProducts.Decorations.EndChainMass",
+      "source": "GinibreProducts/Decorations/EndChainMass.lean",
+      "baselineSourceSha256": "3937DC2D2DF9FD712DD95B7473ED04BF61B161A3087481EFA86A66BAE7972916"
+    },
+    {
+      "module": "GinibreProducts.Decorations.GraphWeights",
+      "source": "GinibreProducts/Decorations/GraphWeights.lean",
+      "baselineSourceSha256": "90EC0BCDCC4D392F866B152778FCA9B2DB6269C57D14A4CC751FD026A39FE3EB"
+    },
+    {
+      "module": "GinibreProducts.Estimates.Stirling",
+      "source": "GinibreProducts/Estimates/Stirling.lean",
+      "baselineSourceSha256": "DBE32D7AF60E515EC9145051A22104551852A9483FD4BBFFCBAAE63D3EE3DF11"
+    },
+    {
+      "module": "GinibreProducts.Estimates.FussBinomial",
+      "source": "GinibreProducts/Estimates/FussBinomial.lean",
+      "baselineSourceSha256": "327DA5DC8E3304B692F8AF08A0A4A5DD83E7A65BE1103E0872BB7F0C6EFCA50E"
+    },
+    {
+      "module": "GinibreProducts.Estimates.SideWeightTail",
+      "source": "GinibreProducts/Estimates/SideWeightTail.lean",
+      "baselineSourceSha256": "DB1F6D88EB12B5C9D35FE9CB1584831582ED32293AC01775340D0F8E0B078B25"
+    },
+    {
+      "module": "GinibreProducts.Estimates.FussBounds",
+      "source": "GinibreProducts/Estimates/FussBounds.lean",
+      "baselineSourceSha256": "CFFA7F1B7E2479F0699CF5CDC1B57AFA7D6D458584519628DB80FC23D3456F9F"
+    },
+    {
+      "module": "GinibreProducts.Decorations.SideFiniteFactors",
+      "source": "GinibreProducts/Decorations/SideFiniteFactors.lean",
+      "baselineSourceSha256": "F1458F3DE9DBF6F3CC1C089A01ABD03A01D37A04110A96B0C49DD214AA0F3346"
+    },
+    {
+      "module": "GinibreProducts.Decorations.CriticalTreeBounds",
+      "source": "GinibreProducts/Decorations/CriticalTreeBounds.lean",
+      "baselineSourceSha256": "72D6CB0184D887552EF119B797A3858D3BAAFE26B360792E47EE15FAEE06862C"
+    },
+    {
+      "module": "GinibreProducts.Decorations.RawEndBounds",
+      "source": "GinibreProducts/Decorations/RawEndBounds.lean",
+      "baselineSourceSha256": "4F7C2EE83677E7C92D5E5076ECA2ADE855AF6262784EFF1B7A01FB9D2A6CA5B5"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.ValleyFree",
+      "source": "GinibreProducts/Ribbon/ValleyFree.lean",
+      "baselineSourceSha256": "3C6A984D7DC1846EF9AF0E4342C173F8319D4E66F6D6187C4710E3040ABD0ACA"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.ValleyFreeEnumeration",
+      "source": "GinibreProducts/Ribbon/ValleyFreeEnumeration.lean",
+      "baselineSourceSha256": "EAC74FA778B82FC9DF4BB532C2506ADCA19110189A832F76A39DA97BCFB5BD65"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.DirectEnumeration",
+      "source": "GinibreProducts/Ribbon/DirectEnumeration.lean",
+      "baselineSourceSha256": "D49C6411630ABEA86E6FB4D7224897B80825F55014A5B90ECCFF2F6B1627E88F"
+    },
+    {
+      "module": "GinibreProducts.Decorations.DirectCodeMass",
+      "source": "GinibreProducts/Decorations/DirectCodeMass.lean",
+      "baselineSourceSha256": "6F4150351E8D9249A08B4CE36C4D08CD2502B77F29A1496D32D007033AA6685C"
+    },
+    {
+      "module": "GinibreProducts.Decorations.DirectCornerCounts",
+      "source": "GinibreProducts/Decorations/DirectCornerCounts.lean",
+      "baselineSourceSha256": "3A3FBEBE3C1DC5440666CDC3CD756C980F63850DCFA7331081981D19142555A2"
+    },
+    {
+      "module": "GinibreProducts.Decorations.DirectChainBounds",
+      "source": "GinibreProducts/Decorations/DirectChainBounds.lean",
+      "baselineSourceSha256": "F2EC80563B6107A024D3076C694719A95F82DCA4FC716517390E1A5DCEC62D05"
+    },
+    {
+      "module": "GinibreProducts.Decorations.MixedEdgeWeights",
+      "source": "GinibreProducts/Decorations/MixedEdgeWeights.lean",
+      "baselineSourceSha256": "DAD8166A8A7B3AA22D6D8AEA75679CF368FF9B6DC929791E426019EDE4D5DDB5"
+    },
+    {
+      "module": "GinibreProducts.Decorations.PairEndpoints",
+      "source": "GinibreProducts/Decorations/PairEndpoints.lean",
+      "baselineSourceSha256": "D0894D04EE8F67133D0D7D1648B406B967A64063D2564B677BBD60BB3E00FCA7"
+    },
+    {
+      "module": "GinibreProducts.Decorations.RetainedCornerBounds",
+      "source": "GinibreProducts/Decorations/RetainedCornerBounds.lean",
+      "baselineSourceSha256": "1FA999CABAEEF94722241E28F57AB23D31357350367C0A2703F0A926152E789E"
+    },
+    {
+      "module": "GinibreProducts.Decorations.GraphCounts",
+      "source": "GinibreProducts/Decorations/GraphCounts.lean",
+      "baselineSourceSha256": "E45A34FB6B23BAAEB103149E4CDFB6CC6CC72D33DC02D72634974F42076687A7"
+    },
+    {
+      "module": "GinibreProducts.Decorations.ColorBounds",
+      "source": "GinibreProducts/Decorations/ColorBounds.lean",
+      "baselineSourceSha256": "9BCC79D96F4F635B7A17DFFD6FE7A000B6C6963E3A65502241F41C14DB96BEC2"
+    },
+    {
+      "module": "GinibreProducts.Decorations.MixedColorEnvelope",
+      "source": "GinibreProducts/Decorations/MixedColorEnvelope.lean",
+      "baselineSourceSha256": "D377A04C3EA0E65302F6500AFFB666C13766A092A4A3A8848721A8DA1588D298"
+    },
+    {
+      "module": "GinibreProducts.Decorations.VertexDegrees",
+      "source": "GinibreProducts/Decorations/VertexDegrees.lean",
+      "baselineSourceSha256": "6826094E20E71E3F19059C43DD5D73570484CC2B800365450D29E4F6849173A2"
+    },
+    {
+      "module": "GinibreProducts.Decorations.MixedGraphWeights",
+      "source": "GinibreProducts/Decorations/MixedGraphWeights.lean",
+      "baselineSourceSha256": "62FF5EBD379D0BDB6C78A5FAD79CB2672020685D329DFF39B00720F34AFCAD6F"
+    },
+    {
+      "module": "GinibreProducts.Decorations.DirectSideFactors",
+      "source": "GinibreProducts/Decorations/DirectSideFactors.lean",
+      "baselineSourceSha256": "2E8BD292A3ADE0D42AEBE17463B6BE6F9068652822460179C106D7137F416126"
+    },
+    {
+      "module": "GinibreProducts.Decorations.TerminalColorIndex",
+      "source": "GinibreProducts/Decorations/TerminalColorIndex.lean",
+      "baselineSourceSha256": "CF579876D0E1730F2B143273E692A8DAD5930F148AC2A9CCC8D70CC3507AB84D"
+    },
+    {
+      "module": "GinibreProducts.Decorations.LiteralEdgeCoefficient",
+      "source": "GinibreProducts/Decorations/LiteralEdgeCoefficient.lean",
+      "baselineSourceSha256": "B2E3A9FD7414F2B2A73CC0C389D7F8AD96F5859B415B08DBB825578685C6F9AA"
+    },
+    {
+      "module": "GinibreProducts.Limits.WeightedErrors",
+      "source": "GinibreProducts/Limits/WeightedErrors.lean",
+      "baselineSourceSha256": "4F9CF384E60424D1426C55492C0EFFCF5FCB2B7200192D8D99529241A81DE49F"
+    },
+    {
+      "module": "GinibreProducts.Decorations.CubicMass",
+      "source": "GinibreProducts/Decorations/CubicMass.lean",
+      "baselineSourceSha256": "6B60438CF2C3955501B910DCBDAEAC63C18CE0D6075AC0C20AA7E8E22AE0CE9E"
+    },
+    {
+      "module": "GinibreProducts.Estimates.BCoefficientAsymptotic",
+      "source": "GinibreProducts/Estimates/BCoefficientAsymptotic.lean",
+      "baselineSourceSha256": "4EEA8C97A10F0A2CD68D84CB1C1A14E81B43B29A26909C58A2FE30C565143767"
+    },
+    {
+      "module": "GinibreProducts.Main.TrivalentScaling",
+      "source": "GinibreProducts/Main/TrivalentScaling.lean",
+      "baselineSourceSha256": "C7D0E8EEE550A8E54392B7C87475F9402C68CAAAC96B4808A1DEC428B2DF8A39"
+    },
+    {
+      "module": "GinibreProducts.Limits.SingularProductAsymptotic",
+      "source": "GinibreProducts/Limits/SingularProductAsymptotic.lean",
+      "baselineSourceSha256": "D7C71AE2721BF27DDCF28072E38001EB57800630ED04E24661C6A7A01B178D5D"
+    },
+    {
+      "module": "GinibreProducts.Decorations.BivariateCoefficientConvolution",
+      "source": "GinibreProducts/Decorations/BivariateCoefficientConvolution.lean",
+      "baselineSourceSha256": "028B968CF46098ACF38C9615186FF827D2501E0F27D0AD370A0E380CA3C624CA"
+    },
+    {
+      "module": "GinibreProducts.Decorations.LiteralSingularCoefficient",
+      "source": "GinibreProducts/Decorations/LiteralSingularCoefficient.lean",
+      "baselineSourceSha256": "0F18E08DF85B4AB6F4580CC5DE75090BEA096BB0554C24D574A1191517343C45"
+    },
+    {
+      "module": "GinibreProducts.Decorations.GraphCoefficientEnvelope",
+      "source": "GinibreProducts/Decorations/GraphCoefficientEnvelope.lean",
+      "baselineSourceSha256": "1DC80A1DC9AABF36FDBB0D97EE37AD97A34328D9D11461301D645A289DC9D4C4"
+    },
+    {
+      "module": "GinibreProducts.Decorations.GraphFaceCoefficientEnvelope",
+      "source": "GinibreProducts/Decorations/GraphFaceCoefficientEnvelope.lean",
+      "baselineSourceSha256": "D6625DB6E47F43343DBEAFB74128CD2E88AB76A6CBE8AEFA46FF4A602BF410E7"
+    },
+    {
+      "module": "GinibreProducts.Limits.LiteralFixedGraphBound",
+      "source": "GinibreProducts/Limits/LiteralFixedGraphBound.lean",
+      "baselineSourceSha256": "F101EC35D4974394D0C6E955AE9F2DE2C0591F61166CAA9D440BCDB99951C9B8"
+    },
+    {
+      "module": "GinibreProducts.Limits.ModerateGraphSector",
+      "source": "GinibreProducts/Limits/ModerateGraphSector.lean",
+      "baselineSourceSha256": "D40D098CD532E84022DE6CA9855CDB9965BD015BC50986499A5A10E158F62E4A"
+    },
+    {
+      "module": "GinibreProducts.Tails.ModerateArithmetic",
+      "source": "GinibreProducts/Tails/ModerateArithmetic.lean",
+      "baselineSourceSha256": "7FC756BB19D67A6B09694D6753B0783E4BC769577DB9AFC689C2A154DCB22512"
+    },
+    {
+      "module": "GinibreProducts.Tails.ModerateTail",
+      "source": "GinibreProducts/Tails/ModerateTail.lean",
+      "baselineSourceSha256": "1E3627027ECBD40560D1BA09597020D3EB5E622B36F0C88789FB3145837BBEC4"
+    },
+    {
+      "module": "GinibreProducts.Tails.ActualModerateSum",
+      "source": "GinibreProducts/Tails/ActualModerateSum.lean",
+      "baselineSourceSha256": "5D5ADCC078B338BDB6E30D7606CBE193FEF43221D6F9EFF45C4BA93934B46F22"
+    },
+    {
+      "module": "GinibreProducts.Limits.ActualModerateGraphSum",
+      "source": "GinibreProducts/Limits/ActualModerateGraphSum.lean",
+      "baselineSourceSha256": "BE3A82114AF39868C37DAF0405147D2A4F5D69108807E119DA9301DA6C23980D"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.MarkedSideIncidence",
+      "source": "GinibreProducts/Ribbon/MarkedSideIncidence.lean",
+      "baselineSourceSha256": "64BAACDFD740997815C0CED7FC42C6DBA9150D515760F8DAD63F9292E02858AD"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.FaceOrientationChoices",
+      "source": "GinibreProducts/Ribbon/FaceOrientationChoices.lean",
+      "baselineSourceSha256": "E7AF7A828AAB4F5198961DD9DE1B6613C2F63074EA2C2FF4BE4860A282CC1CBC"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.MarkedFaceOrientation",
+      "source": "GinibreProducts/Ribbon/MarkedFaceOrientation.lean",
+      "baselineSourceSha256": "5D3F26DCB1205E6B8DCB18508E14BC5BBA96F8A3073083D253EABF441252AA30"
+    },
+    {
+      "module": "GinibreProducts.Limits.ActualMapSideIncidence",
+      "source": "GinibreProducts/Limits/ActualMapSideIncidence.lean",
+      "baselineSourceSha256": "BC5209CE8E81BF46B408994C48FACC96FE2C6E7FD05B863F1383975E5F4A999A"
+    },
+    {
+      "module": "GinibreProducts.Exceptional.TreeAsymptotic",
+      "source": "GinibreProducts/Exceptional/TreeAsymptotic.lean",
+      "baselineSourceSha256": "7F87A1289089362509C044FB4648257422A7ABB8616D50136979BE32467C3C7B"
+    },
+    {
+      "module": "GinibreProducts.Exceptional.TreeScale",
+      "source": "GinibreProducts/Exceptional/TreeScale.lean",
+      "baselineSourceSha256": "06CF1ED0A75BAEC5A54C244F5760DCBA511F2A9C9372965A8951654E19AE002A"
+    },
+    {
+      "module": "GinibreProducts.Exceptional.TreeUniform",
+      "source": "GinibreProducts/Exceptional/TreeUniform.lean",
+      "baselineSourceSha256": "E1045FC5526FB1BB65243B694AFC92DF9A2A592D6D597725C7BA11E70CA1D49D"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.SignedLeaf",
+      "source": "GinibreProducts/Ribbon/SignedLeaf.lean",
+      "baselineSourceSha256": "F0AF97A117ECC53D6EF5DCEB8C4A6805D1CA0ED6064805B9CFE974B5E8784E9C"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.FlagIsoIncidence",
+      "source": "GinibreProducts/Ribbon/FlagIsoIncidence.lean",
+      "baselineSourceSha256": "353EF005880BE9F1B04F5C8B486FBCE8E01019949AD9040F30722E6BE5AA60A9"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.FlagLeafConsequences",
+      "source": "GinibreProducts/Ribbon/FlagLeafConsequences.lean",
+      "baselineSourceSha256": "5A5F1D0E79ADA2AA7833DD539BCE1C200BCC7B908F99173957D8A1AEF4751669"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TreeGraph",
+      "source": "GinibreProducts/Ribbon/TreeGraph.lean",
+      "baselineSourceSha256": "FB44E502A567D058E71754E45700152C4A2E39143CB43347D6E5B3F3EF15D096"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TreeNormalForm",
+      "source": "GinibreProducts/Ribbon/TreeNormalForm.lean",
+      "baselineSourceSha256": "BBF8981EB4888886CD4748A669664DE4DE5EB48EE1863776961F47E0B4183809"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TreeRibbon",
+      "source": "GinibreProducts/Ribbon/TreeRibbon.lean",
+      "baselineSourceSha256": "6C53F2E1483D577F89166224AD0944A068353FD73337C1F1E09035EEE1B71209"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.SignedTree",
+      "source": "GinibreProducts/Ribbon/SignedTree.lean",
+      "baselineSourceSha256": "6008439DEE350546B5F439FA2837385A1563C9A68E72BE09868B9CDA0BC2DE65"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.SignedRelabel",
+      "source": "GinibreProducts/Ribbon/SignedRelabel.lean",
+      "baselineSourceSha256": "5BD729F8B7BD2CCF54B8ABA83D0CE3A345BEBD5958766707015AD90B185E1D2B"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CyclicLeafCoordinates",
+      "source": "GinibreProducts/Ribbon/CyclicLeafCoordinates.lean",
+      "baselineSourceSha256": "F8F3009A51EEF6B18270FEFBD5D755FB128205228D6CA5E6F7009E2BDA6190FD"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CyclicBoundary",
+      "source": "GinibreProducts/Ribbon/CyclicBoundary.lean",
+      "baselineSourceSha256": "9AEA15B7C7ADBC56907B6FB794D11810F30A3621C6E89ED18E50541F5E62886C"
+    },
+    {
+      "module": "GinibreProducts.Series.TreeContour",
+      "source": "GinibreProducts/Series/TreeContour.lean",
+      "baselineSourceSha256": "7DBCF2D7A456F0A1FC6389C9B3FC81BB3522C4AE3E523DE8BE36C1344B71A61F"
+    },
+    {
+      "module": "GinibreProducts.Series.TreeSpineIntervals",
+      "source": "GinibreProducts/Series/TreeSpineIntervals.lean",
+      "baselineSourceSha256": "3B60F0FC0E6741129A11FAFA798A673514A7378A324F31CAD5CFCE959A9CA7F7"
+    },
+    {
+      "module": "GinibreProducts.Series.ContourDecomposition",
+      "source": "GinibreProducts/Series/ContourDecomposition.lean",
+      "baselineSourceSha256": "2C67EA82E8E359129D4DD71A80E3CC968B8A77725B61B75E674ABB7217ADBDDA"
+    },
+    {
+      "module": "GinibreProducts.Series.ContourGluing",
+      "source": "GinibreProducts/Series/ContourGluing.lean",
+      "baselineSourceSha256": "514A2956AE8B44E9A187497821AFFD5B0FDAA91C6619AD5B3AD6C6BFB0EF67F7"
+    },
+    {
+      "module": "GinibreProducts.Series.ContourLeaf",
+      "source": "GinibreProducts/Series/ContourLeaf.lean",
+      "baselineSourceSha256": "41ACFBF8E760A1944617CB8ECD8F86171E85D9CC624E17CBE68EC053892CAA37"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CyclicLeafContours",
+      "source": "GinibreProducts/Ribbon/CyclicLeafContours.lean",
+      "baselineSourceSha256": "58D1235C40F8DCBB7553644275668F26F0B10E7553A0E64AC987532895066272"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.SignedTreeNoncrossing",
+      "source": "GinibreProducts/Ribbon/SignedTreeNoncrossing.lean",
+      "baselineSourceSha256": "4C0EFA4BA8CF39F5FEE75306E2E8B83A064D056258767C1F595A6CAA8FDC3D56"
+    },
+    {
+      "module": "GinibreProducts.Probability.TraceLetterLookup",
+      "source": "GinibreProducts/Probability/TraceLetterLookup.lean",
+      "baselineSourceSha256": "820263D60BDF5208EC238FF2105DCAA56FBF9D73CE46421B89F1B14245D83E14"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceContourLetters",
+      "source": "GinibreProducts/Ribbon/TraceContourLetters.lean",
+      "baselineSourceSha256": "4D92793FF7A1162E2DE9AFCEB411938F3952F9E58CD3095DE12EE8D2A4C1351F"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceContourMatching",
+      "source": "GinibreProducts/Ribbon/TraceContourMatching.lean",
+      "baselineSourceSha256": "2142CAC11C98609FD791FDCDB120F1E1ED69FDEA2324C5B165E6A9C5AECC4430"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceOneFaceConnected",
+      "source": "GinibreProducts/Ribbon/TraceOneFaceConnected.lean",
+      "baselineSourceSha256": "DAB885A5C5FD2D9E8093A897FC52098BBD11A5ED5F0E4C4FBE193F5D1A0D2873"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceTreeFibre",
+      "source": "GinibreProducts/Ribbon/TraceTreeFibre.lean",
+      "baselineSourceSha256": "4C9B2FA2432C406B1EF7A42893A802AFFEDA0D4DE48AC9C598E183D4A7C39F8B"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.WickTreeFaceBound",
+      "source": "GinibreProducts/Ribbon/WickTreeFaceBound.lean",
+      "baselineSourceSha256": "119E19DFED026ED1102F8EC0EF866A02796A7B86C8466F4534BD558B58BD253C"
+    },
+    {
+      "module": "GinibreProducts.Series.SpineGapSizes",
+      "source": "GinibreProducts/Series/SpineGapSizes.lean",
+      "baselineSourceSha256": "9D45602A461E428DE286338BC527CF5B87203CCC86B5F9EE22287C5D160ED4FC"
+    },
+    {
+      "module": "GinibreProducts.Series.ContourRootDecomposition",
+      "source": "GinibreProducts/Series/ContourRootDecomposition.lean",
+      "baselineSourceSha256": "0675FF5B78F38B6B274240C52077350D208B2B98F9AEA158BA575DDD02CB1C4D"
+    },
+    {
+      "module": "GinibreProducts.Series.ContourCutGlue",
+      "source": "GinibreProducts/Series/ContourCutGlue.lean",
+      "baselineSourceSha256": "A97DB9C2E86368846EAF0CF64F90B2C7E8BEE3DCD10C2DEB267B111C00E50000"
+    },
+    {
+      "module": "GinibreProducts.Series.ContourGlueCut",
+      "source": "GinibreProducts/Series/ContourGlueCut.lean",
+      "baselineSourceSha256": "14AF4783A202DFCAD23E4EC7B34C690338B7FB42DDB2CED36194C0B4FF1713AC"
+    },
+    {
+      "module": "GinibreProducts.Series.DecoratedTrees",
+      "source": "GinibreProducts/Series/DecoratedTrees.lean",
+      "baselineSourceSha256": "7A86922FB1EF134DD52429E204D3A64A8E8C612A5E45D333104AEA0E7978B9EC"
+    },
+    {
+      "module": "GinibreProducts.Series.TreeAllocations",
+      "source": "GinibreProducts/Series/TreeAllocations.lean",
+      "baselineSourceSha256": "1D826017C981AE640CE8DD3010E59B94C1B0D1A8DFB791AF2CF3E18F751140D3"
+    },
+    {
+      "module": "GinibreProducts.Series.ContourForests",
+      "source": "GinibreProducts/Series/ContourForests.lean",
+      "baselineSourceSha256": "7EB504EA9E3B721F7CC9A668DB4018367A5282685C7DF7B9D77E9F28CBEB517C"
+    },
+    {
+      "module": "GinibreProducts.Series.ContourCounting",
+      "source": "GinibreProducts/Series/ContourCounting.lean",
+      "baselineSourceSha256": "01771F3AF12470629FCB4CC566E2943396A2FAD6BD86EF40A190F78D7DE3CA5F"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceTreeCounting",
+      "source": "GinibreProducts/Ribbon/TraceTreeCounting.lean",
+      "baselineSourceSha256": "7D8F549E45BC40697DD844C58C6BF9EB356DEC9D09B943901E3CC5ED8E1EAA95"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceWeightConnected",
+      "source": "GinibreProducts/Ribbon/TraceWeightConnected.lean",
+      "baselineSourceSha256": "252D25B0BE9738B934D92BC8D62752E2970AA304210C85B891DCAB619B6102C5"
+    },
+    {
+      "module": "GinibreProducts.Main.CumulantTransfer",
+      "source": "GinibreProducts/Main/CumulantTransfer.lean",
+      "baselineSourceSha256": "B35C8F3FC835205AACBAB7E1DEB22104C1F16CD8BAACF407220062C226F9BFD9"
+    },
+    {
+      "module": "GinibreProducts.Main.TraceTransfer",
+      "source": "GinibreProducts/Main/TraceTransfer.lean",
+      "baselineSourceSha256": "24BA6A8E89576544F5004019F9933DDF387A5F206BC0264478AB1D7C88F9D892"
+    },
+    {
+      "module": "GinibreProducts.Cumulants.Relabeling",
+      "source": "GinibreProducts/Cumulants/Relabeling.lean",
+      "baselineSourceSha256": "0C8FDEBCAFCDC6DC583334BED7EB1722D51960E962F704D74A456D461A5E8DBA"
+    },
+    {
+      "module": "GinibreProducts.Cumulants.TraceRelabeling",
+      "source": "GinibreProducts/Cumulants/TraceRelabeling.lean",
+      "baselineSourceSha256": "839BBF164A86BD1A298C37574504B09273B72B8D83D212C70556F60C06611442"
+    },
+    {
+      "module": "GinibreProducts.Main.FullTraceTransfer",
+      "source": "GinibreProducts/Main/FullTraceTransfer.lean",
+      "baselineSourceSha256": "3C0D6A7AC99F5925764FB8B9308BCB1F21C3A316E68A89DEF595789B59A76B14"
+    },
+    {
+      "module": "GinibreProducts.Model.WindowAsymptotics",
+      "source": "GinibreProducts/Model/WindowAsymptotics.lean",
+      "baselineSourceSha256": "237ADB0A2CAE6708751A5F2350DCAB17CB2830615B3FE05455A25FF05DF78DBA"
+    },
+    {
+      "module": "GinibreProducts.Model.WindowSupremum",
+      "source": "GinibreProducts/Model/WindowSupremum.lean",
+      "baselineSourceSha256": "A1A94D1B78E1B0EE490D9C4433B4E0ABBC0523C6EA62213AED5957382DEC3994"
+    },
+    {
+      "module": "GinibreProducts.Main.TargetEquivalence",
+      "source": "GinibreProducts/Main/TargetEquivalence.lean",
+      "baselineSourceSha256": "104356C7E2F9D4616077A1A7A6274EF7AE3D7D91237EDE4D2C8AB961496FCCA1"
+    },
+    {
+      "module": "GinibreProducts.Model.MatchedWindow",
+      "source": "GinibreProducts/Model/MatchedWindow.lean",
+      "baselineSourceSha256": "634F5F98C7574672DE91E2AC95C4C8C67AEB262E816AC62CD7E4950152EE999D"
+    },
+    {
+      "module": "GinibreProducts.Main.DefectTruncation",
+      "source": "GinibreProducts/Main/DefectTruncation.lean",
+      "baselineSourceSha256": "E899F3AC930CDC83CFC42765417B16E1C1203F19914746F7A530A7CA32E4B104"
+    },
+    {
+      "module": "GinibreProducts.Main.ProfileComparison",
+      "source": "GinibreProducts/Main/ProfileComparison.lean",
+      "baselineSourceSha256": "D1D9B7A97D106B0D224FC82BFA02E0E1D2B35498FF76614DEAEA9BAE7943C0AA"
+    },
+    {
+      "module": "GinibreProducts.Main.ActualTreeComparison",
+      "source": "GinibreProducts/Main/ActualTreeComparison.lean",
+      "baselineSourceSha256": "F33167184B41D75B773D83EC01BDCFAE327E878FC4C59D4ABC0FB89944C0033F"
+    },
+    {
+      "module": "GinibreProducts.Series.CycleLog",
+      "source": "GinibreProducts/Series/CycleLog.lean",
+      "baselineSourceSha256": "1D3F39BBE0ED8995B32940A50844312577E42CE55B8AC52AA56DF68CED2A7405"
+    },
+    {
+      "module": "GinibreProducts.Exceptional.CycleCoefficients",
+      "source": "GinibreProducts/Exceptional/CycleCoefficients.lean",
+      "baselineSourceSha256": "0F78D8406D0F2866552FF52E7542DF7D6B961D61AEAAFAA87FDC8FA5F03BDF5C"
+    },
+    {
+      "module": "GinibreProducts.Exceptional.CycleClosedAsymptotic",
+      "source": "GinibreProducts/Exceptional/CycleClosedAsymptotic.lean",
+      "baselineSourceSha256": "90590BC2ACB12F029BB5CF4BC240A6B60A238EB384D24763D1508C9CDA21DCFA"
+    },
+    {
+      "module": "GinibreProducts.Exceptional.CycleBinomial",
+      "source": "GinibreProducts/Exceptional/CycleBinomial.lean",
+      "baselineSourceSha256": "AAA98E313F3C0FC8C70BA9A5E7AEB50C212BBFFB1E1E65725D3F368DA05D16E5"
+    },
+    {
+      "module": "GinibreProducts.Estimates.BinomialCDF",
+      "source": "GinibreProducts/Estimates/BinomialCDF.lean",
+      "baselineSourceSha256": "1B68F00CCF9DD02B53319CC9A843C2533DC67AF059ED339C50038735722E2D99"
+    },
+    {
+      "module": "GinibreProducts.Exceptional.CycleBinomialCDF",
+      "source": "GinibreProducts/Exceptional/CycleBinomialCDF.lean",
+      "baselineSourceSha256": "9C7D4D0EB81DEEC854D99B18827A09DD5518B1E034C4492DDBDD5CC9A3FB8082"
+    },
+    {
+      "module": "GinibreProducts.Estimates.BinomialPairing",
+      "source": "GinibreProducts/Estimates/BinomialPairing.lean",
+      "baselineSourceSha256": "3563B39E3D343023CEA75996715EB6AAEAD97D772420CEA281AA8562F2BD3464"
+    },
+    {
+      "module": "GinibreProducts.Estimates.BinomialHalfAssembly",
+      "source": "GinibreProducts/Estimates/BinomialHalfAssembly.lean",
+      "baselineSourceSha256": "EA9E604E5E3155406A9ECB36CE737378278E1A9BCF0B0AA25FA29CC1A92F297E"
+    },
+    {
+      "module": "GinibreProducts.Estimates.BinomialTail",
+      "source": "GinibreProducts/Estimates/BinomialTail.lean",
+      "baselineSourceSha256": "51C8F7354A679534066F9F2EA19996AB21AFF6134026222DBEC72BB9C4A7E431"
+    },
+    {
+      "module": "GinibreProducts.Estimates.BinomialWindow",
+      "source": "GinibreProducts/Estimates/BinomialWindow.lean",
+      "baselineSourceSha256": "9E4E707F18420561BD79C43449B763AA3DDA3E90A8A9EEFD052B5B2A4A58B91C"
+    },
+    {
+      "module": "GinibreProducts.Estimates.BinomialCenterMass",
+      "source": "GinibreProducts/Estimates/BinomialCenterMass.lean",
+      "baselineSourceSha256": "C951A8061F8EE9E7787AE25E5C71B2074F0E2C1AC0DDBA0C55C185991D71373A"
+    },
+    {
+      "module": "GinibreProducts.Estimates.BinomialRadius",
+      "source": "GinibreProducts/Estimates/BinomialRadius.lean",
+      "baselineSourceSha256": "E6E15D47D67696C74F9A624E12541EFC08487F72E7412F9FE90C90F246FDE6CF"
+    },
+    {
+      "module": "GinibreProducts.Estimates.BinomialUniform",
+      "source": "GinibreProducts/Estimates/BinomialUniform.lean",
+      "baselineSourceSha256": "929883731CBCD2D814045C6CEF994E610411A8BA6797AF9C723660FEA15BF7E8"
+    },
+    {
+      "module": "GinibreProducts.Exceptional.CycleUniform",
+      "source": "GinibreProducts/Exceptional/CycleUniform.lean",
+      "baselineSourceSha256": "340996CE2CC64FD347F6479461ACC98ADED897BB5E711A6DBF339EC9D3A3AFF9"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceEulerSupport",
+      "source": "GinibreProducts/Ribbon/TraceEulerSupport.lean",
+      "baselineSourceSha256": "F44CD93797C397DDE8D64BA9A7A4C5EF4284044055C748AFDA845C9CEBE0D5C7"
+    },
+    {
+      "module": "GinibreProducts.Main.ActualCycleComparison",
+      "source": "GinibreProducts/Main/ActualCycleComparison.lean",
+      "baselineSourceSha256": "7463CD9585AFBCDBB6E28475FE61313593EA096B865A49F5B77571A9EFCB7EA3"
+    },
+    {
+      "module": "GinibreProducts.Limits.LiteralFullGraphSector",
+      "source": "GinibreProducts/Limits/LiteralFullGraphSector.lean",
+      "baselineSourceSha256": "1CEF1B324179C2ABE64A7476F31B10E285F3170FBBB02DFA9665ABEB671E7A61"
+    },
+    {
+      "module": "GinibreProducts.Limits.PsiCoefficient",
+      "source": "GinibreProducts/Limits/PsiCoefficient.lean",
+      "baselineSourceSha256": "4BB7E73931C75B3448BD27261A1651FAAF8DD73423B9FC1447514E0B1B10F926"
+    },
+    {
+      "module": "GinibreProducts.Limits.PositiveKernelConvolution",
+      "source": "GinibreProducts/Limits/PositiveKernelConvolution.lean",
+      "baselineSourceSha256": "EF1CA4864D9FF9E51C8C7973B6B4831F83BFB785DC0107BAF0B143C541E1820A"
+    },
+    {
+      "module": "GinibreProducts.Limits.TruncatedPositiveConvolution",
+      "source": "GinibreProducts/Limits/TruncatedPositiveConvolution.lean",
+      "baselineSourceSha256": "BBF84A9C07C4816DD02A98BB067F897D4A556D00DF6C0D03A1369F8397F306A8"
+    },
+    {
+      "module": "GinibreProducts.Estimates.ChainCoefficientBounds",
+      "source": "GinibreProducts/Estimates/ChainCoefficientBounds.lean",
+      "baselineSourceSha256": "DC3EC1EE5E1B4AE774716E61E30BE15FC405AC820B6D089C0DBD5296B1F3DB35"
+    },
+    {
+      "module": "GinibreProducts.Estimates.BivariateConvolutionTail",
+      "source": "GinibreProducts/Estimates/BivariateConvolutionTail.lean",
+      "baselineSourceSha256": "0460DB5A1F35E733CFA580B0467E4ED7183A0C6AE046F1262AB5E2C2424CD861"
+    },
+    {
+      "module": "GinibreProducts.Limits.SingularEdgeConvolution",
+      "source": "GinibreProducts/Limits/SingularEdgeConvolution.lean",
+      "baselineSourceSha256": "428AFCA35B7E9F173F5A69C2258F115FA0DCD320F2AA306A014DC51C1235A19B"
+    },
+    {
+      "module": "GinibreProducts.Limits.LiteralSingularEdge",
+      "source": "GinibreProducts/Limits/LiteralSingularEdge.lean",
+      "baselineSourceSha256": "2E82314FAB09778C3395C741BB23BD587CA440A525F0CBE5C2FE84D1A84524BB"
+    },
+    {
+      "module": "GinibreProducts.Limits.RestrictedGraphConvolution",
+      "source": "GinibreProducts/Limits/RestrictedGraphConvolution.lean",
+      "baselineSourceSha256": "C017B2587D867986FA2F203D6FD7EE6B81DBF89216926B700FCAF44E442B6331"
+    },
+    {
+      "module": "GinibreProducts.Estimates.FixedSingularFace",
+      "source": "GinibreProducts/Estimates/FixedSingularFace.lean",
+      "baselineSourceSha256": "65C1A42734E0527C544F067CA633290B81CF31D7FC639813FF61F3DC555C6899"
+    },
+    {
+      "module": "GinibreProducts.Estimates.SideSumDefinition",
+      "source": "GinibreProducts/Estimates/SideSumDefinition.lean",
+      "baselineSourceSha256": "9999E117E95E6E83CED0D1919E4EF0A51B52FA6293DC9A79F6577A140F007D0A"
+    },
+    {
+      "module": "GinibreProducts.Estimates.GraphLatticeBoundary",
+      "source": "GinibreProducts/Estimates/GraphLatticeBoundary.lean",
+      "baselineSourceSha256": "469EB37BB3B7F053BF9854532D80972692F96748E87F95E6B9799DF4AFCFEA65"
+    },
+    {
+      "module": "GinibreProducts.Limits.LiteralSingularGraph",
+      "source": "GinibreProducts/Limits/LiteralSingularGraph.lean",
+      "baselineSourceSha256": "1D2412215E395A616BE17DB97374DA4BC3318042F9153EFDB4192BD0BB22B2C2"
+    },
+    {
+      "module": "GinibreProducts.Decorations.SignPushforward",
+      "source": "GinibreProducts/Decorations/SignPushforward.lean",
+      "baselineSourceSha256": "812A1C90DDE853D852CEAE30A3F2CBB7AC2E2FA973955E41EB49427544CDD6D8"
+    },
+    {
+      "module": "GinibreProducts.Decorations.ThreeCycleEquiv",
+      "source": "GinibreProducts/Decorations/ThreeCycleEquiv.lean",
+      "baselineSourceSha256": "6E4BC9A12D6F9A072D66A379BEA96B5AE3D24BCF20C081D9972959ED1991348B"
+    },
+    {
+      "module": "GinibreProducts.Decorations.VertexFactorization",
+      "source": "GinibreProducts/Decorations/VertexFactorization.lean",
+      "baselineSourceSha256": "5353BB4EA179DAC7D94C894BEAFBD910C4E8E75DDEF1E1880C68EBC2DDC0AC28"
+    },
+    {
+      "module": "GinibreProducts.Decorations.TrivalentMass",
+      "source": "GinibreProducts/Decorations/TrivalentMass.lean",
+      "baselineSourceSha256": "613CDA2E8AE7949E354399F0A81D270449448791D1EAFA024267725C323078FF"
+    },
+    {
+      "module": "GinibreProducts.Decorations.LeadingGraphMass",
+      "source": "GinibreProducts/Decorations/LeadingGraphMass.lean",
+      "baselineSourceSha256": "77E7FE03C3C284D5E780409653813E12092DF8EE15DACB738AB4CE6581DA4DD9"
+    },
+    {
+      "module": "GinibreProducts.Limits.LiteralTrivalentGraph",
+      "source": "GinibreProducts/Limits/LiteralTrivalentGraph.lean",
+      "baselineSourceSha256": "C4D27DE4D065167B6FB7FCF8A5CF5E7B407AA3750989766444BD4343271A46AA"
+    },
+    {
+      "module": "GinibreProducts.Limits.LiteralErrorModulus",
+      "source": "GinibreProducts/Limits/LiteralErrorModulus.lean",
+      "baselineSourceSha256": "5CD1519690DB4414D9EA78E96CBA4481176416221B23CC1A3954A87E582248AD"
+    },
+    {
+      "module": "GinibreProducts.Estimates.BoundaryRescaling",
+      "source": "GinibreProducts/Estimates/BoundaryRescaling.lean",
+      "baselineSourceSha256": "34F3F5E54C9F79580384CCD8C31008B238C9AC74B7B2D3007D2CE4100017AC00"
+    },
+    {
+      "module": "GinibreProducts.Estimates.GraphBoundaryRescaling",
+      "source": "GinibreProducts/Estimates/GraphBoundaryRescaling.lean",
+      "baselineSourceSha256": "ADE0AAA7C8210BFEA5D0EB2C7A7130DC6D82608DACADA71A8D3AF6CEB590D2AE"
+    },
+    {
+      "module": "GinibreProducts.Limits.GraphSideSumBound",
+      "source": "GinibreProducts/Limits/GraphSideSumBound.lean",
+      "baselineSourceSha256": "57E1AFD657938809A702F934202B52B2A6A7936C50330BAFDD877C093ECD05F7"
+    },
+    {
+      "module": "GinibreProducts.Estimates.FaceGrid",
+      "source": "GinibreProducts/Estimates/FaceGrid.lean",
+      "baselineSourceSha256": "57BD1879A71CAF963A34D3127FF830C13CFEA7A4D2BFF7072D9959C049343D71"
+    },
+    {
+      "module": "GinibreProducts.Estimates.GraphIntegralTopology",
+      "source": "GinibreProducts/Estimates/GraphIntegralTopology.lean",
+      "baselineSourceSha256": "4B404BAD43508DB90815B9E1840C7F021985C1FF3EE1DE35CA02556A9D168AAD"
+    },
+    {
+      "module": "GinibreProducts.Estimates.GraphCutoff",
+      "source": "GinibreProducts/Estimates/GraphCutoff.lean",
+      "baselineSourceSha256": "F23F319BDCB43CC122B828069E24622CB0B76B9AF4F2E6DC6283CFF7CD5735C7"
+    },
+    {
+      "module": "GinibreProducts.Estimates.WeightedEquicontinuity",
+      "source": "GinibreProducts/Estimates/WeightedEquicontinuity.lean",
+      "baselineSourceSha256": "8E3B6E96C43209C7E457007FFB6549325CE7E3C93C888BA5E59282187BE48E82"
+    },
+    {
+      "module": "GinibreProducts.Estimates.UniformQuadrature",
+      "source": "GinibreProducts/Estimates/UniformQuadrature.lean",
+      "baselineSourceSha256": "0FD7D78781409BABA0CDFD767446B2DD0E2E880C2134A5D4BC5C9C5D86E1D71D"
+    },
+    {
+      "module": "GinibreProducts.Estimates.NaturalGrid",
+      "source": "GinibreProducts/Estimates/NaturalGrid.lean",
+      "baselineSourceSha256": "B519C84E46401CB8EDC5E598E4F750F8E441890E9AADFBFF7C4137A6CE613375"
+    },
+    {
+      "module": "GinibreProducts.Estimates.NaturalMeshBounds",
+      "source": "GinibreProducts/Estimates/NaturalMeshBounds.lean",
+      "baselineSourceSha256": "22FA06317527FD2973981D3B021FDB90DCAC265F1882118239BCEF8029A3DD9F"
+    },
+    {
+      "module": "GinibreProducts.Estimates.NaturalMesh",
+      "source": "GinibreProducts/Estimates/NaturalMesh.lean",
+      "baselineSourceSha256": "B17CDBF9038D4AFEF6A88EA613C8C1F290DCD7F578F34884DE811E88805C43AB"
+    },
+    {
+      "module": "GinibreProducts.Estimates.CutoffLatticeBridge",
+      "source": "GinibreProducts/Estimates/CutoffLatticeBridge.lean",
+      "baselineSourceSha256": "99458C5E430B479A1CF5AB9265D8EFD4715CDC44CCCB48666B0B8AB61633DD16"
+    },
+    {
+      "module": "GinibreProducts.Estimates.GraphKernelBounds",
+      "source": "GinibreProducts/Estimates/GraphKernelBounds.lean",
+      "baselineSourceSha256": "C65736E489D9ED69F674BB9A07DF2A72AE63A8A85401168E352103ECAE067435"
+    },
+    {
+      "module": "GinibreProducts.Estimates.GraphCutoffBounds",
+      "source": "GinibreProducts/Estimates/GraphCutoffBounds.lean",
+      "baselineSourceSha256": "EBADA3F63071145BA7D6BA1780F3AC1748C956FF19C1099270FA673F3AC80C44"
+    },
+    {
+      "module": "GinibreProducts.Estimates.SideSumScaling",
+      "source": "GinibreProducts/Estimates/SideSumScaling.lean",
+      "baselineSourceSha256": "5C604D2A13D03954616025F7CD8B42A5F13C16E4BFD8A5F6390EE0D3C2A340BA"
+    },
+    {
+      "module": "GinibreProducts.Estimates.CutoffComparison",
+      "source": "GinibreProducts/Estimates/CutoffComparison.lean",
+      "baselineSourceSha256": "7FE905D7B491C077149508F8F2ECBD2DD01ACA00FF69555B3DB8931838E9CD2D"
+    },
+    {
+      "module": "GinibreProducts.Estimates.UniformScalar",
+      "source": "GinibreProducts/Estimates/UniformScalar.lean",
+      "baselineSourceSha256": "10A9DA4C47A608B60C53037C5008E3120722D399B8EA64313014358B1D7A1F74"
+    },
+    {
+      "module": "GinibreProducts.Estimates.GraphCutoffQuadrature",
+      "source": "GinibreProducts/Estimates/GraphCutoffQuadrature.lean",
+      "baselineSourceSha256": "982BC0CE9D96C3D5C865CF95072902032358247F356FB0D6B2CFE158F01BA69B"
+    },
+    {
+      "module": "GinibreProducts.Estimates.CutoffSideSumLimit",
+      "source": "GinibreProducts/Estimates/CutoffSideSumLimit.lean",
+      "baselineSourceSha256": "702198E6A20066D80D07EB310AB2F9C5CF6D40A737C25B6E2E0DD86D604F8CC1"
+    },
+    {
+      "module": "GinibreProducts.Estimates.GraphCutoffIntegral",
+      "source": "GinibreProducts/Estimates/GraphCutoffIntegral.lean",
+      "baselineSourceSha256": "D9B34481C83082967274D3055783C3F8538A2F7049ADE48B8CE1EA99FE484A70"
+    },
+    {
+      "module": "GinibreProducts.Estimates.SimplexChart",
+      "source": "GinibreProducts/Estimates/SimplexChart.lean",
+      "baselineSourceSha256": "A1CEABB7936A1D40B1C2ABB9D39E6E8A5217AAC5A164CCC1B0B3F550FD9E05ED"
+    },
+    {
+      "module": "GinibreProducts.Estimates.SimplexMajorant",
+      "source": "GinibreProducts/Estimates/SimplexMajorant.lean",
+      "baselineSourceSha256": "3A44F4E13F8FBD5B9BECEB4D9B5371F3AB8DE117FD16946A39234E5696AC2233"
+    },
+    {
+      "module": "GinibreProducts.Estimates.BoxMajorant",
+      "source": "GinibreProducts/Estimates/BoxMajorant.lean",
+      "baselineSourceSha256": "21A7164C47E0329760E30BCF0062077ED2D30B0A3A10C6100F358E8AE88BA87B"
+    },
+    {
+      "module": "GinibreProducts.Estimates.SimplexEnvelope",
+      "source": "GinibreProducts/Estimates/SimplexEnvelope.lean",
+      "baselineSourceSha256": "DE4B7B324773C4D7FDE8E9782DE5C468BDDD21B3AC931A05DA159E498860EBF0"
+    },
+    {
+      "module": "GinibreProducts.Estimates.SimplexScaling",
+      "source": "GinibreProducts/Estimates/SimplexScaling.lean",
+      "baselineSourceSha256": "0F24D1B4079BCA8C3D12B88C7B9F9039A33F70E55135E54145565C1C99B4D9FF"
+    },
+    {
+      "module": "GinibreProducts.Estimates.PiCurry",
+      "source": "GinibreProducts/Estimates/PiCurry.lean",
+      "baselineSourceSha256": "0A2723C54979E069FF17CEF8EF730CCE58D63DC9C7DF3CD96C39F9E77CF77B65"
+    },
+    {
+      "module": "GinibreProducts.Estimates.FaceEnvelope",
+      "source": "GinibreProducts/Estimates/FaceEnvelope.lean",
+      "baselineSourceSha256": "1D35F71CC080E8CD2A1F478BAA5FE83CD34C34BF8F55AF89B48E00C8F661242D"
+    },
+    {
+      "module": "GinibreProducts.Estimates.GraphIntegrability",
+      "source": "GinibreProducts/Estimates/GraphIntegrability.lean",
+      "baselineSourceSha256": "B23DAD60329A815997A31B90CFFB42EDE2666C3E5973E3379B1FF781BE9776F1"
+    },
+    {
+      "module": "GinibreProducts.Estimates.PositivePowerBounds",
+      "source": "GinibreProducts/Estimates/PositivePowerBounds.lean",
+      "baselineSourceSha256": "12935DF00A1ED8CA5B0F0A3D7ADB740B25BBE893FD3EE91D360F07DCD1649107"
+    },
+    {
+      "module": "GinibreProducts.Estimates.SimplexBoundaryScaling",
+      "source": "GinibreProducts/Estimates/SimplexBoundaryScaling.lean",
+      "baselineSourceSha256": "8089EB7F5FC598560356033452DA825F08AA288FEE719BC69F55B860F54D015E"
+    },
+    {
+      "module": "GinibreProducts.Estimates.FaceEnvelopeBoundary",
+      "source": "GinibreProducts/Estimates/FaceEnvelopeBoundary.lean",
+      "baselineSourceSha256": "82340DE3FE0635DC61526BC6E0344EC96E6BC10659C1160C0960BCFD3903BDA1"
+    },
+    {
+      "module": "GinibreProducts.Estimates.GraphIntegralBoundary",
+      "source": "GinibreProducts/Estimates/GraphIntegralBoundary.lean",
+      "baselineSourceSha256": "B11399BBB2979C6FF0E9A39F6E6D8D0058A103D4011EDD2BF0CDA172CEF20174"
+    },
+    {
+      "module": "GinibreProducts.Estimates.MovingRiemannLimit",
+      "source": "GinibreProducts/Estimates/MovingRiemannLimit.lean",
+      "baselineSourceSha256": "EE8A6CE0388C84D4BD580BB4C9FE694DCCA91125D6BD67236E1A23C4F4C23068"
+    },
+    {
+      "module": "GinibreProducts.Limits.LiteralTrivalentGraphLimit",
+      "source": "GinibreProducts/Limits/LiteralTrivalentGraphLimit.lean",
+      "baselineSourceSha256": "F9CE2AC3A06B0D2BD17BED2431F1EA2B004E0911E3829BA2EABBCFAEDB151919"
+    },
+    {
+      "module": "GinibreProducts.Limits.LiteralFixedGraphLimit",
+      "source": "GinibreProducts/Limits/LiteralFixedGraphLimit.lean",
+      "baselineSourceSha256": "C9915038C26437BCB65EB3275BD2A8EF891A3035D613AFF5585B87B38BD3E072"
+    },
+    {
+      "module": "GinibreProducts.Estimates.GraphIntegralContinuity",
+      "source": "GinibreProducts/Estimates/GraphIntegralContinuity.lean",
+      "baselineSourceSha256": "626BB7913315E76DAB219D6C9852F2E8BB734423293D5977AC446774B16634CF"
+    },
+    {
+      "module": "GinibreProducts.Limits.LiteralFixedGraphComparison",
+      "source": "GinibreProducts/Limits/LiteralFixedGraphComparison.lean",
+      "baselineSourceSha256": "9FEB558255C2075E6B5EDEB3DBD462DBA95CB93E968E8ED25FD0783AAA77CA21"
+    },
+    {
+      "module": "GinibreProducts.Limits.FiniteModeExpansion",
+      "source": "GinibreProducts/Limits/FiniteModeExpansion.lean",
+      "baselineSourceSha256": "97C8958BCE905E5F7B1418516BA2AECFAECE7AE6106C0EAD64DFD4852A6653C7"
+    },
+    {
+      "module": "GinibreProducts.Limits.GraphCriticalReweighting",
+      "source": "GinibreProducts/Limits/GraphCriticalReweighting.lean",
+      "baselineSourceSha256": "74E680137248C1017CDA1C5752D1EB99459136EBE8B42DA72CB1D9C3835371F2"
+    },
+    {
+      "module": "GinibreProducts.Limits.LiteralFullSeries",
+      "source": "GinibreProducts/Limits/LiteralFullSeries.lean",
+      "baselineSourceSha256": "E383B533DA91D88612F8F3D3EE98A9ACA67E70D44FD438EBD6CCB315948F4A2C"
+    },
+    {
+      "module": "GinibreProducts.Limits.ActualFixedGraphSector",
+      "source": "GinibreProducts/Limits/ActualFixedGraphSector.lean",
+      "baselineSourceSha256": "52C0CB09D3513529ED2F93117A23FF3236C39C01567CDB5076C4528BCB20ABF0"
+    },
+    {
+      "module": "GinibreProducts.Limits.ReducedGraphDegrees",
+      "source": "GinibreProducts/Limits/ReducedGraphDegrees.lean",
+      "baselineSourceSha256": "D01D838C04786AE2D18F7AC99CE8F96F62B302E4E99C7E12365F1EF9631B670A"
+    },
+    {
+      "module": "GinibreProducts.Limits.ActualFixedGraphComparison",
+      "source": "GinibreProducts/Limits/ActualFixedGraphComparison.lean",
+      "baselineSourceSha256": "07E1B70EA9660249D97511CDB158A3AB6C53646F8D9C4700D54BA273D76FA6EC"
+    },
+    {
+      "module": "GinibreProducts.Probability.LayerCornerKernel",
+      "source": "GinibreProducts/Probability/LayerCornerKernel.lean",
+      "baselineSourceSha256": "766DEA7163C15FDFDD83432F8F4B91C522A9BC88D41647A4D793AFCECB2145B4"
+    },
+    {
+      "module": "GinibreProducts.Probability.LayerEndpointBridge",
+      "source": "GinibreProducts/Probability/LayerEndpointBridge.lean",
+      "baselineSourceSha256": "E9FD5F821DA7D369EEC672CC4960EE3AF7F4D31180128D23DEC97895884371E3"
+    },
+    {
+      "module": "GinibreProducts.Tails.MatchingPolynomial",
+      "source": "GinibreProducts/Tails/MatchingPolynomial.lean",
+      "baselineSourceSha256": "2BFBD231328AA7EEEED3C81076A49CFD0610B2444BE539E0032366CDB8732F95"
+    },
+    {
+      "module": "GinibreProducts.Tails.MatchingRow",
+      "source": "GinibreProducts/Tails/MatchingRow.lean",
+      "baselineSourceSha256": "DBA03B7310A16EE480A618033BADDFD2A040D9E6EE96F68BEC3DAA511BDCCDA3"
+    },
+    {
+      "module": "GinibreProducts.Tails.ReferenceTransitivity",
+      "source": "GinibreProducts/Tails/ReferenceTransitivity.lean",
+      "baselineSourceSha256": "2BF28109B25DD0D7FBBA2839D26DB3835B573F0DC1DA5942C8FE0CB49C4C1260"
+    },
+    {
+      "module": "GinibreProducts.Tails.ReleasedMatchingChain",
+      "source": "GinibreProducts/Tails/ReleasedMatchingChain.lean",
+      "baselineSourceSha256": "998ECE440D053B5388D217F237F1B6460EA6D3A0F00EE474A5C59EB8C9331D92"
+    },
+    {
+      "module": "GinibreProducts.Tails.MatchingChainTupleCount",
+      "source": "GinibreProducts/Tails/MatchingChainTupleCount.lean",
+      "baselineSourceSha256": "2C14DC0FE459590259FF5EB0CE967E5060EA26F113FB84054BB98939FD45CE06"
+    },
+    {
+      "module": "GinibreProducts.Tails.FactorialTail",
+      "source": "GinibreProducts/Tails/FactorialTail.lean",
+      "baselineSourceSha256": "5412C47786DA4DFDBC5ECCF50DB4CD6AA65047679463F4C5B35F79E267728A64"
+    },
+    {
+      "module": "GinibreProducts.Tails.MatchingCountMajorant",
+      "source": "GinibreProducts/Tails/MatchingCountMajorant.lean",
+      "baselineSourceSha256": "0B06A52E26D15CD4F46FEAFB6AC508C6B6085DB6A559D1293CA28F4B6687F2DF"
+    },
+    {
+      "module": "GinibreProducts.Probability.LayerCountBridge",
+      "source": "GinibreProducts/Probability/LayerCountBridge.lean",
+      "baselineSourceSha256": "54AC062CD24767B9125F44C11886DD502935883F977663D452B194F279E8CA58"
+    },
+    {
+      "module": "GinibreProducts.Tails.InitialMajorant",
+      "source": "GinibreProducts/Tails/InitialMajorant.lean",
+      "baselineSourceSha256": "3E7160BFFBFC8D46B3315A802B85B39C931B481FFE6A756ACA3888B0C1A52B59"
+    },
+    {
+      "module": "GinibreProducts.Tails.UniformFactorialTail",
+      "source": "GinibreProducts/Tails/UniformFactorialTail.lean",
+      "baselineSourceSha256": "951642C5955B1113967834834FE20478F05B7BC73054B587D24F5C29989BEF58"
+    },
+    {
+      "module": "GinibreProducts.Tails.ActualUniformTail",
+      "source": "GinibreProducts/Tails/ActualUniformTail.lean",
+      "baselineSourceSha256": "FF99D4D143F7F5A4F81E8611242536338A2DA628AA141C4062F2F5AE959DA0E7"
+    },
+    {
+      "module": "GinibreProducts.Tails.ConnectedUniformTail",
+      "source": "GinibreProducts/Tails/ConnectedUniformTail.lean",
+      "baselineSourceSha256": "2256EA0F6EB35B6B1850C1379498CE78F2102DC80483C6991217E44CE75A3350"
+    },
+    {
+      "module": "GinibreProducts.Main.DefectTails",
+      "source": "GinibreProducts/Main/DefectTails.lean",
+      "baselineSourceSha256": "9C8B8993B12F8D8F01C1089EFB335AEC79960FED9F038739E6BB073EA990256A"
+    },
+    {
+      "module": "GinibreProducts.Limits.ActualFixedDefect",
+      "source": "GinibreProducts/Limits/ActualFixedDefect.lean",
+      "baselineSourceSha256": "B5C41B9A159D50CD9CB6D9430A160290761557B1D146CCE90EB769E43EF590CC"
+    },
+    {
+      "module": "GinibreProducts.Main.ExactCountReduction",
+      "source": "GinibreProducts/Main/ExactCountReduction.lean",
+      "baselineSourceSha256": "AE054C502AD1A7607B5CD2402E0BC5D06FC711BD16AB310020A61E29D85F5DA5"
+    },
+    {
+      "module": "GinibreProducts.Limits.ActualClassCountSum",
+      "source": "GinibreProducts/Limits/ActualClassCountSum.lean",
+      "baselineSourceSha256": "86C91A3E07B5AB1167E2FAC5BAE5BA35EDC7552C8DB03298FC107364C62F6621"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.SuppressionSideIntervals",
+      "source": "GinibreProducts/Ribbon/SuppressionSideIntervals.lean",
+      "baselineSourceSha256": "687888FF2A0D7B5764A5AF2A9C3F28E29A7C66CE1AF7942F8863857E992FC710"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleBlockPartition",
+      "source": "GinibreProducts/Ribbon/CycleBlockPartition.lean",
+      "baselineSourceSha256": "8779270DECAD05F87BA0479FA238BAF0F1EC549999F6A09418632993176C28F9"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.OpenChainLowerOrder",
+      "source": "GinibreProducts/Ribbon/OpenChainLowerOrder.lean",
+      "baselineSourceSha256": "403F1C5C88080EDFEAEAF89AD02FC488301E2701A259386C44C3758552BEE446"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.OpenChainBlocks",
+      "source": "GinibreProducts/Ribbon/OpenChainBlocks.lean",
+      "baselineSourceSha256": "EF17801726837F0B54F7B2D473C95B931512286AE161FF6842843E9CBA9CB76C"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.FaceCircuits",
+      "source": "GinibreProducts/Ribbon/FaceCircuits.lean",
+      "baselineSourceSha256": "D4477390C14A143E6CB3AB2354BBA5794D23F0F58E8013783D8DE363FCAC5076"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceSuppressionWords",
+      "source": "GinibreProducts/Ribbon/TraceSuppressionWords.lean",
+      "baselineSourceSha256": "C3547B19C2BEDB903F8D50FA01259C5A6F4E802C52054A304A2A59DBC522AB31"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceClassSideCharts",
+      "source": "GinibreProducts/Ribbon/TraceClassSideCharts.lean",
+      "baselineSourceSha256": "21C27FA69B222A3814F3F39CB19CDC448B1D589BE4017BF174C662AFF450CC2A"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.BoundaryExpansion",
+      "source": "GinibreProducts/Ribbon/BoundaryExpansion.lean",
+      "baselineSourceSha256": "0155BCE3D7B8AF4F3397D787F005DAC2B8D862043ED740AA29F0BABFDCCD28EC"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.EdgeSubdivision",
+      "source": "GinibreProducts/Ribbon/EdgeSubdivision.lean",
+      "baselineSourceSha256": "CC4FB0CB271FB6DA3A1B06374AD2922548C40DEDF3EC934717B5A30AC7BFCCF9"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.FlagSuppressionSquare",
+      "source": "GinibreProducts/Ribbon/FlagSuppressionSquare.lean",
+      "baselineSourceSha256": "895764C02834525201AF98057AB15B667EFFD0C7D8BBD851A8EA1C018DCDE956"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CornerStripEmbedding",
+      "source": "GinibreProducts/Ribbon/CornerStripEmbedding.lean",
+      "baselineSourceSha256": "2E0F8771019858A3CB60017C6D44DD87FEF8112F7A4A67D8BA6BA7F98EE7C9FD"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.EdgeSubdivisionVertices",
+      "source": "GinibreProducts/Ribbon/EdgeSubdivisionVertices.lean",
+      "baselineSourceSha256": "36E4697644995E5BF19B7A65F07DCE3A11D26DCB3D1EE56B37DB1401A89293BE"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.EdgeSubdivisionOrder",
+      "source": "GinibreProducts/Ribbon/EdgeSubdivisionOrder.lean",
+      "baselineSourceSha256": "9A9D21921A8ADC78037DB124696CD9053169B431E16ECF4F657B3D27CBA49447"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.EdgeSubdivisionSector",
+      "source": "GinibreProducts/Ribbon/EdgeSubdivisionSector.lean",
+      "baselineSourceSha256": "DAE71762DC78DA9895AA80F6537D8CC9A1B710A0EC9E8CEC9D19DE7FA461FE7B"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.OrientedPresentation",
+      "source": "GinibreProducts/Ribbon/OrientedPresentation.lean",
+      "baselineSourceSha256": "7EB508252FA0D253FEC6EC720E73E15FA29B51604F4EB3963C5E2B32FC9E17AF"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.StartPresentation",
+      "source": "GinibreProducts/Ribbon/StartPresentation.lean",
+      "baselineSourceSha256": "A77F0B2529016988A1631C55862E319B6F0745F99915BAD5A89AAF8D0E3585B0"
+    },
+    {
+      "module": "GinibreProducts.Series.PartialContour",
+      "source": "GinibreProducts/Series/PartialContour.lean",
+      "baselineSourceSha256": "52C89571D0ED9A253789B784B28CD3622FBF035D93FBF6471580644CE46AC0AB"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.BoundaryExpansionLetters",
+      "source": "GinibreProducts/Ribbon/BoundaryExpansionLetters.lean",
+      "baselineSourceSha256": "BFCC00DBB86B53C259A437AC9DD279B7F4483B307450C8A5AE8DF344AB160CE4"
+    },
+    {
+      "module": "GinibreProducts.Series.PartialContourGluing",
+      "source": "GinibreProducts/Series/PartialContourGluing.lean",
+      "baselineSourceSha256": "9C94ABBB846A7DFD47EFFAC5FBFD03E7A9C6EF21BC2C28946E199D2423F3C494"
+    },
+    {
+      "module": "GinibreProducts.Series.ContourMarks",
+      "source": "GinibreProducts/Series/ContourMarks.lean",
+      "baselineSourceSha256": "DE2E9E8E1A5EDCAD40FB4268593AB99AC36324050E80883EB5F806CC8086AAAD"
+    },
+    {
+      "module": "GinibreProducts.Series.PartialContourMarks",
+      "source": "GinibreProducts/Series/PartialContourMarks.lean",
+      "baselineSourceSha256": "CA4D3EEAF44096F35BF8B834C69986622B42B0CCF41B724066A4C5A58A78D034"
+    },
+    {
+      "module": "GinibreProducts.Series.PartialContourCounting",
+      "source": "GinibreProducts/Series/PartialContourCounting.lean",
+      "baselineSourceSha256": "7934E7CBDCC783C1AB27DFC698037C79AEE78B9BCDCDA5786708CDA6225FAFB7"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.BoundaryCornerSeries",
+      "source": "GinibreProducts/Ribbon/BoundaryCornerSeries.lean",
+      "baselineSourceSha256": "529620FFB4D542FF89EBCDCC505FD553C1DDBBF074BCE7764C9D8C9B135B6354"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PruningFlagCarrier",
+      "source": "GinibreProducts/Ribbon/PruningFlagCarrier.lean",
+      "baselineSourceSha256": "42C4EF1FE32049DB658E806ABD7D23642028B12AC2038C085243B8692F320061"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.FlagLeafBoundary",
+      "source": "GinibreProducts/Ribbon/FlagLeafBoundary.lean",
+      "baselineSourceSha256": "2F58CAC6C1C4B536D437E3037DCBDB70D529A1571D1A289C98496F3B3D2A9ED5"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.FlagLeafFirstReturn",
+      "source": "GinibreProducts/Ribbon/FlagLeafFirstReturn.lean",
+      "baselineSourceSha256": "D6757DB2F4534C5B681DBEA8008329F640C1F5765494199EB65C059AE5CC1D16"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PruningFirstReturn",
+      "source": "GinibreProducts/Ribbon/PruningFirstReturn.lean",
+      "baselineSourceSha256": "B570C80FCD25BCCE68497D9874C1E4A52FDE8DFC546CF9B3A242F6160CEBC0D6"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CoreForest",
+      "source": "GinibreProducts/Ribbon/CoreForest.lean",
+      "baselineSourceSha256": "96A2CF3D3A1685E15B47BE422F7CCBBA3E61FBB29292D1D5FFC888F239B9DBF5"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PruningCornerComponents",
+      "source": "GinibreProducts/Ribbon/PruningCornerComponents.lean",
+      "baselineSourceSha256": "37C07101AEFF26AD8E756F9BB071816C2F6923C0C39689C9EF2F2C2BAE2086E5"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PruningCornerArrival",
+      "source": "GinibreProducts/Ribbon/PruningCornerArrival.lean",
+      "baselineSourceSha256": "5EA0E8701E01E2B5834F0095DCDED6456BE6160AB4444D2231AC9AD607F8021E"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PruningSideFibres",
+      "source": "GinibreProducts/Ribbon/PruningSideFibres.lean",
+      "baselineSourceSha256": "FAAC3F3D786DD03A5F3F8E65979AA2C00D29FFE5BC855C7F4AE4737BE9DBC719"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PruningCornerInterval",
+      "source": "GinibreProducts/Ribbon/PruningCornerInterval.lean",
+      "baselineSourceSha256": "9E3CCFD6677284BAA310BEB86A2388B6361B2E6E0D3A23534AE315F03F306620"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PruningBoundaryCoordinates",
+      "source": "GinibreProducts/Ribbon/PruningBoundaryCoordinates.lean",
+      "baselineSourceSha256": "6C288443C507F4F755CE4FB1D2301AA59F41901D2E6B1ABBE2A5A18B521F3547"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PruningBoundaryExpansion",
+      "source": "GinibreProducts/Ribbon/PruningBoundaryExpansion.lean",
+      "baselineSourceSha256": "F774D7981433C201EDD964F90986F75C9D8C88BC072C16CBA39838CB1CD56058"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.SignedRawColoring",
+      "source": "GinibreProducts/Ribbon/SignedRawColoring.lean",
+      "baselineSourceSha256": "A3C6CE19B621AE2C6CCDD7B89C02843D66AC6F94C549A3FAE4C43AB6C5588E5D"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.RibbonColoredContours",
+      "source": "GinibreProducts/Ribbon/RibbonColoredContours.lean",
+      "baselineSourceSha256": "28040FCC1944367C53BCB31368A6A95F829B3361A5B1E58F716511B36448CE54"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.EdgeSubdivisionColors",
+      "source": "GinibreProducts/Ribbon/EdgeSubdivisionColors.lean",
+      "baselineSourceSha256": "2E32F03B8480774D0F0CEBE534805B99D650B8643675AB23A39CD4C80157B2A4"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.SuppressionOmittedSquares",
+      "source": "GinibreProducts/Ribbon/SuppressionOmittedSquares.lean",
+      "baselineSourceSha256": "FEA6E856F97D015D7B3913807B21255C138BCC49459FDABBEFE9CA3BF3540079"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.EdgeSubdivisionRigidity",
+      "source": "GinibreProducts/Ribbon/EdgeSubdivisionRigidity.lean",
+      "baselineSourceSha256": "453E132B87705B55973D0DB181D7005081075229DC2EE93DE82E8A0AA3B3281E"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.SuppressionIntervalChart",
+      "source": "GinibreProducts/Ribbon/SuppressionIntervalChart.lean",
+      "baselineSourceSha256": "8FD5F2017270343947749FB15F21FD9A2BCD20F358B832D03069B07241191089"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.EdgeSubdivisionLevels",
+      "source": "GinibreProducts/Ribbon/EdgeSubdivisionLevels.lean",
+      "baselineSourceSha256": "7F91F3BC726258871CE5FCB68906C5C1B80C54885944CAAC5B8C7581980955C7"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.EdgeSubdivisionEndpointColors",
+      "source": "GinibreProducts/Ribbon/EdgeSubdivisionEndpointColors.lean",
+      "baselineSourceSha256": "E53F1A7541EFAC240FFD5012952DD75B54E697A0083F53B0322A6B703A2FD2CD"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.FlagSuppressionNaturality",
+      "source": "GinibreProducts/Ribbon/FlagSuppressionNaturality.lean",
+      "baselineSourceSha256": "7E2BB376DF79D3085C5A3F0DFBBF2F791B68271759AADA95B747769918D15BAC"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.SuppressionNaturality",
+      "source": "GinibreProducts/Ribbon/SuppressionNaturality.lean",
+      "baselineSourceSha256": "72874098D1FD0E27A2994F59262BB3F3372F6C76B4320B23745FE92CB586B441"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.SuppressionSubdivisionExtraction",
+      "source": "GinibreProducts/Ribbon/SuppressionSubdivisionExtraction.lean",
+      "baselineSourceSha256": "AD1028F1CD33B6801C926765427238D9749D1DF75D6CF1BD38C4571F2864E748"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TracePositiveWordPlan",
+      "source": "GinibreProducts/Ribbon/TracePositiveWordPlan.lean",
+      "baselineSourceSha256": "3F33043892AA6B3747B0C132307FAD34A9FD5C1D2F1E699AA8C97305D5C1FB34"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.BoundaryEnumeration",
+      "source": "GinibreProducts/Ribbon/BoundaryEnumeration.lean",
+      "baselineSourceSha256": "793A6A3EEDA1A75C5B9D07E7028851D33E93E46E08509E4B5DC7F4E09CF20F8A"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.BoundaryPhaseWord",
+      "source": "GinibreProducts/Ribbon/BoundaryPhaseWord.lean",
+      "baselineSourceSha256": "FBE3ACD52525FAC0D9A1653A63927D40B5D2A633F3038FFB3C58A6AE6101AB08"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceWordReconstruction",
+      "source": "GinibreProducts/Ribbon/TraceWordReconstruction.lean",
+      "baselineSourceSha256": "0BF11CBFCF6324CA30613722A42FBA6CAEF62A83C251187AD8D596711EFCF2B6"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.BoundaryTraceDecoder",
+      "source": "GinibreProducts/Ribbon/BoundaryTraceDecoder.lean",
+      "baselineSourceSha256": "CCB495AAE8123CE07E9C6624123E6567F4BD57AEBBEF5203FBF7954987C8D6FF"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.OwnedBoundaryMarks",
+      "source": "GinibreProducts/Ribbon/OwnedBoundaryMarks.lean",
+      "baselineSourceSha256": "0D8391B8CD71DB6C660723D4169938765231DBF0DD077904B0D181EC746CD3EB"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.BoundaryExpansionDeletion",
+      "source": "GinibreProducts/Ribbon/BoundaryExpansionDeletion.lean",
+      "baselineSourceSha256": "4847D105E2CB11A0DFFBA9D5D14B410267622DE0B419C18CD44AEEE5326AD9B1"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.LinearLeafCoordinates",
+      "source": "GinibreProducts/Ribbon/LinearLeafCoordinates.lean",
+      "baselineSourceSha256": "C675D18206C917F9B2BC46FF52D30D834605810ADFA0444FABE6968B6F46932B"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.BoundaryExpansionBlocks",
+      "source": "GinibreProducts/Ribbon/BoundaryExpansionBlocks.lean",
+      "baselineSourceSha256": "ABAC222E9FAAEF7ACA1EB6859ED75C403F150AE9D859A32037644635673A07F3"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.LeafPruningNaturality",
+      "source": "GinibreProducts/Ribbon/LeafPruningNaturality.lean",
+      "baselineSourceSha256": "1145243CD4488C6E69F3902616053CCF30CEEC0ED55AAD840FE0F57AC953FABA"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.BoundaryExpansionPruning",
+      "source": "GinibreProducts/Ribbon/BoundaryExpansionPruning.lean",
+      "baselineSourceSha256": "5B492111AA99EFFB8FFD164A571DFBECCF4C3F2DE0ED13AA9DF247F0A276FC02"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PartialSignedContours",
+      "source": "GinibreProducts/Ribbon/PartialSignedContours.lean",
+      "baselineSourceSha256": "DD42315976BE74C363B9E6134C1196FE880E8069E20B15A083A534B01553B0EB"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.LeafHistoryConnectivity",
+      "source": "GinibreProducts/Ribbon/LeafHistoryConnectivity.lean",
+      "baselineSourceSha256": "4C161A05BA60C8F913D01D9E7E4732C188D737B258A6A9C4BCA4757111602604"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.LeafHistoryDefect",
+      "source": "GinibreProducts/Ribbon/LeafHistoryDefect.lean",
+      "baselineSourceSha256": "AF3081E1F498505598832F9E2ADD8401274CB95307F142EC19F65A461B0F15D0"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.OwnedBoundaryDecoding",
+      "source": "GinibreProducts/Ribbon/OwnedBoundaryDecoding.lean",
+      "baselineSourceSha256": "6561858759600CCCFDEE197606B75B2EFAB6A95F7AAC314F1C3DB6C4F3A84702"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.SuppressedForestDecoder",
+      "source": "GinibreProducts/Ribbon/SuppressedForestDecoder.lean",
+      "baselineSourceSha256": "F1920B14184E8ACB6B66FCA3FF1D151563B19E4D947A342B7D4B392F11D90215"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.EdgeSubdivisionRecovery",
+      "source": "GinibreProducts/Ribbon/EdgeSubdivisionRecovery.lean",
+      "baselineSourceSha256": "783DDB1910814F40C7E9214C96981692441C9D3093C163230BD0C5096870ECFF"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTracePacket",
+      "source": "GinibreProducts/Ribbon/PositiveTracePacket.lean",
+      "baselineSourceSha256": "12FB133249325391C8935D67DC773A033C29E98CE2B1B96710B55D773B73B24A"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TracePositiveSubdivision",
+      "source": "GinibreProducts/Ribbon/TracePositiveSubdivision.lean",
+      "baselineSourceSha256": "7999802965E643FE792213CFC390F1C12046156EA741A0237915509B7231669C"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.SuppressionSideOwner",
+      "source": "GinibreProducts/Ribbon/SuppressionSideOwner.lean",
+      "baselineSourceSha256": "F17610FC2B87C90CE65F455BB8D2A80331A02908676866C908D120224481B1E6"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.SuppressionSideNaturality",
+      "source": "GinibreProducts/Ribbon/SuppressionSideNaturality.lean",
+      "baselineSourceSha256": "50D5FE79C17266BAFDE90E7EF18115D5987906F8561B4DE1D605E8907FA926B6"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.RibbonContourNaturality",
+      "source": "GinibreProducts/Ribbon/RibbonContourNaturality.lean",
+      "baselineSourceSha256": "57FDB9AEC22C9FE24DCF85FC1BA76E28FA36A952591CDE913808ED4DD13E0F5A"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceBoundaryPhases",
+      "source": "GinibreProducts/Ribbon/TraceBoundaryPhases.lean",
+      "baselineSourceSha256": "9EC7D6FFED9F4C71F144F040F918FFA1B5C94E9706F809F24B9EC8ED738CAF43"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.AttachedTreeFlagMap",
+      "source": "GinibreProducts/Ribbon/AttachedTreeFlagMap.lean",
+      "baselineSourceSha256": "F60404D3C638BF907DD2E742FDD570F12CFFA17A7343C7037FCDA6734194C02E"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PruningHistoryInvariants",
+      "source": "GinibreProducts/Ribbon/PruningHistoryInvariants.lean",
+      "baselineSourceSha256": "708D3984B1ECF2FF533DE05BF7E93E3A69C878FFC001C49EB06282E14AC8AA5E"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.AttachedTreeBoundary",
+      "source": "GinibreProducts/Ribbon/AttachedTreeBoundary.lean",
+      "baselineSourceSha256": "B295FED88A16DA8355694BBA3651A3C22F6B3A893B54AD62537FEDFA2F22E326"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.BoundarySubinterval",
+      "source": "GinibreProducts/Ribbon/BoundarySubinterval.lean",
+      "baselineSourceSha256": "C113AE7440C9F6F38CF4A961530A6693AF1F19A68775329353A59FC8989EF25D"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PruningCornerNoncrossing",
+      "source": "GinibreProducts/Ribbon/PruningCornerNoncrossing.lean",
+      "baselineSourceSha256": "F8FE77DBAB1C3018F634B8F24483146877640F55D016A1383B2DD546ED24F736"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PruningPartialContour",
+      "source": "GinibreProducts/Ribbon/PruningPartialContour.lean",
+      "baselineSourceSha256": "7EA8329AB38C1029C93B3C63BC8355179CFBB72328C8EE06FBD50B6C83C880E1"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceCornerPartial",
+      "source": "GinibreProducts/Ribbon/TraceCornerPartial.lean",
+      "baselineSourceSha256": "CBC61D30F7ACCF3A18C2B224D1BD4BB3BD5597449D781A3A0582848958C904D4"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceCornerPhases",
+      "source": "GinibreProducts/Ribbon/TraceCornerPhases.lean",
+      "baselineSourceSha256": "0253FCA70BE74A21206D2013EBFCEBB7EC84D26AA1D5367D7F999222F701A300"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.SignedStartNormalization",
+      "source": "GinibreProducts/Ribbon/SignedStartNormalization.lean",
+      "baselineSourceSha256": "93A3D074BEF107F3A2628E4A7A75B6448CEB447147DB39D552186C688DD8EC59"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceExpansionLetters",
+      "source": "GinibreProducts/Ribbon/TraceExpansionLetters.lean",
+      "baselineSourceSha256": "6AFDE790F685EAE7DA35B51429B89D03FBFD41CA0A73C1F83359628DE273473E"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PruningContourPairing",
+      "source": "GinibreProducts/Ribbon/PruningContourPairing.lean",
+      "baselineSourceSha256": "AC1183E446AD45ECB1CCD70D463110D5EDE8EAF0BBA5E33A753A0F958715560D"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TracePruningWordChart",
+      "source": "GinibreProducts/Ribbon/TracePruningWordChart.lean",
+      "baselineSourceSha256": "A19043F93F019CED5A1E1E405179184B956038B2C4945251CE32949EEA1976E3"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceForestExpansion",
+      "source": "GinibreProducts/Ribbon/TraceForestExpansion.lean",
+      "baselineSourceSha256": "4BF4D9EEA7B16E0BC4A9FA5AFD88A7228E113D4AE1E46EEC40CC3C45A0199029"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceBoundaryPeakPhase",
+      "source": "GinibreProducts/Ribbon/TraceBoundaryPeakPhase.lean",
+      "baselineSourceSha256": "0E3A492EABC7F3F79E095B2CB8FC766E1FD97C71702A9B7CEA999C05E0F8C881"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PruningCornerPositions",
+      "source": "GinibreProducts/Ribbon/PruningCornerPositions.lean",
+      "baselineSourceSha256": "78689F39BC542801EBCCF136418FE49BD6E56649573175ED0C68E8BAC5F49E6D"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceCornerMarks",
+      "source": "GinibreProducts/Ribbon/TraceCornerMarks.lean",
+      "baselineSourceSha256": "FEA77B2E53B27F5387E057591FB227A809CA83BCC6F9986BCB8C49077CF9B4A1"
+    },
+    {
+      "module": "GinibreProducts.Series.GradedFiniteProducts",
+      "source": "GinibreProducts/Series/GradedFiniteProducts.lean",
+      "baselineSourceSha256": "3A47EA2FDF66505ACE6718638CB35E5B2F09CAAE8AFE2185F7F9E870AFDBB4D6"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.OwnedCornerSeries",
+      "source": "GinibreProducts/Ribbon/OwnedCornerSeries.lean",
+      "baselineSourceSha256": "7DC593B80716481CA243DA42BBD2A340F5A2DA62FE23960DA4628E07F3598190"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceCornerRows",
+      "source": "GinibreProducts/Ribbon/TraceCornerRows.lean",
+      "baselineSourceSha256": "55A72D7C7632954969BD7341E93FD259447357E84286C5F75848D7EF31A4667A"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceExpansionFaces",
+      "source": "GinibreProducts/Ribbon/TraceExpansionFaces.lean",
+      "baselineSourceSha256": "60C7B6BAE7CA7D03B32A4641449268EE323672D1655C9F1B63FBB7C4017E7EAB"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TracePeakShift",
+      "source": "GinibreProducts/Ribbon/TracePeakShift.lean",
+      "baselineSourceSha256": "F58DFCB9EB76C2916F979683D11BF54032F2DFA7CBC5A3DCAFAD1DC70A69613E"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.BoundaryDecoderUniqueness",
+      "source": "GinibreProducts/Ribbon/BoundaryDecoderUniqueness.lean",
+      "baselineSourceSha256": "C40AA76DB563043A8E6F805F620E7162988A80D48E50E4D6131D2D4A7234311E"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceOwnedExpansionMarks",
+      "source": "GinibreProducts/Ribbon/TraceOwnedExpansionMarks.lean",
+      "baselineSourceSha256": "0FA50A59170C1C873C7E809EF5B4419562E874AE27E75F971EBBC66152F09DC4"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TracePositivePacketEncoding",
+      "source": "GinibreProducts/Ribbon/TracePositivePacketEncoding.lean",
+      "baselineSourceSha256": "1101AFCF0D94B9073F28522BEA49A210E26922E69998656369EB9386041649E4"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceForestRecovery",
+      "source": "GinibreProducts/Ribbon/TraceForestRecovery.lean",
+      "baselineSourceSha256": "62519D2DDEDABF00C7673EF485F29A459EEA16E34844F657AF1D2BFEA638DB88"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.LeafCoreHistory",
+      "source": "GinibreProducts/Ribbon/LeafCoreHistory.lean",
+      "baselineSourceSha256": "158B055E92798657092F30BB47FB53CFBF0CC232230A39482AF6EF82D19F12A2"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.LeafCoreUniqueness",
+      "source": "GinibreProducts/Ribbon/LeafCoreUniqueness.lean",
+      "baselineSourceSha256": "C721BB27D4BF7F783A128D8F6E0847E0329E354BBB41D02986F81C2FDEBF79D8"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PruningGapNaturality",
+      "source": "GinibreProducts/Ribbon/PruningGapNaturality.lean",
+      "baselineSourceSha256": "EB7AD94A984B701B794441C3EAB3EF6CC3D88BB47B1BE2A20168E28542474EEF"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceForestNaturality",
+      "source": "GinibreProducts/Ribbon/TraceForestNaturality.lean",
+      "baselineSourceSha256": "2ED44DF2CD864E3B72324691F5C7D14AB7E8CA1FDC39493FB86DB4CA80F68516"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceWordChartTransport",
+      "source": "GinibreProducts/Ribbon/TraceWordChartTransport.lean",
+      "baselineSourceSha256": "F68E0A702688C2008AA20E1D9CFD00541A61579FF425EC9997E4FF882A906365"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceCornerRowChart",
+      "source": "GinibreProducts/Ribbon/TraceCornerRowChart.lean",
+      "baselineSourceSha256": "501785C0C52D1E3C91383E568CC2025528C21FAF6744C63A07A7136ED7BFB1D7"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTraceMatching",
+      "source": "GinibreProducts/Ribbon/PositiveTraceMatching.lean",
+      "baselineSourceSha256": "C9656E15C090B949E92BD52FE628713E999E291387AEA54B9110D5B99E2A195C"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TracePositivePacketDecoding",
+      "source": "GinibreProducts/Ribbon/TracePositivePacketDecoding.lean",
+      "baselineSourceSha256": "E14A8F8E1994955181AEA8A515A3C533AA80A231832BB9F8BDCB115C4DB16066"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.BoundaryExpansionReturn",
+      "source": "GinibreProducts/Ribbon/BoundaryExpansionReturn.lean",
+      "baselineSourceSha256": "D9E3C5D7329BA37933135F09F63A87C5BB04BBA4DEFBD2E3F518D1B63786F08B"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.BoundaryExpansionIntervals",
+      "source": "GinibreProducts/Ribbon/BoundaryExpansionIntervals.lean",
+      "baselineSourceSha256": "0CA11B47E4FF539B8A985AE3F4FADC448B3E0FFF7567273042FDF63962499C20"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.BoundaryPruningBlocks",
+      "source": "GinibreProducts/Ribbon/BoundaryPruningBlocks.lean",
+      "baselineSourceSha256": "8064DD5D91A25C4F0E5911F702C7CED64D58425BAD2C8A4C59078CF621E62C64"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.BoundaryPruningAssignedSide",
+      "source": "GinibreProducts/Ribbon/BoundaryPruningAssignedSide.lean",
+      "baselineSourceSha256": "1B8A8048B9BED52E6FD9B6360C8E37BB810641E565FF1F6CC24F9F5C24F66156"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.LiteralTraceWordChart",
+      "source": "GinibreProducts/Ribbon/LiteralTraceWordChart.lean",
+      "baselineSourceSha256": "0FB1C957753CABB0C0DF17C41F01D02D5B49ED045BE2BEA82C6734BBB324405A"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.SuppressedForestHistory",
+      "source": "GinibreProducts/Ribbon/SuppressedForestHistory.lean",
+      "baselineSourceSha256": "3C1B054C570818031615CC05E1EEF7FDC4302160C935FB63BF840A667918D27B"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.BoundaryExpansionChartUniqueness",
+      "source": "GinibreProducts/Ribbon/BoundaryExpansionChartUniqueness.lean",
+      "baselineSourceSha256": "974FBA87BC78B7484514B8F2713B77E48B89260839DC1FCB9D8B6A6E692B984C"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTracePacketExtensionality",
+      "source": "GinibreProducts/Ribbon/PositiveTracePacketExtensionality.lean",
+      "baselineSourceSha256": "48886C05A3E346B89F97AD933787EE134459731C1C7F1DD0D518DADCC6B7ABA5"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceReductionComparison",
+      "source": "GinibreProducts/Ribbon/TraceReductionComparison.lean",
+      "baselineSourceSha256": "F586F06A1599495BDD688331964FDD39FEABB35D85D764B1253FB6B52A9F46BA"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceReducedMarks",
+      "source": "GinibreProducts/Ribbon/TraceReducedMarks.lean",
+      "baselineSourceSha256": "C793D23E4232C20D0F6FA604C2C48D777071C169D0A2F154B50FE9314845A308"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceReductionAcceptance",
+      "source": "GinibreProducts/Ribbon/TraceReductionAcceptance.lean",
+      "baselineSourceSha256": "45395C06F6A046BE2B50992D5D8F5DAA8BF3901D239D5AFFD9C421CB40C391BE"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PruningCornerNaturality",
+      "source": "GinibreProducts/Ribbon/PruningCornerNaturality.lean",
+      "baselineSourceSha256": "2DE0CA1B631959C7BC7A7B8A89E62B6F4FF1264AA8C4D259286CD275F7A6970E"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTracePacketAcceptance",
+      "source": "GinibreProducts/Ribbon/PositiveTracePacketAcceptance.lean",
+      "baselineSourceSha256": "0DFFF87031242DA2116D7139F9763E9DE4DD030DD7E93FE7D175561A96592741"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTracePlanRecovery",
+      "source": "GinibreProducts/Ribbon/PositiveTracePlanRecovery.lean",
+      "baselineSourceSha256": "0959A6BDDDEC5576B315D3CC1FEE1A45228CAB682FE2FEBFA73A29006BAA4488"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TracePositivePacketEquiv",
+      "source": "GinibreProducts/Ribbon/TracePositivePacketEquiv.lean",
+      "baselineSourceSha256": "864BEC609EA2404C9BC8CDB80410312D379B2BAB456E85DB3CF1FFBD32E01FEE"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTracePacketIndices",
+      "source": "GinibreProducts/Ribbon/PositiveTracePacketIndices.lean",
+      "baselineSourceSha256": "291CBB124AEB3B9DDD7DB0C3252535750415F54E94DECA7FE53B1FF26FFD3EE0"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.RibbonContourRowEquiv",
+      "source": "GinibreProducts/Ribbon/RibbonContourRowEquiv.lean",
+      "baselineSourceSha256": "C54D544D09E1A51D827A52BA0EFC37EC4B09DAD8334B99530CAC079FFEF29452"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.SuppressedForestGrading",
+      "source": "GinibreProducts/Ribbon/SuppressedForestGrading.lean",
+      "baselineSourceSha256": "98C7DB858E18DF6123C758D3838F9BE4030CAE822175EDA88CAD38A2893ED701"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTracePacketGraded",
+      "source": "GinibreProducts/Ribbon/PositiveTracePacketGraded.lean",
+      "baselineSourceSha256": "7E380F607596BC52ADA87119A19BA41931062B292EA658AA0CBF4CFC060F4F02"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.SuppressionCornerCoordinates",
+      "source": "GinibreProducts/Ribbon/SuppressionCornerCoordinates.lean",
+      "baselineSourceSha256": "8CD6AAADBB633878C125C6CCC3689612A7DBF463E7923D7B54C4860455EEDC97"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.EdgeSubdivisionLengthInverse",
+      "source": "GinibreProducts/Ribbon/EdgeSubdivisionLengthInverse.lean",
+      "baselineSourceSha256": "B66A6CA448CA1D0E4096ED3BF7540E53FDD1BFB582E85CAB534856405B6D039B"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.OpenChainCornerIntervals",
+      "source": "GinibreProducts/Ribbon/OpenChainCornerIntervals.lean",
+      "baselineSourceSha256": "8DADC8F92EE8767284137A9B70649D13498E8220F2C2C648ABA3C4989D727EF6"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.OpenChainCanonicalCorners",
+      "source": "GinibreProducts/Ribbon/OpenChainCanonicalCorners.lean",
+      "baselineSourceSha256": "DC3721D10862ABA855D002B180821D441B6C4239BC28B6F0DF320A7331FEFCE9"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.OpenChainCornerLists",
+      "source": "GinibreProducts/Ribbon/OpenChainCornerLists.lean",
+      "baselineSourceSha256": "62ADA6F08A5118118458F7C47F8088FBEC8B1F95AFA71E0CD8F5907B2A13D5FF"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTracePlanCornerCoordinates",
+      "source": "GinibreProducts/Ribbon/PositiveTracePlanCornerCoordinates.lean",
+      "baselineSourceSha256": "7AAE2A3DF87198DB6B8EF1A940D8CC6D0CA2B136036FDF80CBA69FD69814C69A"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTracePlanCorners",
+      "source": "GinibreProducts/Ribbon/PositiveTracePlanCorners.lean",
+      "baselineSourceSha256": "246829203084360BC02BBD8F3ADDFA0B7C464A0FC67BA49CF68BA9FB155E9B9D"
+    },
+    {
+      "module": "GinibreProducts.Series.GradedFiniteBigrades",
+      "source": "GinibreProducts/Series/GradedFiniteBigrades.lean",
+      "baselineSourceSha256": "5677CB6B042B8C08727C6DE4B2EDA7E42980FE5A43368D40357366D8BE885AAB"
+    },
+    {
+      "module": "GinibreProducts.Series.CycleVanishing",
+      "source": "GinibreProducts/Series/CycleVanishing.lean",
+      "baselineSourceSha256": "8A0F0F7357E4C43D2FE3A40AC2C5A8C0C582509DC718F1AD9EBADDC436BB1CAB"
+    },
+    {
+      "module": "GinibreProducts.Series.MatrixGeometric",
+      "source": "GinibreProducts/Series/MatrixGeometric.lean",
+      "baselineSourceSha256": "F48F407AD3FE32706FD8E1821BA7D41F892FC9071E2D96B23AC4B10299001FED"
+    },
+    {
+      "module": "GinibreProducts.Decorations.LiteralOpenChainCoding",
+      "source": "GinibreProducts/Decorations/LiteralOpenChainCoding.lean",
+      "baselineSourceSha256": "13E1EB525C0513DAA874118FA160DDAD8B2ACBFD74B0B4D7383BB38CAB8BB5D9"
+    },
+    {
+      "module": "GinibreProducts.Decorations.LiteralMiddleChainSeries",
+      "source": "GinibreProducts/Decorations/LiteralMiddleChainSeries.lean",
+      "baselineSourceSha256": "5C157CF7B41E8DB61C0E36F80AFC80822DFCEB5F6B89255BC51AFA750222D7B5"
+    },
+    {
+      "module": "GinibreProducts.Decorations.LiteralOpenChainCounting",
+      "source": "GinibreProducts/Decorations/LiteralOpenChainCounting.lean",
+      "baselineSourceSha256": "51C20A67C01CC96AE107103294DCBF34F3ED5FF808DA8914EBB36B8C826EC07D"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTracePlanRows",
+      "source": "GinibreProducts/Ribbon/PositiveTracePlanRows.lean",
+      "baselineSourceSha256": "30C701A7DE75926BFFF9763CD1C58A879C87594DA9E2CB520BE63827719D5424"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTracePlanCoding",
+      "source": "GinibreProducts/Ribbon/PositiveTracePlanCoding.lean",
+      "baselineSourceSha256": "AFBE66FFC91EF4E731D1222EBEC5ADCB6E093DE77A5B7A0B48D343A63DAB858C"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTracePlanDefaults",
+      "source": "GinibreProducts/Ribbon/PositiveTracePlanDefaults.lean",
+      "baselineSourceSha256": "A11AAB1D720CF6D6AA70273A49F9AD488B8C123346893373BE9D5937A2A524F9"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTraceEndpointCorners",
+      "source": "GinibreProducts/Ribbon/PositiveTraceEndpointCorners.lean",
+      "baselineSourceSha256": "42B71C0A0189BF3F3DD6A627AB4A93700C360E55FA7B0F3A6B00D00E60C30006"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTraceCodedCorners",
+      "source": "GinibreProducts/Ribbon/PositiveTraceCodedCorners.lean",
+      "baselineSourceSha256": "5B10F6E4711AEC05DF15F6E4B2FE8B3F078E9D6C02FDCE0340AFCEBBF6935D12"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTraceCodedEdgeForests",
+      "source": "GinibreProducts/Ribbon/PositiveTraceCodedEdgeForests.lean",
+      "baselineSourceSha256": "14A9DCDFE39FF70FA8163D1B5B113AB23B8B6D6D11254C18682277EE727728E8"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTraceFiniteReindex",
+      "source": "GinibreProducts/Ribbon/PositiveTraceFiniteReindex.lean",
+      "baselineSourceSha256": "309AF3409B3810EB0B03739ED438C44BD057021EFB5E1CBE3E11A3BDCAE95403"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTraceCodedPacketForests",
+      "source": "GinibreProducts/Ribbon/PositiveTraceCodedPacketForests.lean",
+      "baselineSourceSha256": "3101C922303956AF6968E7B60E9E959F2BD93EB432A7537BE2165390B9ED9031"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTracePacketCounting",
+      "source": "GinibreProducts/Ribbon/PositiveTracePacketCounting.lean",
+      "baselineSourceSha256": "EB82E0C9233EEB33914F88F85E9BF49EDE403761E157326677270212D0FC0468"
+    },
+    {
+      "module": "GinibreProducts.Main.ActualPositiveCounts",
+      "source": "GinibreProducts/Main/ActualPositiveCounts.lean",
+      "baselineSourceSha256": "5C52F2B622D6264DF4AA872EC6FD7E91A201DE6CE4753AA5F2E05301F156E28C"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleWalk",
+      "source": "GinibreProducts/Ribbon/CycleWalk.lean",
+      "baselineSourceSha256": "456A832DD1A30277DDC937B2EC1A3A775E2C0B1546895CD9B2F7C0ECF6398BD0"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleFlagModel",
+      "source": "GinibreProducts/Ribbon/CycleFlagModel.lean",
+      "baselineSourceSha256": "82A007672930004D9D292985BB4243D3A8758122B37483B0427C54FEAD58E1EE"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleCuts",
+      "source": "GinibreProducts/Ribbon/CycleCuts.lean",
+      "baselineSourceSha256": "7D573AA4D1AF2492B7C6BC72BE1308CB41E3E5F052C4081F320CCCFC47E5B678"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleColorBlocks",
+      "source": "GinibreProducts/Ribbon/CycleColorBlocks.lean",
+      "baselineSourceSha256": "492B540CD29BFD20CE915D10DDE99F57C0226A25866656FEB9A7574541FEAB9C"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleBlockLowerOrder",
+      "source": "GinibreProducts/Ribbon/CycleBlockLowerOrder.lean",
+      "baselineSourceSha256": "D990199E888E62F0ED59DA438A6F6AC833709353D9E2C33640F558436F5DAA1F"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleBlockWords",
+      "source": "GinibreProducts/Ribbon/CycleBlockWords.lean",
+      "baselineSourceSha256": "90036057267453EAA5EAE0ABA214266FC2F1AC448675989CBE0B3C26432DAF53"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleRibbonColors",
+      "source": "GinibreProducts/Ribbon/CycleRibbonColors.lean",
+      "baselineSourceSha256": "3B2366179565C2604BDA859E80CE622C656EEB1FD49B728D96224E7681FCDFA9"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleNormalForm",
+      "source": "GinibreProducts/Ribbon/CycleNormalForm.lean",
+      "baselineSourceSha256": "C14AED260E0910CDD7AD377D02AB74EECE3ED1314E5053F0A6EE144EE613DF30"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleReduction",
+      "source": "GinibreProducts/Ribbon/CycleReduction.lean",
+      "baselineSourceSha256": "D38C626991D0670B59CF7E8C8374D95FABEF2441F593B29B79E7113AD6C3DB62"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceCycleBlocks",
+      "source": "GinibreProducts/Ribbon/TraceCycleBlocks.lean",
+      "baselineSourceSha256": "F363D7CADFEB817F050419E301126137CAA1E8AC153B2C68E5DCCE8B7995036D"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleFaceOrientation",
+      "source": "GinibreProducts/Ribbon/CycleFaceOrientation.lean",
+      "baselineSourceSha256": "D3B127CE37F1B1FE097470750C7788AC37B3645DEC25AEBD2F8B2A8FC87DF62B"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleOrientationCoordinates",
+      "source": "GinibreProducts/Ribbon/CycleOrientationCoordinates.lean",
+      "baselineSourceSha256": "5B74BE8FC00678E41D21F454CFA4BD6644242790A38B94005E5BCB89F911B980"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleClosure",
+      "source": "GinibreProducts/Ribbon/CycleClosure.lean",
+      "baselineSourceSha256": "A1B791B5D99612C0E37457C4D87E5B12BAE17649419AD826B50C22B15816D2B2"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleColoredContours",
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "baselineSourceSha256": "91D9EEE544EC2ECD7B81751796A8ADE163328A72305B439EFEE7EF497C1C99D1"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceCycleNormalization",
+      "source": "GinibreProducts/Ribbon/TraceCycleNormalization.lean",
+      "baselineSourceSha256": "7D93F98C41AAB6B0073B7EB8A9A66BE077B22F65E661F02986EA7D6E5D995EA1"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceFaceReflection",
+      "source": "GinibreProducts/Ribbon/TraceFaceReflection.lean",
+      "baselineSourceSha256": "3933863DA62334233DD91CF1F7BE228316DFD9177D3FE79DE86FD42E161605F0"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PruningCrossFaces",
+      "source": "GinibreProducts/Ribbon/PruningCrossFaces.lean",
+      "baselineSourceSha256": "2C5EB480B5A0B01D16B1D0E8EF9AB4DAB72E3E7A7FB6BC4DDA58A103EAC02487"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CyclePruning",
+      "source": "GinibreProducts/Ribbon/CyclePruning.lean",
+      "baselineSourceSha256": "D19D4949B1533DFE6C7A6589357AAE49444A6391AF1CF8AFAE5F353726F832E5"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceCycleReflection",
+      "source": "GinibreProducts/Ribbon/TraceCycleReflection.lean",
+      "baselineSourceSha256": "CAAADDD570F835705E5A36B2A5CD4666BA560DF4725A28DD0897170A5D5BC96D"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceZeroCore",
+      "source": "GinibreProducts/Ribbon/TraceZeroCore.lean",
+      "baselineSourceSha256": "5CB52521B5EA182EE557D78039B0D63B66C062050A4E1A93EBE60CF06B6C2970"
+    },
+    {
+      "module": "GinibreProducts.Series.CycleCutCounting",
+      "source": "GinibreProducts/Series/CycleCutCounting.lean",
+      "baselineSourceSha256": "7A4A16B5EC233DE314614A309A6A29D4192DB8D179B85A578051EDC3C12ECF79"
+    },
+    {
+      "module": "GinibreProducts.Series.CycleCutFibreSums",
+      "source": "GinibreProducts/Series/CycleCutFibreSums.lean",
+      "baselineSourceSha256": "5CBE9827E0E1B62B75077938C65919B8A13D0D67A31FF864066883E7D773B0E0"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceCycleFiniteCuts",
+      "source": "GinibreProducts/Ribbon/TraceCycleFiniteCuts.lean",
+      "baselineSourceSha256": "BD480C35D3BF6DDCC1B7038F48733AD24C5C7B142497B0F05398254B3634FAA9"
+    },
+    {
+      "module": "GinibreProducts.Series.CycleDiagonalDet",
+      "source": "GinibreProducts/Series/CycleDiagonalDet.lean",
+      "baselineSourceSha256": "FE3537AC9846ACBD0CF0AED6DE99DAF708D7DD081A233F3D8F946AA21A0C1C70"
+    },
+    {
+      "module": "GinibreProducts.Series.LagrangeFuss",
+      "source": "GinibreProducts/Series/LagrangeFuss.lean",
+      "baselineSourceSha256": "F05E5C97C6F4CBC2AD018C956D29EAA6F909552C45EC51AA8EA15DB373890F15"
+    },
+    {
+      "module": "GinibreProducts.Series.LogAlgebraGeneral",
+      "source": "GinibreProducts/Series/LogAlgebraGeneral.lean",
+      "baselineSourceSha256": "AABED28C4C1497335FB3975B595164E458B2D045965768D0407C838E761AB279"
+    },
+    {
+      "module": "GinibreProducts.Series.LogAlgebra",
+      "source": "GinibreProducts/Series/LogAlgebra.lean",
+      "baselineSourceSha256": "DC50C5D48929374A626073958E5FAA780275217109E00EF8187C19DEAA5FB44D"
+    },
+    {
+      "module": "GinibreProducts.Exceptional.CycleGeneratingFunction",
+      "source": "GinibreProducts/Exceptional/CycleGeneratingFunction.lean",
+      "baselineSourceSha256": "BF9F0A050DB96A54E8E4BC8FAF56BFE622323727B7C30C49E9772FDB25FC1972"
+    },
+    {
+      "module": "GinibreProducts.Series.CycleOneFaceBridge",
+      "source": "GinibreProducts/Series/CycleOneFaceBridge.lean",
+      "baselineSourceSha256": "D7328730E8F992E91F869C537502EEBDD32AA3807C185B18ADD186BC253F9AD1"
+    },
+    {
+      "module": "GinibreProducts.Series.FussNegativePower",
+      "source": "GinibreProducts/Series/FussNegativePower.lean",
+      "baselineSourceSha256": "4CECE664FCCC2D4FA624622189D6A3BA199EF059AF55783E4849B64D8D8E0008"
+    },
+    {
+      "module": "GinibreProducts.Series.CycleMixedCoefficient",
+      "source": "GinibreProducts/Series/CycleMixedCoefficient.lean",
+      "baselineSourceSha256": "9CDD6351E0A5063A3A494165FDEB416ED1C4097BF4CFF836FCBDE3D9F3F0C64F"
+    },
+    {
+      "module": "GinibreProducts.Series.CyclicDerivative",
+      "source": "GinibreProducts/Series/CyclicDerivative.lean",
+      "baselineSourceSha256": "1ED73E4CED030F147F9AE4B5198F7FA9EABFBB41A2227331E828D2AD5921F2F5"
+    },
+    {
+      "module": "GinibreProducts.Series.DetDerivative",
+      "source": "GinibreProducts/Series/DetDerivative.lean",
+      "baselineSourceSha256": "F9A65C290AD3D9D56309E155789E22560AD73A30E63AE81857AD90E35D03B245"
+    },
+    {
+      "module": "GinibreProducts.Series.GenericCycleLog",
+      "source": "GinibreProducts/Series/GenericCycleLog.lean",
+      "baselineSourceSha256": "77CD12D27997174490A4A61E431A673E1988F927BF9588725D5E5D30842EE255"
+    },
+    {
+      "module": "GinibreProducts.Series.MatrixTraceLog",
+      "source": "GinibreProducts/Series/MatrixTraceLog.lean",
+      "baselineSourceSha256": "608F1ABFD0C9B9EA95CFB3F6C29C66F271459EF52AB06DAA62B13FF776FCAE09"
+    },
+    {
+      "module": "GinibreProducts.Series.CycleEndToEnd",
+      "source": "GinibreProducts/Series/CycleEndToEnd.lean",
+      "baselineSourceSha256": "1D01F7BA27DF7CE6E2328416785B9B5F2DC6251F52571B92276C2704043DB2E3"
+    },
+    {
+      "module": "GinibreProducts.Exceptional.ActualCycleCountReduction",
+      "source": "GinibreProducts/Exceptional/ActualCycleCountReduction.lean",
+      "baselineSourceSha256": "D04DB5C2FFDECC237D9F2F9D57D5C665345673DC7584E2CA39E315EFCD43827E"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleTraceDecoding",
+      "source": "GinibreProducts/Ribbon/CycleTraceDecoding.lean",
+      "baselineSourceSha256": "63E60222E22199A670ECCBA0E3D42CC1A83EB9A2192A5DA9BB4B2E74E19914DE"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleRootedPackets",
+      "source": "GinibreProducts/Ribbon/CycleRootedPackets.lean",
+      "baselineSourceSha256": "4A14D108A22FBC06B6DB92F4CA641331586B61D88B11944A2C602504A166CBCD"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CyclePacketRecovery",
+      "source": "GinibreProducts/Ribbon/CyclePacketRecovery.lean",
+      "baselineSourceSha256": "40FDB5E8C6160FA92FE120C765E6DA93DA828065931ABA410291B903577FD9AA"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CyclePacketComparison",
+      "source": "GinibreProducts/Ribbon/CyclePacketComparison.lean",
+      "baselineSourceSha256": "7C260C6F3B62649BC9AA97499867B2324ECB0171FB9045B0E4004A153CCF22D6"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CyclePacketLevels",
+      "source": "GinibreProducts/Ribbon/CyclePacketLevels.lean",
+      "baselineSourceSha256": "4F309D19CD518EDE1048BF9935023AB73A62D9428E4018148E2E07156E9C702F"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CyclePacketWordRigidity",
+      "source": "GinibreProducts/Ribbon/CyclePacketWordRigidity.lean",
+      "baselineSourceSha256": "294F9B58AEA44621DE164EB15BB9F5FD4A091F3C729C618EB11E107B8A924635"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CyclePacketRoot",
+      "source": "GinibreProducts/Ribbon/CyclePacketRoot.lean",
+      "baselineSourceSha256": "4DDCFCBB3F5130E9CCB7F2DD18D4DE385DAD0810CB1081A2E12C67F346018667"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CyclePacketExtensionality",
+      "source": "GinibreProducts/Ribbon/CyclePacketExtensionality.lean",
+      "baselineSourceSha256": "4A75A13336F21FF32B20C579B1A8042A363F7B64D9BC0005DE9A516D5B7858EA"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceCycleRows",
+      "source": "GinibreProducts/Ribbon/TraceCycleRows.lean",
+      "baselineSourceSha256": "5163C3C3A66F4D095677C84BD5F57BF53D46F86A263A89885CB0EED5324BD4FC"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceCycleForward",
+      "source": "GinibreProducts/Ribbon/TraceCycleForward.lean",
+      "baselineSourceSha256": "92D0C670829026963EEE2F6DF69BC62CA7B03DD5AB0CF9E73C268A43587E3689"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleCutPacketEquiv",
+      "source": "GinibreProducts/Ribbon/CycleCutPacketEquiv.lean",
+      "baselineSourceSha256": "EB50676ECBA895B2F139FF96F50C43401B7190E752CDC87B946D68B25D60CDD4"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CyclePacketFaces",
+      "source": "GinibreProducts/Ribbon/CyclePacketFaces.lean",
+      "baselineSourceSha256": "6EDF0DFA5C8C00F7F0079E6252CC873EBCA2375A0354520AA1079BDFF636B528"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CyclePacketRows",
+      "source": "GinibreProducts/Ribbon/CyclePacketRows.lean",
+      "baselineSourceSha256": "0F1617DEA399F79B1B590BEC64C78176F5006FADBD7A3BA01BC0875DDE327263"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleBlockContourData",
+      "source": "GinibreProducts/Ribbon/CycleBlockContourData.lean",
+      "baselineSourceSha256": "53EBC338B72A5E16AD352E95FD83F9F788AE7591A06704B323DFC3D298F28024"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleRootedBlockWords",
+      "source": "GinibreProducts/Ribbon/CycleRootedBlockWords.lean",
+      "baselineSourceSha256": "56D57DF01449DF797795100DFFA03E8EDBA3ECCE8C0AC497199204C7D0CC8D2C"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleRootedBlockCorners",
+      "source": "GinibreProducts/Ribbon/CycleRootedBlockCorners.lean",
+      "baselineSourceSha256": "428E3D01F934088597C9F27C21B2B13C1420ACB3F28764E7F7156900DF49543F"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.OwnedCornerReindex",
+      "source": "GinibreProducts/Ribbon/OwnedCornerReindex.lean",
+      "baselineSourceSha256": "C1156A01328FCCECC893D0DF268FF33604F00420A121476C9A16288DE8A97CA5"
+    },
+    {
+      "module": "GinibreProducts.Series.CycleWords",
+      "source": "GinibreProducts/Series/CycleWords.lean",
+      "baselineSourceSha256": "46C4D48DC444AD2B244823F8E209FB0C94EE7C0CD73F61916A7D1BBEF740BA50"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleBlockContourWeights",
+      "source": "GinibreProducts/Ribbon/CycleBlockContourWeights.lean",
+      "baselineSourceSha256": "344399D445AE97080D523A76EB07416CF07CA14DE980B6A8C3F9415FB881D5DC"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleBlockContourCounting",
+      "source": "GinibreProducts/Ribbon/CycleBlockContourCounting.lean",
+      "baselineSourceSha256": "1B51B354B4EF37FC712D31F4BDE5D0C54D251C9D069AC3808F68527EF7DC80DD"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleRootedBlockMarks",
+      "source": "GinibreProducts/Ribbon/CycleRootedBlockMarks.lean",
+      "baselineSourceSha256": "217537D2A7200B8725B35CCE1FC0C383628A988A4DB021DB79398C9058FF73B4"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleOwnedBlockRows",
+      "source": "GinibreProducts/Ribbon/CycleOwnedBlockRows.lean",
+      "baselineSourceSha256": "0B4EA46FB168366DFB8EE55B800C57346AB992999D5FB85FF5C730ACC648DE18"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleRootedPacketCounting",
+      "source": "GinibreProducts/Ribbon/CycleRootedPacketCounting.lean",
+      "baselineSourceSha256": "2CE9A6ED45602E61C4BE3BA343E824FC8C4E59CC759F347B6FA74F9F624E3D73"
+    },
+    {
+      "module": "GinibreProducts.Exceptional.ActualCycleCounts",
+      "source": "GinibreProducts/Exceptional/ActualCycleCounts.lean",
+      "baselineSourceSha256": "776155A3DCB94D76E6214D0A62C8305A6CCC9CD97C6B55B6D7450B48A3D4AAC8"
+    },
+    {
+      "module": "GinibreProducts.Main.Theorem",
+      "source": "GinibreProducts/Main/Theorem.lean",
+      "baselineSourceSha256": "710433484D6C9C2F5F453133F8FA735497DFD0DE343A139DB92AE6B88B405D77"
+    },
+    {
+      "module": "GinibreProducts",
+      "source": "GinibreProducts.lean",
+      "baselineSourceSha256": "37720F602A78CECDFB9EA3C4D03A7313F634B7854F293EF48199C0B8BA93F3E1"
+    },
+    {
+      "module": "Audit.MainCompletion",
+      "source": "Audit/MainCompletion.lean",
+      "baselineSourceSha256": "E08924E48AB8E8FB7B6E8739C606A5F65F989F1A34111A6A49F2B3F8E1DED54A"
+    },
+    {
+      "module": "Audit",
+      "source": "Audit.lean",
+      "baselineSourceSha256": "A35EB3E2EE0BA3B8DCE3F7FF00DB11743AED7D321AEF59359A63019E3741D8DA"
+    }
+  ],
+  "retiredModules": [
+    {
+      "module": "Audit.Axioms",
+      "source": "Audit/Axioms.lean",
+      "baselineSourceSha256": "AE06928A0FC0B5049985EACD4487E297EFDBF4954DCC0515188500BCA0E3AB87",
+      "archiveRelativePath": "development/retired-before-cleanup/Audit/Axioms.lean"
+    },
+    {
+      "module": "Audit.Imports",
+      "source": "Audit/Imports.lean",
+      "baselineSourceSha256": "7A8A217392B08C82AA9586CCEF075492562D2D7FDC9FF364B532DA4642392211",
+      "archiveRelativePath": "development/retired-before-cleanup/Audit/Imports.lean"
+    },
+    {
+      "module": "GinibreProducts.Main.OneFactor",
+      "source": "GinibreProducts/Main/OneFactor.lean",
+      "baselineSourceSha256": "6DB05A14F33A3238B81FDB68E43D02AB74E443C12B6EF40133383EE39B766739",
+      "archiveRelativePath": "development/retired-before-cleanup/GinibreProducts/Main/OneFactor.lean"
+    },
+    {
+      "module": "GinibreProducts.Model.Wishart",
+      "source": "GinibreProducts/Model/Wishart.lean",
+      "baselineSourceSha256": "AEFCA0CA32D10E2DCAACD494D4ADAD74570223970503C2204CD255D236DA0E5F",
+      "archiveRelativePath": "development/retired-before-cleanup/GinibreProducts/Model/Wishart.lean"
+    },
+    {
+      "module": "GinibreProducts.Pairings.WickEquiv",
+      "source": "GinibreProducts/Pairings/WickEquiv.lean",
+      "baselineSourceSha256": "4E2C94CB63ADFEBFE17191797ECB28A664E92B9DDC102E45A631C4122F81DF6C",
+      "archiveRelativePath": "development/retired-before-cleanup/GinibreProducts/Pairings/WickEquiv.lean"
+    },
+    {
+      "module": "GinibreProducts.Probability.CoordinateConstraints",
+      "source": "GinibreProducts/Probability/CoordinateConstraints.lean",
+      "baselineSourceSha256": "6E8D24932208E8707E483B9476B8B1536617E0CB11910A8CE2BE94C3A2F7D7AD",
+      "archiveRelativePath": "development/retired-before-cleanup/GinibreProducts/Probability/CoordinateConstraints.lean"
+    },
+    {
+      "module": "GinibreProducts.Probability.Integrability",
+      "source": "GinibreProducts/Probability/Integrability.lean",
+      "baselineSourceSha256": "AC4DC60E3ECAA66822698824A27CCDFE94DC56493B17ECDD031C8ED5F010FB5B",
+      "archiveRelativePath": "development/retired-before-cleanup/GinibreProducts/Probability/Integrability.lean"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.FlagExamples",
+      "source": "GinibreProducts/Ribbon/FlagExamples.lean",
+      "baselineSourceSha256": "F8FDBE51D20F7B7CB5340557E037EC7FE8528F951CA76E50E326937C2D036DA5",
+      "archiveRelativePath": "development/retired-before-cleanup/GinibreProducts/Ribbon/FlagExamples.lean"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.Reconstruction",
+      "source": "GinibreProducts/Ribbon/Reconstruction.lean",
+      "baselineSourceSha256": "B0D323AB7DF5C86C78A58A9EDF7A95FDB551CB013ACA83048B2AF367707B6B90",
+      "archiveRelativePath": "development/retired-before-cleanup/GinibreProducts/Ribbon/Reconstruction.lean"
+    },
+    {
+      "module": "GinibreProducts.Tests.Matchings",
+      "source": "GinibreProducts/Tests/Matchings.lean",
+      "baselineSourceSha256": "89BEEA1E3F2C5B3DC92FF6E1A298A829D92A98AF8F92255B22330EC8569AB0F5",
+      "archiveRelativePath": "development/retired-before-cleanup/GinibreProducts/Tests/Matchings.lean"
+    },
+    {
+      "module": "GinibreProducts.Tests.WickMatchings",
+      "source": "GinibreProducts/Tests/WickMatchings.lean",
+      "baselineSourceSha256": "243AE189B25F950F8EEC99C7BB68D570C085BECB576BD722DC846EE9FC142942",
+      "archiveRelativePath": "development/retired-before-cleanup/GinibreProducts/Tests/WickMatchings.lean"
+    },
+    {
+      "module": "GinibreProducts.Tests.WishartMoment",
+      "source": "GinibreProducts/Tests/WishartMoment.lean",
+      "baselineSourceSha256": "7829201EEA261D3CDE1110E8466FCDEE415471E4853ADF4DF59184A4B51EAD44",
+      "archiveRelativePath": "development/retired-before-cleanup/GinibreProducts/Tests/WishartMoment.lean"
+    }
+  ],
+  "installer": "verification/InstallCleanProject.ps1",
+  "receiptLocation": "development/cleanup-install-receipts/<UTC>.json",
+  "oldDesktopEvidenceArchive": "development/retired-before-cleanup/pre-install-evidence/<UTC>/verification/",
+  "sourceHashPolicy": "Runtime accepted checkpoint hashes must match all actual sources, objects, dependencies and frozen build inputs; source and support snapshots must remain unchanged across copying.",
+  "preparationValidation": {
+    "installerParsedWithoutExecuting": true,
+    "parserErrors": 0,
+    "bannedExternalOrDestructiveCommands": [],
+    "baselineDesktopCertificateHashMatches": true,
+    "explicitAllowlistModulesUnique": true,
+    "missingApprovedInputsPendingOwners": [],
+    "currentRuntimeFingerprintAlgorithmComparedToStageCheckpoint": true,
+    "stageFinalProofGateStillRequired": true,
+    "productionModifiedDuringPreparation": false,
+    "leanInvocationsDuringPreparation": 0
+  }
+}

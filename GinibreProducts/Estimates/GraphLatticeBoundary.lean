@@ -135,7 +135,7 @@ theorem marked_restricted_singleFace_singular_bound (d : ℕ) (hd : 0 < d) :
       apply Finset.sum_le_sum
       intro q hq
       have h := mul_le_mul_of_nonneg_right (hTerm q hq) (singularSideWeight_pos q).le
-      convert h using 1 <;> ring
+      convert h using 1 ; ring
     _ = (2 * C * ((n : ℝ) + 1) ^ ((d : ℝ) / 4)) *
         (∑ q ∈ Finset.range (min b n + 1), singularSideWeight q) := by
       rw [Finset.mul_sum]
@@ -178,6 +178,7 @@ private def graphBoundaryTerm (d n : Face → ℕ) (S : SideIncidence (Edge := E
     (m : LiteralSideCounts d n) : ℝ :=
   (∏ f, (m.val ⟨f, none⟩ : ℝ)) *
     ∏ e, graphEdgeWeight (m.val (S.sides (e, false)) + m.val (S.sides (e, true)))
+omit [DecidableEq Face] [DecidableEq Edge] in
 
 private theorem graphBoundaryTerm_nonneg (d n : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) (m : LiteralSideCounts d n) :
@@ -185,6 +186,8 @@ private theorem graphBoundaryTerm_nonneg (d n : Face → ℕ)
   apply mul_nonneg
   · exact Finset.prod_nonneg (fun f _ => Nat.cast_nonneg _)
   · exact Finset.prod_nonneg (fun e _ => Real.rpow_nonneg (by positivity) _)
+
+omit [DecidableEq Face] in
 
 private theorem graphBoundaryTerm_le_separated (d n : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) (m : LiteralSideCounts d n) :

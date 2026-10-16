@@ -56,6 +56,7 @@ theorem sum_literalSideCounts_prod (d n : Face → ℕ)
   exact sum_admissibleFaceCounts_prod d n
     (fun f m => ∏ i, w ⟨f, i⟩ (singleFaceSideCount m i))
 
+omit [Fintype Face] [DecidableEq Face] in
 /-- Each marked count is at most the exact total of its own face. -/
 theorem literal_marked_count_le (d n : Face → ℕ)
     (m : LiteralSideCounts d n) (f : Face) : m.val ⟨f, none⟩ ≤ n f := by
@@ -74,6 +75,7 @@ def mixedGraphEdgeWeight {d : Face → ℕ} (S : SideIncidence (Edge := Edge) d)
 def mixedGraphSideWeight {d : Face → ℕ} (S : SideIncidence (Edge := Edge) d)
     (J : Finset Edge) (σ : FaceSide d) : ℕ → ℝ :=
   if (S.sides.symm σ).1 ∈ J then sideWeight else singularSideWeight
+omit [Fintype Face] [DecidableEq Face] [Fintype Edge] in
 
 theorem mixedGraphEdgeWeight_nonneg {d : Face → ℕ}
     (S : SideIncidence (Edge := Edge) d) (J : Finset Edge)
@@ -82,6 +84,7 @@ theorem mixedGraphEdgeWeight_nonneg {d : Face → ℕ}
   split
   · exact mul_nonneg (sideWeight_nonneg _) (sideWeight_nonneg _)
   · exact sideWeight_nonneg _
+omit [Fintype Face] [DecidableEq Face] [Fintype Edge] in
 
 theorem mixedGraphSideWeight_nonneg {d : Face → ℕ}
     (S : SideIncidence (Edge := Edge) d) (J : Finset Edge)
@@ -91,6 +94,7 @@ theorem mixedGraphSideWeight_nonneg {d : Face → ℕ}
   · exact sideWeight_nonneg _
   · exact (singularSideWeight_pos _).le
 
+omit [DecidableEq Face] in
 /-- The edge splitting is a bound on the two original side occurrences. -/
 theorem prod_mixedGraphEdgeWeight_le {d : Face → ℕ}
     (S : SideIncidence (Edge := Edge) d) (J : Finset Edge)

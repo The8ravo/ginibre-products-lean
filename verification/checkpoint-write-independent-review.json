@@ -1,0 +1,90 @@
+{
+  "kind": "independent-read-only-atomic-checkpoint-write-review",
+  "checkedUtc": "2026-10-16T03:50:45.819396+00:00",
+  "reviewer": "/root/trace_wick_max",
+  "outcome": "No discrepancy found.",
+  "scope": {
+    "compilerInvoked": false,
+    "migrationOrSchedulerExecutedOrImported": false,
+    "liveProgressCheckpointRead": false,
+    "sourcesToolInputsAndCheckpointsEdited": false,
+    "onlyReviewArtifactsWritten": true,
+    "freshKernelCertification": false
+  },
+  "checks": {
+    "exactAllowedDiff:CheckProject.ps1": true,
+    "exactAllowedDiff:CheckLean.ps1": true,
+    "exactAllowedDiff:lean-toolchain": true,
+    "exactAllowedDiff:lakefile.toml": true,
+    "exactAllowedDiff:lake-manifest.json": true,
+    "exactAllowedDiff:verification/VerifyAxiomAudit.ps1": true,
+    "exactAllowedDiff:verification/CheckMainClosure.ps1": true,
+    "memoryGuardUnchanged": true,
+    "processCapUnchanged": true,
+    "exactAllowedDiff:verification/BuildLean.py": true,
+    "onlyBuildLeanChanged": true,
+    "toolHashClaimsMatch": true,
+    "snapshotMatches": true,
+    "immutableOriginalCheckpointMatches": true,
+    "shellHashMatches": true,
+    "fingerprintTransitionMatches": true,
+    "strictOriginalPolicy": true,
+    "recordCountsAndNamesValid": true,
+    "originalDependencyDigestsAndClosureValid": true,
+    "selectionMatchesExactly": true,
+    "allRetainedSourcesObjectsAndDependencyClosureValid": true,
+    "noFinalCertificateMigration": true,
+    "retryEvidenceMatches": true
+  },
+  "failedChecks": [],
+  "retrySemantics": {
+    "atomicOsReplaceStillUsed": true,
+    "maximumReplaceAttempts": 50,
+    "maximumSleeps": 49,
+    "retrySleepSeconds": 0.1,
+    "maximumConfiguredSleepSeconds": 4.9,
+    "onlyPermissionErrorCaught": true,
+    "lastPermissionErrorReraised": true,
+    "otherExceptionsPropagate": true,
+    "noTargetDeletionOrNonatomicCopyFallback": true
+  },
+  "counts": {
+    "closureModules": 531,
+    "originalAccepted": 411,
+    "retained": 411,
+    "excluded": 0,
+    "retainedReadFailures": []
+  },
+  "hashes": {
+    "helperSha256": "E7BC464B912E46FD26C78D8DCCD31AB04D992D579BC4996A5B47FD45702BD9E0",
+    "migrationEvidenceSha256": "24AB687B13C535C146B58BA1EDF1AFFAB48787239D556753E6F140FEAB09DAAA",
+    "immutableOriginalCheckpointSha256": "8014E33814370F17BE76E3E1350F533623DAA7D624E202EC9C85F31766AC8435",
+    "beforeSnapshotSha256": "C79CAA9919E7F01FFF7970BBD3E651DA433C52952B292508C05161815E52E5A7",
+    "oldBuildInputsSha256": "5D5AA8F8285291529ABEFA050BEBD11A8BD2D57CE0F5C81D0DC35EDA80F584BF",
+    "newBuildInputsSha256": "4D0C6A9BC1E2BA72B78598C22BA68CCD7716E349FF8C5DC9EA222220A3880343",
+    "oldBuildLeanSha256": "64EF629096B21FBA396DD080D0665E954D13D53758DEAE8355052956FAE3790F",
+    "currentBuildLeanSha256": "F2D0BC180C87862468C57685A78527248FE594D4DECA2C4A7BD96FED789FA977",
+    "currentCheckLeanSha256": "D3290FF9DD3B3D3181B59331EF404291F51E3A60311045F62ABBDE2BC97EEA11",
+    "sourceClosureSha256": "7ED8D783869D2D4C0C0AB53D0B4AF35E033BCF3371526E51D5B86FB2F3ECAE85"
+  },
+  "changedInputs": [
+    "verification/BuildLean.py"
+  ],
+  "helperReview": {
+    "twoUniqueExactByteEditsAndSevenUnchangedInputsVerified": true,
+    "snapshotShellAndStrictPolicyBoundByDigests": true,
+    "originalImportDigestsValidated": true,
+    "changedWarningfulAndDependentCandidatesFiltered": true,
+    "frozenInputsCandidatesAndOriginalSnapshotRecheckedBeforePublish": true,
+    "immutableOriginalPreserved": true,
+    "atomicPublicationCallsValidatedBoundedRetryHelper": true,
+    "developmentCandidatesOnly": true
+  },
+  "limitations": [
+    "No compiler, scheduler, migration or unit tests were run by this reviewer. Root supplied prior compiler outcomes and the drained-worker migration precondition.",
+    "The reviewer read only immutable original checkpoint/evidence files; the active parallel-checkpoint.json was not opened.",
+    "All411 retained candidate object reads succeeded at review time. Other active output files were not inspected.",
+    "Transient locks beyond4.9seconds of configured sleep can still raise; this bounded retry does not claim to eliminate all Windows I/O failures.",
+    "A mandatory fresh Desktop build without resume remains necessary for final certification."
+  ]
+}

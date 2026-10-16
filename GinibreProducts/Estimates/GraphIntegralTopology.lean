@@ -9,17 +9,21 @@ namespace GinibreProducts.Estimates
 noncomputable section
 
 variable {Face : Type*} [Fintype Face] [DecidableEq Face]
+omit [Fintype Face] [DecidableEq Face] in
 
 theorem continuous_joint_sideLength (d : Face → ℕ) (σ : FaceSide d) :
     Continuous (fun p : (Face → ℝ) × (FreeSide d → ℝ) =>
       sideLength d p.1 p.2 σ) := by
   rcases σ with ⟨f, i⟩
   cases i <;> simp only [sideLength] <;> fun_prop
+omit [Fintype Face] [DecidableEq Face] in
 
 theorem continuous_sideLength (d : Face → ℕ) (x : Face → ℝ) (σ : FaceSide d) :
     Continuous (fun z : FreeSide d → ℝ => sideLength d x z σ) := by
   rcases σ with ⟨f, i⟩
   cases i <;> simp only [sideLength] <;> fun_prop
+
+omit [DecidableEq Face] in
 
 theorem measurableSet_positiveFaceFiber (d : Face → ℕ) (x : Face → ℝ) :
     MeasurableSet (positiveFaceFiber d x) := by
@@ -32,6 +36,7 @@ theorem measurableSet_positiveFaceFiber (d : Face → ℕ) (x : Face → ℝ) :
     (isOpen_lt continuous_const (continuous_sideLength d x σ)).measurableSet)
 
 variable {Edge : Type*} [Fintype Edge] [DecidableEq Edge]
+omit [DecidableEq Face] [DecidableEq Edge] in
 
 theorem measurable_rawGraphKernel (d : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) (x : Face → ℝ) :
@@ -42,6 +47,8 @@ theorem measurable_rawGraphKernel (d : Face → ℕ)
   · exact Finset.measurable_fun_prod _ (fun e _ =>
       (((continuous_sideLength d x (S.sides (e, false))).add
         (continuous_sideLength d x (S.sides (e, true)))).measurable).pow_const _)
+
+omit [DecidableEq Face] [DecidableEq Edge] in
 
 theorem measurable_graphIntegrand (d : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) (x : Face → ℝ) :

@@ -72,15 +72,6 @@ private theorem mem_ker_permDiff_iff {α : Type*} [Fintype α] [DecidableEq α]
     have hx' : f x = f (τ.symm x) := by simpa using hx
     exact sub_eq_zero.mpr hx'.symm
 
-private theorem invariant_pow {α : Type*} (τ : Equiv.Perm α)
-    (f : EuclideanSpace ℝ α) (hf : ∀ x, f (τ x) = f x) (m : ℕ) (x : α) :
-    f ((τ ^ m) x) = f x := by
-  induction m generalizing x with
-  | zero => simp
-  | succ m ih =>
-      rw [pow_succ, Equiv.Perm.mul_apply, ih]
-      exact hf x
-
 theorem inner_permDiff {α : Type*} [Fintype α] [DecidableEq α]
     (τ : Equiv.Perm α) (f g : EuclideanSpace ℝ α) :
     ⟪f, permDiff τ g⟫_ℝ =

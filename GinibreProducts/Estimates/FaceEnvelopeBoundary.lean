@@ -19,6 +19,8 @@ def sidePowerBoundaryEnvelope (d : Face → ℕ) (x : Face → ℝ)
   classical
   exact if ∃ σ : FaceSide d, sideLength d x z σ ≤ η then sidePowerEnvelope d x z else 0
 
+omit [DecidableEq Face] in
+
 theorem measurableSet_sideLength_small (d : Face → ℕ) (x : Face → ℝ) (η : ℝ) :
     MeasurableSet {z : FreeSide d → ℝ | ∃ σ : FaceSide d, sideLength d x z σ ≤ η} := by
   have heq : {z : FreeSide d → ℝ | ∃ σ : FaceSide d, sideLength d x z σ ≤ η} =
@@ -28,6 +30,8 @@ theorem measurableSet_sideLength_small (d : Face → ℕ) (x : Face → ℝ) (η
   rw [heq]
   exact MeasurableSet.iUnion (fun σ =>
     measurableSet_le (continuous_sideLength d x σ).measurable measurable_const)
+
+omit [DecidableEq Face] in
 
 theorem integrable_sidePowerBoundaryEnvelope (d : Face → ℕ) (x : Face → ℝ)
     (hx : ∀ f, 0 < x f) (η : ℝ) :
@@ -50,6 +54,7 @@ def markedFaceBoundaryFactor (d : Face → ℕ) (x : Face → ℝ) (η : ℝ)
 def markedFaceBoundaryEnvelope (d : Face → ℕ) (x : Face → ℝ) (η : ℝ)
     (k : Face) (z : FreeSide d → ℝ) : ℝ :=
   ∏ f, markedFaceBoundaryFactor d x η k f (fun i => z ⟨f, i⟩)
+omit [Fintype Face] in
 
 theorem markedFaceBoundaryFactor_nonneg (d : Face → ℕ) (x : Face → ℝ) (η : ℝ)
     (k f : Face) (w : Fin (d f) → ℝ) :
@@ -58,6 +63,7 @@ theorem markedFaceBoundaryFactor_nonneg (d : Face → ℕ) (x : Face → ℝ) (�
   split_ifs
   · exact simplexQuarterClosedBoundaryEnvelope_nonneg _ _ _
   · exact simplexQuarterEnvelope_nonneg _ _
+omit [Fintype Face] in
 
 theorem integrable_markedFaceBoundaryFactor (d : Face → ℕ) (x : Face → ℝ)
     (hx : ∀ f, 0 < x f) (η : ℝ) (k f : Face) :
@@ -124,7 +130,7 @@ theorem sidePowerBoundaryEnvelope_le_sum (d : Face → ℕ) (x : Face → ℝ)
 /-- A single constant bounds both the full simplex envelope and its closed
 boundary envelope, after extracting the fourth root of the boundary width. -/
 theorem exists_uniform_simplexEnvelope_bounds (I : Type*) [Fintype I] [DecidableEq I]
-    (ε M : ℝ) (hε : 0 < ε) (hεM : ε ≤ M) :
+    (ε M : ℝ) (hε : 0 < ε) (_hεM : ε ≤ M) :
     ∃ U : ℝ, 0 ≤ U ∧ ∀ L : ℝ, ε ≤ L → L ≤ M →
       (∫ z : I → ℝ, simplexQuarterEnvelope L z) ≤ U ∧
       ∀ η : ℝ, 0 ≤ η → 2 * η / L < simplexPivotLower I →
@@ -161,7 +167,7 @@ theorem exists_uniform_simplexEnvelope_bounds (I : Type*) [Fintype I] [Decidable
             (P * (simplexEnvelopeBound I + simplexBoundaryBound I * Q)) * η ^ (1 / 4 : ℝ) :=
           mul_le_mul_of_nonneg_right
           (mul_le_mul_of_nonneg_left (le_add_of_nonneg_left hA) hP) hηpow
-        convert h using 1 <;> ring
+        convert h using 1 ; ring
 
 /-- Uniform control of the genuine face-boundary integral, including one-side
 faces and the empty family of faces. -/

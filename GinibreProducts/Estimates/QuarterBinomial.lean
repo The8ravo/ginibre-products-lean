@@ -72,7 +72,7 @@ theorem quarterBinomialCoeff_fourth_lower (n : ℕ) (hn : 1 ≤ n) :
       change quarterBinomialCoeff (m + 1) ^ 4 * (4 * x + 1) ^ 4 / (x + 1) =
         256 * (quarterBinomialCoeff (m + 1) * (4 * x + 1) /
           (4 * (x + 1))) ^ 4 * (x + 1) ^ 3
-      field_simp [hxp.ne'] <;> ring
+      field_simp [hxp.ne'] ; ring
     have hcast : ((m + 2 : ℕ) : ℝ) = x + 1 := by
       dsimp [x]
       push_cast
@@ -104,7 +104,6 @@ theorem singularSideWeight_le_four_quarterBinomialCoeff (n : ℕ) :
       rw [inv_eq_one_div]
       simp only [Real.rpow_ofNat]
       apply (div_le_iff₀ hn3).2
-      push_cast
       nlinarith [hfour]
     exact le_of_pow_le_pow_left₀ (by decide : 4 ≠ 0) (by positivity)
       (hpow ▸ hshift.trans hdiv)
@@ -116,7 +115,7 @@ def generalizedQuarterCoeff (s n : ℕ) : ℝ :=
 
 @[simp] theorem generalizedQuarterCoeff_zero (s : ℕ) :
     generalizedQuarterCoeff s 0 = 1 := by
-  simp [generalizedQuarterCoeff, Ring.multichoose_zero_right]
+  simp [generalizedQuarterCoeff]
 
 @[simp] theorem generalizedQuarterCoeff_zero_exponent (n : ℕ) :
     generalizedQuarterCoeff 0 n = if n = 0 then 1 else 0 := by
@@ -275,7 +274,7 @@ theorem generalizedQuarterCoeff_le_power_of_four_le (s n : ℕ)
   induction m with
   | zero =>
     have hrec := generalizedQuarterCoeff_recurrence s 0
-    simp only [generalizedQuarterCoeff_zero, Nat.cast_zero, zero_add, zero_mul,
+    simp only [generalizedQuarterCoeff_zero, Nat.cast_zero, zero_add, 
       Nat.cast_one, one_mul, Real.one_rpow] at hrec ⊢
     simpa [c] using hrec.le
   | succ m ih =>
@@ -318,7 +317,7 @@ theorem generalizedQuarterCoeff_le_power_of_four_le (s n : ℕ)
       _ = c * (x + 1) ^ p := by
         rw [Real.div_rpow (by positivity) (by positivity)]
         have hpow : x ^ p ≠ 0 := (Real.rpow_pos_of_pos hx p).ne'
-        field_simp [hpow] <;> ring
+        field_simp [hpow]
 
 theorem generalizedQuarterCoeff_le_two_power_of_four_le (s n : ℕ)
     (hs : 4 ≤ s) (hseven : s ≤ 7) :

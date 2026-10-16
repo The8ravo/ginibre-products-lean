@@ -17,7 +17,7 @@ theorem generalizedQuarterCoeff_parameter_shift (s n : ℕ) :
       ((n : ℝ) + (s : ℝ) / 4) * generalizedQuarterCoeff s n := by
   let c : ℝ := (s : ℝ) / 4
   induction n with
-  | zero => simp [generalizedQuarterCoeff_zero, c]
+  | zero => simp [generalizedQuarterCoeff_zero]
   | succ n ih =>
     let x : ℝ := (n : ℝ)
     have hpos : 0 < x + 1 := by dsimp [x]; positivity
@@ -25,7 +25,7 @@ theorem generalizedQuarterCoeff_parameter_shift (s n : ℕ) :
     have hold := generalizedQuarterCoeff_recurrence s n
     have hnew' : (x + 1) * generalizedQuarterCoeff (s + 4) (n + 1) =
         (x + c + 1) * generalizedQuarterCoeff (s + 4) n := by
-      convert hnew using 1 <;> dsimp [x, c] <;> push_cast <;> ring
+      convert hnew using 1 ; dsimp [x, c] ; push_cast ; ring
     have hold' : (x + 1) * generalizedQuarterCoeff s (n + 1) =
         (x + c) * generalizedQuarterCoeff s n := by
       simpa [x, c, add_comm, add_left_comm, add_assoc] using hold

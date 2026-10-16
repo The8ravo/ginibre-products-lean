@@ -87,7 +87,7 @@ theorem rawEndWeight_le_upper_mass {K c : ℕ} (hK : 0 < K) (hc : c ≤ K)
   have hν : 2 * exposedCount K (endChainCorners e) ≤ 4 * (K + 1) := by omega
   have hτ := tau_pow_le_exp_two_mul (C := 4) hK hν
   have hτ' : tau K ^ (2 * exposedCount K (endChainCorners e)) ≤ Real.exp 8 := by
-    convert hτ using 1 <;> norm_num
+    convert hτ using 1 ; norm_num
   rw [rawEndWeight_eq_monomial]
   exact mul_le_mul_of_nonneg_left hτ' (pow_nonneg (rho_pos hK).le _)
 

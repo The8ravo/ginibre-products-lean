@@ -23,6 +23,7 @@ variable {ι κ R : Type*} [DecidableEq ι] [DecidableEq κ]
 private def blockMapEmbedding (f : ι ↪ κ) : Finset ι ↪ Finset κ :=
   ⟨fun B => B.map f, Finset.map_injective f⟩
 
+omit [DecidableEq ι] [DecidableEq κ] in
 /-- The image of a preimage recovers a block supported on the image set. -/
 private theorem map_preimage_of_subset (f : ι ↪ κ) {t : Finset ι}
     {B : Finset κ} (hB : B ⊆ t.map f) :

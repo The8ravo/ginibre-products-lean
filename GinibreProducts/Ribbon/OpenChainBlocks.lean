@@ -43,17 +43,20 @@ theorem canonicalColor_final_up_iff {a b m : ℕ}
   unfold canonicalColor canonicalLength at *
   split_ifs <;> omega
 
+omit [NeZero L] in
 theorem isLower_iff_lowerTurn (w : Word K L) (p : ℕ) (hp : 0 < p) (hL : p < L) :
     IsLower w p ↔ LowerTurn w.extend (p - 1) := by
   have he1 : p - 1 + 1 = p := by omega
   have he2 : p - 1 + 2 = p + 1 := by omega
   simp only [IsLower, LowerTurn, he1, he2, hp, hL, true_and]
 
+omit [NeZero L] in
 theorem isLower_succ_iff (w : Word K L) (i : ℕ) (hi : i + 2 ≤ L) :
     IsLower w (i + 1) ↔ LowerTurn w.extend i := by
   simpa only [Nat.add_sub_cancel] using
     isLower_iff_lowerTurn w (i + 1) (by omega) (by omega)
 
+omit [NeZero L] in
 /-- The numerical direct branch is exactly the original local turn condition. -/
 theorem atMostOneLowerTurn_iff_card (w : Word K L) :
     AtMostOneLowerTurn w.extend L ↔ (lowerPositions w).card ≤ 1 := by
@@ -94,6 +97,7 @@ def lowerColor (t : Fin r) : Fin K :=
     have hb := (B.peakColor t.succ).isLt
     omega⟩
 
+omit [NeZero L] in
 @[simp] theorem lowerColor_val (t : Fin r) :
     (B.lowerColor t).val = (B.endpointColor t.succ.castSucc).val := rfl
 
@@ -104,6 +108,7 @@ def length (t : Fin (r + 1)) : ℕ :=
 def partition : CycleBlockPartition.RootedPartition (r + 1) L :=
   CycleBlockPartition.RootedPartition.fromGaps B.length B.length_pos B.length_sum
 
+omit [NeZero L] in
 @[simp] theorem gap_eq_length (t : Fin (r + 1)) : B.partition.gap t = B.length t :=
   CycleBlockPartition.RootedPartition.gap_fromGaps B.length B.length_pos B.length_sum t
 
@@ -121,9 +126,11 @@ def color (i : ℕ) : Fin (K + 1) :=
 
 def colors : Word K L := fun p => B.color p.val
 
+omit [NeZero L] in
 theorem colors_extend (i : ℕ) (hi : i ≤ L) : B.colors.extend i = (B.color i).val := by
   simp only [Word.extend, colors, Nat.min_eq_left hi]
 
+omit [NeZero L] in
 theorem color_point (t : Fin (r + 1)) (q : Fin (B.partition.gap t)) :
     B.color (B.partition.positionEquiv ⟨t, q⟩).val = B.blockColor t q.val := by
   unfold color
@@ -131,6 +138,7 @@ theorem color_point (t : Fin (r + 1)) (q : Fin (B.partition.gap t)) :
   exact congrArg (fun x : Σ t : Fin (r + 1), Fin (B.partition.gap t) =>
     B.blockColor x.1 x.2.val) (B.partition.positionEquiv.symm_apply_apply ⟨t, q⟩)
 
+omit [NeZero L] in
 theorem colors_point (t : Fin (r + 1)) (q : Fin (B.partition.gap t)) :
     B.colors.extend (B.partition.start t + q.val) =
       canonicalColor (B.endpointColor t.castSucc).val (B.peakColor t).val q.val := by
@@ -138,6 +146,7 @@ theorem colors_point (t : Fin (r + 1)) (q : Fin (B.partition.gap t)) :
   rw [← hp, B.colors_extend _ (Nat.le_of_lt (B.partition.positionEquiv ⟨t, q⟩).isLt)]
   exact congrArg Fin.val (B.color_point t q)
 
+omit [NeZero L] in
 theorem colors_cut (q : Fin (r + 2)) :
     B.colors.extend (B.partition.endpoint q) = (B.endpointColor q).val := by
   by_cases hq : q.val < r + 1
@@ -155,6 +164,7 @@ theorem colors_cut (q : Fin (r + 2)) :
     rw [he, B.partition.last, B.colors_extend L le_rfl]
     simp only [color, dif_neg (lt_irrefl L)]
 
+omit [NeZero L] in
 /-- The complete sequence of each glued segment, including both endpoints. -/
 theorem colors_segment (t : Fin (r + 1)) (q : ℕ) (hq : q ≤ B.partition.gap t) :
     B.colors.extend (B.partition.start t + q) =
@@ -168,6 +178,7 @@ theorem colors_segment (t : Fin (r + 1)) (q : ℕ) (hq : q ≤ B.partition.gap t
     rw [B.colors_cut, B.gap_eq_length]
     exact (canonicalColor_last (B.peak_left t) (B.peak_right t)).symm
 
+omit [NeZero L] in
 theorem colors_unitSteps : UnitSteps B.colors.extend L := by
   intro i hi
   obtain ⟨t, hlo, hhi⟩ := B.partition.exists_interval ⟨i, hi⟩
@@ -188,6 +199,7 @@ theorem colors_unitSteps : UnitSteps B.colors.extend L := by
   change q < B.length t
   omega
 
+omit [NeZero L] in
 /-- A downward initial step removes the independent first-peak choice. -/
 theorem colors_initial_down_iff :
     B.colors.extend 0 = B.colors.extend 1 + 1 ↔
@@ -202,6 +214,7 @@ theorem colors_initial_down_iff :
     (B.length_pos 0)).trans
     ⟨fun he => Fin.ext he, fun he => congrArg Fin.val he⟩
 
+omit [NeZero L] in
 /-- The upward final step similarly fixes the last peak at the endpoint. -/
 theorem colors_final_up_iff :
     B.colors.extend L = B.colors.extend (L - 1) + 1 ↔
@@ -221,6 +234,7 @@ theorem colors_final_up_iff :
     (B.length_pos t)).trans
     ⟨fun he => Fin.ext he, fun he => congrArg Fin.val he⟩
 
+omit [NeZero L] in
 theorem isLower_at_start (t : Fin (r + 1)) (ht : 0 < t.val) :
     IsLower B.colors (B.partition.start t) := by
   have hp : 0 < B.partition.start t := by
@@ -255,6 +269,7 @@ theorem isLower_at_start (t : Fin (r + 1)) (ht : 0 < t.val) :
   rw [canonicalColor_first_of_lt (B.peak_left_strict t ht)] at hnext
   exact ⟨hp, hL, by rw [hcur]; exact hprevcolor, by rw [hcur]; exact hnext⟩
 
+omit [NeZero L] in
 theorem isLower_point_iff (t : Fin (r + 1)) (q : Fin (B.partition.gap t)) :
     IsLower B.colors (B.partition.start t + q.val) ↔ 0 < t.val ∧ q.val = 0 := by
   constructor
@@ -305,11 +320,13 @@ def internalEmbedding : Fin r ↪ Fin L where
     change t.val + 1 = u.val + 1 at h
     omega
 
+omit [NeZero L] in
 @[simp] theorem internalEmbedding_val (t : Fin r) :
     (B.internalEmbedding t).val = B.partition.start t.succ := by
   change (B.partition.positionEquiv ⟨t.succ, ⟨0, B.partition.gap_pos t.succ⟩⟩).val = _
   simp only [CycleBlockPartition.RootedPartition.positionEquiv_apply_val, Nat.add_zero]
 
+omit [NeZero L] in
 theorem internalEmbedding_strictMono : StrictMono B.internalEmbedding := by
   intro t u htu
   change (B.internalEmbedding t).val < (B.internalEmbedding u).val
@@ -318,6 +335,7 @@ theorem internalEmbedding_strictMono : StrictMono B.internalEmbedding := by
   change t.val + 1 < u.val + 1
   exact Nat.add_lt_add_right htu 1
 
+omit [NeZero L] in
 theorem lowerPositions_eq :
     lowerPositions B.colors = Finset.univ.map B.internalEmbedding := by
   classical
@@ -338,6 +356,7 @@ theorem lowerPositions_eq :
     rw [B.internalEmbedding_val]
     exact B.isLower_at_start t.succ (by simp)
 
+omit [NeZero L] in
 theorem colors_lower_card : (lowerPositions B.colors).card = r := by
   rw [B.lowerPositions_eq, Finset.card_map, Finset.card_univ, Fintype.card_fin]
 
@@ -346,6 +365,7 @@ def toRankedWord : RankedWord K r L where
   unitSteps := B.colors_unitSteps
   lower_card := B.colors_lower_card
 
+omit [NeZero L] in
 theorem toRankedWord_lowerPosition (t : Fin r) :
     B.toRankedWord.lowerPosition t = B.internalEmbedding t := by
   classical
@@ -398,6 +418,7 @@ theorem toRankedWord_peakColor (t : Fin (r + 1)) :
   unfold length canonicalLength at hlen
   omega
 
+omit [NeZero L] in
 @[ext] theorem ext {B C : BlockList K r L}
     (hend : B.endpointColor = C.endpointColor) (hpeak : B.peakColor = C.peakColor) : B = C := by
   cases B
@@ -413,12 +434,14 @@ theorem toRankedWord_toBlockList : B.toRankedWord.toBlockList = B := by
   · funext t
     exact B.toRankedWord_peakColor t
 
+omit [NeZero L] in
 theorem colors_atMostOneLowerTurn_iff :
     AtMostOneLowerTurn B.colors.extend L ↔ r ≤ 1 := by
   rw [atMostOneLowerTurn_iff_card, B.colors_lower_card]
 
 end BlockList
 
+omit [NeZero L] in
 /-- Every middle segment of the exterior branch is a strict lower-to-lower
 block, with its two actual neighbouring lower occurrences. -/
 theorem BlockList.middle_peak_gt (B : BlockList K (r + 2) L) (t : Fin (r + 1)) :
@@ -462,6 +485,7 @@ theorem toBlockList_colors : W.toBlockList.colors = W.colors := by
     change W.colors.extend (W.partition.endpoint (Fin.last (r + 1))) = W.colors.extend L
     rw [W.partition.last]
 
+omit [NeZero L] in
 @[ext] theorem ext {W V : RankedWord K r L} (hc : W.colors = V.colors) : W = V := by
   cases W
   cases V
@@ -472,6 +496,7 @@ theorem toBlockList_toRankedWord : W.toBlockList.toRankedWord = W := by
   apply RankedWord.ext
   exact W.toBlockList_colors
 
+omit [NeZero L] in
 /-- Equal-coloured lower turns at distinct original positions remain distinct. -/
 theorem lowerPosition_distinct {t u : Fin r} (h : t ≠ u) :
     W.lowerPosition t ≠ W.lowerPosition u := fun he => h (W.lowerPosition.injective he)

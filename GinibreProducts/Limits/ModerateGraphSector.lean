@@ -89,9 +89,10 @@ theorem normalized_markedGraphCoefficientSum_le_of_total (d : Face → ℕ)
       dsimp [R, Q, k]
       ring
 
+omit [DecidableEq Face] [DecidableEq Edge] in
 /-- In the moderate range the total numerator is bounded by a constant
 depending only on the upper power window and the number of labelled faces. -/
-theorem moderate_graph_total_le {N K h : ℕ} (d : Face → ℕ)
+theorem moderate_graph_total_le {N K h : ℕ} (_d : Face → ℕ)
     (n : Face → ℕ) (hEdges : Fintype.card Edge ≤ 3 * h)
     (hModerate : h ≤ 6 * ∑ f, n f) {M : ℝ}
     (hn : ∀ f, (n f : ℝ) ≤ M * edgeScale N K) :

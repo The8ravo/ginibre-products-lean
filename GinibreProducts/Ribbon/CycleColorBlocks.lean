@@ -120,6 +120,7 @@ theorem arc_end_position (c : ZMod L → Fin (K + 1)) (z : lowerSet c) :
     ((addOne L)^[arcLength c z]) z.val
   exact (addOne_iterate L z.val (arcLength c z)).symm
 
+omit [NeZero L] in
 @[simp] theorem arcColor_zero (c : ZMod L → Fin (K + 1)) (z : lowerSet c) :
     arcColor c z 0 = (c z.val).val := by
   simp [arcColor]
@@ -145,6 +146,7 @@ theorem arcLength_le_circuit (c : ZMod L → Fin (K + 1)) (z : lowerSet c) :
   by_contra hnot
   exact (arc_firstReturn c z).avoid L hL (by omega) hhit
 
+omit [NeZero L] in
 /-- Each block starts by increasing from its initial lower turn. -/
 theorem arc_initial_up (c : ZMod L → Fin (K + 1)) (z : lowerSet c) :
     arcColor c z 1 = arcColor c z 0 + 1 := by
@@ -171,6 +173,7 @@ theorem arc_bounded (c : ZMod L → Fin (K + 1)) (z : lowerSet c) :
   intro q _
   exact Nat.le_of_lt_succ (c (z.val + (q : ZMod L))).isLt
 
+omit [NeZero L] in
 /-- The linear lower-turn test is the cyclic test at its actual middle position. -/
 theorem arc_lowerTurn_iff (c : ZMod L → Fin (K + 1)) (z : lowerSet c) (q : ℕ) :
     LowerTurn (arcColor c z) q ↔
@@ -190,7 +193,7 @@ theorem arc_lowerTurn_iff (c : ZMod L → Fin (K + 1)) (z : lowerSet c) (q : ℕ
   rw [hprev, hnext]
 
 /-- The first-return property supplies the genuine no-interior-lower-turn condition. -/
-theorem arc_valleyFree {c : ZMod L → Fin (K + 1)} (hc : CyclicUnitSteps c)
+theorem arc_valleyFree {c : ZMod L → Fin (K + 1)} (_hc : CyclicUnitSteps c)
     (z : lowerSet c) : ValleyFree (arcColor c z) (arcLength c z) := by
   intro q hq hturn
   exact arc_no_interior_lower c z (q + 1) (by omega) (by omega)

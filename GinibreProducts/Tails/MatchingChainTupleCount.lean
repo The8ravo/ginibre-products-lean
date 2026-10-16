@@ -32,12 +32,14 @@ def matchingChainDefect (p K : ℕ) (η ζ : PerfectMatching S)
     Fin.cons η (Fin.snoc layers ζ)
   Finset.univ.sum (fun i : Fin (K + 1) =>
     p - alternatingCycleCount (chain (Fin.castSucc i)) (chain (Fin.succ i)))
+omit [Fintype S] in
 
 private theorem matchingChainDefect_zero (p : ℕ)
     (η ζ : PerfectMatching S) (layers : Fin 0 → PerfectMatching S) :
     matchingChainDefect p 0 η ζ layers =
       p - alternatingCycleCount η ζ := by
-  simp [matchingChainDefect, Fin.sum_univ_one, Fin.snoc_zero]
+  simp [matchingChainDefect, Fin.snoc_zero]
+omit [Fintype S] in
 
 private theorem matchingChainDefect_succ (p K : ℕ)
     (η ζ π : PerfectMatching S) (layers : Fin K → PerfectMatching S) :
@@ -135,7 +137,7 @@ private theorem fixedTerminalMatchingChainCount_one (p d : ℕ)
       else 0 := by
     by_cases hp : π = ζ
     · subst π
-      simp only [eq_self_iff_true, true_and, ite_true]
+      simp only [true_and, ite_true]
       split_ifs <;> omega
     · simp [hp]
   simp_rw [hterm]
@@ -150,7 +152,7 @@ private theorem card_matchingChainDefect_zero (p d : ℕ)
   rw [Fintype.card_subtype]
   simp only [matchingChainDefect_zero]
   by_cases hd : p - alternatingCycleCount η ζ = d
-  · simp [hd, Fintype.card_fun]
+  · simp [hd]
   · simp [hd]
 
 /-- The recursive fixed-terminal count is exactly the number of interior

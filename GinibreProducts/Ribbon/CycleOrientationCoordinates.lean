@@ -32,6 +32,7 @@ namespace FaceOrientation
 
 variable {α : Type} [Fintype α] {M : FlagMap α} (O : FaceOrientation M)
 
+omit [Fintype α] in
 theorem cycle_endpoint_pow (n : ℕ) (f : α) :
     O.endpoint (((M.r1 * M.r0) ^ n) f) = O.endpoint f := by
   induction n with
@@ -228,6 +229,7 @@ theorem cycleBoundaryStepCoordinates_apply
   exact ((O.cycleStartFlagEquiv hconn hdegree root).apply_symm_apply _).trans
     (O.cycleStartFlagEquiv_boundaryStep hconn hdegree root x).symm
 
+omit [Fintype α] in
 theorem cycleBoundaryStep_pow_val (n : ℕ) (f : O.StartFlag) :
     ((O.boundaryStep ^ n) f).val = ((M.r1 * M.r0) ^ n) f.val := by
   induction n with

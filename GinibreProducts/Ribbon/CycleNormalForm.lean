@@ -89,6 +89,7 @@ def stripSquare (c : α) : Bool × Bool → α
   | (true, false) => M.r2 c
   | (true, true) => M.r0 (M.r2 c)
 
+omit [Fintype α] in
 theorem stripSquare_injective (c : α) : Function.Injective (M.stripSquare c) := by
   have h01 : c ≠ M.r0 c := (M.free0 c).symm
   have h02 : c ≠ M.r2 c := (M.free2 c).symm
@@ -120,12 +121,14 @@ noncomputable def oneVertex_degreeTwo_flagEquiv
     (hdegree : ∀ v, M.toMultigraph.degree v = 2) (c : α) (b : Bool × Bool) :
     M.oneVertex_degreeTwo_flagEquiv hvertex hdegree c b = M.stripSquare c b := rfl
 
+omit [Fintype α] in
 theorem stripSquare_r0 (c : α) (b : Bool × Bool) :
     M.stripSquare c (b.1, !b.2) = M.r0 (M.stripSquare c b) := by
   rcases b with ⟨a, b⟩
   cases a <;> cases b <;>
     simp [stripSquare, M.involutive0 c, M.involutive0 (M.r2 c)]
 
+omit [Fintype α] in
 theorem stripSquare_r2 (c : α) (b : Bool × Bool) :
     M.stripSquare c (!b.1, b.2) = M.r2 (M.stripSquare c b) := by
   rcases b with ⟨a, b⟩

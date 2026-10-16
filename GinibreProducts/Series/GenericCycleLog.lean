@@ -94,7 +94,7 @@ theorem coeff_coeff_genericCycleTraceLog_eq_twoVariable
   apply Finset.sum_congr rfl
   intro r hr
   rw [PowerSeries.algebraMap_eq, PowerSeries.coeff_C_mul]
-  simp only [div_eq_mul_inv, one_div]
+  simp only [div_eq_mul_inv]
   ring
 
 end

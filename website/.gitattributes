@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+dist/downloads/*.tex -text
+dist/downloads/*.json -text
+dist/downloads/*.log -text
+scripts/annotated-product-RMT.tex -text
+scripts/*.json -text
+qa/*.json -text
+qa/pdf-qa.md -text
+dist/*.json -text

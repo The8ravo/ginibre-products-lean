@@ -52,6 +52,7 @@ def graphLiteralFullEdgeSeries {K : ℕ}
   | false, q => (graphLiteralBlock P cornerOwner colors sign e q).fullSeries
   | true, q => (graphLiteralDirect P cornerOwner colors sign e q).series
 
+omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.Pair] [DecidableEq P.Pair] [Fintype P.flagMap.Corner] in
 /-- The local exact split treats a direct word only as a regular edge. -/
 theorem graphLiteralFullEdgeSeries_weightedTerm {K : ℕ}
     (colors : P.RotationOrbit → Fin (K + 1)) (sign : Dart → Bool)
@@ -84,6 +85,8 @@ def literalUnsplitGraphCoefficient (K : ℕ) (m : P.Pair × Bool → ℕ) : ℝ 
     ∏ e : P.Pair, bivariateWeightedTerm (rho K)
       (graphLiteralFullEdgeSeries P cornerOwner δ.1 δ.2.1 e (mode e) (δ.2.2 e))
       (m (e, false), m (e, true))
+
+omit [Fintype P.flagMap.Corner] in
 
 /-- Summing every fixed regular-edge set recovers precisely the full
 unsplit chain coefficient, with no symmetry or multiplicity correction. -/
@@ -154,6 +157,7 @@ def literalRegularGraphCount (K : ℕ) (d n : Face → ℕ)
           (graphLiteralEdgeSeries P cornerOwner δ.1 δ.2.1 e
             (regularModeOfFinset P J e) (mode.val e) (δ.2.2 e))
 
+omit [Fintype P.flagMap.Corner] in
 /-- Each individual regular-edge sector, before taking its bound, has the
 same exact critical normalization as the original trace coefficient. -/
 theorem literalMarkedGraphSector_eq_lambda_normalized_count (K : ℕ) (d n : Face → ℕ)
@@ -191,6 +195,8 @@ theorem literalMarkedGraphSector_eq_lambda_normalized_count (K : ℕ) (d n : Fac
   change _ * ((lambda K)⁻¹ ^ (∑ f, n f) * _) = _
   ring
 
+omit [Fintype P.flagMap.Corner] in
+
 theorem literalFullGraphSector_eq_fullSeries (K : ℕ) (d n : Face → ℕ)
     (S : SideIncidence (Edge := P.Pair) d) :
     literalFullGraphSector P cornerOwner K d n S =
@@ -213,6 +219,8 @@ def literalUnsplitGraphCount (K : ℕ) (d n : Face → ℕ)
     ∑ mode : P.Pair → Bool, ∑ δ : MixedGraphDecoration P K mode,
       ∏ e, bivariateCoeff (m.val (S.sides (e, false))) (m.val (S.sides (e, true)))
         (graphLiteralFullEdgeSeries P cornerOwner δ.1 δ.2.1 e (mode e) (δ.2.2 e))
+
+omit [Fintype P.flagMap.Corner] in
 
 /-- The full literal graph array has exactly the original trace's critical
 normalization. All finite mode expansion and side-count reweighting have

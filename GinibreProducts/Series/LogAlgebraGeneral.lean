@@ -89,6 +89,7 @@ theorem logOf_subst_general (f a : R⟦X⟧)
     simp only [← PowerSeries.coe_substAlgHom hsa, map_one]
   rw [PowerSeries.logOf_eq, PowerSeries.logOf_eq, hsub]
   exact (PowerSeries.subst_comp_subst_apply hsf hsa (PowerSeries.log R)).symm
+omit [Algebra ℚ R] in
 
 private theorem coeff_pow_eq_zero_of_lt_general
     {a : R⟦X⟧} (ha : constantCoeff a = 0) {n r : ℕ} (hnr : n < r) :
@@ -122,6 +123,7 @@ private theorem coeff_logOf_one_sub_finite_general
         simp [hz] at hr
   rw [finsum_eq_finsetSum_of_support_subset _ hsupp]
   simp only [smul_eq_mul]
+omit [Algebra ℚ R] in
 
 private theorem coeff_neg_pow_general (a : R⟦X⟧) (n r : ℕ) :
     coeff n ((-a) ^ r) = (-1 : R) ^ r * coeff n (a ^ r) := by
@@ -214,7 +216,7 @@ theorem logOf_pow_general (f : R⟦X⟧) (hf : constantCoeff f = 1) (K : ℕ) :
   | succ K ih =>
       have hpow : constantCoeff (f ^ K) = 1 := by simp [hf]
       rw [pow_succ, logOf_mul_general (f ^ K) f hpow hf, ih]
-      simp [Nat.succ_eq_add_one, add_nsmul] <;> ring
+      simp [] ; ring
 
 /-- The same power identity with the rational scalar action. -/
 theorem logOf_pow_general_rat (f : R⟦X⟧) (hf : constantCoeff f = 1) (K : ℕ) :

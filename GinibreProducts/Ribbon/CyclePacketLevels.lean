@@ -13,6 +13,7 @@ open GinibreProducts.TraceExpansion
 
 variable {K N : ℕ} [NeZero K] {W : HeightWord K N} {τ : Bool}
 
+omit [NeZero K] in
 theorem corePresentation_start (a : (W.orientation τ).StartFlag) :
     (corePresentation W τ).equiv a.val = (a, false) := by
   change ((W.orientation τ).sideStartEquiv (Quotient.mk _ a.val),
@@ -20,6 +21,7 @@ theorem corePresentation_start (a : (W.orientation τ).StartFlag) :
   rw [← (W.orientation τ).sideStartEquiv_symm_apply a,
     (W.orientation τ).sideStartEquiv.apply_symm_apply, a.property]
 
+omit [NeZero K] in
 theorem corePresentation_end (a : (W.orientation τ).StartFlag) :
     (corePresentation W τ).equiv ((CycleClosure.cycleMap W.length_pos τ).r0 a.val) =
       (a, true) := by

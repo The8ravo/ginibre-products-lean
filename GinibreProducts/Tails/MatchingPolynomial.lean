@@ -174,7 +174,7 @@ def matchingPolynomial (p : ℕ) : ℝ[X] :=
 theorem matchingPolynomial_succ (p : ℕ) :
     matchingPolynomial (p + 1) =
       (1 + C (2 * (p : ℝ)) * X) * matchingPolynomial p := by
-  simp [matchingPolynomial, matchingWeights, List.range_succ, Nat.cast_mul]
+  simp [matchingPolynomial, matchingWeights, List.range_succ]
 
 @[simp] theorem matchingPolynomial_zero : matchingPolynomial 0 = 1 := rfl
 
@@ -221,7 +221,7 @@ theorem weightedLinearProduct_eval (l : List ℝ) (z : ℝ) :
   | nil => simp [weightedLinearProduct]
   | cons a l ih =>
       rw [weightedLinearProduct_cons, eval_mul, ih]
-      simp [mul_assoc]
+      simp []
 
 theorem weightedLinearProduct_append (l r : List ℝ) :
     weightedLinearProduct (l ++ r) =
@@ -250,7 +250,7 @@ theorem repeatedMatchingWeights_length (p q : ℕ) :
   induction q with
   | zero => simp [repeatedMatchingWeights]
   | succ q ih =>
-      simpa [repeatedMatchingWeights, ih, Nat.succ_mul, Nat.add_comm]
+      simp [repeatedMatchingWeights, ih, Nat.succ_mul, Nat.add_comm]
 
 theorem repeatedMatchingWeights_nonneg (p q : ℕ) :
     ∀ a ∈ repeatedMatchingWeights p q, 0 ≤ a := by

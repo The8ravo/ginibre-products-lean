@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-10-16T02:13:46.8659974Z",
+  "owner": "/root/reuse_audit_max",
+  "status": "applied_sources_frozen_pending_root_compilation",
+  "authorization": "Root request after run82820 terminal exit1, all workers drained, 122 accepted modules; exact two reported local omits plus bounded dependency-confirmed same-file additional Fintype omits.",
+  "scope": [
+    "GinibreProducts/Estimates/SimplexChart.lean",
+    "verification/cleanup-residual-07-applied-max.json"
+  ],
+  "compiler_run": false,
+  "tools_edited": false,
+  "git_run": false,
+  "source": {
+    "path": "GinibreProducts/Estimates/SimplexChart.lean",
+    "sha256_before": "5F858E6AC0E12A8F7C5E5332F1F39121FBDC64F9369B159C7F0A890C47189FAA",
+    "sha256_after": "E3FAD317D6E7B3EE9AD02B8BC2DAA67C712498BC9B5BBF9DD1C86837F8BA287B",
+    "encoding": "UTF-8 without BOM",
+    "line_endings_before": "LF",
+    "line_endings_after": "LF",
+    "only_omit_insertions_verified_by_reverse_replacement": true
+  },
+  "edits": [
+    {
+      "declaration": "GinibreProducts.Estimates.simplexChartLinear_comp_self",
+      "original_line": 82,
+      "declaration_line_after": 84,
+      "basis": "Actual run82820 unused Fintype I warning.",
+      "change": "Insert declaration-local omit [Fintype I] in.",
+      "direct_caller_review": "Only caller simplexChartLinear_det_mul_self, positional s i hi rewrite; no explicit instance and no caller edit required."
+    },
+    {
+      "declaration": "GinibreProducts.Estimates.simplexChartLinear_det_mul_self",
+      "original_line": 88,
+      "declaration_line_after": 92,
+      "basis": "Confirmed preemptive same-file cascade from simplexChartLinear_comp_self omit.",
+      "change": "Insert declaration-local omit [Fintype I] in.",
+      "dependency_evidence": "Pinned mathlib LinearAlgebra/Determinant.lean:179 defines LinearMap.det for arbitrary modules, returning 1 without a finite basis; det_comp:246 and det_id:251 do not require a finite module or Fintype I. Proof only uses these identities and the newly narrowed comp_self. Pi real module and simplexChartLinear use arbitrary index I; no Finset.univ.",
+      "direct_caller_review": "Only caller simplexChartLinear_abs_det, positional s i hi; no explicit instance or caller edit needed."
+    },
+    {
+      "declaration": "GinibreProducts.Estimates.simplexChartLinear_abs_det",
+      "original_line": 93,
+      "declaration_line_after": 99,
+      "basis": "Confirmed preemptive same-file cascade from simplexChartLinear_det_mul_self omit.",
+      "change": "Insert declaration-local omit [Fintype I] in.",
+      "dependency_evidence": "Statement uses the same arbitrary-module LinearMap.det. Proof only applies the newly narrowed det_mul_self and real scalar mul_self_eq_one_iff, then simp; neither needs finite indexing.",
+      "direct_caller_review": "Only caller measurePreserving_simplexChartLinear, positional s i hi; its actual finite-dimensional/volume requirements are retained."
+    },
+    {
+      "declaration": "GinibreProducts.Estimates.simplexChartAffineEquiv_apply",
+      "original_line": 122,
+      "declaration_line_after": 130,
+      "basis": "Actual run82820 unused Fintype I warning.",
+      "change": "Insert declaration-local omit [Fintype I] in before existing simp attribute.",
+      "direct_caller_review": "No explicitly named direct source caller; simp attribute and mathematical proposition unchanged."
+    }
+  ],
+  "remaining_chain_review": [
+    "measurePreserving_simplexChartLinear retains Fintype I: finite-dimensional continuity and product Lebesgue volume are genuine requirements.",
+    "measurePreserving_simplexChartSwap and simplexChartMeasurableEquiv retain the same genuine measure dependencies; the measurable-equivalence apply theorem still references this instance-dependent definition.",
+    "simplexSideLength and subsequent side-length/simplex-membership theorems use Finset.univ over I and retain Fintype I.",
+    "No other edits made; only the two dependency-confirmed determinant cascade omissions were added beyond actual warnings."
+  ],
+  "explicit_parameters_and_targets_preserved": true,
+  "proof_bodies_and_attributes_unchanged": true,
+  "main_theorem_guard": {
+    "path": "GinibreProducts/Main/Theorem.lean",
+    "sha256_before": "710433484D6C9C2F5F453133F8FA735497DFD0DE343A139DB92AE6B88B405D77",
+    "sha256_after": "710433484D6C9C2F5F453133F8FA735497DFD0DE343A139DB92AE6B88B405D77",
+    "unchanged": true
+  },
+  "validation": [
+    "Exact frozen source/main SHA256 checked.",
+    "Four unique exact anchors checked.",
+    "Reverse replacement confirms only omit insertions.",
+    "Direct callers and pinned generic determinant identities reviewed read-only.",
+    "No compiler, Git, checker tools or other Lean source edits."
+  ]
+}

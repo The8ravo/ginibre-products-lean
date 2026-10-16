@@ -233,7 +233,7 @@ theorem kernelFaceConvolution_eq_tuple_sum
     ((List.Nat.antidiagonalTuple fs.length n).map
       (fun x => ∏ i : Fin fs.length, (fs.get i) (x i))).sum
   induction fs generalizing n with
-  | nil => cases n <;> simp [kernelFaceConvolution, List.Nat.antidiagonalTuple]
+  | nil => cases n <;> simp [kernelFaceConvolution]
   | cons f fs ih =>
     rw [kernelFaceConvolution]
     change _ =

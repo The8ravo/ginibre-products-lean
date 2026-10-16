@@ -1,0 +1,17 @@
+{
+  "status": "verified",
+  "checkedUtc": "2026-10-16T04:47:15.0328592Z",
+  "compilerExitCode": 0,
+  "modulesVerified": 531,
+  "auditedClosedTargets": 2,
+  "permittedAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "mathlibRevision": "520045ab14e26149ee970e2e617ca04b09bde5d6",
+  "mathlibTrackedTreeClean": true,
+  "sourceClosureFreshlyBuilt": true,
+  "certificateUrl": "downloads/verification.json",
+  "buildLogUrl": "downloads/verification-build.log"
+}

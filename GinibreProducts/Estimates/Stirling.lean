@@ -42,7 +42,7 @@ lemma log_stirlingSeq_le {n : ℕ} (hn : 0 < n) :
         1 / (12 * (m + 1 : ℕ) * ((m + 1 : ℕ) + 1)) := by
       push_cast
       field_simp
-      <;> ring
+      ring
     dsimp only [f]
     rw [← htel] at hstep
     push_cast at hstep ⊢
@@ -165,7 +165,6 @@ lemma binomialStirlingMain_eq {K n : ℕ} (hK : 0 < K) (hn : 0 < n) :
     congr 1
     push_cast
     field_simp [hk, hnR, Real.pi_ne_zero]
-    <;> ring
   unfold binomialStirlingMain stirlingFactorialMain
   rw [mul_mul_mul_comm, mul_div_mul_comm, hsqrts, hpowers]
   ring

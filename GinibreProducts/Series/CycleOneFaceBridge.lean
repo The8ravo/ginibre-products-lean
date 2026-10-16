@@ -55,7 +55,7 @@ private theorem cycleOneFaceKernel_derivative_times (K : ℕ) :
     change PowerSeries.derivative ℚ
       (-((K : ℚ) • PowerSeries.logOf f) - PowerSeries.logOf g) = _
     rw [map_sub, map_neg, hsmul, smul_eq_C_mul]
-    dsimp [a] <;> ring
+    dsimp [a] ; ring
   change (PowerSeries.derivative ℚ (cycleOneFaceKernel K)) * f * g =
     a * (a + 1) * PowerSeries.X
   calc
@@ -128,7 +128,6 @@ private theorem coeff_cycleOneFaceKernel_derivative (K n : ℕ) (hn : 2 ≤ n) :
             (((1 + PowerSeries.X : PowerSeries ℚ) ^ ((K + 1) * n - 1)) *
               cycleGeometricSeries K)) := by ring
   rw [hright, PowerSeries.coeff_C_mul, ← hnsub, PowerSeries.coeff_succ_X_mul]
-  <;> ring
 
 /-- The determinant supplied by the chain calculation has exactly the formal
 logarithm to which the Fuss--Catalan Lagrange theorem applies. -/

@@ -175,7 +175,7 @@ theorem IsDegreeTwoSuppression.high_survives {t : RibbonSuppressionTransport F H
 original minimum-degree-two graph. -/
 theorem IsDegreeTwoSuppression.vertex_range_iff {t : RibbonSuppressionTransport F H}
     (history : t.IsDegreeTwoSuppression)
-    (hminF : ∀ v, 2 ≤ F.graph.degree v) (hminH : ∀ v, 3 ≤ H.graph.degree v)
+    (_hminF : ∀ v, 2 ≤ F.graph.degree v) (hminH : ∀ v, 3 ≤ H.graph.degree v)
     (v : F.map.Vertex) :
     (∃ w, t.vertexMap w = v) ↔ 3 ≤ F.graph.degree v := by
   constructor

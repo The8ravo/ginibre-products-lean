@@ -37,10 +37,6 @@ def ofUnitLevels
   raw f := decide (level (Quotient.mk M.vertexSetoid (M.r0 f)) <
     level (Quotient.mk M.vertexSetoid f))
   along f := by
-    change decide (level (Quotient.mk M.vertexSetoid (M.r0 (M.r0 f))) <
-        level (Quotient.mk M.vertexSetoid (M.r0 f))) =
-      !decide (level (Quotient.mk M.vertexSetoid (M.r0 f)) <
-        level (Quotient.mk M.vertexSetoid f))
     rw [M.involutive0 f]
     rcases hunit f with h | h
     · have hlt : level (Quotient.mk M.vertexSetoid f) <

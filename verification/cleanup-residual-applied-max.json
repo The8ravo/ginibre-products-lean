@@ -1,0 +1,44 @@
+{
+  "status": "applied_not_compiled_frozen",
+  "parent_terminal_evidence": "Root confirmed session98895 terminal exit1 before authorizing these exact3 non-Ribbon fixes",
+  "lean_compiler_run": false,
+  "files": [
+    {
+      "source": "GinibreProducts/Cumulants/FaceConnectivity.lean",
+      "before_sha256": "02904D2844CA7B3F0A603CABC915E0AE2F3175F321DB760AEC85A3061CC986BB",
+      "after_sha256": "E220C148218DD442C820156B7DEB5F1AE53C0198C4BB408B3C542B1EEAEEBAD8",
+      "newline": "LF",
+      "insertions": [
+        {
+          "declaration": "GinibreProducts.Cumulants.PairingComponents.faceRelated_of_adjacent_map",
+          "before_line": 109,
+          "anchor": "/-- Map a chain by mapping each of its matching-edge steps. -/",
+          "text": "omit [DecidableEq ι] in"
+        },
+        {
+          "declaration": "GinibreProducts.Cumulants.PairingComponents.connected_singleton",
+          "before_line": 284,
+          "anchor": "",
+          "text": "omit [DecidableEq ι] in"
+        }
+      ]
+    },
+    {
+      "source": "GinibreProducts/Cumulants/FaceMap.lean",
+      "before_sha256": "289D94369A19B4F4FE889927A1F7F51893ECA74EAB90DB73A4E380CB415554AC",
+      "after_sha256": "A3313E0894193F033F9382C0902DF7C5FC05B475D394EF8F754B69F3ABB53B16",
+      "newline": "LF",
+      "insertions": [
+        {
+          "declaration": "GinibreProducts.Cumulants.PairingComponents.matchingMoment_faceFibers_eq_wickSum",
+          "before_line": 111,
+          "anchor": "/-- Every finite Wick matching sum is therefore an actual matching moment in",
+          "text": "omit [DecidableEq Face] in"
+        }
+      ]
+    }
+  ],
+  "fix_count": 3,
+  "source_log": "verification/cleanup-local-checks.log",
+  "no_other_sources_changed": true
+}

@@ -75,7 +75,7 @@ def actualCorners (w : Word K L) : List Corner := cornerRange w.extend 0 L
 theorem actualCorners_eq_directCorners (w : Word K L) :
     actualCorners w = Decorations.directCorners w.extend L := by
   simp only [actualCorners, cornerRange, Nat.zero_add, Nat.sub_zero,
-    List.range'_eq_map_range, List.map_map, Function.comp_apply, Decorations.directCorners]
+    List.range'_eq_map_range, List.map_map, Decorations.directCorners]
   apply List.map_congr_left
   intro i _
   change cornerAt w.extend (1 + i) = Decorations.directCorner w.extend i
@@ -89,7 +89,7 @@ theorem cornerAt_translate (c : ℕ → ℕ) (a p : ℕ) (hp : 0 < p) :
 theorem cornerRange_translate (c : ℕ → ℕ) (a b : ℕ) :
     cornerRange c a b = cornerRange (fun q => c (a + q)) 0 (b - a) := by
   simp only [cornerRange, Nat.zero_add, Nat.sub_zero, List.range'_eq_map_range,
-    List.map_map, Function.comp_apply]
+    List.map_map]
   apply List.map_congr_left
   intro i _
   change cornerAt c (a + 1 + i) = cornerAt (fun q => c (a + q)) (1 + i)
@@ -99,7 +99,7 @@ theorem cornerRange_translate (c : ℕ → ℕ) (a b : ℕ) :
 theorem cornerRange_zero_congr {c d : ℕ → ℕ} {len : ℕ}
     (h : ∀ p, p ≤ len → c p = d p) : cornerRange c 0 len = cornerRange d 0 len := by
   simp only [cornerRange, Nat.zero_add, Nat.sub_zero, List.range'_eq_map_range,
-    List.map_map, Function.comp_apply]
+    List.map_map]
   apply List.map_congr_left
   intro i hi
   have hib := List.mem_range.mp hi

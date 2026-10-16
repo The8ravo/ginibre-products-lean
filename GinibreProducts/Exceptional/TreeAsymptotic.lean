@@ -103,7 +103,7 @@ theorem oneFaceTreeTerm_pointwise_bound {N K n : ℕ}
     rw [abs_of_nonpos (by linarith : c - 1 ≤ 0)]
     dsimp [c]
     field_simp [hA1.ne']
-    <;> ring
+    ring
   have hratio : |c * q - 1| ≤ 1 / (A + 1) + 1 / (3 * (n : ℝ)) := by
     have hmul : c * |q - 1| ≤ 1 / (3 * (n : ℝ)) := by
       calc
@@ -124,7 +124,7 @@ theorem oneFaceTreeTerm_pointwise_bound {N K n : ℕ}
     dsimp [c, A, q]
     rw [hden]
     field_simp [hA.ne', hA1.ne']
-    <;> ring
+    ring
   rw [hterm]
   have hL := oneFaceTreeLeading_nonneg N K n
   have hfact : oneFaceTreeLeading N K n * c * q - oneFaceTreeLeading N K n =

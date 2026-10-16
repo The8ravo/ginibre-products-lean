@@ -1,0 +1,88 @@
+{
+  "status": "reviewed-no-checking-semantics-bypass-found",
+  "reviewedUtc": "2026-10-16T02:48:53.958828+00:00",
+  "scope": "Read-only source/evidence review; no migration or compiler launched.",
+  "migrationHelperSha256": "6497FD71C5FCF326237E43C3B13C640872E4732DA616A75B802E887FF687BCCD",
+  "migrationEvidenceSha256": "F0215234BF866182724C5CFA90FCC48924F753BA7564D5FCBC6AB7639A6A59B3",
+  "originalCheckpointSha256": "7AF405C85267219C82DC957BECA4DF65E0E5A44A2C25BB9753B89D85CAD0A359",
+  "approvedChangedInputs": [
+    "CheckProject.ps1",
+    "CheckLean.ps1",
+    "verification/BuildLean.py"
+  ],
+  "unchangedInputs": [
+    "lean-toolchain",
+    "lakefile.toml",
+    "lake-manifest.json",
+    "verification/VerifyAxiomAudit.ps1",
+    "verification/CheckMainClosure.ps1"
+  ],
+  "oldToolHashes": {
+    "CheckProject.ps1": "91B0D69C37CE1493191803050E1BE1A7AC074063C617525BAAEAA0DF8313E1EE",
+    "CheckLean.ps1": "58235A4F6788E3D21EAC9F3B0941B7F413F05AE537ECD6B645E48D235747C08C",
+    "lean-toolchain": "8E3538E0AB5F81A3EE04927D8838C8C674E0E112838B4B3CE87EC218143276AF",
+    "lakefile.toml": "A650573080E22010114E9008A7409AC1F5BE7FE68965AD24792972D4B944535C",
+    "lake-manifest.json": "45D396890AB2CFCD3ABD654E69BB669D3C8E0770D34363AD86C59C2BAC39BE88",
+    "verification/VerifyAxiomAudit.ps1": "ED223E6346B6DE6C40B208C40351E65697EBD0AFE82D8383818D6A5823690ADE",
+    "verification/CheckMainClosure.ps1": "DDB97DE14C4271885A029F649022331800198D4B89BFACEE0E892648F5863C64",
+    "verification/BuildLean.py": "D2502B8C4E633363F429871E0AF3B7457E61B285A6F26157EB8DB9989F6326BD"
+  },
+  "newToolHashes": {
+    "CheckProject.ps1": "45B7FA1FDF6F2B39374BFD0F78FABE393D19FF5D210E674E4E03E24F0F30D47D",
+    "CheckLean.ps1": "AFD58A520CA638E6ABC9A54463DFC4487ADD7BA8D9F9C0145484EA275B4655C9",
+    "lean-toolchain": "8E3538E0AB5F81A3EE04927D8838C8C674E0E112838B4B3CE87EC218143276AF",
+    "lakefile.toml": "A650573080E22010114E9008A7409AC1F5BE7FE68965AD24792972D4B944535C",
+    "lake-manifest.json": "45D396890AB2CFCD3ABD654E69BB669D3C8E0770D34363AD86C59C2BAC39BE88",
+    "verification/VerifyAxiomAudit.ps1": "ED223E6346B6DE6C40B208C40351E65697EBD0AFE82D8383818D6A5823690ADE",
+    "verification/CheckMainClosure.ps1": "DDB97DE14C4271885A029F649022331800198D4B89BFACEE0E892648F5863C64",
+    "verification/BuildLean.py": "C5A50CED6CA35F5F987E6E97465DAB963184B9E81094EF603674B69B21D6C5B9"
+  },
+  "oldBuildInputsSha256": "9417146A5DC1CD436F777CDDFCD82A3ED7DAF579BE6C988F8E19EC4F41BC0035",
+  "newBuildInputsSha256": "636D2906F57DA61C32C6E2500D2459AFFFEC58EDEFCED05C76DBC8785C8FE12A",
+  "shellPath": "C:\\Users\\Guangyi Zou\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe",
+  "shellSha256": "362A356CE7F0940EC74F73A8FC2C990A2CC24A38A11C90BBD8ECA947110AD139",
+  "independentChecks": {
+    "exactApprovedByteDiffs": true,
+    "allEightOldAndNewHashesMatchEvidence": true,
+    "preUpgradeSnapshotMatchesOldHashes": true,
+    "originalCheckpointDigestMatchesEvidence": true,
+    "sameStrictPolicyAndShellFingerprint": true,
+    "originalRecordsUniqueAndInActualClosure": true,
+    "originalRecordsDependencyClosedWithValidRecordedDigests": true,
+    "warningFlagsPreservedAndStrictReuseStillExcludesFalse": true,
+    "finalFreshNoReuseCertificateStillRequired": true,
+    "eightFrozenInputsUnchangedAtReviewEnd": true
+  },
+  "originalAcceptedRecords": 216,
+  "originalWarningfulRecords": 11,
+  "migrationExcludedChangedSources": [],
+  "currentSourceDifferencesFromHistoricalCheckpoint": [
+    "GinibreProducts.Decorations.GraphCoefficientEnvelope",
+    "GinibreProducts.Decorations.GraphFaceCoefficientEnvelope",
+    "GinibreProducts.Decorations.MixedGraphWeights",
+    "GinibreProducts.Estimates.GraphCutoff",
+    "GinibreProducts.Estimates.GraphIntegralTopology",
+    "GinibreProducts.Estimates.GraphKernelBounds",
+    "GinibreProducts.Estimates.SimplexEnvelope",
+    "GinibreProducts.Estimates.SimplexScaling",
+    "GinibreProducts.Limits.GraphGrowthCollapse",
+    "GinibreProducts.Ribbon.CycleBlockLowerOrder",
+    "GinibreProducts.Series.ContourMarks"
+  ],
+  "liveCheckpointSnapshot": {
+    "runId": "448221b7-8f3b-4c71-9371-9ff1004bde85",
+    "startedUtc": "2026-10-16T02:42:29.610916+00:00",
+    "updatedUtc": "2026-10-16T02:48:52Z",
+    "modules": 531,
+    "completed": 280,
+    "reused": 204,
+    "warningCount": 15,
+    "complete": false
+  },
+  "limits": [
+    "Original object bytes were validated by the migration at execution; active rebuilding now replaces objects, so this review does not assert their historical bytes from current files.",
+    "Retained cache records are candidates; BuildLean independently rechecks current source/object/dependency hashes and requires warningFree=True for strict reuse.",
+    "The migration is a development checkpoint operation, not a final proof certificate."
+  ],
+  "nonblockingRobustnessNote": "Checkpoint migration writes are not atomic. An interrupted write can invalidate cleanup progress, but parsing fails rather than silently accepting a partial certificate."
+}

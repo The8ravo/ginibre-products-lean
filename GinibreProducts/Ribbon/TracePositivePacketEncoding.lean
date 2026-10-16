@@ -76,6 +76,7 @@ variable {s K h : ℕ} [NeZero K] {n : Fin s → ℕ}
     {hs : 0 < s} {hK : 0 < K} {hn : ∀ j, 0 < n j} {hh : 0 < h}
     {q : ClassIndex s h} (A : PresentedMatching hs hK hn hh q)
 
+omit [NeZero K] in
 theorem planLevelData_eq_pullback :
     PositiveTracePacket.levels A.wordPlan =
       A.core.pruning.ribbonLevelData.pullback A.subdivisionIso := by
@@ -91,10 +92,12 @@ def planStartEquiv :
       A.core.pruning.core.orientation.StartFlag :=
   A.core.pruning.ribbonLevelData.startEquiv A.subdivisionIso A.subdivisionIso_endpoint
 
+omit [NeZero K] in
 theorem planStartEquiv_val
     (a : (PositiveTracePacket.ribbon A.wordPlan).orientation.StartFlag) :
     (A.planStartEquiv a).val = A.subdivisionIso.equiv a.val := rfl
 
+omit [NeZero K] in
 theorem planStartEquiv_next
     (a : (PositiveTracePacket.ribbon A.wordPlan).orientation.StartFlag) :
     A.planStartEquiv ((PositiveTracePacket.ribbon A.wordPlan).orientation.boundaryStep a) =
@@ -105,6 +108,7 @@ theorem planStartEquiv_next
 def planPeriods (a : (PositiveTracePacket.ribbon A.wordPlan).orientation.StartFlag) : ℕ :=
   A.core.pruning.rowPeriods (A.planStartEquiv a)
 
+omit [NeZero K] in
 theorem planPhase_eq
     (a : (PositiveTracePacket.ribbon A.wordPlan).orientation.StartFlag) :
     (PositiveTracePacket.levels A.wordPlan).incomingPhase a =
@@ -113,6 +117,7 @@ theorem planPhase_eq
   exact A.core.pruning.ribbonLevelData.pullback_incomingPhase
     A.subdivisionIso A.subdivisionIso_endpoint a
 
+omit [NeZero K] in
 theorem planResidualLength_eq
     (a : (PositiveTracePacket.ribbon A.wordPlan).orientation.StartFlag) :
     (PositiveTracePacket.levels A.wordPlan).residualLength a (A.planPeriods a) =
@@ -139,6 +144,7 @@ def planRowSlots :
   Equiv.sigmaCongr A.planStartEquiv (fun a =>
     finCongr (congrArg (fun L => L + 1) (A.planResidualLength_eq a)))
 
+omit [NeZero K] in
 theorem planRowSlots_val
     (x : SignedPairing.BoundarySlots
       (fun a => (PositiveTracePacket.levels A.wordPlan).residualLength a (A.planPeriods a))) :
@@ -148,6 +154,7 @@ def planTerminalIso :
     FlagIso (PositiveTracePacket.frame hs A.wordPlan).terminal.map A.core.reduced.map :=
   (PositiveTracePacket.frame hs A.wordPlan).iso.trans A.coreIso.symm
 
+omit [NeZero K] in
 private theorem planTerminalIso_side
     (a : (PositiveTracePacket.frame hs A.wordPlan).terminal.map.Side) :
     A.coreIso.sideEquiv (A.planTerminalIso.sideEquiv a) =
@@ -159,6 +166,7 @@ private theorem planTerminalIso_side
       rw [A.coreIso.equiv.apply_symm_apply]
       rfl
 
+omit [NeZero K] in
 theorem planOwner_eq
     (a : (PositiveTracePacket.ribbon A.wordPlan).orientation.StartFlag) :
     (PositiveTracePacket.frame hs A.wordPlan).owner a =

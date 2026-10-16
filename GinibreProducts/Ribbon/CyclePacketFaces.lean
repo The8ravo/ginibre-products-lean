@@ -30,6 +30,7 @@ theorem cycleFaceEquivBool_coordinate (hN : 0 < N) (i : Fin N) (c : Bool) :
   change (e.symm (i, false, c)).2.2 = c
   rw [← he, e.symm_apply_apply]
 
+omit [NeZero K] in
 /-- The two labelled faces are exactly the original strip-side bit. -/
 theorem faceLabel_false_startEquiv (W : HeightWord K N) (a : CycleColoredContours.Coordinate N) :
     faceLabel W false (W.startEquiv false a) = finTwoEquiv.symm a.2 := by
@@ -38,6 +39,7 @@ theorem faceLabel_false_startEquiv (W : HeightWord K N) (a : CycleColoredContour
       (Quotient.mk _ (a.1, a.2 && false, a.2))) = _
   simp only [Bool.and_false, cycleFaceEquivBool_coordinate]
 
+omit [NeZero K] in
 theorem faceLabel_true_startEquiv (W : HeightWord K N) (a : CycleColoredContours.Coordinate N) :
     faceLabel W true (W.startEquiv true a) = (0 : Fin 1) := by
   apply Fin.ext
@@ -64,6 +66,7 @@ theorem packet_powers_eq_boundaryPowers {W : HeightWord K N} {τ : Bool}
     P.powers j = boundaryPowers W τ P.sizes j :=
   Nat.card_congr (packetTopEquivMark P j)
 
+omit [NeZero K] in
 /-- All labelled choices are independent actual top occurrences. -/
 theorem natCard_marks (W : HeightWord K N) (τ : Bool) (sizes : CycleColoredContours.Coordinate N → ℕ) :
     Nat.card (Marks W τ sizes) = ∏ j, boundaryPowers W τ sizes j := by

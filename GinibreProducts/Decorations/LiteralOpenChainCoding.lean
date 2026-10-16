@@ -157,7 +157,7 @@ theorem endToColors_endFromColors {c : Fin (K + 1)} (e : LiteralEndColors K c) :
 theorem endFromColors_endToColors (c : Fin (K + 1)) (e : EndChainData K c.val) :
     endFromColors (endToColors c e) = e := by
   cases e with
-  | inl i => simp only [endFromColors, endToColors, endPeak, dif_pos rfl]; rfl
+  | inl i => simp only [endFromColors, endToColors, endPeak]; rfl
   | inr p =>
       have hp := p.1.isLt
       have hc := c.isLt
@@ -166,7 +166,7 @@ theorem endFromColors_endToColors (c : Fin (K + 1)) (e : EndChainData K c.val) :
         have hv := congrArg Fin.val he
         change K - p.1.val = c.val at hv
         omega
-      simp only [endFromColors, endToColors, hn, dif_neg]
+      simp only [endFromColors, endToColors, hn]
       apply congrArg Sum.inr
       apply Sigma.ext
       · apply Fin.ext

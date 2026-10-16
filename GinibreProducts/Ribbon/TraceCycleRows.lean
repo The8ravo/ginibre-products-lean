@@ -38,6 +38,7 @@ local notation "C" => D.cycleNormalizationCoordinates hdef root hδ
 
 include hδ
 
+omit [NeZero K] in
 theorem cycleRow_level (x : CycleColoredContours.Coordinate D.cycleVertexCount) :
     D.ribbonLevelData.startLevel (C x) = (W).level x.1 := by
   change D.cycleLevel (Quotient.mk _
@@ -45,6 +46,7 @@ theorem cycleRow_level (x : CycleColoredContours.Coordinate D.cycleVertexCount) 
   exact (D.cycleNormalizationIso_level_flag hdef root _).trans
     ((W).vertexLevel_startEquiv τ x)
 
+omit [NeZero K] in
 theorem cycleRow_down (x : CycleColoredContours.Coordinate D.cycleVertexCount) :
     D.ribbonLevelData.down (C x) = (W).down x.1 := by
   have h := D.cycleNormalizationCoordinates_transpose hdef root hδ x
@@ -52,6 +54,7 @@ theorem cycleRow_down (x : CycleColoredContours.Coordinate D.cycleVertexCount) :
   rw [FaceOrientation.startPairing_transpose] at h
   exact h
 
+omit [NeZero K] in
 private theorem cycleRow_previous_index (x : CycleColoredContours.Coordinate D.cycleVertexCount) :
     ((C).symm (D.core.orientation.boundaryStep.symm (C x))).1 = (W).prev x.1 := by
   let y := (C).symm (D.core.orientation.boundaryStep.symm (C x))
@@ -66,6 +69,7 @@ private theorem cycleRow_previous_index (x : CycleColoredContours.Coordinate D.c
   rw [(W).prev_next] at hp
   exact hp.symm
 
+omit [NeZero K] in
 theorem cycleRow_previous_down (x : CycleColoredContours.Coordinate D.cycleVertexCount) :
     D.ribbonLevelData.down (D.ribbonLevelData.previous (C x)) =
       (W).down ((W).prev x.1) := by
@@ -74,11 +78,13 @@ theorem cycleRow_previous_down (x : CycleColoredContours.Coordinate D.cycleVerte
   rw [(C).apply_symm_apply, D.cycleRow_previous_index hdef root hδ] at hh
   exact hh
 
+omit [NeZero K] in
 theorem cycleRow_passage (x : CycleColoredContours.Coordinate D.cycleVertexCount) :
     D.ribbonLevelData.passage (C x) = (W).passage x.1 := by
   simp only [RibbonColoredContours.LevelData.passage, HeightWord.passage,
     D.cycleRow_previous_down hdef root hδ, D.cycleRow_down hdef root hδ]
 
+omit [NeZero K] in
 theorem cycleRow_phase (x : CycleColoredContours.Coordinate D.cycleVertexCount) :
     D.transport.traceExpansionPhase (C x) = (W).incomingPhase x.1 := by
   rw [D.rowPhase_eq, D.ribbonLevelData.incomingPhase_eq_signed]
@@ -145,6 +151,7 @@ theorem cycleRow_length_start (a : ((W).orientation τ).StartFlag) :
   rw [Equiv.symm_apply_apply]
   exact (D.cycleRow_length hdef root hδ x).symm
 
+omit [NeZero K] in
 theorem cycleRow_phase_start (a : ((W).orientation τ).StartFlag) :
     (W).phase τ a = D.transport.traceExpansionPhase (E a) := by
   obtain ⟨x, rfl⟩ := ((W).startEquiv τ).surjective a
@@ -335,6 +342,7 @@ theorem cycleOriginalWordChart_matching : (D.cycleOriginalWordChart hdef root h�
   rw [D.expansionContours_original_matching, D.expansionContoursWordChart_slots] at h
   exact h
 
+omit [NeZero K] in
 theorem cycleNormalizationCoordinates_root :
     C (⟨0, (W).length_pos⟩, false) = root := by
   apply Subtype.ext

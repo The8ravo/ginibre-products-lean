@@ -108,6 +108,7 @@ theorem global_minus_adjacent_bound
       simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
       ring
 
+omit [Fintype P.RotationOrbit] in
 /-- The numerical products are exactly a single integer color power. -/
 theorem graphSignEnvelope_eq_zpow (K : ℕ) (sign : Dart → Bool) :
     graphSignEnvelope P K sign =
@@ -135,7 +136,9 @@ theorem graphSignEnvelope_eq_zpow (K : ℕ) (sign : Dart → Bool) :
         ((K : ℝ) + 1) ^ (-(adjacentMinusCount sign P.rotation : ℤ)) := by
       simp only [zpow_natCast, zpow_neg, inv_pow]
     _ = _ := by
-      rw [← zpow_add₀ hbase, ← zpow_add₀ hbase] <;> congr 1 <;> ring
+      rw [← zpow_add₀ hbase, ← zpow_add₀ hbase] ; congr 1
+
+omit [Fintype P.RotationOrbit] in
 
 theorem graphSignEnvelope_nonneg (K : ℕ) (sign : Dart → Bool) :
     0 ≤ graphSignEnvelope P K sign := by
@@ -156,6 +159,8 @@ theorem graphSignEnvelope_le_zpow (K : ℕ)
   rw [graphSignEnvelope_eq_zpow]
   apply zpow_le_zpow_right₀ (le_add_of_nonneg_left (Nat.cast_nonneg K))
   omega
+
+omit [Fintype P.RotationOrbit] in
 
 /-- There are exactly four independent half-edge sign pairs per edge. -/
 theorem graph_sign_choice_card :
@@ -200,7 +205,7 @@ theorem summed_graphSignEnvelope_le (K : ℕ)
       ring
     _ = _ := by
       rw [← zpow_add₀ hbase]
-      congr 1 <;> congr 1 <;> ring
+      congr 1 ; congr 1 ; ring
 
 /-- The natural-exponent form uses the actual degree-three handshaking
 bound to prove `V ≤ E` before removing integer powers. -/

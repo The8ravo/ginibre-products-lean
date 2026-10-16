@@ -19,6 +19,8 @@ noncomputable section
 variable {Face Edge : Type*} [Fintype Face] [DecidableEq Face]
   [Fintype Edge] [DecidableEq Edge]
 
+omit [DecidableEq Edge] in
+
 /-- The cutoff side sum converges uniformly over all integer perimeters whose
 rescalings lie in the fixed compact window.  The mesh scale is an arbitrary
 real number and the edge regularizer is its actual nonnegative reciprocal. -/
@@ -52,6 +54,8 @@ theorem normalizedCutoffGraphSideSum_uniform_limit
       _ = _ := rfl
   rw [hExact]
   simpa only [Real.dist_eq, abs_sub_comm] using hqa x
+
+omit [DecidableEq Edge] in
 
 /-- The same actual finite-sum limit along any diverging real scale. -/
 theorem normalizedCutoffGraphSideSum_uniform_limit_comp

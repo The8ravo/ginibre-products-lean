@@ -51,7 +51,7 @@ theorem sum_allowed_regular_modes (mode : Edge → Bool) (a : Edge → Bool → 
     _ = _ := by
       apply Finset.prod_congr rfl
       intro e _
-      cases mode e <;> simp [Fintype.sum_bool]
+      cases mode e <;> simp []
 
 /-- The exact finite rearrangement allows the decoration type to depend
 on the direct mode. No sign, positivity, or asymptotic assumption is used. -/

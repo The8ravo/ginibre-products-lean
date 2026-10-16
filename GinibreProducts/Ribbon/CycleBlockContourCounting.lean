@@ -137,6 +137,7 @@ theorem natCard_twoFaceAt (B : RootedBlockData K r)
   intro q hq
   exact corner_bigradeSeries B phase q
 
+omit [NeZero K] in
 theorem rationalSeriesMap_weight (B : RootedBlockData K r) :
     rationalSeriesMap (rootedBlockWeight B (X : PowerSeries ℕ) X
       (fussCatalanSeries K) (fussCatalanSeries K)) =
@@ -146,6 +147,7 @@ theorem rationalSeriesMap_weight (B : RootedBlockData K r) :
   have hF : rationalSeriesMap (fussCatalanSeries K) = cycleTreeSeries K := rfl
   simp only [rootedBlockWeight, pairFactor, map_prod, map_mul, map_pow, hX, hF]
 
+omit [NeZero K] in
 theorem rationalBivariateMap_weight (B : RootedBlockData K r) :
     rationalBivariateMap (rootedBlockWeight B (bivariateU : BivariateSeries ℕ) bivariateV
       (bivariateUMap (fussCatalanSeries K)) (bivariateVMap (fussCatalanSeries K))) =

@@ -256,8 +256,8 @@ noncomputable def inducedFlatten (S T : Finset G.Vertex) (hTS : T ⊆ S) :
     { toFun := fun v => ⟨v.val.val, (G.mem_retainedInside S T v.val).mp v.property⟩
       invFun := fun v =>
         ⟨⟨v.val, hTS v.property⟩, (G.mem_retainedInside S T _).mpr v.property⟩
-      left_inv := fun v => Subtype.ext (Subtype.ext rfl)
-      right_inv := fun v => Subtype.ext rfl }
+      left_inv := fun _v => Subtype.ext (Subtype.ext rfl)
+      right_inv := fun _v => Subtype.ext rfl }
   darts :=
     { toFun := fun d =>
         ⟨d.val.val,
@@ -267,8 +267,8 @@ noncomputable def inducedFlatten (S T : Finset G.Vertex) (hTS : T ⊆ S) :
         ⟨⟨d.val, hTS d.property.1, hTS d.property.2⟩,
           (G.mem_retainedInside S T _).mpr d.property.1,
           (G.mem_retainedInside S T _).mpr d.property.2⟩
-      left_inv := fun d => Subtype.ext (Subtype.ext rfl)
-      right_inv := fun d => Subtype.ext rfl }
+      left_inv := fun _d => Subtype.ext (Subtype.ext rfl)
+      right_inv := fun _d => Subtype.ext rfl }
   vertex_commutes _ := Subtype.ext rfl
   flip_commutes _ := Subtype.ext rfl
 

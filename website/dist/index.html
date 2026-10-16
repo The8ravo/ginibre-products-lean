@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="High trace moments of real Ginibre products, by Dang-Zheng Liu and Guangyi Zou. Read the paper alongside its Lean formalization and verification record.">
+  <title>High trace moments of real Ginibre products</title>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="vendor/katex/katex.min.js"></script>
+  <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div id="sidebar-shade" class="sidebar-shade" hidden></div>
+  <aside id="contents-sidebar" class="sidebar" aria-label="Paper navigation">
+    <div class="sidebar-brand">
+      <a href="#paper" class="brand" aria-label="Ginibre products — paper home">
+        <svg class="brand-mark" viewBox="0 0 32 36" fill="none" aria-hidden="true"><path d="M5 9h22M5 18h22M5 27h22M10 4v28M22 4v28" stroke="currentColor" stroke-width="1.1"/><path d="M10 9c10 0 2 18 12 18M22 9c-10 0-2 18-12 18" stroke="currentColor" stroke-width="2"/></svg>
+        <span>Ginibre<br>products</span>
+      </a>
+      <button id="close-contents" class="icon-button close-contents" aria-label="Close contents"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="sidebar-kicker">The paper &amp; its formalization</div>
+    <button id="sidebar-search" class="sidebar-search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Search</span><kbd>/</kbd></button>
+    <div class="contents-heading">Contents</div>
+    <nav id="paper-toc" class="paper-toc" aria-label="Table of contents"><a href="#paper" class="toc-link is-active">Overview</a></nav>
+    <div class="sidebar-footer">
+      <a id="sidebar-verification" class="sidebar-verification" href="#verification"><span class="status-dot pending"></span><span id="sidebar-status">Verification record</span><span aria-hidden="true">↗</span></a>
+      <span class="sidebar-note">Mathematics, with source.</span>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <button id="open-contents" class="icon-button open-contents" aria-label="Open contents" aria-expanded="false" aria-controls="contents-sidebar"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <nav class="view-tabs" aria-label="Reader views">
+        <a class="view-tab is-active" href="#paper" data-view="paper" aria-current="page">Paper</a>
+        <a class="view-tab" href="#lean" data-view="lean">Lean explorer</a>
+        <a class="view-tab" href="#verification" data-view="verification">Verification</a>
+      </nav>
+      <div class="header-links">
+        <a class="header-link" href="downloads/ginibre-products.pdf" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a>
+        <button id="print-paper" class="header-link" title="Print the paper"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/><path d="M17 11h.01"/></svg><span>Print</span></button>
+        <a id="repository-link" class="header-link" href="https://github.com/The8ravo/ginibre-products-lean" target="_blank" rel="noopener noreferrer"><span>GitHub</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+        <button id="header-search" class="icon-button" aria-label="Search paper and Lean source"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section id="view-paper" class="reader-view" aria-label="Paper">
+        <div class="paper-heading">
+          <div class="eyebrow"><span class="eyebrow-rule"></span>Research paper <span class="eyebrow-separator">/</span> Lean formalization</div>
+          <h1 id="paper-title">High trace moments of<br class="title-break"> real Ginibre products</h1>
+          <div id="paper-authors" class="paper-authors"><span>Dang-Zheng Liu</span><span class="author-separator">&amp;</span><span>Guangyi Zou</span></div>
+          <div id="paper-affiliations" class="paper-affiliations"></div>
+          <div class="paper-meta"><a href="downloads/ginibre-products.pdf" target="_blank" rel="noopener">Read the PDF <span aria-hidden="true">↗</span></a><span class="meta-divider"></span><a href="downloads/product-RMT.tex" download>Manuscript source <span aria-hidden="true">↗</span></a><span class="meta-divider"></span><a href="#lean">Explore the Lean source <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <article id="paper-article" class="paper-article" aria-label="Full manuscript">
+          <div class="paper-loading" role="status"><span class="loading-rule"></span>Loading the manuscript…</div>
+        </article>
+        <footer class="paper-footer"><span>High trace moments of real Ginibre products</span><a href="#paper">Back to the beginning <span aria-hidden="true">↑</span></a></footer>
+      </section>
+
+      <section id="view-lean" class="reader-view utility-view" aria-labelledby="lean-title" hidden>
+        <div class="eyebrow"><span class="eyebrow-rule"></span>The formalization</div>
+        <h1 id="lean-title" class="utility-title">Lean explorer</h1>
+        <p class="utility-lead">Read the declarations behind the paper, in their original source files.</p>
+        <div id="lean-summary" class="index-summary" aria-live="polite">Loading the source index…</div>
+        <div id="main-declarations" class="main-declarations"></div>
+        <div class="explorer-toolbar">
+          <label class="field-search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="lean-search" type="search" placeholder="Find a declaration or module" autocomplete="off" spellcheck="false" aria-label="Filter Lean declarations"></label>
+          <label class="kind-filter"><span class="sr-only">Declaration kind</span><select id="lean-kind"><option value="">All declarations</option></select></label>
+        </div>
+        <div class="explorer-layout">
+          <nav class="module-panel" aria-label="Lean modules"><div class="module-panel-heading"><span>Modules</span><button id="clear-module" class="text-button" hidden>Clear</button></div><div id="module-list" class="module-list"></div></nav>
+          <div class="declaration-panel"><div id="module-detail"></div><div id="declaration-count" class="declaration-count" aria-live="polite"></div><div id="declaration-list" class="declaration-list"></div><button id="load-declarations" class="load-more" hidden>Show more declarations</button></div>
+        </div>
+      </section>
+
+      <section id="view-verification" class="reader-view utility-view verification-view" aria-labelledby="verification-title" hidden>
+        <div class="eyebrow"><span class="eyebrow-rule"></span>The build record</div>
+        <h1 id="verification-title" class="utility-title">Verification</h1>
+        <p class="utility-lead">The recorded compiler result, checked targets, and source provenance.</p>
+        <div id="verification-content"><div class="paper-loading" role="status"><span class="loading-rule"></span>Loading the verification record…</div></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="search-dialog" class="search-dialog" aria-label="Search paper and Lean declarations">
+    <form method="dialog" class="search-heading"><label class="global-search-field"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="global-search" type="search" autocomplete="off" spellcheck="false" placeholder="Search the paper and Lean declarations" aria-label="Search query"></label><button class="search-escape" aria-label="Close search">Esc</button></form>
+    <div id="search-results" class="search-results" aria-live="polite"><p class="search-hint">Search a theorem, a phrase, or a Lean declaration.</p></div>
+    <div class="search-footer"><span>Paper &amp; source index</span><span><kbd>Esc</kbd> to close</span></div>
+  </dialog>
+
+  <dialog id="source-dialog" class="source-dialog" aria-labelledby="source-title">
+    <div class="source-header"><div class="source-heading"><span class="eyebrow">Lean source</span><h2 id="source-title">Source file</h2><div id="source-path" class="source-path"></div></div><button id="close-source" class="icon-button" aria-label="Close source"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="source-toolbar"><span id="source-location"></span><div><button id="copy-source" class="text-button" disabled>Copy source</button><a id="source-github" class="text-button" target="_blank" rel="noopener noreferrer" hidden>GitHub <span aria-hidden="true">↗</span></a></div></div>
+    <div id="source-code" class="source-code" tabindex="0" aria-label="Source code with line numbers"></div>
+    <div id="source-status" class="source-status" aria-live="polite"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><p class="noscript">Enable JavaScript to read the full manuscript and browse its source. You can also <a href="downloads/product-RMT.tex">download the manuscript</a>.</p></noscript>
+</body>
+</html>

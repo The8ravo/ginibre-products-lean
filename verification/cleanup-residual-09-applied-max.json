@@ -1,0 +1,804 @@
+{
+  "schema_version": 1,
+  "owner": "/root/reuse_audit_max",
+  "recorded_utc": "2026-10-16T02:57:19.2798365Z",
+  "status": "applied_sources_frozen_pending_root_compilation",
+  "authorization": "Root confirmed run91238 terminal exit1 at TraceBoundaryPhases, all workers drained and final checkpoint301/531; authorized all current11 non-Ribbon warning modules and confirmed local omit cascades.",
+  "originating_run_id": "448221b7-8f3b-4c71-9371-9ff1004bde85",
+  "evidence_manifest": "verification/batch09-warning-proposals-nonribbon.json",
+  "evidence_sha256_before": "6535F329C67E1B609240FFE5ABC4AEC620B9D49DB8BADC512B5F7C3BEC338362",
+  "evidence_sha256_after": "6535F329C67E1B609240FFE5ABC4AEC620B9D49DB8BADC512B5F7C3BEC338362",
+  "evidence_preserved_byte_exact": true,
+  "applied_declaration_omit_proposals": 40,
+  "changed_lean_files": 11,
+  "actual_warning_declarations": 20,
+  "dependency_confirmed_additional_declarations": 20,
+  "files": [
+    {
+      "path": "GinibreProducts/Estimates/CutoffLatticeBridge.lean",
+      "sha256_before": "42C5D2D3C8EFA446C4406440F326ED1860F2BDDDB98AA383C5DF24292C106CAF",
+      "sha256_after": "B1995DDD2592A9628CD4FA36A77A259D30640AA08514DED74D9816EBD54BA936",
+      "proposal_count": 3,
+      "applied_proposal_ids": [
+        "batch09-faceGridAdmissible_of_gatedGraphKernel_ne_zero",
+        "batch09-sum_gatedGraphKernel_eq_uniformFaceGrid",
+        "batch09-normalizedCutoffGraphSideSum_eq_integerLatticeQuadrature"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Estimates/FaceEnvelope.lean",
+      "sha256_before": "9B070CF9E14822C2CCD08DC04EDD885F046CDCFDA75FAA0832E0870252155BCE",
+      "sha256_after": "DE3F5654C2770A26072168FB132D2BE918C7A7C56BB76CB76CC7514013DD2A1E",
+      "proposal_count": 5,
+      "applied_proposal_ids": [
+        "batch09-positiveFaceFiber_iff_simplexPositive",
+        "batch09-sidePowerEnvelope_eq_prod_simplexQuarterEnvelope",
+        "batch09-integrable_sidePowerEnvelope",
+        "batch09-integral_sidePowerEnvelope_eq_prod",
+        "batch09-integral_sidePowerEnvelope_le"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Estimates/FaceEnvelopeBoundary.lean",
+      "sha256_before": "61D558AADE43EB63814668FB329FEF24784E18EDD29093AAA40F86BC8C0FE2D8",
+      "sha256_after": "AEEA500551F3F89B0124A040CBEA8C9188A8CF2B24110EA683FA98FE766F7F31",
+      "proposal_count": 2,
+      "applied_proposal_ids": [
+        "batch09-measurableSet_sideLength_small",
+        "batch09-integrable_sidePowerBoundaryEnvelope"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Estimates/GraphCutoffBounds.lean",
+      "sha256_before": "17856D92B487246BA40B2C3E3276705E53F067258A07BF75CD06BB020F5B148C",
+      "sha256_after": "6F2263C11FD91B6FAF23323A3B647113B3FC7C3BAEE80B228858D54EE164E6EA",
+      "proposal_count": 8,
+      "applied_proposal_ids": [
+        "batch09-regularizedRawGraphKernel_nonneg_of_mem_faceSimplex",
+        "batch09-gatedGraphKernel_eq_cutoff_mul_regularizedRawGraphKernel",
+        "batch09-gatedGraphKernel_nonneg_of_mem_faceSimplex",
+        "batch09-gatedGraphKernel_le_regularizedRawGraphKernel",
+        "batch09-regularizedRawGraphKernel_sub_gatedGraphKernel_le_boundary",
+        "batch09-graphCutoffKernel_nonneg",
+        "batch09-graphCutoffKernel_le_graphIntegrand",
+        "batch09-graphIntegrand_sub_graphCutoffKernel_le_boundaryEnvelope"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Estimates/GraphCutoffIntegral.lean",
+      "sha256_before": "5E00BC40EF367EF8565A54F7B16726DF17C722515C44640F96A2D72C3DA39B47",
+      "sha256_after": "52FAFB96CD7DF9FE6A2A2900B21225DF71C0923FBB1541F01407D66152C400B2",
+      "proposal_count": 6,
+      "applied_proposal_ids": [
+        "batch09-graphIntegral_eq_integral",
+        "batch09-graphIntegral_eq_integral_raw_positiveFaceFiber",
+        "batch09-graphCutoffBoxIntegral_eq_integral",
+        "batch09-continuous_graphCutoffKernel",
+        "batch09-integrable_graphCutoffKernel",
+        "batch09-abs_graphIntegral_sub_graphCutoffBoxIntegral_le_boundaryEnvelope"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Estimates/GraphCutoffQuadrature.lean",
+      "sha256_before": "E5EE18AD26972204447470F2CBDF917D893C6B53B83EC977324D2CF516FEC1EF",
+      "sha256_after": "DC8D7136B36DD4FAAADD55A9BBB813AEFE6B9DD26FB35C30A56948A741E49100",
+      "proposal_count": 5,
+      "applied_proposal_ids": [
+        "batch09-continuous_graphCutoffBoxIntegral",
+        "batch09-continuous_joint_meshGatedGraphKernel",
+        "batch09-tendstoUniformly_meshGatedGraphKernel_quadrature",
+        "batch09-tendstoUniformly_physicalGraphCutoffQuadrature",
+        "batch09-tendstoUniformly_physicalGraphCutoffQuadrature_normalized"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Estimates/GraphIntegrability.lean",
+      "sha256_before": "B23DAD60329A815997A31B90CFFB42EDE2666C3E5973E3379B1FF781BE9776F1",
+      "sha256_after": "F48B476353FE936F8061C5F55823E3BD1D09099A01B57143246DE96F3EFD946A",
+      "proposal_count": 2,
+      "applied_proposal_ids": [
+        "batch09-integrable_graphIntegrand",
+        "batch09-graphIntegral_nonneg"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Estimates/GraphLatticeBoundary.lean",
+      "sha256_before": "8030F80FB6F647BDD77A55F1521AF982E7927F290B1C5369AE4571B0A4D69216",
+      "sha256_after": "AB00BADB51624CDCB04D81931ABC63D1C2C4F2103FA7B2773A970CD4C26BA3CC",
+      "proposal_count": 1,
+      "applied_proposal_ids": [
+        "batch09-graphBoundaryTerm_le_separated"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Estimates/SideSumScaling.lean",
+      "sha256_before": "E8C884507FB2C6A3D33B4C0FC5BABAF1722D8EC81E95E44582C75ACCC25ED548",
+      "sha256_after": "1B52F5F34D641006AE18F247CF18741099C1DBB2BA01544D32B8FA779DD641E0",
+      "proposal_count": 3,
+      "applied_proposal_ids": [
+        "batch09-regularizedRawGraphKernel_rescaledFaceCounts",
+        "batch09-normalized_regularizedRawGraphKernel_rescaledFaceCounts",
+        "batch09-normalizedGraphSideSum_eq_rescaledKernel_sum"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Estimates/SimplexBoundaryScaling.lean",
+      "sha256_before": "62D164992EEA759703B3361425A1A675F8A82C14D848013E863774650FD70C44",
+      "sha256_after": "DA9719A447BEA9524C6D6CD871DF42B24269A771025A255424C0BD2DA0C27411",
+      "proposal_count": 4,
+      "applied_proposal_ids": [
+        "batch09-measurableSet_simplexClosedSmallSide",
+        "batch09-simplexQuarterBoundaryEnvelope_nonneg",
+        "batch09-simplexQuarterClosedBoundaryEnvelope_nonneg",
+        "batch09-simplexQuarterClosedBoundaryEnvelope_le_scaledOpen"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Limits/LiteralFixedGraphBound.lean",
+      "sha256_before": "F101EC35D4974394D0C6E955AE9F2DE2C0591F61166CAA9D440BCDB99951C9B8",
+      "sha256_after": "3718E4A84AB30D6B09A423BB253BD882D1C2994F30950562A8D06B09B303721A",
+      "proposal_count": 1,
+      "applied_proposal_ids": [
+        "batch09-literalMarkedGraphSector_nonneg"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    }
+  ],
+  "applied_proposals": [
+    {
+      "id": "batch09-positiveFaceFiber_iff_simplexPositive",
+      "path": "GinibreProducts/Estimates/FaceEnvelope.lean",
+      "declaration": "GinibreProducts.Estimates.positiveFaceFiber_iff_simplexPositive",
+      "original_line": 23,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[Fintype Face]",
+        "[DecidableEq Face]"
+      ],
+      "exact_anchor": "theorem positiveFaceFiber_iff_simplexPositive (d : Face → ℕ) (x : Face → ℝ)\n",
+      "exact_replacement": "omit [Fintype Face] [DecidableEq Face] in\n\ntheorem positiveFaceFiber_iff_simplexPositive (d : Face → ℕ) (x : Face → ℝ)\n",
+      "dependency_review": "Exact current-run unused-section-instance diagnostic.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-sidePowerEnvelope_eq_prod_simplexQuarterEnvelope",
+      "path": "GinibreProducts/Estimates/FaceEnvelope.lean",
+      "declaration": "GinibreProducts.Estimates.sidePowerEnvelope_eq_prod_simplexQuarterEnvelope",
+      "original_line": 34,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "omitted_instances": [
+        "[DecidableEq Face]"
+      ],
+      "exact_anchor": "theorem sidePowerEnvelope_eq_prod_simplexQuarterEnvelope (d : Face → ℕ) (x : Face → ℝ)\n",
+      "exact_replacement": "omit [DecidableEq Face] in\n\ntheorem sidePowerEnvelope_eq_prod_simplexQuarterEnvelope (d : Face → ℕ) (x : Face → ℝ)\n",
+      "dependency_review": "Only narrowed local factorization/equivalence, PiCurry and dependent Fubini. Product index finiteness retained; all per-face simplex charts use canonical Fin(d f) decidability.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-integrable_sidePowerEnvelope",
+      "path": "GinibreProducts/Estimates/FaceEnvelope.lean",
+      "declaration": "GinibreProducts.Estimates.integrable_sidePowerEnvelope",
+      "original_line": 55,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "omitted_instances": [
+        "[DecidableEq Face]"
+      ],
+      "exact_anchor": "theorem integrable_sidePowerEnvelope (d : Face → ℕ) (x : Face → ℝ)\n",
+      "exact_replacement": "omit [DecidableEq Face] in\n\ntheorem integrable_sidePowerEnvelope (d : Face → ℕ) (x : Face → ℝ)\n",
+      "dependency_review": "Only narrowed local factorization/equivalence, PiCurry and dependent Fubini. Product index finiteness retained; all per-face simplex charts use canonical Fin(d f) decidability.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-integral_sidePowerEnvelope_eq_prod",
+      "path": "GinibreProducts/Estimates/FaceEnvelope.lean",
+      "declaration": "GinibreProducts.Estimates.integral_sidePowerEnvelope_eq_prod",
+      "original_line": 66,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "omitted_instances": [
+        "[DecidableEq Face]"
+      ],
+      "exact_anchor": "theorem integral_sidePowerEnvelope_eq_prod (d : Face → ℕ) (x : Face → ℝ) :\n",
+      "exact_replacement": "omit [DecidableEq Face] in\n\ntheorem integral_sidePowerEnvelope_eq_prod (d : Face → ℕ) (x : Face → ℝ) :\n",
+      "dependency_review": "Only narrowed local factorization/equivalence, PiCurry and dependent Fubini. Product index finiteness retained; all per-face simplex charts use canonical Fin(d f) decidability.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-integral_sidePowerEnvelope_le",
+      "path": "GinibreProducts/Estimates/FaceEnvelope.lean",
+      "declaration": "GinibreProducts.Estimates.integral_sidePowerEnvelope_le",
+      "original_line": 79,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "omitted_instances": [
+        "[DecidableEq Face]"
+      ],
+      "exact_anchor": "theorem integral_sidePowerEnvelope_le (d : Face → ℕ) (x : Face → ℝ)\n",
+      "exact_replacement": "omit [DecidableEq Face] in\n\ntheorem integral_sidePowerEnvelope_le (d : Face → ℕ) (x : Face → ℝ)\n",
+      "dependency_review": "Only narrowed local factorization/equivalence, PiCurry and dependent Fubini. Product index finiteness retained; all per-face simplex charts use canonical Fin(d f) decidability.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-regularizedRawGraphKernel_nonneg_of_mem_faceSimplex",
+      "path": "GinibreProducts/Estimates/GraphCutoffBounds.lean",
+      "declaration": "GinibreProducts.Estimates.regularizedRawGraphKernel_nonneg_of_mem_faceSimplex",
+      "original_line": 16,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[DecidableEq Face]"
+      ],
+      "exact_anchor": "omit [DecidableEq Edge] in\n\ntheorem regularizedRawGraphKernel_nonneg_of_mem_faceSimplex",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\ntheorem regularizedRawGraphKernel_nonneg_of_mem_faceSimplex",
+      "dependency_review": "Exact current-run unused-section-instance diagnostic.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-gatedGraphKernel_eq_cutoff_mul_regularizedRawGraphKernel",
+      "path": "GinibreProducts/Estimates/GraphCutoffBounds.lean",
+      "declaration": "GinibreProducts.Estimates.gatedGraphKernel_eq_cutoff_mul_regularizedRawGraphKernel",
+      "original_line": 29,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[DecidableEq Face]",
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "/-- The clipped denominators may be replaced by the literal denominators",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\n/-- The clipped denominators may be replaced by the literal denominators",
+      "dependency_review": "Exact current-run unused-section-instance diagnostic.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-gatedGraphKernel_nonneg_of_mem_faceSimplex",
+      "path": "GinibreProducts/Estimates/GraphCutoffBounds.lean",
+      "declaration": "GinibreProducts.Estimates.gatedGraphKernel_nonneg_of_mem_faceSimplex",
+      "original_line": 42,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "omitted_instances": [
+        "[DecidableEq Face]",
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "theorem gatedGraphKernel_nonneg_of_mem_faceSimplex\n",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\ntheorem gatedGraphKernel_nonneg_of_mem_faceSimplex\n",
+      "dependency_review": "Only narrowed local cutoff-times-raw equality/raw nonnegativity and already narrowed support, positivity, majorant and zero-regularization lemmas. Classical predicate splits need no index decidability.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-gatedGraphKernel_le_regularizedRawGraphKernel",
+      "path": "GinibreProducts/Estimates/GraphCutoffBounds.lean",
+      "declaration": "GinibreProducts.Estimates.gatedGraphKernel_le_regularizedRawGraphKernel",
+      "original_line": 51,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "omitted_instances": [
+        "[DecidableEq Face]",
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "theorem gatedGraphKernel_le_regularizedRawGraphKernel\n",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\ntheorem gatedGraphKernel_le_regularizedRawGraphKernel\n",
+      "dependency_review": "Only narrowed local cutoff-times-raw equality/raw nonnegativity and already narrowed support, positivity, majorant and zero-regularization lemmas. Classical predicate splits need no index decidability.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-regularizedRawGraphKernel_sub_gatedGraphKernel_le_boundary",
+      "path": "GinibreProducts/Estimates/GraphCutoffBounds.lean",
+      "declaration": "GinibreProducts.Estimates.regularizedRawGraphKernel_sub_gatedGraphKernel_le_boundary",
+      "original_line": 64,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "omitted_instances": [
+        "[DecidableEq Face]",
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "/-- Removing the cutoff changes only points with a side at most `2η`.",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\n/-- Removing the cutoff changes only points with a side at most `2η`.",
+      "dependency_review": "Only narrowed local cutoff-times-raw equality/raw nonnegativity and already narrowed support, positivity, majorant and zero-regularization lemmas. Classical predicate splits need no index decidability.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-graphCutoffKernel_nonneg",
+      "path": "GinibreProducts/Estimates/GraphCutoffBounds.lean",
+      "declaration": "GinibreProducts.Estimates.graphCutoffKernel_nonneg",
+      "original_line": 79,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "omitted_instances": [
+        "[DecidableEq Face]",
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "theorem graphCutoffKernel_nonneg (d : Face → ℕ)\n",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\ntheorem graphCutoffKernel_nonneg (d : Face → ℕ)\n",
+      "dependency_review": "Only narrowed local cutoff-times-raw equality/raw nonnegativity and already narrowed support, positivity, majorant and zero-regularization lemmas. Classical predicate splits need no index decidability.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-graphCutoffKernel_le_graphIntegrand",
+      "path": "GinibreProducts/Estimates/GraphCutoffBounds.lean",
+      "declaration": "GinibreProducts.Estimates.graphCutoffKernel_le_graphIntegrand",
+      "original_line": 89,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "omitted_instances": [
+        "[DecidableEq Face]",
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "theorem graphCutoffKernel_le_graphIntegrand (d : Face → ℕ)\n",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\ntheorem graphCutoffKernel_le_graphIntegrand (d : Face → ℕ)\n",
+      "dependency_review": "Only narrowed local cutoff-times-raw equality/raw nonnegativity and already narrowed support, positivity, majorant and zero-regularization lemmas. Classical predicate splits need no index decidability.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-graphIntegrand_sub_graphCutoffKernel_le_boundaryEnvelope",
+      "path": "GinibreProducts/Estimates/GraphCutoffBounds.lean",
+      "declaration": "GinibreProducts.Estimates.graphIntegrand_sub_graphCutoffKernel_le_boundaryEnvelope",
+      "original_line": 103,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "omitted_instances": [
+        "[DecidableEq Face]",
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "/-- The integral cutoff error has the same genuine singular envelope and a",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\n/-- The integral cutoff error has the same genuine singular envelope and a",
+      "dependency_review": "Only narrowed local cutoff-times-raw equality/raw nonnegativity and already narrowed support, positivity, majorant and zero-regularization lemmas. Classical predicate splits need no index decidability.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-continuous_graphCutoffBoxIntegral",
+      "path": "GinibreProducts/Estimates/GraphCutoffQuadrature.lean",
+      "declaration": "GinibreProducts.Estimates.continuous_graphCutoffBoxIntegral",
+      "original_line": 47,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[DecidableEq Face]",
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "theorem continuous_graphCutoffBoxIntegral (d : Face → ℕ)\n",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\ntheorem continuous_graphCutoffBoxIntegral (d : Face → ℕ)\n",
+      "dependency_review": "Exact current-run unused-section-instance diagnostic.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-continuous_joint_meshGatedGraphKernel",
+      "path": "GinibreProducts/Estimates/GraphCutoffQuadrature.lean",
+      "declaration": "GinibreProducts.Estimates.continuous_joint_meshGatedGraphKernel",
+      "original_line": 66,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[DecidableEq Face]",
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "theorem continuous_joint_meshGatedGraphKernel (d : Face → ℕ)\n",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\ntheorem continuous_joint_meshGatedGraphKernel (d : Face → ℕ)\n",
+      "dependency_review": "Exact current-run unused-section-instance diagnostic.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-tendstoUniformly_meshGatedGraphKernel_quadrature",
+      "path": "GinibreProducts/Estimates/GraphCutoffQuadrature.lean",
+      "declaration": "GinibreProducts.Estimates.tendstoUniformly_meshGatedGraphKernel_quadrature",
+      "original_line": 93,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "omitted_instances": [
+        "[DecidableEq Face]",
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "/-- The actual fixed-box kernel quadrature converges uniformly on the perimeter",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\n/-- The actual fixed-box kernel quadrature converges uniformly on the perimeter",
+      "dependency_review": "Only narrowed local continuity/quadrature, instance-free compact/frontier/mesh-limit facts, and scalar convergence. Keep finite free-coordinate cardinality and product volume.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-tendstoUniformly_physicalGraphCutoffQuadrature",
+      "path": "GinibreProducts/Estimates/GraphCutoffQuadrature.lean",
+      "declaration": "GinibreProducts.Estimates.tendstoUniformly_physicalGraphCutoffQuadrature",
+      "original_line": 134,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "omitted_instances": [
+        "[DecidableEq Face]",
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "theorem tendstoUniformly_physicalGraphCutoffQuadrature\n",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\ntheorem tendstoUniformly_physicalGraphCutoffQuadrature\n",
+      "dependency_review": "Only narrowed local continuity/quadrature, instance-free compact/frontier/mesh-limit facts, and scalar convergence. Keep finite free-coordinate cardinality and product volume.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-tendstoUniformly_physicalGraphCutoffQuadrature_normalized",
+      "path": "GinibreProducts/Estimates/GraphCutoffQuadrature.lean",
+      "declaration": "GinibreProducts.Estimates.tendstoUniformly_physicalGraphCutoffQuadrature_normalized",
+      "original_line": 156,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "omitted_instances": [
+        "[DecidableEq Face]",
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "/-- The change of mesh normalization is the explicit factor `r^D`. -/",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\n/-- The change of mesh normalization is the explicit factor `r^D`. -/",
+      "dependency_review": "Only narrowed local continuity/quadrature, instance-free compact/frontier/mesh-limit facts, and scalar convergence. Keep finite free-coordinate cardinality and product volume.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-measurableSet_simplexClosedSmallSide",
+      "path": "GinibreProducts/Estimates/SimplexBoundaryScaling.lean",
+      "declaration": "GinibreProducts.Estimates.measurableSet_simplexClosedSmallSide",
+      "original_line": 35,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[DecidableEq I]"
+      ],
+      "exact_anchor": "theorem measurableSet_simplexClosedSmallSide (L η : ℝ) :\n",
+      "exact_replacement": "omit [DecidableEq I] in\n\ntheorem measurableSet_simplexClosedSmallSide (L η : ℝ) :\n",
+      "dependency_review": "Exact current-run unused-section-instance diagnostic.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-simplexQuarterBoundaryEnvelope_nonneg",
+      "path": "GinibreProducts/Estimates/SimplexBoundaryScaling.lean",
+      "declaration": "GinibreProducts.Estimates.simplexQuarterBoundaryEnvelope_nonneg",
+      "original_line": 56,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[DecidableEq I]"
+      ],
+      "exact_anchor": "theorem simplexQuarterBoundaryEnvelope_nonneg (η : ℝ) (z : I → ℝ) :\n",
+      "exact_replacement": "omit [DecidableEq I] in\n\ntheorem simplexQuarterBoundaryEnvelope_nonneg (η : ℝ) (z : I → ℝ) :\n",
+      "dependency_review": "Exact current-run unused-section-instance diagnostic.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-simplexQuarterClosedBoundaryEnvelope_nonneg",
+      "path": "GinibreProducts/Estimates/SimplexBoundaryScaling.lean",
+      "declaration": "GinibreProducts.Estimates.simplexQuarterClosedBoundaryEnvelope_nonneg",
+      "original_line": 64,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[DecidableEq I]"
+      ],
+      "exact_anchor": "theorem simplexQuarterClosedBoundaryEnvelope_nonneg (L η : ℝ) (z : I → ℝ) :\n",
+      "exact_replacement": "omit [DecidableEq I] in\n\ntheorem simplexQuarterClosedBoundaryEnvelope_nonneg (L η : ℝ) (z : I → ℝ) :\n",
+      "dependency_review": "Exact current-run unused-section-instance diagnostic.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-simplexQuarterClosedBoundaryEnvelope_le_scaledOpen",
+      "path": "GinibreProducts/Estimates/SimplexBoundaryScaling.lean",
+      "declaration": "GinibreProducts.Estimates.simplexQuarterClosedBoundaryEnvelope_le_scaledOpen",
+      "original_line": 85,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "omitted_instances": [
+        "[DecidableEq I]"
+      ],
+      "exact_anchor": "theorem simplexQuarterClosedBoundaryEnvelope_le_scaledOpen {L η : ℝ}\n",
+      "exact_replacement": "omit [DecidableEq I] in\n\ntheorem simplexQuarterClosedBoundaryEnvelope_le_scaledOpen {L η : ℝ}\n",
+      "dependency_review": "Pointwise comparison is classical and uses narrowed boundary nonnegativity plus already narrowed simplexQuarterEnvelope_eq_unit. No coordinate chart.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-literalMarkedGraphSector_nonneg",
+      "path": "GinibreProducts/Limits/LiteralFixedGraphBound.lean",
+      "declaration": "GinibreProducts.Limits.literalMarkedGraphSector_nonneg",
+      "original_line": 33,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[Fintype P.flagMap.Corner]"
+      ],
+      "exact_anchor": "theorem literalMarkedGraphSector_nonneg {K : ℕ} (hK : 0 < K)\n",
+      "exact_replacement": "omit [Fintype P.flagMap.Corner] in\n\ntheorem literalMarkedGraphSector_nonneg {K : ℕ} (hK : 0 < K)\n",
+      "dependency_review": "Exact current-run unused-section-instance diagnostic.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-faceGridAdmissible_of_gatedGraphKernel_ne_zero",
+      "path": "GinibreProducts/Estimates/CutoffLatticeBridge.lean",
+      "declaration": "GinibreProducts.Estimates.faceGridAdmissible_of_gatedGraphKernel_ne_zero",
+      "original_line": 42,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[DecidableEq Face]",
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "/-- A grid point at which the cutoff kernel is nonzero satisfies the exact",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\n/-- A grid point at which the cutoff kernel is nonzero satisfies the exact",
+      "dependency_review": "After the grid-admissibility lemma loses both instances, no remaining input uses Edge decidability. Preserve DecidableEq Face for the actual finite count/grid enumeration.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-sum_gatedGraphKernel_eq_uniformFaceGrid",
+      "path": "GinibreProducts/Estimates/CutoffLatticeBridge.lean",
+      "declaration": "GinibreProducts.Estimates.sum_gatedGraphKernel_eq_uniformFaceGrid",
+      "original_line": 62,
+      "basis": "dependency_confirmed_preemptive_cascade",
+      "omitted_instances": [
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "/-- The cutoff sum may be extended to a rectangular integer grid, with no",
+      "exact_replacement": "omit [DecidableEq Edge] in\n\n/-- The cutoff sum may be extended to a rectangular integer grid, with no",
+      "dependency_review": "After the grid-admissibility lemma loses both instances, no remaining input uses Edge decidability. Preserve DecidableEq Face for the actual finite count/grid enumeration.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-normalizedCutoffGraphSideSum_eq_integerLatticeQuadrature",
+      "path": "GinibreProducts/Estimates/CutoffLatticeBridge.lean",
+      "declaration": "GinibreProducts.Estimates.normalizedCutoffGraphSideSum_eq_integerLatticeQuadrature",
+      "original_line": 146,
+      "basis": "dependency_confirmed_preemptive_cascade",
+      "omitted_instances": [
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "/-- Exact identity between the physical cutoff face sum and the actual",
+      "exact_replacement": "omit [DecidableEq Edge] in\n\n/-- Exact identity between the physical cutoff face sum and the actual",
+      "dependency_review": "After the grid-admissibility lemma loses both instances, no remaining input uses Edge decidability. Preserve DecidableEq Face for the actual finite count/grid enumeration.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-measurableSet_sideLength_small",
+      "path": "GinibreProducts/Estimates/FaceEnvelopeBoundary.lean",
+      "declaration": "GinibreProducts.Estimates.measurableSet_sideLength_small",
+      "original_line": 22,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[DecidableEq Face]"
+      ],
+      "exact_anchor": "theorem measurableSet_sideLength_small (d : Face → ℕ) (x : Face → ℝ) (η : ℝ) :\n",
+      "exact_replacement": "omit [DecidableEq Face] in\n\ntheorem measurableSet_sideLength_small (d : Face → ℕ) (x : Face → ℝ) (η : ℝ) :\n",
+      "dependency_review": "Boundary integrability only uses narrowed local measurable set and FaceEnvelope integrability. Marked-face f=k branch and dependent marked-face data retain genuine Face decidability.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-integrable_sidePowerBoundaryEnvelope",
+      "path": "GinibreProducts/Estimates/FaceEnvelopeBoundary.lean",
+      "declaration": "GinibreProducts.Estimates.integrable_sidePowerBoundaryEnvelope",
+      "original_line": 32,
+      "basis": "dependency_confirmed_preemptive_cascade",
+      "omitted_instances": [
+        "[DecidableEq Face]"
+      ],
+      "exact_anchor": "theorem integrable_sidePowerBoundaryEnvelope (d : Face → ℕ) (x : Face → ℝ)\n",
+      "exact_replacement": "omit [DecidableEq Face] in\n\ntheorem integrable_sidePowerBoundaryEnvelope (d : Face → ℕ) (x : Face → ℝ)\n",
+      "dependency_review": "Boundary integrability only uses narrowed local measurable set and FaceEnvelope integrability. Marked-face f=k branch and dependent marked-face data retain genuine Face decidability.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-graphIntegral_eq_integral",
+      "path": "GinibreProducts/Estimates/GraphCutoffIntegral.lean",
+      "declaration": "GinibreProducts.Estimates.graphIntegral_eq_integral",
+      "original_line": 20,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[DecidableEq Face]"
+      ],
+      "exact_anchor": "omit [DecidableEq Edge] in\n/-- The explicit zero extension in the definition permits integration over",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n/-- The explicit zero extension in the definition permits integration over",
+      "dependency_review": "All local continuity/domain identities and batch08/09 pointwise cutoff inputs are independent of Face/Edge decidability. Preserve finite-dimensional volume and finite products.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-graphIntegral_eq_integral_raw_positiveFaceFiber",
+      "path": "GinibreProducts/Estimates/GraphCutoffIntegral.lean",
+      "declaration": "GinibreProducts.Estimates.graphIntegral_eq_integral_raw_positiveFaceFiber",
+      "original_line": 31,
+      "basis": "actual_warning_plus_dependency_confirmed_cascade",
+      "omitted_instances": [
+        "[DecidableEq Face]",
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "/-- The zero extension is exactly the usual integral of the raw kernel over",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\n/-- The zero extension is exactly the usual integral of the raw kernel over",
+      "dependency_review": "All local continuity/domain identities and batch08/09 pointwise cutoff inputs are independent of Face/Edge decidability. Preserve finite-dimensional volume and finite products.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-graphCutoffBoxIntegral_eq_integral",
+      "path": "GinibreProducts/Estimates/GraphCutoffIntegral.lean",
+      "declaration": "GinibreProducts.Estimates.graphCutoffBoxIntegral_eq_integral",
+      "original_line": 42,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[DecidableEq Face]",
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "theorem graphCutoffBoxIntegral_eq_integral (d : Face → ℕ)\n",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\ntheorem graphCutoffBoxIntegral_eq_integral (d : Face → ℕ)\n",
+      "dependency_review": "All local continuity/domain identities and batch08/09 pointwise cutoff inputs are independent of Face/Edge decidability. Preserve finite-dimensional volume and finite products.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-continuous_graphCutoffKernel",
+      "path": "GinibreProducts/Estimates/GraphCutoffIntegral.lean",
+      "declaration": "GinibreProducts.Estimates.continuous_graphCutoffKernel",
+      "original_line": 52,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[DecidableEq Face]",
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "theorem continuous_graphCutoffKernel (d : Face → ℕ)\n",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\ntheorem continuous_graphCutoffKernel (d : Face → ℕ)\n",
+      "dependency_review": "All local continuity/domain identities and batch08/09 pointwise cutoff inputs are independent of Face/Edge decidability. Preserve finite-dimensional volume and finite products.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-integrable_graphCutoffKernel",
+      "path": "GinibreProducts/Estimates/GraphCutoffIntegral.lean",
+      "declaration": "GinibreProducts.Estimates.integrable_graphCutoffKernel",
+      "original_line": 62,
+      "basis": "dependency_confirmed_preemptive_cascade",
+      "omitted_instances": [
+        "[DecidableEq Face]",
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "/-- The cutoff is a genuinely integrable compactly supported function on the",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\n/-- The cutoff is a genuinely integrable compactly supported function on the",
+      "dependency_review": "All local continuity/domain identities and batch08/09 pointwise cutoff inputs are independent of Face/Edge decidability. Preserve finite-dimensional volume and finite products.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-abs_graphIntegral_sub_graphCutoffBoxIntegral_le_boundaryEnvelope",
+      "path": "GinibreProducts/Estimates/GraphCutoffIntegral.lean",
+      "declaration": "GinibreProducts.Estimates.abs_graphIntegral_sub_graphCutoffBoxIntegral_le_boundaryEnvelope",
+      "original_line": 82,
+      "basis": "dependency_confirmed_preemptive_cascade",
+      "omitted_instances": [
+        "[DecidableEq Face]",
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "/-- Integration of the pointwise cutoff comparison.  Integrability of the",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\n/-- Integration of the pointwise cutoff comparison.  Integrability of the",
+      "dependency_review": "All local continuity/domain identities and batch08/09 pointwise cutoff inputs are independent of Face/Edge decidability. Preserve finite-dimensional volume and finite products.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-integrable_graphIntegrand",
+      "path": "GinibreProducts/Estimates/GraphIntegrability.lean",
+      "declaration": "GinibreProducts.Estimates.integrable_graphIntegrand",
+      "original_line": 17,
+      "basis": "actual_warning_plus_dependency_confirmed_cascade",
+      "omitted_instances": [
+        "[DecidableEq Face]",
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "theorem integrable_graphIntegrand (d : Face → ℕ)\n",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\ntheorem integrable_graphIntegrand (d : Face → ℕ)\n",
+      "dependency_review": "Graph integrability additionally loses Face decidability after FaceEnvelope integrability is narrowed. Actual graphIntegral_nonneg receives only reported omits.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-graphIntegral_nonneg",
+      "path": "GinibreProducts/Estimates/GraphIntegrability.lean",
+      "declaration": "GinibreProducts.Estimates.graphIntegral_nonneg",
+      "original_line": 26,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[DecidableEq Face]",
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "theorem graphIntegral_nonneg (d : Face → ℕ)\n",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\ntheorem graphIntegral_nonneg (d : Face → ℕ)\n",
+      "dependency_review": "Graph integrability additionally loses Face decidability after FaceEnvelope integrability is narrowed. Actual graphIntegral_nonneg receives only reported omits.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-graphBoundaryTerm_le_separated",
+      "path": "GinibreProducts/Estimates/GraphLatticeBoundary.lean",
+      "declaration": "_private.GinibreProducts.Estimates.GraphLatticeBoundary.0.GinibreProducts.Estimates.graphBoundaryTerm_le_separated",
+      "original_line": 190,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[DecidableEq Face]"
+      ],
+      "exact_anchor": "private theorem graphBoundaryTerm_le_separated (d n : Face → ℕ)\n",
+      "exact_replacement": "omit [DecidableEq Face] in\n\nprivate theorem graphBoundaryTerm_le_separated (d n : Face → ℕ)\n",
+      "dependency_review": "Only actual private-lemma Face omission. Downstream erase-f product and actual Edge membership decisions retain their genuine decidability instances.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-regularizedRawGraphKernel_rescaledFaceCounts",
+      "path": "GinibreProducts/Estimates/SideSumScaling.lean",
+      "declaration": "GinibreProducts.Estimates.regularizedRawGraphKernel_rescaledFaceCounts",
+      "original_line": 47,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[DecidableEq Face]"
+      ],
+      "exact_anchor": "omit [DecidableEq Edge] in\n/-- Exact homogeneity of the regularized kernel on every admissible count",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n/-- Exact homogeneity of the regularized kernel on every admissible count",
+      "dependency_review": "Normalized pointwise identity loses both instances after raw homogeneity is narrowed. Final finite-sum identity loses only Edge decidability; actual face-count enumeration retains DecidableEq Face.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-normalized_regularizedRawGraphKernel_rescaledFaceCounts",
+      "path": "GinibreProducts/Estimates/SideSumScaling.lean",
+      "declaration": "GinibreProducts.Estimates.normalized_regularizedRawGraphKernel_rescaledFaceCounts",
+      "original_line": 106,
+      "basis": "actual_warning_plus_dependency_confirmed_cascade",
+      "omitted_instances": [
+        "[DecidableEq Face]",
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "/-- The free-coordinate normalization is exactly the manuscript's edge",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\n/-- The free-coordinate normalization is exactly the manuscript's edge",
+      "dependency_review": "Normalized pointwise identity loses both instances after raw homogeneity is narrowed. Final finite-sum identity loses only Edge decidability; actual face-count enumeration retains DecidableEq Face.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch09-normalizedGraphSideSum_eq_rescaledKernel_sum",
+      "path": "GinibreProducts/Estimates/SideSumScaling.lean",
+      "declaration": "GinibreProducts.Estimates.normalizedGraphSideSum_eq_rescaledKernel_sum",
+      "original_line": 144,
+      "basis": "dependency_confirmed_preemptive_cascade",
+      "omitted_instances": [
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "/-- The actual normalized graph side sum is the finite Riemann sum of the",
+      "exact_replacement": "omit [DecidableEq Edge] in\n\n/-- The actual normalized graph side sum is the finite Riemann sum of the",
+      "dependency_review": "Normalized pointwise identity loses both instances after raw homogeneity is narrowed. Final finite-sum identity loses only Edge decidability; actual face-count enumeration retains DecidableEq Face.",
+      "caller_edits_needed": false
+    }
+  ],
+  "main_theorem_guard": {
+    "path": "GinibreProducts/Main/Theorem.lean",
+    "sha256_before": "710433484D6C9C2F5F453133F8FA735497DFD0DE343A139DB92AE6B88B405D77",
+    "sha256_after": "710433484D6C9C2F5F453133F8FA735497DFD0DE343A139DB92AE6B88B405D77",
+    "unchanged": true
+  },
+  "compiler_run": false,
+  "tools_edited": false,
+  "git_run": false,
+  "ribbon_edited": false,
+  "proof_bodies_targets_explicit_arguments_attributes_preserved": true,
+  "validation": [
+    "All11 baseline sources, all40 anchors and all frozen preview hashes validated before writing.",
+    "All after hashes equal the reviewed proposal preview.",
+    "Reverse replacements recover each original byte-exactly.",
+    "UTF-8 without BOM and LF preserved for all11 sources.",
+    "Evidence manifest and exact main theorem source unchanged.",
+    "No compiler, Git, verification tool, Ribbon or other-source modifications."
+  ]
+}

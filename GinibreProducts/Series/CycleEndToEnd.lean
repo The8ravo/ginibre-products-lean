@@ -105,7 +105,7 @@ private theorem cycleBivariateV_ne_zero :
     have he := congrArg (PowerSeries.coeff 1) hz
     norm_num at he
   have hX : (PowerSeries.X : PowerSeries ℚ) = 0 := by
-    simpa [bivariateV, bivariateVMap] using hh
+    simp [bivariateV] at hh
   exact hx hX
 
 private theorem cycleBivariateFussProduct_ne_zero (K : ℕ) :

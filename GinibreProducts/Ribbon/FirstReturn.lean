@@ -146,6 +146,7 @@ theorem returnPoint_nextHit (p : Equiv.Perm α) (A : Set α) (x : A) :
     NextHit p A x.val (returnPoint p A x).val :=
   (returnTime_spec p A x).nextHit
 
+omit [Finite α] in
 private theorem inverse_iterate_after {p : Equiv.Perm α} (x : α) {i n : ℕ}
     (hi : i ≤ n) : (p.symm^[i]) ((p^[n]) x) = (p^[n - i]) x := by
   have heq : (p^[n]) x = (p^[i]) ((p^[n - i]) x) := by
@@ -155,6 +156,7 @@ private theorem inverse_iterate_after {p : Equiv.Perm α} (x : α) {i n : ℕ}
   rw [heq]
   exact (p.left_inv.iterate i) _
 
+omit [Finite α] in
 theorem IsFirst.reverse {p : Equiv.Perm α} {A : Set α} {x : α} {n : ℕ}
     (hx : x ∈ A) (h : IsFirst p A x n) : IsFirst p.symm A ((p^[n]) x) n := by
   refine ⟨h.pos, ?_, ?_⟩
@@ -198,6 +200,7 @@ theorem induced_eq_of_nextHit (p : Equiv.Perm α) (A : Set α) (q : Equiv.Perm A
 /-- The literal inclusion of a subset of retained occurrences into the old set. -/
 def nestedEmbedding (A : Set α) : A ↪ α := ⟨Subtype.val, Subtype.val_injective⟩
 
+omit [Finite α] in
 @[simp] theorem range_nestedEmbedding (A : Set α) :
     Set.range (nestedEmbedding A) = A := by
   ext a

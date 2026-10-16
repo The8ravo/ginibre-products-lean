@@ -174,6 +174,7 @@ theorem incomingPhase_lower (i : Fin N) (h : W.passage i = .lower) :
   simp only [incomingPhase, hd, ↓reduceIte]
   rw [Nat.cast_sub hi, ZMod.natCast_self, zero_sub]
 
+omit [NeZero K] in
 theorem incomingPhase_upper (i : Fin N) (h : W.passage i = .upper) :
     W.incomingPhase i = ((W.level i).val : ZMod (2 * K)) := by
   have hd := ((W.passage_upper_iff i).mp h).1
@@ -192,26 +193,32 @@ def peaks (i : Fin N) (m : ℕ) : ℕ :=
   | .upper => m + 1
   | _ => m
 
+omit [NeZero K] in
 @[simp] theorem residualLength_lower (i : Fin N) (m : ℕ)
     (h : W.passage i = .lower) :
     W.residualLength i m = 2 * (W.level i).val + 2 * K * m := by
   rw [residualLength, h]
 
+omit [NeZero K] in
 @[simp] theorem residualLength_upper (i : Fin N) (m : ℕ)
     (h : W.passage i = .upper) :
     W.residualLength i m = 2 * (K - (W.level i).val) + 2 * K * m := by
   rw [residualLength, h]
 
+omit [NeZero K] in
 @[simp] theorem residualLength_monotone (i : Fin N) (m : ℕ)
     (h : W.passage i = .monotone) : W.residualLength i m = 2 * K * m := by
   rw [residualLength, h]
 
+omit [NeZero K] in
 @[simp] theorem peaks_upper (i : Fin N) (m : ℕ) (h : W.passage i = .upper) :
     W.peaks i m = m + 1 := by rw [peaks, h]
 
+omit [NeZero K] in
 private theorem cast_period (m : ℕ) : ((2 * K * m : ℕ) : ZMod (2 * K)) = 0 := by
   rw [Nat.cast_mul, ZMod.natCast_self, zero_mul]
 
+omit [NeZero K] in
 private theorem cast_upper_residual (i : Fin N) (m : ℕ) :
     ((2 * (K - (W.level i).val) + 2 * K * m : ℕ) : ZMod (2 * K)) =
       -((2 * (W.level i).val : ℕ) : ZMod (2 * K)) := by
@@ -220,6 +227,7 @@ private theorem cast_upper_residual (i : Fin N) (m : ℕ) :
   rw [Nat.cast_add, cast_period, add_zero, Nat.mul_sub_left_distrib,
     Nat.cast_sub hle, ZMod.natCast_self, zero_sub]
 
+omit [NeZero K] in
 theorem incomingPhase_add_residualLength (i : Fin N) (m : ℕ) :
     W.incomingPhase i + (W.residualLength i m : ZMod (2 * K)) =
       W.terminalPhase i := by
@@ -236,6 +244,7 @@ theorem incomingPhase_add_residualLength (i : Fin N) (m : ℕ) :
     ring
   · rw [cast_period, add_zero]
 
+omit [NeZero K] in
 theorem incomingPhase_next (i : Fin N) :
     W.incomingPhase (W.next i) = W.terminalPhase i + 1 := by
   simp only [incomingPhase, W.prev_next]
@@ -389,12 +398,15 @@ def rawColoring (τ : Bool) : RawEndpointColoring (CycleClosure.cycleMap W.lengt
 def vertexLevel (τ : Bool) : (CycleClosure.cycleMap W.length_pos τ).Vertex → Fin (K + 1) :=
   fun v => W.level (CycleClosure.cycleVertexEquiv W.length_pos τ v)
 
+omit [NeZero K] in
 @[simp] theorem vertexLevel_flag (τ : Bool) (i : Fin N) (b s : Bool) :
     W.vertexLevel τ (Quotient.mk _ (i, b, s)) = W.level i := rfl
 
+omit [NeZero K] in
 @[simp] theorem vertexLevel_startEquiv (τ : Bool) (a : Coordinate N) :
     W.vertexLevel τ (Quotient.mk _ (W.startEquiv τ a).val) = W.level a.1 := rfl
 
+omit [NeZero K] in
 theorem vertexLevel_r0_startEquiv (τ : Bool) (a : Coordinate N) :
     W.vertexLevel τ (Quotient.mk _
       ((CycleClosure.cycleMap W.length_pos τ).r0 (W.startEquiv τ a).val)) =
@@ -405,6 +417,7 @@ theorem vertexLevel_r0_startEquiv (τ : Bool) (a : Coordinate N) :
   rw [CycleClosure.cycleMap_r0]
   rfl
 
+omit [NeZero K] in
 theorem vertexLevel_unit (τ : Bool) (f : CycleFlagCoordinates.Flag N) :
     (W.vertexLevel τ (Quotient.mk _ f)).val + 1 =
         (W.vertexLevel τ (Quotient.mk _ ((CycleClosure.cycleMap W.length_pos τ).r0 f))).val ∨
@@ -423,6 +436,7 @@ theorem vertexLevel_unit (τ : Bool) (f : CycleFlagCoordinates.Flag N) :
     rw [W.next_prev] at h
     exact h.elim (fun h => Or.inr h.symm) (fun h => Or.inl h.symm)
 
+omit [NeZero K] in
 /-- The concrete raw signs come from the actual lower and higher endpoints. -/
 theorem rawColoring_eq_level (τ : Bool) (f : CycleFlagCoordinates.Flag N) :
     (W.rawColoring τ).raw f =
@@ -454,6 +468,7 @@ def corePresentation (τ : Bool) :
       ((W.corePairing τ).flagMap (W.orientation τ).boundaryStep) :=
   (W.orientation τ).startPairingFlagIso (W.rawColoring τ)
 
+omit [NeZero K] in
 @[simp] theorem corePairing_transpose (τ : Bool) (a : Coordinate N) :
     (W.corePairing τ).transpose (W.startEquiv τ a) = W.down a.1 := by
   rw [corePairing, FaceOrientation.startPairing_transpose]
@@ -461,6 +476,7 @@ def corePresentation (τ : Bool) :
     (a.1, a.2 && false, a.2) = _
   simp only [Bool.and_false, CycleClosure.cycleRawColoring_forward]
 
+omit [NeZero K] in
 @[simp] theorem corePairing_partner (τ : Bool) (a : Coordinate N) :
     (W.corePairing τ).partner (W.startEquiv τ a) =
       W.startEquiv τ (a.1, !a.2) := by
@@ -474,6 +490,7 @@ def corePresentation (τ : Bool) :
   rcases a with ⟨i, s⟩
   cases s <;> rfl
 
+omit [NeZero K] in
 theorem boundaryStep_startEquiv (τ : Bool) (a : Coordinate N) :
     (W.orientation τ).boundaryStep (W.startEquiv τ a) =
       W.startEquiv τ (CycleOrientationCoordinates.forward W.length_pos τ a) :=
@@ -482,6 +499,7 @@ theorem boundaryStep_startEquiv (τ : Bool) (a : Coordinate N) :
 def coreColor (τ : Bool) (a : (W.orientation τ).StartFlag) : Fin K :=
   W.edgeColor ((W.startEquiv τ).symm a).1
 
+omit [NeZero K] in
 theorem coreColor_min_vertexLevels (τ : Bool) (a : (W.orientation τ).StartFlag) :
     (W.coreColor τ a).val =
       min (W.vertexLevel τ (Quotient.mk _ a.val)).val
@@ -503,6 +521,7 @@ def contours (τ : Bool) (m : Coordinate N → ℕ) (T : W.IndependentContours m
     PartialGinibreContour K (W.phase τ a) (W.length τ m a) :=
   T ((W.startEquiv τ).symm a)
 
+omit [NeZero K] in
 /-- Actual core mates keep the same forward edge color on the other side. -/
 theorem coreColor_partner (τ : Bool) (a : (W.orientation τ).StartFlag) :
     W.coreColor τ ((W.corePairing τ).partner a) = W.coreColor τ a := by
@@ -521,6 +540,7 @@ theorem terminal_letter (τ : Bool) (m : Coordinate N → ℕ)
   rw [W.incomingPhase_add_residualLength]
   exact W.terminalPhase_letter x.1
 
+omit [NeZero K] in
 /-- The only effect of the return bit is the literal side change at the cut. -/
 theorem phase_seam (τ : Bool) (m : Coordinate N → ℕ)
     (a : (W.orientation τ).StartFlag) :
@@ -545,6 +565,7 @@ theorem expanded_letter (τ : Bool) (m : Coordinate N → ℕ) (T : W.Independen
   SignedPairing.boundaryExpand_letter (W.corePairing τ) (W.length τ m) (W.phase τ)
     (W.coreColor τ) (W.contours τ m T) (W.terminal_letter τ m) a
 
+omit [NeZero K] in
 theorem expanded_phase_next (τ : Bool) (m : Coordinate N → ℕ)
     (a : SignedPairing.BoundarySlots (W.length τ m)) :
     SignedPairing.boundaryExpandPhase (W.length τ m) (W.phase τ)

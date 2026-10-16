@@ -131,8 +131,8 @@ theorem chainContinuant_self :
   cases n with
   | zero => simp
   | succ n =>
-    simp only [chainContinuant, thetaLower_self, Nat.add_sub_cancel, Nat.succ_sub_one,
-      Nat.cast_add, Nat.cast_succ, Nat.cast_one, pow_succ]
+    simp only [chainContinuant, thetaLower_self, Nat.succ_sub_one,
+      Nat.cast_succ, pow_succ]
     ring
 
 theorem chainContinuant_map_eq_one_of_left {S : Type*} [CommRing S]

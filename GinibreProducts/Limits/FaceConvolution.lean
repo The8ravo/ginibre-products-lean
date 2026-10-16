@@ -125,12 +125,12 @@ theorem restrictedSingleFaceSum_eq_kernelSum (d n : ℕ) (i : Option (Fin d))
     intro j _
     by_cases hj : j = i
     · subst j
-      simp only [if_pos rfl, if_pos hm, if_true]
+      simp only [if_pos hm, if_true]
     · simp only [if_neg hj]
   · rw [if_neg hm]
     symm
     apply Finset.prod_eq_zero (Finset.mem_univ i)
-    simp only [if_pos rfl, if_neg hm, if_true]
+    simp only [if_neg hm, if_true]
 
 /-- Restricting one side changes exactly its formal factor.  Every other
 side, including the previously omitted marked side, remains present. -/

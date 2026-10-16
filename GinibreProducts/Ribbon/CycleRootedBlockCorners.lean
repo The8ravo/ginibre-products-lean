@@ -99,7 +99,7 @@ theorem corner_eq_neighbors (i : Fin N) :
   rw [hpf, W.down_eq_true_iff] at hu
   change (⟨(W.level i).val, W.passage i⟩ : Corner) = _
   simp only [← hl, ← hu]
-  cases hpass : W.passage i <;> simp only [hpass, reduceCtorEq, ↓reduceIte]
+  cases W.passage i <;> simp only [reduceCtorEq, ↓reduceIte]
 
 theorem corner_of_lower (i : Fin N) (h : IsLower W.colors (W.position i)) :
     W.corner i = ⟨(W.level i).val, .lower⟩ := by

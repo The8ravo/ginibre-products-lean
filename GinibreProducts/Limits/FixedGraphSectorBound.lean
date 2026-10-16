@@ -29,6 +29,7 @@ def fixedGraphSectorConstant (J : Finset Edge) (C M : ℝ) : ℝ :=
       (((Fintype.card Edge - J.card : ℕ) : ℝ) / 2) *
     (((Fintype.card Edge - J.card : ℕ) : ℝ) + 1) ^
       (-((Fintype.card Edge - J.card : ℕ) : ℝ) / 2 + (Fintype.card Face : ℝ) / 2)
+omit [DecidableEq Face] [DecidableEq Edge] in
 
 theorem fixedGraphSectorConstant_nonneg (J : Finset Edge) {C M : ℝ}
     (hC : 0 ≤ C) (hM : 0 ≤ M) :

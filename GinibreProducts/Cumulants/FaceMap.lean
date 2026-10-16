@@ -52,6 +52,7 @@ theorem matchingOfFaceMap_partner (face : Slot → Face) (M : PerfectMatching Sl
 
 variable [DecidableEq Face]
 
+omit [DecidableEq Face] in
 /-- The resulting adjacency is exactly the adjacency induced by the original
 matching and original face map. -/
 theorem faceAdjacent_matchingOfFaceMap_iff (face : Slot → Face)
@@ -89,6 +90,7 @@ abbrev faceFiberOrder [LinearOrder Slot] (face : Slot → Face) :
     LinearOrder (Sigma (FaceFiber face)) :=
   LinearOrder.lift' (fiberSlotEquiv face) (fiberSlotEquiv face).injective
 
+omit [DecidableEq Face] in
 /-- The actual one-covariance-factor-per-pair Wick weight is unchanged by
 passing to face fibers, with their order inherited from the original slots. -/
 theorem matchingWeight_matchingOfFaceMap
@@ -106,6 +108,7 @@ theorem matchingWeight_matchingOfFaceMap
   rw [matchingOfFaceMap_partner]
   rfl
 
+omit [DecidableEq Face] in
 /-- Every finite Wick matching sum is therefore an actual matching moment in
 the face-indexed presentation used by the component partition theorem. -/
 theorem matchingMoment_faceFibers_eq_wickSum

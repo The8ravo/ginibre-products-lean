@@ -139,7 +139,7 @@ theorem trivalent_localColorMass_eight_cases (K c : ℕ) :
   simp_rw [Finset.sum_add_distrib]
   try simp_rw [← Finset.sum_mul, ← Finset.mul_sum]
   unfold decreasingEndMass increasingEndMass
-  simp (failIfUnchanged := false) only [sum₂_right, sum₂_left]
+  simp (failIfUnchanged := false) only [sum₂_right]
   ring
 
 /-- A literal trivalent vertex has the quadratic color mass obtained in the

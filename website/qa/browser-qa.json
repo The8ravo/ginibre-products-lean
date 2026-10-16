@@ -1,0 +1,35 @@
+{
+  "checkedUtc": "2026-10-16T04:53:18.9429873Z",
+  "method": "Direct browser review using the Codex in-app browser, after final data generation",
+  "url": "http://127.0.0.1:8766/#all-graph-bound",
+  "result": "passed",
+  "leanVerificationAtReview": "verified: fresh 531-module Desktop closure, zero reuse and zero warnings",
+  "checks": [
+    "Final Build verified status and 531 modules, two closed targets, fresh sources and pinned clean mathlib",
+    "Main theorem source drawer opens actual Main/Theorem.lean at line17, with mainSupremum at line22 and matching source SHA",
+    "841 browser-rendered formulas, zero KaTeX error nodes",
+    "19 statement correspondence footers and79 exact source buttons",
+    "1280x900 desktop layout has no horizontal page overflow",
+    "390x844 mobile layout has no horizontal page overflow; body16px and verification heading36px",
+    "Mobile contents opens and closes; browser navigation restores #all-graph-bound",
+    "Default433px viewport restored, current paper location preserved",
+    "Browser console contains zero captured error or warning messages"
+  ],
+  "frontend": [
+    {
+      "path": "dist/index.html",
+      "sha256": "A5FABB76DF5A84895E8A7F50B3E24F4237B1C2C70C78C32D428F9AC192DDC694"
+    },
+    {
+      "path": "dist/styles.css",
+      "sha256": "81AAA1ABBD3ED3C3A72299608E364C4F6A56EF68BC9AF1B1565530195AF30FCE"
+    },
+    {
+      "path": "dist/app.js",
+      "sha256": "F03FFF93A695209BD547BC262814291029FD9056E7E968390D9522141BE625CF"
+    }
+  ],
+  "paperSha256": "08ECEF382209BA7E079A46B8F66195D7466D1C03931CCEDC9691CC1A94EA6224",
+  "proofDataSha256": "A7913D3A7BCA027274535C7AC4A6E2143B26903BB6C3A087C2AEB17BA62CA3A2",
+  "certificateSha256": "73B30EEF5AACABFEDC02C5916048CF44939E180BC52E6CB5818F604952EFED0A"
+}

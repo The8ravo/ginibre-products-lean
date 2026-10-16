@@ -13,15 +13,12 @@ variable {α β : Type} {M : FlagMap α} {N : FlagMap β} (e : FlagIso M N)
 def pullSuppressionData (D : N.LocalSuppressionData) : M.LocalSuppressionData where
   center f := D.center (e.equiv f)
   stable1 f := by
-    change D.center (e.equiv (M.r1 f)) ↔ D.center (e.equiv f)
     rw [e.map1]
     exact D.stable1 _
   stable2 f := by
-    change D.center (e.equiv (M.r2 f)) ↔ D.center (e.equiv f)
     rw [e.map2]
     exact D.stable2 _
   external f hf := by
-    change ¬ D.center (e.equiv (M.r0 f))
     rw [e.map0]
     exact D.external _ hf
   commute12 f hf := by

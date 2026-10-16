@@ -35,6 +35,7 @@ theorem peakResidue_lt (phase : ZMod (2 * K)) : peakResidue K phase < 2 * K :=
 @[simp] theorem cast_peakResidue (phase : ZMod (2 * K)) :
     (peakResidue K phase : ZMod (2 * K)) = (K : ZMod (2 * K)) - phase :=
   ZMod.natCast_zmod_val _
+omit [NeZero K] in
 
 @[simp] theorem periodMap_natCast (a : ℕ) :
     periodMap K m (a : ZMod (2 * K * m)) = (a : ZMod (2 * K)) := by
@@ -64,6 +65,7 @@ def colorKCornerIndex (phase : ZMod (2 * K))
   ⟨a.val.val / (2 * K), by
     apply (Nat.div_lt_iff_lt_mul (NeZero.pos (2 * K))).2
     simpa only [Nat.mul_comm] using a.val.val_lt⟩
+omit [NeZero m] in
 
 theorem peakRepresentative_lt (phase : ZMod (2 * K)) (i : Fin m) :
     peakResidue K phase + (2 * K) * i.val < 2 * K * m := by
@@ -84,6 +86,8 @@ def colorKCornerAt (phase : ZMod (2 * K)) (i : Fin m) :
     rw [periodMap_natCast, Nat.cast_add, Nat.cast_mul,
       ZMod.natCast_self, zero_mul, add_zero, cast_peakResidue]
     abel⟩
+
+omit [NeZero m] in
 
 @[simp] theorem colorKCornerAt_val (phase : ZMod (2 * K)) (i : Fin m) :
     (colorKCornerAt K m phase i).val.val =
@@ -130,10 +134,13 @@ def rotateColorKCornerEquiv (phase : ZMod (2 * K))
       _ = _ := a.property⟩
   left_inv a := Subtype.ext (sub_add_cancel a.val t)
   right_inv a := Subtype.ext (add_sub_cancel_right a.val t)
+omit [NeZero K] [NeZero m] in
 
 @[simp] theorem rotateColorKCornerEquiv_position (phase : ZMod (2 * K))
     (t : ZMod (2 * K * m)) (a : ColorKCornerPositions K m phase) :
     (rotateColorKCornerEquiv K m phase t a).val = a.val - t := rfl
+
+omit [NeZero K] [NeZero m] in
 
 theorem rotateColorKCornerEquiv_phase (phase : ZMod (2 * K))
     (t : ZMod (2 * K * m)) (a : ColorKCornerPositions K m phase) :

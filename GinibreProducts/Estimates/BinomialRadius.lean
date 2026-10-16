@@ -60,7 +60,7 @@ private lemma rpow_radius_square_ratio (x : ℝ) (hx : 0 < x) :
           norm_num
     _ = x ^ ((1 : ℝ) - ((3 : ℝ) / 5) * 2) :=
       (Real.rpow_sub hx 1 (((3 : ℝ) / 5) * 2)).symm
-    _ = x ^ (-(1 : ℝ) / 5) := by congr 1 <;> norm_num
+    _ = x ^ (-(1 : ℝ) / 5) := by congr 1 ; norm_num
 
 private lemma rpow_radius_linear_ratio (x : ℝ) (hx : 0 < x) :
     x ^ ((3 : ℝ) / 5) / x = x ^ (-(2 : ℝ) / 5) := by

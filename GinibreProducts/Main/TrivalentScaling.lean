@@ -56,7 +56,6 @@ lemma bCoefficientLeading_eq_prefactor {K m : ℕ} (hK : 0 < K) (hm : 0 < m) :
     rw [mul_pow, div_pow, Real.sq_sqrt (by positivity)]
     push_cast
     field_simp [hk.ne', hmR.ne', hk1.ne', Real.pi_ne_zero]
-    <;> ring
   have hmPow : ((m : ℝ) ^ (-3 / 2 : ℝ)) ^ 2 = ((m : ℝ) ^ 3)⁻¹ := by
     rw [show (-3 / 2 : ℝ) = -(3 / 2 : ℝ) by ring,
       Real.rpow_neg hmR.le, inv_pow, rpow_threeHalves_sq hmR.le]
@@ -64,7 +63,6 @@ lemma bCoefficientLeading_eq_prefactor {K m : ℕ} (hK : 0 < K) (hm : 0 < m) :
       (K : ℝ) / (2 * Real.pi * ((K : ℝ) + 1) ^ 3 * (m : ℝ) ^ 3) := by
     rw [mul_pow, bCoefficientPrefactor_sq hK, hmPow]
     field_simp [hk.ne', hmR.ne', hk1.ne', Real.pi_ne_zero]
-    <;> ring
   rw [hleadSq, hrightSq]
 
 lemma bCoefficientPrefactor_eq_leading_one {K : ℕ} (hK : 0 < K) :
@@ -92,7 +90,7 @@ lemma trivalent_cancellation_one {K : ℕ} (hK : 0 < K) :
   have hk : (K : ℝ) ≠ 0 := (Nat.cast_pos.mpr hK).ne'
   have hk1 : (K : ℝ) + 1 ≠ 0 := by positivity
   field_simp [hk, hk1, Real.pi_ne_zero]
-  <;> ring
+  ring
 
 /-- The manuscript's exact trivalent cancellation for every natural defect. -/
 theorem trivalent_cancellation {K : ℕ} (hK : 0 < K) (h : ℕ) :
@@ -113,7 +111,7 @@ theorem trivalent_cancellation_rpow {K : ℕ} (hK : 0 < K) (h : ℕ) :
   rw [Real.rpow_neg (by positivity), Real.rpow_natCast, ← inv_pow]
   exact trivalent_cancellation hK h
 
-lemma edgeScale_threeHalves {N K : ℕ} (hN : 0 < N) (hK : 0 < K) :
+lemma edgeScale_threeHalves {N K : ℕ} (_hN : 0 < N) (hK : 0 < K) :
     edgeScale N K ^ (3 / 2 : ℝ) = alpha K ^ (3 / 2 : ℝ) * (N : ℝ) := by
   unfold edgeScale
   rw [Real.mul_rpow (alpha_pos hK).le (Real.rpow_nonneg (Nat.cast_nonneg N) _),

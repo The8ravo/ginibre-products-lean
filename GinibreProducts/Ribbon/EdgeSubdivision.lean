@@ -266,7 +266,7 @@ theorem edgeSubdivisionFlagEmbedding_strip (σ : EdgeSubdivisionSlots ℓ → Bo
         (P.edgeSubdivisionMate ℓ hpairLength (edgeSubdivisionFirst ℓ hpos a),
           Bool.xor false (P.edgeHolonomy a))
       rw [P.edgeSubdivisionMate_first ℓ hpairLength hpos a]
-      cases hd : P.edgeHolonomy a <;> simp [hd, edgeSubdivisionFlagEmbedding]
+      cases P.edgeHolonomy a <;> simp [edgeSubdivisionFlagEmbedding]
   | true =>
       rw [edgeSubdivisionFlagEmbedding_end,
         P.edgeSubdivisionPairing_across ℓ hpairLength σ hσ
@@ -275,7 +275,7 @@ theorem edgeSubdivisionFlagEmbedding_strip (σ : EdgeSubdivisionSlots ℓ → Bo
         (P.edgeSubdivisionMate ℓ hpairLength (edgeSubdivisionLast ℓ hpos a),
           Bool.xor true (P.edgeHolonomy a))
       rw [P.edgeSubdivisionMate_last ℓ hpairLength hpos a]
-      cases hd : P.edgeHolonomy a <;> simp [hd, edgeSubdivisionFlagEmbedding]
+      cases P.edgeHolonomy a <;> simp [edgeSubdivisionFlagEmbedding]
 
 /-- Changing auxiliary raw signs while preserving the actual paired XOR
 does not change any endpoint, corner or strip move. -/

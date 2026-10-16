@@ -30,6 +30,8 @@ def literalMarkedGraphSector (K : ℕ) (d n : Face → ℕ)
     (S : SideIncidence (Edge := P.Pair) d) (J : Finset P.Pair) : ℝ :=
   markedGraphCoefficientSum d n (literalFaceCoefficient P cornerOwner K d n S J)
 
+omit [Fintype P.flagMap.Corner] in
+
 theorem literalMarkedGraphSector_nonneg {K : ℕ} (hK : 0 < K)
     (d n : Face → ℕ) (S : SideIncidence (Edge := P.Pair) d) (J : Finset P.Pair) :
     0 ≤ literalMarkedGraphSector P cornerOwner K d n S J :=

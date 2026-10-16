@@ -116,7 +116,6 @@ theorem oneFaceTreeTerm_window_error {N K n : ℕ} {ε : ℝ}
       mul_le_mul_of_nonneg_left htwo hC.le
     _ = (C * (2 / ε)) / a := by
       field_simp [ne_of_gt hε, ne_of_gt ha]
-      <;> ring
 
 /-- Uniform convergence of the explicit one-face tree term along every
 sublinear sequence of positive factor counts.  The eventual threshold is

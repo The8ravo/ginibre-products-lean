@@ -29,7 +29,7 @@ theorem UpperTurn.not_lowerTurn {c : ℕ → ℕ} {i : ℕ}
 /-- For the explicit rise-then-fall description, an upper turn occurs
 exactly at the attained peak position. -/
 theorem upperTurn_iff_peak_position {c : ℕ → ℕ} {L p i : ℕ}
-    (hp : p ≤ L)
+    (_hp : p ≤ L)
     (hup : ∀ a, a ≤ p → c a = c 0 + a)
     (hfall : ∀ a, p ≤ a → a ≤ L → c a + (a - p) = c p)
     (hi : i + 2 ≤ L) : UpperTurn c i ↔ i + 1 = p := by
@@ -242,7 +242,7 @@ instance directWords_finite (K : ℕ) : Finite (DirectWords K) :=
 endpoint, so that upper colour is not an independent choice. -/
 theorem peakColor_eq_start_of_initial_down {c : ℕ → ℕ} {L m : ℕ}
     (hstep : UnitSteps c L) (hfree : ValleyFree c L)
-    (hpeak : HasPeakColor c L m) (hL : 0 < L)
+    (hpeak : HasPeakColor c L m) (_hL : 0 < L)
     (hdown : c 0 = c 1 + 1) : m = c 0 := by
   obtain ⟨p, hp, hup, hfall⟩ := exists_peak hstep hfree
   have hpzero : p = 0 := by

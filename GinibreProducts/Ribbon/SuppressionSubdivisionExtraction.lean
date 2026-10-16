@@ -23,7 +23,7 @@ variable {F H : FiniteOrientedRibbon} (t : RibbonSuppressionTransport F H)
 
 /-- The square equations are proved from the original history, never
 supplied as an independent chain-reconstruction assumption. -/
-def intervalEndpointAlgebra :
+theorem intervalEndpointAlgebra :
     EdgeEndpointAlgebra (H.orientation.startPairing S) t.returnWidth t.returnWidth_pos
       H.orientation.boundaryStep
       (t.intervalPairing history.firstReturnCompatible history.everyStartArrives R) := by

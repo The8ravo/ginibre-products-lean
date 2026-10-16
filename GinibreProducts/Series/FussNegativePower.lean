@@ -112,14 +112,14 @@ private theorem mul_choose_succ (a : ℚ) (k : ℕ) :
   rw [Ring.choose_eq_smul, Ring.choose_eq_smul]
   simp only [smul_eq_mul]
   rw [hd, Nat.factorial_succ]
-  push_cast <;> field_simp [hk, hk₁] <;> ring
+  push_cast ; field_simp [hk, hk₁]
 
 private theorem fussSignedCoefficient_zero (K m : ℕ) :
     fussSignedCoefficient K (m + 1) 0 = 0 := by
   let a := fussChooseTop K (m + 1) 0
   have ha : a - (m : ℚ) = (K : ℚ) * ((m + 1 : ℕ) : ℚ) := by
     dsimp [a, fussChooseTop]
-    push_cast <;> ring
+    push_cast ; ring
   have h := mul_choose_succ a m
   rw [ha] at h
   have hm : ((m + 1 : ℕ) : ℚ) ≠ 0 := by
@@ -140,15 +140,15 @@ private theorem fussSignedCoefficient_recurrence (K m : ℕ) (s : ℤ) :
     simp only [fussSignedCoefficient]
     dsimp [fussChooseTop]
     simp only [Ring.choose_one_right, Ring.choose_zero_right]
-    push_cast <;> ring
+    push_cast ; ring
   | succ m =>
     let a := fussChooseTop K (m + 2) s
     have hplus : fussChooseTop K (m + 2) (s + 1) = a + 1 := by
       dsimp [a, fussChooseTop]
-      push_cast <;> ring
+      push_cast ; ring
     have hlow : fussChooseTop K (m + 1) (s + ((K + 1 : ℕ) : ℤ)) = a := by
       dsimp [a, fussChooseTop]
-      push_cast <;> ring
+      push_cast ; ring
     simp only [fussSignedCoefficient, hplus, hlow]
     rw [Ring.choose_succ_succ a (m + 1), Ring.choose_succ_succ a m]
     ring
@@ -208,7 +208,7 @@ theorem coeff_fussCatalanSeriesOver_inv_pow_shift_closed
   have hmpos : 0 < m := by dsimp [m]; omega
   have hmtop : fussChooseTop K m s = a := by
     dsimp [fussChooseTop, a, m, s]
-    push_cast <;> ring
+    push_cast ; ring
   have hcoeff := coeff_fussZPower K m s
   rw [fussZPower_neg_natCast] at hcoeff
   have hm : m - 1 + 1 = m := by omega
@@ -222,14 +222,14 @@ theorem coeff_fussCatalanSeriesOver_inv_pow_shift_closed
       (K : ℚ) * (n : ℚ) - (ell : ℚ) := by
     dsimp [a, m]
     rw [Nat.cast_sub (by omega : 1 ≤ n + ell)]
-    push_cast <;> ring
+    push_cast ; ring
   have hpascal : Ring.choose (a + 1) m =
       Ring.choose a (m - 1) + Ring.choose a m := by
     have h := Ring.choose_succ_succ a (m - 1)
     simpa only [hm] using h
   have hsum : (m : ℚ) = (n : ℚ) + (ell : ℚ) := by
     dsimp [m]
-    push_cast <;> ring
+    push_cast ; ring
   have hclosed :
       (n : ℚ) *
         (Ring.choose a m - (K : ℚ) * Ring.choose a (m - 1)) =

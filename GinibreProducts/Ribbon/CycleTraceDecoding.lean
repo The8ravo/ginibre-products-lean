@@ -46,12 +46,14 @@ def faceLabel (W : HeightWord K N) (τ : Bool) (a : (W.orientation τ).StartFlag
     Fin (faceCount τ) :=
   faceEquivFin W τ (Quotient.mk _ a.val)
 
+omit [NeZero K] in
 theorem faceLabel_next (W : HeightWord K N) (τ : Bool)
     (a : (W.orientation τ).StartFlag) :
     faceLabel W τ ((W.orientation τ).boundaryStep a) = faceLabel W τ a :=
   congrArg (faceEquivFin W τ)
     (Quotient.sound ((W.orientation τ).boundaryStep_same_face a)).symm
 
+omit [NeZero K] in
 theorem faceLabel_cycle (W : HeightWord K N) (τ : Bool)
     (a b : (W.orientation τ).StartFlag) (h : faceLabel W τ a = faceLabel W τ b) :
     (W.orientation τ).boundaryStep.SameCycle a b :=
@@ -63,16 +65,19 @@ def corePresentation (W : HeightWord K N) (τ : Bool) :
       ((W.corePairing τ).flagMap (W.orientation τ).boundaryStep) :=
   (W.orientation τ).literalStartPairingFlagIso (W.rawColoring τ)
 
+omit [NeZero K] in
 theorem core_connected (W : HeightWord K N) (τ : Bool) :
     ((W.corePairing τ).flagMap (W.orientation τ).boundaryStep).toMultigraph.Connected :=
   (corePresentation W τ).incidenceEquiv.connected_map
     (CycleClosure.cycleMap_connected W.length_pos τ)
 
+omit [NeZero K] in
 theorem core_defect (W : HeightWord K N) (τ : Bool) :
     ((W.corePairing τ).flagMap (W.orientation τ).boundaryStep).toMultigraph.defect = 0 :=
   (corePresentation W τ).incidenceEquiv.defect_eq.symm.trans
     (CycleClosure.cycleMap_defect W.length_pos τ)
 
+omit [NeZero K] in
 theorem corePresentation_endpoint (W : HeightWord K N) (τ : Bool)
     (f : CycleFlagCoordinates.Flag N) :
     ((corePresentation W τ).equiv f).2 = (W.orientation τ).endpoint f := rfl

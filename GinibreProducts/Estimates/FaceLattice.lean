@@ -61,6 +61,7 @@ def sideCount (d n : Face → ℕ) (m : AdmissibleFaceCounts d n)
   match σ with
   | ⟨f, none⟩ => n f - ∑ i : Fin (d f), (m.val f i).val
   | ⟨f, some i⟩ => (m.val f i).val
+omit [Fintype Face] [DecidableEq Face] in
 
 theorem sum_sideCount (d n : Face → ℕ) (m : AdmissibleFaceCounts d n) (f : Face) :
     (∑ i : Option (Fin (d f)), sideCount d n m ⟨f, i⟩) = n f := by
@@ -115,6 +116,7 @@ def rescaledFaceCounts (d n : Face → ℕ) (a : ℝ) (m : AdmissibleFaceCounts 
 /-- Coordinates in the fixed product of standard simplices. -/
 def standardFaceCounts (d n : Face → ℕ) (m : AdmissibleFaceCounts d n) :
     FreeSide d → ℝ := fun q => (m.val q.1 q.2).val / (n q.1 : ℝ)
+omit [Fintype Face] [DecidableEq Face] in
 
 theorem sideLength_rescaledFaceCounts (d n : Face → ℕ) (a : ℝ)
     (m : AdmissibleFaceCounts d n) (σ : FaceSide d) :
@@ -126,6 +128,7 @@ theorem sideLength_rescaledFaceCounts (d n : Face → ℕ) (a : ℝ)
     simp only [sideLength, rescaledFaceCounts, sideCount,
       Nat.cast_sub (m.property f), Nat.cast_sum, Finset.sum_div, sub_div]
   | some i => rfl
+omit [Fintype Face] [DecidableEq Face] in
 
 theorem rescaledFaceCounts_mem_faceSimplex (d n : Face → ℕ) {a : ℝ}
     (ha : 0 < a) (m : AdmissibleFaceCounts d n) :
@@ -134,6 +137,7 @@ theorem rescaledFaceCounts_mem_faceSimplex (d n : Face → ℕ) {a : ℝ}
   intro σ
   rw [sideLength_rescaledFaceCounts]
   exact div_nonneg (Nat.cast_nonneg _) ha.le
+omit [Fintype Face] [DecidableEq Face] in
 
 theorem scale_standardFaceCounts (d n : Face → ℕ) (hn : ∀ f, 0 < n f)
     (a : ℝ) (m : AdmissibleFaceCounts d n) :
@@ -146,6 +150,8 @@ theorem scale_standardFaceCounts (d n : Face → ℕ) (hn : ∀ f, 0 < n f)
   by_cases ha : a = 0
   · simp [ha]
   · field_simp
+
+omit [Fintype Face] [DecidableEq Face] in
 
 theorem standardFaceCounts_mem_standardFaceSimplex (d n : Face → ℕ)
     (hn : ∀ f, 0 < n f) (m : AdmissibleFaceCounts d n) :

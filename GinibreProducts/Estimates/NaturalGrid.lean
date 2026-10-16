@@ -34,6 +34,7 @@ abbrev naturalGridLatticePoints (ι : Type*) [Fintype ι] (b : ℕ) (L : ℝ) :=
 def naturalGridCoordinate (b : ℕ) {L : ℝ}
     (m : naturalGridIndices ι b L) : ι → ℝ :=
   fun q => ((m q : ℕ) : ℝ) / (b : ℝ)
+omit [Fintype ι] in
 
 theorem naturalGridCoordinate_mem_box {b : ℕ} (hb : 0 < b)
     {L : ℝ} (hL : 0 ≤ L) (m : naturalGridIndices ι b L) :

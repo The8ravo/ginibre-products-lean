@@ -40,6 +40,7 @@ def ownedBoundaryMarkPositionEquiv (b : β) :
     rcases x with ⟨⟨a, ha⟩, ⟨i, hi⟩⟩
     rfl
 
+omit [NeZero K] in
 theorem natCard_ownedBoundaryMark [Fintype α] (b : β) :
     Nat.card (OwnedBoundaryMark ℓ phase owner b) =
       ∑ a : {a : α // owner a = b}, Nat.card
@@ -50,6 +51,7 @@ theorem natCard_ownedBoundaryMark [Fintype α] (b : β) :
 abbrev OwnedBoundaryMarkChoices {s : ℕ} (marked : Fin s → β) :=
   ∀ j, OwnedBoundaryMark ℓ phase owner (marked j)
 
+omit [NeZero K] in
 theorem natCard_ownedBoundaryMarkChoices [Fintype α] {s : ℕ} (marked : Fin s → β) :
     Nat.card (OwnedBoundaryMarkChoices ℓ phase owner marked) =
       ∏ j : Fin s, ∑ a : {a : α // owner a = marked j}, Nat.card
@@ -60,6 +62,7 @@ theorem natCard_ownedBoundaryMarkChoices [Fintype α] {s : ℕ} (marked : Fin s 
   intro j _
   exact natCard_ownedBoundaryMark ℓ phase owner (marked j)
 
+omit [NeZero K] in
 theorem ownedBoundaryMark_label {s : ℕ} (label : α → Fin s) (ownerFace : β → Fin s)
     (howner : ∀ a, ownerFace (owner a) = label a) (marked : Fin s → β)
     (hmarked : ∀ j, ownerFace (marked j) = j)
@@ -68,6 +71,7 @@ theorem ownedBoundaryMark_label {s : ℕ} (label : α → Fin s) (ownerFace : β
   (howner (marks j).val.1).symm.trans
     ((congrArg ownerFace (marks j).property.1).trans (hmarked j))
 
+omit [NeZero K] in
 /-- Marks on distinct labelled faces remain distinct original positions. -/
 theorem ownedBoundaryMarkChoices_injective {s : ℕ} (label : α → Fin s)
     (ownerFace : β → Fin s) (howner : ∀ a, ownerFace (owner a) = label a)

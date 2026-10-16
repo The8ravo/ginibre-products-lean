@@ -14,6 +14,8 @@ noncomputable section
 variable {Face Edge : Type*} [Fintype Face] [DecidableEq Face]
   [Fintype Edge] [DecidableEq Edge]
 
+omit [DecidableEq Edge] in
+
 /-- Exact rescaled-kernel representation of the literal restricted lattice
 sum, including all zero side counts. -/
 theorem normalizedGraphBoundarySideSum_eq_rescaledKernel_sum
@@ -56,6 +58,8 @@ theorem normalizedGraphBoundarySideSum_eq_rescaledKernel_sum
   · exact (normalized_regularizedRawGraphKernel_rescaledFaceCounts d S n ha m).symm
   · simp
 
+omit [DecidableEq Edge] in
+
 /-- The cutoff does not exceed the literal normalized lattice sum. -/
 theorem normalizedGraphSideSum_sub_cutoff_nonneg
     (d n : Face → ℕ) (S : SideIncidence (Edge := Edge) d)
@@ -70,6 +74,8 @@ theorem normalizedGraphSideSum_sub_cutoff_nonneg
   intro m _
   exact sub_nonneg.mpr (gatedGraphKernel_le_regularizedRawGraphKernel d S hη _ _
     (rescaledFaceCounts_mem_faceSimplex d n ha m))
+
+omit [DecidableEq Edge] in
 
 /-- The normalized cutoff error is bounded by the actual weighted lattice
 mass in the thin-side boundary. -/

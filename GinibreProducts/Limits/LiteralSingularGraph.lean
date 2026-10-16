@@ -32,6 +32,7 @@ def literalSingularGraphSideSum (d : Face → ℕ) (S : SideIncidence (Edge := E
         ((D e).multiplierSeries * bivariateFussPsi K)
         (m.val (S.sides (e, false)), m.val (S.sides (e, true)))
 
+omit [DecidableEq Edge] in
 /-- The full literal finite graph has one common relative error modulus
 after its exact leading amplitude has been factored out.  The threshold and
 the modulus contain no decoration or factor-count parameter. -/

@@ -71,6 +71,7 @@ def graphLiteralEdgeMass {K : ℕ} (colors : P.RotationOrbit → Fin (K + 1))
     (sign (P.pairEndpoint e false)) (sign (P.pairEndpoint e true)) direct q *
       (graphLiteralCorner P colors sign (cornerOwner (e, false))).criticalMass *
       (graphLiteralCorner P colors sign (cornerOwner (e, true))).criticalMass
+omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.Pair] [Fintype P.flagMap.Corner] in
 
 theorem graphLiteralEdgeMass_nonneg {K : ℕ} (hK : 0 < K)
     (colors : P.RotationOrbit → Fin (K + 1)) (sign : Dart → Bool)
@@ -82,6 +83,7 @@ theorem graphLiteralEdgeMass_nonneg {K : ℕ} (hK : 0 < K)
   mul_nonneg (mul_nonneg (mixedEdgeWeight_nonneg hK _ _ _ _ direct q)
     (LiteralRetainedCorner.criticalMass_nonneg hK _))
       (LiteralRetainedCorner.criticalMass_nonneg hK _)
+omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.Pair] [Fintype P.flagMap.Corner] in
 
 theorem graphLiteralBlock_mass {K : ℕ}
     (colors : P.RotationOrbit → Fin (K + 1)) (sign : Dart → Bool) (e : P.Pair)
@@ -93,6 +95,7 @@ theorem graphLiteralBlock_mass {K : ℕ}
   unfold graphLiteralBlock LiteralBlockEdgeData.rawCornerMass
     graphLiteralEdgeMass mixedEdgeWeight
   ring
+omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.Pair] [Fintype P.flagMap.Corner] in
 
 theorem graphLiteralDirect_mass {K : ℕ}
     (colors : P.RotationOrbit → Fin (K + 1)) (sign : Dart → Bool) (e : P.Pair)
@@ -122,6 +125,7 @@ theorem graphLiteralEdgeKernel_nonneg (regular : Bool) (x y : ℕ) :
   cases regular
   · exact sideWeight_nonneg _
   · exact mul_nonneg (sideWeight_nonneg _) (sideWeight_nonneg _)
+omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.Pair] [Fintype P.flagMap.Corner] in
 
 theorem graphLiteralEdgeSeries_weightedTerm_nonneg {K : ℕ} (hK : 0 < K)
     (colors : P.RotationOrbit → Fin (K + 1)) (sign : Dart → Bool)
@@ -138,6 +142,7 @@ theorem graphLiteralEdgeSeries_weightedTerm_nonneg {K : ℕ} (hK : 0 < K)
     · exact (graphLiteralBlock P cornerOwner colors sign e q).regularSeries_weightedTerm_nonneg hK x y
   · exact (graphLiteralDirect P cornerOwner colors sign e q).series_weightedTerm_nonneg hK x y
 
+omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.Pair] [Fintype P.flagMap.Corner] in
 /-- All three literal branches have the same actual edge amplitude and
 the appropriate regular or singular coefficient kernel. -/
 theorem graphLiteralEdgeSeries_weightedCoefficient_bound {K : ℕ} (hK : 0 < K)
@@ -186,6 +191,7 @@ theorem graphLiteralEdgeSeries_weightedCoefficient_bound {K : ℕ} (hK : 0 < K)
           (mul_nonneg (graphLiteralEdgeMass_nonneg P cornerOwner hK colors sign e true q)
             (mul_nonneg (sideWeight_nonneg _) (sideWeight_nonneg _)))
 
+omit [Fintype P.RotationOrbit] in
 /-- Regrouping the retained-corner product by actual edge incidences gives
 the original mixed graph weight, with no extra corner factor. -/
 theorem prod_graphLiteralEdgeMass {K : ℕ} (mode : P.Pair → Bool)
@@ -230,6 +236,8 @@ def literalMixedGraphCoefficient (K : ℕ) (regular mode : P.Pair → Bool)
     ∏ e : P.Pair, bivariateWeightedTerm (rho K)
       (graphLiteralEdgeSeries P cornerOwner δ.1 δ.2.1 e (regular e) (mode e) (δ.2.2 e))
         (m (e, false), m (e, true))
+
+omit [Fintype P.flagMap.Corner] in
 
 theorem literalMixedGraphCoefficient_nonneg {K : ℕ} (hK : 0 < K)
     (regular mode : P.Pair → Bool) (m : P.Pair × Bool → ℕ) :
@@ -313,6 +321,8 @@ def literalFixedRegularCoefficient (K : ℕ) (regular : P.Pair → Bool)
   ∑ mode : RegularDirectMode P regular,
     literalMixedGraphCoefficient P cornerOwner K regular mode.val m
 
+omit [Fintype P.flagMap.Corner] in
+
 theorem literalFixedRegularCoefficient_nonneg {K : ℕ} (hK : 0 < K)
     (regular : P.Pair → Bool) (m : P.Pair × Bool → ℕ) :
     0 ≤ literalFixedRegularCoefficient P cornerOwner K regular m := by
@@ -322,6 +332,7 @@ theorem literalFixedRegularCoefficient_nonneg {K : ℕ} (hK : 0 < K)
 /-- With no regular edge, the only admissible direct mode is all block. -/
 def regularFalseDirectMode : RegularDirectMode P (fun _ => false) :=
   ⟨fun _ => false, by intro e he; simp at he⟩
+omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.Pair] [Fintype P.flagMap.Corner] in
 
 theorem regularFalseDirectMode_unique
     (mode : RegularDirectMode P (fun _ => false)) :
@@ -333,6 +344,7 @@ theorem regularFalseDirectMode_unique
   · have h := mode.property e he
     simp at h
 
+omit [Fintype P.flagMap.Corner] in
 /-- The zero-regular-set array is exactly the product of the genuine
 singular block series, after the unique all-block mode has been selected. -/
 theorem literalFixedRegularCoefficient_zero_regular (K : ℕ)
@@ -349,6 +361,7 @@ theorem literalFixedRegularCoefficient_zero_regular (K : ℕ)
     exact False.elim (hne (regularFalseDirectMode_unique P mode))
   · intro hnot
     exact False.elim (hnot (Finset.mem_univ _))
+omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.flagMap.Corner] in
 
 theorem card_regularDirectMode_le (regular : P.Pair → Bool) :
     Fintype.card (RegularDirectMode P regular) ≤ 2 ^ Nat.card P.Pair := by

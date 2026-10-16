@@ -37,7 +37,7 @@ theorem logOf_pow (f : ℚ⟦X⟧) (hf : constantCoeff f = 1) (K : ℕ) :
   exact logOf_pow_general_rat f hf K
 
 /-- The defining substitution for `logOf` at a series of zero constant term. -/
-theorem logOf_one_add (a : ℚ⟦X⟧) (ha : constantCoeff a = 0) :
+theorem logOf_one_add (a : ℚ⟦X⟧) (_ha : constantCoeff a = 0) :
     PowerSeries.logOf (1 + a) = (PowerSeries.log ℚ).subst a := by
   simp [PowerSeries.logOf_eq]
 

@@ -109,7 +109,7 @@ theorem literalAllSingularGraphSector_trivalent_limit {K : ℕ → ℕ} (hK : su
       κ * graphIntegral d S (fun f => (n f : ℝ) / edgeScale N (K N))| < δ / 3 := by
     rw [← mul_sub, abs_mul, abs_of_pos hκ]
     have h := mul_lt_mul_of_pos_left (hRiemann n hn) hκ
-    have hEq : κ * (δ / (3 * κ)) = δ / 3 := by field_simp [hκ.ne'] <;> ring
+    have hEq : κ * (δ / (3 * κ)) = δ / 3 := by field_simp [hκ.ne']
     simpa only [hEq] using h
   rw [Real.norm_eq_abs]
   have hTriangle := abs_add_le

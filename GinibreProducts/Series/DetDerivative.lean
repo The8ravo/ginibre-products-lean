@@ -69,7 +69,7 @@ theorem derivative_matrix_det_eq_sum_updateRow
   have hsign (σ : Equiv.Perm ι) :
       d⁄dX R (((Equiv.Perm.sign σ : ℤ) : PowerSeries R)) = 0 :=
     Derivation.map_intCast (d⁄dX R) _
-  simp only [(d⁄dX R).leibniz, hsign, zero_mul, mul_zero, add_zero, smul_eq_mul]
+  simp only [(d⁄dX R).leibniz, hsign, mul_zero, add_zero, smul_eq_mul]
   simp_rw [derivative_finset_prod]
   simp_rw [Finset.mul_sum]
   rw [Finset.sum_comm]

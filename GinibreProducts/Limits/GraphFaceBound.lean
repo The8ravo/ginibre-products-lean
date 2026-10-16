@@ -24,6 +24,7 @@ variable {Face Edge : Type*} [Fintype Face] [DecidableEq Face]
 def regularFaceSides (d : Face → ℕ) (S : SideIncidence (Edge := Edge) d)
     (J : Finset Edge) (f : Face) : Finset (Option (Fin (d f))) :=
   Finset.univ.filter (fun i => (S.sides.symm ⟨f, i⟩).1 ∈ J)
+omit [Fintype Face] [DecidableEq Face] [Fintype Edge] in
 
 @[simp] theorem mem_regularFaceSides (d : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) (J : Finset Edge)
@@ -31,6 +32,7 @@ def regularFaceSides (d : Face → ℕ) (S : SideIncidence (Edge := Edge) d)
     i ∈ regularFaceSides d S J f ↔ (S.sides.symm ⟨f, i⟩).1 ∈ J := by
   simp [regularFaceSides]
 
+omit [Fintype Face] [DecidableEq Face] [Fintype Edge] in
 /-- The literal mixed face sum has exactly the singular and regular counts
 read from its original side occurrences. -/
 theorem mixedGraphFaceKernelSum_eq (d : Face → ℕ)
@@ -46,6 +48,7 @@ theorem mixedGraphFaceKernelSum_eq (d : Face → ℕ)
   rw [hWeights]
   exact singleFaceKernelSum_mixed_eq (d f) (n f) (regularFaceSides d S J f)
 
+omit [DecidableEq Face] in
 /-- Exactly two original side occurrences belong to each retained edge in
 the selected set, also when both are on the same face. -/
 theorem sum_regularFaceSides_card (d : Face → ℕ)
@@ -64,6 +67,7 @@ theorem sum_regularFaceSides_card (d : Face → ℕ)
       rw [Finset.sum_add_distrib]
       simp [two_mul]
 
+omit [Fintype Face] [DecidableEq Face] [Fintype Edge] in
 /-- A face has precisely `d f + 1` original side occurrences. -/
 theorem face_side_partition_card (d : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) (J : Finset Edge) (f : Face) :
@@ -71,6 +75,7 @@ theorem face_side_partition_card (d : Face → ℕ)
   simpa only [Fintype.card_option, Fintype.card_fin] using
     Finset.card_compl_add_card (regularFaceSides d S J f)
 
+omit [DecidableEq Face] in
 /-- The total singular-side count is twice the number of edges outside `J`. -/
 theorem sum_singularFaceSides_card (d : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) (J : Finset Edge) :

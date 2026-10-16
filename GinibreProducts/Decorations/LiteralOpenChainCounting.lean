@@ -45,6 +45,8 @@ def cornerForestSeries (c : Corner) : BivariateSeries ℝ :=
   bivariateUMap (sideFactor K X (fussCatalanSeriesOver ℝ K) c) *
     bivariateVMap (sideFactor K X (fussCatalanSeriesOver ℝ K) c)
 
+omit [Fintype α] in
+
 theorem bigradeSeries_cornerForestPair (phase : α → Bool → ZMod (2 * K))
     (c : α → Corner) (a : α) (hc : Admissible K (c a)) :
     bigradeSeries (CornerForestPair K phase c) a = cornerForestSeriesNat K (c a) := by
@@ -75,6 +77,7 @@ theorem coeff_bivariateNatCast (A : BivariateSeries ℕ) (p q : ℕ) :
     bivariateCoeff p q (bivariateNatCast A) = ((bivariateCoeff p q A : ℕ) : ℝ) := by
   simp only [bivariateNatCast, bivariateCoeff, PowerSeries.coeff_map]
   rfl
+omit [NeZero K] in
 
 theorem cast_coeff_sideFactor (c : Corner) (p : ℕ) :
     ((PowerSeries.coeff p (sideFactor K X (fussCatalanSeries K) c) : ℕ) : ℝ) =
@@ -85,6 +88,8 @@ theorem cast_coeff_sideFactor (c : Corner) (p : ℕ) :
     simp only [sideFactor, map_mul, map_pow, PowerSeries.map_X, fussCatalanSeriesOver]
   rw [← hm, PowerSeries.coeff_map]
   rfl
+
+omit [NeZero K] in
 
 theorem bivariateNatCast_cornerForestSeries (c : Corner) :
     bivariateNatCast (cornerForestSeriesNat K c) = cornerForestSeries K c := by
@@ -109,6 +114,7 @@ theorem cast_natCard_actualCornerForests (phase : α → Bool → ZMod (2 * K))
   apply Finset.prod_congr rfl
   intro a _
   exact bivariateNatCast_cornerForestSeries K (c a)
+omit [NeZero K] in
 
 theorem cornerForestSeries_eq_pairFactor (c : Corner) :
     cornerForestSeries K c = pairFactor K bivariateU bivariateV
@@ -218,20 +224,25 @@ theorem cast_natCard_actualTwoSideForests (cs0 cs1 : List Corner)
 section ListProducts
 
 variable {R : Type*} [CommSemiring R]
+omit [NeZero K] in
 
 theorem pieceFactor_append (u v f g : R) (cs ds : List Corner) :
     pieceFactor K u v f g (cs ++ ds) =
       pieceFactor K u v f g cs * pieceFactor K u v f g ds := by
   simp only [pieceFactor, List.map_append, List.prod_append]
+omit [NeZero K] in
 
 theorem sidePieceFactor_append (z f : R) (cs ds : List Corner) :
     sidePieceFactor K z f (cs ++ ds) =
       sidePieceFactor K z f cs * sidePieceFactor K z f ds := by
   simp only [sidePieceFactor, List.map_append, List.prod_append]
+omit [NeZero K] in
 
 theorem pieceFactor_singleton (u v f g : R) (c : Corner) :
     pieceFactor K u v f g [c] = pairFactor K u v f g c := by
   simp only [pieceFactor, List.map_singleton, List.prod_singleton]
+
+omit [NeZero K] in
 
 theorem pieceFactor_assemble (u v f g : R) (n : ℕ) :
     ∀ (pieces : Fin (n + 1) → List Corner) (cuts : Fin n → Corner),
@@ -254,6 +265,8 @@ theorem sum_pi_prod_mul {I : Type*} [Fintype I]
   exact congrArg (fun x : R => x * z) (Fintype.prod_sum f).symm
 
 end ListProducts
+
+omit [NeZero K] in
 
 theorem pairedSideSeries_eq_pieceFactor (cs : List Corner) :
     bivariateUMap (sidePieceFactor K X (fussCatalanSeriesOver ℝ K) cs) *
@@ -311,6 +324,7 @@ theorem actualFixedMiddleForests_finite {i j : Fin K} (before after : Bool → L
     (phase : OpenChainPhases K i j before after) (d : LiteralMiddleChain K i j)
     (N M : ℕ) : Finite (ActualFixedMiddleForests K before after phase d N M) := by
   infer_instance
+omit [NeZero K] in
 
 theorem openChainForestList_admissible {i j : Fin K} (before after : Bool → List Corner)
     (hb : ∀ s c, c ∈ before s → Admissible K c)
@@ -328,6 +342,8 @@ def openChainPrefix (before after : Bool → List Corner) : BivariateSeries ℝ 
       sidePieceFactor K X (fussCatalanSeriesOver ℝ K) (after false)) *
     bivariateVMap (sidePieceFactor K X (fussCatalanSeriesOver ℝ K) (before true) *
       sidePieceFactor K X (fussCatalanSeriesOver ℝ K) (after true))
+
+omit [NeZero K] in
 
 theorem openChainForest_series {i j : Fin K} (before after : Bool → List Corner)
     (d : LiteralMiddleChain K i j) :
@@ -385,6 +401,7 @@ abbrev literalDirectForests (d : LiteralDirectEdgeData K)
 theorem literalDirectForests_finite (d : LiteralDirectEdgeData K)
     (phase : LiteralDirectPhases K d) (N M : ℕ) :
     Finite (LiteralDirectForests K d phase N M) := by infer_instance
+omit [NeZero K] in
 
 theorem literalDirectCornerList_admissible (d : LiteralDirectEdgeData K)
     (hc0 : Admissible K d.corner0.corner) (hc1 : Admissible K d.corner1.corner) :
@@ -398,6 +415,8 @@ theorem literalDirectCornerList_admissible (d : LiteralDirectEdgeData K)
     cases side with
     | false => exact hc0
     | true => exact hc1
+
+omit [NeZero K] in
 
 theorem literalDirectCornerSeries_eq (d : LiteralDirectEdgeData K) (side : Bool) :
     sidePieceFactor K X (fussCatalanSeriesOver ℝ K) (literalDirectCornerList K d side) =
@@ -451,11 +470,13 @@ abbrev literalBlockFullForests (d : LiteralBlockEdgeData K)
     (endChainTerminalFin (Nat.le_of_lt_succ d.leftColor.isLt) d.leftEnd)
     (endChainTerminalFin (Nat.le_of_lt_succ d.rightColor.isLt) d.rightEnd) =>
       literalBlockFixedForests K d phase middle N M
+omit [NeZero K] in
 
 theorem literalBlockBefore_admissible (d : LiteralBlockEdgeData K) :
     ∀ side c, c ∈ literalBlockBefore K d side → Admissible K c := by
   intro side c h
   exact endChainCorners_admissible (Nat.le_of_lt_succ d.leftColor.isLt) d.leftEnd c h
+omit [NeZero K] in
 
 theorem literalBlockAfter_admissible (d : LiteralBlockEdgeData K)
     (hc0 : Admissible K d.corner0.corner) (hc1 : Admissible K d.corner1.corner) :
@@ -470,10 +491,12 @@ theorem literalBlockAfter_admissible (d : LiteralBlockEdgeData K)
     cases side with
     | false => exact hc0
     | true => exact hc1
+omit [NeZero K] in
 
 theorem sidePieceFactor_reverse {R : Type*} [CommMonoid R] (z f : R) (cs : List Corner) :
     sidePieceFactor K z f cs.reverse = sidePieceFactor K z f cs := by
   simp only [sidePieceFactor, List.map_reverse, List.prod_reverse]
+omit [NeZero K] in
 
 theorem literalBlockPrefix_eq (d : LiteralBlockEdgeData K) :
     openChainPrefix K (literalBlockBefore K d) (literalBlockAfter K d) =
@@ -642,6 +665,7 @@ section GraphEdgeCounts
 variable {Dart : Type} [Fintype Dart] (P : Ribbon.VertexPresentation.Data Dart)
     [Fintype P.RotationOrbit] [Fintype P.Pair] [Fintype P.flagMap.Corner]
     (cornerOwner : P.Pair × Bool ≃ Dart)
+omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.Pair] [Fintype P.flagMap.Corner] in
 
 theorem cast_natCard_graphLiteralBlockFullForests
     (colors : P.RotationOrbit → Fin (K + 1)) (sign : Dart → Bool) (e : P.Pair)
@@ -656,6 +680,7 @@ theorem cast_natCard_graphLiteralBlockFullForests
       phase N M) : ℝ) =
         bivariateCoeff N M (graphLiteralFullEdgeSeries P cornerOwner colors sign e false q) :=
   cast_natCard_literalBlockFullForests K _ phase hc0 hc1 N M
+omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.Pair] [Fintype P.flagMap.Corner] in
 
 theorem cast_natCard_graphLiteralDirectForests
     (colors : P.RotationOrbit → Fin (K + 1)) (sign : Dart → Bool) (e : P.Pair)

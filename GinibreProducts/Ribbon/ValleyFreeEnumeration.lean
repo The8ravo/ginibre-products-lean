@@ -90,7 +90,7 @@ theorem HasPeakColor.unique {c : ℕ → ℕ} {L m n : ℕ}
   omega
 
 /-- The canonical finite word with given natural endpoint and peak colours. -/
-def canonicalWord {K a b m : ℕ} (ha : a ≤ m) (hb : b ≤ m) (hm : m ≤ K) :
+def canonicalWord {K a b m : ℕ} (ha : a ≤ m) (_hb : b ≤ m) (hm : m ≤ K) :
     Word K (canonicalLength a b m) :=
   fun i => ⟨canonicalColor a m i.val,
     Nat.lt_succ_of_le ((canonicalColor_le_peak ha i.val).trans hm)⟩

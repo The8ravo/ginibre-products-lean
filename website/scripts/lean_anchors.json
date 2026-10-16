@@ -1,0 +1,1151 @@
+[
+  {
+    "file": "GinibreProducts/Main/Theorem.lean",
+    "name": "mainTheorem",
+    "labels": [
+      "main-theorem",
+      "main-limit"
+    ],
+    "role": "proof",
+    "note": "Unconditional proof of the main comparison proposition.",
+    "statementLabels": [
+      "main-theorem"
+    ],
+    "statementNotes": {
+      "main-theorem": "The first two declarations are unconditional proofs of the comparison and finite-supremum statements. The proposition definition is a secondary specification."
+    }
+  },
+  {
+    "file": "GinibreProducts/Main/Theorem.lean",
+    "name": "mainSupremum",
+    "labels": [
+      "main-theorem",
+      "main-limit"
+    ],
+    "role": "proof",
+    "note": "Unconditional finite-supremum form.",
+    "statementLabels": [
+      "main-theorem"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Model/Definitions.lean",
+    "name": "MainTheoremStatement",
+    "labels": [
+      "main-theorem",
+      "main-limit"
+    ],
+    "role": "specification",
+    "note": "Definition of the target proposition, not a proof declaration.",
+    "statementLabels": [
+      "main-theorem"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Model/Definitions.lean",
+    "name": "lambda",
+    "labels": [
+      "normalizations"
+    ],
+    "role": "definition"
+  },
+  {
+    "file": "GinibreProducts/Model/Definitions.lean",
+    "name": "alpha",
+    "labels": [
+      "normalizations"
+    ],
+    "role": "definition"
+  },
+  {
+    "file": "GinibreProducts/Model/Definitions.lean",
+    "name": "edgeScale",
+    "labels": [
+      "normalizations"
+    ],
+    "role": "definition"
+  },
+  {
+    "file": "GinibreProducts/Model/Definitions.lean",
+    "name": "normalizedTrace",
+    "labels": [
+      "normalizations"
+    ],
+    "role": "definition"
+  },
+  {
+    "file": "GinibreProducts/Model/Scales.lean",
+    "name": "matchedPower_eq_int_floor",
+    "labels": [
+      "same-edge-coordinate"
+    ],
+    "role": "supporting-lemma"
+  },
+  {
+    "file": "GinibreProducts/Model/Scales.lean",
+    "name": "matchedPower_normalized_error",
+    "labels": [
+      "same-edge-coordinate"
+    ],
+    "role": "supporting-lemma"
+  },
+  {
+    "file": "GinibreProducts/Probability/TraceWick.lean",
+    "name": "mixedTraceMoment_eq_sum_matchings",
+    "labels": [
+      "exact-wick-formula",
+      "factorization-moment"
+    ],
+    "role": "component",
+    "note": "Actual normalized Gaussian mixed moment as a finite real matching sum.",
+    "statementLabels": [
+      "exact-wick-formula"
+    ],
+    "statementNotes": {
+      "exact-wick-formula": "The formal model uses spectrally normalized traces. The Wick and quotient identities retain that explicit normalization; the graph-weight identity supplies the Euler exponent. These are separate components of the displayed moment and connected-cumulant formulas."
+    }
+  },
+  {
+    "file": "GinibreProducts/Cumulants/TraceCumulants.lean",
+    "name": "jointCumulant_traceSubsetMoment_eq_connectedSum",
+    "labels": [
+      "connected-wick-cumulant",
+      "connected-cumulant-expansion"
+    ],
+    "role": "related-formal-component"
+  },
+  {
+    "file": "GinibreProducts/Ribbon/DegreeBounds.lean",
+    "name": "vertex_le_two_defect",
+    "labels": [
+      "reduced-graph-lemma"
+    ],
+    "role": "component",
+    "note": "Upper vertex bound from the minimum-degree condition.",
+    "statementLabels": [
+      "reduced-graph-lemma"
+    ],
+    "statementNotes": {
+      "reduced-graph-lemma": "The degree inequalities, defect identity, and equality criterion are separate consequences of handshaking. Nonempty-vertex hypotheses appear explicitly in the lower edge bound."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/DegreeBounds.lean",
+    "name": "edge_le_three_defect",
+    "labels": [
+      "reduced-graph-lemma"
+    ],
+    "role": "component",
+    "note": "Upper edge bound.",
+    "statementLabels": [
+      "reduced-graph-lemma"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Ribbon/DegreeBounds.lean",
+    "name": "three_defect_sub_edge_eq_sum",
+    "labels": [
+      "reduced-graph-lemma"
+    ],
+    "role": "component",
+    "note": "Exact sum of degree excesses.",
+    "statementLabels": [
+      "reduced-graph-lemma"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Series/FussCatalan.lean",
+    "name": "fussCatalanSeries_equation",
+    "labels": [
+      "tree-pruning-preimages"
+    ],
+    "role": "supporting-lemma"
+  },
+  {
+    "file": "GinibreProducts/Series/FussCoefficients.lean",
+    "name": "fussCatalanCoefficient_closed",
+    "labels": [
+      "Fuss-Catalan-coefficients",
+      "one-face"
+    ],
+    "role": "component",
+    "note": "Closed binomial Fuss-Catalan coefficient used in the exact tree formula.",
+    "statementLabels": [
+      "one-face"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "fussCatalanBCoefficient_closed",
+    "labels": [
+      "B-coefficient",
+      "uniform-fuss-estimates"
+    ],
+    "role": "component",
+    "note": "Exact closed binomial formula for the singular B coefficients.",
+    "statementLabels": [
+      "uniform-fuss-estimates"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Estimates/FussBounds.lean",
+    "name": "uniform_fuss_power_estimates",
+    "labels": [
+      "uniform-fuss-estimates",
+      "uniform-F-power",
+      "uniform-F-tail"
+    ],
+    "role": "component",
+    "note": "One positive constant controls all allowed powers, coefficients and tails uniformly in K.",
+    "statementLabels": [
+      "uniform-fuss-estimates"
+    ],
+    "statementNotes": {
+      "uniform-fuss-estimates": "The normalized Fuss power/tail estimates, exact B-coefficient formula and uniform B relative error are separate results. The relative error theorem supplies the paper uniform O(1/m) claim."
+    }
+  },
+  {
+    "file": "GinibreProducts/Estimates/ChainCoefficientBounds.lean",
+    "name": "bivariateFussRegular_uniform_coefficient_bound",
+    "labels": [
+      "chain-coefficient-bounds",
+      "regular-entry-bound"
+    ],
+    "role": "component",
+    "note": "Uniform product bound for the regular chain coefficients.",
+    "statementLabels": [
+      "chain-coefficient-bounds"
+    ],
+    "statementNotes": {
+      "chain-coefficient-bounds": "The regular-entry estimate retains the mass d_ab; a coarser uniform bound is also linked. Literal finite corner prefixes are included in regularSeries, while the singular coefficient and its uniform weighted error have separate theorems with explicit cutoff hypotheses."
+    }
+  },
+  {
+    "file": "GinibreProducts/Limits/LiteralSingularEdge.lean",
+    "name": "literal_singular_edge_coefficient_bound",
+    "labels": [
+      "singular-entry-bound",
+      "chain-coefficient-bounds"
+    ],
+    "role": "component",
+    "note": "Singular sum-length bound including the actual finite multiplier.",
+    "statementLabels": [
+      "chain-coefficient-bounds"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Decorations/CubicMass.lean",
+    "name": "cubic_vertex_color_mass",
+    "labels": [
+      "critical-level-sum",
+      "decoration-sum-bound"
+    ],
+    "role": "supporting-lemma",
+    "note": "This is the exact local cubic color sum, rather than the full reconstruction theorem."
+  },
+  {
+    "file": "GinibreProducts/Decorations/CubicMass.lean",
+    "name": "cubic_color_mass",
+    "labels": [
+      "critical-level-sum",
+      "decoration-sum-bound"
+    ],
+    "role": "supporting-lemma"
+  },
+  {
+    "file": "GinibreProducts/Estimates/FixedSingularFace.lean",
+    "name": "singularFaceConvolution_fixed_bound",
+    "labels": [
+      "side-convolution-bound",
+      "side-convolution-estimate"
+    ],
+    "role": "related-formal-component"
+  },
+  {
+    "file": "GinibreProducts/Estimates/GraphIntegral.lean",
+    "name": "graphIntegral",
+    "labels": [
+      "graph-integral-definition",
+      "graph-integral"
+    ],
+    "role": "definition",
+    "note": "Lebesgue integral of the actual marked singular graph kernel in free face coordinates.",
+    "statementLabels": [
+      "graph-integral-definition"
+    ],
+    "statementNotes": {
+      "graph-integral-definition": "The integral is defined in free face coordinates with the marked side omitted. The chart-swap determinant and measure-preservation theorems justify changing the omitted coordinate; integrability is established separately in the next lemma."
+    }
+  },
+  {
+    "file": "GinibreProducts/Estimates/MovingRiemannLimit.lean",
+    "name": "side_sum_limit",
+    "labels": [
+      "moving-fiber-riemann"
+    ],
+    "role": "component",
+    "note": "Actual arbitrary-real-scale side-lattice convergence, uniformly over all allowed integer perimeters.",
+    "statementLabels": [
+      "moving-fiber-riemann"
+    ],
+    "statementNotes": {
+      "moving-fiber-riemann": "The moving-window lattice limit, singular integrability and positive-perimeter continuity are separate analytic results. The limit is uniform before quantifying over the integer perimeter vector."
+    }
+  },
+  {
+    "file": "GinibreProducts/Estimates/GraphIntegralContinuity.lean",
+    "name": "continuousOn_graphIntegral",
+    "labels": [
+      "moving-fiber-riemann"
+    ],
+    "role": "component",
+    "note": "Continuity on the positive perimeter orthant.",
+    "statementLabels": [
+      "moving-fiber-riemann"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Limits/LiteralFixedGraphLimit.lean",
+    "name": "literalFullGraphSector_trivalent_limit",
+    "labels": [
+      "fixed-diagram-limit"
+    ],
+    "role": "component",
+    "note": "Trivalent literal graph limit with all geometric hypotheses explicit.",
+    "statementLabels": [
+      "fixed-diagram-limit"
+    ],
+    "statementNotes": {
+      "fixed-diagram-limit": "The trivalent limit and strict-deficit vanishing are separate theorems for the actual literal coefficient array. Proposition 3.2 supplies its identification with original reconstructed gluings; the formal hypotheses retain the graph degrees, rotations and face incidence."
+    }
+  },
+  {
+    "file": "GinibreProducts/Limits/LiteralFixedGraphLimit.lean",
+    "name": "literalFullGraphSector_strict_deficit_limit",
+    "labels": [
+      "fixed-diagram-limit",
+      "nonleading-graph-bound"
+    ],
+    "role": "component",
+    "note": "Strict edge-deficit literal graph contribution vanishes.",
+    "statementLabels": [
+      "fixed-diagram-limit"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Limits/LiteralFixedGraphBound.lean",
+    "name": "literalMarkedGraphSector_uniformly_zero",
+    "labels": [
+      "one-pattern-bound",
+      "one-diagram-bound"
+    ],
+    "role": "related-formal-component"
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceTreeCounting.lean",
+    "name": "connectedGraphDefectCount_tree_formula",
+    "labels": [
+      "one-face",
+      "one-face-tree-exact"
+    ],
+    "role": "component",
+    "note": "Original connected tree count, with positivity and trace-count hypotheses explicit.",
+    "statementLabels": [
+      "one-face"
+    ],
+    "statementNotes": {
+      "one-face": "The first declarations count the original connected tree and cycle objects. The tree coefficient is then evaluated in closed form; the cycle generating function covers n >= 2 and its n=1 convention is linked separately. The final declarations give the corresponding uniform moving-window asymptotics."
+    }
+  },
+  {
+    "file": "GinibreProducts/Main/ActualTreeComparison.lean",
+    "name": "defectTerm_neg_one_uniformlyCloseOn_profile",
+    "labels": [
+      "one-face",
+      "one-face-tree-limit"
+    ],
+    "role": "related-formal-component"
+  },
+  {
+    "file": "GinibreProducts/Exceptional/CycleUniform.lean",
+    "name": "oneFaceCycleTerm_uniform_on_window",
+    "labels": [
+      "one-face-cycle-limit",
+      "one-face"
+    ],
+    "role": "component",
+    "note": "Uniform one-face cycle limit on the full moving window.",
+    "statementLabels": [
+      "one-face"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Exceptional/CycleUniform.lean",
+    "name": "twoFaceCycleTerm_uniform_on_window",
+    "labels": [
+      "two-faces",
+      "two-faces-asymptotic"
+    ],
+    "role": "component",
+    "note": "Uniform two-face cycle asymptotic on the full moving window.",
+    "statementLabels": [
+      "two-faces"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Ribbon/CycleRootedPacketCounting.lean",
+    "name": "natCard_oneRootedPacket_function",
+    "labels": [
+      "one-face-cycle-exact"
+    ],
+    "role": "supporting-lemma",
+    "note": "Counts actual lower-rooted cycle packets at fixed lower-turn count; the original unrooted count requires the separate cut-fibre equivalence and arithmetic."
+  },
+  {
+    "file": "GinibreProducts/Ribbon/CycleRootedPacketCounting.lean",
+    "name": "natCard_twoRootedPacket_function",
+    "labels": [
+      "two-faces-exact"
+    ],
+    "role": "supporting-lemma",
+    "note": "Counts the actual false-orientation two-face rooted packets, including the two literal marking factors."
+  },
+  {
+    "file": "GinibreProducts/Main/CumulantTransfer.lean",
+    "name": "uniformlyCloseOn_moments_of_cumulants",
+    "labels": [
+      "cumulant-convention",
+      "cumulant-comparison"
+    ],
+    "role": "related-formal-component",
+    "note": "This transfer theorem has explicit cumulant comparison and boundedness inputs; this source index does not erase those hypotheses."
+  },
+  {
+    "file": "GinibreProducts/Probability/WickQuotient.lean",
+    "name": "mixedTraceMoment_eq_compatible_quotient_sum",
+    "labels": [
+      "exact-wick-formula"
+    ],
+    "role": "component",
+    "note": "Compatible matching sum with the exact endpoint-quotient vertex factor.",
+    "statementLabels": [
+      "exact-wick-formula"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceWeight.lean",
+    "name": "jointCumulant_eq_connected_graph_defect_sum",
+    "labels": [
+      "exact-wick-formula"
+    ],
+    "role": "component",
+    "note": "Connected graph formula with explicit spectral normalization and integer defect.",
+    "statementLabels": [
+      "exact-wick-formula"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceWeight.lean",
+    "name": "traceGraph_dimensionWeight_eq_zpow",
+    "labels": [
+      "exact-wick-formula"
+    ],
+    "role": "component",
+    "note": "Converts the original dimension weight into the integer-defect power.",
+    "statementLabels": [
+      "exact-wick-formula"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Ribbon/ActualMapClass.lean",
+    "name": "MarkedMap",
+    "labels": [
+      "reduced-diagram-definition"
+    ],
+    "role": "definition",
+    "note": "Connected reduced flag map with indexed oriented marks, minimum degree, and all faces marked.",
+    "statementLabels": [
+      "reduced-diagram-definition"
+    ],
+    "statementNotes": {
+      "reduced-diagram-definition": "The representation is split between an actual marked flag map, its isomorphism quotient, and the fibre of original connected Wick matchings over the extracted class. The fibre cardinality is the manuscript count; no generating-function count is built into this definition."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/ActualMapClass.lean",
+    "name": "Classes",
+    "labels": [
+      "reduced-diagram-definition"
+    ],
+    "role": "definition",
+    "note": "Quotient by actual flag isomorphisms preserving every indexed mark.",
+    "statementLabels": [
+      "reduced-diagram-definition"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TracePositiveClassFibre.lean",
+    "name": "Fibre",
+    "labels": [
+      "reduced-diagram-definition"
+    ],
+    "role": "definition",
+    "note": "Original connected compatible Wick matchings with the specified marked reduced class.",
+    "statementLabels": [
+      "reduced-diagram-definition"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Ribbon/DegreeBounds.lean",
+    "name": "defect_add_one_le_edge",
+    "labels": [
+      "reduced-graph-lemma"
+    ],
+    "role": "component",
+    "note": "Lower edge bound for a nonempty reduced graph.",
+    "statementLabels": [
+      "reduced-graph-lemma"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Ribbon/DegreeBounds.lean",
+    "name": "edge_eq_three_defect_iff",
+    "labels": [
+      "reduced-graph-lemma"
+    ],
+    "role": "component",
+    "note": "Equality is equivalent to every vertex having degree three.",
+    "statementLabels": [
+      "reduced-graph-lemma"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Decorations/MixedGraphWeights.lean",
+    "name": "MixedGraphDecoration",
+    "labels": [
+      "compatible-decoration-definition"
+    ],
+    "role": "definition",
+    "note": "Dependent finite color, dart-sign and edge-data carrier for a fixed direct/block mode.",
+    "statementLabels": [
+      "compatible-decoration-definition"
+    ],
+    "statementNotes": {
+      "compatible-decoration-definition": "Colors are assigned to actual vertex orbits, signs to distinct darts, and dependent edge data to actual edge pairs. The direct/block mode is an explicit outer index. Face-compatible corner ownership separately records the prescribed boundary assignment."
+    }
+  },
+  {
+    "file": "GinibreProducts/Decorations/GraphFaceCoefficientEnvelope.lean",
+    "name": "FaceCompatibleCornerOwnership",
+    "labels": [
+      "compatible-decoration-definition"
+    ],
+    "role": "definition",
+    "note": "Corner-to-side ownership with the required face compatibility.",
+    "statementLabels": [
+      "compatible-decoration-definition"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Limits/LiteralFullSeries.lean",
+    "name": "literalUnsplitGraphCount",
+    "labels": [
+      "compatible-decoration-definition"
+    ],
+    "role": "definition",
+    "note": "Sums all direct/block modes and actual decorations, retaining marked side factors.",
+    "statementLabels": [
+      "compatible-decoration-definition"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceClassFibrePresentation.lean",
+    "name": "presentedMatchingEquiv",
+    "labels": [
+      "exact-reconstruction"
+    ],
+    "role": "component",
+    "note": "Actual original class fibre is equivalent to its presented matching carrier, preserving the original matching. The unique representative chart adds no automorphism multiplicity.",
+    "statementLabels": [
+      "exact-reconstruction"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TracePositivePacketEquiv.lean",
+    "name": "presentedMatchingEquivPacketAt",
+    "labels": [
+      "exact-reconstruction"
+    ],
+    "role": "component",
+    "note": "Genuine inverse equivalence between presented original matchings and actual packets.",
+    "statementLabels": [
+      "exact-reconstruction"
+    ],
+    "statementNotes": {
+      "exact-reconstruction": "The reconstruction is composed of the actual original-matching/packet equivalence and the packet coefficient-cardinality theorem. The literal unsplit count supplies the side lattice and marking factors; its normalization is a separate proved identity."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/PositiveTracePacketCounting.lean",
+    "name": "natCard_packetAt_eq_literalUnsplitGraphCount",
+    "labels": [
+      "exact-reconstruction"
+    ],
+    "role": "component",
+    "note": "Actual packet cardinality equals the literal marked unsplit coefficient sum.",
+    "statementLabels": [
+      "exact-reconstruction"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Limits/LiteralFullSeries.lean",
+    "name": "literalFullGraphSector_eq_lambda_normalized_count",
+    "labels": [
+      "exact-reconstruction"
+    ],
+    "role": "component",
+    "note": "Identifies the exact critical normalization of that count.",
+    "statementLabels": [
+      "exact-reconstruction"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Main/ActualPositiveCounts.lean",
+    "name": "positiveDefectCounts",
+    "labels": [
+      "exact-reconstruction",
+      "all-graph-bound"
+    ],
+    "role": "component",
+    "note": "Unconditional supplier of that exact original positive-defect count identity.",
+    "statementLabels": [
+      "exact-reconstruction",
+      "all-graph-bound"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "bivariateFussChain_entry",
+    "labels": [
+      "chain-matrix-inverse"
+    ],
+    "role": "component",
+    "note": "Actual two-variable Fuss-Catalan chain entry, with the quotient represented by a divided difference.",
+    "statementLabels": [
+      "chain-matrix-inverse"
+    ],
+    "statementNotes": {
+      "chain-matrix-inverse": "The entry formula is a coefficientwise divided difference, so its diagonal value is defined formally. Fin K indices are zero based: the paper indices a,b correspond to a.val+1,b.val+1. The determinant is proved as a cross-multiplied identity under the displayed tree-equation/nonzero hypotheses, not by dividing by f-g on the diagonal."
+    }
+  },
+  {
+    "file": "GinibreProducts/Series/ChainMatrix.lean",
+    "name": "chainResolvent_det_difference",
+    "labels": [
+      "chain-matrix-inverse"
+    ],
+    "role": "component",
+    "note": "Cross-multiplied determinant identity with explicit tree equations and nonzero hypotheses.",
+    "statementLabels": [
+      "chain-matrix-inverse"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Series/ChainMatrix.lean",
+    "name": "matrixFormalBlockChain_eq_mul_inverse",
+    "labels": [
+      "chain-matrix-inverse"
+    ],
+    "role": "component",
+    "note": "The coefficientwise geometric block chain equals its matrix-resolvent expression.",
+    "statementLabels": [
+      "chain-matrix-inverse"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "bivariateFussChain_split",
+    "labels": [
+      "positive-kernel-split"
+    ],
+    "role": "component",
+    "note": "Exact split into the regular series and a finite multiplier times the singular series.",
+    "statementLabels": [
+      "positive-kernel-split"
+    ],
+    "statementNotes": {
+      "positive-kernel-split": "The exact split, nonnegativity of each piece, critical substitutions, actual weighted series masses, and row/column/total mass bounds are separate components. Lean uses zero-based Fin K indices; the paper indices are a.val+1 and b.val+1."
+    }
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "bivariateFussChain_nonnegative",
+    "labels": [
+      "positive-kernel-split"
+    ],
+    "role": "component",
+    "note": "Coefficient nonnegativity of the actual chain series.",
+    "statementLabels": [
+      "positive-kernel-split"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "chainMultiplier_critical",
+    "labels": [
+      "positive-kernel-split"
+    ],
+    "role": "component",
+    "note": "Critical finite multiplier equals the product of endpoint masses.",
+    "statementLabels": [
+      "positive-kernel-split"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "chainRegular_critical",
+    "labels": [
+      "positive-kernel-split"
+    ],
+    "role": "component",
+    "note": "Critical regular-entry formula.",
+    "statementLabels": [
+      "positive-kernel-split"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "chainEndpointMass_bounds",
+    "labels": [
+      "positive-kernel-split"
+    ],
+    "role": "component",
+    "note": "Endpoint mass bounds with the explicit critical-scale relation.",
+    "statementLabels": [
+      "positive-kernel-split"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "chainRegularCriticalValue_bounds",
+    "labels": [
+      "positive-kernel-split"
+    ],
+    "role": "component",
+    "note": "Critical regular-entry bound.",
+    "statementLabels": [
+      "positive-kernel-split"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "chainRegularCriticalValue_row_bound",
+    "labels": [
+      "positive-kernel-split"
+    ],
+    "role": "component",
+    "note": "Uniform row sum bound.",
+    "statementLabels": [
+      "positive-kernel-split"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "chainRegularCriticalValue_column_bound",
+    "labels": [
+      "positive-kernel-split"
+    ],
+    "role": "component",
+    "note": "Uniform column sum bound.",
+    "statementLabels": [
+      "positive-kernel-split"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "chainRegularCriticalValue_total_bound",
+    "labels": [
+      "positive-kernel-split"
+    ],
+    "role": "component",
+    "note": "Uniform total sum bound.",
+    "statementLabels": [
+      "positive-kernel-split"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Estimates/FussBounds.lean",
+    "name": "rho_shifted_FussK_coefficient_bound_succWeight",
+    "labels": [
+      "uniform-fuss-estimates"
+    ],
+    "role": "component",
+    "note": "Uniform normalized upper bound for the shifted F^K coefficient.",
+    "statementLabels": [
+      "uniform-fuss-estimates"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Estimates/BCoefficientAsymptotic.lean",
+    "name": "normalizedBCoefficient_relative_error",
+    "labels": [
+      "uniform-fuss-estimates"
+    ],
+    "role": "component",
+    "note": "Explicit uniform relative error at most 2/m.",
+    "statementLabels": [
+      "uniform-fuss-estimates"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Limits/LiteralSingularEdge.lean",
+    "name": "literal_singular_edge_coefficient_error",
+    "labels": [
+      "chain-coefficient-bounds"
+    ],
+    "role": "component",
+    "note": "Uniform relative-error control for an actual decorated singular edge.",
+    "statementLabels": [
+      "chain-coefficient-bounds"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Decorations/GraphFaceCoefficientEnvelope.lean",
+    "name": "literalFaceCoefficient_bound",
+    "labels": [
+      "decoration-sum-bound"
+    ],
+    "role": "component",
+    "note": "Actual decoration coefficient sum bounded with the E-V color exponent.",
+    "statementLabels": [
+      "decoration-sum-bound"
+    ],
+    "statementNotes": {
+      "decoration-sum-bound": "The face-coefficient envelope and exact trivalent mass are separate components. The leadingGraphMass identity identifies the actual all-block multiplier sum with the retained graph mass before the trivalent evaluation."
+    }
+  },
+  {
+    "file": "GinibreProducts/Decorations/TrivalentMass.lean",
+    "name": "retainedGraphMass_trivalent",
+    "labels": [
+      "decoration-sum-bound"
+    ],
+    "role": "component",
+    "note": "Exact product of the actual trivalent vertex masses.",
+    "statementLabels": [
+      "decoration-sum-bound"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Decorations/TrivalentMass.lean",
+    "name": "localDecorationMass_trivalent",
+    "labels": [
+      "decoration-sum-bound"
+    ],
+    "role": "component",
+    "note": "Actual local trivalent decoration mass equals (K+1)^2/2.",
+    "statementLabels": [
+      "decoration-sum-bound"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Estimates/SingularFaceBound.lean",
+    "name": "side_convolution_estimate",
+    "labels": [
+      "side-convolution-bound"
+    ],
+    "role": "component",
+    "note": "Literal ordered face sum with all singular and regular factors.",
+    "statementLabels": [
+      "side-convolution-bound"
+    ],
+    "statementNotes": {
+      "side-convolution-bound": "The ordered antidiagonal theorem is the literal face-assignment sum in the manuscript, with an explicit universal constant and the same singular/regular exponents."
+    }
+  },
+  {
+    "file": "GinibreProducts/Estimates/SingularFaceBound.lean",
+    "name": "nat_mul_mixedFaceConvolution_le",
+    "labels": [
+      "side-convolution-bound"
+    ],
+    "role": "component",
+    "note": "Equivalent mixed-convolution estimate including the marking factor n.",
+    "statementLabels": [
+      "side-convolution-bound"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Estimates/SimplexChart.lean",
+    "name": "simplexChartLinear_abs_det",
+    "labels": [
+      "graph-integral-definition"
+    ],
+    "role": "component",
+    "note": "Changing the omitted simplex coordinate has absolute determinant one.",
+    "statementLabels": [
+      "graph-integral-definition"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Estimates/SimplexChart.lean",
+    "name": "measurePreserving_simplexChartSwap",
+    "labels": [
+      "graph-integral-definition"
+    ],
+    "role": "component",
+    "note": "The actual affine chart swap preserves Lebesgue measure.",
+    "statementLabels": [
+      "graph-integral-definition"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Estimates/GraphIntegrability.lean",
+    "name": "integrable_graphIntegrand",
+    "labels": [
+      "moving-fiber-riemann"
+    ],
+    "role": "component",
+    "note": "Integrability of the actual singular graph integrand.",
+    "statementLabels": [
+      "moving-fiber-riemann"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Limits/LiteralFixedGraphBound.lean",
+    "name": "literalMarkedGraphSector_le_oneGraph",
+    "labels": [
+      "one-pattern-bound"
+    ],
+    "role": "component",
+    "note": "Exact growing-size bound for a fixed graph and fixed regular-edge subset.",
+    "statementLabels": [
+      "one-pattern-bound"
+    ],
+    "statementNotes": {
+      "one-pattern-bound": "This is the actual one-graph inequality, rather than its later vanishing consequence. The literal coefficient envelope and face convolution produce the displayed E-dependent constant and k-dependent denominator."
+    }
+  },
+  {
+    "file": "GinibreProducts/Limits/ActualFixedDefect.lean",
+    "name": "eventuallyModerateDominated_of_counts",
+    "labels": [
+      "all-graph-bound"
+    ],
+    "role": "component",
+    "note": "Moderate bound with an explicit exact original-count identity as input.",
+    "statementLabels": [
+      "all-graph-bound"
+    ],
+    "statementNotes": {
+      "all-graph-bound": "The moderate majorant, high-defect tail and combined image-tail estimate are separate. The two analytic count-input helpers are used with the independently proved actual positiveDefectCounts supplier; none is presented alone as an unconditional proof of the full statement. A compact positive U is enclosed in a fixed positive rectangular window."
+    }
+  },
+  {
+    "file": "GinibreProducts/Tails/ConnectedUniformTail.lean",
+    "name": "connectedGraphDefectImage_high_tail_uniformly_small",
+    "labels": [
+      "all-graph-bound"
+    ],
+    "role": "component",
+    "note": "Unconditional uniform high-defect tail for actual original connected matching counts.",
+    "statementLabels": [
+      "all-graph-bound"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Limits/ActualFixedDefect.lean",
+    "name": "uniformImageTails_of_counts",
+    "labels": [
+      "all-graph-bound"
+    ],
+    "role": "component",
+    "note": "Combines moderate summability and the high tail, retaining the exact count input explicitly.",
+    "statementLabels": [
+      "all-graph-bound"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Exceptional/ActualCycleCounts.lean",
+    "name": "oneFaceCycleCount",
+    "labels": [
+      "one-face"
+    ],
+    "role": "component",
+    "note": "Original one-face zero-defect count, including the actual real multiplicity.",
+    "statementLabels": [
+      "one-face"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Exceptional/TreeUniform.lean",
+    "name": "oneFaceTreeTerm_uniform_on_window",
+    "labels": [
+      "one-face"
+    ],
+    "role": "component",
+    "note": "Uniform tree asymptotic on the full moving window.",
+    "statementLabels": [
+      "one-face"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Exceptional/ActualCycleCounts.lean",
+    "name": "twoFaceCycleCount",
+    "labels": [
+      "two-faces"
+    ],
+    "role": "component",
+    "note": "Exact original two-face zero-defect count with the factor two already included.",
+    "statementLabels": [
+      "two-faces"
+    ],
+    "statementNotes": {
+      "two-faces": "The original two-face count includes the actual factor 2. Its exact closed form and explicit uniform relative-error rate are linked separately from the moving-window convergence theorem."
+    }
+  },
+  {
+    "file": "GinibreProducts/Estimates/ChainCoefficientBounds.lean",
+    "name": "bivariateFussRegular_coefficient_bound_all",
+    "labels": [
+      "chain-coefficient-bounds"
+    ],
+    "role": "component",
+    "note": "Coefficient estimate retaining the actual regular mass d_ab, uniformly in positive K and both power indices.",
+    "statementLabels": [
+      "chain-coefficient-bounds"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Decorations/LiteralEdgeCoefficient.lean",
+    "name": "regularSeries_weightedCoefficient_bound",
+    "labels": [
+      "chain-coefficient-bounds"
+    ],
+    "role": "component",
+    "note": "The actual finite left and right corner factors are included in regularSeries; the bound retains their critical mass.",
+    "statementLabels": [
+      "chain-coefficient-bounds"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Decorations/LeadingGraphMass.lean",
+    "name": "leadingGraphMass_eq_retainedGraphMass",
+    "labels": [
+      "decoration-sum-bound"
+    ],
+    "role": "component",
+    "note": "Identifies the sum of actual all-block finite multiplier masses with the retained graph mass.",
+    "statementLabels": [
+      "decoration-sum-bound"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Decorations/LeadingGraphMass.lean",
+    "name": "leadingGraphMass_trivalent",
+    "labels": [
+      "decoration-sum-bound"
+    ],
+    "role": "component",
+    "note": "Exact all-block mass for a trivalent retained graph, with the literal ownership and rotation hypotheses explicit.",
+    "statementLabels": [
+      "decoration-sum-bound"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Exceptional/CycleGeneratingFunction.lean",
+    "name": "oneFaceCycleCoefficient_eq_generatingFunction",
+    "labels": [
+      "one-face"
+    ],
+    "role": "component",
+    "note": "Exact formal-series expression for the one-face cycle coefficient in degree n-2, stated for n >= 2.",
+    "statementLabels": [
+      "one-face"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Exceptional/CycleCoefficients.lean",
+    "name": "oneFaceCycleCoefficient_one",
+    "labels": [
+      "one-face"
+    ],
+    "role": "component",
+    "note": "Covers the n=1 zero-coefficient convention separately from the n >= 2 generating function.",
+    "statementLabels": [
+      "one-face"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Exceptional/CycleBinomial.lean",
+    "name": "twoFaceCycleCoefficient_eq_closedForm",
+    "labels": [
+      "two-faces"
+    ],
+    "role": "component",
+    "note": "Exact closed binomial form of the two-face cycle coefficient; positive K and powers are explicit.",
+    "statementLabels": [
+      "two-faces"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Exceptional/CycleClosedAsymptotic.lean",
+    "name": "twoFaceCycleClosedTerm_relative_error",
+    "labels": [
+      "two-faces"
+    ],
+    "role": "component",
+    "note": "Explicit relative error 1/(3n1)+1/(3n2)+1/(9n1n2), uniform for all positive K,n1,n2; this supplies the stated O(1/n1+1/n2) rate.",
+    "statementLabels": [
+      "two-faces"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "bivariateFussRegular_nonnegative",
+    "labels": [
+      "positive-kernel-split"
+    ],
+    "role": "component",
+    "note": "Coefficientwise nonnegativity of the regular split piece.",
+    "statementLabels": [
+      "positive-kernel-split"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Series/BivariateChain.lean",
+    "name": "bivariateFussSingular_nonnegative",
+    "labels": [
+      "positive-kernel-split"
+    ],
+    "role": "component",
+    "note": "Coefficientwise nonnegativity of the singular split piece.",
+    "statementLabels": [
+      "positive-kernel-split"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Series/ChainCriticalMass.lean",
+    "name": "bivariateWeightedMass_bivariateFussRegular",
+    "labels": [
+      "positive-kernel-split"
+    ],
+    "role": "component",
+    "note": "The actual weighted critical series mass equals the regular mass d_ab.",
+    "statementLabels": [
+      "positive-kernel-split"
+    ]
+  },
+  {
+    "file": "GinibreProducts/Series/ChainCriticalMass.lean",
+    "name": "bivariateWeightedMass_bivariateFussMultiplier",
+    "labels": [
+      "positive-kernel-split"
+    ],
+    "role": "component",
+    "note": "The actual weighted critical series mass equals the multiplier mass c_ab.",
+    "statementLabels": [
+      "positive-kernel-split"
+    ]
+  }
+]

@@ -118,6 +118,7 @@ variable {P : SignedPairing α} {ℓ : α → ℕ} {hpos : ∀ a, 0 < ℓ a}
     (H : EdgeEndpointAlgebra P ℓ hpos next R)
 
 include H in
+omit [Fintype α] in
 /-- Before either path ends, every original paired segment has its
 forced original position and endpoint role. -/
 theorem across_initial (a : α) (n : ℕ) (hn : n < ℓ a) (hm : n < ℓ (P.partner a)) :
@@ -182,6 +183,7 @@ theorem across_initial (a : α) (n : ℕ) (hn : n < ℓ a) (hm : n < ℓ (P.part
   exact main n hn hm
 
 include H in
+omit [Fintype α] in
 theorem pairLength_of_le (a : α) (hle : ℓ a ≤ ℓ (P.partner a)) :
     ℓ (P.partner a) = ℓ a := by
   let M := R.flagMap (edgeSubdivisionNext ℓ hpos next)
@@ -213,6 +215,7 @@ theorem pairLength_of_le (a : α) (hle : ℓ a ≤ ℓ (P.partner a)) :
     have := hpos (P.partner a)
     omega
 
+omit [Fintype α] in
 include H in
 /-- Paired path length is forced by the actual retained endpoint strip. -/
 theorem pairLength (a : α) : ℓ (P.partner a) = ℓ a := by
@@ -222,6 +225,7 @@ theorem pairLength (a : α) : ℓ (P.partner a) = ℓ a := by
     rw [P.involutive] at h
     exact h.symm
 
+omit [Fintype α] in
 theorem across (s : EdgeSubdivisionSlots ℓ) :
     R.across (s, false) =
       (P.edgeSubdivisionMate ℓ H.pairLength s, P.edgeHolonomy s.1) := by
@@ -244,16 +248,19 @@ theorem across (s : EdgeSubdivisionSlots ℓ) :
       · simp [edgeSubdivisionMate_val, hd, H.pairLength]
     · rfl
 
+omit [Fintype α] in
 theorem partner (s : EdgeSubdivisionSlots ℓ) :
     R.partner s = P.edgeSubdivisionMate ℓ H.pairLength s :=
   congrArg Prod.fst (H.across s)
 
+omit [Fintype α] in
 theorem signs : P.EdgeSubdivisionSigns ℓ H.pairLength R.transpose := by
   intro s
   have h := congrArg Prod.snd (H.across s)
   change Bool.xor (Bool.xor false (R.transpose s)) (R.transpose (R.partner s)) = _ at h
   simpa only [Bool.false_xor, H.partner s] using h
 
+omit [Fintype α] in
 theorem pairing_eq : P.edgeSubdivisionPairing ℓ H.pairLength R.transpose = R := by
   have hp : (P.edgeSubdivisionPairing ℓ H.pairLength R.transpose).partner = R.partner := by
     apply Equiv.ext

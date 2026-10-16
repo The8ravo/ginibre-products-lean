@@ -25,7 +25,7 @@ variable {F H J : FiniteOrientedRibbon}
 def startFlagEmbedding (t : RibbonPruningTransport F H) :
     H.orientation.StartFlag ↪ F.orientation.StartFlag where
   toFun f := ⟨t.inclusion f.val, (t.orientation f.val).symm.trans f.property⟩
-  inj' f g h := Subtype.ext (t.inclusion.injective (congrArg Subtype.val h))
+  inj' _f _g h := Subtype.ext (t.inclusion.injective (congrArg Subtype.val h))
 
 @[simp] theorem startFlagEmbedding_val (t : RibbonPruningTransport F H)
     (f : H.orientation.StartFlag) :

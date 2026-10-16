@@ -145,7 +145,7 @@ theorem lagrange_cycleTreeSeries (K n : ℕ) (H : PowerSeries ℚ) (hn : 0 < n) 
   apply Finset.sum_congr rfl
   intro i hi
   rw [PowerSeries.coeff_derivative, coeff_one_add_X_pow]
-  simp only [Nat.succ_eq_add_one, Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one] <;> ring
+  simp only [Nat.succ_eq_add_one, Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one]
 
 end
 end GinibreProducts

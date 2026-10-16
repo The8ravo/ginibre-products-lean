@@ -22,6 +22,7 @@ theorem crossing_of_val_order {a b c d : ZMod L}
     ZMod.val_sub (by omega : a.val ≤ b.val),
     ZMod.val_sub (by omega : a.val ≤ d.val)]
   omega
+omit [NeZero L] in
 
 theorem Contour.partner_injective (T : Contour L) : Function.Injective T.partner :=
   T.involutive.injective

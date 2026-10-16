@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "owner": "/root/reuse_audit_max",
+  "recorded_utc": "2026-10-16T03:38:28.6864008Z",
+  "status": "applied_sources_frozen_pending_root_compilation",
+  "authorization": "Root confirmed run10706 terminal exit1 expected warnings only,531/531 compiled,7 warning modules,actual Lean processes0; explicitly authorized all five reviewed local omits across LeadingGraphMass and GraphIntegralContinuity including three confirmed wrappers.",
+  "originating_run_id": "617a78df-1eec-4de4-a3b8-6b54c57558c4",
+  "evidence_manifest": "verification/batch11-warning-proposals-nonribbon.json",
+  "evidence_sha256_before": "756D23468C2145DFE585D715E7BD4C714210DC78BDAE7F0B82B391EC7484775C",
+  "evidence_sha256_after": "756D23468C2145DFE585D715E7BD4C714210DC78BDAE7F0B82B391EC7484775C",
+  "evidence_preserved_byte_exact": true,
+  "applied_local_omit_proposals": 5,
+  "changed_lean_files": 2,
+  "actual_warning_declarations": 2,
+  "dependency_confirmed_additional_declarations": 3,
+  "files": [
+    {
+      "path": "GinibreProducts/Decorations/LeadingGraphMass.lean",
+      "sha256_before": "83D7C9B48ACA157D0E3CC0FF3D25BEDB9580C36B7FAE75B15DB306AEC4030E09",
+      "sha256_after": "2CA4910C2AC6B1BE05E35D0A57A113431DDE3A5884748A7959E062FD4BC7DFB2",
+      "proposal_count": 1,
+      "applied_proposal_ids": [
+        "batch11-leading_edgeChoices_sum"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Estimates/GraphIntegralContinuity.lean",
+      "sha256_before": "626BB7913315E76DAB219D6C9852F2E8BB734423293D5977AC446774B16634CF",
+      "sha256_after": "00881D92A761C1B354A5133C1240667F5563950DA16269772CA9A289B55C31CA",
+      "proposal_count": 4,
+      "applied_proposal_ids": [
+        "batch11-continuousOn_graphIntegral_window",
+        "batch11-continuousAt_graphIntegral",
+        "batch11-continuousOn_graphIntegral",
+        "batch11-exists_uniform_graphIntegral_bound"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    }
+  ],
+  "applied_proposals": [
+    {
+      "id": "batch11-leading_edgeChoices_sum",
+      "path": "GinibreProducts/Decorations/LeadingGraphMass.lean",
+      "declaration": "GinibreProducts.Decorations.leading_edgeChoices_sum",
+      "original_line": 206,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[Fintype P.RotationOrbit]"
+      ],
+      "exact_anchor": "private theorem leading_edgeChoices_sum {K : ℕ}\n",
+      "exact_replacement": "omit [Fintype P.RotationOrbit] in\n\nprivate theorem leading_edgeChoices_sum {K : ℕ}\n",
+      "dependency_review": "Exact current warning after owned-corner product lost unused RotationOrbit enumeration. The next leadingGraphMass_eq_color_sign_sum genuinely sums vertex colors and must keep RotationOrbit finiteness; no additional cascade.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch11-continuousOn_graphIntegral_window",
+      "path": "GinibreProducts/Estimates/GraphIntegralContinuity.lean",
+      "declaration": "GinibreProducts.Estimates.continuousOn_graphIntegral_window",
+      "original_line": 19,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "theorem continuousOn_graphIntegral_window (d : Face → ℕ)\n",
+      "exact_replacement": "omit [DecidableEq Edge] in\n\ntheorem continuousOn_graphIntegral_window (d : Face → ℕ)\n",
+      "dependency_review": "Actual window-continuity Edge warning. Pointwise continuity only invokes narrowed window continuity; positive-domain continuity only invokes pointwise continuity; compact boundedness only invokes narrowed window continuity. No remaining proof/type input uses Edge decidability. Preserve actual Face boundary/chart and finite product requirements.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch11-continuousAt_graphIntegral",
+      "path": "GinibreProducts/Estimates/GraphIntegralContinuity.lean",
+      "declaration": "GinibreProducts.Estimates.continuousAt_graphIntegral",
+      "original_line": 42,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "omitted_instances": [
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "/-- Continuity at every strictly positive perimeter vector.  The finite box",
+      "exact_replacement": "omit [DecidableEq Edge] in\n\n/-- Continuity at every strictly positive perimeter vector.  The finite box",
+      "dependency_review": "Actual window-continuity Edge warning. Pointwise continuity only invokes narrowed window continuity; positive-domain continuity only invokes pointwise continuity; compact boundedness only invokes narrowed window continuity. No remaining proof/type input uses Edge decidability. Preserve actual Face boundary/chart and finite product requirements.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch11-continuousOn_graphIntegral",
+      "path": "GinibreProducts/Estimates/GraphIntegralContinuity.lean",
+      "declaration": "GinibreProducts.Estimates.continuousOn_graphIntegral",
+      "original_line": 19,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "omitted_instances": [
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "theorem continuousOn_graphIntegral (d : Face → ℕ)\n",
+      "exact_replacement": "omit [DecidableEq Edge] in\n\ntheorem continuousOn_graphIntegral (d : Face → ℕ)\n",
+      "dependency_review": "Actual window-continuity Edge warning. Pointwise continuity only invokes narrowed window continuity; positive-domain continuity only invokes pointwise continuity; compact boundedness only invokes narrowed window continuity. No remaining proof/type input uses Edge decidability. Preserve actual Face boundary/chart and finite product requirements.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "batch11-exists_uniform_graphIntegral_bound",
+      "path": "GinibreProducts/Estimates/GraphIntegralContinuity.lean",
+      "declaration": "GinibreProducts.Estimates.exists_uniform_graphIntegral_bound",
+      "original_line": 84,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "omitted_instances": [
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "theorem exists_uniform_graphIntegral_bound (d : Face → ℕ)\n",
+      "exact_replacement": "omit [DecidableEq Edge] in\n\ntheorem exists_uniform_graphIntegral_bound (d : Face → ℕ)\n",
+      "dependency_review": "Actual window-continuity Edge warning. Pointwise continuity only invokes narrowed window continuity; positive-domain continuity only invokes pointwise continuity; compact boundedness only invokes narrowed window continuity. No remaining proof/type input uses Edge decidability. Preserve actual Face boundary/chart and finite product requirements.",
+      "caller_edits_needed": false
+    }
+  ],
+  "main_theorem_guard": {
+    "path": "GinibreProducts/Main/Theorem.lean",
+    "sha256_before": "710433484D6C9C2F5F453133F8FA735497DFD0DE343A139DB92AE6B88B405D77",
+    "sha256_after": "710433484D6C9C2F5F453133F8FA735497DFD0DE343A139DB92AE6B88B405D77",
+    "unchanged": true
+  },
+  "compiler_run": false,
+  "tools_edited": false,
+  "git_run": false,
+  "ribbon_edited": false,
+  "mathematical_statements_proof_bodies_explicit_arguments_attributes_preserved": true,
+  "validation": [
+    "Both baseline hashes and all five exact anchors checked before source writes.",
+    "Every after hash equals the reviewed preview.",
+    "Reverse replacements recover original sources byte-exactly.",
+    "UTF-8 without BOM and LF retained.",
+    "Main theorem and final frozen proposal evidence unchanged.",
+    "No compiler,Git,eight verification inputs,tools,Ribbon or other-source edits."
+  ]
+}

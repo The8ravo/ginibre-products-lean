@@ -17,6 +17,7 @@ open Estimates
 
 variable {Face Edge : Type*} [Fintype Face] [DecidableEq Face]
   [Fintype Edge] [DecidableEq Edge]
+omit [DecidableEq Edge] in
 
 theorem graphSideSum_nonneg (d : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) (n : Face → ℕ) :
@@ -26,6 +27,8 @@ theorem graphSideSum_nonneg (d : Face → ℕ)
   apply mul_nonneg
   · exact Finset.prod_nonneg (fun f _ => Nat.cast_nonneg _)
   · exact Finset.prod_nonneg (fun e _ => Real.rpow_nonneg (by positivity) _)
+
+omit [DecidableEq Edge] in
 
 theorem normalizedGraphSideSum_nonneg (d : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) {a : ℝ} (ha : 0 ≤ a) (n : Face → ℕ) :

@@ -11,6 +11,7 @@ noncomputable section
 
 variable {Face Edge : Type*} [Fintype Face] [DecidableEq Face]
   [Fintype Edge] [DecidableEq Edge]
+omit [DecidableEq Face] [DecidableEq Edge] in
 
 theorem regularizedRawGraphKernel_nonneg_of_mem_faceSimplex
     (d : Face → ℕ) (S : SideIncidence (Edge := Edge) d) (τ : ℝ≥0)
@@ -21,6 +22,8 @@ theorem regularizedRawGraphKernel_nonneg_of_mem_faceSimplex
   · exact Finset.prod_nonneg (fun f _ => hs ⟨f, none⟩)
   · exact Finset.prod_nonneg (fun e _ => Real.rpow_nonneg
       (add_nonneg (add_nonneg (hs _) (hs _)) τ.property) _)
+
+omit [DecidableEq Face] [DecidableEq Edge] in
 
 /-- The clipped denominators may be replaced by the literal denominators
 wherever the side cutoff is nonzero; where it vanishes the equality is exact
@@ -38,6 +41,8 @@ theorem gatedGraphKernel_eq_cutoff_mul_regularizedRawGraphKernel
     intro σ
     exact (sideLength_gt_of_graphSideCutoff_ne_zero d hη x h σ).le
 
+omit [DecidableEq Face] [DecidableEq Edge] in
+
 theorem gatedGraphKernel_nonneg_of_mem_faceSimplex
     (d : Face → ℕ) (S : SideIncidence (Edge := Edge) d)
     {η : ℝ} (hη : 0 < η) (τ : ℝ≥0) (x : Face → ℝ)
@@ -46,6 +51,8 @@ theorem gatedGraphKernel_nonneg_of_mem_faceSimplex
   rw [gatedGraphKernel_eq_cutoff_mul_regularizedRawGraphKernel d S hη]
   exact mul_nonneg (graphSideCutoff_nonneg d η x z)
     (regularizedRawGraphKernel_nonneg_of_mem_faceSimplex d S τ x hz)
+
+omit [DecidableEq Face] [DecidableEq Edge] in
 
 theorem gatedGraphKernel_le_regularizedRawGraphKernel
     (d : Face → ℕ) (S : SideIncidence (Edge := Edge) d)
@@ -56,6 +63,8 @@ theorem gatedGraphKernel_le_regularizedRawGraphKernel
   exact mul_le_of_le_one_left
     (regularizedRawGraphKernel_nonneg_of_mem_faceSimplex d S τ x hz)
     (graphSideCutoff_le_one d η x z)
+
+omit [DecidableEq Face] [DecidableEq Edge] in
 
 /-- Removing the cutoff changes only points with a side at most `2η`.
 This statement permits zero side lengths and is therefore suitable for the
@@ -75,6 +84,8 @@ theorem regularizedRawGraphKernel_sub_gatedGraphKernel_le_boundary
       exact (lt_of_not_ge (fun hσ => h ⟨σ, hσ⟩)).le
     rw [gatedGraphKernel_eq_regularizedRawGraphKernel d S hη τ x hs, sub_self]
 
+omit [DecidableEq Face] [DecidableEq Edge] in
+
 theorem graphCutoffKernel_nonneg (d : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) {η : ℝ} (hη : 0 < η)
     (x : Face → ℝ) (z : FreeSide d → ℝ) :
@@ -84,6 +95,8 @@ theorem graphCutoffKernel_nonneg (d : Face → ℕ)
       (positiveFaceFiber_subset_faceSimplex d x hz)
   · rw [graphCutoffKernel,
       gatedGraphKernel_eq_zero_of_not_positiveFaceFiber d S hη 0 x hz]
+
+omit [DecidableEq Face] [DecidableEq Edge] in
 
 theorem graphCutoffKernel_le_graphIntegrand (d : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) {η : ℝ} (hη : 0 < η)
@@ -95,6 +108,8 @@ theorem graphCutoffKernel_le_graphIntegrand (d : Face → ℕ)
       (positiveFaceFiber_subset_faceSimplex d x hz)
   · rw [graphIntegrand, if_neg hz, graphCutoffKernel,
       gatedGraphKernel_eq_zero_of_not_positiveFaceFiber d S hη 0 x hz]
+
+omit [DecidableEq Face] [DecidableEq Edge] in
 
 /-- The integral cutoff error has the same genuine singular envelope and a
 thin-side indicator.  Its integral is controlled separately by the simplex

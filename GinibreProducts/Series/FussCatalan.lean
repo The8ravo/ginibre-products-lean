@@ -37,7 +37,7 @@ def fussCatalanCoefficient (K : ℕ) : ℕ → ℕ
   | 0 => 1
   | n + 1 => coeff n
       ((PowerSeries.mk fun i =>
-        if h : i < n + 1 then fussCatalanCoefficient K i else 0) ^ (K + 1))
+        if _h : i < n + 1 then fussCatalanCoefficient K i else 0) ^ (K + 1))
 termination_by n => n
 
 /-- The formal series determined by the Fuss--Catalan tree equation. -/

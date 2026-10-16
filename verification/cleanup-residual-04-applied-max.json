@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-10-16T01:58:14.7430103Z",
+  "owner": "/root/reuse_audit_max",
+  "status": "applied_sources_frozen_pending_root_compilation",
+  "authorization": "Root request after parallel run67808 terminal exit1 with all workers drained and 78 accepted modules.",
+  "scope": [
+    "GinibreProducts/Series/ContourDecomposition.lean",
+    "verification/cleanup-residual-04-applied-max.json"
+  ],
+  "compiler_run": false,
+  "tools_edited": false,
+  "git_run": false,
+  "edits": [
+    {
+      "path": "GinibreProducts/Series/ContourDecomposition.lean",
+      "sha256_before": "CF821469DF12BF9C200A5F8FA1902E77CEACF57ABF344B271C59D53BDC917E2A",
+      "sha256_after": "B1A42C0DC5D97DE78B9D7426509EED21455A626703F878DEC5B937AD21C3AFDE",
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "declaration": "GinibreProducts.Series.TreeContour.intervalEmbedding_order",
+      "original_declaration_line": 105,
+      "inserted_omit_line": 105,
+      "declaration_line_after": 107,
+      "change": "Insert declaration-local omit [NeZero L] in.",
+      "reason": "Actual run67808 unusedSectionVars warning exposed by prior intervalEmbedding_val cleanup.",
+      "removed_automatic_unused_instances": [
+        "[NeZero L]"
+      ],
+      "explicit_parameters_and_target_preserved": true,
+      "proof_body_unchanged": true,
+      "direct_caller_review": {
+        "method": "Exact-name rg scan and source review of all three direct callers.",
+        "callers": [
+          {
+            "path": "GinibreProducts/Series/ContourDecomposition.lean",
+            "original_line": 135,
+            "declaration": "restrictInterval",
+            "result": "Positional start/hbound application; unchanged explicit arguments and conclusion."
+          },
+          {
+            "path": "GinibreProducts/Series/ContourDecomposition.lean",
+            "original_line": 183,
+            "declaration": "restrictGinibreContour",
+            "result": "Positional start/hbound application; unchanged explicit arguments and conclusion."
+          },
+          {
+            "path": "GinibreProducts/Series/SpineGapSizes.lean",
+            "original_line": 328,
+            "declaration": "cutSpineChildPositive_partner_image",
+            "result": "Positional start/hbound application; unchanged explicit arguments and conclusion."
+          }
+        ],
+        "caller_edits_needed": false,
+        "semantic_dependency_extraction_claimed": false
+      }
+    }
+  ],
+  "main_theorem_guard": {
+    "path": "GinibreProducts/Main/Theorem.lean",
+    "sha256_before": "710433484D6C9C2F5F453133F8FA735497DFD0DE343A139DB92AE6B88B405D77",
+    "sha256_after": "710433484D6C9C2F5F453133F8FA735497DFD0DE343A139DB92AE6B88B405D77",
+    "unchanged": true
+  },
+  "further_edits": [],
+  "validation": [
+    "Frozen baseline SHA256 checked.",
+    "Unique exact source anchor checked.",
+    "Only declaration-local omit and blank line inserted; proof unchanged.",
+    "LF source preserved.",
+    "No compiler, Git, checker-tool change or other Lean source edit."
+  ]
+}

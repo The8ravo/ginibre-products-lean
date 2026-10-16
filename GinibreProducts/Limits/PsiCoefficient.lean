@@ -50,7 +50,7 @@ theorem sideWeight_add_error (u d : ℕ) (hdu : d ≤ u + 1) :
     dsimp [q, ε]
     push_cast
     field_simp [hu.ne']
-    <;> ring
+    ring
   have hqge : 1 ≤ q := by rw [hq]; linarith
   have hPow : q ^ (3 / 2 : ℝ) ≤ 1 + 3 * ε := by
     have hSq : q ^ 2 ≤ 1 + 3 * ε := by rw [hq]; nlinarith

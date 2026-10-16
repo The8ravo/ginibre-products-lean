@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "owner": "/root/reuse_audit_max",
+  "status": "applied_and_frozen_for_root_validation",
+  "applied_utc": "2026-10-16T04:03:55.9216957Z",
+  "authorization": "Root confirmed run57269 terminal exit1 after531/531, native Lean process count0 at04:00:51UTC, and authorized exactly this one reviewed omit.",
+  "proposal_path": "verification/batch12-warning-proposals-nonribbon.json",
+  "proposal_sha256": "CC4F4DE4DC867B69B274AC8B353A6E8F4AA284268D65AF5FA1BDE022AF7D7428",
+  "source_edits": 1,
+  "source_files": 1,
+  "compiler_run": false,
+  "tools_edited": false,
+  "git_run": false,
+  "applied": [
+    {
+      "path": "GinibreProducts/Limits/LiteralFixedGraphComparison.lean",
+      "declaration": "GinibreProducts.Limits.continuousOn_literalTrivalentGraphProfile",
+      "action": "extend_declaration_local_omit",
+      "omitted_instances": [
+        "[DecidableEq P.Pair]"
+      ],
+      "basis": "actual_warning",
+      "before_sha256": "58D42D7787D4019578DFDD29D4207550F6D09BE17DA829F61EBFA0C85416CFCA",
+      "after_sha256": "2DACF5860D2225BCF954AEB5D655DFA0523F88A85F7549CC9D01BB722F5DC196",
+      "exact_anchor": "omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.flagMap.Corner] in\n\ntheorem continuousOn_literalTrivalentGraphProfile {s h : ℕ} (d : Fin s → ℕ)\n",
+      "exact_replacement": "omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.flagMap.Corner] [DecidableEq P.Pair] in\n\ntheorem continuousOn_literalTrivalentGraphProfile {s h : ℕ} (d : Fin s → ℕ)\n",
+      "anchor_occurrences": 1,
+      "approved_preview_matches": true,
+      "reverse_exact": true,
+      "saved_reverse_exact": true,
+      "lf_only": true,
+      "utf8_without_bom": true,
+      "theorem_statement_unchanged": true,
+      "proof_body_unchanged": true,
+      "attributes_unchanged": true,
+      "explicit_arguments_unchanged": true,
+      "caller_changes": 0
+    }
+  ],
+  "guards": {
+    "exact_proposal_hash_valid": true,
+    "before_source_hash_valid": true,
+    "exact_main_theorem_sha256": "710433484D6C9C2F5F453133F8FA735497DFD0DE343A139DB92AE6B88B405D77",
+    "main_theorem_unchanged": true,
+    "no_new_assumptions_or_axioms": true,
+    "no_linter_disabling": true,
+    "no_other_sources_or_tools_edited": true
+  },
+  "leftovers": []
+}

@@ -196,12 +196,6 @@ theorem traceLetters_cyclic_level (K n : ℕ)
         (finRotate (traceLetters K n).length u)) :=
   closedWord_rotate (traceLetters_closedLevelWord K n) u
 
-private theorem rawLevel_flag {K : ℕ} (c : MatrixLetter K) (b : Bool) :
-    c.1.val + Bool.toNat (Bool.xor b c.2) =
-      if b then letterEndLevel c else letterStartLevel c := by
-  rcases c with ⟨a, t⟩
-  cases b <;> cases t <;> rfl
-
 /-- Around a trace-polygon corner, the row/column endpoint of the literal
 matrix factors has one and the same matrix level. The statement includes the
 last-to-first wrap of every trace and the ascending-to-descending peak. -/
@@ -217,7 +211,6 @@ theorem traceFlagLevel_r1_raw {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
   cases b with
   | false =>
       simp only [traceFlagMap_r1, SignedPairing.around_start,
-        traceNext_symm_apply,
         SignedPairing.rawEndpoint, traceSignedPairing_transpose,
         Bool.true_xor, Bool.false_xor]
       let w := traceLetters K (n j)
@@ -230,7 +223,6 @@ theorem traceFlagLevel_r1_raw {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
       exact h
   | true =>
       simp only [traceFlagMap_r1, SignedPairing.around_end,
-        traceNext_apply,
         SignedPairing.rawEndpoint, traceSignedPairing_transpose,
         Bool.false_xor, Bool.true_xor]
       let w := traceLetters K (n j)

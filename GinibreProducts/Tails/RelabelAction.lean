@@ -140,7 +140,7 @@ noncomputable instance [Fintype Dart] : Fintype (MarkedData Dart s) :=
   · funext j
     change flagRelabel (Equiv.refl Dart) (M.marks j) = M.marks j
     cases h : M.marks j with
-    | mk d b => simp only [h, flagRelabel_apply, Equiv.refl_apply]
+    | mk d b => simp only [flagRelabel_apply, Equiv.refl_apply]
 
 theorem conjugate_mul (p q r : Equiv.Perm Dart) :
     conjugate (p * q) r = conjugate p (conjugate q r) := by
@@ -179,7 +179,7 @@ theorem relabel_mul (p q : Equiv.Perm Dart) (M : MarkedData Dart s) :
     change flagRelabel (p * q) (M.marks j) =
       flagRelabel p (flagRelabel q (M.marks j))
     cases h : M.marks j with
-    | mk d b => simp only [h, flagRelabel_apply, Equiv.Perm.mul_apply]
+    | mk d b => simp only [flagRelabel_apply, Equiv.Perm.mul_apply]
 
 instance : MulAction (Equiv.Perm Dart) (MarkedData Dart s) where
   smul := relabel
@@ -342,7 +342,7 @@ theorem rotationSetoid_map (p : Equiv.Perm Dart) (P : Data Dart)
   induction h with
   | rel a b hab =>
       apply Relation.EqvGen.rel
-      simpa only [relabelPresentation, conjugate_apply,
+      simp only [relabelPresentation, conjugate_apply,
         Equiv.symm_apply_apply, hab]
   | refl a => exact Relation.EqvGen.refl _
   | symm a b _ ih => exact Relation.EqvGen.symm _ _ ih

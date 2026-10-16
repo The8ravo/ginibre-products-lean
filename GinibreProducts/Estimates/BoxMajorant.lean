@@ -17,6 +17,7 @@ variable {I : Type*} [Fintype I] [DecidableEq I]
 the positive open box. -/
 def boxQuarterKernel (L : I → ℝ) (z : I → ℝ) : ℝ :=
   ∏ i, (Ioo (0 : ℝ) (L i)).indicator (fun t : ℝ => t ^ (-3 / 4 : ℝ)) (z i)
+omit [DecidableEq I] in
 
 theorem integrable_boxQuarterKernel (L : I → ℝ) (hL : ∀ i, 0 ≤ L i) :
     Integrable (boxQuarterKernel L) := by
@@ -25,6 +26,7 @@ theorem integrable_boxQuarterKernel (L : I → ℝ) (hL : ∀ i, 0 ≤ L i) :
   rw [integrable_indicator_iff measurableSet_Ioo]
   exact (intervalIntegrable_iff_integrableOn_Ioo_of_le (hL i)).mp
     (intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < -3 / 4))
+omit [DecidableEq I] in
 
 theorem integral_boxQuarterKernel (L : I → ℝ) (hL : ∀ i, 0 ≤ L i) :
     (∫ z : I → ℝ, boxQuarterKernel L z) = ∏ i, 4 * (L i) ^ (1 / 4 : ℝ) := by
@@ -34,12 +36,14 @@ theorem integral_boxQuarterKernel (L : I → ℝ) (hL : ∀ i, 0 ≤ L i) :
   intro i _
   rw [integral_indicator measurableSet_Ioo]
   exact GinibreProducts.setIntegral_quarterPower (hL i)
+omit [DecidableEq I] in
 
 theorem boxQuarterKernel_of_mem (L : I → ℝ) {z : I → ℝ}
     (hz : ∀ i, z i ∈ Ioo (0 : ℝ) (L i)) :
     boxQuarterKernel L z = ∏ i, (z i) ^ (-3 / 4 : ℝ) := by
   unfold boxQuarterKernel
   exact Finset.prod_congr rfl (fun i _ => indicator_of_mem (hz i) _)
+omit [DecidableEq I] in
 
 theorem boxQuarterKernel_nonneg (L : I → ℝ) (z : I → ℝ) :
     0 ≤ boxQuarterKernel L z := by

@@ -1,0 +1,440 @@
+{
+  "schemaVersion": 1,
+  "status": "APPLIED_FROZEN_FOR_ROOT_RESTART",
+  "appliedUtc": "2026-10-16T02:56:17.921020+00:00",
+  "authorization": "Root confirmed run91238 terminal at301/531/all workers drained; authorized all reviewed Ribbon batch09 diagnostics and confirmed cascades, exactly two TraceBoundaryPhases scoping repairs, then the related TraceBoundaryPeakPhase scoping repair.",
+  "originRunId": "448221b7-8f3b-4c71-9371-9ff1004bde85",
+  "proposalFile": "verification/batch09-warning-proposals-ribbon.json",
+  "proposalSha256": "C1CD74D1EE75DA7C917E00E3CA7E5FDFED6B01EEB1CC060BF057ABCF9ED1F692",
+  "observedWarningOmissions": 9,
+  "confirmedCascadeOmissions": 3,
+  "scopeCorrections": 3,
+  "files": [
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryPhaseWord.lean",
+      "beforeSha256": "D8BCBCC9F6B0812EA42D93C4D4FB2BF984F3ED9EF8214327D74E8FA100DB8AE0",
+      "afterSha256": "DFB9E8B982FB23322F3879C325B23735D72D700CA5BFCFE910E244547E150A00",
+      "beforeBytes": 13398,
+      "afterBytes": 13493
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleBlockWords.lean",
+      "beforeSha256": "E0D5DEBE7848643E38DBD4625C64B0561E769FFC04CCA1609F1292816681A0D5",
+      "afterSha256": "9D794DF8228C032DF2609D2F3FDA97C92597DE1E411FBB3092627FE082FB6630",
+      "beforeBytes": 18483,
+      "afterBytes": 18543
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleFlagModel.lean",
+      "beforeSha256": "3D74E8AFDFBDD5C56B997D0FD84A1BEA9B73EC9F94F337E817DCA2B51852495D",
+      "afterSha256": "859CCFA3DFBCDC10EB9C3EA45A670515CA02E4A22FE16E46EA48421EB9CD1C96",
+      "beforeBytes": 27570,
+      "afterBytes": 27591
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainBlocks.lean",
+      "beforeSha256": "478466D327909DFBDEAB6F8CE0B93847DA52B7D4F06A41FD8B7F80D6D8A6216B",
+      "afterSha256": "DBF5308A3CDFCACC3192AFD242150E1BA2BBC312060AE4AC43C28B9C4A69F9FC",
+      "beforeBytes": 22480,
+      "afterBytes": 22537
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainLowerOrder.lean",
+      "beforeSha256": "426340D3EAE54ACDC847E176D10DD2FA64D37A3EF60213BBDAD1EB45E18402D3",
+      "afterSha256": "1EACAACC3434C1AAE0A98B81C8A74B765C5CA4095079BAEDA421ED1A025FC2FD",
+      "beforeBytes": 11411,
+      "afterBytes": 11430
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceBoundaryPeakPhase.lean",
+      "beforeSha256": "06D17A1FF9111F92FC490CA5865E9F17F488AD994CC6B84DF14EC7F643A2E9D2",
+      "afterSha256": "186B177B5D8B8F4909952E63D95141AA00D1104CD11E2E54F4C887E279126D48",
+      "beforeBytes": 2972,
+      "afterBytes": 2971
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceBoundaryPhases.lean",
+      "beforeSha256": "D26BE152B60C6818D6EF7F11D063C5CFA24B4FAEF39EC5BB204737B56ABF33D2",
+      "afterSha256": "5456A6C9D719072CF35619D19113E8FB6893B2771F427D671AF91411D475F509",
+      "beforeBytes": 17456,
+      "afterBytes": 17454
+    }
+  ],
+  "edits": [
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryPhaseWord.lean",
+      "beforeLine": 43,
+      "anchor": "theorem phase_symm_iterate (p : Equiv.Perm α) (phase : α → ZMod (2 * K))",
+      "insertedText": "omit [NeZero K] in",
+      "declaration": "GinibreProducts.Ribbon.BoundaryPhaseWord.phase_symm_iterate",
+      "compilerDiagnosticObserved": true,
+      "bodyOrStatementChanged": false
+    },
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryPhaseWord.lean",
+      "beforeLine": 69,
+      "anchor": "/-- Even a nonminimal return has a whole number of periods. Exact",
+      "insertedText": "omit [NeZero K] in",
+      "declaration": "GinibreProducts.Ribbon.BoundaryPhaseWord.period_dvd_of_closed",
+      "compilerDiagnosticObserved": true,
+      "bodyOrStatementChanged": false
+    },
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryPhaseWord.lean",
+      "beforeLine": 158,
+      "anchor": "theorem phase_indexEquiv (phase : α → ZMod (2 * K))",
+      "insertedText": "omit [NeZero K] in",
+      "declaration": "GinibreProducts.Ribbon.BoundaryPhaseWord.phase_indexEquiv",
+      "compilerDiagnosticObserved": true,
+      "bodyOrStatementChanged": false
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleBlockWords.lean",
+      "beforeLine": 64,
+      "anchor": "theorem length_pos (t : Fin r) : 0 < B.length t := by",
+      "insertedText": "omit [NeZero L] [NeZero r] in",
+      "declaration": "GinibreProducts.Ribbon.CycleBlockWords.BlockList.length_pos",
+      "compilerDiagnosticObserved": true,
+      "bodyOrStatementChanged": false
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleFlagModel.lean",
+      "beforeLine": 220,
+      "anchor": "theorem degreeTwoCycleFlagAt_step_back (root : α) (n : ℕ) (c : Bool) :",
+      "insertedText": "omit [Fintype α] in",
+      "declaration": "GinibreProducts.Ribbon.FlagMap.degreeTwoCycleFlagAt_step_back",
+      "compilerDiagnosticObserved": true,
+      "bodyOrStatementChanged": false
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainBlocks.lean",
+      "beforeLine": 53,
+      "anchor": "theorem isLower_succ_iff (w : Word K L) (i : ℕ) (hi : i + 2 ≤ L) :",
+      "insertedText": "omit [NeZero L] in",
+      "declaration": "GinibreProducts.Ribbon.OpenChainBlocks.isLower_succ_iff",
+      "compilerDiagnosticObserved": true,
+      "bodyOrStatementChanged": false
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainBlocks.lean",
+      "beforeLine": 139,
+      "anchor": "theorem colors_point (t : Fin (r + 1)) (q : Fin (B.partition.gap t)) :",
+      "insertedText": "omit [NeZero L] in",
+      "declaration": "GinibreProducts.Ribbon.OpenChainBlocks.BlockList.colors_point",
+      "compilerDiagnosticObserved": true,
+      "bodyOrStatementChanged": false
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainBlocks.lean",
+      "beforeLine": 319,
+      "anchor": "theorem internalEmbedding_strictMono : StrictMono B.internalEmbedding := by",
+      "insertedText": "omit [NeZero L] in",
+      "declaration": "GinibreProducts.Ribbon.OpenChainBlocks.BlockList.internalEmbedding_strictMono",
+      "compilerDiagnosticObserved": true,
+      "bodyOrStatementChanged": false
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainLowerOrder.lean",
+      "beforeLine": 73,
+      "anchor": "theorem lowerPosition_isLower (t : Fin r) :",
+      "insertedText": "omit [NeZero L] in",
+      "declaration": "GinibreProducts.Ribbon.OpenChainBlocks.RankedWord.lowerPosition_isLower",
+      "compilerDiagnosticObserved": true,
+      "bodyOrStatementChanged": false
+    },
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryPhaseWord.lean",
+      "beforeLine": 56,
+      "anchor": "theorem phase_markedStart (p : Equiv.Perm α) (phase : α → ZMod (2 * K))",
+      "insertedText": "omit [NeZero K] in",
+      "declaration": "phase_markedStart",
+      "compilerDiagnosticObserved": false,
+      "bodyOrStatementChanged": false,
+      "confirmedDependencyBasis": "Its unchanged proof rewrites markedStart and the newly instance-free phase_symm_iterate, then hmark and sub_self. Iteration and ZMod additive subtraction exist without K positivity; no explicit @ caller exists."
+    },
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryPhaseWord.lean",
+      "beforeLine": 150,
+      "anchor": "include root in",
+      "insertedText": "omit [NeZero K] in",
+      "declaration": "card_period_dvd",
+      "compilerDiagnosticObserved": false,
+      "bodyOrStatementChanged": false,
+      "confirmedDependencyBasis": "Its unchanged proof applies the newly instance-free period_dvd_of_closed and a finite-cycle return theorem independent of K. Fintype alpha and the existing include root wrapper must remain. No explicit @ caller exists."
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleBlockWords.lean",
+      "beforeLine": 71,
+      "anchor": "@[simp] theorem gap_eq_length (t : Fin r) : B.partition.gap t = B.length t :=",
+      "insertedText": "omit [NeZero L] [NeZero r] in",
+      "declaration": "gap_eq_length",
+      "compilerDiagnosticObserved": false,
+      "bodyOrStatementChanged": false,
+      "confirmedDependencyBasis": "After length_pos is instance-free, the computational partition is built from fromGaps B.length B.length_pos B.length_sum; fromGaps and gap_fromGaps have no NeZero instances. The unchanged proof is exactly gap_fromGaps. All partition callers use inferred instances; no explicit @ caller of gap_eq_length is present."
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceBoundaryPhases.lean",
+      "beforeLine": 122,
+      "old": "  cases traceTranspose K n t <;> (simp; omega)",
+      "new": "  cases traceTranspose K n t <;> simp\n  omega",
+      "reason": "Run omega once after the entire cases/simp split; the original second-<;> warning concerned that whole preceding tactic, not each case."
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceBoundaryPhases.lean",
+      "beforeLine": 130,
+      "old": "  cases traceTranspose K n t <;> (simp; omega)",
+      "new": "  cases traceTranspose K n t <;> simp\n  omega",
+      "reason": "Run omega once after the entire cases/simp split; the original second-<;> warning concerned that whole preceding tactic, not each case."
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceBoundaryPeakPhase.lean",
+      "beforeLine": 35,
+      "old": "by_cases ... <;> (simp only [...]; omega)",
+      "new": "by_cases ... <;> simp only [...]\n  omega",
+      "reason": "Root authorized the identical future second-<;> scoping repair: retain the arithmetic proof once after both simplification branches."
+    }
+  ],
+  "dependencyReview": {
+    "reviewedDiagnostics": [
+      {
+        "declaration": "GinibreProducts.Ribbon.BoundaryPhaseWord.phase_symm_iterate",
+        "binders": "[NeZero K]",
+        "review": {
+          "compilerReportsVariableUnusedInTheorem": true,
+          "typeclassParametersOnly": true,
+          "explicitAtCallerOccurrences": [],
+          "theoremFormulaUnchanged": true,
+          "callerEdits": [],
+          "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+          "manualReviewCompleted": true,
+          "proofDependencyReview": "Induction uses the already instance-free phase_symm, iteration, and additive-group subtraction in ZMod (2*K), whose group structure exists also at K=0. No positive-modulus operation appears in the statement or proof.",
+          "allProjectExplicitAtCallersReviewed": true,
+          "actualPositionalOrNamedCallerEditRequired": false
+        }
+      },
+      {
+        "declaration": "GinibreProducts.Ribbon.BoundaryPhaseWord.period_dvd_of_closed",
+        "binders": "[NeZero K]",
+        "review": {
+          "compilerReportsVariableUnusedInTheorem": true,
+          "typeclassParametersOnly": true,
+          "explicitAtCallerOccurrences": [],
+          "theoremFormulaUnchanged": true,
+          "callerEdits": [],
+          "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+          "manualReviewCompleted": true,
+          "proofDependencyReview": "Uses the instance-free phase_iterate, additive cancellation, and ZMod.natCast_eq_zero_iff for any modulus. The divisibility statement also makes sense at K=0; no NeZero K premise is used.",
+          "allProjectExplicitAtCallersReviewed": true,
+          "actualPositionalOrNamedCallerEditRequired": false
+        }
+      },
+      {
+        "declaration": "GinibreProducts.Ribbon.BoundaryPhaseWord.phase_indexEquiv",
+        "binders": "[NeZero K]",
+        "review": {
+          "compilerReportsVariableUnusedInTheorem": true,
+          "typeclassParametersOnly": true,
+          "explicitAtCallerOccurrences": [],
+          "theoremFormulaUnchanged": true,
+          "callerEdits": [],
+          "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+          "manualReviewCompleted": true,
+          "proofDependencyReview": "Uses indexEquiv_apply, instance-free phase_iterate, the prescribed zero phase, and zero_add. Fintype of the indexed carrier remains; K positivity is absent from this formula and proof.",
+          "allProjectExplicitAtCallersReviewed": true,
+          "actualPositionalOrNamedCallerEditRequired": false
+        }
+      },
+      {
+        "declaration": "GinibreProducts.Ribbon.CycleBlockWords.BlockList.length_pos",
+        "binders": "[NeZero L] [NeZero r]",
+        "review": {
+          "compilerReportsVariableUnusedInTheorem": true,
+          "typeclassParametersOnly": true,
+          "explicitAtCallerOccurrences": [],
+          "theoremFormulaUnchanged": true,
+          "callerEdits": [],
+          "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+          "manualReviewCompleted": true,
+          "proofDependencyReview": "Obtains the already instance-free BlockList.length_two_le and performs Nat arithmetic. length is canonicalLength of finite colors; neither NeZero L nor NeZero r occurs in its formula/proof.",
+          "allProjectExplicitAtCallersReviewed": true,
+          "actualPositionalOrNamedCallerEditRequired": false
+        }
+      },
+      {
+        "declaration": "GinibreProducts.Ribbon.FlagMap.degreeTwoCycleFlagAt_step_back",
+        "binders": "[Fintype α]",
+        "review": {
+          "compilerReportsVariableUnusedInTheorem": true,
+          "typeclassParametersOnly": true,
+          "explicitAtCallerOccurrences": [],
+          "theoremFormulaUnchanged": true,
+          "callerEdits": [],
+          "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+          "manualReviewCompleted": true,
+          "proofDependencyReview": "Applies injectivity of the r0 involution and rewrites with the already instance-free degreeTwoCycleFlagAt_step. No cardinality or finite enumeration is used.",
+          "allProjectExplicitAtCallersReviewed": true,
+          "actualPositionalOrNamedCallerEditRequired": false
+        }
+      },
+      {
+        "declaration": "GinibreProducts.Ribbon.OpenChainBlocks.isLower_succ_iff",
+        "binders": "[NeZero L]",
+        "review": {
+          "compilerReportsVariableUnusedInTheorem": true,
+          "typeclassParametersOnly": true,
+          "explicitAtCallerOccurrences": [],
+          "theoremFormulaUnchanged": true,
+          "callerEdits": [],
+          "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed."
+        }
+      },
+      {
+        "declaration": "GinibreProducts.Ribbon.OpenChainBlocks.BlockList.colors_point",
+        "binders": "[NeZero L]",
+        "review": {
+          "compilerReportsVariableUnusedInTheorem": true,
+          "typeclassParametersOnly": true,
+          "explicitAtCallerOccurrences": [],
+          "theoremFormulaUnchanged": true,
+          "callerEdits": [],
+          "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed."
+        }
+      },
+      {
+        "declaration": "GinibreProducts.Ribbon.OpenChainBlocks.BlockList.internalEmbedding_strictMono",
+        "binders": "[NeZero L]",
+        "review": {
+          "compilerReportsVariableUnusedInTheorem": true,
+          "typeclassParametersOnly": true,
+          "explicitAtCallerOccurrences": [],
+          "theoremFormulaUnchanged": true,
+          "callerEdits": [],
+          "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed."
+        }
+      },
+      {
+        "declaration": "GinibreProducts.Ribbon.OpenChainBlocks.RankedWord.lowerPosition_isLower",
+        "binders": "[NeZero L]",
+        "review": {
+          "compilerReportsVariableUnusedInTheorem": true,
+          "typeclassParametersOnly": true,
+          "explicitAtCallerOccurrences": [],
+          "theoremFormulaUnchanged": true,
+          "callerEdits": [],
+          "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+          "manualReviewCompleted": true,
+          "proofDependencyReview": "Converts the instance-free lowerPosition_mem with mem_lowerPositions over Fin L. All positions are finite regardless of L; the statement and proof require no NeZero L.",
+          "allProjectExplicitAtCallersReviewed": true,
+          "actualPositionalOrNamedCallerEditRequired": false
+        }
+      }
+    ],
+    "confirmedCascades": [
+      {
+        "source": "GinibreProducts/Ribbon/BoundaryPhaseWord.lean",
+        "sourceSha256": "D8BCBCC9F6B0812EA42D93C4D4FB2BF984F3ED9EF8214327D74E8FA100DB8AE0",
+        "declaration": "phase_markedStart",
+        "declarationLine": 56,
+        "insertionBeforeLine": 56,
+        "insertionAnchor": "theorem phase_markedStart (p : Equiv.Perm α) (phase : α → ZMod (2 * K))",
+        "insertedText": "omit [NeZero K] in",
+        "predecessorDiagnosticLine": 43,
+        "compilerDiagnosticObserved": false,
+        "dependencyReviewConfirmed": true,
+        "exactBasis": "Its unchanged proof rewrites markedStart and the newly instance-free phase_symm_iterate, then hmark and sub_self. Iteration and ZMod additive subtraction exist without K positivity; no explicit @ caller exists.",
+        "requiresExplicitRootAuthorization": true,
+        "applyAutomatically": false
+      },
+      {
+        "source": "GinibreProducts/Ribbon/BoundaryPhaseWord.lean",
+        "sourceSha256": "D8BCBCC9F6B0812EA42D93C4D4FB2BF984F3ED9EF8214327D74E8FA100DB8AE0",
+        "declaration": "card_period_dvd",
+        "declarationLine": 151,
+        "insertionBeforeLine": 150,
+        "insertionAnchor": "include root in",
+        "insertedText": "omit [NeZero K] in",
+        "predecessorDiagnosticLine": 71,
+        "compilerDiagnosticObserved": false,
+        "dependencyReviewConfirmed": true,
+        "exactBasis": "Its unchanged proof applies the newly instance-free period_dvd_of_closed and a finite-cycle return theorem independent of K. Fintype alpha and the existing include root wrapper must remain. No explicit @ caller exists.",
+        "requiresExplicitRootAuthorization": true,
+        "applyAutomatically": false
+      },
+      {
+        "source": "GinibreProducts/Ribbon/CycleBlockWords.lean",
+        "sourceSha256": "E0D5DEBE7848643E38DBD4625C64B0561E769FFC04CCA1609F1292816681A0D5",
+        "declaration": "gap_eq_length",
+        "declarationLine": 71,
+        "insertionBeforeLine": 71,
+        "insertionAnchor": "@[simp] theorem gap_eq_length (t : Fin r) : B.partition.gap t = B.length t :=",
+        "insertedText": "omit [NeZero L] [NeZero r] in",
+        "predecessorDiagnosticLine": 64,
+        "compilerDiagnosticObserved": false,
+        "dependencyReviewConfirmed": true,
+        "exactBasis": "After length_pos is instance-free, the computational partition is built from fromGaps B.length B.length_pos B.length_sum; fromGaps and gap_fromGaps have no NeZero instances. The unchanged proof is exactly gap_fromGaps. All partition callers use inferred instances; no explicit @ caller of gap_eq_length is present.",
+        "requiresExplicitRootAuthorization": true,
+        "applyAutomatically": false
+      }
+    ],
+    "latestOpenChainReviews": {
+      "isLower_succ_iff": "Uses instance-free isLower_iff_lowerTurn and Nat.add_sub_cancel, with explicit i+2<=L.",
+      "colors_point": "Uses instance-free colors_extend/color_point and actual finite partition coordinates; no global NeZero L operation.",
+      "internalEmbedding_strictMono": "Uses instance-free internalEmbedding_val, actual partition.strictMono, and Nat successor monotonicity. No extra positivity assumption is needed."
+    },
+    "positivityRequirementsExplicitlyPreserved": [
+      {
+        "source": "GinibreProducts/Ribbon/OpenChainLowerOrder.lean",
+        "declaration": "RankedWord.endpoint_strictMono",
+        "line": 109,
+        "reason": "Proof explicitly uses Nat.pos_of_ne_zero (NeZero.ne L) at line121. Keep this actual positive-length dependency and the partition constructed from it."
+      },
+      {
+        "source": "GinibreProducts/Ribbon/BoundaryPhaseWord.lean",
+        "declaration": "natCast_eq_top_iff",
+        "line": 165,
+        "reason": "Proof derives K<2*K from NeZero.pos K to identify the literal top residue. Keep this positive-K requirement."
+      }
+    ]
+  },
+  "initialSequenceFocusEditsReviewed": [
+    {
+      "source": "GinibreProducts/Ribbon/ActualMapClass.lean",
+      "beforeLine": 24,
+      "old": "  simp [StandardFlags, Fintype.card_prod] <;> omega",
+      "new": "  simp [StandardFlags, Fintype.card_prod]; omega"
+    },
+    {
+      "source": "GinibreProducts/Ribbon/RibbonContourNaturality.lean",
+      "beforeLine": 162,
+      "old": "  simp only [passage, D.pullback_down e hO, D.pullback_previous e hO] <;> rfl",
+      "new": "  simp only [passage, D.pullback_down e hO, D.pullback_previous e hO]; rfl"
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceBoundaryPeakPhase.lean",
+      "beforeLine": 37,
+      "old": "      Nat.add_zero] <;> omega",
+      "new": "      Nat.add_zero]; omega)"
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceBoundaryPhases.lean",
+      "beforeLine": 169,
+      "old": "  rw [traceSlotPhase_eq_signed_startLevel K n M t, ht] <;> rfl",
+      "new": "  rw [traceSlotPhase_eq_signed_startLevel K n M t, ht]; rfl"
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceBoundaryPhases.lean",
+      "beforeLine": 179,
+      "old": "  rw [traceSlotPhase_eq_signed_startLevel K n M t, ht] <;> rfl",
+      "new": "  rw [traceSlotPhase_eq_signed_startLevel K n M t, ht]; rfl"
+    }
+  ],
+  "remainingIdenticalMisScopedSimpOmegaPatterns": [],
+  "proofStatementsAndAttributesPreserved": true,
+  "lineEndings": "LF preserved",
+  "leanCompilerInvoked": false,
+  "verificationInputsEdited": false,
+  "gitInvoked": false,
+  "installerEdited": false,
+  "otherLeanSourcesEdited": false,
+  "rootValidationRequired": true
+}

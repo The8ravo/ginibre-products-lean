@@ -28,9 +28,11 @@ abbrev PerimeterWindow (Face : Type*) [Fintype Face] (ε M : ℝ) :=
 /-- The fixed sampling box in the independent side coordinates. -/
 def graphCoordinateBox (d : Face → ℕ) (L : ℝ) : Set (FreeSide d → ℝ) :=
   Set.Icc (fun _ => 0) (fun _ => L)
+omit [Fintype Face] [DecidableEq Face] in
 
 theorem isCompact_graphCoordinateBox (d : Face → ℕ) (L : ℝ) :
     IsCompact (graphCoordinateBox d L) := isCompact_Icc
+omit [DecidableEq Face] in
 
 theorem volume_frontier_graphCoordinateBox (d : Face → ℕ) (L : ℝ) :
     volume (frontier (graphCoordinateBox d L)) = 0 :=
@@ -41,6 +43,8 @@ hidden in this definition. -/
 def graphCutoffBoxIntegral (d : Face → ℕ) (S : SideIncidence (Edge := Edge) d)
     (η L : ℝ) (x : Face → ℝ) : ℝ :=
   ∫ z in graphCoordinateBox d L, graphCutoffKernel d S η x z
+
+omit [DecidableEq Face] [DecidableEq Edge] in
 
 theorem continuous_graphCutoffBoxIntegral (d : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) {η : ℝ} (hη : 0 < η) (L : ℝ) :
@@ -61,6 +65,8 @@ def meshGatedGraphKernel (d : Face → ℕ) (S : SideIncidence (Edge := Edge) d)
   gatedGraphKernel d S η (meshParameterRegularizer q.2) q.1
     ((q.2.1 : ℝ) • z)
 
+omit [DecidableEq Face] [DecidableEq Edge] in
+
 theorem continuous_joint_meshGatedGraphKernel (d : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) {η : ℝ} (hη : 0 < η) (ε M : ℝ) :
     Continuous (Function.uncurry (meshGatedGraphKernel d S η ε M)) := by
@@ -76,6 +82,7 @@ theorem continuous_joint_meshGatedGraphKernel (d : Face → ℕ)
   refine ((continuous_joint_gatedGraphKernel d S hη).comp hmap).congr ?_
   rintro ⟨q, z⟩
   rfl
+omit [DecidableEq Face] [DecidableEq Edge] in
 
 theorem meshGatedGraphKernel_limit (d : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) (η ε M : ℝ)
@@ -84,6 +91,8 @@ theorem meshGatedGraphKernel_limit (d : Face → ℕ)
       graphCutoffKernel d S η x z := by
   simp [meshGatedGraphKernel, meshParameterRegularizer,
     naturalMeshLimitParameters, graphCutoffKernel]
+
+omit [DecidableEq Face] [DecidableEq Edge] in
 
 /-- The actual fixed-box kernel quadrature converges uniformly on the perimeter
 window as the real scale tends to infinity. -/
@@ -128,6 +137,8 @@ def physicalGraphCutoffQuadrature (d : Face → ℕ)
       (naturalMeshNNRegularizer a) x (naturalMeshRatio a • z))
     (naturalMeshIndex a) x
 
+omit [DecidableEq Face] [DecidableEq Edge] in
+
 theorem tendstoUniformly_physicalGraphCutoffQuadrature
     (d : Face → ℕ) (S : SideIncidence (Edge := Edge) d)
     {η : ℝ} (hη : 0 < η) (ε M L : ℝ)
@@ -148,6 +159,8 @@ theorem tendstoUniformly_physicalGraphCutoffQuadrature
     rw [meshParameterRegularizer_naturalMeshParameters hj,
       (naturalMeshParameters_eq hj).1]
   exact (tendstoUniformly_congr hEq).mp h
+
+omit [DecidableEq Face] [DecidableEq Edge] in
 
 /-- The change of mesh normalization is the explicit factor `r^D`. -/
 theorem tendstoUniformly_physicalGraphCutoffQuadrature_normalized

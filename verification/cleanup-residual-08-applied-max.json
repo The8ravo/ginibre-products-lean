@@ -1,0 +1,819 @@
+{
+  "schema_version": 1,
+  "owner": "/root/reuse_audit_max",
+  "recorded_utc": "2026-10-16T02:41:16.0388050Z",
+  "status": "applied_sources_frozen_pending_root_compilation",
+  "authorization": "Root confirmed run96691 terminal exit1 controlled pause, all workers drained and 216 accepted; explicitly authorized exact frozen 42-proposal batch across ten non-Ribbon files.",
+  "originating_run_id": "0a9d114f-a6e4-498a-a44b-320140ab7aa2",
+  "evidence_manifest": "verification/batch-warning-proposals-nonribbon.json",
+  "evidence_sha256_before": "71FFF769772D7132F0DF93FA68AB6519813D1C5F7EFE15F496DB370C13209FEF",
+  "evidence_sha256_after": "71FFF769772D7132F0DF93FA68AB6519813D1C5F7EFE15F496DB370C13209FEF",
+  "evidence_preserved_byte_exact": true,
+  "applied_declaration_omit_proposals": 42,
+  "changed_lean_files": 10,
+  "actual_warning_declarations": 27,
+  "dependency_confirmed_additional_declarations": 15,
+  "files": [
+    {
+      "path": "GinibreProducts/Decorations/GraphCoefficientEnvelope.lean",
+      "sha256_before": "B8F457DFF1FD20BC75B54851D3349FDCD0C39A3F0E566B8ED3F12C44A294303F",
+      "sha256_after": "54EF904290BEBDCED12C5D04282079EB67EAF176CD3C0D3A66E94D5C59B5AA71",
+      "proposal_count": 5,
+      "applied_proposal_ids": [
+        "nonribbon-graphLiteralEdgeSeries_weightedCoefficient_bound",
+        "nonribbon-prod_graphLiteralEdgeMass",
+        "nonribbon-literalMixedGraphCoefficient_nonneg",
+        "nonribbon-literalFixedRegularCoefficient_zero_regular",
+        "nonribbon-literalFixedRegularCoefficient_nonneg"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_frozen_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Decorations/GraphFaceCoefficientEnvelope.lean",
+      "sha256_before": "5CFF10FFF7E754C5E2CB37036FB17A3FBC47A415CC4CAB3224127D841EF9123E",
+      "sha256_after": "206DC249F303536F009765E55AAAA2C6FBDBC90995F4DF82BB211021E8E432B4",
+      "proposal_count": 4,
+      "applied_proposal_ids": [
+        "nonribbon-literalFaceCoefficient_bound",
+        "nonribbon-literalFaceCoefficient_bound_of_faceOwnership",
+        "nonribbon-literalFaceCoefficient_nonneg",
+        "nonribbon-literalFaceCoefficient_empty_regular"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_frozen_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Decorations/MixedGraphWeights.lean",
+      "sha256_before": "4BCA94481C4FDDF79837FE2DD612B757680557C7F2582C64BA3BB7D3EBE47EFD",
+      "sha256_after": "AA56D7DB4FE17622CC4868A4DB42A3AE6F029236E2488A0B73623E0C7F66FA2C",
+      "proposal_count": 5,
+      "applied_proposal_ids": [
+        "nonribbon-mixedGraphWeight_nonneg",
+        "nonribbon-mixedGraphColorSignTerm_nonneg",
+        "nonribbon-mixedGraphCornerProduct_bound",
+        "nonribbon-mixedGraphEnvelope_product_identity",
+        "nonribbon-mixedGraphColorSignTerm_bound"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_frozen_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Estimates/GraphCutoff.lean",
+      "sha256_before": "16676BA36D64DE855A425EFCDF0D2F5B9A8D1FAACFBBDEE8646CFBFD2D77DFCA",
+      "sha256_after": "E69F81C79A857F7B537D1A6A199007862A4F5879847F161CAD4A1C9C1C45FE2A",
+      "proposal_count": 10,
+      "applied_proposal_ids": [
+        "nonribbon-continuous_joint_graphSideCutoff",
+        "nonribbon-continuous_joint_regularizedClippedGraphKernel",
+        "nonribbon-continuous_joint_gatedGraphKernel",
+        "nonribbon-continuous_joint_graphCutoffKernel",
+        "nonribbon-sideLength_gt_of_gatedGraphKernel_ne_zero",
+        "nonribbon-support_gatedGraphKernel_subset_positiveFaceFiber",
+        "nonribbon-gatedGraphKernel_eq_zero_of_not_positiveFaceFiber",
+        "nonribbon-support_gatedGraphKernel_subset_coordinateBox",
+        "nonribbon-gatedGraphKernel_eq_regularizedRawGraphKernel",
+        "nonribbon-graphCutoffKernel_eq_rawGraphKernel"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_frozen_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Estimates/GraphIntegralTopology.lean",
+      "sha256_before": "C40C59B5DCA62C574EFC6E3C18F0064E651A44672FF33F67E0F82F3A513C1313",
+      "sha256_after": "8699CA126F6BEEC8F21B2885B5982BF12563C382E9D53B053528C9F1F0C9EAE7",
+      "proposal_count": 3,
+      "applied_proposal_ids": [
+        "nonribbon-measurableSet_positiveFaceFiber",
+        "nonribbon-measurable_rawGraphKernel",
+        "nonribbon-measurable_graphIntegrand"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_frozen_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Estimates/GraphKernelBounds.lean",
+      "sha256_before": "F78F16211FF449178183F9156921F981BBDAD95F85900044A4A07CE366B7393C",
+      "sha256_after": "09F18DC918337B869699A472FCD590A8553998078C3A1B7D1885264AA655BAA5",
+      "proposal_count": 3,
+      "applied_proposal_ids": [
+        "nonribbon-side_sum_scaling_degree",
+        "nonribbon-rawGraphKernel_le_sidePowerEnvelope",
+        "nonribbon-graphIntegrand_le_sidePowerEnvelope"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_frozen_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Estimates/SimplexEnvelope.lean",
+      "sha256_before": "BB97AC2C57BF8044956D44CE68A02452A9F3F2A5FDAB1FA1846328380FE51C84",
+      "sha256_after": "542E49CB5FE8C5996C03C014F74707D8248C717CD2748259E176A103AF795951",
+      "proposal_count": 5,
+      "applied_proposal_ids": [
+        "nonribbon-exists_simplexPivot",
+        "nonribbon-measurableSet_simplexPositive",
+        "nonribbon-measurableSet_simplexSmallSide",
+        "nonribbon-measurable_simplexQuarterEnvelope",
+        "nonribbon-measurable_simplexQuarterBoundaryEnvelope"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_frozen_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Estimates/SimplexScaling.lean",
+      "sha256_before": "680BA85CCCE0E00FB0DC19E282F24B29CE5E05AD4FA884EE397F5609D78F035E",
+      "sha256_after": "288468A7FE36AF61E8A18D3D7B1CF032A32808445F4E8F76A85DC49B9EA4631D",
+      "proposal_count": 4,
+      "applied_proposal_ids": [
+        "nonribbon-simplexPositive_smul_iff",
+        "nonribbon-simplexQuarterEnvelope_smul",
+        "nonribbon-simplexQuarterEnvelope_eq_unit",
+        "nonribbon-integral_simplexQuarterEnvelope_scaling"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_frozen_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Limits/GraphGrowthCollapse.lean",
+      "sha256_before": "8237CF6987C889046D52658A1FDEACD2FE669DC823C67363FEC6D79EB3E0CA34",
+      "sha256_after": "E51C15AF66830A6C491D7809156B484EC62EBE5B72C453026B33C3276A16EA61",
+      "proposal_count": 1,
+      "applied_proposal_ids": [
+        "nonribbon-sum_singularFaceSide_quarters"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_frozen_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    },
+    {
+      "path": "GinibreProducts/Series/ContourMarks.lean",
+      "sha256_before": "1D79F99383AC4B607E1BC2D54C8CDECD9554869EB0F6B5001081E380D7ACDD3C",
+      "sha256_after": "A6339619870E758DC88121FE19A86C22ABA69E973BA0F76D62DCE952E96E592A",
+      "proposal_count": 2,
+      "applied_proposal_ids": [
+        "nonribbon-colorKCornerAt_val",
+        "nonribbon-rotateColorKCornerEquiv_phase"
+      ],
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "exact_frozen_preview_match": true,
+      "reverse_replacement_recovers_original": true
+    }
+  ],
+  "applied_proposals": [
+    {
+      "id": "nonribbon-mixedGraphWeight_nonneg",
+      "path": "GinibreProducts/Decorations/MixedGraphWeights.lean",
+      "declaration": "GinibreProducts.Decorations.mixedGraphWeight_nonneg",
+      "original_line": 97,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[Fintype Dart]",
+        "[Fintype P.RotationOrbit]"
+      ],
+      "exact_anchor": "theorem mixedGraphWeight_nonneg {K : ℕ}",
+      "exact_replacement": "omit [Fintype Dart] [Fintype P.RotationOrbit] in\n\ntheorem mixedGraphWeight_nonneg {K : ℕ}",
+      "caller_review": "mixedGraphMass_nonneg:105 applies P hK mode δ positionally. Its own actual sum still requires Dart and RotationOrbit finite instances.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-mixedGraphColorSignTerm_nonneg",
+      "path": "GinibreProducts/Decorations/MixedGraphWeights.lean",
+      "declaration": "GinibreProducts.Decorations.mixedGraphColorSignTerm_nonneg",
+      "original_line": 107,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[Fintype Dart]",
+        "[Fintype P.RotationOrbit]"
+      ],
+      "exact_anchor": "theorem mixedGraphColorSignTerm_nonneg {K : ℕ}",
+      "exact_replacement": "omit [Fintype Dart] [Fintype P.RotationOrbit] in\n\ntheorem mixedGraphColorSignTerm_nonneg {K : ℕ}",
+      "caller_review": "No explicitly named direct source callers.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-mixedGraphCornerProduct_bound",
+      "path": "GinibreProducts/Decorations/MixedGraphWeights.lean",
+      "declaration": "GinibreProducts.Decorations.mixedGraphCornerProduct_bound",
+      "original_line": 149,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[Fintype P.RotationOrbit]",
+        "[Fintype P.Pair]"
+      ],
+      "exact_anchor": "theorem mixedGraphCornerProduct_bound {K : ℕ}",
+      "exact_replacement": "omit [Fintype P.RotationOrbit] [Fintype P.Pair] in\n\ntheorem mixedGraphCornerProduct_bound {K : ℕ}",
+      "caller_review": "mixedGraphColorSignTerm_bound:216 uses positional P hK colors sign.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-mixedGraphEnvelope_product_identity",
+      "path": "GinibreProducts/Decorations/MixedGraphWeights.lean",
+      "declaration": "GinibreProducts.Decorations.mixedGraphEnvelope_product_identity",
+      "original_line": 194,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[Fintype P.RotationOrbit]"
+      ],
+      "exact_anchor": "omit [Fintype P.flagMap.Corner] in\n/-- Endpoint and corner products give exactly the actual graph sign",
+      "exact_replacement": "omit [Fintype P.RotationOrbit] [Fintype P.flagMap.Corner] in\n/-- Endpoint and corner products give exactly the actual graph sign",
+      "caller_review": "mixedGraphColorSignTerm_bound:219 uses positional P K sign. Existing Corner omit must be retained.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-mixedGraphColorSignTerm_bound",
+      "path": "GinibreProducts/Decorations/MixedGraphWeights.lean",
+      "declaration": "GinibreProducts.Decorations.mixedGraphColorSignTerm_bound",
+      "original_line": 209,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "omitted_instances": [
+        "[Fintype P.RotationOrbit]"
+      ],
+      "exact_anchor": "theorem mixedGraphColorSignTerm_bound {K : ℕ}",
+      "exact_replacement": "omit [Fintype P.RotationOrbit] in\n\ntheorem mixedGraphColorSignTerm_bound {K : ℕ}",
+      "caller_review": "mixedGraphMass_bound:240 uses positional P hK mode colors sign. Actual outer color sum and degree/cardinality keep its RotationOrbit instance.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-graphLiteralEdgeSeries_weightedCoefficient_bound",
+      "path": "GinibreProducts/Decorations/GraphCoefficientEnvelope.lean",
+      "declaration": "GinibreProducts.Decorations.graphLiteralEdgeSeries_weightedCoefficient_bound",
+      "original_line": 147,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[Fintype Dart]",
+        "[Fintype P.RotationOrbit]",
+        "[Fintype P.Pair]",
+        "[Fintype P.flagMap.Corner]"
+      ],
+      "exact_anchor": "/-- All three literal branches have the same actual edge amplitude and",
+      "exact_replacement": "omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.Pair] [Fintype P.flagMap.Corner] in\n/-- All three literal branches have the same actual edge amplitude and",
+      "caller_review": "literalMixedGraphCoefficient_le_mass:265 applies P cornerOwner hK and local data positionally; no caller edit.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-prod_graphLiteralEdgeMass",
+      "path": "GinibreProducts/Decorations/GraphCoefficientEnvelope.lean",
+      "declaration": "GinibreProducts.Decorations.prod_graphLiteralEdgeMass",
+      "original_line": 195,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[Fintype P.RotationOrbit]"
+      ],
+      "exact_anchor": "/-- Regrouping the retained-corner product by actual edge incidences gives",
+      "exact_replacement": "omit [Fintype P.RotationOrbit] in\n/-- Regrouping the retained-corner product by actual edge incidences gives",
+      "caller_review": "literalMixedGraphCoefficient_le_mass:274 rewrite; no explicit instance supplied, no caller edit.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-literalMixedGraphCoefficient_nonneg",
+      "path": "GinibreProducts/Decorations/GraphCoefficientEnvelope.lean",
+      "declaration": "GinibreProducts.Decorations.literalMixedGraphCoefficient_nonneg",
+      "original_line": 238,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[Fintype P.flagMap.Corner]"
+      ],
+      "exact_anchor": "theorem literalMixedGraphCoefficient_nonneg {K : ℕ}",
+      "exact_replacement": "omit [Fintype P.flagMap.Corner] in\n\ntheorem literalMixedGraphCoefficient_nonneg {K : ℕ}",
+      "caller_review": "literalFixedRegularCoefficient_nonneg:324 applies P cornerOwner hK regular mode.val m positionally.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-literalFixedRegularCoefficient_zero_regular",
+      "path": "GinibreProducts/Decorations/GraphCoefficientEnvelope.lean",
+      "declaration": "GinibreProducts.Decorations.literalFixedRegularCoefficient_zero_regular",
+      "original_line": 343,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[Fintype P.flagMap.Corner]"
+      ],
+      "exact_anchor": "/-- The zero-regular-set array is exactly the product of the genuine",
+      "exact_replacement": "omit [Fintype P.flagMap.Corner] in\n/-- The zero-regular-set array is exactly the product of the genuine",
+      "caller_review": "GraphFaceCoefficientEnvelope.literalFaceCoefficient_empty_regular:75 rewrite; no explicit instance supplied, no caller edit.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-literalFixedRegularCoefficient_nonneg",
+      "path": "GinibreProducts/Decorations/GraphCoefficientEnvelope.lean",
+      "declaration": "GinibreProducts.Decorations.literalFixedRegularCoefficient_nonneg",
+      "original_line": 320,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "omitted_instances": [
+        "[Fintype P.flagMap.Corner]"
+      ],
+      "exact_anchor": "theorem literalFixedRegularCoefficient_nonneg {K : ℕ}",
+      "exact_replacement": "omit [Fintype P.flagMap.Corner] in\n\ntheorem literalFixedRegularCoefficient_nonneg {K : ℕ}",
+      "caller_review": "Proof is only finite mode sum of literalMixedGraphCoefficient_nonneg, which loses Corner enumeration above; fixed coefficient definition counts modes/decorations and does not enumerate retained Corner. External graph-face positivity wrapper applies positionally; no caller edits.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-measurableSet_positiveFaceFiber",
+      "path": "GinibreProducts/Estimates/GraphIntegralTopology.lean",
+      "declaration": "GinibreProducts.Estimates.measurableSet_positiveFaceFiber",
+      "original_line": 26,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[DecidableEq Face]"
+      ],
+      "exact_anchor": "theorem measurableSet_positiveFaceFiber (d : Face → ℕ)",
+      "exact_replacement": "omit [DecidableEq Face] in\n\ntheorem measurableSet_positiveFaceFiber (d : Face → ℕ)",
+      "caller_review": "measurable_graphIntegrand:53 and GraphCutoffIntegral:40 use positional d x; no caller edits.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-measurable_rawGraphKernel",
+      "path": "GinibreProducts/Estimates/GraphIntegralTopology.lean",
+      "declaration": "GinibreProducts.Estimates.measurable_rawGraphKernel",
+      "original_line": 39,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[DecidableEq Face]"
+      ],
+      "exact_anchor": "omit [DecidableEq Edge] in\n\ntheorem measurable_rawGraphKernel",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\ntheorem measurable_rawGraphKernel",
+      "caller_review": "measurable_graphIntegrand:54 uses positional d S x; retain existing Edge omit, no caller edits.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-measurable_graphIntegrand",
+      "path": "GinibreProducts/Estimates/GraphIntegralTopology.lean",
+      "declaration": "GinibreProducts.Estimates.measurable_graphIntegrand",
+      "original_line": 49,
+      "basis": "actual_warning_plus_dependency_confirmed_cascade",
+      "omitted_instances": [
+        "[DecidableEq Edge]",
+        "[DecidableEq Face]"
+      ],
+      "exact_anchor": "theorem measurable_graphIntegrand (d : Face → ℕ)",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\ntheorem measurable_graphIntegrand (d : Face → ℕ)",
+      "caller_review": "Actual warning is DecidableEq Edge. Additional DecidableEq Face is unused once both local measurable input lemmas above lose it; proof has classical and Measurable.ite only. GraphIntegrability:21 applies positional d S x; no caller edits.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-exists_simplexPivot",
+      "path": "GinibreProducts/Estimates/SimplexEnvelope.lean",
+      "declaration": "GinibreProducts.Estimates.exists_simplexPivot",
+      "original_line": 85,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[DecidableEq I]"
+      ],
+      "exact_anchor": "theorem exists_simplexPivot (z : I → ℝ)",
+      "exact_replacement": "omit [DecidableEq I] in\n\ntheorem exists_simplexPivot (z : I → ℝ)",
+      "caller_review": "simplexQuarterEnvelope_le_boxSum:182 and simplexQuarterBoundaryEnvelope_le_boxSum:313, positional z; actual pivot-chart maps keep their own instances.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-measurableSet_simplexPositive",
+      "path": "GinibreProducts/Estimates/SimplexEnvelope.lean",
+      "declaration": "GinibreProducts.Estimates.measurableSet_simplexPositive",
+      "original_line": 138,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[DecidableEq I]"
+      ],
+      "exact_anchor": "theorem measurableSet_simplexPositive (L : ℝ)",
+      "exact_replacement": "omit [DecidableEq I] in\n\ntheorem measurableSet_simplexPositive (L : ℝ)",
+      "caller_review": "measurable_simplexQuarterEnvelope:153, positional L.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-measurableSet_simplexSmallSide",
+      "path": "GinibreProducts/Estimates/SimplexEnvelope.lean",
+      "declaration": "GinibreProducts.Estimates.measurableSet_simplexSmallSide",
+      "original_line": 252,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[DecidableEq I]"
+      ],
+      "exact_anchor": "theorem measurableSet_simplexSmallSide (η : ℝ)",
+      "exact_replacement": "omit [DecidableEq I] in\n\ntheorem measurableSet_simplexSmallSide (η : ℝ)",
+      "caller_review": "measurable_simplexQuarterBoundaryEnvelope:266 and integrable_simplexQuarterBoundaryEnvelope:273, positional η plus existing named I only.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-measurable_simplexQuarterEnvelope",
+      "path": "GinibreProducts/Estimates/SimplexEnvelope.lean",
+      "declaration": "GinibreProducts.Estimates.measurable_simplexQuarterEnvelope",
+      "original_line": 149,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "omitted_instances": [
+        "[DecidableEq I]"
+      ],
+      "exact_anchor": "theorem measurable_simplexQuarterEnvelope (L : ℝ)",
+      "exact_replacement": "omit [DecidableEq I] in\n\ntheorem measurable_simplexQuarterEnvelope (L : ℝ)",
+      "caller_review": "integrable_simplexQuarterEnvelope:204 and measurable_simplexQuarterBoundaryEnvelope:267, positional L; proof is classical finite product measurability from narrowed local positive-set/continuous-side lemmas.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-measurable_simplexQuarterBoundaryEnvelope",
+      "path": "GinibreProducts/Estimates/SimplexEnvelope.lean",
+      "declaration": "GinibreProducts.Estimates.measurable_simplexQuarterBoundaryEnvelope",
+      "original_line": 263,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "omitted_instances": [
+        "[DecidableEq I]"
+      ],
+      "exact_anchor": "theorem measurable_simplexQuarterBoundaryEnvelope (η : ℝ)",
+      "exact_replacement": "omit [DecidableEq I] in\n\ntheorem measurable_simplexQuarterBoundaryEnvelope (η : ℝ)",
+      "caller_review": "No explicitly named direct source caller. Proof only combines narrowed measurable_simplexQuarterEnvelope and measurableSet_simplexSmallSide under classical.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-sum_singularFaceSide_quarters",
+      "path": "GinibreProducts/Limits/GraphGrowthCollapse.lean",
+      "declaration": "GinibreProducts.Limits.sum_singularFaceSide_quarters",
+      "original_line": 87,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[DecidableEq Face]"
+      ],
+      "exact_anchor": "/-- Actual singular-side counts have total quarter-count `(E-|J|)/2`. -/",
+      "exact_replacement": "omit [DecidableEq Face] in\n\n/-- Actual singular-side counts have total quarter-count `(E-|J|)/2`. -/",
+      "caller_review": "mixedGraphSideSum_le_totalGrowth:112 applies positional d S J. Finite face/edge instances and Edge decidability remain untouched.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-literalFaceCoefficient_bound",
+      "path": "GinibreProducts/Decorations/GraphFaceCoefficientEnvelope.lean",
+      "declaration": "GinibreProducts.Decorations.literalFaceCoefficient_bound",
+      "original_line": 96,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[Fintype Face]",
+        "[DecidableEq Face]"
+      ],
+      "exact_anchor": "/-- The full local envelope consumed by the marked face-lattice estimate,",
+      "exact_replacement": "omit [Fintype Face] [DecidableEq Face] in\n\n/-- The full local envelope consumed by the marked face-lattice estimate,",
+      "caller_review": "LiteralFixedGraphBound at57,79,106; ModerateGraphSector141; local bound_of_faceOwnership122. All positional arguments, no explicit instance.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-literalFaceCoefficient_bound_of_faceOwnership",
+      "path": "GinibreProducts/Decorations/GraphFaceCoefficientEnvelope.lean",
+      "declaration": "GinibreProducts.Decorations.literalFaceCoefficient_bound_of_faceOwnership",
+      "original_line": 112,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "omitted_instances": [
+        "[Fintype Face]",
+        "[DecidableEq Face]"
+      ],
+      "exact_anchor": "/-- The same coefficient envelope with the face-preserving owner supplied",
+      "exact_replacement": "omit [Fintype Face] [DecidableEq Face] in\n\n/-- The same coefficient envelope with the face-preserving owner supplied",
+      "caller_review": "Only proof is the newly narrowed literalFaceCoefficient_bound; FaceCompatibleCornerOwnership is an incidence/face equality structure with no enumeration fields. No named direct external source caller.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-literalFaceCoefficient_nonneg",
+      "path": "GinibreProducts/Decorations/GraphFaceCoefficientEnvelope.lean",
+      "declaration": "GinibreProducts.Decorations.literalFaceCoefficient_nonneg",
+      "original_line": 52,
+      "basis": "dependency_confirmed_preemptive_cross_module_cascade",
+      "omitted_instances": [
+        "[Fintype P.flagMap.Corner]"
+      ],
+      "exact_anchor": "omit [Fintype Face] [DecidableEq Face] in\n\ntheorem literalFaceCoefficient_nonneg",
+      "exact_replacement": "omit [Fintype Face] [DecidableEq Face] [Fintype P.flagMap.Corner] in\n\ntheorem literalFaceCoefficient_nonneg",
+      "caller_review": "LiteralFixedGraphBound38 uses positional P cornerOwner hK d n S J. Input literalFixedRegularCoefficient_nonneg loses Corner under recorded proposal; coefficient array itself does not enumerate Corner.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-literalFaceCoefficient_empty_regular",
+      "path": "GinibreProducts/Decorations/GraphFaceCoefficientEnvelope.lean",
+      "declaration": "GinibreProducts.Decorations.literalFaceCoefficient_empty_regular",
+      "original_line": 62,
+      "basis": "dependency_confirmed_preemptive_cross_module_cascade",
+      "omitted_instances": [
+        "[Fintype P.flagMap.Corner]"
+      ],
+      "exact_anchor": "omit [Fintype Face] [DecidableEq Face] in\n/-- The empty regular-edge set gives exactly the all-singular array on",
+      "exact_replacement": "omit [Fintype Face] [DecidableEq Face] [Fintype P.flagMap.Corner] in\n/-- The empty regular-edge set gives exactly the all-singular array on",
+      "caller_review": "LiteralFixedGraphLimit37 rewrite; zero_regular input loses Corner under recorded proposal, and remaining finite color/sign/edge reindexing has no Corner enumeration.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-colorKCornerAt_val",
+      "path": "GinibreProducts/Series/ContourMarks.lean",
+      "declaration": "GinibreProducts.Series.TreeContour.colorKCornerAt_val",
+      "original_line": 90,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[NeZero m]"
+      ],
+      "exact_anchor": "@[simp] theorem colorKCornerAt_val (phase : ZMod (2 * K)) (i : Fin m) :",
+      "exact_replacement": "omit [NeZero m] in\n\n@[simp] theorem colorKCornerAt_val (phase : ZMod (2 * K)) (i : Fin m) :",
+      "caller_review": "colorKCornerEquivFin left_inv/right_inv at103,110 rewrite; preserve simp attribute and K m explicit arguments.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-rotateColorKCornerEquiv_phase",
+      "path": "GinibreProducts/Series/ContourMarks.lean",
+      "declaration": "GinibreProducts.Series.TreeContour.rotateColorKCornerEquiv_phase",
+      "original_line": 141,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[NeZero K]",
+        "[NeZero m]"
+      ],
+      "exact_anchor": "theorem rotateColorKCornerEquiv_phase (phase : ZMod (2 * K))",
+      "exact_replacement": "omit [NeZero K] [NeZero m] in\n\ntheorem rotateColorKCornerEquiv_phase (phase : ZMod (2 * K))",
+      "caller_review": "No explicitly named direct source caller.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-side_sum_scaling_degree",
+      "path": "GinibreProducts/Estimates/GraphKernelBounds.lean",
+      "declaration": "GinibreProducts.Estimates.side_sum_scaling_degree",
+      "original_line": 16,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[DecidableEq Face]",
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "/-- Free lattice coordinates, marked-point factors, and edge singularities",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\n/-- Free lattice coordinates, marked-point factors, and edge singularities",
+      "caller_review": "SideSumScaling120 uses positional d S.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-rawGraphKernel_le_sidePowerEnvelope",
+      "path": "GinibreProducts/Estimates/GraphKernelBounds.lean",
+      "declaration": "GinibreProducts.Estimates.rawGraphKernel_le_sidePowerEnvelope",
+      "original_line": 35,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[DecidableEq Face]",
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "theorem rawGraphKernel_le_sidePowerEnvelope (d : Face → ℕ)",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\ntheorem rawGraphKernel_le_sidePowerEnvelope (d : Face → ℕ)",
+      "caller_review": "Local graphIntegrand bound70 and GraphCutoffBounds117 use positional d S x hz.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-graphIntegrand_le_sidePowerEnvelope",
+      "path": "GinibreProducts/Estimates/GraphKernelBounds.lean",
+      "declaration": "GinibreProducts.Estimates.graphIntegrand_le_sidePowerEnvelope",
+      "original_line": 65,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "omitted_instances": [
+        "[DecidableEq Face]",
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "theorem graphIntegrand_le_sidePowerEnvelope (d : Face → ℕ)",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\ntheorem graphIntegrand_le_sidePowerEnvelope (d : Face → ℕ)",
+      "caller_review": "GraphIntegrability24 uses positional d S x z. Proof only cases on positivity and calls the newly narrowed raw bound or simplifies classical indicator definitions.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-simplexPositive_smul_iff",
+      "path": "GinibreProducts/Estimates/SimplexScaling.lean",
+      "declaration": "GinibreProducts.Estimates.simplexPositive_smul_iff",
+      "original_line": 26,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[DecidableEq I]"
+      ],
+      "exact_anchor": "theorem simplexPositive_smul_iff {L : ℝ} (hL : 0 < L) (z : I → ℝ) :",
+      "exact_replacement": "omit [DecidableEq I] in\n\ntheorem simplexPositive_smul_iff {L : ℝ} (hL : 0 < L) (z : I → ℝ) :",
+      "caller_review": "simplexQuarterEnvelope_smul36,54, positional hL z.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-simplexQuarterEnvelope_smul",
+      "path": "GinibreProducts/Estimates/SimplexScaling.lean",
+      "declaration": "GinibreProducts.Estimates.simplexQuarterEnvelope_smul",
+      "original_line": 31,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "omitted_instances": [
+        "[DecidableEq I]"
+      ],
+      "exact_anchor": "theorem simplexQuarterEnvelope_smul {L : ℝ} (hL : 0 < L) (z : I → ℝ) :",
+      "exact_replacement": "omit [DecidableEq I] in\n\ntheorem simplexQuarterEnvelope_smul {L : ℝ} (hL : 0 < L) (z : I → ℝ) :",
+      "caller_review": "eq_unit60, positional hL and vector. Proof is classical product homogeneity and narrowed simplexPositive_smul_iff; no coordinate chart.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-simplexQuarterEnvelope_eq_unit",
+      "path": "GinibreProducts/Estimates/SimplexScaling.lean",
+      "declaration": "GinibreProducts.Estimates.simplexQuarterEnvelope_eq_unit",
+      "original_line": 57,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "omitted_instances": [
+        "[DecidableEq I]"
+      ],
+      "exact_anchor": "theorem simplexQuarterEnvelope_eq_unit {L : ℝ} (hL : 0 < L) (z : I → ℝ) :",
+      "exact_replacement": "omit [DecidableEq I] in\n\ntheorem simplexQuarterEnvelope_eq_unit {L : ℝ} (hL : 0 < L) (z : I → ℝ) :",
+      "caller_review": "Local integrability68, integral scaling99, SimplexBoundaryScaling103; positional hL z or rewrite.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-integral_simplexQuarterEnvelope_scaling",
+      "path": "GinibreProducts/Estimates/SimplexScaling.lean",
+      "declaration": "GinibreProducts.Estimates.integral_simplexQuarterEnvelope_scaling",
+      "original_line": 93,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "omitted_instances": [
+        "[DecidableEq I]"
+      ],
+      "exact_anchor": "theorem integral_simplexQuarterEnvelope_scaling {L : ℝ} (hL : 0 < L) :",
+      "exact_replacement": "omit [DecidableEq I] in\n\ntheorem integral_simplexQuarterEnvelope_scaling {L : ℝ} (hL : 0 < L) :",
+      "caller_review": "Local of_pos_le108, positional hL rewrite; proof only narrowed eq_unit and already DecidableEq-free integral_simplexHomogeneousPullback.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-continuous_joint_graphSideCutoff",
+      "path": "GinibreProducts/Estimates/GraphCutoff.lean",
+      "declaration": "GinibreProducts.Estimates.continuous_joint_graphSideCutoff",
+      "original_line": 57,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[DecidableEq Face]"
+      ],
+      "exact_anchor": "theorem continuous_joint_graphSideCutoff (d : Face → ℕ) (η : ℝ) :",
+      "exact_replacement": "omit [DecidableEq Face] in\n\ntheorem continuous_joint_graphSideCutoff (d : Face → ℕ) (η : ℝ) :",
+      "caller_review": "continuous_joint_gatedGraphKernel148, positional d eta.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-continuous_joint_regularizedClippedGraphKernel",
+      "path": "GinibreProducts/Estimates/GraphCutoff.lean",
+      "declaration": "GinibreProducts.Estimates.continuous_joint_regularizedClippedGraphKernel",
+      "original_line": 113,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[DecidableEq Face]"
+      ],
+      "exact_anchor": "omit [DecidableEq Edge] in\n\ntheorem continuous_joint_regularizedClippedGraphKernel",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\ntheorem continuous_joint_regularizedClippedGraphKernel",
+      "caller_review": "continuous_joint_gatedGraphKernel149, positional d S hEta; retain existing Edge omit.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-continuous_joint_gatedGraphKernel",
+      "path": "GinibreProducts/Estimates/GraphCutoff.lean",
+      "declaration": "GinibreProducts.Estimates.continuous_joint_gatedGraphKernel",
+      "original_line": 144,
+      "basis": "actual_warning_plus_dependency_confirmed_cascade",
+      "omitted_instances": [
+        "[DecidableEq Edge]",
+        "[DecidableEq Face]"
+      ],
+      "exact_anchor": "theorem continuous_joint_gatedGraphKernel (d : Face → ℕ)",
+      "exact_replacement": "omit [DecidableEq Edge] [DecidableEq Face] in\n\ntheorem continuous_joint_gatedGraphKernel (d : Face → ℕ)",
+      "caller_review": "Actual warning Edge; Face becomes unused when both local continuous inputs above lose it. Local graphCutoff continuity158 and GraphCutoffQuadrature78 use positional d S hEta.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-continuous_joint_graphCutoffKernel",
+      "path": "GinibreProducts/Estimates/GraphCutoff.lean",
+      "declaration": "GinibreProducts.Estimates.continuous_joint_graphCutoffKernel",
+      "original_line": 152,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "omitted_instances": [
+        "[DecidableEq Face]",
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "set_option maxHeartbeats 1000000 in\ntheorem continuous_joint_graphCutoffKernel",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\nset_option maxHeartbeats 1000000 in\ntheorem continuous_joint_graphCutoffKernel",
+      "caller_review": "Proof only composes the narrowed gated continuity with a constant zero parameter. Preserve scoped maxHeartbeats option exactly.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-sideLength_gt_of_gatedGraphKernel_ne_zero",
+      "path": "GinibreProducts/Estimates/GraphCutoff.lean",
+      "declaration": "GinibreProducts.Estimates.sideLength_gt_of_gatedGraphKernel_ne_zero",
+      "original_line": 161,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[DecidableEq Face]"
+      ],
+      "exact_anchor": "omit [DecidableEq Edge] in\n\ntheorem sideLength_gt_of_gatedGraphKernel_ne_zero",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\ntheorem sideLength_gt_of_gatedGraphKernel_ne_zero",
+      "caller_review": "support positive fiber173, positional d S hEta tau x hz sigma; retain existing Edge omit.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-support_gatedGraphKernel_subset_positiveFaceFiber",
+      "path": "GinibreProducts/Estimates/GraphCutoff.lean",
+      "declaration": "GinibreProducts.Estimates.support_gatedGraphKernel_subset_positiveFaceFiber",
+      "original_line": 168,
+      "basis": "actual_warning_plus_dependency_confirmed_cascade",
+      "omitted_instances": [
+        "[DecidableEq Edge]",
+        "[DecidableEq Face]"
+      ],
+      "exact_anchor": "theorem support_gatedGraphKernel_subset_positiveFaceFiber (d : Face → ℕ)",
+      "exact_replacement": "omit [DecidableEq Edge] [DecidableEq Face] in\n\ntheorem support_gatedGraphKernel_subset_positiveFaceFiber (d : Face → ℕ)",
+      "caller_review": "Actual warning Edge; Face becomes unused after sideLength_gt loses it. Local zero/support-box proofs180,188 and CutoffLatticeBridge49 use positional arguments.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-gatedGraphKernel_eq_zero_of_not_positiveFaceFiber",
+      "path": "GinibreProducts/Estimates/GraphCutoff.lean",
+      "declaration": "GinibreProducts.Estimates.gatedGraphKernel_eq_zero_of_not_positiveFaceFiber",
+      "original_line": 175,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "omitted_instances": [
+        "[DecidableEq Face]",
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "theorem gatedGraphKernel_eq_zero_of_not_positiveFaceFiber (d : Face → ℕ)",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\ntheorem gatedGraphKernel_eq_zero_of_not_positiveFaceFiber (d : Face → ℕ)",
+      "caller_review": "Proof only uses narrowed positive-fiber support inclusion by contradiction. Callers supply mathematical arguments positionally.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-support_gatedGraphKernel_subset_coordinateBox",
+      "path": "GinibreProducts/Estimates/GraphCutoff.lean",
+      "declaration": "GinibreProducts.Estimates.support_gatedGraphKernel_subset_coordinateBox",
+      "original_line": 182,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "omitted_instances": [
+        "[DecidableEq Face]",
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "theorem support_gatedGraphKernel_subset_coordinateBox (d : Face → ℕ)",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\ntheorem support_gatedGraphKernel_subset_coordinateBox (d : Face → ℕ)",
+      "caller_review": "Proof uses narrowed support inclusion plus already Face-instance-free positiveFaceFiber_subset_faceSimplex and sideLength_le_perimeter; only pointwise coordinate inequalities remain.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-gatedGraphKernel_eq_regularizedRawGraphKernel",
+      "path": "GinibreProducts/Estimates/GraphCutoff.lean",
+      "declaration": "GinibreProducts.Estimates.gatedGraphKernel_eq_regularizedRawGraphKernel",
+      "original_line": 205,
+      "basis": "actual_warning",
+      "omitted_instances": [
+        "[DecidableEq Face]",
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "theorem gatedGraphKernel_eq_regularizedRawGraphKernel (d : Face → ℕ)",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\ntheorem gatedGraphKernel_eq_regularizedRawGraphKernel (d : Face → ℕ)",
+      "caller_review": "Local graphCutoff equality220, GraphCutoffBounds77, positional d S hEta tau x hz.",
+      "caller_edits_needed": false
+    },
+    {
+      "id": "nonribbon-graphCutoffKernel_eq_rawGraphKernel",
+      "path": "GinibreProducts/Estimates/GraphCutoff.lean",
+      "declaration": "GinibreProducts.Estimates.graphCutoffKernel_eq_rawGraphKernel",
+      "original_line": 215,
+      "basis": "dependency_confirmed_preemptive_same_module_cascade",
+      "omitted_instances": [
+        "[DecidableEq Face]",
+        "[DecidableEq Edge]"
+      ],
+      "exact_anchor": "theorem graphCutoffKernel_eq_rawGraphKernel (d : Face → ℕ)",
+      "exact_replacement": "omit [DecidableEq Face] [DecidableEq Edge] in\n\ntheorem graphCutoffKernel_eq_rawGraphKernel (d : Face → ℕ)",
+      "caller_review": "Proof only combines narrowed gated equality with already instance-free regularizedRawGraphKernel_zero.",
+      "caller_edits_needed": false
+    }
+  ],
+  "main_theorem_guard": {
+    "path": "GinibreProducts/Main/Theorem.lean",
+    "sha256_before": "710433484D6C9C2F5F453133F8FA735497DFD0DE343A139DB92AE6B88B405D77",
+    "sha256_after": "710433484D6C9C2F5F453133F8FA735497DFD0DE343A139DB92AE6B88B405D77",
+    "unchanged": true
+  },
+  "compiler_run": false,
+  "tools_edited": false,
+  "git_run": false,
+  "ribbon_edited": false,
+  "proof_bodies_targets_explicit_arguments_attributes_preserved": true,
+  "validation": [
+    "All ten baseline source hashes and all42 exact anchors validated before writing any file.",
+    "Each after hash equals the frozen read-only preview.",
+    "Sequential edits reverse byte-exactly to each original source.",
+    "All ten files remain UTF-8 without BOM and LF only.",
+    "Frozen proposal evidence and main theorem source remain byte-exact.",
+    "No compiler, Git, checker tool, Ribbon or other source modification."
+  ]
+}

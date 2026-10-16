@@ -36,7 +36,7 @@ modulus times total mass plus a global bound times the exceptional mass.
 No cardinality of the factor's coefficient support occurs. -/
 theorem abs_tsum_sub_mass_mul_le (w F : Q → ℝ) (I δ B : ℝ)
     (good : Q → Prop) (hw : Summable w) (hw0 : ∀ q, 0 ≤ w q)
-    (hδ : 0 ≤ δ) (hB : 0 ≤ B)
+    (hδ : 0 ≤ δ) (_hB : 0 ≤ B)
     (hLocal : ∀ q, good q → |F q - I| ≤ δ)
     (hGlobal : ∀ q, ¬good q → |F q - I| ≤ B) :
     |(∑' q, w q * F q) - (∑' q, w q) * I| ≤

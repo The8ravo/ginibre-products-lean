@@ -1,0 +1,48 @@
+{
+  "checkedUtc": "2026-10-16T03:01:04.2725786Z",
+  "purpose": "Local performance measurement, not proof certification",
+  "pinnedLeanSha256": "C3F02A2B739078D1237AF9FEEFD27EC85B943B56870234B42BC0111D6699D54D",
+  "allSourcesUnchanged": true,
+  "results": [
+    {
+      "source": "GinibreProducts/Probability/GaussianPolynomial.lean",
+      "threads": 2,
+      "wallSeconds": 54.622,
+      "cpuSeconds": 62.125,
+      "peakWorkingSetMiB": 1825.1,
+      "exitCode": 0,
+      "sourceSha256": "1E650CB871C1C2181CA93CFF53F170C0B887D28E82EC32271A1A7E5F5524E99F",
+      "outputSha256": "B1E53484F4588366E410B9385D3D62DEA79EDA61724320F3F42D1A72775E6AA6"
+    },
+    {
+      "source": "GinibreProducts/Probability/GaussianPolynomial.lean",
+      "threads": 4,
+      "wallSeconds": 54.142,
+      "cpuSeconds": 63.203,
+      "peakWorkingSetMiB": 1832.3,
+      "exitCode": 0,
+      "sourceSha256": "1E650CB871C1C2181CA93CFF53F170C0B887D28E82EC32271A1A7E5F5524E99F",
+      "outputSha256": "B1E53484F4588366E410B9385D3D62DEA79EDA61724320F3F42D1A72775E6AA6"
+    },
+    {
+      "source": "GinibreProducts/Tails/MatchingRow.lean",
+      "threads": 2,
+      "wallSeconds": 37.928,
+      "cpuSeconds": 36.562,
+      "peakWorkingSetMiB": 1760.4,
+      "exitCode": 0,
+      "sourceSha256": "DBA03B7310A16EE480A618033BADDFD2A040D9E6EE96F68BEC3DAA511BDCCDA3",
+      "outputSha256": "21E5B3EFE54C3C36B619E34E85589FA56A7FA37C65C2A7735B447C3883CB7F29"
+    },
+    {
+      "source": "GinibreProducts/Tails/MatchingRow.lean",
+      "threads": 4,
+      "wallSeconds": 39.056,
+      "cpuSeconds": 37.188,
+      "peakWorkingSetMiB": 1758.6,
+      "exitCode": 0,
+      "sourceSha256": "DBA03B7310A16EE480A618033BADDFD2A040D9E6EE96F68BEC3DAA511BDCCDA3",
+      "outputSha256": "21E5B3EFE54C3C36B619E34E85589FA56A7FA37C65C2A7735B447C3883CB7F29"
+    }
+  ]
+}

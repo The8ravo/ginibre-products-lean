@@ -73,7 +73,7 @@ namespace RibbonPruningTransport
 
 variable {F H : FiniteOrientedRibbon} (t : RibbonPruningTransport F H)
 
-def expansionBlockLengthEq (a : H.orientation.StartFlag) :
+theorem expansionBlockLengthEq (a : H.orientation.StartFlag) :
     t.cornerGapLength
         (H.orientation.sideStartEquiv (H.orientation.sideStartEquiv.symm a)) - 1 =
       t.expansionLength a :=

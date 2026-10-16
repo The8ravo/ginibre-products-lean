@@ -27,11 +27,13 @@ variable {s K : ℕ} [NeZero K] {n : Fin s → ℕ}
 def traceExpansionLabel (a : H.orientation.StartFlag) : Fin s :=
   t.traceFaceLabel (Quotient.mk H.map.faceSetoid a.val)
 
+omit [NeZero K] in
 theorem traceExpansionLabel_next (a : H.orientation.StartFlag) :
     t.traceExpansionLabel (H.orientation.boundaryStep a) = t.traceExpansionLabel a := by
   apply congrArg t.traceFaceLabel
   exact Quotient.sound (H.map.faceSetoid.symm (H.orientation.boundaryStep_same_face a))
 
+omit [NeZero K] in
 theorem traceExpansionLabel_cycle (a b : H.orientation.StartFlag)
     (hab : t.traceExpansionLabel a = t.traceExpansionLabel b) :
     H.orientation.boundaryStep.SameCycle a b := by
@@ -41,6 +43,7 @@ theorem traceExpansionLabel_cycle (a b : H.orientation.StartFlag)
   apply (traceFlagFaceEquiv K n M).injective
   exact Subtype.ext hab
 
+omit [NeZero K] in
 theorem expansionStartEquiv_ownedStart (hSides : t.ContractsDeletedSides)
     (x : SignedPairing.BoundarySlots t.expansionLength) :
     t.ownedStart (t.expansionStartEquiv hSides x) = x.1 := by
@@ -49,6 +52,7 @@ theorem expansionStartEquiv_ownedStart (hSides : t.ContractsDeletedSides)
   rw [← t.startGapEquiv_symm_owner]
   exact congrArg Sigma.fst ((t.startGapEquiv hSides).symm_apply_apply _)
 
+omit [NeZero K] in
 theorem traceExpansionSlots_label (hSides : t.ContractsDeletedSides)
     (x : SignedPairing.BoundarySlots t.expansionLength) :
     (t.traceExpansionSlots hSides x).1 = t.traceExpansionLabel x.1 := by

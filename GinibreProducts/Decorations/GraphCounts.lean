@@ -37,6 +37,7 @@ variable {Dart : Type} [Fintype Dart]
 local instance graphCountFiniteDartsFintype (v : P.RotationOrbit) :
     Fintype (P.DartsAt v) := Subtype.fintype _
 
+omit [Fintype P.RotationOrbit] in
 /-- Actual edge orbits satisfy the handshaking identity, also for loops. -/
 theorem card_dart_eq_two_mul_pair_card :
     Fintype.card Dart = 2 * Nat.card P.Pair := by

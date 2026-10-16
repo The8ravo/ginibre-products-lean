@@ -1,0 +1,4542 @@
+{
+  "status": "edited_not_compiled",
+  "owner": "reuse_audit_max",
+  "scope": "stage GinibreProducts except Ribbon; main import closure only",
+  "no_lean_checks_run": true,
+  "protected_main_source_unchanged": true,
+  "reference_manifest": "verification/cleanup-proposals-max.json",
+  "files": [
+    {
+      "source": "GinibreProducts/Cumulants/FaceConnectivity.lean",
+      "before_sha256": "1CB79AB858CAABA1D18B438C626C4427814A8A512DF18D40BF439BD1DC940DCC",
+      "after_sha256": "02904D2844CA7B3F0A603CABC915E0AE2F3175F321DB760AEC85A3061CC986BB",
+      "warning_ids": [
+        "W0001",
+        "W0002",
+        "W0003",
+        "W0004",
+        "W0005"
+      ],
+      "edits": [
+        {
+          "start": 878,
+          "end": 878,
+          "old": "",
+          "new": "omit [DecidableEq ι] in\n",
+          "warning_ids": [
+            "W0001"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 1097,
+          "end": 1097,
+          "old": "",
+          "new": "omit [DecidableEq ι] in\n",
+          "warning_ids": [
+            "W0002"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 1219,
+          "end": 1219,
+          "old": "",
+          "new": "omit [DecidableEq ι] in\n",
+          "warning_ids": [
+            "W0003"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 1373,
+          "end": 1373,
+          "old": "",
+          "new": "omit [DecidableEq ι] in\n",
+          "warning_ids": [
+            "W0004"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 11855,
+          "end": 11855,
+          "old": "",
+          "new": "omit [DecidableEq ι] in\n",
+          "warning_ids": [
+            "W0005"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Cumulants/FaceMap.lean",
+      "before_sha256": "086C2CA89F3072BA0FA6DECE7B1C42817A39706DE3368BCC5D2C33C15D36C946",
+      "after_sha256": "289D94369A19B4F4FE889927A1F7F51893ECA74EAB90DB73A4E380CB415554AC",
+      "warning_ids": [
+        "W0006",
+        "W0007"
+      ],
+      "edits": [
+        {
+          "start": 1806,
+          "end": 1806,
+          "old": "",
+          "new": "omit [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0006"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 3364,
+          "end": 3364,
+          "old": "",
+          "new": "omit [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0007"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Cumulants/Relabeling.lean",
+      "before_sha256": "0C8FDEBCAFCDC6DC583334BED7EB1722D51960E962F704D74A456D461A5E8DBA",
+      "after_sha256": "70F935FF89ED3C0E1C0460A8D0A6946800375891C020A6C2ADFC691769E9B851",
+      "warning_ids": [
+        "W0021"
+      ],
+      "edits": [
+        {
+          "start": 769,
+          "end": 769,
+          "old": "",
+          "new": "omit [DecidableEq ι] [DecidableEq κ] in\n",
+          "warning_ids": [
+            "W0021"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Decorations/BivariateCoefficientConvolution.lean",
+      "before_sha256": "028B968CF46098ACF38C9615186FF827D2501E0F27D0AD370A0E380CA3C624CA",
+      "after_sha256": "69D0954D4B23B8100F81A13B42D249D7D4CA8549381B9C255AD78280437808FA",
+      "warning_ids": [
+        "W0157",
+        "W0158",
+        "W0159"
+      ],
+      "edits": [
+        {
+          "start": 6583,
+          "end": 6596,
+          "old": "    <;> ring\n",
+          "new": "",
+          "warning_ids": [
+            "W0157",
+            "W0158"
+          ],
+          "reason": "remove dead tactic line"
+        },
+        {
+          "start": 8481,
+          "end": 8484,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0159"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Decorations/DirectCodeMass.lean",
+      "before_sha256": "6F4150351E8D9249A08B4CE36C4D08CD2502B77F29A1496D32D007033AA6685C",
+      "after_sha256": "37EBFEB37EF87D7F3D22E4386D1598081F178EB5097EC98D9D4C07A02DF4F22F",
+      "warning_ids": [
+        "W0128",
+        "W0129",
+        "W0130"
+      ],
+      "edits": [
+        {
+          "start": 4425,
+          "end": 4428,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0128"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        },
+        {
+          "start": 4740,
+          "end": 4743,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0129"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        },
+        {
+          "start": 5208,
+          "end": 5211,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0130"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Decorations/EndChainMass.lean",
+      "before_sha256": "3937DC2D2DF9FD712DD95B7473ED04BF61B161A3087481EFA86A66BAE7972916",
+      "after_sha256": "3A261360551BDF40CB0C633686233F4537851A554DBBC2981B41497639CC0472",
+      "warning_ids": [
+        "W0118",
+        "W0119"
+      ],
+      "edits": [
+        {
+          "start": 5219,
+          "end": 5228,
+          "old": " <;> ring",
+          "new": "",
+          "warning_ids": [
+            "W0118",
+            "W0119"
+          ],
+          "reason": "remove reported no-op tactic suffix only"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Decorations/GraphCoefficientEnvelope.lean",
+      "before_sha256": "1DC80A1DC9AABF36FDBB0D97EE37AD97A34328D9D11461301D645A289DC9D4C4",
+      "after_sha256": "B8F457DFF1FD20BC75B54851D3349FDCD0C39A3F0E566B8ED3F12C44A294303F",
+      "warning_ids": [
+        "W0160",
+        "W0161",
+        "W0162",
+        "W0163",
+        "W0164",
+        "W0165"
+      ],
+      "edits": [
+        {
+          "start": 3395,
+          "end": 3395,
+          "old": "",
+          "new": "omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.Pair] [Fintype P.flagMap.Corner] in\n",
+          "warning_ids": [
+            "W0160"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 3995,
+          "end": 3995,
+          "old": "",
+          "new": "omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.Pair] [Fintype P.flagMap.Corner] in\n",
+          "warning_ids": [
+            "W0161"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 4563,
+          "end": 4563,
+          "old": "",
+          "new": "omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.Pair] [Fintype P.flagMap.Corner] in\n",
+          "warning_ids": [
+            "W0162"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 6095,
+          "end": 6095,
+          "old": "",
+          "new": "omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.Pair] [Fintype P.flagMap.Corner] in\n",
+          "warning_ids": [
+            "W0163"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 16913,
+          "end": 16913,
+          "old": "",
+          "new": "omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.Pair] [Fintype P.flagMap.Corner] in\n",
+          "warning_ids": [
+            "W0164"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 17981,
+          "end": 17981,
+          "old": "",
+          "new": "omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.flagMap.Corner] in\n",
+          "warning_ids": [
+            "W0165"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Decorations/GraphCounts.lean",
+      "before_sha256": "E45A34FB6B23BAAEB103149E4CDFB6CC6CC72D33DC02D72634974F42076687A7",
+      "after_sha256": "6C364FA4F98717ED8F17181C2A7E08508D08CD578187C0D2BE1418D0BFD35F4A",
+      "warning_ids": [
+        "W0133"
+      ],
+      "edits": [
+        {
+          "start": 1252,
+          "end": 1252,
+          "old": "",
+          "new": "omit [Fintype P.RotationOrbit] in\n",
+          "warning_ids": [
+            "W0133"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Decorations/GraphFaceCoefficientEnvelope.lean",
+      "before_sha256": "D6625DB6E47F43343DBEAFB74128CD2E88AB76A6CBE8AEFA46FF4A602BF410E7",
+      "after_sha256": "5CFF10FFF7E754C5E2CB37036FB17A3FBC47A415CC4CAB3224127D841EF9123E",
+      "warning_ids": [
+        "W0166",
+        "W0167",
+        "W0168"
+      ],
+      "edits": [
+        {
+          "start": 2114,
+          "end": 2114,
+          "old": "",
+          "new": "omit [Fintype Face] [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0166"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 2501,
+          "end": 2501,
+          "old": "",
+          "new": "omit [Fintype Face] [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0167"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 3479,
+          "end": 3479,
+          "old": "",
+          "new": "omit [Fintype Dart] [Fintype Face] [DecidableEq Face] [Fintype P.RotationOrbit] [Fintype P.Pair] [Fintype P.flagMap.Corner] in\n",
+          "warning_ids": [
+            "W0168"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Decorations/LeadingGraphMass.lean",
+      "before_sha256": "77E7FE03C3C284D5E780409653813E12092DF8EE15DACB738AB4CE6581DA4DD9",
+      "after_sha256": "37B08FB523830296CA20D465A3455D764503B374A7C28E59A07DC9EB0E589DD5",
+      "warning_ids": [
+        "W0199",
+        "W0200",
+        "W0201",
+        "W0202",
+        "W0203"
+      ],
+      "edits": [
+        {
+          "start": 6953,
+          "end": 6956,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0199"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        },
+        {
+          "start": 6961,
+          "end": 6961,
+          "old": "",
+          "new": "omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.Pair] [Fintype P.flagMap.Corner] in\n",
+          "warning_ids": [
+            "W0200"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 11403,
+          "end": 11406,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0201"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        },
+        {
+          "start": 12883,
+          "end": 12886,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0202"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        },
+        {
+          "start": 13972,
+          "end": 13972,
+          "old": "",
+          "new": "omit [Fintype P.flagMap.Corner] in\n",
+          "warning_ids": [
+            "W0203"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Decorations/LiteralEdgeCoefficient.lean",
+      "before_sha256": "B2E3A9FD7414F2B2A73CC0C389D7F8AD96F5859B415B08DBB825578685C6F9AA",
+      "after_sha256": "02DF4E3A2E871A90CC77A433F00FC0D6853120ED10A84E47A68E718E334392C8",
+      "warning_ids": [
+        "W0147"
+      ],
+      "edits": [
+        {
+          "start": 14876,
+          "end": 15101,
+          "old": "  change d.withKernel\n      (∑ i : Fin (min d.leftIndex.val d.rightIndex.val + 1),\n        ∑ j : Fin (max d.leftIndex.val d.rightIndex.val + 1),\n          finiteChainTermSeries (.multiplier d.leftIndex d.rightIndex i j)) = _\n",
+          "new": "",
+          "warning_ids": [
+            "W0147"
+          ],
+          "reason": "remove entire reported no-op change statement"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Decorations/LiteralOpenChainCoding.lean",
+      "before_sha256": "13E1EB525C0513DAA874118FA160DDAD8B2ACBFD74B0B4D7383BB38CAB8BB5D9",
+      "after_sha256": "CEBF2A7133F39DD37F91CF23B52B227930EB9B04841ED9DEFD9E676B1CC09F28",
+      "warning_ids": [
+        "W0396",
+        "W0397"
+      ],
+      "edits": [
+        {
+          "start": 5704,
+          "end": 5717,
+          "old": ", dif_pos rfl",
+          "new": "",
+          "warning_ids": [
+            "W0396"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        },
+        {
+          "start": 5990,
+          "end": 5999,
+          "old": ", dif_neg",
+          "new": "",
+          "warning_ids": [
+            "W0397"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Decorations/LiteralOpenChainCounting.lean",
+      "before_sha256": "51C20A67C01CC96AE107103294DCBF34F3ED5FF808DA8914EBB36B8C826EC07D",
+      "after_sha256": "8A133EE05AAD685B9B5FF31CD6DF005F9B87CFA9CA9C5CB4C5F4B26B46E67757",
+      "warning_ids": [
+        "W0398",
+        "W0399",
+        "W0400",
+        "W0401",
+        "W0402",
+        "W0403",
+        "W0404",
+        "W0405",
+        "W0406",
+        "W0407",
+        "W0408",
+        "W0409",
+        "W0410"
+      ],
+      "edits": [
+        {
+          "start": 3168,
+          "end": 3168,
+          "old": "",
+          "new": "omit [NeZero K] in\n",
+          "warning_ids": [
+            "W0398"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 4647,
+          "end": 4647,
+          "old": "",
+          "new": "omit [NeZero K] in\n",
+          "warning_ids": [
+            "W0399"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 9423,
+          "end": 9423,
+          "old": "",
+          "new": "omit [NeZero K] in\n",
+          "warning_ids": [
+            "W0400"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 9653,
+          "end": 9653,
+          "old": "",
+          "new": "omit [NeZero K] in\n",
+          "warning_ids": [
+            "W0401"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 9887,
+          "end": 9887,
+          "old": "",
+          "new": "omit [NeZero K] in\n",
+          "warning_ids": [
+            "W0402"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 13659,
+          "end": 13659,
+          "old": "",
+          "new": "omit [NeZero K] in\n",
+          "warning_ids": [
+            "W0403"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 17575,
+          "end": 17575,
+          "old": "",
+          "new": "omit [NeZero K] in\n",
+          "warning_ids": [
+            "W0404"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 20898,
+          "end": 20898,
+          "old": "",
+          "new": "omit [NeZero K] in\n",
+          "warning_ids": [
+            "W0405"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 21140,
+          "end": 21140,
+          "old": "",
+          "new": "omit [NeZero K] in\n",
+          "warning_ids": [
+            "W0406"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 21779,
+          "end": 21779,
+          "old": "",
+          "new": "omit [NeZero K] in\n",
+          "warning_ids": [
+            "W0407"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 22007,
+          "end": 22007,
+          "old": "",
+          "new": "omit [NeZero K] in\n",
+          "warning_ids": [
+            "W0408"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 31273,
+          "end": 31273,
+          "old": "",
+          "new": "omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.Pair] [Fintype P.flagMap.Corner] in\n",
+          "warning_ids": [
+            "W0409"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 32140,
+          "end": 32140,
+          "old": "",
+          "new": "omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.Pair] [Fintype P.flagMap.Corner] in\n",
+          "warning_ids": [
+            "W0410"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Decorations/MixedColorEnvelope.lean",
+      "before_sha256": "D377A04C3EA0E65302F6500AFFB666C13766A092A4A3A8848721A8DA1588D298",
+      "after_sha256": "9E0484AE53F533ABFF518CC66A9FA22907F8E79D17CBD608F909BCC166A50840",
+      "warning_ids": [
+        "W0134",
+        "W0135",
+        "W0136",
+        "W0137",
+        "W0138",
+        "W0139"
+      ],
+      "edits": [
+        {
+          "start": 4494,
+          "end": 4494,
+          "old": "",
+          "new": "omit [Fintype P.RotationOrbit] in\n",
+          "warning_ids": [
+            "W0134"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 5647,
+          "end": 5650,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0137"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        },
+        {
+          "start": 5658,
+          "end": 5667,
+          "old": " <;> ring",
+          "new": "",
+          "warning_ids": [
+            "W0135",
+            "W0136"
+          ],
+          "reason": "remove reported no-op tactic suffix only"
+        },
+        {
+          "start": 8528,
+          "end": 8531,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0138"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        },
+        {
+          "start": 8540,
+          "end": 8543,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0139"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Decorations/MixedEdgeWeights.lean",
+      "before_sha256": "DAD8166A8A7B3AA22D6D8AEA75679CF368FF9B6DC929791E426019EDE4D5DDB5",
+      "after_sha256": "ED1B216F0F6ED22589FDC1045303D0A66F81478BBC674BEBCEFAD94E53C0D741",
+      "warning_ids": [
+        "W0131",
+        "W0132"
+      ],
+      "edits": [
+        {
+          "start": 4672,
+          "end": 4681,
+          "old": " <;> ring",
+          "new": "",
+          "warning_ids": [
+            "W0131",
+            "W0132"
+          ],
+          "reason": "remove reported no-op tactic suffix only"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Decorations/MixedGraphWeights.lean",
+      "before_sha256": "62FF5EBD379D0BDB6C78A5FAD79CB2672020685D329DFF39B00720F34AFCAD6F",
+      "after_sha256": "4BCA94481C4FDDF79837FE2DD612B757680557C7F2582C64BA3BB7D3EBE47EFD",
+      "warning_ids": [
+        "W0141",
+        "W0142",
+        "W0143",
+        "W0144",
+        "W0145",
+        "W0146"
+      ],
+      "edits": [
+        {
+          "start": 3821,
+          "end": 3821,
+          "old": "",
+          "new": "omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.Pair] in\n",
+          "warning_ids": [
+            "W0141"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 4075,
+          "end": 4075,
+          "old": "",
+          "new": "omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.flagMap.Corner] in\n",
+          "warning_ids": [
+            "W0142"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 6113,
+          "end": 6113,
+          "old": "",
+          "new": "omit [Fintype P.RotationOrbit] [Fintype P.Pair] in\n",
+          "warning_ids": [
+            "W0143"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 7840,
+          "end": 7840,
+          "old": "",
+          "new": "omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.flagMap.Corner] in\n",
+          "warning_ids": [
+            "W0144"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 8230,
+          "end": 8230,
+          "old": "",
+          "new": "omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.flagMap.Corner] in\n",
+          "warning_ids": [
+            "W0145"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 8627,
+          "end": 8627,
+          "old": "",
+          "new": "omit [Fintype P.flagMap.Corner] in\n",
+          "warning_ids": [
+            "W0146"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Decorations/RawEndBounds.lean",
+      "before_sha256": "4F7C2EE83677E7C92D5E5076ECA2ADE855AF6262784EFF1B7A01FB9D2A6CA5B5",
+      "after_sha256": "3E2FE6FDE67882006B5ABC013951EF522B1ED82598DA31A5E4D0CD21FD76E273",
+      "warning_ids": [
+        "W0124"
+      ],
+      "edits": [
+        {
+          "start": 3711,
+          "end": 3714,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0124"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Decorations/TrivalentMass.lean",
+      "before_sha256": "613CDA2E8AE7949E354399F0A81D270449448791D1EAFA024267725C323078FF",
+      "after_sha256": "5273D6D00BC37C8901834D018AAAAF59A8A2DA19F33C56254A76497C1F10B5BA",
+      "warning_ids": [
+        "W0198"
+      ],
+      "edits": [
+        {
+          "start": 5638,
+          "end": 5649,
+          "old": ", sum₂_left",
+          "new": "",
+          "warning_ids": [
+            "W0198"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Decorations/VertexDegrees.lean",
+      "before_sha256": "6826094E20E71E3F19059C43DD5D73570484CC2B800365450D29E4F6849173A2",
+      "after_sha256": "3A01C236BA802E446365E14DBD8DD1F109638571D2A1FE4194696C6DF139BB83",
+      "warning_ids": [
+        "W0140"
+      ],
+      "edits": [
+        {
+          "start": 1819,
+          "end": 1947,
+          "old": "  change Fintype.card {h : (P.flagMap).toMultigraph.Dart //\n      (P.flagMap).toMultigraph.vertex h = P.vertexEquiv.symm v} = _\n",
+          "new": "",
+          "warning_ids": [
+            "W0140"
+          ],
+          "reason": "remove entire reported no-op change statement"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/BCoefficientAsymptotic.lean",
+      "before_sha256": "4EEA8C97A10F0A2CD68D84CB1C1A14E81B43B29A26909C58A2FE30C565143767",
+      "after_sha256": "F9DFE3CC72CEFD877EF771585FA4ED958AC65F4A05D03367B82A8B4370EF2E28",
+      "warning_ids": [
+        "W0033"
+      ],
+      "edits": [
+        {
+          "start": 4227,
+          "end": 4231,
+          "old": "<;> ",
+          "new": "",
+          "warning_ids": [
+            "W0033"
+          ],
+          "reason": "sequential next tactic on its own line"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/BinomialCenterMass.lean",
+      "before_sha256": "C951A8061F8EE9E7787AE25E5C71B2074F0E2C1AC0DDBA0C55C185991D71373A",
+      "after_sha256": "7692708C40A7F1A620DA72D82A6E3F5101BAF1A6CCCE9B2C90BC33A78E19EEAA",
+      "warning_ids": [
+        "W0031",
+        "W0032"
+      ],
+      "edits": [
+        {
+          "start": 1513,
+          "end": 1515,
+          "old": "hK",
+          "new": "_hK",
+          "warning_ids": [
+            "W0031"
+          ],
+          "reason": "underscore unused binder; keep the parameter and positional callers"
+        },
+        {
+          "start": 1526,
+          "end": 1528,
+          "old": "hn",
+          "new": "_hn",
+          "warning_ids": [
+            "W0032"
+          ],
+          "reason": "underscore unused binder; keep the parameter and positional callers"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/BinomialPairing.lean",
+      "before_sha256": "3563B39E3D343023CEA75996715EB6AAEAD97D772420CEA281AA8562F2BD3464",
+      "after_sha256": "50A491BFC0C58AD8028918CB3405E8288FA6C45807602FE7BAE00CA18A057765",
+      "warning_ids": [
+        "W0177",
+        "W0178",
+        "W0179",
+        "W0180",
+        "W0181",
+        "W0182",
+        "W0183",
+        "W0184",
+        "W0185",
+        "W0186",
+        "W0187"
+      ],
+      "edits": [
+        {
+          "start": 782,
+          "end": 785,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0177"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        },
+        {
+          "start": 8831,
+          "end": 8833,
+          "old": "hn",
+          "new": "_hn",
+          "warning_ids": [
+            "W0178"
+          ],
+          "reason": "underscore unused binder; keep the parameter and positional callers"
+        },
+        {
+          "start": 16784,
+          "end": 16798,
+          "old": ", Nat.zero_add",
+          "new": "",
+          "warning_ids": [
+            "W0179"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        },
+        {
+          "start": 20766,
+          "end": 20775,
+          "old": " <;> ring",
+          "new": "",
+          "warning_ids": [
+            "W0180",
+            "W0183"
+          ],
+          "reason": "remove reported no-op tactic suffix only"
+        },
+        {
+          "start": 20949,
+          "end": 20963,
+          "old": " <;> push_cast",
+          "new": "",
+          "warning_ids": [
+            "W0181",
+            "W0184"
+          ],
+          "reason": "remove reported no-op tactic suffix only"
+        },
+        {
+          "start": 20963,
+          "end": 20972,
+          "old": " <;> ring",
+          "new": "",
+          "warning_ids": [
+            "W0182",
+            "W0185"
+          ],
+          "reason": "remove reported no-op tactic suffix only"
+        },
+        {
+          "start": 21031,
+          "end": 21034,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0186"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        },
+        {
+          "start": 21045,
+          "end": 21048,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0187"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/BinomialRadius.lean",
+      "before_sha256": "E6E15D47D67696C74F9A624E12541EFC08487F72E7412F9FE90C90F246FDE6CF",
+      "after_sha256": "577589B2A3E3DD70EA861C0811D9306F93751E0AFA80DC36BA805A62123A0513",
+      "warning_ids": [
+        "W0188"
+      ],
+      "edits": [
+        {
+          "start": 2298,
+          "end": 2301,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0188"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/BoxMajorant.lean",
+      "before_sha256": "21A7164C47E0329760E30BCF0062077ED2D30B0A3A10C6100F358E8AE88BA87B",
+      "after_sha256": "BA3A13D6CD152AFE13501023AF47426BA022C3E4655D3E5B1832DFD3C6B44875",
+      "warning_ids": [
+        "W0243",
+        "W0244",
+        "W0245",
+        "W0246"
+      ],
+      "edits": [
+        {
+          "start": 639,
+          "end": 639,
+          "old": "",
+          "new": "omit [DecidableEq I] in\n",
+          "warning_ids": [
+            "W0243"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 992,
+          "end": 992,
+          "old": "",
+          "new": "omit [DecidableEq I] in\n",
+          "warning_ids": [
+            "W0244"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 1350,
+          "end": 1350,
+          "old": "",
+          "new": "omit [DecidableEq I] in\n",
+          "warning_ids": [
+            "W0245"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 1603,
+          "end": 1603,
+          "old": "",
+          "new": "omit [DecidableEq I] in\n",
+          "warning_ids": [
+            "W0246"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/CutoffLatticeBridge.lean",
+      "before_sha256": "99458C5E430B479A1CF5AB9265D8EFD4715CDC44CCCB48666B0B8AB61633DD16",
+      "after_sha256": "42C5D2D3C8EFA446C4406440F326ED1860F2BDDDB98AA383C5DF24292C106CAF",
+      "warning_ids": [
+        "W0229",
+        "W0230",
+        "W0231"
+      ],
+      "edits": [
+        {
+          "start": 4455,
+          "end": 4455,
+          "old": "",
+          "new": "omit [Fintype Face] [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0229"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 4636,
+          "end": 4638,
+          "old": "hM",
+          "new": "_hM",
+          "warning_ids": [
+            "W0230"
+          ],
+          "reason": "underscore unused binder; keep the parameter and positional callers"
+        },
+        {
+          "start": 4978,
+          "end": 4978,
+          "old": "",
+          "new": "omit [Fintype Face] [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0231"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/FaceArithmetic.lean",
+      "before_sha256": "A40B0971858ADA48563D2CBAA9BBA100842137B9675E442E788B215581710E47",
+      "after_sha256": "FC87F6DEDB8EF8294D0795F72A42A03141BDE41FF419E3995F80ECC5A0E6E32D",
+      "warning_ids": [
+        "W0034",
+        "W0035"
+      ],
+      "edits": [
+        {
+          "start": 8333,
+          "end": 8350,
+          "old": "        <;> ring\n",
+          "new": "",
+          "warning_ids": [
+            "W0034",
+            "W0035"
+          ],
+          "reason": "remove dead tactic line"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/FaceEnvelope.lean",
+      "before_sha256": "1D35F71CC080E8CD2A1F478BAA5FE83CD34C34BF8F55AF89B48E00C8F661242D",
+      "after_sha256": "9B070CF9E14822C2CCD08DC04EDD885F046CDCFDA75FAA0832E0870252155BCE",
+      "warning_ids": [
+        "W0254"
+      ],
+      "edits": [
+        {
+          "start": 484,
+          "end": 484,
+          "old": "",
+          "new": "omit [Fintype Face] [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0254"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/FaceEnvelopeBoundary.lean",
+      "before_sha256": "82340DE3FE0635DC61526BC6E0344EC96E6BC10659C1160C0960BCFD3903BDA1",
+      "after_sha256": "61D558AADE43EB63814668FB329FEF24784E18EDD29093AAA40F86BC8C0FE2D8",
+      "warning_ids": [
+        "W0256",
+        "W0257",
+        "W0258",
+        "W0259"
+      ],
+      "edits": [
+        {
+          "start": 2137,
+          "end": 2137,
+          "old": "",
+          "new": "omit [Fintype Face] in\n",
+          "warning_ids": [
+            "W0256"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 2456,
+          "end": 2456,
+          "old": "",
+          "new": "omit [Fintype Face] in\n",
+          "warning_ids": [
+            "W0257"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 5772,
+          "end": 5775,
+          "old": "hεM",
+          "new": "_hεM",
+          "warning_ids": [
+            "W0258"
+          ],
+          "reason": "underscore unused binder; keep the parameter and positional callers"
+        },
+        {
+          "start": 7789,
+          "end": 7792,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0259"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/FaceGrid.lean",
+      "before_sha256": "57BD1879A71CAF963A34D3127FF830C13CFEA7A4D2BFF7072D9959C049343D71",
+      "after_sha256": "BDFF3E530D379B9DF145F102EB422E2EC9F82967E53A7BF0C964B96D71A95917",
+      "warning_ids": [
+        "W0208"
+      ],
+      "edits": [
+        {
+          "start": 1383,
+          "end": 1383,
+          "old": "",
+          "new": "omit [Fintype Face] [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0208"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/FaceLattice.lean",
+      "before_sha256": "4711F9461159A929DD664E985540F709EA33F9D2FE3122FA224AC032EB49B078",
+      "after_sha256": "AD53368602C2BABC9F0126920F2CF94025B016DA7819A5E4DD6D8A8F77F600E5",
+      "warning_ids": [
+        "W0091",
+        "W0092",
+        "W0093"
+      ],
+      "edits": [
+        {
+          "start": 2332,
+          "end": 2332,
+          "old": "",
+          "new": "omit [Fintype Face] [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0091"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 4436,
+          "end": 4436,
+          "old": "",
+          "new": "omit [Fintype Face] [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0092"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 5216,
+          "end": 5216,
+          "old": "",
+          "new": "omit [Fintype Face] [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0093"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/FixedSingularFace.lean",
+      "before_sha256": "65C1A42734E0527C544F067CA633290B81CF31D7FC639813FF61F3DC555C6899",
+      "after_sha256": "5DE9F632D0E5C4248FAA9200F77338DA6EF8728F65D8D515662E93A1E2774DD8",
+      "warning_ids": [
+        "W0193",
+        "W0194"
+      ],
+      "edits": [
+        {
+          "start": 3694,
+          "end": 3709,
+          "old": "      <;> ring\n",
+          "new": "",
+          "warning_ids": [
+            "W0193",
+            "W0194"
+          ],
+          "reason": "remove dead tactic line"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/FussBinomial.lean",
+      "before_sha256": "327DA5DC8E3304B692F8AF08A0A4A5DD83E7A65BE1103E0872BB7F0C6EFCA50E",
+      "after_sha256": "81B26270E6172C5ECB929F632D9E14DC2D6F96618D0E0EA91637341D75ADD5CC",
+      "warning_ids": [
+        "W0029",
+        "W0030"
+      ],
+      "edits": [
+        {
+          "start": 1012,
+          "end": 1025,
+          "old": "    <;> ring\n",
+          "new": "",
+          "warning_ids": [
+            "W0029",
+            "W0030"
+          ],
+          "reason": "remove dead tactic line"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/FussBounds.lean",
+      "before_sha256": "CFFA7F1B7E2479F0699CF5CDC1B57AFA7D6D458584519628DB80FC23D3456F9F",
+      "after_sha256": "77F95D7DC10F5CADF071618DF32405B899F96B0BB1C7A350D1B09909A774F07E",
+      "warning_ids": [
+        "W0120",
+        "W0121",
+        "W0122",
+        "W0123"
+      ],
+      "edits": [
+        {
+          "start": 4828,
+          "end": 4843,
+          "old": "      <;> ring\n",
+          "new": "",
+          "warning_ids": [
+            "W0120",
+            "W0122"
+          ],
+          "reason": "remove dead tactic line"
+        },
+        {
+          "start": 5602,
+          "end": 5615,
+          "old": "    <;> ring\n",
+          "new": "",
+          "warning_ids": [
+            "W0121",
+            "W0123"
+          ],
+          "reason": "remove dead tactic line"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/GraphBoundaryRescaling.lean",
+      "before_sha256": "ADE0AAA7C8210BFEA5D0EB2C7A7130DC6D82608DACADA71A8D3AF6CEB590D2AE",
+      "after_sha256": "B1F24CA13EF2D43482E161A2D742A8BB641C218AD3E2E54362288A5A1866F99D",
+      "warning_ids": [
+        "W0204",
+        "W0205",
+        "W0206"
+      ],
+      "edits": [
+        {
+          "start": 637,
+          "end": 637,
+          "old": "",
+          "new": "omit [DecidableEq Edge] in\n",
+          "warning_ids": [
+            "W0204"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 1676,
+          "end": 1676,
+          "old": "",
+          "new": "omit [DecidableEq Edge] in\n",
+          "warning_ids": [
+            "W0205"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 5165,
+          "end": 5167,
+          "old": "hε",
+          "new": "_hε",
+          "warning_ids": [
+            "W0206"
+          ],
+          "reason": "underscore unused binder; keep the parameter and positional callers"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/GraphCutoff.lean",
+      "before_sha256": "F23F319BDCB43CC122B828069E24622CB0B76B9AF4F2E6DC6283CFF7CD5735C7",
+      "after_sha256": "16676BA36D64DE855A425EFCDF0D2F5B9A8D1FAACFBBDEE8646CFBFD2D77DFCA",
+      "warning_ids": [
+        "W0212",
+        "W0213",
+        "W0214",
+        "W0215",
+        "W0216",
+        "W0217",
+        "W0218",
+        "W0219",
+        "W0220",
+        "W0221",
+        "W0222",
+        "W0223",
+        "W0224",
+        "W0225"
+      ],
+      "edits": [
+        {
+          "start": 2193,
+          "end": 2215,
+          "old": "continuous_finset_prod",
+          "new": "continuous_finsetProd",
+          "warning_ids": [
+            "W0212"
+          ],
+          "reason": "use maintained mathlib alias"
+        },
+        {
+          "start": 2300,
+          "end": 2300,
+          "old": "",
+          "new": "omit [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0213"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 2454,
+          "end": 2455,
+          "old": "σ",
+          "new": "_σ",
+          "warning_ids": [
+            "W0214"
+          ],
+          "reason": "underscore unused binder; keep the parameter and positional callers"
+        },
+        {
+          "start": 2484,
+          "end": 2484,
+          "old": "",
+          "new": "omit [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0215"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 2638,
+          "end": 2639,
+          "old": "σ",
+          "new": "_σ",
+          "warning_ids": [
+            "W0216"
+          ],
+          "reason": "underscore unused binder; keep the parameter and positional callers"
+        },
+        {
+          "start": 2677,
+          "end": 2678,
+          "old": "σ",
+          "new": "_σ",
+          "warning_ids": [
+            "W0217"
+          ],
+          "reason": "underscore unused binder; keep the parameter and positional callers"
+        },
+        {
+          "start": 2707,
+          "end": 2707,
+          "old": "",
+          "new": "omit [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0218"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 3011,
+          "end": 3011,
+          "old": "",
+          "new": "omit [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0219"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 4070,
+          "end": 4070,
+          "old": "",
+          "new": "omit [DecidableEq Face] [DecidableEq Edge] in\n",
+          "warning_ids": [
+            "W0220"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 4334,
+          "end": 4334,
+          "old": "",
+          "new": "omit [DecidableEq Edge] in\n",
+          "warning_ids": [
+            "W0223"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 4825,
+          "end": 4847,
+          "old": "continuous_finset_prod",
+          "new": "continuous_finsetProd",
+          "warning_ids": [
+            "W0221"
+          ],
+          "reason": "use maintained mathlib alias"
+        },
+        {
+          "start": 4886,
+          "end": 4908,
+          "old": "continuous_finset_prod",
+          "new": "continuous_finsetProd",
+          "warning_ids": [
+            "W0222"
+          ],
+          "reason": "use maintained mathlib alias"
+        },
+        {
+          "start": 6635,
+          "end": 6635,
+          "old": "",
+          "new": "omit [DecidableEq Edge] in\n",
+          "warning_ids": [
+            "W0224"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 8349,
+          "end": 8349,
+          "old": "",
+          "new": "omit [DecidableEq Face] [DecidableEq Edge] in\n",
+          "warning_ids": [
+            "W0225"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/GraphCutoffBounds.lean",
+      "before_sha256": "EBADA3F63071145BA7D6BA1780F3AC1748C956FF19C1099270FA673F3AC80C44",
+      "after_sha256": "17856D92B487246BA40B2C3E3276705E53F067258A07BF75CD06BB020F5B148C",
+      "warning_ids": [
+        "W0236"
+      ],
+      "edits": [
+        {
+          "start": 385,
+          "end": 385,
+          "old": "",
+          "new": "omit [DecidableEq Edge] in\n",
+          "warning_ids": [
+            "W0236"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/GraphCutoffIntegral.lean",
+      "before_sha256": "D9B34481C83082967274D3055783C3F8538A2F7049ADE48B8CE1EA99FE484A70",
+      "after_sha256": "5E00BC40EF367EF8565A54F7B16726DF17C722515C44640F96A2D72C3DA39B47",
+      "warning_ids": [
+        "W0242"
+      ],
+      "edits": [
+        {
+          "start": 477,
+          "end": 477,
+          "old": "",
+          "new": "omit [DecidableEq Edge] in\n",
+          "warning_ids": [
+            "W0242"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/GraphCutoffQuadrature.lean",
+      "before_sha256": "982BC0CE9D96C3D5C865CF95072902032358247F356FB0D6B2CFE158F01BA69B",
+      "after_sha256": "E5EE18AD26972204447470F2CBDF917D893C6B53B83EC977324D2CF516FEC1EF",
+      "warning_ids": [
+        "W0239",
+        "W0240",
+        "W0241"
+      ],
+      "edits": [
+        {
+          "start": 1080,
+          "end": 1080,
+          "old": "",
+          "new": "omit [Fintype Face] [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0239"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 1199,
+          "end": 1199,
+          "old": "",
+          "new": "omit [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0240"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 3424,
+          "end": 3424,
+          "old": "",
+          "new": "omit [DecidableEq Face] [DecidableEq Edge] in\n",
+          "warning_ids": [
+            "W0241"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/GraphIntegral.lean",
+      "before_sha256": "5D491186A620E9E0DC602718CCB113DF10BC3409D48C4C472876CD2B7834EB18",
+      "after_sha256": "1787E514C84E85C098EA9CB23ACF76F4BF2C3531320B7AF38F491CF0E1452463",
+      "warning_ids": [
+        "W0040",
+        "W0041",
+        "W0042",
+        "W0043",
+        "W0044",
+        "W0045",
+        "W0046",
+        "W0047",
+        "W0048",
+        "W0049",
+        "W0050"
+      ],
+      "edits": [
+        {
+          "start": 1955,
+          "end": 1955,
+          "old": "",
+          "new": "omit [Fintype Face] [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0040"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 2130,
+          "end": 2130,
+          "old": "",
+          "new": "omit [Fintype Face] [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0041"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 2988,
+          "end": 2988,
+          "old": "",
+          "new": "omit [Fintype Face] [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0042"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 4103,
+          "end": 4103,
+          "old": "",
+          "new": "omit [Fintype Face] [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0043"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 5067,
+          "end": 5067,
+          "old": "",
+          "new": "omit [Fintype Face] [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0044"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 5509,
+          "end": 5509,
+          "old": "",
+          "new": "omit [Fintype Face] [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0045"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 6108,
+          "end": 6191,
+          "old": "  change (∀ σ : FaceSide d, 0 ≤ sideLength d x (scaleFaceCoordinates d x z) σ) ↔ _\n",
+          "new": "",
+          "warning_ids": [
+            "W0046"
+          ],
+          "reason": "remove entire reported no-op change statement"
+        },
+        {
+          "start": 6736,
+          "end": 6736,
+          "old": "",
+          "new": "omit [DecidableEq Face] [DecidableEq Edge] in\n",
+          "warning_ids": [
+            "W0047"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 7514,
+          "end": 7514,
+          "old": "",
+          "new": "omit [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0048"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 9350,
+          "end": 9353,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0049"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        },
+        {
+          "start": 9466,
+          "end": 9466,
+          "old": "",
+          "new": "omit [DecidableEq Face] [DecidableEq Edge] in\n",
+          "warning_ids": [
+            "W0050"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/GraphIntegralBoundary.lean",
+      "before_sha256": "B11399BBB2979C6FF0E9A39F6E6D8D0058A103D4011EDD2BF0CDA172CEF20174",
+      "after_sha256": "3CDF78EE19D9910961A009DB72FCC11275EA96436FDE96834B3EC6559203BA9C",
+      "warning_ids": [
+        "W0260"
+      ],
+      "edits": [
+        {
+          "start": 507,
+          "end": 507,
+          "old": "",
+          "new": "omit [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0260"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/GraphIntegralTopology.lean",
+      "before_sha256": "4B404BAD43508DB90815B9E1840C7F021985C1FF3EE1DE35CA02556A9D168AAD",
+      "after_sha256": "C40C59B5DCA62C574EFC6E3C18F0064E651A44672FF33F67E0F82F3A513C1313",
+      "warning_ids": [
+        "W0209",
+        "W0210",
+        "W0211"
+      ],
+      "edits": [
+        {
+          "start": 312,
+          "end": 312,
+          "old": "",
+          "new": "omit [Fintype Face] [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0209"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 549,
+          "end": 549,
+          "old": "",
+          "new": "omit [Fintype Face] [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0210"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 1228,
+          "end": 1228,
+          "old": "",
+          "new": "omit [DecidableEq Edge] in\n",
+          "warning_ids": [
+            "W0211"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/GraphKernelBounds.lean",
+      "before_sha256": "C65736E489D9ED69F674BB9A07DF2A72AE63A8A85401168E352103ECAE067435",
+      "after_sha256": "F78F16211FF449178183F9156921F981BBDAD95F85900044A4A07CE366B7393C",
+      "warning_ids": [
+        "W0232",
+        "W0233",
+        "W0234",
+        "W0235"
+      ],
+      "edits": [
+        {
+          "start": 863,
+          "end": 863,
+          "old": "",
+          "new": "omit [DecidableEq Face] [DecidableEq Edge] in\n",
+          "warning_ids": [
+            "W0232"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 1192,
+          "end": 1211,
+          "old": "Fintype.prod_bool, ",
+          "new": "",
+          "warning_ids": [
+            "W0233"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        },
+        {
+          "start": 3057,
+          "end": 3057,
+          "old": "",
+          "new": "omit [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0234"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 3937,
+          "end": 3940,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0235"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/GraphLatticeBoundary.lean",
+      "before_sha256": "469EB37BB3B7F053BF9854532D80972692F96748E87F95E6B9799DF4AFCFEA65",
+      "after_sha256": "8030F80FB6F647BDD77A55F1521AF982E7927F290B1C5369AE4571B0A4D69216",
+      "warning_ids": [
+        "W0195",
+        "W0196"
+      ],
+      "edits": [
+        {
+          "start": 6169,
+          "end": 6172,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0195"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        },
+        {
+          "start": 8063,
+          "end": 8063,
+          "old": "",
+          "new": "omit [DecidableEq Face] [DecidableEq Edge] in\n",
+          "warning_ids": [
+            "W0196"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/NaturalGrid.lean",
+      "before_sha256": "B519C84E46401CB8EDC5E598E4F750F8E441890E9AADFBFF7C4137A6CE613375",
+      "after_sha256": "B0E07A9DC5F0CC40524B4BC4342A45F317538187966A45983B422768D04037B9",
+      "warning_ids": [
+        "W0226"
+      ],
+      "edits": [
+        {
+          "start": 1288,
+          "end": 1288,
+          "old": "",
+          "new": "omit [Fintype ι] in\n",
+          "warning_ids": [
+            "W0226"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/NaturalMesh.lean",
+      "before_sha256": "B17CDBF9038D4AFEF6A88EA613C8C1F290DCD7F578F34884DE811E88805C43AB",
+      "after_sha256": "07E065781A3BFA27D2864C6210A43B1A5D1F429BE59626F55525B510755717D9",
+      "warning_ids": [
+        "W0227",
+        "W0228"
+      ],
+      "edits": [
+        {
+          "start": 4858,
+          "end": 4867,
+          "old": " <;> ring",
+          "new": "",
+          "warning_ids": [
+            "W0227",
+            "W0228"
+          ],
+          "reason": "remove reported no-op tactic suffix only"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/QuarterBinomial.lean",
+      "before_sha256": "A1302C886BC59CAD4A1A52A73FCD8E90A66083707F5E47EDDE70DDDF28A2D21D",
+      "after_sha256": "C5269F34A75BBB777EFB7377D73480AC3E7DD565C585894B79F9ABC91863B1C9",
+      "warning_ids": [
+        "W0099",
+        "W0100",
+        "W0101",
+        "W0102",
+        "W0103",
+        "W0104"
+      ],
+      "edits": [
+        {
+          "start": 2926,
+          "end": 2929,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0099"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        },
+        {
+          "start": 4344,
+          "end": 4360,
+          "old": "      push_cast\n",
+          "new": "",
+          "warning_ids": [
+            "W0100"
+          ],
+          "reason": "remove standalone no-op tactic"
+        },
+        {
+          "start": 4825,
+          "end": 4854,
+          "old": ", Ring.multichoose_zero_right",
+          "new": "",
+          "warning_ids": [
+            "W0101"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        },
+        {
+          "start": 11396,
+          "end": 11405,
+          "old": "zero_mul,",
+          "new": "",
+          "warning_ids": [
+            "W0102"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        },
+        {
+          "start": 13203,
+          "end": 13212,
+          "old": " <;> ring",
+          "new": "",
+          "warning_ids": [
+            "W0103",
+            "W0104"
+          ],
+          "reason": "remove reported no-op tactic suffix only"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/QuarterSmall.lean",
+      "before_sha256": "33ECF1D109057DA312A469AA1306EBB9CB030540EC6004A0E312ABE9DFCB5286",
+      "after_sha256": "A322E4F5DBE8E988CCB80252FB12603CEB78DA10216A932F6478781B7AA0E9AE",
+      "warning_ids": [
+        "W0105",
+        "W0106",
+        "W0107",
+        "W0108"
+      ],
+      "edits": [
+        {
+          "start": 683,
+          "end": 686,
+          "old": ", c",
+          "new": "",
+          "warning_ids": [
+            "W0105"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        },
+        {
+          "start": 1060,
+          "end": 1063,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0106"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        },
+        {
+          "start": 1077,
+          "end": 1080,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0107"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        },
+        {
+          "start": 1091,
+          "end": 1094,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0108"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/SideSumScaling.lean",
+      "before_sha256": "5C604D2A13D03954616025F7CD8B42A5F13C16E4BFD8A5F6390EE0D3C2A340BA",
+      "after_sha256": "E8C884507FB2C6A3D33B4C0FC5BABAF1722D8EC81E95E44582C75ACCC25ED548",
+      "warning_ids": [
+        "W0237",
+        "W0238"
+      ],
+      "edits": [
+        {
+          "start": 1599,
+          "end": 1599,
+          "old": "",
+          "new": "omit [DecidableEq Edge] in\n",
+          "warning_ids": [
+            "W0237"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 5534,
+          "end": 5534,
+          "old": "",
+          "new": "omit [DecidableEq Edge] in\n",
+          "warning_ids": [
+            "W0238"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/SimplexBoundaryScaling.lean",
+      "before_sha256": "8089EB7F5FC598560356033452DA825F08AA288FEE719BC69F55B860F54D015E",
+      "after_sha256": "62D164992EEA759703B3361425A1A675F8A82C14D848013E863774650FD70C44",
+      "warning_ids": [
+        "W0255"
+      ],
+      "edits": [
+        {
+          "start": 2811,
+          "end": 2811,
+          "old": "",
+          "new": "omit [DecidableEq I] in\n",
+          "warning_ids": [
+            "W0255"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/SimplexChart.lean",
+      "before_sha256": "A1CEABB7936A1D40B1C2ABB9D39E6E8A5217AAC5A164CCC1B0B3F550FD9E05ED",
+      "after_sha256": "1007C08C3C03F67117A8F90F0CAE15289165978167A4BEABC409E5158BB6553B",
+      "warning_ids": [
+        "W0036",
+        "W0037",
+        "W0038",
+        "W0039"
+      ],
+      "edits": [
+        {
+          "start": 1004,
+          "end": 1004,
+          "old": "",
+          "new": "omit [Fintype I] in\n",
+          "warning_ids": [
+            "W0036"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 1171,
+          "end": 1171,
+          "old": "",
+          "new": "omit [Fintype I] in\n",
+          "warning_ids": [
+            "W0037"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 1354,
+          "end": 1354,
+          "old": "",
+          "new": "omit [Fintype I] in\n",
+          "warning_ids": [
+            "W0038"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 3463,
+          "end": 3480,
+          "old": ", Pi.single_apply",
+          "new": "",
+          "warning_ids": [
+            "W0039"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/SimplexEnvelope.lean",
+      "before_sha256": "DE4B7B324773C4D7FDE8E9782DE5C468BDDD21B3AC931A05DA159E498860EBF0",
+      "after_sha256": "BB97AC2C57BF8044956D44CE68A02452A9F3F2A5FDAB1FA1846328380FE51C84",
+      "warning_ids": [
+        "W0247",
+        "W0248",
+        "W0249",
+        "W0250",
+        "W0251"
+      ],
+      "edits": [
+        {
+          "start": 2855,
+          "end": 2855,
+          "old": "",
+          "new": "omit [DecidableEq I] in\n",
+          "warning_ids": [
+            "W0247"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 3767,
+          "end": 3767,
+          "old": "",
+          "new": "omit [DecidableEq I] in\n",
+          "warning_ids": [
+            "W0248"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 4564,
+          "end": 4564,
+          "old": "",
+          "new": "omit [DecidableEq I] in\n",
+          "warning_ids": [
+            "W0249"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 4818,
+          "end": 4818,
+          "old": "",
+          "new": "omit [DecidableEq I] in\n",
+          "warning_ids": [
+            "W0250"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 14932,
+          "end": 14932,
+          "old": "",
+          "new": "omit [Fintype I] in\n",
+          "warning_ids": [
+            "W0251"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/SimplexScaling.lean",
+      "before_sha256": "0F24D1B4079BCA8C3D12B88C7B9F9039A33F70E55135E54145565C1C99B4D9FF",
+      "after_sha256": "680BA85CCCE0E00FB0DC19E282F24B29CE5E05AD4FA884EE397F5609D78F035E",
+      "warning_ids": [
+        "W0252",
+        "W0253"
+      ],
+      "edits": [
+        {
+          "start": 464,
+          "end": 464,
+          "old": "",
+          "new": "omit [DecidableEq I] in\n",
+          "warning_ids": [
+            "W0252"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 2966,
+          "end": 2966,
+          "old": "",
+          "new": "omit [DecidableEq I] in\n",
+          "warning_ids": [
+            "W0253"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/SingularConvolution.lean",
+      "before_sha256": "375F55E97077B7F78564D0EE30B81253DDC3B664A22B941E2DA81080C4945D63",
+      "after_sha256": "52BC7864B64066CCCA5B3F7621EC5579F51F8011D37905EA7172F61BA829395F",
+      "warning_ids": [
+        "W0015"
+      ],
+      "edits": [
+        {
+          "start": 9300,
+          "end": 9328,
+          "old": ", List.Nat.antidiagonalTuple",
+          "new": "",
+          "warning_ids": [
+            "W0015"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/SingularFaceBound.lean",
+      "before_sha256": "5EC0393716C53FA6847A8C2BA91F8702989E2A4692BC0A04C0E5A9BE57AA8884",
+      "after_sha256": "2B761BBD22410C4F2D404445449012BF12C34FB2D6DAEAF3D4A9B38D027982AD",
+      "warning_ids": [
+        "W0109",
+        "W0110"
+      ],
+      "edits": [
+        {
+          "start": 8885,
+          "end": 8902,
+          "old": "        <;> ring\n",
+          "new": "",
+          "warning_ids": [
+            "W0109",
+            "W0110"
+          ],
+          "reason": "remove dead tactic line"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Estimates/Stirling.lean",
+      "before_sha256": "DBE32D7AF60E515EC9145051A22104551852A9483FD4BBFFCBAAE63D3EE3DF11",
+      "after_sha256": "9CF35A04E0786A4BA98EB8DCC22C7597A5E9BEED8F4E41C106B17757A930ED2F",
+      "warning_ids": [
+        "W0012",
+        "W0013",
+        "W0014"
+      ],
+      "edits": [
+        {
+          "start": 1818,
+          "end": 1822,
+          "old": "<;> ",
+          "new": "",
+          "warning_ids": [
+            "W0012"
+          ],
+          "reason": "sequential next tactic on its own line"
+        },
+        {
+          "start": 7074,
+          "end": 7087,
+          "old": "    <;> ring\n",
+          "new": "",
+          "warning_ids": [
+            "W0013",
+            "W0014"
+          ],
+          "reason": "remove dead tactic line"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Exceptional/CycleBinomialCDF.lean",
+      "before_sha256": "9C7D4D0EB81DEEC854D99B18827A09DD5518B1E034C4492DDBDD5CC9A3FB8082",
+      "after_sha256": "05969D51A2138D4B1E5EF6D500F4CB6A17E5C748B51DF03A4E3483C2D9859317",
+      "warning_ids": [
+        "W0176"
+      ],
+      "edits": [
+        {
+          "start": 5617,
+          "end": 5620,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0176"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Exceptional/TreeAsymptotic.lean",
+      "before_sha256": "7F87A1289089362509C044FB4648257422A7ABB8616D50136979BE32467C3C7B",
+      "after_sha256": "73DBF3F79FBCA49D60E21184A13C8B0040145AA986208BE713C6064AC86BDB8B",
+      "warning_ids": [
+        "W0016",
+        "W0017"
+      ],
+      "edits": [
+        {
+          "start": 3992,
+          "end": 3996,
+          "old": "<;> ",
+          "new": "",
+          "warning_ids": [
+            "W0016"
+          ],
+          "reason": "sequential next tactic on its own line"
+        },
+        {
+          "start": 4806,
+          "end": 4810,
+          "old": "<;> ",
+          "new": "",
+          "warning_ids": [
+            "W0017"
+          ],
+          "reason": "sequential next tactic on its own line"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Exceptional/TreeUniform.lean",
+      "before_sha256": "E1045FC5526FB1BB65243B694AFC92DF9A2A592D6D597725C7BA11E70CA1D49D",
+      "after_sha256": "3E12F974EDDD01D2AC2BD675B300B92388818BC9C1A31FE5F5081999C9067805",
+      "warning_ids": [
+        "W0018",
+        "W0019"
+      ],
+      "edits": [
+        {
+          "start": 4631,
+          "end": 4646,
+          "old": "      <;> ring\n",
+          "new": "",
+          "warning_ids": [
+            "W0018",
+            "W0019"
+          ],
+          "reason": "remove dead tactic line"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Limits/FaceConvolution.lean",
+      "before_sha256": "220E73D9BC2A5DD5FA9788171CF3D997A2931260B804529D8D4C817FDDCF48A3",
+      "after_sha256": "8BF71FB3563DC77E610A3C725F738D54B19F5C29005139B518D19C739A000668",
+      "warning_ids": [
+        "W0097",
+        "W0098"
+      ],
+      "edits": [
+        {
+          "start": 4900,
+          "end": 4912,
+          "old": "if_pos rfl, ",
+          "new": "",
+          "warning_ids": [
+            "W0097"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        },
+        {
+          "start": 5053,
+          "end": 5065,
+          "old": "if_pos rfl, ",
+          "new": "",
+          "warning_ids": [
+            "W0098"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Limits/FiniteModeExpansion.lean",
+      "before_sha256": "97C8958BCE905E5F7B1418516BA2AECFAECE7AE6106C0EAD64DFD4852A6653C7",
+      "after_sha256": "CE9B297BC495ED26912F34596A3CAAE58B82E180BEC4DC3472A28B0E50E1221F",
+      "warning_ids": [
+        "W0264"
+      ],
+      "edits": [
+        {
+          "start": 2011,
+          "end": 2027,
+          "old": "Fintype.sum_bool",
+          "new": "",
+          "warning_ids": [
+            "W0264"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Limits/FixedGraphSectorBound.lean",
+      "before_sha256": "17F240D3064B32BDB9CFC192070195288BD518BEEC212527402D007D29D53561",
+      "after_sha256": "4852307C421A7A5A9E17D40CF317C2D34537970F5E87E60553B10AFAD251EDF0",
+      "warning_ids": [
+        "W0117"
+      ],
+      "edits": [
+        {
+          "start": 1172,
+          "end": 1172,
+          "old": "",
+          "new": "omit [DecidableEq Face] [DecidableEq Edge] in\n",
+          "warning_ids": [
+            "W0117"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Limits/GraphConvolution.lean",
+      "before_sha256": "90A9D4A7F181526AB1CAFC75AC545F7D3C9FD29126DD80E541358AC102C230F2",
+      "after_sha256": "1E4773B9C41A20E372C0F7DD4BCC7A15CD85986E294F32C90AA06AFA4D5951D7",
+      "warning_ids": [
+        "W0094",
+        "W0095",
+        "W0096"
+      ],
+      "edits": [
+        {
+          "start": 2229,
+          "end": 2229,
+          "old": "",
+          "new": "omit [Fintype Face] [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0094"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 3219,
+          "end": 3219,
+          "old": "",
+          "new": "omit [Fintype Face] [DecidableEq Face] [Fintype Edge] in\n",
+          "warning_ids": [
+            "W0095"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 3540,
+          "end": 3540,
+          "old": "",
+          "new": "omit [Fintype Face] [DecidableEq Face] [Fintype Edge] in\n",
+          "warning_ids": [
+            "W0096"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Limits/GraphCriticalReweighting.lean",
+      "before_sha256": "74E680137248C1017CDA1C5752D1EB99459136EBE8B42DA72CB1D9C3835371F2",
+      "after_sha256": "566EF897D986EDD8CBE4121ECF48FB28A3F4C205ACAA42736665D37F9C317ED9",
+      "warning_ids": [
+        "W0265"
+      ],
+      "edits": [
+        {
+          "start": 608,
+          "end": 608,
+          "old": "",
+          "new": "omit [DecidableEq Face] [DecidableEq Edge] in\n",
+          "warning_ids": [
+            "W0265"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Limits/GraphFaceBound.lean",
+      "before_sha256": "F3C67408B00ABBA2495BEDE600B672806C91969494F5961F552C819C0D1482D8",
+      "after_sha256": "F5C7A074449665FCE6D7395907CDEF72C790692E2883113195A96238DEB75369",
+      "warning_ids": [
+        "W0111",
+        "W0112",
+        "W0113"
+      ],
+      "edits": [
+        {
+          "start": 889,
+          "end": 889,
+          "old": "",
+          "new": "omit [Fintype Face] [DecidableEq Face] [Fintype Edge] in\n",
+          "warning_ids": [
+            "W0111"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 1915,
+          "end": 1915,
+          "old": "",
+          "new": "omit [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0112"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 2741,
+          "end": 2741,
+          "old": "",
+          "new": "omit [Fintype Face] [DecidableEq Face] [Fintype Edge] in\n",
+          "warning_ids": [
+            "W0113"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Limits/GraphGrowthCollapse.lean",
+      "before_sha256": "3361759A2909A4C6969FF9AF86E937FB96C27DB2CEDD49C914ADFBE5D049177A",
+      "after_sha256": "8237CF6987C889046D52658A1FDEACD2FE669DC823C67363FEC6D79EB3E0CA34",
+      "warning_ids": [
+        "W0114",
+        "W0115"
+      ],
+      "edits": [
+        {
+          "start": 1147,
+          "end": 1150,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0114"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        },
+        {
+          "start": 6005,
+          "end": 6005,
+          "old": "",
+          "new": "omit [DecidableEq Face] in\n",
+          "warning_ids": [
+            "W0115"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Limits/GraphSideSumBound.lean",
+      "before_sha256": "57E1AFD657938809A702F934202B52B2A6A7936C50330BAFDD877C093ECD05F7",
+      "after_sha256": "5399197695D49C88B428076C5D42D68650C388E1BD3132D9A0F6A75D8DF52E1B",
+      "warning_ids": [
+        "W0207"
+      ],
+      "edits": [
+        {
+          "start": 473,
+          "end": 473,
+          "old": "",
+          "new": "omit [DecidableEq Edge] in\n",
+          "warning_ids": [
+            "W0207"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Limits/LiteralFixedGraphComparison.lean",
+      "before_sha256": "9FEB558255C2075E6B5EDEB3DBD462DBA95CB93E968E8ED25FD0783AAA77CA21",
+      "after_sha256": "58D42D7787D4019578DFDD29D4207550F6D09BE17DA829F61EBFA0C85416CFCA",
+      "warning_ids": [
+        "W0263"
+      ],
+      "edits": [
+        {
+          "start": 1258,
+          "end": 1258,
+          "old": "",
+          "new": "omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.flagMap.Corner] in\n",
+          "warning_ids": [
+            "W0263"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Limits/LiteralFullSeries.lean",
+      "before_sha256": "E383B533DA91D88612F8F3D3EE98A9ACA67E70D44FD438EBD6CCB315948F4A2C",
+      "after_sha256": "CEC106E337DC15C019F7250F494815D2DF5FA3D8FC914047373028FAD68520C4",
+      "warning_ids": [
+        "W0266",
+        "W0267"
+      ],
+      "edits": [
+        {
+          "start": 2096,
+          "end": 2096,
+          "old": "",
+          "new": "omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.Pair] [DecidableEq P.Pair] [Fintype P.flagMap.Corner] in\n",
+          "warning_ids": [
+            "W0266"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 6638,
+          "end": 6638,
+          "old": "",
+          "new": "omit [Fintype P.flagMap.Corner] in\n",
+          "warning_ids": [
+            "W0267"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Limits/LiteralSingularGraph.lean",
+      "before_sha256": "1D2412215E395A616BE17DB97374DA4BC3318042F9153EFDB4192BD0BB22B2C2",
+      "after_sha256": "67F11F67E158AA92B32CE3B14DB0AD3AEDC8131D6FE3E5202679FF09E8A25AAE",
+      "warning_ids": [
+        "W0197"
+      ],
+      "edits": [
+        {
+          "start": 1198,
+          "end": 1198,
+          "old": "",
+          "new": "omit [DecidableEq Edge] in\n",
+          "warning_ids": [
+            "W0197"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Limits/LiteralTrivalentGraphLimit.lean",
+      "before_sha256": "F9CE2AC3A06B0D2BD17BED2431F1EA2B004E0911E3829BA2EABBCFAEDB151919",
+      "after_sha256": "42E9C38D62017138768DF105A4B889AD611F1FFDE4F4D07C92C9766720C26E77",
+      "warning_ids": [
+        "W0261",
+        "W0262"
+      ],
+      "edits": [
+        {
+          "start": 5862,
+          "end": 5871,
+          "old": " <;> ring",
+          "new": "",
+          "warning_ids": [
+            "W0261",
+            "W0262"
+          ],
+          "reason": "remove reported no-op tactic suffix only"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Limits/ModerateGraphSector.lean",
+      "before_sha256": "D40D098CD532E84022DE6CA9855CDB9965BD015BC50986499A5A10E158F62E4A",
+      "after_sha256": "D4A3B62C68DC48F26F1FD487718D2AEFDB7C2D2A906E8DE59637A84461429FC8",
+      "warning_ids": [
+        "W0169",
+        "W0170"
+      ],
+      "edits": [
+        {
+          "start": 4509,
+          "end": 4509,
+          "old": "",
+          "new": "omit [DecidableEq Face] [DecidableEq Edge] in\n",
+          "warning_ids": [
+            "W0169"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 4703,
+          "end": 4704,
+          "old": "d",
+          "new": "_d",
+          "warning_ids": [
+            "W0170"
+          ],
+          "reason": "underscore unused binder; keep the parameter and positional callers"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Limits/PositiveKernelConvolution.lean",
+      "before_sha256": "EF1CA4864D9FF9E51C8C7973B6B4831F83BFB785DC0107BAF0B143C541E1820A",
+      "after_sha256": "0776CC6460B428E32E14EA820481B7AE9E4F0140BFB54D6743CBCCE1FEB51AAE",
+      "warning_ids": [
+        "W0190"
+      ],
+      "edits": [
+        {
+          "start": 1448,
+          "end": 1450,
+          "old": "hB",
+          "new": "_hB",
+          "warning_ids": [
+            "W0190"
+          ],
+          "reason": "underscore unused binder; keep the parameter and positional callers"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Limits/PsiCoefficient.lean",
+      "before_sha256": "4BB7E73931C75B3448BD27261A1651FAAF8DD73423B9FC1447514E0B1B10F926",
+      "after_sha256": "58CC588A5E6A511ABF3C6EB30A357AC41ECF8D8C12983AD2DF2CD4003F4DDBC8",
+      "warning_ids": [
+        "W0189"
+      ],
+      "edits": [
+        {
+          "start": 1994,
+          "end": 1998,
+          "old": "<;> ",
+          "new": "",
+          "warning_ids": [
+            "W0189"
+          ],
+          "reason": "sequential next tactic on its own line"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Limits/ReducedGraphDegrees.lean",
+      "before_sha256": "D01D838C04786AE2D18F7AC99CE8F96F62B302E4E99C7E12365F1EF9631B670A",
+      "after_sha256": "E099FA514F5B7C9133DCA0B15ABFE27E4F3119328A8669F50FD0DF72B7BF4328",
+      "warning_ids": [
+        "W0268"
+      ],
+      "edits": [
+        {
+          "start": 500,
+          "end": 500,
+          "old": "",
+          "new": "omit [Fintype P.RotationOrbit] in\n",
+          "warning_ids": [
+            "W0268"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Limits/RegularEdgeVanishing.lean",
+      "before_sha256": "E729E43A9F87AA04A6F735AF4F5391B800F589032120AE04ECCC76246FE324D2",
+      "after_sha256": "7233344157DE57B208F09B3725797953E50EB38BD8EC7AE11F13330896A48110",
+      "warning_ids": [
+        "W0116"
+      ],
+      "edits": [
+        {
+          "start": 3010,
+          "end": 3041,
+          "old": "include instEdgeDecidableEq in\n",
+          "new": "omit instEdgeDecidableEq in\n",
+          "warning_ids": [
+            "W0116"
+          ],
+          "reason": "replace declaration-local include by omit"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Limits/RestrictedGraphConvolution.lean",
+      "before_sha256": "C017B2587D867986FA2F203D6FD7EE6B81DBF89216926B700FCAF44E442B6331",
+      "after_sha256": "88D682B727A7556B3E8028A0C943F3FD1E55AC18DC626B2134E16D80E84D094F",
+      "warning_ids": [
+        "W0191",
+        "W0192"
+      ],
+      "edits": [
+        {
+          "start": 1481,
+          "end": 1490,
+          "old": ", if_true",
+          "new": "",
+          "warning_ids": [
+            "W0191"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        },
+        {
+          "start": 1655,
+          "end": 1664,
+          "old": ", if_true",
+          "new": "",
+          "warning_ids": [
+            "W0192"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Limits/SingularProductAsymptotic.lean",
+      "before_sha256": "D7C71AE2721BF27DDCF28072E38001EB57800630ED04E24661C6A7A01B178D5D",
+      "after_sha256": "5827E18F5BAD609CFBBF164B25D0AF3F038905665F7B8D3EAEDCFA02899BBFD0",
+      "warning_ids": [
+        "W0156"
+      ],
+      "edits": [
+        {
+          "start": 7901,
+          "end": 7910,
+          "old": ", mul_pow",
+          "new": "",
+          "warning_ids": [
+            "W0156"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Limits/WeightedErrors.lean",
+      "before_sha256": "4F9CF384E60424D1426C55492C0EFFCF5FCB2B7200192D8D99529241A81DE49F",
+      "after_sha256": "E1EA742858CC6B44A9B487AE2F7078D1A1E8CDDF1EBAFBF2C399BB6D646AF4EE",
+      "warning_ids": [
+        "W0148",
+        "W0149"
+      ],
+      "edits": [
+        {
+          "start": 2565,
+          "end": 2567,
+          "old": "hε",
+          "new": "_hε",
+          "warning_ids": [
+            "W0148"
+          ],
+          "reason": "underscore unused binder; keep the parameter and positional callers"
+        },
+        {
+          "start": 2606,
+          "end": 2608,
+          "old": "hB",
+          "new": "_hB",
+          "warning_ids": [
+            "W0149"
+          ],
+          "reason": "underscore unused binder; keep the parameter and positional callers"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Main/TrivalentScaling.lean",
+      "before_sha256": "C7D0E8EEE550A8E54392B7C87475F9402C68CAAAC96B4808A1DEC428B2DF8A39",
+      "after_sha256": "F320B34B89F159884D8CD746DAB2334C676D8CC851006CFC5BE58E25CD4D924B",
+      "warning_ids": [
+        "W0150",
+        "W0151",
+        "W0152",
+        "W0153",
+        "W0154",
+        "W0155"
+      ],
+      "edits": [
+        {
+          "start": 2461,
+          "end": 2474,
+          "old": "    <;> ring\n",
+          "new": "",
+          "warning_ids": [
+            "W0150",
+            "W0152"
+          ],
+          "reason": "remove dead tactic line"
+        },
+        {
+          "start": 2914,
+          "end": 2927,
+          "old": "    <;> ring\n",
+          "new": "",
+          "warning_ids": [
+            "W0151",
+            "W0153"
+          ],
+          "reason": "remove dead tactic line"
+        },
+        {
+          "start": 4288,
+          "end": 4292,
+          "old": "<;> ",
+          "new": "",
+          "warning_ids": [
+            "W0154"
+          ],
+          "reason": "sequential next tactic on its own line"
+        },
+        {
+          "start": 5291,
+          "end": 5293,
+          "old": "hN",
+          "new": "_hN",
+          "warning_ids": [
+            "W0155"
+          ],
+          "reason": "underscore unused binder; keep the parameter and positional callers"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Series/ContourDecomposition.lean",
+      "before_sha256": "2C67EA82E8E359129D4DD71A80E3CC968B8A77725B61B75E674ABB7217ADBDDA",
+      "after_sha256": "CF821469DF12BF9C200A5F8FA1902E77CEACF57ABF344B271C59D53BDC917E2A",
+      "warning_ids": [
+        "W0175"
+      ],
+      "edits": [
+        {
+          "start": 3676,
+          "end": 3676,
+          "old": "",
+          "new": "omit [NeZero L] in\n",
+          "warning_ids": [
+            "W0175"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Series/ContourMarks.lean",
+      "before_sha256": "DE2E9E8E1A5EDCAD40FB4268593AB99AC36324050E80883EB5F806CC8086AAAD",
+      "after_sha256": "1D79F99383AC4B607E1BC2D54C8CDECD9554869EB0F6B5001081E380D7ACDD3C",
+      "warning_ids": [
+        "W0308",
+        "W0309",
+        "W0310"
+      ],
+      "edits": [
+        {
+          "start": 1395,
+          "end": 1395,
+          "old": "",
+          "new": "omit [NeZero K] in\n",
+          "warning_ids": [
+            "W0308"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 2557,
+          "end": 2557,
+          "old": "",
+          "new": "omit [NeZero m] in\n",
+          "warning_ids": [
+            "W0309"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 5345,
+          "end": 5345,
+          "old": "",
+          "new": "omit [NeZero K] [NeZero m] in\n",
+          "warning_ids": [
+            "W0310"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Series/CycleCutCounting.lean",
+      "before_sha256": "7A4A16B5EC233DE314614A309A6A29D4192DB8D179B85A578051EDC3C12ECF79",
+      "after_sha256": "68E96265812A37556315EBB1D5FE234AEC33B16D213399AFFA614010019FF371",
+      "warning_ids": [
+        "W0466"
+      ],
+      "edits": [
+        {
+          "start": 2506,
+          "end": 2507,
+          "old": "b",
+          "new": "_b",
+          "warning_ids": [
+            "W0466"
+          ],
+          "reason": "underscore unused binder; keep the parameter and positional callers"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Series/CycleEndToEnd.lean",
+      "before_sha256": "1D01F7BA27DF7CE6E2328416785B9B5F2DC6251F52571B92276C2704043DB2E3",
+      "after_sha256": "1BCB5878B3B5B6CDE742F426315C6D87C124F9B3E051BAF74E8B62C7A8C8C0C9",
+      "warning_ids": [
+        "W0501"
+      ],
+      "edits": [
+        {
+          "start": 4221,
+          "end": 4268,
+          "old": "    simpa [bivariateV, bivariateVMap] using hh\n",
+          "new": "    simp [bivariateV, bivariateVMap] at hh\n",
+          "warning_ids": [
+            "W0501"
+          ],
+          "reason": "use compiler-suggested simp form"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Series/CycleMixedCoefficient.lean",
+      "before_sha256": "9CDD6351E0A5063A3A494165FDEB416ED1C4097BF4CFF836FCBDE3D9F3F0C64F",
+      "after_sha256": "54B827DA32470A35DE890E331B9B3B7CEC29AB95B11AE9529FBC499A5CD086C8",
+      "warning_ids": [
+        "W0488",
+        "W0489",
+        "W0490",
+        "W0491",
+        "W0492",
+        "W0493",
+        "W0494",
+        "W0495",
+        "W0496"
+      ],
+      "edits": [
+        {
+          "start": 9359,
+          "end": 9370,
+          "old": "  <;> ring\n",
+          "new": "",
+          "warning_ids": [
+            "W0488",
+            "W0489"
+          ],
+          "reason": "remove dead tactic line"
+        },
+        {
+          "start": 12630,
+          "end": 12677,
+          "old": "    simpa [bivariateV, bivariateVMap] using hh\n",
+          "new": "    simp [bivariateV, bivariateVMap] at hh\n",
+          "warning_ids": [
+            "W0490"
+          ],
+          "reason": "use compiler-suggested simp form"
+        },
+        {
+          "start": 13100,
+          "end": 13108,
+          "old": "map_one,",
+          "new": "",
+          "warning_ids": [
+            "W0491"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        },
+        {
+          "start": 17525,
+          "end": 17528,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0492"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        },
+        {
+          "start": 26203,
+          "end": 26214,
+          "old": "  <;> ring\n",
+          "new": "",
+          "warning_ids": [
+            "W0493",
+            "W0494"
+          ],
+          "reason": "remove dead tactic line"
+        },
+        {
+          "start": 28252,
+          "end": 28263,
+          "old": "  <;> ring\n",
+          "new": "",
+          "warning_ids": [
+            "W0495",
+            "W0496"
+          ],
+          "reason": "remove dead tactic line"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Series/CycleOneFaceBridge.lean",
+      "before_sha256": "D7328730E8F992E91F869C537502EEBDD32AA3807C185B18ADD186BC253F9AD1",
+      "after_sha256": "FC0064949AD10B76310C34255B4E0A72E0E8F0B28D427295D96327E29BAED410",
+      "warning_ids": [
+        "W0475",
+        "W0476",
+        "W0477"
+      ],
+      "edits": [
+        {
+          "start": 2415,
+          "end": 2418,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0475"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        },
+        {
+          "start": 5785,
+          "end": 5796,
+          "old": "  <;> ring\n",
+          "new": "",
+          "warning_ids": [
+            "W0476",
+            "W0477"
+          ],
+          "reason": "remove dead tactic line"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Series/CycleWords.lean",
+      "before_sha256": "46C4D48DC444AD2B244823F8E209FB0C94EE7C0CD73F61916A7D1BBEF740BA50",
+      "after_sha256": "A6B9497929CF352745895D7B9CD92897A8AC0943E7FC49A8209581B4D867E6D1",
+      "warning_ids": [
+        "W0522",
+        "W0523",
+        "W0524",
+        "W0525"
+      ],
+      "edits": [
+        {
+          "start": 1163,
+          "end": 1163,
+          "old": "",
+          "new": "omit [Fintype I] [DecidableEq I] in\n",
+          "warning_ids": [
+            "W0522"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 1680,
+          "end": 1680,
+          "old": "",
+          "new": "omit [Fintype I] [DecidableEq I] in\n",
+          "warning_ids": [
+            "W0523"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 2971,
+          "end": 2971,
+          "old": "",
+          "new": "omit [Fintype I] [DecidableEq I] in\n",
+          "warning_ids": [
+            "W0524"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 5359,
+          "end": 5359,
+          "old": "",
+          "new": "omit [DecidableEq I] in\n",
+          "warning_ids": [
+            "W0525"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Series/CyclicDerivative.lean",
+      "before_sha256": "1ED73E4CED030F147F9AE4B5198F7FA9EABFBB41A2227331E828D2AD5921F2F5",
+      "after_sha256": "C127A4AB4A5F8D9B6DC525B9DA213097A08F8438D1A7E69942E43F81C4A9CD61",
+      "warning_ids": [
+        "W0022",
+        "W0023",
+        "W0024",
+        "W0025",
+        "W0026",
+        "W0027",
+        "W0028"
+      ],
+      "edits": [
+        {
+          "start": 815,
+          "end": 815,
+          "old": "",
+          "new": "omit [Fintype ι] [DecidableEq ι] in\n",
+          "warning_ids": [
+            "W0022"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 965,
+          "end": 965,
+          "old": "",
+          "new": "omit [Fintype ι] [DecidableEq ι] in\n",
+          "warning_ids": [
+            "W0023"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 1121,
+          "end": 1121,
+          "old": "",
+          "new": "omit [Fintype ι] in\n",
+          "warning_ids": [
+            "W0024"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 1383,
+          "end": 1383,
+          "old": "",
+          "new": "omit [Fintype ι] [DecidableEq ι] in\n",
+          "warning_ids": [
+            "W0025"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 1608,
+          "end": 1608,
+          "old": "",
+          "new": "omit [DecidableEq ι] in\n",
+          "warning_ids": [
+            "W0026"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 3319,
+          "end": 3319,
+          "old": "",
+          "new": "omit [DecidableEq ι] in\n",
+          "warning_ids": [
+            "W0027"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 4592,
+          "end": 4594,
+          "old": "hn",
+          "new": "_hn",
+          "warning_ids": [
+            "W0028"
+          ],
+          "reason": "underscore unused binder; keep the parameter and positional callers"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Series/DetDerivative.lean",
+      "before_sha256": "F9A65C290AD3D9D56309E155789E22560AD73A30E63AE81857AD90E35D03B245",
+      "after_sha256": "CD026459D4E8F8B1AAA302763F863E0880811E209C0145FC418CB4806EE3DE11",
+      "warning_ids": [
+        "W0497"
+      ],
+      "edits": [
+        {
+          "start": 2392,
+          "end": 2402,
+          "old": "zero_mul, ",
+          "new": "",
+          "warning_ids": [
+            "W0497"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Series/FussCatalan.lean",
+      "before_sha256": "3F724E32B77D66085EE4B9E8F98E3608BB7D7D31B0D0F723064B279344B3834E",
+      "after_sha256": "35C99522B562E750FD2AE871C3839ED71299EB19CB94CC783175DCB80F5A49FF",
+      "warning_ids": [
+        "W0008"
+      ],
+      "edits": [
+        {
+          "start": 1359,
+          "end": 1360,
+          "old": "h",
+          "new": "_h",
+          "warning_ids": [
+            "W0008"
+          ],
+          "reason": "underscore unused binder; keep the parameter and positional callers"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Series/FussNegativePower.lean",
+      "before_sha256": "4CECE664FCCC2D4FA624622189D6A3BA199EF059AF55783E4849B64D8D8E0008",
+      "after_sha256": "7C5EDBDE01723C75D919D834B32EA2806F7166106CEC0FD36C6E0A1B992CEEB4",
+      "warning_ids": [
+        "W0478",
+        "W0479",
+        "W0480",
+        "W0481",
+        "W0482",
+        "W0483",
+        "W0484",
+        "W0485",
+        "W0486",
+        "W0487"
+      ],
+      "edits": [
+        {
+          "start": 4358,
+          "end": 4361,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0479"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        },
+        {
+          "start": 4382,
+          "end": 4391,
+          "old": " <;> ring",
+          "new": "",
+          "warning_ids": [
+            "W0478",
+            "W0480"
+          ],
+          "reason": "remove reported no-op tactic suffix only"
+        },
+        {
+          "start": 4636,
+          "end": 4639,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0481"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        },
+        {
+          "start": 5401,
+          "end": 5404,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0482"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        },
+        {
+          "start": 5573,
+          "end": 5576,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0483"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        },
+        {
+          "start": 5703,
+          "end": 5706,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0484"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        },
+        {
+          "start": 8138,
+          "end": 8141,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0485"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        },
+        {
+          "start": 8677,
+          "end": 8680,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0486"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        },
+        {
+          "start": 8931,
+          "end": 8934,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0487"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Series/GenericCycleLog.lean",
+      "before_sha256": "77CD12D27997174490A4A61E431A673E1988F927BF9588725D5E5D30842EE255",
+      "after_sha256": "251221C418BF9CBDE19CABC6A4F781000CB688DB35A5B0D69C437C67E20CC8E0",
+      "warning_ids": [
+        "W0498"
+      ],
+      "edits": [
+        {
+          "start": 3727,
+          "end": 3736,
+          "old": ", one_div",
+          "new": "",
+          "warning_ids": [
+            "W0498"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Series/GradedFiniteBigrades.lean",
+      "before_sha256": "5677CB6B042B8C08727C6DE4B2EDA7E42980FE5A43368D40357366D8BE885AAB",
+      "after_sha256": "EFE8A5D9CEF9284AB1F885B9BFEF0ABF793611BBC53E846F924D32958696D274",
+      "warning_ids": [
+        "W0395"
+      ],
+      "edits": [
+        {
+          "start": 2531,
+          "end": 2531,
+          "old": "",
+          "new": "omit [Fintype α] in\n",
+          "warning_ids": [
+            "W0395"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Series/GradedFiniteProducts.lean",
+      "before_sha256": "3A47EA2FDF66505ACE6718638CB35E5B2F09CAAE8AFE2185F7F9E870AFDBB4D6",
+      "after_sha256": "CF36F462C8629273D1DAC48DC105C13B69E135E7BB76410E4E53F0E12B3222D2",
+      "warning_ids": [
+        "W0358"
+      ],
+      "edits": [
+        {
+          "start": 4237,
+          "end": 4237,
+          "old": "",
+          "new": "omit [Fintype α] in\n",
+          "warning_ids": [
+            "W0358"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Series/LagrangeFuss.lean",
+      "before_sha256": "F05E5C97C6F4CBC2AD018C956D29EAA6F909552C45EC51AA8EA15DB373890F15",
+      "after_sha256": "1BCC3F92F5DD7D2E2B6C8B6A69FBB67476877766D3253B6627D3890C36FAD7D8",
+      "warning_ids": [
+        "W0467",
+        "W0468"
+      ],
+      "edits": [
+        {
+          "start": 5854,
+          "end": 5863,
+          "old": " <;> ring",
+          "new": "",
+          "warning_ids": [
+            "W0467",
+            "W0468"
+          ],
+          "reason": "remove reported no-op tactic suffix only"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Series/LogAlgebra.lean",
+      "before_sha256": "DC50C5D48929374A626073958E5FAA780275217109E00EF8187C19DEAA5FB44D",
+      "after_sha256": "B554085C32C4488A8B545993633A5CC239633D097DB031FE7F2BC9C116BACBC0",
+      "warning_ids": [
+        "W0474"
+      ],
+      "edits": [
+        {
+          "start": 1409,
+          "end": 1411,
+          "old": "ha",
+          "new": "_ha",
+          "warning_ids": [
+            "W0474"
+          ],
+          "reason": "underscore unused binder; keep the parameter and positional callers"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Series/LogAlgebraGeneral.lean",
+      "before_sha256": "AABED28C4C1497335FB3975B595164E458B2D045965768D0407C838E761AB279",
+      "after_sha256": "A3C7354B43BDE733093323639F14AD92933AB1D6A0E9A27EC319EF4EAF1AB05D",
+      "warning_ids": [
+        "W0469",
+        "W0470",
+        "W0471",
+        "W0472",
+        "W0473"
+      ],
+      "edits": [
+        {
+          "start": 3814,
+          "end": 3814,
+          "old": "",
+          "new": "omit [Algebra ℚ R] in\n",
+          "warning_ids": [
+            "W0469"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 5217,
+          "end": 5217,
+          "old": "",
+          "new": "omit [Algebra ℚ R] in\n",
+          "warning_ids": [
+            "W0470"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 8956,
+          "end": 8986,
+          "old": "Nat.succ_eq_add_one, add_nsmul",
+          "new": "",
+          "warning_ids": [
+            "W0471",
+            "W0472"
+          ],
+          "reason": "remove compiler-reported unused simp element; remove compiler-reported unused simp element"
+        },
+        {
+          "start": 8988,
+          "end": 8991,
+          "old": "<;>",
+          "new": ";",
+          "warning_ids": [
+            "W0473"
+          ],
+          "reason": "compiler-confirmed single-goal tactic sequence"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Series/MatrixTraceLog.lean",
+      "before_sha256": "608F1ABFD0C9B9EA95CFB3F6C29C66F271459EF52AB06DAA62B13FF776FCAE09",
+      "after_sha256": "C39127AB97D1E7A905A0114C2EA719931666064AC515877979B2378700F79184",
+      "warning_ids": [
+        "W0499",
+        "W0500"
+      ],
+      "edits": [
+        {
+          "start": 829,
+          "end": 829,
+          "old": "",
+          "new": "omit [Algebra ℚ R] in\n",
+          "warning_ids": [
+            "W0499"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 1396,
+          "end": 1396,
+          "old": "",
+          "new": "omit [Algebra ℚ R] in\n",
+          "warning_ids": [
+            "W0500"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Series/Theta.lean",
+      "before_sha256": "FC5006E7491A68898552D0E7CE82911367F0041D07089EFB0135272BA2FDB733",
+      "after_sha256": "78C2C0DB465A7343DA8F67B25FDCFED4F1176AA7EBD359627D5C098CAB96EA09",
+      "warning_ids": [
+        "W0009",
+        "W0010",
+        "W0011"
+      ],
+      "edits": [
+        {
+          "start": 4482,
+          "end": 4502,
+          "old": "Nat.add_sub_cancel, ",
+          "new": "",
+          "warning_ids": [
+            "W0009"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        },
+        {
+          "start": 4526,
+          "end": 4540,
+          "old": "Nat.cast_add, ",
+          "new": "",
+          "warning_ids": [
+            "W0010"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        },
+        {
+          "start": 4555,
+          "end": 4569,
+          "old": "Nat.cast_one, ",
+          "new": "",
+          "warning_ids": [
+            "W0011"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Series/TreeSpineIntervals.lean",
+      "before_sha256": "3B60F0FC0E6741129A11FAFA798A673514A7378A324F31CAD5CFCE959A9CA7F7",
+      "after_sha256": "6DC546742A1E2D27D3E913675B3E7DCDA6D1B4625A49FDA186AB5DE84A4B8557",
+      "warning_ids": [
+        "W0174"
+      ],
+      "edits": [
+        {
+          "start": 763,
+          "end": 763,
+          "old": "",
+          "new": "omit [NeZero L] in\n",
+          "warning_ids": [
+            "W0174"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Tails/FreeOrbit.lean",
+      "before_sha256": "0BD1DF82880DCFC64BB0CE04F23DA8EDA5F43DE7B7C92C19615FBAF417773C5F",
+      "after_sha256": "AADE7C53CAF872738713AC46FA943148F29522C549F4F9A4F590E41DB8C66FB9",
+      "warning_ids": [
+        "W0081"
+      ],
+      "edits": [
+        {
+          "start": 1218,
+          "end": 1237,
+          "old": ", Subgroup.card_bot",
+          "new": "",
+          "warning_ids": [
+            "W0081"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Tails/InitialMajorant.lean",
+      "before_sha256": "3E7160BFFBFC8D46B3315A802B85B39C931B481FFE6A756ACA3888B0C1A52B59",
+      "after_sha256": "6DEF3C8355C069AFC65EA4586EF18E8A904D746BE9433061436860EA3EBA12C0",
+      "warning_ids": [
+        "W0279",
+        "W0280",
+        "W0281",
+        "W0282",
+        "W0283",
+        "W0284",
+        "W0285",
+        "W0286",
+        "W0287",
+        "W0288"
+      ],
+      "edits": [
+        {
+          "start": 855,
+          "end": 864,
+          "old": " <;> ring",
+          "new": "",
+          "warning_ids": [
+            "W0279",
+            "W0280"
+          ],
+          "reason": "remove reported no-op tactic suffix only"
+        },
+        {
+          "start": 3220,
+          "end": 3270,
+          "old": " <;> first | exact hrho | exact hbase | positivity",
+          "new": "",
+          "warning_ids": [
+            "W0281",
+            "W0282"
+          ],
+          "reason": "remove no-op first suffix after gcongr"
+        },
+        {
+          "start": 6421,
+          "end": 6458,
+          "old": " <;> first | exact hpow3 | positivity",
+          "new": "",
+          "warning_ids": [
+            "W0283",
+            "W0286"
+          ],
+          "reason": "remove no-op first suffix after gcongr"
+        },
+        {
+          "start": 6525,
+          "end": 6562,
+          "old": " <;> first | exact hpowD | positivity",
+          "new": "",
+          "warning_ids": [
+            "W0284",
+            "W0287"
+          ],
+          "reason": "remove no-op first suffix after gcongr"
+        },
+        {
+          "start": 6623,
+          "end": 6661,
+          "old": " <;> first | exact hsmall | positivity",
+          "new": "",
+          "warning_ids": [
+            "W0285",
+            "W0288"
+          ],
+          "reason": "remove no-op first suffix after gcongr"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Tails/LabeledDescriptionBound.lean",
+      "before_sha256": "5DCBEF33BC169F607DA5F2F60EF5FCF4B831E1BB2CEF47221AA2D3496310B900",
+      "after_sha256": "10A6F1EF3DAF7B5891F7BE712DC35C7BE7904F0D9D78885C2F631EA63CFC7925",
+      "warning_ids": [
+        "W0085",
+        "W0086"
+      ],
+      "edits": [
+        {
+          "start": 2236,
+          "end": 2254,
+          "old": "Fintype.card_fun, ",
+          "new": "",
+          "warning_ids": [
+            "W0085"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        },
+        {
+          "start": 2286,
+          "end": 2301,
+          "old": "mul_left_comm, ",
+          "new": "",
+          "warning_ids": [
+            "W0086"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Tails/MatchingChainTupleCount.lean",
+      "before_sha256": "2C14DC0FE459590259FF5EB0CE967E5060EA26F113FB84054BB98939FD45CE06",
+      "after_sha256": "AFF63B9AA55723E25A394F110117B5033A437C0C04996C4C1DCA3EA913D73F55",
+      "warning_ids": [
+        "W0273",
+        "W0274",
+        "W0275",
+        "W0276",
+        "W0277"
+      ],
+      "edits": [
+        {
+          "start": 1149,
+          "end": 1149,
+          "old": "",
+          "new": "omit [Fintype S] in\n",
+          "warning_ids": [
+            "W0273"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 1380,
+          "end": 1398,
+          "old": "Fin.sum_univ_one, ",
+          "new": "",
+          "warning_ids": [
+            "W0274"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        },
+        {
+          "start": 1413,
+          "end": 1413,
+          "old": "",
+          "new": "omit [Fintype S] in\n",
+          "warning_ids": [
+            "W0275"
+          ],
+          "reason": "declaration-local omit outside docs and attributes"
+        },
+        {
+          "start": 5413,
+          "end": 5431,
+          "old": "eq_self_iff_true, ",
+          "new": "",
+          "warning_ids": [
+            "W0276"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        },
+        {
+          "start": 5915,
+          "end": 5933,
+          "old": ", Fintype.card_fun",
+          "new": "",
+          "warning_ids": [
+            "W0277"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Tails/MatchingCountMajorant.lean",
+      "before_sha256": "0B06A52E26D15CD4F46FEAFB6AC508C6B6085DB6A559D1293CA28F4B6687F2DF",
+      "after_sha256": "AAB93DC483D6C07CB38B7ABDC7234690E9F1381927892EE0F10EF172E9EFA061",
+      "warning_ids": [
+        "W0278"
+      ],
+      "edits": [
+        {
+          "start": 2760,
+          "end": 2762,
+          "old": "hn",
+          "new": "",
+          "warning_ids": [
+            "W0278"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Tails/MatchingPolynomial.lean",
+      "before_sha256": "2BFBD231328AA7EEEED3C81076A49CFD0610B2444BE539E0032366CDB8732F95",
+      "after_sha256": "1408227FEB8E1114D32085B46A79AA4630D03B8C72656FCE66A2A3A1F764951B",
+      "warning_ids": [
+        "W0269",
+        "W0270",
+        "W0271"
+      ],
+      "edits": [
+        {
+          "start": 7259,
+          "end": 7273,
+          "old": ", Nat.cast_mul",
+          "new": "",
+          "warning_ids": [
+            "W0269"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        },
+        {
+          "start": 8941,
+          "end": 8950,
+          "old": "mul_assoc",
+          "new": "",
+          "warning_ids": [
+            "W0270"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        },
+        {
+          "start": 9984,
+          "end": 10054,
+          "old": "      simpa [repeatedMatchingWeights, ih, Nat.succ_mul, Nat.add_comm]\n",
+          "new": "      simp [repeatedMatchingWeights, ih, Nat.succ_mul, Nat.add_comm]\n",
+          "warning_ids": [
+            "W0271"
+          ],
+          "reason": "use compiler-suggested simp form"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Tails/PairingCount.lean",
+      "before_sha256": "E83161F9B1BF43ED73F62F8A88FDCE02632CBCCB25B2C97589BB0B43ABEACD31",
+      "after_sha256": "6ED8FF9038454AC212D89C33D5DAE3513703BCB43333089871D2A419180BF468",
+      "warning_ids": [
+        "W0090"
+      ],
+      "edits": [
+        {
+          "start": 1759,
+          "end": 1763,
+          "old": "hx, ",
+          "new": "",
+          "warning_ids": [
+            "W0090"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Tails/ReferenceTransitivity.lean",
+      "before_sha256": "2BF28109B25DD0D7FBBA2839D26DB3835B573F0DC1DA5942C8FE0CB49C4C1260",
+      "after_sha256": "1B6D6C0E905E16BBF822019F55AEA3060B3EC67889D4A5B342BA239779108AE1",
+      "warning_ids": [
+        "W0272"
+      ],
+      "edits": [
+        {
+          "start": 3238,
+          "end": 3242,
+          "old": "hx, ",
+          "new": "",
+          "warning_ids": [
+            "W0272"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Tails/RelabelAction.lean",
+      "before_sha256": "9E908C8160587407441ABAA6359204FA2AD26B8B8A99C54B7B0CD10E1ACC3996",
+      "after_sha256": "8F556D420F909458E5646D6D98B04A5A233116A808304CA12567DCF88C85B510",
+      "warning_ids": [
+        "W0082",
+        "W0083",
+        "W0084"
+      ],
+      "edits": [
+        {
+          "start": 5030,
+          "end": 5033,
+          "old": "h, ",
+          "new": "",
+          "warning_ids": [
+            "W0082"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        },
+        {
+          "start": 6445,
+          "end": 6448,
+          "old": "h, ",
+          "new": "",
+          "warning_ids": [
+            "W0083"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        },
+        {
+          "start": 13008,
+          "end": 13064,
+          "old": "      simpa only [relabelPresentation, conjugate_apply,\n",
+          "new": "      simp only [relabelPresentation, conjugate_apply,\n",
+          "warning_ids": [
+            "W0084"
+          ],
+          "reason": "use compiler-suggested simp form"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    },
+    {
+      "source": "GinibreProducts/Tails/VertexCycles.lean",
+      "before_sha256": "14F02EDC37F976DFF67A01A2E66085F202720AD74CAA08601EA3D8C83D1B3F8F",
+      "after_sha256": "2BD3D572F455E32D7F74EA57CC844B672E905B941566A2D712258D49C5C12939",
+      "warning_ids": [
+        "W0088",
+        "W0089"
+      ],
+      "edits": [
+        {
+          "start": 4743,
+          "end": 4782,
+          "old": "        · simpa [hp, collapseInserted]\n",
+          "new": "        · simp [hp, collapseInserted]\n",
+          "warning_ids": [
+            "W0088"
+          ],
+          "reason": "use compiler-suggested simp form"
+        },
+        {
+          "start": 17523,
+          "end": 17542,
+          "old": ", Fintype.card_perm",
+          "new": "",
+          "warning_ids": [
+            "W0089"
+          ],
+          "reason": "remove compiler-reported unused simp element"
+        }
+      ],
+      "compiler_status": "not checked; root owns serial compile"
+    }
+  ],
+  "leftovers": [],
+  "warning_ids_addressed": [
+    "W0001",
+    "W0002",
+    "W0003",
+    "W0004",
+    "W0005",
+    "W0006",
+    "W0007",
+    "W0008",
+    "W0009",
+    "W0010",
+    "W0011",
+    "W0012",
+    "W0013",
+    "W0014",
+    "W0015",
+    "W0016",
+    "W0017",
+    "W0018",
+    "W0019",
+    "W0021",
+    "W0022",
+    "W0023",
+    "W0024",
+    "W0025",
+    "W0026",
+    "W0027",
+    "W0028",
+    "W0029",
+    "W0030",
+    "W0031",
+    "W0032",
+    "W0033",
+    "W0034",
+    "W0035",
+    "W0036",
+    "W0037",
+    "W0038",
+    "W0039",
+    "W0040",
+    "W0041",
+    "W0042",
+    "W0043",
+    "W0044",
+    "W0045",
+    "W0046",
+    "W0047",
+    "W0048",
+    "W0049",
+    "W0050",
+    "W0081",
+    "W0082",
+    "W0083",
+    "W0084",
+    "W0085",
+    "W0086",
+    "W0088",
+    "W0089",
+    "W0090",
+    "W0091",
+    "W0092",
+    "W0093",
+    "W0094",
+    "W0095",
+    "W0096",
+    "W0097",
+    "W0098",
+    "W0099",
+    "W0100",
+    "W0101",
+    "W0102",
+    "W0103",
+    "W0104",
+    "W0105",
+    "W0106",
+    "W0107",
+    "W0108",
+    "W0109",
+    "W0110",
+    "W0111",
+    "W0112",
+    "W0113",
+    "W0114",
+    "W0115",
+    "W0116",
+    "W0117",
+    "W0118",
+    "W0119",
+    "W0120",
+    "W0121",
+    "W0122",
+    "W0123",
+    "W0124",
+    "W0128",
+    "W0129",
+    "W0130",
+    "W0131",
+    "W0132",
+    "W0133",
+    "W0134",
+    "W0135",
+    "W0136",
+    "W0137",
+    "W0138",
+    "W0139",
+    "W0140",
+    "W0141",
+    "W0142",
+    "W0143",
+    "W0144",
+    "W0145",
+    "W0146",
+    "W0147",
+    "W0148",
+    "W0149",
+    "W0150",
+    "W0151",
+    "W0152",
+    "W0153",
+    "W0154",
+    "W0155",
+    "W0156",
+    "W0157",
+    "W0158",
+    "W0159",
+    "W0160",
+    "W0161",
+    "W0162",
+    "W0163",
+    "W0164",
+    "W0165",
+    "W0166",
+    "W0167",
+    "W0168",
+    "W0169",
+    "W0170",
+    "W0174",
+    "W0175",
+    "W0176",
+    "W0177",
+    "W0178",
+    "W0179",
+    "W0180",
+    "W0181",
+    "W0182",
+    "W0183",
+    "W0184",
+    "W0185",
+    "W0186",
+    "W0187",
+    "W0188",
+    "W0189",
+    "W0190",
+    "W0191",
+    "W0192",
+    "W0193",
+    "W0194",
+    "W0195",
+    "W0196",
+    "W0197",
+    "W0198",
+    "W0199",
+    "W0200",
+    "W0201",
+    "W0202",
+    "W0203",
+    "W0204",
+    "W0205",
+    "W0206",
+    "W0207",
+    "W0208",
+    "W0209",
+    "W0210",
+    "W0211",
+    "W0212",
+    "W0213",
+    "W0214",
+    "W0215",
+    "W0216",
+    "W0217",
+    "W0218",
+    "W0219",
+    "W0220",
+    "W0221",
+    "W0222",
+    "W0223",
+    "W0224",
+    "W0225",
+    "W0226",
+    "W0227",
+    "W0228",
+    "W0229",
+    "W0230",
+    "W0231",
+    "W0232",
+    "W0233",
+    "W0234",
+    "W0235",
+    "W0236",
+    "W0237",
+    "W0238",
+    "W0239",
+    "W0240",
+    "W0241",
+    "W0242",
+    "W0243",
+    "W0244",
+    "W0245",
+    "W0246",
+    "W0247",
+    "W0248",
+    "W0249",
+    "W0250",
+    "W0251",
+    "W0252",
+    "W0253",
+    "W0254",
+    "W0255",
+    "W0256",
+    "W0257",
+    "W0258",
+    "W0259",
+    "W0260",
+    "W0261",
+    "W0262",
+    "W0263",
+    "W0264",
+    "W0265",
+    "W0266",
+    "W0267",
+    "W0268",
+    "W0269",
+    "W0270",
+    "W0271",
+    "W0272",
+    "W0273",
+    "W0274",
+    "W0275",
+    "W0276",
+    "W0277",
+    "W0278",
+    "W0279",
+    "W0280",
+    "W0281",
+    "W0282",
+    "W0283",
+    "W0284",
+    "W0285",
+    "W0286",
+    "W0287",
+    "W0288",
+    "W0308",
+    "W0309",
+    "W0310",
+    "W0358",
+    "W0395",
+    "W0396",
+    "W0397",
+    "W0398",
+    "W0399",
+    "W0400",
+    "W0401",
+    "W0402",
+    "W0403",
+    "W0404",
+    "W0405",
+    "W0406",
+    "W0407",
+    "W0408",
+    "W0409",
+    "W0410",
+    "W0466",
+    "W0467",
+    "W0468",
+    "W0469",
+    "W0470",
+    "W0471",
+    "W0472",
+    "W0473",
+    "W0474",
+    "W0475",
+    "W0476",
+    "W0477",
+    "W0478",
+    "W0479",
+    "W0480",
+    "W0481",
+    "W0482",
+    "W0483",
+    "W0484",
+    "W0485",
+    "W0486",
+    "W0487",
+    "W0488",
+    "W0489",
+    "W0490",
+    "W0491",
+    "W0492",
+    "W0493",
+    "W0494",
+    "W0495",
+    "W0496",
+    "W0497",
+    "W0498",
+    "W0499",
+    "W0500",
+    "W0501",
+    "W0522",
+    "W0523",
+    "W0524",
+    "W0525"
+  ],
+  "invariants": [
+    "No mathematical premise removed",
+    "No final target declaration edited",
+    "No linter disabled",
+    "Omit changes confined to individual declarations",
+    "All unused binder parameters retained, only names underscored; positional caller shapes unchanged"
+  ]
+}

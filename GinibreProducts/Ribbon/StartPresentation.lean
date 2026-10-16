@@ -22,7 +22,7 @@ theorem sideStart_permCongr_boundaryNext :
     O.sideStartEquiv.permCongr O.boundaryNext = O.boundaryStep := by
   ext f
   simp only [Equiv.permCongr_apply, boundaryNext, Equiv.trans_apply,
-    Equiv.symm_apply_apply, Equiv.apply_symm_apply]
+    Equiv.apply_symm_apply]
 
 /-- The prescribed role is the second coordinate and the first coordinate
 is the original side start; the literal boundary step is retained. -/

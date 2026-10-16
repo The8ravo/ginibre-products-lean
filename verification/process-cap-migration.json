@@ -1,0 +1,1552 @@
+{
+  "kind": "process-cap-only",
+  "oldLimit": 8,
+  "newLimit": 12,
+  "leanThreadsPerProcessUnchanged": 2,
+  "memoryGuardUnchanged": "(6 + warming) * GIB",
+  "warmingSecondsUnchanged": 10,
+  "matureAdmissionGiBUnchanged": 6,
+  "matureHeadroomGiBUnchanged": 4,
+  "incomingWorkerGiBUnchanged": 2,
+  "additionalWarmingWorkerGiBUnchanged": 1,
+  "checkingRulesAndCompilerArgumentsUnchanged": true,
+  "originalCheckpointSha256": "84100C5C726CD836FD0851D88AAA3EAC3727F3ECE4A1186456ED833EFE9CE3B1",
+  "beforeSnapshotSha256": "603B1B1BD63D816BF247FBCBB550C7FA96D0CF092856A63540F36C3EB616D6B4",
+  "oldBuildInputsSha256": "61C97CB61E2045909721BF5F18E88A41CE85C35FD3B681E19605149B89032235",
+  "newBuildInputsSha256": "5D5AA8F8285291529ABEFA050BEBD11A8BD2D57CE0F5C81D0DC35EDA80F584BF",
+  "oldToolHashes": {
+    "CheckProject.ps1": "45B7FA1FDF6F2B39374BFD0F78FABE393D19FF5D210E674E4E03E24F0F30D47D",
+    "CheckLean.ps1": "AFD58A520CA638E6ABC9A54463DFC4487ADD7BA8D9F9C0145484EA275B4655C9",
+    "lean-toolchain": "8E3538E0AB5F81A3EE04927D8838C8C674E0E112838B4B3CE87EC218143276AF",
+    "lakefile.toml": "A650573080E22010114E9008A7409AC1F5BE7FE68965AD24792972D4B944535C",
+    "lake-manifest.json": "45D396890AB2CFCD3ABD654E69BB669D3C8E0770D34363AD86C59C2BAC39BE88",
+    "verification/VerifyAxiomAudit.ps1": "ED223E6346B6DE6C40B208C40351E65697EBD0AFE82D8383818D6A5823690ADE",
+    "verification/CheckMainClosure.ps1": "DDB97DE14C4271885A029F649022331800198D4B89BFACEE0E892648F5863C64",
+    "verification/BuildLean.py": "D6E20B58F20F73CC9A7A380A66D1D521A047F155B0E96773679AAF1FD12B7CC7"
+  },
+  "newToolHashes": {
+    "CheckProject.ps1": "6E4398C97E12CEAB4EA7C0F40B2BF5B525F3520C4D71B631CC07685AF16A0A90",
+    "CheckLean.ps1": "D3290FF9DD3B3D3181B59331EF404291F51E3A60311045F62ABBDE2BC97EEA11",
+    "lean-toolchain": "8E3538E0AB5F81A3EE04927D8838C8C674E0E112838B4B3CE87EC218143276AF",
+    "lakefile.toml": "A650573080E22010114E9008A7409AC1F5BE7FE68965AD24792972D4B944535C",
+    "lake-manifest.json": "45D396890AB2CFCD3ABD654E69BB669D3C8E0770D34363AD86C59C2BAC39BE88",
+    "verification/VerifyAxiomAudit.ps1": "ED223E6346B6DE6C40B208C40351E65697EBD0AFE82D8383818D6A5823690ADE",
+    "verification/CheckMainClosure.ps1": "DDB97DE14C4271885A029F649022331800198D4B89BFACEE0E892648F5863C64",
+    "verification/BuildLean.py": "64EF629096B21FBA396DD080D0665E954D13D53758DEAE8355052956FAE3790F"
+  },
+  "powerShellPath": "C:\\Users\\Guangyi Zou\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe",
+  "powerShellSha256": "362A356CE7F0940EC74F73A8FC2C990A2CC24A38A11C90BBD8ECA947110AD139",
+  "originalAcceptedRecords": 531,
+  "retainedRecords": 420,
+  "retainedModules": [
+    "GinibreProducts.Ribbon.Flags",
+    "GinibreProducts.Ribbon.FaceOrientation",
+    "GinibreProducts.Ribbon.FlagOrbits",
+    "GinibreProducts.Ribbon.DegreeBounds",
+    "GinibreProducts.Ribbon.Multigraph",
+    "GinibreProducts.Ribbon.FlagMultigraph",
+    "GinibreProducts.Ribbon.Core",
+    "GinibreProducts.Ribbon.IncidenceEquiv",
+    "GinibreProducts.Ribbon.PruningTransport",
+    "GinibreProducts.Ribbon.FlagLeafPruning",
+    "GinibreProducts.Ribbon.FlagLeafFaces",
+    "GinibreProducts.Ribbon.FlagDegreeOne",
+    "GinibreProducts.Ribbon.FlagLeafConstructors",
+    "GinibreProducts.Ribbon.FlagLeafPredicates",
+    "GinibreProducts.Ribbon.FlagLeafGraph",
+    "GinibreProducts.Ribbon.RibbonPruning",
+    "GinibreProducts.Ribbon.PruningHistory",
+    "GinibreProducts.Ribbon.OrientedCorners",
+    "GinibreProducts.Ribbon.FlagCorners",
+    "GinibreProducts.Ribbon.SignedPairingQuotients",
+    "GinibreProducts.Ribbon.CornerAssignment",
+    "GinibreProducts.Ribbon.PruningCorners",
+    "GinibreProducts.Model.Definitions",
+    "GinibreProducts.Probability.TraceExpansion",
+    "GinibreProducts.Probability.GaussianPolynomial",
+    "GinibreProducts.Probability.WickMatching",
+    "GinibreProducts.Probability.RealWick",
+    "GinibreProducts.Probability.TraceWick",
+    "GinibreProducts.Probability.TraceIncidence",
+    "GinibreProducts.Ribbon.TraceBoundary",
+    "GinibreProducts.Probability.MatchingIndicators",
+    "GinibreProducts.Pairings.IndicatorCard",
+    "GinibreProducts.Pairings.QuotientAssignments",
+    "GinibreProducts.Probability.WickQuotient",
+    "GinibreProducts.Cumulants.Finite",
+    "GinibreProducts.Cumulants.MatchingGluing",
+    "GinibreProducts.Cumulants.FaceConnectivity",
+    "GinibreProducts.Cumulants.MatchingWeights",
+    "GinibreProducts.Cumulants.PairingComponents",
+    "GinibreProducts.Cumulants.FaceMap",
+    "GinibreProducts.Ribbon.TraceGluing",
+    "GinibreProducts.Ribbon.WordLevel",
+    "GinibreProducts.Ribbon.TraceLevels",
+    "GinibreProducts.Ribbon.TraceFaceOrbit",
+    "GinibreProducts.Probability.TraceSlotLayers",
+    "GinibreProducts.Ribbon.TracePeakMark",
+    "GinibreProducts.Tails.MatchingInsertion",
+    "GinibreProducts.Tails.AlternatingCycles",
+    "GinibreProducts.Probability.LayerMatchings",
+    "GinibreProducts.Probability.LayerCorners",
+    "GinibreProducts.Ribbon.TracePeakOccurrenceCore",
+    "GinibreProducts.Ribbon.TracePeakCorners",
+    "GinibreProducts.Ribbon.TracePruning",
+    "GinibreProducts.Ribbon.TraceVertexEquiv",
+    "GinibreProducts.Ribbon.TraceGraph",
+    "GinibreProducts.Ribbon.TraceCorePruning",
+    "GinibreProducts.Ribbon.Suppression",
+    "GinibreProducts.Ribbon.FlagSuppression",
+    "GinibreProducts.Ribbon.FlagSuppressionGraph",
+    "GinibreProducts.Ribbon.FlagSuppressionReduction",
+    "GinibreProducts.Ribbon.SuppressionTransport",
+    "GinibreProducts.Ribbon.FirstReturn",
+    "GinibreProducts.Ribbon.FirstArrival",
+    "GinibreProducts.Ribbon.FlagIso",
+    "GinibreProducts.Ribbon.SuppressionFirstReturn",
+    "GinibreProducts.Ribbon.BoundaryGap",
+    "GinibreProducts.Ribbon.ArrivalSegment",
+    "GinibreProducts.Ribbon.SuppressionHighCarrier",
+    "GinibreProducts.Ribbon.FlagConnectivity",
+    "GinibreProducts.Tails.MapCount",
+    "GinibreProducts.Tails.MapCountFinalArithmetic",
+    "GinibreProducts.Tails.FreeOrbit",
+    "GinibreProducts.Ribbon.VertexPresentation",
+    "GinibreProducts.Tails.RelabelAction",
+    "GinibreProducts.Tails.LabeledDescriptionBound",
+    "GinibreProducts.Tails.SignedMapEnumeration",
+    "GinibreProducts.Ribbon.ActualMapClass",
+    "GinibreProducts.Tails.ActualMapProjection",
+    "GinibreProducts.Ribbon.VertexParity",
+    "GinibreProducts.Ribbon.VertexPresentationEquiv",
+    "GinibreProducts.Ribbon.FlagIsoDegree",
+    "GinibreProducts.Tails.ActualMapSurjection",
+    "GinibreProducts.Ribbon.TraceReducedCore",
+    "GinibreProducts.Cumulants.MatchingDecorations",
+    "GinibreProducts.Cumulants.TraceCumulants",
+    "GinibreProducts.Cumulants.TraceFullTransport",
+    "GinibreProducts.Ribbon.TraceConnected",
+    "GinibreProducts.Cumulants.ConnectedQuotient",
+    "GinibreProducts.Ribbon.TraceWeight",
+    "GinibreProducts.Tails.VertexCycles",
+    "GinibreProducts.Pairings.Basic",
+    "GinibreProducts.Tails.PairingCount",
+    "GinibreProducts.Tails.ConcreteMapBound",
+    "GinibreProducts.Tails.ActualMapBound",
+    "GinibreProducts.Tails.PresentationEdgeRange",
+    "GinibreProducts.Tails.ModerateEdgeRange",
+    "GinibreProducts.Ribbon.Euler",
+    "GinibreProducts.Tails.ActualMapEdgeRange",
+    "GinibreProducts.Ribbon.TracePositiveClassFibre",
+    "GinibreProducts.Ribbon.MarkedFlagIsoUniqueness",
+    "GinibreProducts.Ribbon.TraceClassFibrePresentation",
+    "GinibreProducts.Estimates.GraphIntegral",
+    "GinibreProducts.Estimates.FaceLattice",
+    "GinibreProducts.Estimates.Convolution",
+    "GinibreProducts.Limits.GraphConvolution",
+    "GinibreProducts.Estimates.SingularRegularStability",
+    "GinibreProducts.Estimates.SingularConvolution",
+    "GinibreProducts.Estimates.KernelReordering",
+    "GinibreProducts.Limits.FaceConvolution",
+    "GinibreProducts.Estimates.QuarterBinomial",
+    "GinibreProducts.Estimates.SingularBinomial",
+    "GinibreProducts.Estimates.QuarterSmall",
+    "GinibreProducts.Estimates.FaceArithmetic",
+    "GinibreProducts.Estimates.SingularFaceBound",
+    "GinibreProducts.Limits.GraphFaceBound",
+    "GinibreProducts.Tails.FaceProductCollapse",
+    "GinibreProducts.Limits.GraphGrowthCollapse",
+    "GinibreProducts.Model.Scales",
+    "GinibreProducts.Model.ScaleAsymptotics",
+    "GinibreProducts.Model.ScaleComparison",
+    "GinibreProducts.Estimates.DefectScaling",
+    "GinibreProducts.Main.UniformAssembly",
+    "GinibreProducts.Limits.RegularEdgeVanishing",
+    "GinibreProducts.Limits.FixedGraphSectorBound",
+    "GinibreProducts.Decorations.VertexCorners",
+    "GinibreProducts.Ribbon.CornerFactors",
+    "GinibreProducts.Series.FussCatalan",
+    "GinibreProducts.Series.FussCoefficients",
+    "GinibreProducts.Series.CriticalMass",
+    "GinibreProducts.Series.Theta",
+    "GinibreProducts.Series.ChainMatrix",
+    "GinibreProducts.Series.BivariateChain",
+    "GinibreProducts.Series.ChainCriticalMass",
+    "GinibreProducts.Decorations.EndChainMass",
+    "GinibreProducts.Decorations.GraphWeights",
+    "GinibreProducts.Estimates.Stirling",
+    "GinibreProducts.Estimates.FussBinomial",
+    "GinibreProducts.Estimates.SideWeightTail",
+    "GinibreProducts.Estimates.FussBounds",
+    "GinibreProducts.Decorations.SideFiniteFactors",
+    "GinibreProducts.Decorations.CriticalTreeBounds",
+    "GinibreProducts.Decorations.RawEndBounds",
+    "GinibreProducts.Ribbon.ValleyFree",
+    "GinibreProducts.Ribbon.ValleyFreeEnumeration",
+    "GinibreProducts.Ribbon.DirectEnumeration",
+    "GinibreProducts.Decorations.DirectCodeMass",
+    "GinibreProducts.Decorations.DirectCornerCounts",
+    "GinibreProducts.Decorations.DirectChainBounds",
+    "GinibreProducts.Decorations.MixedEdgeWeights",
+    "GinibreProducts.Decorations.PairEndpoints",
+    "GinibreProducts.Decorations.RetainedCornerBounds",
+    "GinibreProducts.Decorations.GraphCounts",
+    "GinibreProducts.Decorations.ColorBounds",
+    "GinibreProducts.Decorations.MixedColorEnvelope",
+    "GinibreProducts.Decorations.VertexDegrees",
+    "GinibreProducts.Decorations.MixedGraphWeights",
+    "GinibreProducts.Decorations.DirectSideFactors",
+    "GinibreProducts.Decorations.TerminalColorIndex",
+    "GinibreProducts.Decorations.LiteralEdgeCoefficient",
+    "GinibreProducts.Limits.WeightedErrors",
+    "GinibreProducts.Decorations.CubicMass",
+    "GinibreProducts.Estimates.BCoefficientAsymptotic",
+    "GinibreProducts.Main.TrivalentScaling",
+    "GinibreProducts.Limits.SingularProductAsymptotic",
+    "GinibreProducts.Decorations.BivariateCoefficientConvolution",
+    "GinibreProducts.Decorations.LiteralSingularCoefficient",
+    "GinibreProducts.Decorations.GraphCoefficientEnvelope",
+    "GinibreProducts.Decorations.GraphFaceCoefficientEnvelope",
+    "GinibreProducts.Limits.LiteralFixedGraphBound",
+    "GinibreProducts.Limits.ModerateGraphSector",
+    "GinibreProducts.Tails.ModerateArithmetic",
+    "GinibreProducts.Tails.ModerateTail",
+    "GinibreProducts.Tails.ActualModerateSum",
+    "GinibreProducts.Limits.ActualModerateGraphSum",
+    "GinibreProducts.Ribbon.MarkedSideIncidence",
+    "GinibreProducts.Ribbon.FaceOrientationChoices",
+    "GinibreProducts.Ribbon.MarkedFaceOrientation",
+    "GinibreProducts.Limits.ActualMapSideIncidence",
+    "GinibreProducts.Exceptional.TreeAsymptotic",
+    "GinibreProducts.Exceptional.TreeScale",
+    "GinibreProducts.Exceptional.TreeUniform",
+    "GinibreProducts.Ribbon.SignedLeaf",
+    "GinibreProducts.Ribbon.FlagIsoIncidence",
+    "GinibreProducts.Ribbon.FlagLeafConsequences",
+    "GinibreProducts.Ribbon.TreeGraph",
+    "GinibreProducts.Ribbon.TreeNormalForm",
+    "GinibreProducts.Ribbon.TreeRibbon",
+    "GinibreProducts.Ribbon.SignedTree",
+    "GinibreProducts.Ribbon.SignedRelabel",
+    "GinibreProducts.Ribbon.CyclicLeafCoordinates",
+    "GinibreProducts.Ribbon.CyclicBoundary",
+    "GinibreProducts.Series.TreeContour",
+    "GinibreProducts.Series.TreeSpineIntervals",
+    "GinibreProducts.Series.ContourDecomposition",
+    "GinibreProducts.Series.ContourGluing",
+    "GinibreProducts.Series.ContourLeaf",
+    "GinibreProducts.Ribbon.CyclicLeafContours",
+    "GinibreProducts.Ribbon.SignedTreeNoncrossing",
+    "GinibreProducts.Probability.TraceLetterLookup",
+    "GinibreProducts.Ribbon.TraceContourLetters",
+    "GinibreProducts.Ribbon.TraceContourMatching",
+    "GinibreProducts.Ribbon.TraceOneFaceConnected",
+    "GinibreProducts.Ribbon.TraceTreeFibre",
+    "GinibreProducts.Ribbon.WickTreeFaceBound",
+    "GinibreProducts.Series.SpineGapSizes",
+    "GinibreProducts.Series.ContourRootDecomposition",
+    "GinibreProducts.Series.ContourCutGlue",
+    "GinibreProducts.Series.ContourGlueCut",
+    "GinibreProducts.Series.DecoratedTrees",
+    "GinibreProducts.Series.TreeAllocations",
+    "GinibreProducts.Series.ContourForests",
+    "GinibreProducts.Series.ContourCounting",
+    "GinibreProducts.Ribbon.TraceTreeCounting",
+    "GinibreProducts.Ribbon.TraceWeightConnected",
+    "GinibreProducts.Main.CumulantTransfer",
+    "GinibreProducts.Main.TraceTransfer",
+    "GinibreProducts.Cumulants.Relabeling",
+    "GinibreProducts.Cumulants.TraceRelabeling",
+    "GinibreProducts.Main.FullTraceTransfer",
+    "GinibreProducts.Model.WindowAsymptotics",
+    "GinibreProducts.Model.WindowSupremum",
+    "GinibreProducts.Main.TargetEquivalence",
+    "GinibreProducts.Model.MatchedWindow",
+    "GinibreProducts.Main.DefectTruncation",
+    "GinibreProducts.Main.ProfileComparison",
+    "GinibreProducts.Main.ActualTreeComparison",
+    "GinibreProducts.Series.CycleLog",
+    "GinibreProducts.Exceptional.CycleCoefficients",
+    "GinibreProducts.Exceptional.CycleClosedAsymptotic",
+    "GinibreProducts.Exceptional.CycleBinomial",
+    "GinibreProducts.Estimates.BinomialCDF",
+    "GinibreProducts.Exceptional.CycleBinomialCDF",
+    "GinibreProducts.Estimates.BinomialPairing",
+    "GinibreProducts.Estimates.BinomialHalfAssembly",
+    "GinibreProducts.Estimates.BinomialTail",
+    "GinibreProducts.Estimates.BinomialWindow",
+    "GinibreProducts.Estimates.BinomialCenterMass",
+    "GinibreProducts.Estimates.BinomialRadius",
+    "GinibreProducts.Estimates.BinomialUniform",
+    "GinibreProducts.Exceptional.CycleUniform",
+    "GinibreProducts.Ribbon.TraceEulerSupport",
+    "GinibreProducts.Main.ActualCycleComparison",
+    "GinibreProducts.Limits.LiteralFullGraphSector",
+    "GinibreProducts.Limits.PsiCoefficient",
+    "GinibreProducts.Limits.PositiveKernelConvolution",
+    "GinibreProducts.Limits.TruncatedPositiveConvolution",
+    "GinibreProducts.Estimates.ChainCoefficientBounds",
+    "GinibreProducts.Estimates.BivariateConvolutionTail",
+    "GinibreProducts.Limits.SingularEdgeConvolution",
+    "GinibreProducts.Limits.LiteralSingularEdge",
+    "GinibreProducts.Limits.RestrictedGraphConvolution",
+    "GinibreProducts.Estimates.FixedSingularFace",
+    "GinibreProducts.Estimates.SideSumDefinition",
+    "GinibreProducts.Estimates.GraphLatticeBoundary",
+    "GinibreProducts.Limits.LiteralSingularGraph",
+    "GinibreProducts.Decorations.SignPushforward",
+    "GinibreProducts.Decorations.ThreeCycleEquiv",
+    "GinibreProducts.Decorations.VertexFactorization",
+    "GinibreProducts.Decorations.TrivalentMass",
+    "GinibreProducts.Limits.LiteralErrorModulus",
+    "GinibreProducts.Estimates.BoundaryRescaling",
+    "GinibreProducts.Estimates.FaceGrid",
+    "GinibreProducts.Estimates.GraphIntegralTopology",
+    "GinibreProducts.Estimates.GraphCutoff",
+    "GinibreProducts.Estimates.WeightedEquicontinuity",
+    "GinibreProducts.Estimates.UniformQuadrature",
+    "GinibreProducts.Estimates.NaturalGrid",
+    "GinibreProducts.Estimates.NaturalMeshBounds",
+    "GinibreProducts.Estimates.NaturalMesh",
+    "GinibreProducts.Estimates.CutoffLatticeBridge",
+    "GinibreProducts.Estimates.GraphKernelBounds",
+    "GinibreProducts.Estimates.GraphCutoffBounds",
+    "GinibreProducts.Estimates.SideSumScaling",
+    "GinibreProducts.Estimates.UniformScalar",
+    "GinibreProducts.Estimates.GraphCutoffQuadrature",
+    "GinibreProducts.Estimates.GraphCutoffIntegral",
+    "GinibreProducts.Estimates.SimplexChart",
+    "GinibreProducts.Estimates.SimplexMajorant",
+    "GinibreProducts.Estimates.BoxMajorant",
+    "GinibreProducts.Estimates.SimplexEnvelope",
+    "GinibreProducts.Estimates.SimplexScaling",
+    "GinibreProducts.Estimates.PiCurry",
+    "GinibreProducts.Estimates.FaceEnvelope",
+    "GinibreProducts.Estimates.GraphIntegrability",
+    "GinibreProducts.Estimates.PositivePowerBounds",
+    "GinibreProducts.Estimates.SimplexBoundaryScaling",
+    "GinibreProducts.Estimates.FaceEnvelopeBoundary",
+    "GinibreProducts.Limits.FiniteModeExpansion",
+    "GinibreProducts.Limits.ReducedGraphDegrees",
+    "GinibreProducts.Probability.LayerCornerKernel",
+    "GinibreProducts.Probability.LayerEndpointBridge",
+    "GinibreProducts.Tails.MatchingPolynomial",
+    "GinibreProducts.Tails.MatchingRow",
+    "GinibreProducts.Tails.ReferenceTransitivity",
+    "GinibreProducts.Tails.ReleasedMatchingChain",
+    "GinibreProducts.Tails.MatchingChainTupleCount",
+    "GinibreProducts.Tails.FactorialTail",
+    "GinibreProducts.Tails.MatchingCountMajorant",
+    "GinibreProducts.Probability.LayerCountBridge",
+    "GinibreProducts.Tails.InitialMajorant",
+    "GinibreProducts.Tails.UniformFactorialTail",
+    "GinibreProducts.Tails.ActualUniformTail",
+    "GinibreProducts.Tails.ConnectedUniformTail",
+    "GinibreProducts.Main.DefectTails",
+    "GinibreProducts.Ribbon.SuppressionSideIntervals",
+    "GinibreProducts.Ribbon.CycleBlockPartition",
+    "GinibreProducts.Ribbon.OpenChainLowerOrder",
+    "GinibreProducts.Ribbon.FaceCircuits",
+    "GinibreProducts.Ribbon.BoundaryExpansion",
+    "GinibreProducts.Ribbon.EdgeSubdivision",
+    "GinibreProducts.Ribbon.FlagSuppressionSquare",
+    "GinibreProducts.Ribbon.CornerStripEmbedding",
+    "GinibreProducts.Ribbon.EdgeSubdivisionVertices",
+    "GinibreProducts.Ribbon.EdgeSubdivisionOrder",
+    "GinibreProducts.Ribbon.EdgeSubdivisionSector",
+    "GinibreProducts.Ribbon.OrientedPresentation",
+    "GinibreProducts.Ribbon.StartPresentation",
+    "GinibreProducts.Series.PartialContour",
+    "GinibreProducts.Ribbon.BoundaryExpansionLetters",
+    "GinibreProducts.Series.PartialContourGluing",
+    "GinibreProducts.Series.ContourMarks",
+    "GinibreProducts.Series.PartialContourMarks",
+    "GinibreProducts.Series.PartialContourCounting",
+    "GinibreProducts.Ribbon.BoundaryCornerSeries",
+    "GinibreProducts.Ribbon.PruningFlagCarrier",
+    "GinibreProducts.Ribbon.FlagLeafBoundary",
+    "GinibreProducts.Ribbon.FlagLeafFirstReturn",
+    "GinibreProducts.Ribbon.PruningFirstReturn",
+    "GinibreProducts.Ribbon.CoreForest",
+    "GinibreProducts.Ribbon.PruningCornerComponents",
+    "GinibreProducts.Ribbon.PruningCornerArrival",
+    "GinibreProducts.Ribbon.PruningSideFibres",
+    "GinibreProducts.Ribbon.PruningCornerInterval",
+    "GinibreProducts.Ribbon.PruningBoundaryCoordinates",
+    "GinibreProducts.Ribbon.PruningBoundaryExpansion",
+    "GinibreProducts.Ribbon.SignedRawColoring",
+    "GinibreProducts.Ribbon.RibbonColoredContours",
+    "GinibreProducts.Ribbon.SuppressionOmittedSquares",
+    "GinibreProducts.Ribbon.FlagSuppressionNaturality",
+    "GinibreProducts.Ribbon.SuppressionNaturality",
+    "GinibreProducts.Ribbon.BoundaryEnumeration",
+    "GinibreProducts.Ribbon.BoundaryPhaseWord",
+    "GinibreProducts.Ribbon.TraceWordReconstruction",
+    "GinibreProducts.Ribbon.BoundaryExpansionDeletion",
+    "GinibreProducts.Ribbon.LinearLeafCoordinates",
+    "GinibreProducts.Ribbon.BoundaryExpansionBlocks",
+    "GinibreProducts.Ribbon.LeafPruningNaturality",
+    "GinibreProducts.Ribbon.BoundaryExpansionPruning",
+    "GinibreProducts.Ribbon.PartialSignedContours",
+    "GinibreProducts.Ribbon.LeafHistoryConnectivity",
+    "GinibreProducts.Ribbon.LeafHistoryDefect",
+    "GinibreProducts.Ribbon.EdgeSubdivisionRecovery",
+    "GinibreProducts.Ribbon.SuppressionSideOwner",
+    "GinibreProducts.Ribbon.SuppressionSideNaturality",
+    "GinibreProducts.Ribbon.TraceBoundaryPhases",
+    "GinibreProducts.Ribbon.AttachedTreeFlagMap",
+    "GinibreProducts.Ribbon.PruningHistoryInvariants",
+    "GinibreProducts.Ribbon.AttachedTreeBoundary",
+    "GinibreProducts.Ribbon.BoundarySubinterval",
+    "GinibreProducts.Ribbon.PruningCornerNoncrossing",
+    "GinibreProducts.Ribbon.PruningPartialContour",
+    "GinibreProducts.Ribbon.TraceCornerPartial",
+    "GinibreProducts.Ribbon.TraceCornerPhases",
+    "GinibreProducts.Ribbon.SignedStartNormalization",
+    "GinibreProducts.Ribbon.TraceExpansionLetters",
+    "GinibreProducts.Ribbon.PruningContourPairing",
+    "GinibreProducts.Ribbon.TracePruningWordChart",
+    "GinibreProducts.Ribbon.TraceForestExpansion",
+    "GinibreProducts.Ribbon.TraceBoundaryPeakPhase",
+    "GinibreProducts.Ribbon.PruningCornerPositions",
+    "GinibreProducts.Ribbon.TraceCornerMarks",
+    "GinibreProducts.Series.GradedFiniteProducts",
+    "GinibreProducts.Ribbon.TracePeakShift",
+    "GinibreProducts.Ribbon.LeafCoreHistory",
+    "GinibreProducts.Ribbon.LeafCoreUniqueness",
+    "GinibreProducts.Ribbon.PruningGapNaturality",
+    "GinibreProducts.Ribbon.TraceForestNaturality",
+    "GinibreProducts.Ribbon.TraceWordChartTransport",
+    "GinibreProducts.Ribbon.BoundaryExpansionReturn",
+    "GinibreProducts.Ribbon.BoundaryExpansionIntervals",
+    "GinibreProducts.Ribbon.BoundaryPruningBlocks",
+    "GinibreProducts.Ribbon.BoundaryPruningAssignedSide",
+    "GinibreProducts.Ribbon.LiteralTraceWordChart",
+    "GinibreProducts.Ribbon.BoundaryExpansionChartUniqueness",
+    "GinibreProducts.Ribbon.TraceReductionComparison",
+    "GinibreProducts.Ribbon.TraceReducedMarks",
+    "GinibreProducts.Ribbon.TraceReductionAcceptance",
+    "GinibreProducts.Ribbon.PruningCornerNaturality",
+    "GinibreProducts.Ribbon.SuppressionCornerCoordinates",
+    "GinibreProducts.Series.GradedFiniteBigrades",
+    "GinibreProducts.Series.CycleVanishing",
+    "GinibreProducts.Series.MatrixGeometric",
+    "GinibreProducts.Ribbon.PositiveTraceFiniteReindex",
+    "GinibreProducts.Ribbon.CycleWalk",
+    "GinibreProducts.Ribbon.CycleFlagModel",
+    "GinibreProducts.Ribbon.CycleCuts",
+    "GinibreProducts.Ribbon.CycleColorBlocks",
+    "GinibreProducts.Ribbon.CycleBlockLowerOrder",
+    "GinibreProducts.Ribbon.CycleNormalForm",
+    "GinibreProducts.Ribbon.CycleReduction",
+    "GinibreProducts.Ribbon.CycleFaceOrientation",
+    "GinibreProducts.Ribbon.CycleOrientationCoordinates",
+    "GinibreProducts.Ribbon.CycleClosure",
+    "GinibreProducts.Ribbon.TraceFaceReflection",
+    "GinibreProducts.Ribbon.PruningCrossFaces",
+    "GinibreProducts.Ribbon.CyclePruning",
+    "GinibreProducts.Ribbon.TraceCycleReflection",
+    "GinibreProducts.Series.CycleCutCounting",
+    "GinibreProducts.Series.CycleCutFibreSums",
+    "GinibreProducts.Series.CycleDiagonalDet",
+    "GinibreProducts.Series.LagrangeFuss",
+    "GinibreProducts.Series.LogAlgebraGeneral",
+    "GinibreProducts.Series.LogAlgebra",
+    "GinibreProducts.Exceptional.CycleGeneratingFunction",
+    "GinibreProducts.Series.CycleOneFaceBridge",
+    "GinibreProducts.Series.FussNegativePower",
+    "GinibreProducts.Series.CyclicDerivative",
+    "GinibreProducts.Series.DetDerivative",
+    "GinibreProducts.Series.GenericCycleLog",
+    "GinibreProducts.Ribbon.CycleBlockContourData"
+  ],
+  "excludedRecords": 111,
+  "excluded": [
+    {
+      "module": "GinibreProducts.Decorations.LeadingGraphMass",
+      "reasons": [
+        "source-changed",
+        "warningful"
+      ],
+      "excludedDependencies": []
+    },
+    {
+      "module": "GinibreProducts.Limits.LiteralTrivalentGraph",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Decorations.LeadingGraphMass"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Estimates.GraphBoundaryRescaling",
+      "reasons": [
+        "source-changed",
+        "warningful"
+      ],
+      "excludedDependencies": []
+    },
+    {
+      "module": "GinibreProducts.Limits.GraphSideSumBound",
+      "reasons": [
+        "source-changed",
+        "warningful",
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Estimates.GraphBoundaryRescaling"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Estimates.CutoffComparison",
+      "reasons": [
+        "source-changed",
+        "warningful"
+      ],
+      "excludedDependencies": []
+    },
+    {
+      "module": "GinibreProducts.Estimates.CutoffSideSumLimit",
+      "reasons": [
+        "source-changed",
+        "warningful"
+      ],
+      "excludedDependencies": []
+    },
+    {
+      "module": "GinibreProducts.Estimates.GraphIntegralBoundary",
+      "reasons": [
+        "source-changed",
+        "warningful"
+      ],
+      "excludedDependencies": []
+    },
+    {
+      "module": "GinibreProducts.Estimates.MovingRiemannLimit",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Estimates.CutoffComparison",
+        "GinibreProducts.Estimates.CutoffSideSumLimit",
+        "GinibreProducts.Estimates.GraphBoundaryRescaling",
+        "GinibreProducts.Estimates.GraphIntegralBoundary"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Limits.LiteralTrivalentGraphLimit",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Limits.LiteralTrivalentGraph",
+        "GinibreProducts.Limits.GraphSideSumBound",
+        "GinibreProducts.Estimates.MovingRiemannLimit"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Limits.LiteralFixedGraphLimit",
+      "reasons": [
+        "source-changed",
+        "warningful",
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Limits.LiteralTrivalentGraphLimit"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Estimates.GraphIntegralContinuity",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Estimates.GraphIntegralBoundary"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Limits.LiteralFixedGraphComparison",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Limits.LiteralFixedGraphLimit",
+        "GinibreProducts.Estimates.GraphIntegralContinuity"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Limits.GraphCriticalReweighting",
+      "reasons": [
+        "source-changed",
+        "warningful"
+      ],
+      "excludedDependencies": []
+    },
+    {
+      "module": "GinibreProducts.Limits.LiteralFullSeries",
+      "reasons": [
+        "source-changed",
+        "warningful",
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Limits.GraphCriticalReweighting"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Limits.ActualFixedGraphSector",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Limits.LiteralFullSeries"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Limits.ActualFixedGraphComparison",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Limits.LiteralFixedGraphComparison",
+        "GinibreProducts.Limits.ActualFixedGraphSector"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Limits.ActualFixedDefect",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Limits.ActualFixedGraphComparison"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Main.ExactCountReduction",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Limits.ActualFixedDefect"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Limits.ActualClassCountSum",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Main.ExactCountReduction"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.OpenChainBlocks",
+      "reasons": [
+        "source-changed",
+        "warningful"
+      ],
+      "excludedDependencies": []
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceSuppressionWords",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.OpenChainBlocks"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceClassSideCharts",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.TraceSuppressionWords"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.EdgeSubdivisionColors",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.OpenChainBlocks"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.EdgeSubdivisionRigidity",
+      "reasons": [
+        "source-changed",
+        "warningful"
+      ],
+      "excludedDependencies": []
+    },
+    {
+      "module": "GinibreProducts.Ribbon.SuppressionIntervalChart",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.EdgeSubdivisionRigidity"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.EdgeSubdivisionLevels",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.EdgeSubdivisionColors",
+        "GinibreProducts.Ribbon.SuppressionIntervalChart"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.EdgeSubdivisionEndpointColors",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.EdgeSubdivisionLevels"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.SuppressionSubdivisionExtraction",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.SuppressionIntervalChart"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TracePositiveWordPlan",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.TraceClassSideCharts",
+        "GinibreProducts.Ribbon.EdgeSubdivisionEndpointColors",
+        "GinibreProducts.Ribbon.SuppressionSubdivisionExtraction"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.BoundaryTraceDecoder",
+      "reasons": [
+        "source-changed",
+        "warningful"
+      ],
+      "excludedDependencies": []
+    },
+    {
+      "module": "GinibreProducts.Ribbon.OwnedBoundaryMarks",
+      "reasons": [
+        "source-changed",
+        "warningful",
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.BoundaryTraceDecoder"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.OwnedBoundaryDecoding",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.OwnedBoundaryMarks"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.SuppressedForestDecoder",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.OwnedBoundaryDecoding"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTracePacket",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.SuppressedForestDecoder",
+        "GinibreProducts.Ribbon.EdgeSubdivisionLevels"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TracePositiveSubdivision",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.TracePositiveWordPlan",
+        "GinibreProducts.Ribbon.PositiveTracePacket"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.RibbonContourNaturality",
+      "reasons": [
+        "source-changed",
+        "warningful"
+      ],
+      "excludedDependencies": []
+    },
+    {
+      "module": "GinibreProducts.Ribbon.OwnedCornerSeries",
+      "reasons": [
+        "source-changed",
+        "warningful"
+      ],
+      "excludedDependencies": []
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceCornerRows",
+      "reasons": [
+        "source-changed",
+        "warningful",
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.OwnedCornerSeries"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceExpansionFaces",
+      "reasons": [
+        "source-changed",
+        "warningful"
+      ],
+      "excludedDependencies": []
+    },
+    {
+      "module": "GinibreProducts.Ribbon.BoundaryDecoderUniqueness",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.BoundaryTraceDecoder"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceOwnedExpansionMarks",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.TraceExpansionFaces",
+        "GinibreProducts.Ribbon.OwnedBoundaryDecoding",
+        "GinibreProducts.Ribbon.BoundaryDecoderUniqueness"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TracePositivePacketEncoding",
+      "reasons": [
+        "source-changed",
+        "warningful",
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.TracePositiveSubdivision",
+        "GinibreProducts.Ribbon.RibbonContourNaturality",
+        "GinibreProducts.Ribbon.TraceCornerRows",
+        "GinibreProducts.Ribbon.PositiveTracePacket",
+        "GinibreProducts.Ribbon.TraceOwnedExpansionMarks"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceForestRecovery",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.TraceOwnedExpansionMarks",
+        "GinibreProducts.Ribbon.BoundaryDecoderUniqueness"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceCornerRowChart",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.TraceCornerRows",
+        "GinibreProducts.Ribbon.TraceForestRecovery",
+        "GinibreProducts.Ribbon.RibbonContourNaturality"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTraceMatching",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.PositiveTracePacket"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TracePositivePacketDecoding",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.TracePositivePacketEncoding",
+        "GinibreProducts.Ribbon.TraceCornerRowChart",
+        "GinibreProducts.Ribbon.BoundaryDecoderUniqueness",
+        "GinibreProducts.Ribbon.PositiveTraceMatching"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.SuppressedForestHistory",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.SuppressedForestDecoder",
+        "GinibreProducts.Ribbon.SuppressionIntervalChart"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTracePacketExtensionality",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.PositiveTraceMatching",
+        "GinibreProducts.Ribbon.SuppressedForestHistory",
+        "GinibreProducts.Ribbon.RibbonContourNaturality"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTracePacketAcceptance",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.PositiveTraceMatching",
+        "GinibreProducts.Ribbon.SuppressedForestHistory"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTracePlanRecovery",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.PositiveTracePacketAcceptance",
+        "GinibreProducts.Ribbon.TracePositiveSubdivision"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TracePositivePacketEquiv",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.TracePositivePacketDecoding",
+        "GinibreProducts.Ribbon.PositiveTracePacketExtensionality",
+        "GinibreProducts.Ribbon.PositiveTracePacketAcceptance",
+        "GinibreProducts.Ribbon.PositiveTracePlanRecovery"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTracePacketIndices",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.PositiveTracePacket",
+        "GinibreProducts.Limits.LiteralFullSeries"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.RibbonContourRowEquiv",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.OwnedCornerSeries"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.SuppressedForestGrading",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.SuppressedForestDecoder",
+        "GinibreProducts.Ribbon.RibbonContourRowEquiv"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTracePacketGraded",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.PositiveTracePacketIndices",
+        "GinibreProducts.Ribbon.SuppressedForestGrading"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.EdgeSubdivisionLengthInverse",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.SuppressionIntervalChart"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.OpenChainCornerIntervals",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.OpenChainBlocks"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.OpenChainCanonicalCorners",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.OpenChainCornerIntervals"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.OpenChainCornerLists",
+      "reasons": [
+        "source-changed",
+        "warningful",
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.OpenChainCanonicalCorners"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTracePlanCornerCoordinates",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.PositiveTracePacket",
+        "GinibreProducts.Ribbon.EdgeSubdivisionEndpointColors",
+        "GinibreProducts.Ribbon.EdgeSubdivisionLengthInverse",
+        "GinibreProducts.Ribbon.OpenChainCornerLists",
+        "GinibreProducts.Ribbon.OwnedCornerSeries"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTracePlanCorners",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.PositiveTracePlanCornerCoordinates"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Decorations.LiteralOpenChainCoding",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.OpenChainCornerLists"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Decorations.LiteralMiddleChainSeries",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Decorations.LiteralOpenChainCoding"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Decorations.LiteralOpenChainCounting",
+      "reasons": [
+        "source-changed",
+        "warningful",
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.OpenChainCornerLists",
+        "GinibreProducts.Limits.LiteralFullSeries",
+        "GinibreProducts.Decorations.LiteralOpenChainCoding",
+        "GinibreProducts.Decorations.LiteralMiddleChainSeries"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTracePlanRows",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.PositiveTracePacketGraded",
+        "GinibreProducts.Ribbon.PositiveTracePlanCorners",
+        "GinibreProducts.Decorations.LiteralOpenChainCounting"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTracePlanCoding",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.EdgeSubdivisionEndpointColors",
+        "GinibreProducts.Decorations.LiteralOpenChainCoding"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTracePlanDefaults",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.PositiveTracePlanCoding"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTraceEndpointCorners",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Decorations.LiteralOpenChainCoding"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTraceCodedCorners",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.PositiveTraceEndpointCorners",
+        "GinibreProducts.Ribbon.PositiveTracePlanCoding"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTraceCodedEdgeForests",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.PositiveTraceCodedCorners",
+        "GinibreProducts.Decorations.LiteralOpenChainCounting"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTraceCodedPacketForests",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.PositiveTracePlanRows",
+        "GinibreProducts.Ribbon.PositiveTracePlanDefaults",
+        "GinibreProducts.Ribbon.PositiveTraceCodedEdgeForests"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PositiveTracePacketCounting",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.PositiveTraceCodedPacketForests"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Main.ActualPositiveCounts",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Limits.ActualClassCountSum",
+        "GinibreProducts.Ribbon.TracePositivePacketEquiv",
+        "GinibreProducts.Ribbon.PositiveTracePacketCounting"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleBlockWords",
+      "reasons": [
+        "source-changed",
+        "warningful"
+      ],
+      "excludedDependencies": []
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleRibbonColors",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.CycleBlockWords"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceCycleBlocks",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.CycleRibbonColors"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleColoredContours",
+      "reasons": [
+        "source-changed",
+        "warningful"
+      ],
+      "excludedDependencies": []
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceCycleNormalization",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.TraceCycleBlocks",
+        "GinibreProducts.Ribbon.CycleColoredContours"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceZeroCore",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.TraceCycleNormalization"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceCycleFiniteCuts",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.TraceZeroCore"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Series.CycleMixedCoefficient",
+      "reasons": [
+        "source-changed",
+        "warningful"
+      ],
+      "excludedDependencies": []
+    },
+    {
+      "module": "GinibreProducts.Series.MatrixTraceLog",
+      "reasons": [
+        "source-changed",
+        "warningful"
+      ],
+      "excludedDependencies": []
+    },
+    {
+      "module": "GinibreProducts.Series.CycleEndToEnd",
+      "reasons": [
+        "source-changed",
+        "warningful",
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Series.CycleMixedCoefficient",
+        "GinibreProducts.Series.MatrixTraceLog"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Exceptional.ActualCycleCountReduction",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.TraceCycleFiniteCuts",
+        "GinibreProducts.Series.CycleEndToEnd"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleTraceDecoding",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.CycleColoredContours",
+        "GinibreProducts.Ribbon.OwnedBoundaryDecoding",
+        "GinibreProducts.Ribbon.SuppressionIntervalChart"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleRootedPackets",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.CycleTraceDecoding",
+        "GinibreProducts.Ribbon.TraceZeroCore"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CyclePacketRecovery",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.CycleRootedPackets"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CyclePacketComparison",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.CyclePacketRecovery"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CyclePacketLevels",
+      "reasons": [
+        "source-changed",
+        "warningful",
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.CyclePacketRecovery"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CyclePacketWordRigidity",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.CyclePacketComparison",
+        "GinibreProducts.Ribbon.CyclePacketLevels"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CyclePacketRoot",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.CyclePacketLevels"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CyclePacketExtensionality",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.CyclePacketWordRigidity",
+        "GinibreProducts.Ribbon.CyclePacketRoot"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceCycleRows",
+      "reasons": [
+        "source-changed",
+        "warningful",
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.TraceCornerRows",
+        "GinibreProducts.Ribbon.TraceCycleNormalization",
+        "GinibreProducts.Ribbon.TraceExpansionFaces"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceCycleForward",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.TraceCycleRows",
+        "GinibreProducts.Ribbon.TraceZeroCore",
+        "GinibreProducts.Ribbon.TraceOwnedExpansionMarks",
+        "GinibreProducts.Ribbon.CyclePacketRoot",
+        "GinibreProducts.Ribbon.BoundaryDecoderUniqueness"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleCutPacketEquiv",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.CyclePacketExtensionality",
+        "GinibreProducts.Ribbon.TraceCycleForward"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CyclePacketFaces",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.CycleRootedPackets"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CyclePacketRows",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.CyclePacketFaces",
+        "GinibreProducts.Ribbon.RibbonContourRowEquiv"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleRootedBlockWords",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.CycleBlockWords",
+        "GinibreProducts.Ribbon.CycleColoredContours"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleRootedBlockCorners",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.CycleRootedBlockWords",
+        "GinibreProducts.Ribbon.OpenChainCanonicalCorners"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.OwnedCornerReindex",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.OwnedCornerSeries"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Series.CycleWords",
+      "reasons": [
+        "source-changed",
+        "warningful"
+      ],
+      "excludedDependencies": []
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleBlockContourWeights",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Series.CycleWords",
+        "GinibreProducts.Series.CycleEndToEnd"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleBlockContourCounting",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.CycleBlockContourWeights"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleRootedBlockMarks",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.CycleBlockContourCounting",
+        "GinibreProducts.Ribbon.OwnedCornerSeries"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleOwnedBlockRows",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.CycleRootedBlockMarks"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.CycleRootedPacketCounting",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Ribbon.CyclePacketRows",
+        "GinibreProducts.Ribbon.CycleRootedBlockCorners",
+        "GinibreProducts.Ribbon.OwnedCornerReindex",
+        "GinibreProducts.Ribbon.CycleOwnedBlockRows"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Exceptional.ActualCycleCounts",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Exceptional.ActualCycleCountReduction",
+        "GinibreProducts.Ribbon.CycleCutPacketEquiv",
+        "GinibreProducts.Ribbon.CycleRootedPacketCounting"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Main.Theorem",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Main.ActualPositiveCounts",
+        "GinibreProducts.Exceptional.ActualCycleCounts"
+      ]
+    },
+    {
+      "module": "GinibreProducts",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Main.Theorem"
+      ]
+    },
+    {
+      "module": "Audit.MainCompletion",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts.Main.Theorem"
+      ]
+    },
+    {
+      "module": "Audit",
+      "reasons": [
+        "excluded-dependency"
+      ],
+      "excludedDependencies": [
+        "GinibreProducts",
+        "Audit.MainCompletion"
+      ]
+    }
+  ],
+  "strictDependencyClosedCandidates": true,
+  "finalCertificateMigrated": false,
+  "finalFreshBuildStillRequired": true,
+  "migratedUtc": "2026-10-16T03:25:16.552535+00:00"
+}

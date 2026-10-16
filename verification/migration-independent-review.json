@@ -1,0 +1,94 @@
+{
+  "kind": "independent-read-only-memory-admission-review",
+  "checkedUtc": "2026-10-16T03:08:30.310314+00:00",
+  "reviewer": "/root/trace_wick_max",
+  "outcome": "No discrepancy found in the exact policy diff, migration selection, or retained-candidate validation.",
+  "scope": {
+    "compilerInvoked": false,
+    "buildOrMigrationHelperImportedOrExecuted": false,
+    "leanSourceEdited": false,
+    "toolInputsEdited": false,
+    "checkpointsEdited": false,
+    "onlyReviewArtifactsWritten": true,
+    "freshKernelCertification": false
+  },
+  "checks": {
+    "allEightCurrentInputsMatchExactAllowedDiffs": true,
+    "onlyBuildLeanMemoryGuardChanged": true,
+    "oldGuardAnchorUnique": true,
+    "oldAndNewToolHashClaimsMatch": true,
+    "beforeSnapshotMatchesEightOriginalInputs": true,
+    "immutableOriginalCheckpointHashMatches": true,
+    "currentPowerShellBinaryHashMatches": true,
+    "oldAndNewBuildInputFingerprintsRecomputed": true,
+    "originalStrictWarningPolicyPreserved": true,
+    "originalRecordCountsValid": true,
+    "originalLocalImportDigestsAndDependencyClosureValid": true,
+    "independentlyComputedRetentionAndExclusionsMatchExactly": true,
+    "allRetainedCurrentSourceAndObjectHashesMatch": true,
+    "retainedCandidatesDependencyClosed": true,
+    "noFinalCertificateMigrated": true,
+    "finalFreshBuildStillRequired": true,
+    "benchmarkPinnedCompilerHashMatches": true,
+    "benchmarkSourceHashesMatchCurrentSources": true,
+    "allFourBenchmarkExitCodesZero": true,
+    "benchmarkOutputHashesAgreeAcrossThreadSettingsPerSource": true
+  },
+  "policy": {
+    "oldGuard": "(4 + 2 * (warming + 1)) * GIB",
+    "newGuard": "(6 + warming) * GIB",
+    "compilerProcessCap": 8,
+    "leanThreadsPerProcess": 2,
+    "warmingSeconds": 10,
+    "incomingJobAllowanceGiB": 2,
+    "matureAdmissionThresholdGiB": 6,
+    "admissionCushionGiB": 4
+  },
+  "candidates": {
+    "closureModules": 531,
+    "originalAcceptedRecords": 301,
+    "retainedRecords": 280,
+    "excludedRecords": 21,
+    "retainedSourceOrObjectFailures": [],
+    "excludedReasonCounts": {
+      "source-changed": 16,
+      "warningful": 16,
+      "excluded-dependency": 9
+    },
+    "exclusionReasonCountsOverlap": true,
+    "exactRetainedNamesAndExclusionReasonsBoundByMigrationEvidenceHash": true
+  },
+  "benchmarkAssessment": {
+    "gaussianTwoThreadsWallSeconds": 54.622,
+    "gaussianFourThreadsWallSeconds": 54.142,
+    "gaussianFourVersusTwoWallPercent": -0.8787667972611657,
+    "matchingRowTwoThreadsWallSeconds": 37.928,
+    "matchingRowFourThreadsWallSeconds": 39.056,
+    "matchingRowFourVersusTwoWallPercent": 2.9740561063066773,
+    "samplesPerSourceAndThreadSetting": 1,
+    "repeatableFourThreadAdvantageEstablished": false,
+    "retainingTwoThreadsSupported": true,
+    "wholeBuildSpeedupClaimed": false,
+    "sustainedMemorySafetyClaimed": false
+  },
+  "hashes": {
+    "migrationHelperSha256": "58B8CEB8471D78FADBBC65B7836A2B7AF1C5F4FDC17AF8772A9A9BBCDF4DFD7B",
+    "migrationEvidenceSha256": "6E09917C51A09E1A67C5ABDD4284717BF9E1FEFEA44D15A865C2C1186AAB4805",
+    "benchmarkSha256": "0D83E9F5EFF8B67EFC7E6A25A338D9F84A8321B396A87B839E1EA7CF17C3B33F",
+    "originalCheckpointSha256": "4D82B72900672003E86E4643B0393666E0E0886C99F75EB5C6CF8078AA199424",
+    "oldBuildLeanSha256": "C5A50CED6CA35F5F987E6E97465DAB963184B9E81094EF603674B69B21D6C5B9",
+    "currentBuildLeanSha256": "D6E20B58F20F73CC9A7A380A66D1D521A047F155B0E96773679AAF1FD12B7CC7",
+    "unchangedCheckLeanSha256": "AFD58A520CA638E6ABC9A54463DFC4487ADD7BA8D9F9C0145484EA275B4655C9",
+    "oldBuildInputsSha256": "636D2906F57DA61C32C6E2500D2459AFFFEC58EDEFCED05C76DBC8785C8FE12A",
+    "newBuildInputsSha256": "61C97CB61E2045909721BF5F18E88A41CE85C35FD3B681E19605149B89032235",
+    "current531SourceClosureSha256": "4FCE671D808930741C60078C18F31654290581A6C8A27F32DDD9B94DFB002625"
+  },
+  "sourceClosureFingerprintFormat": "SHA256 of UTF-8 sorted lines: module-name SPACE uppercase source SHA256 NEWLINE; trailing newline included",
+  "limitations": [
+    "Static helper review and independent digest recomputation; original compiler runs were not repeated.",
+    "Old compilers must have drained before migration; root supplied that execution precondition. The helper is not intended for rerun during an active build.",
+    "All retained objects were checked at review time. Excluded objects may now be recompiled, so their pre-migration physical state was not retrospectively remeasured.",
+    "The benchmark is one serialized root measurement per source/thread setting and does not establish a statistically repeatable speed difference.",
+    "No final certificate was migrated; mandatory fresh Desktop verification without resume remains separate."
+  ]
+}

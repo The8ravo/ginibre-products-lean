@@ -97,7 +97,7 @@ theorem inducedComponent_no_crossing {S : Finset G.Vertex} {x : G.Vertex}
   simp [retainedHalfEdgesAt, hf]
 
 theorem inducedComponent_eq_of_mem {S : Finset G.Vertex} {x y : G.Vertex}
-    (hx : x ∈ S) (hy : y ∈ G.inducedComponent S x) :
+    (_hx : x ∈ S) (hy : y ∈ G.inducedComponent S x) :
     G.inducedComponent S y = G.inducedComponent S x := by
   have hxy := (G.mem_inducedComponent_iff S x y).mp hy
   apply Finset.ext
@@ -125,7 +125,7 @@ theorem inter {S T : Finset G.Vertex} (red : G.LowDegreeReduction S T)
           lt_of_le_of_lt (G.retainedDegree_mono Finset.inter_subset_left v) hlow
         have heq : G.deleteVertex (S ∩ U) v = G.deleteVertex S v ∩ U := by
           ext w
-          simp [deleteVertex, and_assoc]
+          simp [deleteVertex]
         exact .delete v hmem hlow' (heq.symm ▸ ih)
       · have heq : G.deleteVertex S v ∩ U = S ∩ U := by
           ext w

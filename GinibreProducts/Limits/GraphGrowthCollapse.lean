@@ -30,7 +30,7 @@ theorem faceGrowthTarget_le_of_numerator (l n : ℕ) {P : ℝ} (hP : 0 < P)
   have hRatio : 1 + (n : ℝ) / (c + 1) ≤ P / (c + 1) := by
     apply (le_div_iff₀ hc1).mpr
     have hEq : (1 + (n : ℝ) / (c + 1)) * (c + 1) = (n : ℝ) + c + 1 := by
-      field_simp [hc1.ne'] <;> ring
+      field_simp [hc1.ne'] ; ring
     rw [hEq]
     exact hNumerator
   have hPower : (Real.exp 1 * (1 + (n : ℝ) / (c + 1))) ^ c ≤
@@ -83,6 +83,8 @@ theorem prod_faceGrowthTarget_le {Face : Type*} [Fintype Face]
 variable {Face Edge : Type*} [Fintype Face] [DecidableEq Face]
   [Fintype Edge] [DecidableEq Edge]
 
+omit [DecidableEq Face] in
+
 /-- Actual singular-side counts have total quarter-count `(E-|J|)/2`. -/
 theorem sum_singularFaceSide_quarters (d : Face → ℕ)
     (S : SideIncidence (Edge := Edge) d) (J : Finset Edge) :
@@ -129,6 +131,7 @@ theorem mixedGraphSideSum_le_totalGrowth (d : Face → ℕ)
 /-- One constant depending only on the number of labeled faces. -/
 def graphConvolutionConstant (Face : Type*) [Fintype Face] : ℝ :=
   (1024 : ℝ) ^ 2 * (2 * Real.exp 1) * Real.exp (Fintype.card Face : ℝ)
+omit [DecidableEq Face] in
 
 theorem graphConvolutionConstant_pos : 0 < graphConvolutionConstant Face := by
   unfold graphConvolutionConstant

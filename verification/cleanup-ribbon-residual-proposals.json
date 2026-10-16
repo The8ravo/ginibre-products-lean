@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "status": "APPLIED_FROZEN_FOR_ROOT_COMPILER",
+  "applied_utc": "2026-10-16T00:50:20.787716+00:00",
+  "authorization": "Root: 98895 terminal exit1; exact narrow BoundaryGap caller repair and FirstReturn omit authorized.",
+  "lean_checks_run": false,
+  "production_edited": false,
+  "files": [
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryGap.lean",
+      "before_sha256": "20829F1C14D1E1666BDA789E7A07DD5713B353B2491DC81D23A768E05353BDAE",
+      "after_sha256": "D726542A1272E03D4B980096BBA322EA95DBEE3F76D43E6E0A77AD48C48DA34C",
+      "before_bytes": 9229,
+      "after_bytes": 9207
+    },
+    {
+      "source": "GinibreProducts/Ribbon/FirstReturn.lean",
+      "before_sha256": "435C8A7D8D966C8E350D59819F27D33CA35F65AD5C2DD9C8477E5E13F54B579B",
+      "after_sha256": "05875395E745B9FFB8AEE0D843B0E137B493407E00B3EF0545EE010E56E15D1A",
+      "before_bytes": 9594,
+      "after_bytes": 9614
+    }
+  ],
+  "edits": [
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryGap.lean",
+      "old_line": 84,
+      "old": "gapPoint p A b a n hb hfirst hend",
+      "new": "gapPoint p A b a n hfirst hend",
+      "reason": "computational definition no longer infers unused hb"
+    },
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryGap.lean",
+      "old_line": 100,
+      "old": "gapPoint p A b a n hb hfirst hend",
+      "new": "gapPoint p A b a n hfirst hend",
+      "reason": "computational definition no longer infers unused hb"
+    },
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryGap.lean",
+      "old_line": 110,
+      "old": "gapPoint p A b a n hb hfirst hend",
+      "new": "gapPoint p A b a n hfirst hend",
+      "reason": "computational definition no longer infers unused hb"
+    },
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryGap.lean",
+      "old_line": 139,
+      "old": "gapPoint p A b a n hb hfirst hend",
+      "new": "gapPoint p A b a n hfirst hend",
+      "reason": "computational definition no longer infers unused hb"
+    },
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryGap.lean",
+      "old_line": 151,
+      "old": "gapPoint p A b a n hb hfirst hend",
+      "new": "gapPoint p A b a n hfirst hend",
+      "reason": "computational definition no longer infers unused hb"
+    },
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryGap.lean",
+      "old_line": 152,
+      "old": "gapPoint p A b a n hb hfirst hend",
+      "new": "gapPoint p A b a n hfirst hend",
+      "reason": "computational definition no longer infers unused hb"
+    },
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryGap.lean",
+      "old_line": 159,
+      "old": "gapPoint p A b a n hb hfirst hend",
+      "new": "gapPoint p A b a n hfirst hend",
+      "reason": "computational definition no longer infers unused hb"
+    },
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryGap.lean",
+      "old_line": 160,
+      "old": "gapPoint p A b a n hb hfirst hend",
+      "new": "gapPoint p A b a n hfirst hend",
+      "reason": "computational definition no longer infers unused hb"
+    },
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryGap.lean",
+      "old_line": 156,
+      "old": "deletedGapPoint p A b a n hb hfirst hend",
+      "new": "deletedGapPoint p A b a n hfirst hend",
+      "reason": "computational definition no longer infers unused hb"
+    },
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryGap.lean",
+      "old_line": 165,
+      "old": "deletedGapPoint p A b a n hb hfirst hend",
+      "new": "deletedGapPoint p A b a n hfirst hend",
+      "reason": "computational definition no longer infers unused hb"
+    },
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryGap.lean",
+      "old_line": 179,
+      "old": "deletedGapPoint p A b a n hb hfirst hend",
+      "new": "deletedGapPoint p A b a n hfirst hend",
+      "reason": "computational definition no longer infers unused hb"
+    },
+    {
+      "source": "GinibreProducts/Ribbon/BoundaryGap.lean",
+      "old_line": 83,
+      "insert_before": "@[simp] theorem gapPoint_val",
+      "insert": "omit hb in",
+      "reason": "gapPoint_val no longer uses hb after def parameter pruning"
+    },
+    {
+      "source": "GinibreProducts/Ribbon/FirstReturn.lean",
+      "old_line": 159,
+      "insert_before": "theorem IsFirst.reverse",
+      "insert": "omit [Finite α] in",
+      "reason": "actual downstream unusedSectionVars warning after inverse_iterate_after omission"
+    }
+  ],
+  "patch": "verification/cleanup-ribbon-residual.patch",
+  "patch_sha256": "D5EE073E00159DD2EDBB3BBC15DD758CC2228C2085ECFE3DCF24D18027E9DB2A",
+  "review": {
+    "gapPoint_positional_calls_updated": 8,
+    "deletedGapPoint_positional_calls_updated": 3,
+    "no_cross_file_gapPoint_callers": true,
+    "gapEquiv_and_deletedGapEquiv_still_use_hb_in_genuine_bijectivity_proofs": true,
+    "no_dummy_references_added": true,
+    "new_assumptions_or_lint_suppressions": false
+  },
+  "root_compiler_required": true
+}

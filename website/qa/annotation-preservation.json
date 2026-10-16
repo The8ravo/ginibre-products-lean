@@ -1,0 +1,206 @@
+{
+  "status": "passed",
+  "originalSha256": "d097105515674bbd44b86a4f3cdcd91ae1d4ad34c38b381eab38711b54a1d0a2",
+  "annotatedSha256": "3a6bc9ad48cac8f26ef4a6dcaaafda923cd4b0637443257a71f15fa2fa89614a",
+  "recoveredOriginalSha256": "d097105515674bbd44b86a4f3cdcd91ae1d4ad34c38b381eab38711b54a1d0a2",
+  "originalRecoveredExactly": true,
+  "byteExactRecovery": true,
+  "mathematicalContentChanged": false,
+  "statementCount": 19,
+  "annotationCount": 79,
+  "statements": [
+    {
+      "id": "main-theorem",
+      "number": "1.1",
+      "references": [
+        "GinibreProducts.mainTheorem",
+        "GinibreProducts.mainSupremum",
+        "GinibreProducts.MainTheoremStatement"
+      ]
+    },
+    {
+      "id": "exact-wick-formula",
+      "number": "2.1",
+      "references": [
+        "GinibreProducts.TraceExpansion.mixedTraceMoment_eq_sum_matchings",
+        "GinibreProducts.WickQuotient.mixedTraceMoment_eq_compatible_quotient_sum",
+        "GinibreProducts.Ribbon.jointCumulant_eq_connected_graph_defect_sum",
+        "GinibreProducts.Ribbon.traceGraph_dimensionWeight_eq_zpow"
+      ]
+    },
+    {
+      "id": "reduced-diagram-definition",
+      "number": "2.2",
+      "references": [
+        "GinibreProducts.Ribbon.ActualMapClass.MarkedMap",
+        "GinibreProducts.Ribbon.ActualMapClass.Classes",
+        "GinibreProducts.Ribbon.TracePositiveClassFibre.Fibre"
+      ]
+    },
+    {
+      "id": "reduced-graph-lemma",
+      "number": "2.3",
+      "references": [
+        "GinibreProducts.Ribbon.ReducedDegreeData.vertex_le_two_defect",
+        "GinibreProducts.Ribbon.ReducedDegreeData.edge_le_three_defect",
+        "GinibreProducts.Ribbon.ReducedDegreeData.three_defect_sub_edge_eq_sum",
+        "GinibreProducts.Ribbon.ReducedDegreeData.defect_add_one_le_edge",
+        "GinibreProducts.Ribbon.ReducedDegreeData.edge_eq_three_defect_iff"
+      ]
+    },
+    {
+      "id": "compatible-decoration-definition",
+      "number": "3.1",
+      "references": [
+        "GinibreProducts.Decorations.MixedGraphDecoration",
+        "GinibreProducts.Decorations.FaceCompatibleCornerOwnership",
+        "GinibreProducts.Limits.literalUnsplitGraphCount"
+      ]
+    },
+    {
+      "id": "exact-reconstruction",
+      "number": "3.2",
+      "references": [
+        "GinibreProducts.Ribbon.TracePositiveClassFibre.presentedMatchingEquiv",
+        "GinibreProducts.Ribbon.TracePositiveClassFibre.presentedMatchingEquivPacketAt",
+        "GinibreProducts.Ribbon.PositiveTracePacket.natCard_packetAt_eq_literalUnsplitGraphCount",
+        "GinibreProducts.Limits.literalFullGraphSector_eq_lambda_normalized_count",
+        "GinibreProducts.ActualPositiveCounts.positiveDefectCounts"
+      ]
+    },
+    {
+      "id": "chain-matrix-inverse",
+      "number": "4.1",
+      "references": [
+        "GinibreProducts.bivariateFussChain_entry",
+        "GinibreProducts.chainResolvent_det_difference",
+        "GinibreProducts.matrixFormalBlockChain_eq_mul_inverse"
+      ]
+    },
+    {
+      "id": "positive-kernel-split",
+      "number": "4.2",
+      "references": [
+        "GinibreProducts.bivariateFussChain_split",
+        "GinibreProducts.bivariateFussChain_nonnegative",
+        "GinibreProducts.chainMultiplier_critical",
+        "GinibreProducts.chainRegular_critical",
+        "GinibreProducts.chainEndpointMass_bounds",
+        "GinibreProducts.chainRegularCriticalValue_bounds",
+        "GinibreProducts.chainRegularCriticalValue_row_bound",
+        "GinibreProducts.chainRegularCriticalValue_column_bound",
+        "GinibreProducts.chainRegularCriticalValue_total_bound",
+        "GinibreProducts.bivariateFussRegular_nonnegative",
+        "GinibreProducts.bivariateFussSingular_nonnegative",
+        "GinibreProducts.bivariateWeightedMass_bivariateFussRegular",
+        "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier"
+      ]
+    },
+    {
+      "id": "uniform-fuss-estimates",
+      "number": "4.3",
+      "references": [
+        "GinibreProducts.fussCatalanBCoefficient_closed",
+        "GinibreProducts.uniform_fuss_power_estimates",
+        "GinibreProducts.rho_shifted_FussK_coefficient_bound_succWeight",
+        "GinibreProducts.normalizedBCoefficient_relative_error"
+      ]
+    },
+    {
+      "id": "chain-coefficient-bounds",
+      "number": "4.4",
+      "references": [
+        "GinibreProducts.bivariateFussRegular_uniform_coefficient_bound",
+        "GinibreProducts.Limits.literal_singular_edge_coefficient_bound",
+        "GinibreProducts.Limits.literal_singular_edge_coefficient_error",
+        "GinibreProducts.bivariateFussRegular_coefficient_bound_all",
+        "GinibreProducts.Decorations.LiteralBlockEdgeData.regularSeries_weightedCoefficient_bound"
+      ]
+    },
+    {
+      "id": "decoration-sum-bound",
+      "number": "5.1",
+      "references": [
+        "GinibreProducts.Decorations.literalFaceCoefficient_bound",
+        "GinibreProducts.Decorations.retainedGraphMass_trivalent",
+        "GinibreProducts.Decorations.localDecorationMass_trivalent",
+        "GinibreProducts.Decorations.leadingGraphMass_eq_retainedGraphMass",
+        "GinibreProducts.Decorations.leadingGraphMass_trivalent"
+      ]
+    },
+    {
+      "id": "side-convolution-bound",
+      "number": "5.2",
+      "references": [
+        "GinibreProducts.side_convolution_estimate",
+        "GinibreProducts.nat_mul_mixedFaceConvolution_le"
+      ]
+    },
+    {
+      "id": "graph-integral-definition",
+      "number": "5.3",
+      "references": [
+        "GinibreProducts.Estimates.graphIntegral",
+        "GinibreProducts.Estimates.simplexChartLinear_abs_det",
+        "GinibreProducts.Estimates.measurePreserving_simplexChartSwap"
+      ]
+    },
+    {
+      "id": "moving-fiber-riemann",
+      "number": "5.4",
+      "references": [
+        "GinibreProducts.Estimates.side_sum_limit",
+        "GinibreProducts.Estimates.continuousOn_graphIntegral",
+        "GinibreProducts.Estimates.integrable_graphIntegrand"
+      ]
+    },
+    {
+      "id": "fixed-diagram-limit",
+      "number": "5.5",
+      "references": [
+        "GinibreProducts.Limits.literalFullGraphSector_trivalent_limit",
+        "GinibreProducts.Limits.literalFullGraphSector_strict_deficit_limit"
+      ]
+    },
+    {
+      "id": "one-pattern-bound",
+      "number": "5.6",
+      "references": [
+        "GinibreProducts.Limits.literalMarkedGraphSector_le_oneGraph"
+      ]
+    },
+    {
+      "id": "all-graph-bound",
+      "number": "5.7",
+      "references": [
+        "GinibreProducts.ActualPositiveCounts.positiveDefectCounts",
+        "GinibreProducts.Limits.ActualFixedDefect.eventuallyModerateDominated_of_counts",
+        "GinibreProducts.Ribbon.connectedGraphDefectImage_high_tail_uniformly_small",
+        "GinibreProducts.Limits.ActualFixedDefect.uniformImageTails_of_counts"
+      ]
+    },
+    {
+      "id": "one-face",
+      "number": "6.1",
+      "references": [
+        "GinibreProducts.fussCatalanCoefficient_closed",
+        "GinibreProducts.Ribbon.connectedGraphDefectCount_tree_formula",
+        "GinibreProducts.oneFaceCycleTerm_uniform_on_window",
+        "GinibreProducts.ActualCycleCounts.oneFaceCycleCount",
+        "GinibreProducts.oneFaceTreeTerm_uniform_on_window",
+        "GinibreProducts.oneFaceCycleCoefficient_eq_generatingFunction",
+        "GinibreProducts.oneFaceCycleCoefficient_one"
+      ]
+    },
+    {
+      "id": "two-faces",
+      "number": "6.2",
+      "references": [
+        "GinibreProducts.twoFaceCycleTerm_uniform_on_window",
+        "GinibreProducts.ActualCycleCounts.twoFaceCycleCount",
+        "GinibreProducts.twoFaceCycleCoefficient_eq_closedForm",
+        "GinibreProducts.twoFaceCycleClosedTerm_relative_error"
+      ]
+    }
+  ]
+}

@@ -31,6 +31,11 @@
  pdfsubject={Uniform high-trace comparison with the real Wishart ensemble}
 }
 
+
+% BEGIN LEAN REFERENCE MACRO (annotation only)
+\providecommand{\leanref}[1]{%
+  \par\noindent{\footnotesize\textsf{Lean: }\nolinkurl{#1}}\par}
+% END LEAN REFERENCE MACRO
 \begin{document}
 \maketitle
 
@@ -80,6 +85,12 @@ Let \(K=K_N=o(N)\). For every fixed \(s\geq1\) and \(0<\varepsilon<M<\infty\),
 \longrightarrow0.
 \end{equation}
 \end{theorem}
+% BEGIN LEAN REFERENCES main-theorem
+\leanref{GinibreProducts.mainTheorem}
+\leanref{GinibreProducts.mainSupremum}
+\leanref{GinibreProducts.MainTheoremStatement}
+% END LEAN REFERENCES
+
 
 The theorem compares all fixed mixed moments of high traces. Its uniformity in both the powers and the number of factors is the main point. We prove it by finding the same limiting cumulants for every sequence \(K=o(N)\), including \(K=1\), and then using the finite moment--cumulant relation.
 
@@ -148,6 +159,13 @@ One has
  \label{connected-cumulant-expansion}
 \end{align}
 \end{proposition}
+% BEGIN LEAN REFERENCES exact-wick-formula
+\leanref{GinibreProducts.TraceExpansion.mixedTraceMoment_eq_sum_matchings}
+\leanref{GinibreProducts.WickQuotient.mixedTraceMoment_eq_compatible_quotient_sum}
+\leanref{GinibreProducts.Ribbon.jointCumulant_eq_connected_graph_defect_sum}
+\leanref{GinibreProducts.Ribbon.traceGraph_dimensionWeight_eq_zpow}
+% END LEAN REFERENCES
+
 
 \begin{proof}
 A pairing contributes \(N^{-Kp}\), one covariance factor for each of the \(Kp\) glued edges. The remaining free indices are precisely the graph vertices, so summing them gives \(N^{|V(\Upsilon)|}\).
@@ -194,6 +212,12 @@ Every original color-\(K\) corner, and hence every marked point, is assigned to 
 \label{reduced-diagram-definition}
 A \emph{marked reduced graph} is a pair \((S,\zeta)\), where \(S\) is a reduced graph with labeled oriented faces and \(\zeta=(\zeta_1,\ldots,\zeta_s)\) marks one point in an edge-side interior on each face boundary circuit. A mark is considered up to movement within that side: only the side containing it is part of the reduced data. We also write \(\zeta_r\) for this side. For fixed \(K,n\), let \(\mathfrak F_{K,S,\zeta}(n)\) count the original connected Wick gluings that reduce to \(S\) and whose marked point on face \(r\) is assigned to the side \(\zeta_r\).
 \end{definition}
+% BEGIN LEAN REFERENCES reduced-diagram-definition
+\leanref{GinibreProducts.Ribbon.ActualMapClass.MarkedMap}
+\leanref{GinibreProducts.Ribbon.ActualMapClass.Classes}
+\leanref{GinibreProducts.Ribbon.TracePositiveClassFibre.Fibre}
+% END LEAN REFERENCES
+
 
 The exact color-\(K\) corner carrying the original marked point is recovered during reconstruction. The reduced mark records only its assigned side.
 
@@ -208,6 +232,14 @@ Write \(E=|E(S)|\), \(V=|V(S)|\), and \(h=E-V>0\). Then
 \]
 A graph is called \emph{trivalent} if every vertex has degree three. Thus \(E=3h\) exactly for trivalent reduced graphs.
 \end{lemma}
+% BEGIN LEAN REFERENCES reduced-graph-lemma
+\leanref{GinibreProducts.Ribbon.ReducedDegreeData.vertex_le_two_defect}
+\leanref{GinibreProducts.Ribbon.ReducedDegreeData.edge_le_three_defect}
+\leanref{GinibreProducts.Ribbon.ReducedDegreeData.three_defect_sub_edge_eq_sum}
+\leanref{GinibreProducts.Ribbon.ReducedDegreeData.defect_add_one_le_edge}
+\leanref{GinibreProducts.Ribbon.ReducedDegreeData.edge_eq_three_defect_iff}
+% END LEAN REFERENCES
+
 
 \begin{proof}
 The degree sum gives \(\sum_v(\deg_S(v)-2)=2E-2V=2h\). Each summand is at least one, so \(V\leq2h\); the bounds on \(E\) follow from \(E=V+h\). Finally, \(\sum_v(\deg_S(v)-3)=2E-3V=3h-E\).
@@ -373,6 +405,12 @@ An end chain has no internal lower turn, and a direct chain has at most one. The
 \label{compatible-decoration-definition}
 A \emph{decoration} of \(S\) is a choice \(\delta=(\delta_e:e\in E(S))\) of edge data for every edge, subject to the following compatibility conditions. The vertex colors specified by the half-edges at each retained vertex agree. Their first steps, inserted in the prescribed cyclic order, determine its corners. The side identifications of every recorded strip agree with those of \(S\), so the reconstructed strips follow its labeled oriented boundary circuits. The two half-edges of a loop are treated separately. Write \(\operatorname{Dec}_K(S)\) for the set of compatible decorations. These data contain neither attached trees nor marked-point choices.
 \end{definition}
+% BEGIN LEAN REFERENCES compatible-decoration-definition
+\leanref{GinibreProducts.Decorations.MixedGraphDecoration}
+\leanref{GinibreProducts.Decorations.FaceCompatibleCornerOwnership}
+\leanref{GinibreProducts.Limits.literalUnsplitGraphCount}
+% END LEAN REFERENCES
+
 \end{samepage}
 
 Each side \(\sigma\) is assigned the retained-vertex corner immediately preceding it in the face orientation. Let \(d_\sigma\) count the corners exposed in its reconstruction, and let \(t_\sigma=1\) for an upper turn and zero otherwise. The edge data determine both numbers. Give each side its own variable \(z_\sigma\), write \(z_e^u,z_e^v\) for the two variables at edge \(e\), and put \(\mathbf z=(z_\sigma)_\sigma\). Before choosing the marked points, the generating function for the decoration is
@@ -406,6 +444,14 @@ For every marked reduced graph \((S,\zeta)\),
  \label{exact-marked-coefficients}
 \end{equation}
 \end{proposition}
+% BEGIN LEAN REFERENCES exact-reconstruction
+\leanref{GinibreProducts.Ribbon.TracePositiveClassFibre.presentedMatchingEquiv}
+\leanref{GinibreProducts.Ribbon.TracePositiveClassFibre.presentedMatchingEquivPacketAt}
+\leanref{GinibreProducts.Ribbon.PositiveTracePacket.natCard_packetAt_eq_literalUnsplitGraphCount}
+\leanref{GinibreProducts.Limits.literalFullGraphSector_eq_lambda_normalized_count}
+\leanref{GinibreProducts.ActualPositiveCounts.positiveDefectCounts}
+% END LEAN REFERENCES
+
 
 \begin{proof}
 Fix a decoration. For each edge, choose its block sequence and the trees at the joining lower turns, then restore the trees in its block interiors and end chains; for a direct chain, restore the trees along that chain. Finally restore the trees in the retained-vertex corners. The common colors, cyclic orders and strip identifications prescribe how these pieces join. This reconstructs a colored graph from the fixed representative of \(S\), before the marked points are chosen, with all twists preserved.
@@ -463,6 +509,12 @@ Moreover,
 \end{equation}
 The quotients on the diagonal are understood by continuity.
 \end{proposition}
+% BEGIN LEAN REFERENCES chain-matrix-inverse
+\leanref{GinibreProducts.bivariateFussChain_entry}
+\leanref{GinibreProducts.chainResolvent_det_difference}
+\leanref{GinibreProducts.matrixFormalBlockChain_eq_mul_inverse}
+% END LEAN REFERENCES
+
 
 \begin{proof}
 In the reversed indices, \eqref{block-preimage-series} and \eqref{lower-turning-generating-matrix} give
@@ -551,6 +603,22 @@ In particular,
 \]
 Each row and column sum of \((d_{K,ab})\) is at most an absolute constant, and the sum of all entries is at most \(C(K+1)\).
 \end{lemma}
+% BEGIN LEAN REFERENCES positive-kernel-split
+\leanref{GinibreProducts.bivariateFussChain_split}
+\leanref{GinibreProducts.bivariateFussChain_nonnegative}
+\leanref{GinibreProducts.chainMultiplier_critical}
+\leanref{GinibreProducts.chainRegular_critical}
+\leanref{GinibreProducts.chainEndpointMass_bounds}
+\leanref{GinibreProducts.chainRegularCriticalValue_bounds}
+\leanref{GinibreProducts.chainRegularCriticalValue_row_bound}
+\leanref{GinibreProducts.chainRegularCriticalValue_column_bound}
+\leanref{GinibreProducts.chainRegularCriticalValue_total_bound}
+\leanref{GinibreProducts.bivariateFussRegular_nonnegative}
+\leanref{GinibreProducts.bivariateFussSingular_nonnegative}
+\leanref{GinibreProducts.bivariateWeightedMass_bivariateFussRegular}
+\leanref{GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier}
+% END LEAN REFERENCES
+
 
 \begin{proof}
 In \eqref{chain-matrix-entry}, write \(uf^r-vg^r=f^r(u-v)+v(f^r-g^r)\) and use
@@ -584,6 +652,13 @@ b_{K,m}&=\frac{K}{(K+1)((K+1)m-1)}\binom{(K+1)m}{m},
 \end{align}
 The last error is uniform in \(K\).
 \end{lemma}
+% BEGIN LEAN REFERENCES uniform-fuss-estimates
+\leanref{GinibreProducts.fussCatalanBCoefficient_closed}
+\leanref{GinibreProducts.uniform_fuss_power_estimates}
+\leanref{GinibreProducts.rho_shifted_FussK_coefficient_bound_succWeight}
+\leanref{GinibreProducts.normalizedBCoefficient_relative_error}
+% END LEAN REFERENCES
+
 
 \begin{proof}
 For \(\nu=0\), the first two estimates follow from \(F_K^0=1\). For \(\nu\geq1\), Lagrange inversion gives
@@ -617,6 +692,14 @@ As \(\min\{x,y\}\to\infty\),
 \end{equation}
 uniformly in \(a,b,K\). These estimates also hold after multiplying by the end-chain factors and corner factors assigned to the two sides on a fixed graph \(S\). Their values at \(\rho_K\) multiply the right sides, and the constants may depend on the degrees in \(S\). The marked-point factors are supplied separately by \eqref{exact-marked-coefficients}.
 \end{lemma}
+% BEGIN LEAN REFERENCES chain-coefficient-bounds
+\leanref{GinibreProducts.bivariateFussRegular_uniform_coefficient_bound}
+\leanref{GinibreProducts.Limits.literal_singular_edge_coefficient_bound}
+\leanref{GinibreProducts.Limits.literal_singular_edge_coefficient_error}
+\leanref{GinibreProducts.bivariateFussRegular_coefficient_bound_all}
+\leanref{GinibreProducts.Decorations.LiteralBlockEdgeData.regularSeries_weightedCoefficient_bound}
+% END LEAN REFERENCES
+
 
 \begin{proof}
 Normalize the coefficients of \(P_{K,ab}\) by setting
@@ -690,6 +773,14 @@ If every vertex of \(S\) has degree three, then
 \label{critical-level-sum}
 \end{equation}
 \end{lemma}
+% BEGIN LEAN REFERENCES decoration-sum-bound
+\leanref{GinibreProducts.Decorations.literalFaceCoefficient_bound}
+\leanref{GinibreProducts.Decorations.retainedGraphMass_trivalent}
+\leanref{GinibreProducts.Decorations.localDecorationMass_trivalent}
+\leanref{GinibreProducts.Decorations.leadingGraphMass_eq_retainedGraphMass}
+\leanref{GinibreProducts.Decorations.leadingGraphMass_trivalent}
+% END LEAN REFERENCES
+
 
 \begin{proof}
 \noindent\textit{Bounding the sum over colors.}
@@ -780,6 +871,11 @@ Let \(n,\ell_1,\ell_2\in\mathbb Z_{\geq0}\), and put \(c=\ell_1/4\). Then
 \end{align}
 For \(c=0\), the right-hand side is \(C^{\ell_2}\).
 \end{lemma}
+% BEGIN LEAN REFERENCES side-convolution-bound
+\leanref{GinibreProducts.side_convolution_estimate}
+\leanref{GinibreProducts.nat_mul_mixedFaceConvolution_le}
+% END LEAN REFERENCES
+
 
 \begin{proof}
 The convolution of the factors with exponent \(3/2\) is bounded by
@@ -809,6 +905,12 @@ I_{S,\zeta}(x)
  \label{graph-integral}
 \end{equation}
 \end{definition}
+% BEGIN LEAN REFERENCES graph-integral-definition
+\leanref{GinibreProducts.Estimates.graphIntegral}
+\leanref{GinibreProducts.Estimates.simplexChartLinear_abs_det}
+\leanref{GinibreProducts.Estimates.measurePreserving_simplexChartSwap}
+% END LEAN REFERENCES
+
 
 Changing the omitted coordinate has absolute Jacobian one, so this measure agrees with the side-count lattice \eqref{side-count-lattice} and is independent of that choice. For a vector of powers \(n\), we write \(n/a_N=(n_1/a_N,\ldots,n_s/a_N)\).
 
@@ -823,6 +925,12 @@ a_N^{-E/2}\sum_{m\in\Lambda_S(n)}
 \]
 The integral is finite and continuous on \((0,\infty)^s\).
 \end{lemma}
+% BEGIN LEAN REFERENCES moving-fiber-riemann
+\leanref{GinibreProducts.Estimates.side_sum_limit}
+\leanref{GinibreProducts.Estimates.continuousOn_graphIntegral}
+\leanref{GinibreProducts.Estimates.integrable_graphIntegrand}
+% END LEAN REFERENCES
+
 
 \begin{proof}
 Let \(U\) denote the fixed compact set of face totals. There are \(2E-s\) free side variables, \(s\) marked-point factors, and \(E\) edge factors of degree \(-3/2\). Their total scaling is
@@ -863,6 +971,11 @@ N^{-h}\lambda_K^{-p}\mathfrak F_{K,S,\zeta}(n)
 \frac{I_{S,\zeta}(x)}{(8\pi^{3/2})^h}+o(1).
 \]
 \end{theorem}
+% BEGIN LEAN REFERENCES fixed-diagram-limit
+\leanref{GinibreProducts.Limits.literalFullGraphSector_trivalent_limit}
+\leanref{GinibreProducts.Limits.literalFullGraphSector_strict_deficit_limit}
+% END LEAN REFERENCES
+
 
 \begin{proof}
 Let \(U\) denote the fixed compact set of rescaled powers, and fix \(J\subseteq E(S)\). For an edge outside \(J\), the summed coefficient bound \eqref{decoration-coefficient-bound} gives the kernel \(w_{m_e^u+m_e^v}\). An edge in \(J\) instead gives the summable product \(w_{m_e^u}w_{m_e^v}\). Splitting the first kernel into two powers of exponent \(-3/4\), and summing by face, bounds the coefficient sum with the marked-point factors for this \(J\), after multiplication by \(N^{-h}\rho_K^p\), by
@@ -925,6 +1038,10 @@ Let \(S\) be a connected ribbon graph with minimum degree at least three, marked
 \label{one-diagram-bound}
 \end{equation}
 \end{proposition}
+% BEGIN LEAN REFERENCES one-pattern-bound
+\leanref{GinibreProducts.Limits.literalMarkedGraphSector_le_oneGraph}
+% END LEAN REFERENCES
+
 
 \begin{proof}
 For each edge outside \(J\), use
@@ -1001,6 +1118,13 @@ Consequently, for an integer cut-off \(H\),
 \label{all-graph-tail}
 \end{equation}
 \end{theorem}
+% BEGIN LEAN REFERENCES all-graph-bound
+\leanref{GinibreProducts.ActualPositiveCounts.positiveDefectCounts}
+\leanref{GinibreProducts.Limits.ActualFixedDefect.eventuallyModerateDominated_of_counts}
+\leanref{GinibreProducts.Ribbon.connectedGraphDefectImage_high_tail_uniformly_small}
+\leanref{GinibreProducts.Limits.ActualFixedDefect.uniformImageTails_of_counts}
+% END LEAN REFERENCES
+
 
 \begin{proof}
 \noindent\textit{The range \(h\leq6p\).}
@@ -1138,6 +1262,16 @@ N\lambda_K^{-n}C_{K,-1}(n) &= \frac{1}{2\sqrt\pi\,x^{3/2}}+o(1),
 \label{one-face-cycle-limit}
 \end{align}
 \end{proposition}
+% BEGIN LEAN REFERENCES one-face
+\leanref{GinibreProducts.fussCatalanCoefficient_closed}
+\leanref{GinibreProducts.Ribbon.connectedGraphDefectCount_tree_formula}
+\leanref{GinibreProducts.oneFaceCycleTerm_uniform_on_window}
+\leanref{GinibreProducts.ActualCycleCounts.oneFaceCycleCount}
+\leanref{GinibreProducts.oneFaceTreeTerm_uniform_on_window}
+\leanref{GinibreProducts.oneFaceCycleCoefficient_eq_generatingFunction}
+\leanref{GinibreProducts.oneFaceCycleCoefficient_one}
+% END LEAN REFERENCES
+
 
 \begin{proof}
 For a tree, cut its contour at the marked color-\(K\) corner, in the face orientation. This gives a nontrivial rooted plane tree whose contour contains \(n\) periods; conversely, such a tree recovers the labeled polygon. By the invariance under changing the starting color position in Section~\ref{tree-pruning-preimages},
@@ -1201,6 +1335,13 @@ Uniformly for \(K\geq1\), as \(n_1,n_2\to\infty\) with \(n_1/n_2\) in a compact 
 \label{two-faces-asymptotic}
 \end{equation}
 \end{proposition}
+% BEGIN LEAN REFERENCES two-faces
+\leanref{GinibreProducts.twoFaceCycleTerm_uniform_on_window}
+\leanref{GinibreProducts.ActualCycleCounts.twoFaceCycleCount}
+\leanref{GinibreProducts.twoFaceCycleCoefficient_eq_closedForm}
+\leanref{GinibreProducts.twoFaceCycleClosedTerm_relative_error}
+% END LEAN REFERENCES
+
 
 \begin{proof}
 By \eqref{matrix-determinant},

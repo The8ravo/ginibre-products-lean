@@ -13,11 +13,14 @@ namespace GinibreProducts.Estimates
 noncomputable section
 
 variable {Face : Type*} [Fintype Face] [DecidableEq Face]
+omit [Fintype Face] [DecidableEq Face] in
 
 theorem sideLength_eq_simplexSideLength (d : Face → ℕ) (x : Face → ℝ)
     (z : FreeSide d → ℝ) (f : Face) (j : Option (Fin (d f))) :
     sideLength d x z ⟨f, j⟩ = simplexSideLength (x f) (fun i => z ⟨f, i⟩) j := by
   cases j <;> rfl
+
+omit [Fintype Face] [DecidableEq Face] in
 
 theorem positiveFaceFiber_iff_simplexPositive (d : Face → ℕ) (x : Face → ℝ)
     (z : FreeSide d → ℝ) :
@@ -29,6 +32,8 @@ theorem positiveFaceFiber_iff_simplexPositive (d : Face → ℕ) (x : Face → �
   · intro hz σ
     rcases σ with ⟨f, j⟩
     simpa only [sideLength_eq_simplexSideLength] using hz f j
+
+omit [DecidableEq Face] in
 
 theorem sidePowerEnvelope_eq_prod_simplexQuarterEnvelope (d : Face → ℕ) (x : Face → ℝ)
     (z : FreeSide d → ℝ) :
@@ -51,6 +56,8 @@ theorem sidePowerEnvelope_eq_prod_simplexQuarterEnvelope (d : Face → ℕ) (x :
     rw [sidePowerEnvelope, if_neg hz]
     exact (Finset.prod_eq_zero (Finset.mem_univ f) hfzero).symm
 
+omit [DecidableEq Face] in
+
 theorem integrable_sidePowerEnvelope (d : Face → ℕ) (x : Face → ℝ)
     (hx : ∀ f, 0 < x f) : Integrable (sidePowerEnvelope d x) := by
   have hprod : Integrable (fun w : (f : Face) → Fin (d f) → ℝ =>
@@ -61,6 +68,8 @@ theorem integrable_sidePowerEnvelope (d : Face → ℕ) (x : Face → ℝ)
   refine h.congr ?_
   exact Filter.Eventually.of_forall
     (fun z => (sidePowerEnvelope_eq_prod_simplexQuarterEnvelope d x z).symm)
+
+omit [DecidableEq Face] in
 
 theorem integral_sidePowerEnvelope_eq_prod (d : Face → ℕ) (x : Face → ℝ) :
     (∫ z : FreeSide d → ℝ, sidePowerEnvelope d x z) =
@@ -74,6 +83,8 @@ theorem integral_sidePowerEnvelope_eq_prod (d : Face → ℕ) (x : Face → ℝ)
       (measurePreserving_piCurry (ι := Face) (κ := fun f => Fin (d f))).integral_comp'
         (fun w : (f : Face) → Fin (d f) → ℝ => ∏ f, simplexQuarterEnvelope (x f) (w f))
     _ = _ := integral_fintype_prod_volume_eq_prod _
+
+omit [DecidableEq Face] in
 
 theorem integral_sidePowerEnvelope_le (d : Face → ℕ) (x : Face → ℝ)
     (hx : ∀ f, 0 < x f) :

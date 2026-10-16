@@ -387,6 +387,7 @@ theorem natCard_sideMark (K : ℕ) [NeZero K] (owner : α → β)
     _ = _ := F.property b
 
 omit [Fintype β] in
+omit [Fintype α] in
 /-- The corner series is identified from its actual unpointed carriers. -/
 theorem corner_gradeSeries (K : ℕ) [NeZero K] (owner : α → β)
     (phase : α → ZMod (2 * K)) (c : α → CornerFactors.Corner)

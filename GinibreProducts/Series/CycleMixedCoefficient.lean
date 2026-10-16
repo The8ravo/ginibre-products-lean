@@ -204,7 +204,6 @@ theorem cycleFussPositivePower_coeff (K n ell : ℕ)
     ((K + 1) * ell) hν, hmul]
   push_cast
   field_simp [hB, hnq]
-  <;> ring
 
 /-- This identity is the divided difference after its `u=0` factor is
 removed.  It is written without dividing by either `u-v` or `v`. -/
@@ -280,7 +279,7 @@ private theorem cycle_bivariateV_ne_zero :
     have he := congrArg (PowerSeries.coeff 1) hz
     norm_num at he
   have hX : (PowerSeries.X : PowerSeries ℚ) = 0 := by
-    simpa [bivariateV, bivariateVMap] using hh
+    simp [bivariateV] at hh
   exact hx hX
 
 /-- The substitution identity used to extract the mixed coefficient. -/
@@ -291,7 +290,7 @@ theorem cycleRescaledNormalized_identity (K : ℕ) :
   have h := congrArg
     (PowerSeries.rescale (PowerSeries.X : PowerSeries ℚ))
     (cycleNormalized_difference_identity K)
-  simp only [map_mul, map_sub, map_one,
+  simp only [map_mul, map_sub, 
     bivariateU, bivariateV, rescale_cycle_constant, PowerSeries.rescale_X] at h
   change (v - v * bivariateU) * cycleRescaledNormalized K =
     v - v * bivariateU * cycleRescaledSlope K *
@@ -383,7 +382,7 @@ private theorem cycleFussPower_shift (K n ell : ℕ) (hle : ell ≤ n) :
     change F = 1 + PowerSeries.X * F ^ (K + 1) at h
     linear_combination h
   change PowerSeries.coeff n ((F - 1) ^ ell) = _
-  rw [htree, mul_pow, PowerSeries.coeff_X_pow_mul', if_pos hle] <;> rfl
+  rw [htree, mul_pow, PowerSeries.coeff_X_pow_mul', if_pos hle] ; rfl
 
 /-- A power of the rescaled defect separates into the positive Fuss power
 in `u` and the negative Fuss power in `v`.  The total inner degree is shifted
@@ -579,7 +578,6 @@ theorem cycleDeterminant_mixedCoeff_binomial (K n m : ℕ)
   have hnq : (n : ℚ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hn)
   have hmq : (m : ℚ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hm)
   field_simp [hellq, hnq, hmq]
-  <;> ring
 
 /-- Terms beyond the manuscript's explicit support cutoff vanish because
 the second binomial coefficient has lower index above its upper index. -/
@@ -629,7 +627,6 @@ theorem twoFaceCycleCoefficient_eq_determinant_log (K n m : ℕ)
   have hnq : (n : ℚ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hn)
   have hmq : (m : ℚ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hm)
   field_simp [hnq, hmq]
-  <;> ring
 
 end
 

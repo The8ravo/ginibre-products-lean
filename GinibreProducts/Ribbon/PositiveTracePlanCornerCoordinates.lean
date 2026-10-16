@@ -58,7 +58,6 @@ local notation "O" => markedPresentationOrientation q
 local notation "F" => PositiveTracePacket.ribbon D
 local notation "A" => PositiveTracePacket.frame hs D
 local notation "R" => PositiveTracePacket.recovery hs D
-local notation "LD" => PositiveTracePacket.levels D
 local notation "ℓ" => D.sideLength O
 local notation "Nxt" => edgeSubdivisionNext ℓ (D.sidePositive O) (O).boundaryStep
 local notation "Q" => ((O).startPairing (PositiveTracePacket.auxiliaryRaw D)).edgeSubdivisionPairing

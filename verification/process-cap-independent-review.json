@@ -1,0 +1,114 @@
+{
+  "kind": "independent-read-only-process-cap-migration-review",
+  "checkedUtc": "2026-10-16T03:27:23.935999+00:00",
+  "reviewer": "/root/trace_wick_max",
+  "outcome": "No discrepancy found.",
+  "scope": {
+    "compilerInvoked": false,
+    "helperOrSchedulerImportedOrExecuted": false,
+    "sourceOrToolInputsEdited": false,
+    "checkpointsEdited": false,
+    "onlyReviewArtifactsWritten": true,
+    "freshKernelCertification": false
+  },
+  "checks": {
+    "exactAllowedDiff:CheckProject.ps1": true,
+    "exactAllowedDiff:CheckLean.ps1": true,
+    "threadArgumentsUnchanged": true,
+    "exactAllowedDiff:lean-toolchain": true,
+    "exactAllowedDiff:lakefile.toml": true,
+    "exactAllowedDiff:lake-manifest.json": true,
+    "exactAllowedDiff:verification/VerifyAxiomAudit.ps1": true,
+    "exactAllowedDiff:verification/CheckMainClosure.ps1": true,
+    "exactAllowedDiff:verification/BuildLean.py": true,
+    "memoryGuardUnchanged": true,
+    "exactlyThreeNamedInputsChanged": true,
+    "toolHashClaimsMatch": true,
+    "beforeSnapshotMatches": true,
+    "immutableCheckpointMatches": true,
+    "shellHashMatches": true,
+    "inputFingerprintsMatch": true,
+    "strictOriginalPolicy": true,
+    "graphImportsValid": true,
+    "originalCountValid": true,
+    "originalDependencyDigestsAndClosureValid": true,
+    "retentionAndExclusionSelectionMatch": true,
+    "retainedCurrentSourceObjectAndDependencyClosureValid": true,
+    "noFinalCertificateMigration": true,
+    "policyEvidenceMatches": true
+  },
+  "failedChecks": [],
+  "changedInputs": [
+    "CheckProject.ps1",
+    "CheckLean.ps1",
+    "verification/BuildLean.py"
+  ],
+  "counts": {
+    "closureModules": 531,
+    "originalAcceptedRecords": 531,
+    "retainedRecords": 420,
+    "excludedRecords": 111,
+    "excludedReasonCounts": {
+      "source-changed": 28,
+      "warningful": 28,
+      "excluded-dependency": 94
+    },
+    "exclusionReasonCountsOverlap": true,
+    "retainedObjectFailures": []
+  },
+  "policy": {
+    "processCapOld": 8,
+    "processCapNew": 12,
+    "perProcessLeanThreads": 2,
+    "memoryGuard": "(6 + warming) * GIB",
+    "warmWindowSeconds": 10,
+    "matureAdmissionThresholdGiB": 6,
+    "incomingJobAllowanceGiB": 2,
+    "cushionGiB": 4
+  },
+  "evidence": {
+    "migrationHelperSha256": "87AD7F97EE02744374B9BA518143BBCB89F215C3BC63FD74A0D0BA87A971EE51",
+    "migrationEvidenceSha256": "60B24C27912DF05020E7C593816162E6C8DBFAC89138450ACBC183DD2B6D9BE1",
+    "beforeSnapshotSha256": "603B1B1BD63D816BF247FBCBB550C7FA96D0CF092856A63540F36C3EB616D6B4",
+    "immutableOriginalCheckpointSha256": "84100C5C726CD836FD0851D88AAA3EAC3727F3ECE4A1186456ED833EFE9CE3B1",
+    "oldToolHashes": {
+      "CheckProject.ps1": "45B7FA1FDF6F2B39374BFD0F78FABE393D19FF5D210E674E4E03E24F0F30D47D",
+      "CheckLean.ps1": "AFD58A520CA638E6ABC9A54463DFC4487ADD7BA8D9F9C0145484EA275B4655C9",
+      "lean-toolchain": "8E3538E0AB5F81A3EE04927D8838C8C674E0E112838B4B3CE87EC218143276AF",
+      "lakefile.toml": "A650573080E22010114E9008A7409AC1F5BE7FE68965AD24792972D4B944535C",
+      "lake-manifest.json": "45D396890AB2CFCD3ABD654E69BB669D3C8E0770D34363AD86C59C2BAC39BE88",
+      "verification/VerifyAxiomAudit.ps1": "ED223E6346B6DE6C40B208C40351E65697EBD0AFE82D8383818D6A5823690ADE",
+      "verification/CheckMainClosure.ps1": "DDB97DE14C4271885A029F649022331800198D4B89BFACEE0E892648F5863C64",
+      "verification/BuildLean.py": "D6E20B58F20F73CC9A7A380A66D1D521A047F155B0E96773679AAF1FD12B7CC7"
+    },
+    "newToolHashes": {
+      "CheckProject.ps1": "6E4398C97E12CEAB4EA7C0F40B2BF5B525F3520C4D71B631CC07685AF16A0A90",
+      "CheckLean.ps1": "D3290FF9DD3B3D3181B59331EF404291F51E3A60311045F62ABBDE2BC97EEA11",
+      "lean-toolchain": "8E3538E0AB5F81A3EE04927D8838C8C674E0E112838B4B3CE87EC218143276AF",
+      "lakefile.toml": "A650573080E22010114E9008A7409AC1F5BE7FE68965AD24792972D4B944535C",
+      "lake-manifest.json": "45D396890AB2CFCD3ABD654E69BB669D3C8E0770D34363AD86C59C2BAC39BE88",
+      "verification/VerifyAxiomAudit.ps1": "ED223E6346B6DE6C40B208C40351E65697EBD0AFE82D8383818D6A5823690ADE",
+      "verification/CheckMainClosure.ps1": "DDB97DE14C4271885A029F649022331800198D4B89BFACEE0E892648F5863C64",
+      "verification/BuildLean.py": "64EF629096B21FBA396DD080D0665E954D13D53758DEAE8355052956FAE3790F"
+    },
+    "oldBuildInputsSha256": "61C97CB61E2045909721BF5F18E88A41CE85C35FD3B681E19605149B89032235",
+    "newBuildInputsSha256": "5D5AA8F8285291529ABEFA050BEBD11A8BD2D57CE0F5C81D0DC35EDA80F584BF",
+    "sourceClosureSha256": "592F735C20341CA5DCA4229E79861261D743572A438877363960B2BB42E0393A"
+  },
+  "sourceClosureFingerprintFormat": "SHA256 of UTF-8 sorted module-name SPACE uppercase-source-SHA256 NEWLINE rows, including final newline",
+  "helperStaticReview": {
+    "uniqueExactByteAnchorsAndFullInputEqualityEnforced": true,
+    "originalImportAndObjectHashesCheckedBeforeMigration": true,
+    "changedWarningfulAndTransitivelyDependentRecordsExcluded": true,
+    "frozenInputsAndCandidatesRecheckedBeforeAtomicPublication": true,
+    "immutableOriginalCheckpointPreserved": true,
+    "finalCertificateNotMigrated": true
+  },
+  "limitations": [
+    "Review reran no compiler or migration helper. Original compile outcomes and drained-worker execution precondition are supplied by root.",
+    "Current retained source/object digests and closure were checked independently. Excluded objects may be under active recompilation, so their pre-migration physical state was not retrospectively remeasured.",
+    "The cap change is an experiment. This review claims neither end-to-end speedup nor sustained memory safety. Root owns active build/resource measurements.",
+    "Original531 module compilation had28 warningful modules; compiling every module does not make that snapshot a strict zero-warning final certificate.",
+    "Final Desktop verification still requires a fresh build without resume."
+  ]
+}

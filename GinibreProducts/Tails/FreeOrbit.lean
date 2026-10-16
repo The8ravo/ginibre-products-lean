@@ -29,7 +29,7 @@ theorem card_eq_card_group_mul_card_orbits
     calc
       Fintype.card (MulAction.stabilizer G x) =
           Nat.card (MulAction.stabilizer G x) := Fintype.card_eq_nat_card
-      _ = 1 := by simp [IsCancelSMul.stabilizer_eq_bot, Subgroup.card_bot]
+      _ = 1 := by simp [IsCancelSMul.stabilizer_eq_bot]
   have h := MulAction.card_eq_sum_card_group_div_card_stabilizer G X
   simpa [hstab, Nat.card_eq_fintype_card, Finset.sum_const,
     mul_comm] using h

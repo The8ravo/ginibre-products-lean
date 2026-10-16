@@ -81,7 +81,7 @@ private theorem splitMarkPosition_sumCongr {K : ℕ} [NeZero K]
 
 private def dropEmptyTerminal {K L : ℕ} [NeZero K]
     {phase : ZMod (2 * K)} {P : Prop} (h : ¬ P) :
-    (PartialColorKMark K phase L ⊕ {u : PUnit.{1} // P}) ≃
+    (PartialColorKMark K phase L ⊕ {_u : PUnit.{1} // P}) ≃
       PartialColorKMark K phase L where
   toFun
     | .inl p => p
@@ -136,7 +136,7 @@ private def contourSplitMarkEquiv {K : ℕ} [NeZero K]
       | .monotone => 2 * K * m
       | .lower => 2 * c.color + 2 * K * m
       | .upper => 2 * (K - c.color) + 2 * K * m) :
-    (PartialColorKMark K phase L ⊕ {u : PUnit.{1} // c.color = K}) ≃
+    (PartialColorKMark K phase L ⊕ {_u : PUnit.{1} // c.color = K}) ≃
       OwnedCornerSeries.CornerMark K phase c
         (match c.passage with | .upper => m + 1 | _ => m) T := by
   rcases c with ⟨i, p⟩
@@ -163,7 +163,7 @@ private theorem contourSplitMarkEquiv_position {K : ℕ} [NeZero K]
       | .monotone => 2 * K * m
       | .lower => 2 * c.color + 2 * K * m
       | .upper => 2 * (K - c.color) + 2 * K * m)
-    (x : PartialColorKMark K phase L ⊕ {u : PUnit.{1} // c.color = K}) :
+    (x : PartialColorKMark K phase L ⊕ {_u : PUnit.{1} // c.color = K}) :
     OwnedCornerSeries.cornerMarkPosition K phase c
         (match c.passage with | .upper => m + 1 | _ => m) T
         (contourSplitMarkEquiv phase c m L T hc hl hu hL x) = splitMarkPosition x := by
@@ -208,10 +208,12 @@ def rowPeriods (a : D.core.orientation.StartFlag) : ℕ :=
 def rowGrade (a : D.core.orientation.StartFlag) : ℕ :=
   D.ribbonLevelData.peaks a (D.rowPeriods a)
 
+omit [NeZero K] in
 theorem rowStartLevel_eq (a : D.core.orientation.StartFlag) :
     (D.ribbonLevelData.startLevel a).val =
       traceBoundaryStartLevel K n M D.compatible (D.transport.startFlagEmbedding a) := rfl
 
+omit [NeZero K] in
 theorem rowEndLevel_eq (a : D.core.orientation.StartFlag) :
     (D.ribbonLevelData.endLevel a).val =
       traceBoundaryEndLevel K n M D.compatible (D.transport.startFlagEmbedding a) := by
@@ -220,11 +222,13 @@ theorem rowEndLevel_eq (a : D.core.orientation.StartFlag) :
   rw [D.transport.along]
   rfl
 
+omit [NeZero K] in
 theorem rowDown_eq (a : D.core.orientation.StartFlag) :
     D.ribbonLevelData.down a = traceTranspose K n (D.transport.startFlagEmbedding a).val.1 :=
   (traceSignedPairing K n M).rawColoring_startFlag (traceNext K n)
     (D.transport.startFlagEmbedding a)
 
+omit [NeZero K] in
 theorem rowOutgoingPhase_eq (a : D.core.orientation.StartFlag) :
     traceBoundaryPhase K n M (D.transport.startFlagEmbedding a) =
       D.ribbonLevelData.outgoingPhase a := by
@@ -233,6 +237,7 @@ theorem rowOutgoingPhase_eq (a : D.core.orientation.StartFlag) :
   exact traceBoundaryPhase_eq_signed_startLevel K n M D.compatible
     (D.transport.startFlagEmbedding a)
 
+omit [NeZero K] in
 /-- The actual preceding retained side fixes the row's phase. -/
 theorem rowPhase_eq (a : D.core.orientation.StartFlag) :
     D.transport.traceExpansionPhase a = D.ribbonLevelData.incomingPhase a := by
@@ -243,6 +248,7 @@ theorem rowPhase_eq (a : D.core.orientation.StartFlag) :
   exact congrArg (fun p : ZMod (2 * K) => p + 1)
     (D.rowOutgoingPhase_eq (D.core.orientation.boundaryStep.symm a))
 
+omit [NeZero K] in
 theorem rowRetainedLevel_eq (a : D.core.orientation.StartFlag) :
     D.transport.traceRetainedLevel D.compatible (D.rowSide a) =
       D.ribbonLevelData.startLevel a := by
@@ -252,6 +258,7 @@ theorem rowRetainedLevel_eq (a : D.core.orientation.StartFlag) :
   rw [D.core.orientation.sideStartEquiv.apply_symm_apply]
   rfl
 
+omit [NeZero K] in
 theorem rowIncomingLevel_eq (a : D.core.orientation.StartFlag) :
     traceBoundaryStartLevel K n M D.compatible
         (D.transport.tracePreviousRetained (D.rowSide a)) =
@@ -260,6 +267,7 @@ theorem rowIncomingLevel_eq (a : D.core.orientation.StartFlag) :
   simp only [rowSide, D.core.orientation.sideStartEquiv.apply_symm_apply]
   exact (D.rowStartLevel_eq (D.core.orientation.boundaryStep.symm a)).symm
 
+omit [NeZero K] in
 theorem rowOutgoingLevel_eq (a : D.core.orientation.StartFlag) :
     traceBoundaryEndLevel K n M D.compatible
         (D.transport.traceRetainedStart (D.rowSide a)) =
@@ -270,11 +278,13 @@ theorem rowOutgoingLevel_eq (a : D.core.orientation.StartFlag) :
   rw [D.core.orientation.sideStartEquiv.apply_symm_apply]
   exact (D.rowEndLevel_eq a).symm
 
+omit [NeZero K] in
 theorem rowTraceIntervalLength_eq (a : D.core.orientation.StartFlag) :
     D.transport.traceIntervalLength (D.rowSide a) = D.transport.expansionLength a := by
   simp only [RibbonPruningTransport.traceIntervalLength, rowSide,
     D.core.orientation.sideStartEquiv.apply_symm_apply, RibbonPruningTransport.expansionLength]
 
+omit [NeZero K] in
 private theorem rowIncoming_up (a : D.core.orientation.StartFlag)
     (h : D.ribbonLevelData.down (D.ribbonLevelData.previous a) = false) :
     (D.transport.traceRetainedLevel D.compatible (D.rowSide a)).val =
@@ -284,6 +294,7 @@ private theorem rowIncoming_up (a : D.core.orientation.StartFlag)
   have hp := (D.ribbonLevelData.down_eq_false_iff (D.ribbonLevelData.previous a)).mp h
   rwa [D.ribbonLevelData.previous_endLevel] at hp
 
+omit [NeZero K] in
 private theorem rowIncoming_down (a : D.core.orientation.StartFlag)
     (h : D.ribbonLevelData.down (D.ribbonLevelData.previous a) = true) :
     traceBoundaryStartLevel K n M D.compatible
@@ -293,6 +304,7 @@ private theorem rowIncoming_down (a : D.core.orientation.StartFlag)
   have hp := (D.ribbonLevelData.down_eq_true_iff (D.ribbonLevelData.previous a)).mp h
   rwa [D.ribbonLevelData.previous_endLevel] at hp
 
+omit [NeZero K] in
 private theorem rowOutgoing_up (a : D.core.orientation.StartFlag)
     (h : D.ribbonLevelData.down a = false) :
     traceBoundaryEndLevel K n M D.compatible
@@ -301,6 +313,7 @@ private theorem rowOutgoing_up (a : D.core.orientation.StartFlag)
   rw [D.rowRetainedLevel_eq, D.rowOutgoingLevel_eq]
   exact (D.ribbonLevelData.down_eq_false_iff a).mp h
 
+omit [NeZero K] in
 private theorem rowOutgoing_down (a : D.core.orientation.StartFlag)
     (h : D.ribbonLevelData.down a = true) :
     (D.transport.traceRetainedLevel D.compatible (D.rowSide a)).val =
@@ -410,16 +423,16 @@ private theorem rowTraceSplitPosition (a : D.core.orientation.StartFlag)
   exact (ht _).trans ((partialTerminal_position phase (e.symm i)).trans (by rfl))
 
 private def rowTerminalEquiv (a : D.core.orientation.StartFlag) :
-    {u : PUnit.{1} //
+    {_u : PUnit.{1} //
       (D.transport.traceRetainedLevel D.compatible (D.rowSide a)).val = K} ≃
-      {u : PUnit.{1} // (D.ribbonLevelData.startLevel a).val = K} :=
+      {_u : PUnit.{1} // (D.ribbonLevelData.startLevel a).val = K} :=
   Equiv.subtypeEquiv (Equiv.refl PUnit.{1}) (fun _ => by rw [D.rowRetainedLevel_eq])
 
 private def rowOriginalSplitMarkEquiv (a : D.core.orientation.StartFlag) :
     CornerAssignment.CornersOn (D.transport.tracePeakOwner D.compatible) (D.rowSide a) ≃
       (PartialColorKMark K (D.ribbonLevelData.incomingPhase a)
         (D.ribbonLevelData.residualLength a (D.rowPeriods a)) ⊕
-          {u : PUnit.{1} // (D.ribbonLevelData.startLevel a).val = K}) :=
+          {_u : PUnit.{1} // (D.ribbonLevelData.startLevel a).val = K}) :=
   (D.transport.tracePeakCornerDecomposition D.history D.compatible (D.rowSide a)).trans
     (Equiv.sumCongr (rowMarkCongr (D.rowPhase_eq a)
       ((D.rowTraceIntervalLength_eq a).trans (D.rowLength_eq a))) (D.rowTerminalEquiv a))
@@ -435,7 +448,7 @@ private theorem rowOriginalSplitMarkPosition (a : D.core.orientation.StartFlag)
 private def rowSplitPeakMarksEquiv (a : D.core.orientation.StartFlag) :
     (PartialColorKMark K (D.ribbonLevelData.incomingPhase a)
       (D.ribbonLevelData.residualLength a (D.rowPeriods a)) ⊕
-        {u : PUnit.{1} // (D.ribbonLevelData.startLevel a).val = K}) ≃
+        {_u : PUnit.{1} // (D.ribbonLevelData.startLevel a).val = K}) ≃
       D.ribbonLevelData.PeakMarks a (D.rowPeriods a) :=
   (contourSplitMarkEquiv (D.ribbonLevelData.incomingPhase a) (D.ribbonLevelData.corner a)
     (D.rowPeriods a) (D.ribbonLevelData.residualLength a (D.rowPeriods a)) (D.rowContour a)
@@ -446,7 +459,7 @@ private def rowSplitPeakMarksEquiv (a : D.core.orientation.StartFlag) :
 private theorem rowSplitPeakMarkPosition (a : D.core.orientation.StartFlag)
     (x : PartialColorKMark K (D.ribbonLevelData.incomingPhase a)
       (D.ribbonLevelData.residualLength a (D.rowPeriods a)) ⊕
-        {u : PUnit.{1} // (D.ribbonLevelData.startLevel a).val = K}) :
+        {_u : PUnit.{1} // (D.ribbonLevelData.startLevel a).val = K}) :
     D.rowPeakMarkPosition a (D.rowSplitPeakMarksEquiv a x) = splitMarkPosition x := by
   let y := contourSplitMarkEquiv (D.ribbonLevelData.incomingPhase a)
     (D.ribbonLevelData.corner a) (D.rowPeriods a)

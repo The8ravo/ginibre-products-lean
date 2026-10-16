@@ -66,6 +66,7 @@ theorem raw_eq_outwardSign (f : P.Flag) :
   unfold outwardSign
   rw [D.dartHeight_zero]
 
+omit [Fintype Dart] in
 theorem outward_first (e : P.Pair) :
     D.outwardSign (P.pairEndpoint e false) =
       decide ((D.word e).val.extend 1 < (D.word e).val.extend 0) := by
@@ -75,6 +76,7 @@ theorem outward_first (e : P.Pair) :
   rw [P.pairOfDart_pairEndpoint]
   rfl
 
+omit [Fintype Dart] in
 theorem outward_last (e : P.Pair) :
     D.outwardSign (P.pairEndpoint e true) =
       decide ((D.word e).val.extend (D.length e - 1) <

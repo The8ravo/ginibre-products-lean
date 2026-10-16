@@ -1,0 +1,110 @@
+{
+  "status": "applied_not_compiled_frozen",
+  "parent_terminal_evidence": "Root confirmed checkpointed run50708 terminal exit1 between modules,57 accepted,no live compiler, then authorized exact10 batch",
+  "lean_compiler_run": false,
+  "files": [
+    {
+      "source": "GinibreProducts/Cumulants/FaceConnectivity.lean",
+      "before_sha256": "E220C148218DD442C820156B7DEB5F1AE53C0198C4BB408B3C542B1EEAEEBAD8",
+      "after_sha256": "980B1DDD591D438CB551A799F3FECC1C41BD7CBF0934AB07B1AC23DF782E07E4",
+      "newline": "LF",
+      "insertions": [
+        {
+          "declaration": "GinibreProducts.Cumulants.PairingComponents.faceRelated_map_slots",
+          "before_line": 121,
+          "anchor": "/-- Slot embeddings commuting with partners send local face paths to global paths. -/",
+          "text": "omit [DecidableEq ι] in"
+        }
+      ]
+    },
+    {
+      "source": "GinibreProducts/Estimates/GraphIntegral.lean",
+      "before_sha256": "1787E514C84E85C098EA9CB23ACF76F4BF2C3531320B7AF38F491CF0E1452463",
+      "after_sha256": "71E7F6075D2C28D1D2C2E3CC5FE6A18259894CD1601EE7652F9D19726482F86C",
+      "newline": "LF",
+      "insertions": [
+        {
+          "declaration": "GinibreProducts.Estimates.exists_large_sideLength",
+          "before_line": 85,
+          "anchor": "/-- A maximal side is uniformly separated from zero when the perimeter is.",
+          "text": "omit [Fintype Face] [DecidableEq Face] in"
+        },
+        {
+          "declaration": "GinibreProducts.Estimates.positiveFaceFiber_subset_faceSimplex",
+          "before_line": 114,
+          "anchor": "",
+          "text": "omit [Fintype Face] [DecidableEq Face] in"
+        },
+        {
+          "declaration": "GinibreProducts.Estimates.sideLength_le_perimeter",
+          "before_line": 119,
+          "anchor": "",
+          "text": "omit [Fintype Face] [DecidableEq Face] in"
+        },
+        {
+          "declaration": "GinibreProducts.Estimates.scaleFaceCoordinates_mem_iff",
+          "before_line": 148,
+          "anchor": "",
+          "text": "omit [Fintype Face] [DecidableEq Face] in"
+        },
+        {
+          "declaration": "GinibreProducts.Estimates.scaleFaceCoordinates_positive_iff",
+          "before_line": 156,
+          "anchor": "",
+          "text": "omit [Fintype Face] [DecidableEq Face] in"
+        }
+      ]
+    },
+    {
+      "source": "GinibreProducts/Estimates/FaceLattice.lean",
+      "before_sha256": "AD53368602C2BABC9F0126920F2CF94025B016DA7819A5E4DD6D8A8F77F600E5",
+      "after_sha256": "D37AB15420731EA618C7BFCEC0ED6685F9647C3E356D1F370778DC7EECE24CE4",
+      "newline": "LF",
+      "insertions": [
+        {
+          "declaration": "GinibreProducts.Estimates.rescaledFaceCounts_mem_faceSimplex",
+          "before_line": 131,
+          "anchor": "",
+          "text": "omit [Fintype Face] [DecidableEq Face] in"
+        }
+      ]
+    },
+    {
+      "source": "GinibreProducts/Limits/GraphConvolution.lean",
+      "before_sha256": "1E4773B9C41A20E372C0F7DD4BCC7A15CD85986E294F32C90AA06AFA4D5951D7",
+      "after_sha256": "73D69A8B384A38204ED15770ECBF4A600BF50854EFA5854957C53A31EEA1BF9B",
+      "newline": "LF",
+      "insertions": [
+        {
+          "declaration": "GinibreProducts.Limits.prod_mixedGraphEdgeWeight_le",
+          "before_line": 97,
+          "anchor": "/-- The edge splitting is a bound on the two original side occurrences. -/",
+          "text": "omit [DecidableEq Face] in"
+        }
+      ]
+    },
+    {
+      "source": "GinibreProducts/Limits/GraphFaceBound.lean",
+      "before_sha256": "F5C7A074449665FCE6D7395907CDEF72C790692E2883113195A96238DEB75369",
+      "after_sha256": "3A9E09ECEAF84FB2452FFD6D30288381A99E40153B5336B4A79B1CB1C74B335A",
+      "newline": "LF",
+      "insertions": [
+        {
+          "declaration": "GinibreProducts.Limits.mixedGraphFaceKernelSum_eq",
+          "before_line": 35,
+          "anchor": "/-- The literal mixed face sum has exactly the singular and regular counts",
+          "text": "omit [Fintype Face] [DecidableEq Face] [Fintype Edge] in"
+        },
+        {
+          "declaration": "GinibreProducts.Limits.sum_singularFaceSides_card",
+          "before_line": 77,
+          "anchor": "/-- The total singular-side count is twice the number of edges outside `J`. -/",
+          "text": "omit [DecidableEq Face] in"
+        }
+      ]
+    }
+  ],
+  "fix_count": 10,
+  "source_log": "verification/cleanup-local-checks-02.log",
+  "no_other_sources_changed": true
+}

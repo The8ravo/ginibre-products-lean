@@ -1,0 +1,893 @@
+{
+  "schemaVersion": 1,
+  "status": "applied_and_frozen_pending_root_compiler",
+  "appliedUtc": "2026-10-16T03:24:26.813201+00:00",
+  "scope": "stage Ribbon local unused section instance omissions only",
+  "runId": "a50d742b-be14-40df-a275-0c2dd03df5dd",
+  "parentAuthorization": "Root confirmed run58230 terminal warnings-only exit1, all531compiled/noerrors, allworkersdrained, and authorized25reviewed Ribbon diagnostics+17confirmed bounded follow-ons.",
+  "proposal": "verification/batch10-warning-proposals-ribbon.json",
+  "proposalSha256": "2DEAFA7FD0ADDB2FD42C4AA2EF64956C70CE3D63656C8925F7E7699E86D820C0",
+  "sourceFiles": 14,
+  "operations": 42,
+  "observedWarningsAddressed": 25,
+  "confirmedBoundedFollowOns": 17,
+  "leanCompilerInvoked": false,
+  "verificationInputsEdited": false,
+  "gitActions": false,
+  "productionFilesEdited": false,
+  "mainTheoremBeforeSha256": "710433484D6C9C2F5F453133F8FA735497DFD0DE343A139DB92AE6B88B405D77",
+  "mathematicalGuardNotes": [
+    {
+      "source": "GinibreProducts/Ribbon/CycleBlockWords.lean",
+      "declaration": "BlockList.pointEquiv",
+      "line": 76,
+      "reason": "Uses positionEquiv L to identify a finite circuit with ZMod L. Keep NeZero L."
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleBlockWords.lean",
+      "declaration": "BlockList.lowerEmbedding_zero",
+      "line": 266,
+      "reason": "The formula uses literal 0:Fin r and 0:Fin L, so both NeZero r and NeZero L remain necessary to type the statement."
+    },
+    {
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "declaration": "HeightWord.terminal_letter",
+      "line": 529,
+      "reason": "Its conclusion contains ginibreLetter K, and its proof uses terminalPhase_letter. Preserve the genuine positive-K matrix-letter instance; no omission is proposed here."
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceCornerRows.lean",
+      "declaration": "TraceCorePruning.rowLength_eq",
+      "line": 318,
+      "reason": "Every actual interval-length branch explicitly supplies NeZero.pos K to the genuine period/length theorem. Retain the actual positive-K premise."
+    },
+    {
+      "source": "GinibreProducts/Ribbon/RibbonContourNaturality.lean",
+      "declaration": "LevelData.expandedColor_naturality",
+      "line": 437,
+      "reason": "The statement uses boundaryExpandColor and interior proof uses ginibreLetter K. Keep positive-K matrix-letter instance."
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceExpansionFaces.lean",
+      "declaration": "traceExpansionPhase_original",
+      "line": 72,
+      "reason": "The proof explicitly calls traceBoundaryPhase_boundaryStep_iterate with NeZero.pos K; retain this needed instance."
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TracePositivePacketEncoding.lean",
+      "declaration": "PresentedMatching.planOriginalLength_eq",
+      "line": 186,
+      "reason": "Uses actual TraceCornerRows.rowLength_eq, whose proof needs NeZero.pos K for period arithmetic. Retain this premise, along with the downstream original-slot chart depending on it."
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceCycleRows.lean",
+      "declaration": "TraceCorePruning.cycleRow_length",
+      "line": 93,
+      "reason": "Uses genuine actual interval rowLength_eq and its positive-K period arithmetic. Retain NeZero K. Preserve include hδ throughout the oriented coordinate APIs."
+    }
+  ],
+  "files": [
+    {
+      "path": "GinibreProducts/Ribbon/BoundaryTraceDecoder.lean",
+      "beforeSha256": "0A7FD225658BF26203D477C46EC2D8282CA000B4130BDF6696EA98EBB2337792",
+      "afterSha256": "E34FFE1D389C75A0423F0886DB63A0E0B4DAB343260B1C20ACF561F0725F342A",
+      "beforeBytes": 18403,
+      "afterBytes": 18422,
+      "lineEnding": "LF",
+      "onlyInsertedLocalOmitLines": true,
+      "proofBodiesFormulasAttributesDocumentationBytePreserved": true,
+      "edits": [
+        {
+          "declaration": "GinibreProducts.Ribbon.BoundaryTraceDecoder.Data.phase_start",
+          "originalDeclarationLine": 156,
+          "insertBeforeOriginalLine": 156,
+          "anchor": "theorem phase_start (j : Fin s) : D.facePhase j (D.start j) = 0 :=",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "Its unchanged proof is the newly instance-free BoundaryPhaseWord.phase_markedStart on the actual next/face phase. The type is only equality to zero in ZMod (2*K), whose additive structure does not need positive K. Existing omit [Fintype alpha] remains.",
+            "actualPositionalOrNamedCallerEditRequired": false,
+            "allProjectExplicitAtCallersReviewed": true
+          }
+        }
+      ]
+    },
+    {
+      "path": "GinibreProducts/Ribbon/CycleBlockWords.lean",
+      "beforeSha256": "9D794DF8228C032DF2609D2F3FDA97C92597DE1E411FBB3092627FE082FB6630",
+      "afterSha256": "AB0C6DA6568130C1574470B80FEB28253CE9664D677A3C9F8E149DDE46588F41",
+      "beforeBytes": 18543,
+      "afterBytes": 18679,
+      "lineEnding": "LF",
+      "onlyInsertedLocalOmitLines": true,
+      "proofBodiesFormulasAttributesDocumentationBytePreserved": true,
+      "edits": [
+        {
+          "declaration": "GinibreProducts.Ribbon.CycleBlockWords.BlockList.pointEquiv_apply",
+          "originalDeclarationLine": 79,
+          "insertBeforeOriginalLine": 79,
+          "anchor": "@[simp] theorem pointEquiv_apply (t : Fin r) (q : Fin (B.partition.gap t)) :",
+          "insertedText": "omit [NeZero r] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "The partition is now built from instance-free fromGaps, while positionEquiv L still genuinely needs NeZero L. The apply formula is rfl and does not need NeZero r.",
+            "actualPositionalOrNamedCallerEditRequired": false,
+            "allProjectExplicitAtCallersReviewed": true
+          }
+        },
+        {
+          "declaration": "GinibreProducts.Ribbon.CycleBlockWords.BlockList.colors_point",
+          "originalDeclarationLine": 94,
+          "insertBeforeOriginalLine": 94,
+          "anchor": "@[simp] theorem colors_point (t : Fin r) (q : Fin (B.partition.gap t)) :",
+          "insertedText": "omit [NeZero r] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "Uses B.pointEquiv.symm_apply_apply and congrArg on the actual block color; B.pointEquiv requires NeZero L but not NeZero r after partition loses the unused instances.",
+            "actualPositionalOrNamedCallerEditRequired": false,
+            "allProjectExplicitAtCallersReviewed": true
+          }
+        },
+        {
+          "declaration": "BlockList.colors_point_val",
+          "originalDeclarationLine": 99,
+          "insertBeforeOriginalLine": 99,
+          "anchor": "theorem colors_point_val (t : Fin r) (q : Fin (B.partition.gap t)) :",
+          "insertedText": "omit [NeZero r] in",
+          "reason": "confirmed_bounded_cascade",
+          "dependencyReview": "After colors_point loses NeZero r, the unchanged proof only rewrites colors_point then rfl. Its general t:Fin r is an argument and introduces no literal zero requiring NeZero r."
+        },
+        {
+          "declaration": "BlockList.colors_point_zero",
+          "originalDeclarationLine": 105,
+          "insertBeforeOriginalLine": 105,
+          "anchor": "theorem colors_point_zero (t : Fin r) :",
+          "insertedText": "omit [NeZero r] in",
+          "reason": "confirmed_bounded_cascade",
+          "dependencyReview": "After colors_point_val loses NeZero r, the unchanged proof only rewrites that theorem and canonicalColor_zero. The zero is a local gap coordinate whose positive bound is provided by B.partition.gap_pos t, not a NeZero r instance."
+        },
+        {
+          "declaration": "GinibreProducts.Ribbon.CycleBlockWords.BlockList.lowerEmbedding_val",
+          "originalDeclarationLine": 254,
+          "insertBeforeOriginalLine": 254,
+          "anchor": "@[simp] theorem lowerEmbedding_val (t : Fin r) :",
+          "insertedText": "omit [NeZero L] [NeZero r] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "The embedding is the actual finite partition positionEquiv at the original start. Its value proof only unfolds this finite coordinate and removes Nat.add_zero; no NeZero L or r is used.",
+            "actualPositionalOrNamedCallerEditRequired": false,
+            "allProjectExplicitAtCallersReviewed": true
+          }
+        },
+        {
+          "declaration": "BlockList.lowerEmbedding_strictMono",
+          "originalDeclarationLine": 260,
+          "insertBeforeOriginalLine": 260,
+          "anchor": "theorem lowerEmbedding_strictMono : StrictMono B.lowerEmbedding := by",
+          "insertedText": "omit [NeZero L] [NeZero r] in",
+          "reason": "confirmed_bounded_cascade",
+          "dependencyReview": "After lowerEmbedding_val loses both instances, the unchanged proof uses its two value equations and actual partition.strictMono on t.castSucc<u.castSucc. All carriers are ordinary Fin types, with no literal zero or cyclic quotient conversion."
+        }
+      ]
+    },
+    {
+      "path": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "beforeSha256": "E0F0EE6A9C3A14D829CD95A560C0D7A21855C4889F267E29743F231182A2E3EE",
+      "afterSha256": "25B56497053926AD2A9A694BE518C18FB932F4682E702E4042DF4716221E6E98",
+      "beforeBytes": 24506,
+      "afterBytes": 24582,
+      "lineEnding": "LF",
+      "onlyInsertedLocalOmitLines": true,
+      "proofBodiesFormulasAttributesDocumentationBytePreserved": true,
+      "edits": [
+        {
+          "declaration": "_private.GinibreProducts.Ribbon.CycleColoredContours.0.GinibreProducts.Ribbon.CycleColoredContours.HeightWord.cast_upper_residual",
+          "originalDeclarationLine": 221,
+          "insertBeforeOriginalLine": 221,
+          "anchor": "private theorem cast_upper_residual (i : Fin N) (m : ℕ) :",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "Only uses the actual finite level bound, Nat multiplication/subtraction casts and the instance-free cast_period in ZMod (2*K). No positive-modulus val operation occurs.",
+            "actualPositionalOrNamedCallerEditRequired": false,
+            "allProjectExplicitAtCallersReviewed": true
+          }
+        },
+        {
+          "declaration": "incomingPhase_add_residualLength",
+          "originalDeclarationLine": 229,
+          "insertBeforeOriginalLine": 229,
+          "anchor": "theorem incomingPhase_add_residualLength (i : Fin N) (m : ℕ) :",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "confirmed_bounded_cascade",
+          "dependencyReview": "After cast_upper_residual is instance-free, its unchanged four Boolean cases use only explicit phase/length formulas, cast_period/cast_upper_residual, casts and ring identities in ZMod (2*K). No ginibreLetter or positive-modulus val operation occurs."
+        },
+        {
+          "declaration": "GinibreProducts.Ribbon.CycleColoredContours.HeightWord.coreColor_min_vertexLevels",
+          "originalDeclarationLine": 500,
+          "insertBeforeOriginalLine": 500,
+          "anchor": "theorem coreColor_min_vertexLevels (τ : Bool) (a : (W.orientation τ).StartFlag) :",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "Surjectivity of the literal startEquiv and instance-free actual vertex-level formulas reduce the min-color equation by rfl. The unit-height word already constructs edgeColor; no global NeZero K is used.",
+            "actualPositionalOrNamedCallerEditRequired": false,
+            "allProjectExplicitAtCallersReviewed": true
+          }
+        },
+        {
+          "declaration": "GinibreProducts.Ribbon.CycleColoredContours.HeightWord.coreColor_partner",
+          "originalDeclarationLine": 522,
+          "insertBeforeOriginalLine": 521,
+          "anchor": "/-- Actual core mates keep the same forward edge color on the other side. -/",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "Uses the instance-free actual corePairing_partner, then the definition of coreColor and inverse startEquiv cancellation. Same-side geometric/word data remain intact.",
+            "actualPositionalOrNamedCallerEditRequired": false,
+            "allProjectExplicitAtCallersReviewed": true
+          }
+        }
+      ]
+    },
+    {
+      "path": "GinibreProducts/Ribbon/CyclePacketLevels.lean",
+      "beforeSha256": "8E60AABE025CD9CC03EE4F639E9F3F42D804D105D94737CCAEE8000BF31CE480",
+      "afterSha256": "F7CB9D7BEFE6F9E1A2C2D19A8B60BF76C598A0BCF396F8F8841C7FDB9EF301EC",
+      "beforeBytes": 5920,
+      "afterBytes": 5939,
+      "lineEnding": "LF",
+      "onlyInsertedLocalOmitLines": true,
+      "proofBodiesFormulasAttributesDocumentationBytePreserved": true,
+      "edits": [
+        {
+          "declaration": "GinibreProducts.Ribbon.CycleTraceDecoding.corePresentation_end",
+          "originalDeclarationLine": 24,
+          "insertBeforeOriginalLine": 24,
+          "anchor": "theorem corePresentation_end (a : (W.orientation τ).StartFlag) :",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "Its proof only maps r0 with the actual literal core FlagIso, rewrites the now instance-free corePresentation_start, then rfl. corePresentation and the HeightWord orientation/raw startPairing are defined without positive-K enumeration or ginibreLetter; the statement is the literal endpoint coordinate.",
+            "actualPositionalOrNamedCallerEditRequired": false,
+            "allProjectExplicitAtCallersReviewed": true
+          }
+        }
+      ]
+    },
+    {
+      "path": "GinibreProducts/Ribbon/EdgeSubdivisionRigidity.lean",
+      "beforeSha256": "8533A2A856628EF58A9B8A5A90897BD493EF7594DB7A64FE0F53F62915712EE8",
+      "afterSha256": "B3B2EA3AC89A5D0C1A93A5E1BA512C7DB017D1DE277D63ED80A3D23D4714B345",
+      "beforeBytes": 11790,
+      "afterBytes": 11832,
+      "lineEnding": "LF",
+      "onlyInsertedLocalOmitLines": true,
+      "proofBodiesFormulasAttributesDocumentationBytePreserved": true,
+      "edits": [
+        {
+          "declaration": "GinibreProducts.Ribbon.SignedPairing.EdgeEndpointAlgebra.pairLength_of_le",
+          "originalDeclarationLine": 186,
+          "insertBeforeOriginalLine": 186,
+          "anchor": "theorem pairLength_of_le (a : α) (hle : ℓ a ≤ ℓ (P.partner a)) :",
+          "insertedText": "omit [Fintype α] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "Uses the actual endpoint algebra H, instance-free across_initial, strip move/commute02 and finite-index Nat inequalities; no global enumeration of alpha is used. The include H wrapper must stay.",
+            "actualPositionalOrNamedCallerEditRequired": false,
+            "allProjectExplicitAtCallersReviewed": true
+          }
+        },
+        {
+          "declaration": "pairLength",
+          "originalDeclarationLine": 219,
+          "insertBeforeOriginalLine": 217,
+          "anchor": "include H in",
+          "insertedText": "omit [Fintype α] in",
+          "reason": "confirmed_bounded_cascade",
+          "dependencyReview": "After pairLength_of_le is instance-free, its unchanged two Nat comparison branches use only that theorem, partner involutivity, and symmetry. Keep the include H and documentation wrappers."
+        }
+      ]
+    },
+    {
+      "path": "GinibreProducts/Ribbon/OpenChainBlocks.lean",
+      "beforeSha256": "DBF5308A3CDFCACC3192AFD242150E1BA2BBC312060AE4AC43C28B9C4A69F9FC",
+      "afterSha256": "DF17F6B44533A38296B774EF917D9B61F605FD3F8C5961D77264D72DABCAD2E5",
+      "beforeBytes": 22537,
+      "afterBytes": 22613,
+      "lineEnding": "LF",
+      "onlyInsertedLocalOmitLines": true,
+      "proofBodiesFormulasAttributesDocumentationBytePreserved": true,
+      "edits": [
+        {
+          "declaration": "GinibreProducts.Ribbon.OpenChainBlocks.atMostOneLowerTurn_iff_card",
+          "originalDeclarationLine": 60,
+          "insertBeforeOriginalLine": 59,
+          "anchor": "/-- The numerical direct branch is exactly the original local turn condition. -/",
+          "insertedText": "omit [NeZero L] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "Both directions use finite lowerPositions, the now instance-free isLower_succ_iff/isLower_iff_lowerTurn, explicit interval bounds, and Nat equality arithmetic. No positive-L fact is used.",
+            "actualPositionalOrNamedCallerEditRequired": false,
+            "allProjectExplicitAtCallersReviewed": true
+          }
+        },
+        {
+          "declaration": "GinibreProducts.Ribbon.OpenChainBlocks.BlockList.colors_cut",
+          "originalDeclarationLine": 148,
+          "insertBeforeOriginalLine": 148,
+          "anchor": "theorem colors_cut (q : Fin (r + 2)) :",
+          "insertedText": "omit [NeZero L] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "Uses the actual finite partition, newly instance-free colors_point, colors_extend, endpointColor and canonicalColor_zero. The branch at L is evaluated directly; global NeZero L is unused.",
+            "actualPositionalOrNamedCallerEditRequired": false,
+            "allProjectExplicitAtCallersReviewed": true
+          }
+        },
+        {
+          "declaration": "colors_segment",
+          "originalDeclarationLine": 166,
+          "insertBeforeOriginalLine": 165,
+          "anchor": "/-- The complete sequence of each glued segment, including both endpoints. -/",
+          "insertedText": "omit [NeZero L] in",
+          "reason": "confirmed_bounded_cascade",
+          "dependencyReview": "After colors_cut is instance-free, its unchanged proof uses colors_point on interior positions and colors_cut/canonicalColor_last at the final position, with actual positive partition gaps. No global positive-L fact is needed."
+        },
+        {
+          "declaration": "colors_unitSteps",
+          "originalDeclarationLine": 178,
+          "insertBeforeOriginalLine": 178,
+          "anchor": "theorem colors_unitSteps : UnitSteps B.colors.extend L := by",
+          "insertedText": "omit [NeZero L] in",
+          "reason": "confirmed_bounded_cascade",
+          "dependencyReview": "After colors_segment is instance-free, its unchanged proof restricts each i<L to an actual finite partition interval, rewrites the two adjacent colors using colors_segment, and applies canonicalColor_unitSteps with literal peak inequalities. All necessary positivity comes from the actual partition."
+        }
+      ]
+    },
+    {
+      "path": "GinibreProducts/Ribbon/OpenChainCornerLists.lean",
+      "beforeSha256": "E51B9546D8C146C0333BE90F60EA4FC9B744C3D07AA8D0078AF9B9DDE56E5500",
+      "afterSha256": "7087068AB25A80F4C49C4BFCF1BB43354BBED960CDFBFA943867E53D8F078356",
+      "beforeBytes": 6941,
+      "afterBytes": 6960,
+      "lineEnding": "LF",
+      "onlyInsertedLocalOmitLines": true,
+      "proofBodiesFormulasAttributesDocumentationBytePreserved": true,
+      "edits": [
+        {
+          "declaration": "GinibreProducts.Ribbon.OpenChainCornerLists.middle_segmentCorners",
+          "originalDeclarationLine": 102,
+          "insertBeforeOriginalLine": 102,
+          "anchor": "theorem middle_segmentCorners {n : ℕ} (B : BlockList K (n + 2) L) (t : Fin (n + 1)) :",
+          "insertedText": "omit [NeZero L] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "Uses the already instance-free B.middle_peak_gt, converts the actual segment to canonicalInterior, and eliminates the two endpoint-equals-peak alternatives by the strict inequalities. The complete ordered corner list and each occurrence remain unchanged; no global NeZero L fact is used.",
+            "allProjectExplicitAtCallersReviewed": true,
+            "actualPositionalOrNamedCallerEditRequired": false
+          }
+        }
+      ]
+    },
+    {
+      "path": "GinibreProducts/Ribbon/OwnedBoundaryMarks.lean",
+      "beforeSha256": "1CEC1DFF12E070B3CBDE9FEAEDBE1A5A05CAFECE91AF15D40AC7BEA329EEF45B",
+      "afterSha256": "D0B1FB948358BDD99030DE7FEFB91A328812FAA0F6DA8D39B93A246C550D6916",
+      "beforeBytes": 5392,
+      "afterBytes": 5430,
+      "lineEnding": "LF",
+      "onlyInsertedLocalOmitLines": true,
+      "proofBodiesFormulasAttributesDocumentationBytePreserved": true,
+      "edits": [
+        {
+          "declaration": "GinibreProducts.Ribbon.SignedPairing.natCard_ownedBoundaryMarkChoices",
+          "originalDeclarationLine": 54,
+          "insertBeforeOriginalLine": 54,
+          "anchor": "theorem natCard_ownedBoundaryMarkChoices [Fintype α] {s : ℕ} (marked : Fin s → β) :",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "Uses Nat.card_pi, product congruence and the already instance-free natCard_ownedBoundaryMark. Exact original mark fibres/closed Fin positions remain; no positive-K operation is used. Fintype alpha remains.",
+            "allProjectExplicitAtCallersReviewed": true,
+            "actualPositionalOrNamedCallerEditRequired": false
+          }
+        },
+        {
+          "declaration": "GinibreProducts.Ribbon.SignedPairing.ownedBoundaryMarkChoices_injective",
+          "originalDeclarationLine": 74,
+          "insertBeforeOriginalLine": 73,
+          "anchor": "/-- Marks on distinct labelled faces remain distinct original positions. -/",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "Applies the already instance-free ownedBoundaryMark_label twice to an equality of the actual BoundarySlots positions and transports face labels. This is pure occurrence/label injectivity; no K positivity is used.",
+            "allProjectExplicitAtCallersReviewed": true,
+            "actualPositionalOrNamedCallerEditRequired": false
+          }
+        }
+      ]
+    },
+    {
+      "path": "GinibreProducts/Ribbon/OwnedCornerSeries.lean",
+      "beforeSha256": "7DC593B80716481CA243DA42BBD2A340F5A2DA62FE23960DA4628E07F3598190",
+      "afterSha256": "0F96F9269DE00F1BF02AF4346884BF0F7E5CFB1C7FA301DC6DA5DDC69B091E3B",
+      "beforeBytes": 20426,
+      "afterBytes": 20447,
+      "lineEnding": "LF",
+      "onlyInsertedLocalOmitLines": true,
+      "proofBodiesFormulasAttributesDocumentationBytePreserved": true,
+      "edits": [
+        {
+          "declaration": "GinibreProducts.Ribbon.OwnedCornerSeries.corner_gradeSeries",
+          "originalDeclarationLine": 391,
+          "insertBeforeOriginalLine": 390,
+          "anchor": "/-- The corner series is identified from its actual unpointed carriers. -/",
+          "insertedText": "omit [Fintype α] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "For one fixed actual owner-fibre occurrence a, extensionality of power series reduces each coefficient to the certified local Nat.card_cornerContourAtPeaks formula. The proof never enumerates alpha. Keep NeZero K, local admissibility, and the existing omit Fintype beta; global Fintype alpha remains required by the later full owned-product counts.",
+            "allProjectExplicitAtCallersReviewed": true,
+            "actualPositionalOrNamedCallerEditRequired": false
+          }
+        }
+      ]
+    },
+    {
+      "path": "GinibreProducts/Ribbon/RibbonContourNaturality.lean",
+      "beforeSha256": "8BAFF1867D9A6C40B4D1E4B8FB4010E59BCF026AD90A75BAC9499AF9BCBA85E7",
+      "afterSha256": "F74E8D1ED9239669394EA077E079BA160F3F47479A71B33A21646A05F638A058",
+      "beforeBytes": 22209,
+      "afterBytes": 22247,
+      "lineEnding": "LF",
+      "onlyInsertedLocalOmitLines": true,
+      "proofBodiesFormulasAttributesDocumentationBytePreserved": true,
+      "edits": [
+        {
+          "declaration": "GinibreProducts.Ribbon.RibbonColoredContours.LevelData.expandedNext_naturality",
+          "originalDeclarationLine": 390,
+          "insertBeforeOriginalLine": 390,
+          "anchor": "theorem expandedNext_naturality (m : H.orientation.StartFlag → ℕ)",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "Splits the actual finite expanded slot into retained-last or interior. The terminal case uses actual boundaryStep naturality and already instance-free expandedSlotEquiv_last/zero; the interior case uses only explicit Fin successor/cast equations and boundaryExpandNext. No contour matching, matrix letter, phase modulus positivity, or K nonzero operation is used.",
+            "actualPositionalOrNamedCallerEditRequired": false,
+            "allProjectExplicitAtCallersReviewed": true
+          }
+        },
+        {
+          "declaration": "LevelData.expandedNext_relabel",
+          "originalDeclarationLine": 410,
+          "insertBeforeOriginalLine": 410,
+          "anchor": "theorem expandedNext_relabel (m : H.orientation.StartFlag → ℕ) :",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "confirmed_bounded_cascade",
+          "dependencyReview": "After expandedNext_naturality is instance-free, its unchanged proof uses only Equiv.ext, expandedSlotEquiv surjectivity, permCongr_apply/inverse simplification, and that naturality theorem. The type contains only finite block successor permutations and casts, no ginibreLetter or contour carrier."
+        }
+      ]
+    },
+    {
+      "path": "GinibreProducts/Ribbon/TraceCornerRows.lean",
+      "beforeSha256": "4D83835CBE26BCE374CCE0A8B82C5F88D802F712A267A4EAB32F54858E127095",
+      "afterSha256": "1BFC566F1ED4C8287B2036DB36EF57E06A2ECF6ACD00636ED6607C6C6F69C5DC",
+      "beforeBytes": 24757,
+      "afterBytes": 24909,
+      "lineEnding": "LF",
+      "onlyInsertedLocalOmitLines": true,
+      "proofBodiesFormulasAttributesDocumentationBytePreserved": true,
+      "edits": [
+        {
+          "declaration": "GinibreProducts.Ribbon.TraceCorePruning.rowOutgoingPhase_eq",
+          "originalDeclarationLine": 231,
+          "insertBeforeOriginalLine": 231,
+          "anchor": "theorem rowOutgoingPhase_eq (a : D.core.orientation.StartFlag) :",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "Unfolds outgoingPhase, rewrites already instance-free rowDown_eq and rowStartLevel_eq, then applies traceBoundaryPhase_eq_signed_startLevel, whose full public statement has K:Nat and no NeZero instance. This is signed additive phase equality only; rowLength_eq still explicitly needs NeZero.pos K.",
+            "actualPositionalOrNamedCallerEditRequired": false,
+            "allProjectExplicitAtCallersReviewed": true
+          }
+        },
+        {
+          "declaration": "TraceCorePruning.rowPhase_eq",
+          "originalDeclarationLine": 240,
+          "insertBeforeOriginalLine": 239,
+          "anchor": "/-- The actual preceding retained side fixes the row's phase. -/",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "confirmed_bounded_cascade",
+          "dependencyReview": "After rowOutgoingPhase_eq is instance-free, the unchanged proof uses actual history tracePreviousRetained_eq (defined with no NeZero variable), sideStartEquiv inverse law, and additive congrArg of that phase equality. incomingPhase/outgoingPhase are arbitrary-ZMod additive expressions, not matrix-letter values."
+        },
+        {
+          "declaration": "GinibreProducts.Ribbon.TraceCorePruning.rowIncomingLevel_eq",
+          "originalDeclarationLine": 259,
+          "insertBeforeOriginalLine": 259,
+          "anchor": "theorem rowIncomingLevel_eq (a : D.core.orientation.StartFlag) :",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "Uses tracePreviousRetained_eq from TraceCornerPhases (namespace has no NeZero variable), the actual history and sideStartEquiv inverse law, then instance-free rowStartLevel_eq. No positive-K or matrix-letter theorem appears in its type/proof.",
+            "actualPositionalOrNamedCallerEditRequired": false,
+            "allProjectExplicitAtCallersReviewed": true
+          }
+        },
+        {
+          "declaration": "GinibreProducts.Ribbon.TraceCorePruning.rowOutgoingLevel_eq",
+          "originalDeclarationLine": 267,
+          "insertBeforeOriginalLine": 267,
+          "anchor": "theorem rowOutgoingLevel_eq (a : D.core.orientation.StartFlag) :",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "Rewrites the actual retained side-start inverse law and applies instance-free rowEndLevel_eq. The statement only identifies existing bounded actual endpoint levels; no positive-K or matrix-letter theorem is used.",
+            "actualPositionalOrNamedCallerEditRequired": false,
+            "allProjectExplicitAtCallersReviewed": true
+          }
+        },
+        {
+          "declaration": "TraceCorePruning.rowIncoming_up",
+          "originalDeclarationLine": 283,
+          "insertBeforeOriginalLine": 283,
+          "anchor": "private theorem rowIncoming_up (a : D.core.orientation.StartFlag)",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "confirmed_bounded_cascade",
+          "dependencyReview": "After rowIncomingLevel_eq is instance-free, this helper only rewrites that equality and instance-free rowRetainedLevel_eq, applies LevelData.down_eq_false_iff, and rewrites previous_endLevel. LevelData these declarations are before any NeZero K section instance. Unit steps themselves supply the local strict adjacent-height relation."
+        },
+        {
+          "declaration": "TraceCorePruning.rowIncoming_down",
+          "originalDeclarationLine": 292,
+          "insertBeforeOriginalLine": 292,
+          "anchor": "private theorem rowIncoming_down (a : D.core.orientation.StartFlag)",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "confirmed_bounded_cascade",
+          "dependencyReview": "After rowIncomingLevel_eq is instance-free, this helper only rewrites that equality and instance-free rowRetainedLevel_eq, applies LevelData.down_eq_true_iff, and rewrites previous_endLevel. All those LevelData height declarations have no NeZero instance; local unit steps preserve actual adjacent levels."
+        },
+        {
+          "declaration": "TraceCorePruning.rowOutgoing_up",
+          "originalDeclarationLine": 301,
+          "insertBeforeOriginalLine": 301,
+          "anchor": "private theorem rowOutgoing_up (a : D.core.orientation.StartFlag)",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "confirmed_bounded_cascade",
+          "dependencyReview": "After rowOutgoingLevel_eq is instance-free, this helper only rewrites that equality and instance-free rowRetainedLevel_eq, then applies LevelData.down_eq_false_iff (defined with no NeZero instance). Actual unit heights imply the local +1 relation."
+        },
+        {
+          "declaration": "TraceCorePruning.rowOutgoing_down",
+          "originalDeclarationLine": 309,
+          "insertBeforeOriginalLine": 309,
+          "anchor": "private theorem rowOutgoing_down (a : D.core.orientation.StartFlag)",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "confirmed_bounded_cascade",
+          "dependencyReview": "After rowOutgoingLevel_eq is instance-free, this helper only rewrites that equality and instance-free rowRetainedLevel_eq, then applies LevelData.down_eq_true_iff (defined with no NeZero instance). Actual unit heights imply the local +1 relation."
+        }
+      ]
+    },
+    {
+      "path": "GinibreProducts/Ribbon/TraceCycleRows.lean",
+      "beforeSha256": "85500F5D549EE62B4FCCDF8D799F0F18B5426E1DF4E6525564FF555CAA46EB77",
+      "afterSha256": "2F82A3FEAFEF1B15A8C8D9CB99243DC8C9FF85EBAFF7942D211FA34409537BC1",
+      "beforeBytes": 16319,
+      "afterBytes": 16414,
+      "lineEnding": "LF",
+      "onlyInsertedLocalOmitLines": true,
+      "proofBodiesFormulasAttributesDocumentationBytePreserved": true,
+      "edits": [
+        {
+          "declaration": "GinibreProducts.Ribbon.TraceCorePruning.cycleRow_level",
+          "originalDeclarationLine": 41,
+          "insertBeforeOriginalLine": 41,
+          "anchor": "theorem cycleRow_level (x : CycleColoredContours.Coordinate D.cycleVertexCount) :",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "The actual normalization FlagIso level theorem and HeightWord.vertexLevel_startEquiv identify two existing bounded quotient heights. TraceCycleNormalization declares no NeZero K section variable (it derives local positivity internally when needed). HeightWord vertex-level declarations precede its NeZero section. Preserve the global include hδ, which fixes the actual oriented coordinate chart.",
+            "actualPositionalOrNamedCallerEditRequired": false,
+            "allProjectExplicitAtCallersReviewed": true
+          }
+        },
+        {
+          "declaration": "GinibreProducts.Ribbon.TraceCorePruning.cycleRow_previous_down",
+          "originalDeclarationLine": 71,
+          "insertBeforeOriginalLine": 71,
+          "anchor": "theorem cycleRow_previous_down (x : CycleColoredContours.Coordinate D.cycleVertexCount) :",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "The unchanged proof uses already instance-free cycleRow_down, private cycleRow_previous_index, and the actual coordinate inverse law. It contains only raw Bool roles and boundary predecessor coordinates. Keep include hδ; no positive-K matrix-letter or contour carrier appears.",
+            "actualPositionalOrNamedCallerEditRequired": false,
+            "allProjectExplicitAtCallersReviewed": true
+          }
+        },
+        {
+          "declaration": "TraceCorePruning.cycleRow_passage",
+          "originalDeclarationLine": 79,
+          "insertBeforeOriginalLine": 79,
+          "anchor": "theorem cycleRow_passage (x : CycleColoredContours.Coordinate D.cycleVertexCount) :",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "confirmed_bounded_cascade",
+          "dependencyReview": "After cycleRow_previous_down is instance-free, the unchanged simp proof only unfolds the two passage definitions and uses that theorem plus already instance-free cycleRow_down. Both passage values depend only on actual Bool direction pairs. Keep include hδ."
+        },
+        {
+          "declaration": "TraceCorePruning.cycleRow_phase",
+          "originalDeclarationLine": 84,
+          "insertBeforeOriginalLine": 84,
+          "anchor": "theorem cycleRow_phase (x : CycleColoredContours.Coordinate D.cycleVertexCount) :",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "confirmed_bounded_cascade",
+          "dependencyReview": "After the separately reviewed rowPhase_eq, cycleRow_previous_down and cycleRow_level omits, the proof uses only those identities and LevelData.incomingPhase_eq_signed, defined before its NeZero section. HeightWord.incomingPhase is an arbitrary ZMod additive formula. No length/count or ginibreLetter theorem occurs. Keep include hδ."
+        },
+        {
+          "declaration": "TraceCorePruning.cycleRow_phase_start",
+          "originalDeclarationLine": 150,
+          "insertBeforeOriginalLine": 150,
+          "anchor": "theorem cycleRow_phase_start (a : ((W).orientation τ).StartFlag) :",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "confirmed_bounded_cascade",
+          "dependencyReview": "After cycleRow_phase is instance-free, its proof is actual startEquiv surjectivity, inverse simplification and that phase equality. Its type is solely equality of existing phase functions, with no partial contour or matrix letter. Keep include hδ."
+        }
+      ]
+    },
+    {
+      "path": "GinibreProducts/Ribbon/TraceExpansionFaces.lean",
+      "beforeSha256": "EBE1BA84C58663576FE054F79342FF58F5CCF53DEC25270F06CBD9C9B35FA457",
+      "afterSha256": "961F2C46F91F7A6416E1ED597E777DD97CD5554FE0A2A017A77FCD55263A471E",
+      "beforeBytes": 5028,
+      "afterBytes": 5047,
+      "lineEnding": "LF",
+      "onlyInsertedLocalOmitLines": true,
+      "proofBodiesFormulasAttributesDocumentationBytePreserved": true,
+      "edits": [
+        {
+          "declaration": "GinibreProducts.Ribbon.RibbonPruningTransport.traceExpansionSlots_label",
+          "originalDeclarationLine": 55,
+          "insertBeforeOriginalLine": 55,
+          "anchor": "theorem traceExpansionSlots_label (hSides : t.ContractsDeletedSides)",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "Actual ownership equality is transported through cornerFace, the actual pruning face equivalence, and its inverse law. The proof uses expansionStartEquiv_ownedStart (already instance-free), ownedStart_eq_iff and corner_face; it never uses positive K, modulus division, or matrix-letter values. The theorem only identifies the literal indexed face label. Keep NeZero K in traceExpansionPhase_original, which explicitly uses NeZero.pos K, and in the later ginibreLetter color theorem.",
+            "actualPositionalOrNamedCallerEditRequired": false,
+            "allProjectExplicitAtCallersReviewed": true
+          }
+        }
+      ]
+    },
+    {
+      "path": "GinibreProducts/Ribbon/TracePositivePacketEncoding.lean",
+      "beforeSha256": "D384EEC61D4602D1C87829D298E0D3442343E6D222979DE5352FF3B4A920AA1E",
+      "afterSha256": "6FDCFC06EFBD3CEDF5C906B94CA5B65C5B5F194DC6F72B2089D98BFFED613F60",
+      "beforeBytes": 12093,
+      "afterBytes": 12169,
+      "lineEnding": "LF",
+      "onlyInsertedLocalOmitLines": true,
+      "proofBodiesFormulasAttributesDocumentationBytePreserved": true,
+      "edits": [
+        {
+          "declaration": "GinibreProducts.Ribbon.TracePositiveClassFibre.PresentedMatching.planPhase_eq",
+          "originalDeclarationLine": 111,
+          "insertBeforeOriginalLine": 111,
+          "anchor": "theorem planPhase_eq",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "Rewrites the instance-free planLevelData_eq_pullback, then uses LevelData.pullback_incomingPhase (defined before any NeZero instance). Only actual signed phases and the orientation-preserving chart occur; no actual residual-period counting or matrix-letter evaluation needs this section instance.",
+            "actualPositionalOrNamedCallerEditRequired": false,
+            "allProjectExplicitAtCallersReviewed": true
+          }
+        },
+        {
+          "declaration": "GinibreProducts.Ribbon.TracePositiveClassFibre.PresentedMatching.planResidualLength_eq",
+          "originalDeclarationLine": 119,
+          "insertBeforeOriginalLine": 119,
+          "anchor": "theorem planResidualLength_eq",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "Rewrites instance-free planLevelData_eq_pullback, then applies instance-free LevelData.pullback_residualLength. ResidualLength/planPeriods are existing Nat formulas and the exact chart preserves levels/passages. The actual original-length theorem later genuinely uses rowLength_eq and retains positive K.",
+            "actualPositionalOrNamedCallerEditRequired": false,
+            "allProjectExplicitAtCallersReviewed": true
+          }
+        },
+        {
+          "declaration": "PresentedMatching.planRowSlots_val",
+          "originalDeclarationLine": 145,
+          "insertBeforeOriginalLine": 145,
+          "anchor": "theorem planRowSlots_val",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "confirmed_bounded_cascade",
+          "dependencyReview": "After planResidualLength_eq is instance-free, computational planRowSlots is Equiv.sigmaCongr of instance-free planStartEquiv and finCongr of the residual-length equality. It therefore drops only the implicit NeZero instance; this theorem is unchanged rfl on Fin.val. Whole-project explicit @ searches for planRowSlots and affected helpers return no callers, and the only ordinary consumer is this local theorem. No positional proof-parameter removal."
+        },
+        {
+          "declaration": "GinibreProducts.Ribbon.TracePositiveClassFibre.PresentedMatching.planOwner_eq",
+          "originalDeclarationLine": 166,
+          "insertBeforeOriginalLine": 166,
+          "anchor": "theorem planOwner_eq",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "Uses the actual SAME suppression recovery square and certified IsSuppression.sides_naturality plus instance-free planTerminalIso_side. This is equality of actual quotient side/owner charts; no letter, contour or period-count theorem uses the section NeZero K. Actual positivity hK remains in PresentedMatching.",
+            "actualPositionalOrNamedCallerEditRequired": false,
+            "allProjectExplicitAtCallersReviewed": true
+          }
+        }
+      ]
+    }
+  ],
+  "mainTheoremAfterSha256": "710433484D6C9C2F5F453133F8FA735497DFD0DE343A139DB92AE6B88B405D77"
+}

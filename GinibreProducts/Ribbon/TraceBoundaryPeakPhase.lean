@@ -34,7 +34,8 @@ theorem ginibreLetter_startLevel_eq_top_iff (K : ℕ) [NeZero K]
   rw [heq]
   by_cases h : p.val < K <;>
     simp only [ginibreLetter, h, ↓reduceDIte, Bool.toNat_false, Bool.toNat_true,
-      Nat.add_zero] <;> omega
+      Nat.add_zero]
+  omega
 
 theorem traceBoundaryStartLevel_eq_top_iff_phase {s K : ℕ} [NeZero K]
     (n : Fin s → ℕ) (M : Probability.PerfectMatching (MixedTraceSlots K n))

@@ -25,6 +25,7 @@ open scoped PowerSeries
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable {R : Type*} [CommRing R] [Algebra ℚ R]
+omit [Algebra ℚ R] in
 
 private theorem sum_Icc_one_succ_sub_one_eq_range
     (f : ℕ → R) (n : ℕ) :
@@ -47,6 +48,7 @@ private theorem sum_Icc_one_succ_sub_one_eq_range
     · omega
   · intro r hr
     rfl
+omit [Algebra ℚ R] in
 
 private theorem coeff_mul_of_coeff_eq_upto
     (f g h : PowerSeries R) (n : ℕ)
@@ -59,6 +61,8 @@ private theorem coeff_mul_of_coeff_eq_upto
     have := Finset.mem_antidiagonal.mp hp
     omega
   rw [heq p.2 hq]
+
+omit [Algebra ℚ R] in
 
 /-- Multiplication by a formal matrix geometric series is coefficientwise a
 finite sum of powers. -/

@@ -14,6 +14,7 @@ variable {I : Type*} [Fintype I] [DecidableEq I]
 
 def simplexQuarterHomogeneity (I : Type*) [Fintype I] : ℝ :=
   (-3 / 4 : ℝ) * (Fintype.card (Option I) : ℝ)
+omit [DecidableEq I] in
 
 theorem simplexSideLength_smul (L : ℝ) (z : I → ℝ) (j : Option I) :
     simplexSideLength L (L • z) j = L * simplexSideLength 1 z j := by
@@ -22,10 +23,14 @@ theorem simplexSideLength_smul (L : ℝ) (z : I → ℝ) (j : Option I) :
     simp [simplexSideLength, Pi.smul_apply, smul_eq_mul, Finset.mul_sum, mul_sub]
   | some i => rfl
 
+omit [DecidableEq I] in
+
 theorem simplexPositive_smul_iff {L : ℝ} (hL : 0 < L) (z : I → ℝ) :
     (∀ j : Option I, 0 < simplexSideLength L (L • z) j) ↔
       ∀ j : Option I, 0 < simplexSideLength 1 z j := by
   simp_rw [simplexSideLength_smul, mul_pos_iff_of_pos_left hL]
+
+omit [DecidableEq I] in
 
 theorem simplexQuarterEnvelope_smul {L : ℝ} (hL : 0 < L) (z : I → ℝ) :
     simplexQuarterEnvelope L (L • z) =
@@ -53,6 +58,8 @@ theorem simplexQuarterEnvelope_smul {L : ℝ} (hL : 0 < L) (z : I → ℝ) :
       fun h => hz ((simplexPositive_smul_iff hL z).mp h)
     simp only [simplexQuarterEnvelope, if_neg hz, if_neg hscaled, mul_zero]
 
+omit [DecidableEq I] in
+
 theorem simplexQuarterEnvelope_eq_unit {L : ℝ} (hL : 0 < L) (z : I → ℝ) :
     simplexQuarterEnvelope L z =
       L ^ simplexQuarterHomogeneity I * simplexQuarterEnvelope 1 (L⁻¹ • z) := by
@@ -65,6 +72,7 @@ theorem integrable_simplexQuarterEnvelope_of_pos {L : ℝ} (hL : 0 < L) :
     (inv_ne_zero hL.ne')).const_mul (L ^ simplexQuarterHomogeneity I)
   refine h.congr ?_
   exact Filter.Eventually.of_forall (fun z => (simplexQuarterEnvelope_eq_unit hL z).symm)
+omit [DecidableEq I] in
 
 theorem integral_simplexHomogeneousPullback (f : (I → ℝ) → ℝ) {L : ℝ} (hL : 0 < L) :
     (∫ z : I → ℝ, L ^ simplexQuarterHomogeneity I * f (L⁻¹ • z)) =
@@ -87,6 +95,8 @@ theorem integral_simplexHomogeneousPullback (f : (I → ℝ) → ℝ) {L : ℝ} 
       rw [Real.rpow_add hL, Real.rpow_natCast]
       ring
     _ = _ := by rw [hexp]
+
+omit [DecidableEq I] in
 
 theorem integral_simplexQuarterEnvelope_scaling {L : ℝ} (hL : 0 < L) :
     (∫ z : I → ℝ, simplexQuarterEnvelope L z) =

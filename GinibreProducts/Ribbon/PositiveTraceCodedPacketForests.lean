@@ -37,6 +37,7 @@ def codedRetained {mode : (P).Pair → Bool} (δ : MixedGraphDecoration P K mode
     (e : (P).Pair) (side : Bool) : LiteralRetainedCorner K :=
   graphLiteralCorner P δ.1 δ.2.1 ((C) (e, side))
 
+omit [NeZero K] in
 /-- Every finite outer decoration is realized by an actual plan, so its
 retained corners inherit admissibility from the colored ribbon itself. -/
 theorem codedRetained_admissible (hs : 0 < s) {mode : (P).Pair → Bool}
@@ -158,6 +159,7 @@ theorem finite_sigmaPlanRows (hs : 0 < s) (m : LiteralSideCounts (markedSideData
     Finite (Σ D : EdgeSubdivisionColors.Plan P K, PlanRows hs D m) :=
   Finite.of_equiv (assembledForests (K := K) m) (planRowsEquivAssembled (K := K) hs m).symm
 
+omit [NeZero K] in
 private theorem edgeDataSeries_eq_graph (colors : (P).RotationOrbit → Fin (K + 1))
     (sign : Fin (2 * E) → Bool) (e : (P).Pair) (mode : Bool)
     (data : MixedEdgeData K (mixedGraphEndpointColor P colors e false)

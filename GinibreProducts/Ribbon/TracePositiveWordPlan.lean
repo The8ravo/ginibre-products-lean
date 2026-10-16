@@ -85,10 +85,6 @@ private theorem pairHolonomy_eq (a : A.core.reduced.orientation.StartFlag) :
         A.reducedRaw.strip]
       cases A.reducedRaw.raw a.val <;> rfl
 
-private theorem pairedStart_eq (a : A.core.reduced.orientation.StartFlag) :
-    A.pairedStart a = A.core.reduced.orientation.normalizedStart (A.core.reduced.map.r2 a.val) :=
-  Subtype.ext rfl
-
 private theorem pairedWidth (a : A.core.reduced.orientation.StartFlag) :
     A.core.openLength (A.pairedStart a) = A.core.openLength a :=
   A.core.suppression.extractedWidth_partner A.core.history.isSuppression

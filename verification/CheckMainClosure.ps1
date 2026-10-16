@@ -1,5 +1,9 @@
 param()
 $ErrorActionPreference = 'Stop'
+# Lean emits UTF-8; decode native output before recording proof diagnostics.
+$projectUtf8 = [System.Text.UTF8Encoding]::new($false)
+[Console]::OutputEncoding = $projectUtf8
+$OutputEncoding = $projectUtf8
 $projectDir = Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $projectDir
 $modules = @(& ./CheckProject.ps1 -ListOnly)
@@ -17,27 +21,35 @@ $sources = @($modules | ForEach-Object {
     sourceSha256=(Get-FileHash -LiteralPath $relative -Algorithm SHA256).Hash}
 })
 $toolPaths = @('CheckProject.ps1', 'CheckLean.ps1', 'lean-toolchain', 'lakefile.toml',
-  'lake-manifest.json', 'verification/VerifyAxiomAudit.ps1', 'verification/CheckMainClosure.ps1')
+  'lake-manifest.json', 'verification/VerifyAxiomAudit.ps1', 'verification/CheckMainClosure.ps1',
+  'verification/BuildLean.py')
 $toolHashes = @($toolPaths | ForEach-Object {
   [ordered]@{path=$_;sha256=(Get-FileHash -LiteralPath $_ -Algorithm SHA256).Hash}
 })
 $buildLog = 'verification/main-closure-fresh-build.log'
+$freshStartedUtc = [DateTimeOffset]::UtcNow
 & ./CheckProject.ps1 2>&1 | Tee-Object -FilePath $buildLog
 if ($LASTEXITCODE -ne 0) { throw ('Fresh closure compilation failed: ' + $LASTEXITCODE) }
-$lines = @(Get-Content -LiteralPath $buildLog)
-$auditStart = -1
-$auditEnd = $lines.Count
-for ($i = 0; $i -lt $lines.Count; $i++) {
-  if ($lines[$i] -match '^Checking Lean source:.*[\\/]Audit[\\/]MainCompletion\.lean$') {
-    $auditStart = $i
-  } elseif ($auditStart -ge 0 -and $lines[$i] -match '^Checking ') {
-    $auditEnd = $i
-    break
-  }
+$checkpoint = Get-Content -LiteralPath 'verification/parallel-checkpoint.json' -Raw | ConvertFrom-Json
+if (-not $checkpoint.complete -or -not $checkpoint.warningsAsErrors -or
+    $checkpoint.modules -ne $modules.Count -or $checkpoint.completed -ne $modules.Count -or
+    $checkpoint.reused -ne 0 -or @($checkpoint.warningModules).Count -ne 0 -or
+    [DateTimeOffset]$checkpoint.startedUtc -lt $freshStartedUtc) {
+  throw 'The final certificate requires one complete fresh, warning-free closure with no checkpoint reuse.'
 }
-if ($auditStart -lt 0) { throw 'The fresh main completion audit was not found in the compiler log.' }
+$accepted = @{}
+foreach ($entry in $checkpoint.accepted) {
+  if ($accepted.ContainsKey($entry.module)) { throw ('Duplicate scheduler module: ' + $entry.module) }
+  if ($entry.warningFree -ne $true) { throw ('The final source closure contains a module with warnings: ' + $entry.module) }
+  $accepted[$entry.module] = $entry
+}
+if ($accepted.Count -ne $modules.Count -or @($modules | Where-Object { -not $accepted.ContainsKey($_) }).Count) {
+  throw 'The scheduler receipt does not contain exactly the actual audit source closure.'
+}
+$moduleAuditLog = 'verification/parallel-module-logs/Audit.MainCompletion.log'
+if (-not (Test-Path -LiteralPath $moduleAuditLog)) { throw 'The fresh main completion audit log is missing.' }
 $auditLog = 'verification/main-completion-fresh-audit.log'
-$lines[$auditStart..($auditEnd - 1)] | Set-Content -LiteralPath $auditLog -Encoding utf8
+Copy-Item -LiteralPath $moduleAuditLog -Destination $auditLog -Force
 & ./verification/VerifyAxiomAudit.ps1 -AuditSource 'Audit/MainCompletion.lean' `
   -AuditLog $auditLog -ExpectedCount 2 2>&1 |
   Tee-Object -FilePath 'verification/main-completion-axiom-validation.log'
@@ -51,6 +63,10 @@ $artifacts = @($sources | ForEach-Object {
       (Get-Item -LiteralPath $objectPath).LastWriteTimeUtc -lt
         (Get-Item -LiteralPath $_.source).LastWriteTimeUtc) {
     throw ('A fresh object is missing: ' + $_.module)
+  }
+  if ($accepted[$_.module].sourceSha256 -ne $_.sourceSha256 -or
+      $accepted[$_.module].objectSha256 -ne (Get-FileHash -LiteralPath $objectPath -Algorithm SHA256).Hash) {
+    throw ('The fresh scheduler receipt does not match the final source and object: ' + $_.module)
   }
   [ordered]@{module=$_.module;source=$_.source;sourceSha256=$_.sourceSha256;
     object=$objectPath;objectSha256=(Get-FileHash -LiteralPath $objectPath -Algorithm SHA256).Hash}

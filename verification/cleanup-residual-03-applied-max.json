@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-10-16T01:52:29.7230516Z",
+  "owner": "/root/reuse_audit_max",
+  "status": "applied_sources_frozen_pending_root_compilation",
+  "authorization": "Root request following parallel run48676 terminal exit1 with all workers drained and 64 accepted modules.",
+  "scope": [
+    "GinibreProducts/Estimates/FaceLattice.lean",
+    "verification/cleanup-residual-03-applied-max.json"
+  ],
+  "compiler_run": false,
+  "tools_edited": false,
+  "git_run": false,
+  "edits": [
+    {
+      "path": "GinibreProducts/Estimates/FaceLattice.lean",
+      "sha256_before": "D37AB15420731EA618C7BFCEC0ED6685F9647C3E356D1F370778DC7EECE24CE4",
+      "sha256_after": "2E618575CDE368626BE4E86F65D192EFBFBB697B53C647C96CD3B2107922DFD1",
+      "encoding": "UTF-8 without BOM",
+      "line_endings_before": "LF",
+      "line_endings_after": "LF",
+      "declaration": "GinibreProducts.Estimates.standardFaceCounts_mem_standardFaceSimplex",
+      "original_declaration_line": 154,
+      "inserted_omit_line": 154,
+      "declaration_line_after": 156,
+      "change": "Insert declaration-local omit [Fintype Face] [DecidableEq Face] in.",
+      "reason": "Actual run48676 unusedSectionVars warning after upstream membership and scaling lemmas lost unused automatic class parameters.",
+      "removed_automatic_unused_instances": [
+        "[Fintype Face]",
+        "[DecidableEq Face]"
+      ],
+      "explicit_parameters_and_target_preserved": true,
+      "proof_body_unchanged": true,
+      "direct_caller_review": {
+        "method": "Exact-name rg scan of GinibreProducts, Audit, GinibreProducts.lean and Audit.lean.",
+        "result": "Only target declaration found; no direct production source callers require adjustment.",
+        "semantic_dependency_extraction_claimed": false
+      }
+    }
+  ],
+  "main_theorem_guard": {
+    "path": "GinibreProducts/Main/Theorem.lean",
+    "sha256_before": "710433484D6C9C2F5F453133F8FA735497DFD0DE343A139DB92AE6B88B405D77",
+    "sha256_after": "710433484D6C9C2F5F453133F8FA735497DFD0DE343A139DB92AE6B88B405D77",
+    "unchanged": true
+  },
+  "further_edits": [],
+  "further_review": "Target is final declaration in this file; no downstream statement in this file needs a speculative omission.",
+  "validation": [
+    "Exact baseline SHA256 checked before editing.",
+    "Unique exact source anchor checked.",
+    "Inserted only two LF-terminated lines; theorem and proof otherwise byte-identical.",
+    "No compiler, Git operation, checker tool edit, or other Lean source edit performed."
+  ]
+}

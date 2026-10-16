@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "status": "applied_and_frozen_pending_root_compiler",
+  "appliedUtc": "2026-10-16T03:38:24.197848+00:00",
+  "scope": "stage Ribbon local unused section instance omissions only",
+  "runId": "617a78df-1eec-4de4-a3b8-6b54c57558c4",
+  "parentAuthorization": "Root confirmed run10706 terminal expected warnings-only exit1, all531compiled/noerrors, allworkersdrained and actualLean0, authorizing7reviewed Ribbon diagnostics+13confirmed bounded follow-ons.",
+  "proposal": "verification/batch11-warning-proposals-ribbon.json",
+  "proposalSha256": "76109BA7523C5EA916F14FE380E467120B9F3D257173458EEC7D17FE2FC8DB5E",
+  "sourceFiles": 5,
+  "operations": 20,
+  "observedWarningsAddressed": 7,
+  "confirmedBoundedFollowOns": 13,
+  "leanCompilerInvoked": false,
+  "verificationInputsEdited": false,
+  "gitActions": false,
+  "productionFilesEdited": false,
+  "mainTheoremBeforeSha256": "710433484D6C9C2F5F453133F8FA735497DFD0DE343A139DB92AE6B88B405D77",
+  "mathematicalGuardNotes": [
+    {
+      "source": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "declaration": "HeightWord.terminal_letter / expanded_letter",
+      "reason": "Conclusions evaluate ginibreLetter K, so keep the genuine positive-K matrix-letter instance."
+    },
+    {
+      "source": "GinibreProducts/Ribbon/OpenChainBlocks.lean",
+      "declaration": "BlockList.toRankedWord_partition and later partition-dependent theorems",
+      "reason": "RankedWord.partition uses endpoint_strictMono, whose proof explicitly needs NeZero.ne L for the outer endpoint inequality. No omission here."
+    }
+  ],
+  "files": [
+    {
+      "path": "GinibreProducts/Ribbon/CycleColoredContours.lean",
+      "beforeSha256": "25B56497053926AD2A9A694BE518C18FB932F4682E702E4042DF4716221E6E98",
+      "afterSha256": "6E93F384C0F32983368E86F8CB09CBFFB52E43E0B1E07392BCC2926B8A8D870E",
+      "beforeBytes": 24582,
+      "afterBytes": 24620,
+      "lineEnding": "LF",
+      "onlyInsertedLocalOmitLines": true,
+      "proofBodiesFormulasAttributesDocumentationBytePreserved": true,
+      "edits": [
+        {
+          "declaration": "GinibreProducts.Ribbon.CycleColoredContours.HeightWord.phase_seam",
+          "originalDeclarationLine": 544,
+          "insertBeforeOriginalLine": 543,
+          "anchor": "/-- The only effect of the return bit is the literal side change at the cut. -/",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "Actual startEquiv surjectivity, boundaryStep_startEquiv, inverse simplification, incomingPhase_add_residualLength (made instance-free in batch10), and incomingPhase_next prove an additive ZMod seam equality. No ginibreLetter or positive-modulus value calculation occurs. Keep NeZero K on terminal_letter and expanded_letter.",
+            "actualPositionalOrNamedCallerEditRequired": false,
+            "allProjectExplicitAtCallersReviewed": true
+          }
+        },
+        {
+          "declaration": "HeightWord.expanded_phase_next",
+          "originalDeclarationLine": 567,
+          "insertBeforeOriginalLine": 567,
+          "anchor": "theorem expanded_phase_next (τ : Bool) (m : Coordinate N → ℕ)",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "confirmed_bounded_cascade",
+          "dependencyReview": "After phase_seam is instance-free, its unchanged proof applies already instance-free SignedPairing.boundaryExpandPhase_next with that seam. The type is additive phase progression in arbitrary ZMod(2*K), without ginibreLetter or contour matching."
+        }
+      ]
+    },
+    {
+      "path": "GinibreProducts/Ribbon/EdgeSubdivisionRigidity.lean",
+      "beforeSha256": "B3B2EA3AC89A5D0C1A93A5E1BA512C7DB017D1DE277D63ED80A3D23D4714B345",
+      "afterSha256": "0A725427DFD803420C7C532F36227C5C034D544D1449054F547EC0D45D84B6E1",
+      "beforeBytes": 11832,
+      "afterBytes": 11916,
+      "lineEnding": "LF",
+      "onlyInsertedLocalOmitLines": true,
+      "proofBodiesFormulasAttributesDocumentationBytePreserved": true,
+      "edits": [
+        {
+          "declaration": "GinibreProducts.Ribbon.SignedPairing.EdgeEndpointAlgebra.across",
+          "originalDeclarationLine": 228,
+          "insertBeforeOriginalLine": 228,
+          "anchor": "theorem across (s : EdgeSubdivisionSlots ℓ) :",
+          "insertedText": "omit [Fintype α] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "Uses now instance-free H.pairLength and already instance-free H.across_initial; after splitting the actual core edgeHolonomy it only compares literal segment coordinates and Bool role. No enumeration of alpha is used. H is actual EdgeEndpointAlgebra rather than a new supplied endpoint/history premise.",
+            "actualPositionalOrNamedCallerEditRequired": false,
+            "allProjectExplicitAtCallersReviewed": true
+          }
+        },
+        {
+          "declaration": "EdgeEndpointAlgebra.partner",
+          "originalDeclarationLine": 250,
+          "insertBeforeOriginalLine": 250,
+          "anchor": "theorem partner (s : EdgeSubdivisionSlots ℓ) :",
+          "insertedText": "omit [Fintype α] in",
+          "reason": "confirmed_bounded_cascade",
+          "dependencyReview": "After H.across is instance-free, proof is congrArg Prod.fst of that actual across equation. Statement uses the literal edgeSubdivisionMate finite segment formula, defined with no Fintype alpha instance."
+        },
+        {
+          "declaration": "EdgeEndpointAlgebra.signs",
+          "originalDeclarationLine": 254,
+          "insertBeforeOriginalLine": 254,
+          "anchor": "theorem signs : P.EdgeSubdivisionSigns ℓ H.pairLength R.transpose := by",
+          "insertedText": "omit [Fintype α] in",
+          "reason": "confirmed_bounded_cascade",
+          "dependencyReview": "After H.across and H.partner are instance-free, proof only projects the actual across equation onto Bool and simplifies xor/partner. EdgeSubdivisionSigns is pointwise Bool equality and does not enumerate alpha."
+        },
+        {
+          "declaration": "EdgeEndpointAlgebra.pairing_eq",
+          "originalDeclarationLine": 260,
+          "insertBeforeOriginalLine": 260,
+          "anchor": "theorem pairing_eq : P.edgeSubdivisionPairing ℓ H.pairLength R.transpose = R := by",
+          "insertedText": "omit [Fintype α] in",
+          "reason": "confirmed_bounded_cascade",
+          "dependencyReview": "After H.partner is instance-free, proof uses Equiv.ext, that actual partner identity, and private subdivision_pairing_ext. edgeSubdivisionPairing is defined directly from the explicit involution/free laws and transpose function, with no Fintype alpha dependency."
+        }
+      ]
+    },
+    {
+      "path": "GinibreProducts/Ribbon/OpenChainBlocks.lean",
+      "beforeSha256": "DF17F6B44533A38296B774EF917D9B61F605FD3F8C5961D77264D72DABCAD2E5",
+      "afterSha256": "72FE0D512EA07C0210DD0A73CEA077A3F6779394A119380A251A084C402E1B6C",
+      "beforeBytes": 22613,
+      "afterBytes": 22765,
+      "lineEnding": "LF",
+      "onlyInsertedLocalOmitLines": true,
+      "proofBodiesFormulasAttributesDocumentationBytePreserved": true,
+      "edits": [
+        {
+          "declaration": "GinibreProducts.Ribbon.OpenChainBlocks.BlockList.colors_initial_down_iff",
+          "originalDeclarationLine": 203,
+          "insertBeforeOriginalLine": 202,
+          "anchor": "/-- A downward initial step removes the independent first-peak choice. -/",
+          "insertedText": "omit [NeZero L] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "Uses already instance-free colors_cut/colors_segment and the finite positive first partition gap, then canonicalColor_initial_down_iff with B.length_pos. All literal zero indices are in Fin(r+1) or Fin(r+2), whose nonemptiness is automatic; no 0:Fin L or global L positivity is needed.",
+            "actualPositionalOrNamedCallerEditRequired": false,
+            "allProjectExplicitAtCallersReviewed": true
+          }
+        },
+        {
+          "declaration": "GinibreProducts.Ribbon.OpenChainBlocks.BlockList.colors_final_up_iff",
+          "originalDeclarationLine": 217,
+          "insertBeforeOriginalLine": 216,
+          "anchor": "/-- The upward final step similarly fixes the last peak at the endpoint. -/",
+          "insertedText": "omit [NeZero L] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "Uses actual final segment stop=L, local positive gap, instance-free colors_cut/colors_segment and gap_eq_length, then canonicalColor_final_up_iff with the actual B.length_pos. All uses of L-1 are Nat; no global NeZero L is used.",
+            "actualPositionalOrNamedCallerEditRequired": false,
+            "allProjectExplicitAtCallersReviewed": true
+          }
+        },
+        {
+          "declaration": "GinibreProducts.Ribbon.OpenChainBlocks.BlockList.isLower_at_start",
+          "originalDeclarationLine": 235,
+          "insertBeforeOriginalLine": 235,
+          "anchor": "theorem isLower_at_start (t : Fin (r + 1)) (ht : 0 < t.val) :",
+          "insertedText": "omit [NeZero L] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "Uses finite partition strict order/start_lt_L, local positive gaps, actual segment color formulas and strict peak comparisons to prove all four actual lower-turn inequalities. These dependencies are instance-free after batch10. Positivity at the particular interior turn comes from ht and the partition; no global L positivity is used.",
+            "actualPositionalOrNamedCallerEditRequired": false,
+            "allProjectExplicitAtCallersReviewed": true
+          }
+        },
+        {
+          "declaration": "BlockList.isLower_point_iff",
+          "originalDeclarationLine": 269,
+          "insertBeforeOriginalLine": 269,
+          "anchor": "theorem isLower_point_iff (t : Fin (r + 1)) (q : Fin (B.partition.gap t)) :",
+          "insertedText": "omit [NeZero L] in",
+          "reason": "confirmed_bounded_cascade",
+          "dependencyReview": "After isLower_at_start is instance-free, this proof uses it only in the backward implication; all other dependencies are instance-free segment formulas/canonicalColor_valleyFree and Nat inequalities. Actual Fin(r+1) and Fin(gap) retain each occurrence; no literal 0:Fin L occurs."
+        },
+        {
+          "declaration": "BlockList.lowerPositions_eq",
+          "originalDeclarationLine": 334,
+          "insertBeforeOriginalLine": 334,
+          "anchor": "theorem lowerPositions_eq :",
+          "insertedText": "omit [NeZero L] in",
+          "reason": "confirmed_bounded_cascade",
+          "dependencyReview": "After isLower_point_iff and isLower_at_start are instance-free, this proof uses only actual finite partition positionEquiv, internalEmbedding_val and those lower-turn criteria to identify finite sets. Fin L enumeration is available even for L=0, and no NeZero L is used."
+        },
+        {
+          "declaration": "BlockList.colors_lower_card",
+          "originalDeclarationLine": 354,
+          "insertBeforeOriginalLine": 354,
+          "anchor": "theorem colors_lower_card : (lowerPositions B.colors).card = r := by",
+          "insertedText": "omit [NeZero L] in",
+          "reason": "confirmed_bounded_cascade",
+          "dependencyReview": "After lowerPositions_eq is instance-free, proof is its rewrite followed by Finset.card_map/card_univ/Fintype.card_fin; the type is cardinality of actual finite turn positions, with no positive-L assumption."
+        },
+        {
+          "declaration": "BlockList.toRankedWord_lowerPosition",
+          "originalDeclarationLine": 362,
+          "insertBeforeOriginalLine": 362,
+          "anchor": "theorem toRankedWord_lowerPosition (t : Fin r) :",
+          "insertedText": "omit [NeZero L] in",
+          "reason": "confirmed_bounded_cascade",
+          "dependencyReview": "After colors_lower_card is instance-free, computational toRankedWord drops only inferred NeZero L because its other fields colors/colors_unitSteps are already instance-free. RankedWord and RankedWord.lowerPosition have no NeZero parameter; proof uses finite set uniqueness, lowerPositions_eq and internalEmbedding_strictMono only. Whole-project explicit @ uses of toRankedWord and this helper are absent. Keep toRankedWord_partition and later partition-dependent theorems, which genuinely depend on RankedWord.partition requiring positive L."
+        },
+        {
+          "declaration": "BlockList.colors_atMostOneLowerTurn_iff",
+          "originalDeclarationLine": 430,
+          "insertBeforeOriginalLine": 430,
+          "anchor": "theorem colors_atMostOneLowerTurn_iff :",
+          "insertedText": "omit [NeZero L] in",
+          "reason": "confirmed_bounded_cascade",
+          "dependencyReview": "After colors_lower_card is instance-free, proof only rewrites it and already instance-free atMostOneLowerTurn_iff_card. The type is the actual local-turn condition on the extended word and Nat bound r<=1, no positive-L declaration."
+        }
+      ]
+    },
+    {
+      "path": "GinibreProducts/Ribbon/OpenChainCornerLists.lean",
+      "beforeSha256": "7087068AB25A80F4C49C4BFCF1BB43354BBED960CDFBFA943867E53D8F078356",
+      "afterSha256": "6A216910E69D1139EEEDF37A2D5531E2B3A79C9124871852D49C2A3347B519A3",
+      "beforeBytes": 6960,
+      "afterBytes": 7055,
+      "lineEnding": "LF",
+      "onlyInsertedLocalOmitLines": true,
+      "proofBodiesFormulasAttributesDocumentationBytePreserved": true,
+      "edits": [
+        {
+          "declaration": "GinibreProducts.Ribbon.OpenChainCornerLists.actual_segmentCorners",
+          "originalDeclarationLine": 37,
+          "insertBeforeOriginalLine": 37,
+          "anchor": "theorem actual_segmentCorners (B : BlockList K r L) (t : Fin (r + 1)) :",
+          "insertedText": "omit [NeZero L] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "Translates the actual corner interval, uses now instance-free colors_segment to identify every actual local height, then uses gap_eq_length and canonical_cornerRange with B.peak_left/peak_right/B.length_pos. Positivity is supplied by the actual segment, and both interval endpoints are Nat; no global positive L is used.",
+            "actualPositionalOrNamedCallerEditRequired": false,
+            "allProjectExplicitAtCallersReviewed": true
+          }
+        },
+        {
+          "declaration": "OpenChainCornerLists.actual_cutCorner",
+          "originalDeclarationLine": 51,
+          "insertBeforeOriginalLine": 51,
+          "anchor": "theorem actual_cutCorner (B : BlockList K r L) (t : Fin r) :",
+          "insertedText": "omit [NeZero L] in",
+          "reason": "confirmed_bounded_cascade",
+          "dependencyReview": "After the separately reviewed OpenChainBlocks.isLower_at_start omission, proof uses that actual local-turn condition, cornerAt_lower and already instance-free colors_cut. No global L positivity or RankedWord partition occurs."
+        },
+        {
+          "declaration": "OpenChainCornerLists.actualCorners_blockList",
+          "originalDeclarationLine": 60,
+          "insertBeforeOriginalLine": 58,
+          "anchor": "/-- Cutting the actual reconstructed word gives exactly the ordered code",
+          "insertedText": "omit [NeZero L] in",
+          "reason": "confirmed_bounded_cascade",
+          "dependencyReview": "After actual_segmentCorners and actual_cutCorner are instance-free, proof uses those identities and general cornerRange_partition on the actual BlockList partition, whose strictMono/zero/last fields are explicit and instance-free. It preserves all actual ordered corner occurrences without global positive L."
+        },
+        {
+          "declaration": "OpenChainCornerLists.actualCorners_exterior",
+          "originalDeclarationLine": 113,
+          "insertBeforeOriginalLine": 111,
+          "anchor": "/-- Full ordered exterior decomposition, including each lower occurrence",
+          "insertedText": "omit [NeZero L] in",
+          "reason": "confirmed_bounded_cascade",
+          "dependencyReview": "After actualCorners_blockList is instance-free, proof rewrites it, assemble_exterior, and already instance-free firstEndCorners_eq/lastEndCorners_reverse_eq/middle_segmentCorners. The full reversed right end and each actual lower occurrence are unchanged; no positive-L instance is used."
+        },
+        {
+          "declaration": "OpenChainCornerLists.actualCorners_direct",
+          "originalDeclarationLine": 126,
+          "insertBeforeOriginalLine": 125,
+          "anchor": "/-- The direct branch is the existing actual direct-word corner list. -/",
+          "insertedText": "omit [NeZero L] in",
+          "reason": "confirmed_bounded_cascade",
+          "dependencyReview": "The separately reviewed colors_atMostOneLowerTurn_iff omission makes directWord instance-free: DirectCode is exactly Sigma(r:Fin2),BlockList K r L, and colors_unitSteps was already instance-free. actualCorners_direct is then the instance-free actualCorners_eq_directCorners on the actual word. directWord/decodedCorners lose only inferred NeZero L; whole-project explicit @ callers for these definitions and four affected helpers are absent. actualCorners_equiv still uses the genuinely positive-L cut/glue Equiv and is retained."
+        }
+      ]
+    },
+    {
+      "path": "GinibreProducts/Ribbon/TracePositivePacketDecoding.lean",
+      "beforeSha256": "E14A8F8E1994955181AEA8A515A3C533AA80A231832BB9F8BDCB115C4DB16066",
+      "afterSha256": "D52D9D3CC626845171267D2645371F34308445221C24C51B923803CD587197B8",
+      "beforeBytes": 14962,
+      "afterBytes": 14981,
+      "lineEnding": "LF",
+      "onlyInsertedLocalOmitLines": true,
+      "proofBodiesFormulasAttributesDocumentationBytePreserved": true,
+      "edits": [
+        {
+          "declaration": "GinibreProducts.Ribbon.TracePositiveClassFibre.PresentedMatching.planLabel_eq",
+          "originalDeclarationLine": 213,
+          "insertBeforeOriginalLine": 213,
+          "anchor": "theorem planLabel_eq",
+          "insertedText": "omit [NeZero K] in",
+          "reason": "observed_unusedSectionVars",
+          "dependencyReview": {
+            "compilerReportsVariableUnusedInTheorem": true,
+            "typeclassParametersOnly": true,
+            "explicitAtCallerOccurrences": [],
+            "theoremFormulaUnchanged": true,
+            "callerEdits": [],
+            "computationalDefinitionRipple": "Only implicit instance inference can shrink; no positional proof parameter is removed.",
+            "manualReviewCompleted": true,
+            "proofDependencyReview": "Projects the instance-free actual planOwner_eq onto the face index, rewrites owner_face/sideSlots_face and actual suppression.side_face, then cancels the actual face equivalence inverse. Only existing quotient face labels occur; no contour, ginibreLetter or positive-modulus computation is used. Later planWordChart_label/packet_powers still mention actual word charts and packet data, whose genuine positive-K matrix-letter typing remains unchanged.",
+            "actualPositionalOrNamedCallerEditRequired": false,
+            "allProjectExplicitAtCallersReviewed": true
+          }
+        }
+      ]
+    }
+  ],
+  "mainTheoremAfterSha256": "710433484D6C9C2F5F453133F8FA735497DFD0DE343A139DB92AE6B88B405D77"
+}

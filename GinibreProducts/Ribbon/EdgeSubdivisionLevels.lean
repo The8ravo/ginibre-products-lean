@@ -27,6 +27,7 @@ def subdivision : FiniteOrientedRibbon :=
 def flagHeight (f : EdgeSubdivisionSlots (D.sideLength O) × Bool) : ℕ :=
   D.sideHeight O f.1.1 (f.1.2.val + if f.2 then 1 else 0)
 
+omit [Fintype Dart] in
 theorem flagHeight_le (f : EdgeSubdivisionSlots (D.sideLength O) × Bool) :
     D.flagHeight O f ≤ K := by
   apply D.dartHeight_le

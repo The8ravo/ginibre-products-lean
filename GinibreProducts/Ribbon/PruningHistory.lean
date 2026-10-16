@@ -33,8 +33,8 @@ variable (G : FiniteMultigraph)
 history, with its natural quotient inclusions. -/
 theorem exists_ribbon_after_reduction_with_history {S T : Finset G.Vertex}
     (red : G.LowDegreeReduction S T) :
-    ∀ (hconn : G.IsInducedConnected S) (htwo : G.IsTwoClosed T)
-      (hne : T.Nonempty) (F : FiniteOrientedRibbon)
+    ∀ (_hconn : G.IsInducedConnected S) (_htwo : G.IsTwoClosed T)
+      (_hne : T.Nonempty) (F : FiniteOrientedRibbon)
       (e : IncidenceEquiv F.graph (G.inducedGraph S)),
     ∃ H : FiniteOrientedRibbon,
       ∃ eH : IncidenceEquiv H.graph (G.inducedGraph T),

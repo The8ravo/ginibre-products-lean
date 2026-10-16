@@ -21,7 +21,7 @@ abbrev StandardFlags (E : ℕ) := Fin (2 * E) × Bool
 
 theorem card_standardFlags (E : ℕ) :
     Fintype.card (StandardFlags E) = 4 * E := by
-  simp [StandardFlags, Fintype.card_prod] <;> omega
+  simp [StandardFlags, Fintype.card_prod]; omega
 
 /-- A connected reduced flag map with all boundary circuits marked by
 distinct, indexed oriented flags. -/

@@ -13,6 +13,7 @@ variable {Dart : Type} [Fintype Dart]
 
 local instance reducedGraphDartsAtFintype (v : P.RotationOrbit) :
     Fintype (P.DartsAt v) := by classical exact Subtype.fintype _
+omit [Fintype P.RotationOrbit] in
 
 theorem reducedGraph_edgeCount_eq :
     (P.flagMap).toMultigraph.edgeCount = Nat.card P.Pair :=

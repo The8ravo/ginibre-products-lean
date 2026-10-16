@@ -14,6 +14,7 @@ variable {K N : ℕ} [NeZero K]
 
 def firstFace (τ : Bool) : Fin (faceCount τ) := ⟨0, by cases τ <;> decide⟩
 
+omit [NeZero K] in
 /-- The standalone root is on face zero in the constructed actual labels. -/
 theorem faceLabel_root (W : HeightWord K N) (τ : Bool) :
     faceLabel W τ (W.startEquiv τ (⟨0, W.length_pos⟩, false)) = firstFace τ := by
@@ -29,6 +30,7 @@ theorem faceLabel_root (W : HeightWord K N) (τ : Bool) :
     rw [← hr, Equiv.apply_symm_apply]
     rfl
 
+omit [NeZero K] in
 theorem heightWord_root_lower (W : HeightWord K N) (τ : Bool)
     (h : CycleColorBlocks.IsLower W.colors 0) :
     (CycleClosure.cycleMap W.length_pos τ).IsLowerVertex

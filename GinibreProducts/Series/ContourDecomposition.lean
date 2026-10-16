@@ -94,12 +94,15 @@ def intervalEmbedding (start : ℕ) (hbound : start + M ≤ L) : ZMod M ↪ ZMod
     have hv := congrArg ZMod.val hab
     rw [ZMod.val_natCast_of_lt ha, ZMod.val_natCast_of_lt hb] at hv
     omega
+omit [NeZero L] in
 
 @[simp] theorem intervalEmbedding_val (start : ℕ) (hbound : start + M ≤ L)
     (a : ZMod M) : (intervalEmbedding start hbound a).val = start + a.val := by
   apply ZMod.val_natCast_of_lt
   have := a.val_lt
   omega
+
+omit [NeZero L] in
 
 theorem intervalEmbedding_order (start : ℕ) (hbound : start + M ≤ L)
     (a b : ZMod M) :

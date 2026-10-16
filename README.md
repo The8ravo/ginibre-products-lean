@@ -1,8 +1,9 @@
 # Ginibre products: Lean proof of Theorem 1.1
 
 This project proves the main uniform comparison theorem in `product RMT.tex`
-and its literal finite-supremum formulation. The original manuscript and
-`Lean_Formalization_Plan_Ginibre_Products.md` are preserved.
+and its literal finite-supremum formulation. The annotated manuscript includes
+explicit references to the corresponding Lean declarations. The original manuscript
+is retained in the baseline Git tag `verified-before-cleanup` and a local backup.
 
 The public closed proofs are:
 
@@ -28,7 +29,26 @@ The pinned environment is Lean 4.32.1, commit
 `520045ab14e26149ee970e2e617ca04b09bde5d6`.
 The Lake manifest pins the transitive dependencies.
 
-From this folder, run:
+For a first clone on another Windows computer, install PowerShell 7,
+Python 3.10 or later, Git, and Elan. Ensure `pwsh`, `python`, `git`, and
+`lake` are on `PATH`. Use Elan's default `%USERPROFILE%\.elan` location,
+where the checker expects the pinned Lean executable.
+
+From the clone's root folder, use the checked-in toolchain and dependency
+manifest to install Lean, obtain mathlib's precompiled dependencies, and verify:
+
+```powershell
+elan toolchain install leanprover/lean4:v4.32.1
+lake exe cache get
+pwsh -NoProfile -File .\verification\CheckMainClosure.ps1
+```
+
+The cache command follows the pinned mathlib README and cache documentation.
+It downloads dependency build files; the final checker builds this project's
+entire proof closure afresh.
+
+On this PC, with dependencies already available, use the bundled PowerShell
+from this folder:
 
 ```powershell
 $projectPowerShell = Join-Path $env:USERPROFILE '.cache\codex-runtimes\codex-primary-runtime\dependencies\native\powershell\pwsh.exe'
@@ -38,8 +58,23 @@ $projectPowerShell = Join-Path $env:USERPROFILE '.cache\codex-runtimes\codex-pri
 This freshly compiles the entire root audit import closure, verifies the
 closed main types and their permitted axioms, checks source and tool hashes,
 and writes `verification/main-completion-verified.json` only on success.
-The mathlib tracked tree must match its pinned revision. The existing shared
-checker queue permits one compiler at a time with two Lean worker threads.
+The mathlib tracked tree must match its pinned revision. The dependency scheduler
+permits up to twelve independent compiler processes with two Lean worker threads
+each. It waits for every imported local module and limits new processes when
+available memory is low. A shared queue with twelve slots coordinates concurrent checkers.
+
+For an interrupted development check, `CheckProject.ps1 -Resume -Jobs 12` reuses
+only checkpoints with matching source, object, import and verification-input
+hashes. The final certificate always performs a fresh build without this reuse.
+Compiler warnings are collected across the dependency closure for a single
+cleanup pass. Any warning makes a strict check fail; only warning-free modules
+can be reused by the next strict development check.
+
+The thread benchmarks and performance review in `verification` document the
+choice of two threads per compiler and the process and memory admission tuning.
+The reviewed cache migrations preserve development work under unchanged proof
+checking rules. They do not produce a final certificate; historical tool and
+checkpoint snapshots are excluded from the clean installation.
 
 `lake build` builds the library and audit roots. `CheckProject.ps1 -ListOnly`
 lists the verified project's import order.

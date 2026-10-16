@@ -39,12 +39,12 @@ theorem restrictedGraphSideKernelSum_eq_prod (d n : Face → ℕ)
       intro τ _
       by_cases hτ : τ = ⟨f, i⟩
       · subst τ
-        simp only [W, if_pos rfl, if_pos hm, if_true]
+        simp only [W, if_pos rfl, if_pos hm]
       · simp only [W, if_neg hτ]
     · rw [if_neg hm]
       symm
       apply Finset.prod_eq_zero (Finset.mem_univ ⟨f, i⟩)
-      simp only [W, if_pos rfl, if_neg hm, if_true]
+      simp only [W, if_pos rfl, if_neg hm]
   rw [hAsKernel, sum_literalSideCounts_prod]
   let F : Face → ℝ := fun g =>
     singleFaceKernelSum (d g) (n g) (fun j => W ⟨g, j⟩)

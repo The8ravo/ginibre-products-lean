@@ -14,6 +14,7 @@ noncomputable section
 
 variable {Face Edge : Type*} [Fintype Face] [DecidableEq Face]
   [Fintype Edge] [DecidableEq Edge]
+omit [DecidableEq Face] in
 
 theorem graphBoundaryEnvelope_eq_mul_sidePowerBoundaryEnvelope
     (d : Face → ℕ) (x : Face → ℝ) (η : ℝ) (z : FreeSide d → ℝ) :
@@ -23,6 +24,8 @@ theorem graphBoundaryEnvelope_eq_mul_sidePowerBoundaryEnvelope
   unfold graphBoundaryEnvelope sidePowerBoundaryEnvelope
   split_ifs <;> simp
 
+omit [DecidableEq Face] in
+
 theorem integrable_graphBoundaryEnvelope (d : Face → ℕ) (x : Face → ℝ)
     (hx : ∀ f, 0 < x f) (η : ℝ) :
     Integrable (graphBoundaryEnvelope d x η) := by
@@ -31,12 +34,16 @@ theorem integrable_graphBoundaryEnvelope (d : Face → ℕ) (x : Face → ℝ)
   refine h.congr (Filter.Eventually.of_forall (fun z => ?_))
   exact (graphBoundaryEnvelope_eq_mul_sidePowerBoundaryEnvelope d x η z).symm
 
+omit [DecidableEq Face] in
+
 theorem integral_graphBoundaryEnvelope_eq_mul (d : Face → ℕ)
     (x : Face → ℝ) (η : ℝ) :
     (∫ z, graphBoundaryEnvelope d x η z) =
       (∏ f, x f) * ∫ z, sidePowerBoundaryEnvelope d x (2 * η) z := by
   simp_rw [graphBoundaryEnvelope_eq_mul_sidePowerBoundaryEnvelope]
   exact integral_const_mul _ _
+
+omit [DecidableEq Edge] in
 
 /-- The actual graph integral and the fixed-box cutoff integral have a
 uniform quarter-power error on a compact positive perimeter window. -/

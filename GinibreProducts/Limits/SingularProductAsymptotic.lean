@@ -165,7 +165,7 @@ theorem singular_coefficient_product_bound {Edge : Type*} [Fintype Edge]
       · intro e _
         exact normalizedBCoefficient_le_prefactor_sideWeight hK (m e)
     _ = _ := by
-      simp only [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, mul_pow]
+      simp only [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ]
 
 /-- The scalar coefficient product has one uniform relative modulus on the
 full positive edge interior, for every factor count and every edge assignment. -/

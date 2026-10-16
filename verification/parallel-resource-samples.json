@@ -1,0 +1,1122 @@
+[
+  {
+    "utc": "2026-10-16T03:06:09.4378623Z",
+    "leanCount": 7,
+    "leanWorkingSetGiB": 5.833,
+    "leanPrivateGiB": 18.708,
+    "availableGiB": 7.796,
+    "completed": 276,
+    "warningCount": 1,
+    "processes": [
+      {
+        "Id": 3632,
+        "CPU": 8.265625,
+        "WorkingSet64": 137764864,
+        "PrivateMemorySize64": 2690658304
+      },
+      {
+        "Id": 10868,
+        "CPU": 2.0625,
+        "WorkingSet64": 66064384,
+        "PrivateMemorySize64": 537571328
+      },
+      {
+        "Id": 15268,
+        "CPU": 3.4375,
+        "WorkingSet64": 96448512,
+        "PrivateMemorySize64": 1617764352
+      },
+      {
+        "Id": 35664,
+        "CPU": 13.59375,
+        "WorkingSet64": 1270611968,
+        "PrivateMemorySize64": 3520061440
+      },
+      {
+        "Id": 38744,
+        "CPU": 32.75,
+        "WorkingSet64": 1608421376,
+        "PrivateMemorySize64": 3976540160
+      },
+      {
+        "Id": 39060,
+        "CPU": 11.546875,
+        "WorkingSet64": 1279823872,
+        "PrivateMemorySize64": 3579072512
+      },
+      {
+        "Id": 39868,
+        "CPU": 37.375,
+        "WorkingSet64": 1803481088,
+        "PrivateMemorySize64": 4165971968
+      }
+    ]
+  },
+  {
+    "utc": "2026-10-16T03:06:13.3562557Z",
+    "leanCount": 7,
+    "leanWorkingSetGiB": 4.577,
+    "leanPrivateGiB": 18.465,
+    "availableGiB": 8.457,
+    "completed": 278,
+    "warningCount": 1,
+    "processes": [
+      {
+        "Id": 3632,
+        "CPU": 11.859375,
+        "WorkingSet64": 161689600,
+        "PrivateMemorySize64": 3483262976
+      },
+      {
+        "Id": 10868,
+        "CPU": 5.6875,
+        "WorkingSet64": 123555840,
+        "PrivateMemorySize64": 2333765632
+      },
+      {
+        "Id": 15268,
+        "CPU": 6.921875,
+        "WorkingSet64": 130473984,
+        "PrivateMemorySize64": 2502590464
+      },
+      {
+        "Id": 35664,
+        "CPU": 17.234375,
+        "WorkingSet64": 1384677376,
+        "PrivateMemorySize64": 3536408576
+      },
+      {
+        "Id": 38744,
+        "CPU": null,
+        "WorkingSet64": 1774616576,
+        "PrivateMemorySize64": 4070989824
+      },
+      {
+        "Id": 39060,
+        "CPU": 15.15625,
+        "WorkingSet64": 1280643072,
+        "PrivateMemorySize64": 3524890624
+      },
+      {
+        "Id": 39116,
+        "CPU": 1.734375,
+        "WorkingSet64": 58880000,
+        "PrivateMemorySize64": 375267328
+      }
+    ]
+  },
+  {
+    "utc": "2026-10-16T03:06:17.2338446Z",
+    "leanCount": 7,
+    "leanWorkingSetGiB": 4.351,
+    "leanPrivateGiB": 17.876,
+    "availableGiB": 8.291,
+    "completed": 281,
+    "warningCount": 1,
+    "processes": [
+      {
+        "Id": 3632,
+        "CPU": 15.578125,
+        "WorkingSet64": 1307389952,
+        "PrivateMemorySize64": 3648098304
+      },
+      {
+        "Id": 10868,
+        "CPU": 9.328125,
+        "WorkingSet64": 146591744,
+        "PrivateMemorySize64": 2964393984
+      },
+      {
+        "Id": 15268,
+        "CPU": 10.640625,
+        "WorkingSet64": 153169920,
+        "PrivateMemorySize64": 3197403136
+      },
+      {
+        "Id": 35664,
+        "CPU": 20.828125,
+        "WorkingSet64": 1452838912,
+        "PrivateMemorySize64": 3547963392
+      },
+      {
+        "Id": 39060,
+        "CPU": 18.828125,
+        "WorkingSet64": 1447571456,
+        "PrivateMemorySize64": 3549798400
+      },
+      {
+        "Id": 39116,
+        "CPU": 5.359375,
+        "WorkingSet64": 113283072,
+        "PrivateMemorySize64": 2071015424
+      },
+      {
+        "Id": 39216,
+        "CPU": 1.21875,
+        "WorkingSet64": 51294208,
+        "PrivateMemorySize64": 215252992
+      }
+    ]
+  },
+  {
+    "utc": "2026-10-16T03:06:21.1155664Z",
+    "leanCount": 8,
+    "leanWorkingSetGiB": 6.516,
+    "leanPrivateGiB": 22.679,
+    "availableGiB": 7.938,
+    "completed": 281,
+    "warningCount": 1,
+    "processes": [
+      {
+        "Id": 3632,
+        "CPU": 19.21875,
+        "WorkingSet64": 1373229056,
+        "PrivateMemorySize64": 3696283648
+      },
+      {
+        "Id": 10868,
+        "CPU": 12.953125,
+        "WorkingSet64": 1044353024,
+        "PrivateMemorySize64": 3650875392
+      },
+      {
+        "Id": 15268,
+        "CPU": 14.1875,
+        "WorkingSet64": 1302077440,
+        "PrivateMemorySize64": 3662454784
+      },
+      {
+        "Id": 35664,
+        "CPU": 24.484375,
+        "WorkingSet64": 1469042688,
+        "PrivateMemorySize64": 3552296960
+      },
+      {
+        "Id": 39060,
+        "CPU": 22.265625,
+        "WorkingSet64": 1463422976,
+        "PrivateMemorySize64": 3554529280
+      },
+      {
+        "Id": 39116,
+        "CPU": 8.875,
+        "WorkingSet64": 136720384,
+        "PrivateMemorySize64": 2667540480
+      },
+      {
+        "Id": 39216,
+        "CPU": 4.796875,
+        "WorkingSet64": 115761152,
+        "PrivateMemorySize64": 2150309888
+      },
+      {
+        "Id": 39760,
+        "CPU": 3.09375,
+        "WorkingSet64": 91394048,
+        "PrivateMemorySize64": 1417289728
+      }
+    ]
+  },
+  {
+    "utc": "2026-10-16T03:06:25.0225171Z",
+    "leanCount": 8,
+    "leanWorkingSetGiB": 6.998,
+    "leanPrivateGiB": 24.504,
+    "availableGiB": 7.812,
+    "completed": 281,
+    "warningCount": 1,
+    "processes": [
+      {
+        "Id": 3632,
+        "CPU": 22.1875,
+        "WorkingSet64": 1487474688,
+        "PrivateMemorySize64": 3676717056
+      },
+      {
+        "Id": 10868,
+        "CPU": 16.078125,
+        "WorkingSet64": 1314820096,
+        "PrivateMemorySize64": 3671310336
+      },
+      {
+        "Id": 15268,
+        "CPU": 17.34375,
+        "WorkingSet64": 1315037184,
+        "PrivateMemorySize64": 3661713408
+      },
+      {
+        "Id": 35664,
+        "CPU": 27.703125,
+        "WorkingSet64": 1509408768,
+        "PrivateMemorySize64": 3572523008
+      },
+      {
+        "Id": 39060,
+        "CPU": 25.53125,
+        "WorkingSet64": 1475301376,
+        "PrivateMemorySize64": 3557154816
+      },
+      {
+        "Id": 39116,
+        "CPU": 11.90625,
+        "WorkingSet64": 155693056,
+        "PrivateMemorySize64": 3282100224
+      },
+      {
+        "Id": 39216,
+        "CPU": 7.75,
+        "WorkingSet64": 135446528,
+        "PrivateMemorySize64": 2643800064
+      },
+      {
+        "Id": 39760,
+        "CPU": 5.921875,
+        "WorkingSet64": 120541184,
+        "PrivateMemorySize64": 2245128192
+      }
+    ]
+  },
+  {
+    "utc": "2026-10-16T03:06:28.9674120Z",
+    "leanCount": 8,
+    "leanWorkingSetGiB": 8.463,
+    "leanPrivateGiB": 25.83,
+    "availableGiB": 7.547,
+    "completed": 281,
+    "warningCount": 1,
+    "processes": [
+      {
+        "Id": 3632,
+        "CPU": 25.3125,
+        "WorkingSet64": 1501134848,
+        "PrivateMemorySize64": 3680591872
+      },
+      {
+        "Id": 10868,
+        "CPU": 19.03125,
+        "WorkingSet64": 1351163904,
+        "PrivateMemorySize64": 3718750208
+      },
+      {
+        "Id": 15268,
+        "CPU": 20.453125,
+        "WorkingSet64": 1481588736,
+        "PrivateMemorySize64": 3674742784
+      },
+      {
+        "Id": 35664,
+        "CPU": 31.453125,
+        "WorkingSet64": 1615949824,
+        "PrivateMemorySize64": 3630268416
+      },
+      {
+        "Id": 39060,
+        "CPU": 28.8125,
+        "WorkingSet64": 1591123968,
+        "PrivateMemorySize64": 3625193472
+      },
+      {
+        "Id": 39116,
+        "CPU": 15.015625,
+        "WorkingSet64": 1255440384,
+        "PrivateMemorySize64": 3517423616
+      },
+      {
+        "Id": 39216,
+        "CPU": 10.875,
+        "WorkingSet64": 152788992,
+        "PrivateMemorySize64": 3186384896
+      },
+      {
+        "Id": 39760,
+        "CPU": 9.125,
+        "WorkingSet64": 138317824,
+        "PrivateMemorySize64": 2701930496
+      }
+    ]
+  },
+  {
+    "utc": "2026-10-16T03:06:32.8069756Z",
+    "leanCount": 7,
+    "leanWorkingSetGiB": 7.186,
+    "leanPrivateGiB": 23.556,
+    "availableGiB": 7.766,
+    "completed": 283,
+    "warningCount": 1,
+    "processes": [
+      {
+        "Id": 3632,
+        "CPU": 28.515625,
+        "WorkingSet64": 1512669184,
+        "PrivateMemorySize64": 3683168256
+      },
+      {
+        "Id": 10868,
+        "CPU": 22.28125,
+        "WorkingSet64": 1494601728,
+        "PrivateMemorySize64": 3699314688
+      },
+      {
+        "Id": 15268,
+        "CPU": 23.6875,
+        "WorkingSet64": 1492688896,
+        "PrivateMemorySize64": 3677831168
+      },
+      {
+        "Id": 39060,
+        "CPU": 32.765625,
+        "WorkingSet64": 1619439616,
+        "PrivateMemorySize64": 3635224576
+      },
+      {
+        "Id": 39116,
+        "CPU": 18.125,
+        "WorkingSet64": 1267724288,
+        "PrivateMemorySize64": 3491209216
+      },
+      {
+        "Id": 39216,
+        "CPU": 14.0625,
+        "WorkingSet64": 172027904,
+        "PrivateMemorySize64": 3789279232
+      },
+      {
+        "Id": 39760,
+        "CPU": 12.234375,
+        "WorkingSet64": 157192192,
+        "PrivateMemorySize64": 3316740096
+      }
+    ]
+  },
+  {
+    "utc": "2026-10-16T03:06:36.7594362Z",
+    "leanCount": 8,
+    "leanWorkingSetGiB": 9.378,
+    "leanPrivateGiB": 26.464,
+    "availableGiB": 7.37,
+    "completed": 283,
+    "warningCount": 1,
+    "processes": [
+      {
+        "Id": 3632,
+        "CPU": 31.96875,
+        "WorkingSet64": 1637031936,
+        "PrivateMemorySize64": 3753365504
+      },
+      {
+        "Id": 10868,
+        "CPU": 25.65625,
+        "WorkingSet64": 1509687296,
+        "PrivateMemorySize64": 3703517184
+      },
+      {
+        "Id": 15268,
+        "CPU": 26.953125,
+        "WorkingSet64": 1507512320,
+        "PrivateMemorySize64": 3682099200
+      },
+      {
+        "Id": 33960,
+        "CPU": 3.953125,
+        "WorkingSet64": 114524160,
+        "PrivateMemorySize64": 2115178496
+      },
+      {
+        "Id": 39060,
+        "CPU": 36.0625,
+        "WorkingSet64": 1624842240,
+        "PrivateMemorySize64": 3640479744
+      },
+      {
+        "Id": 39116,
+        "CPU": 21.46875,
+        "WorkingSet64": 1433894912,
+        "PrivateMemorySize64": 3515985920
+      },
+      {
+        "Id": 39216,
+        "CPU": 17.5,
+        "WorkingSet64": 1431142400,
+        "PrivateMemorySize64": 4055142400
+      },
+      {
+        "Id": 39760,
+        "CPU": 15.6875,
+        "WorkingSet64": 810389504,
+        "PrivateMemorySize64": 3949936640
+      }
+    ]
+  },
+  {
+    "utc": "2026-10-16T03:06:40.6851301Z",
+    "leanCount": 8,
+    "leanWorkingSetGiB": 10.705,
+    "leanPrivateGiB": 26.818,
+    "availableGiB": 7.219,
+    "completed": 283,
+    "warningCount": 1,
+    "processes": [
+      {
+        "Id": 3632,
+        "CPU": 37.109375,
+        "WorkingSet64": 1669910528,
+        "PrivateMemorySize64": 3766263808
+      },
+      {
+        "Id": 10868,
+        "CPU": 28.546875,
+        "WorkingSet64": 1519345664,
+        "PrivateMemorySize64": 3705643008
+      },
+      {
+        "Id": 15268,
+        "CPU": 29.765625,
+        "WorkingSet64": 1517654016,
+        "PrivateMemorySize64": 3684012032
+      },
+      {
+        "Id": 33960,
+        "CPU": 6.984375,
+        "WorkingSet64": 856514560,
+        "PrivateMemorySize64": 2396225536
+      },
+      {
+        "Id": 39060,
+        "CPU": 38.953125,
+        "WorkingSet64": 1628401664,
+        "PrivateMemorySize64": 3644153856
+      },
+      {
+        "Id": 39116,
+        "CPU": 24.1875,
+        "WorkingSet64": 1444057088,
+        "PrivateMemorySize64": 3551113216
+      },
+      {
+        "Id": 39216,
+        "CPU": 20.5,
+        "WorkingSet64": 1441292288,
+        "PrivateMemorySize64": 4044488704
+      },
+      {
+        "Id": 39760,
+        "CPU": 18.8125,
+        "WorkingSet64": 1417601024,
+        "PrivateMemorySize64": 4003569664
+      }
+    ]
+  },
+  {
+    "utc": "2026-10-16T03:06:44.4196927Z",
+    "leanCount": 7,
+    "leanWorkingSetGiB": 9.652,
+    "leanPrivateGiB": 23.462,
+    "availableGiB": 7.617,
+    "completed": 294,
+    "warningCount": 1,
+    "processes": [
+      {
+        "Id": 10868,
+        "CPU": 31.4375,
+        "WorkingSet64": 1642164224,
+        "PrivateMemorySize64": 3776167936
+      },
+      {
+        "Id": 15268,
+        "CPU": null,
+        "WorkingSet64": 1718898688,
+        "PrivateMemorySize64": 3756748800
+      },
+      {
+        "Id": 33960,
+        "CPU": 10.015625,
+        "WorkingSet64": 868704256,
+        "PrivateMemorySize64": 2394939392
+      },
+      {
+        "Id": 39060,
+        "CPU": 41.921875,
+        "WorkingSet64": 1633095680,
+        "PrivateMemorySize64": 3648815104
+      },
+      {
+        "Id": 39116,
+        "CPU": 27.1875,
+        "WorkingSet64": 1457676288,
+        "PrivateMemorySize64": 3550998528
+      },
+      {
+        "Id": 39216,
+        "CPU": 23.609375,
+        "WorkingSet64": 1612566528,
+        "PrivateMemorySize64": 4072288256
+      },
+      {
+        "Id": 39760,
+        "CPU": 21.859375,
+        "WorkingSet64": 1430749184,
+        "PrivateMemorySize64": 3992510464
+      }
+    ]
+  },
+  {
+    "utc": "2026-10-16T03:06:48.3600514Z",
+    "leanCount": 8,
+    "leanWorkingSetGiB": 8.719,
+    "leanPrivateGiB": 23.941,
+    "availableGiB": 7.298,
+    "completed": 294,
+    "warningCount": 1,
+    "processes": [
+      {
+        "Id": 10868,
+        "CPU": 36.265625,
+        "WorkingSet64": 1683337216,
+        "PrivateMemorySize64": 3790790656
+      },
+      {
+        "Id": 33960,
+        "CPU": 13.40625,
+        "WorkingSet64": 1007738880,
+        "PrivateMemorySize64": 2415972352
+      },
+      {
+        "Id": 35664,
+        "CPU": 3.921875,
+        "WorkingSet64": 114343936,
+        "PrivateMemorySize64": 2111459328
+      },
+      {
+        "Id": 39060,
+        "CPU": 45.0625,
+        "WorkingSet64": 1640099840,
+        "PrivateMemorySize64": 3655843840
+      },
+      {
+        "Id": 39092,
+        "CPU": 3.28125,
+        "WorkingSet64": 110411776,
+        "PrivateMemorySize64": 2016079872
+      },
+      {
+        "Id": 39116,
+        "CPU": 30.5,
+        "WorkingSet64": 1574621184,
+        "PrivateMemorySize64": 3618238464
+      },
+      {
+        "Id": 39216,
+        "CPU": 26.84375,
+        "WorkingSet64": 1627865088,
+        "PrivateMemorySize64": 4076310528
+      },
+      {
+        "Id": 39760,
+        "CPU": 25.234375,
+        "WorkingSet64": 1603588096,
+        "PrivateMemorySize64": 4021936128
+      }
+    ]
+  },
+  {
+    "utc": "2026-10-16T03:06:52.2744139Z",
+    "leanCount": 8,
+    "leanWorkingSetGiB": 10.091,
+    "leanPrivateGiB": 24.305,
+    "availableGiB": 7.524,
+    "completed": 295,
+    "warningCount": 1,
+    "processes": [
+      {
+        "Id": 10868,
+        "CPU": null,
+        "WorkingSet64": 1713082368,
+        "PrivateMemorySize64": 3779231744
+      },
+      {
+        "Id": 33960,
+        "CPU": 16.0,
+        "WorkingSet64": 1017417728,
+        "PrivateMemorySize64": 2418401280
+      },
+      {
+        "Id": 35664,
+        "CPU": 6.421875,
+        "WorkingSet64": 869142528,
+        "PrivateMemorySize64": 2421370880
+      },
+      {
+        "Id": 39060,
+        "CPU": 47.765625,
+        "WorkingSet64": 1644523520,
+        "PrivateMemorySize64": 3660177408
+      },
+      {
+        "Id": 39092,
+        "CPU": 6.203125,
+        "WorkingSet64": 733417472,
+        "PrivateMemorySize64": 2114088960
+      },
+      {
+        "Id": 39116,
+        "CPU": 34.53125,
+        "WorkingSet64": 1604763648,
+        "PrivateMemorySize64": 3599855616
+      },
+      {
+        "Id": 39216,
+        "CPU": 29.484375,
+        "WorkingSet64": 1638424576,
+        "PrivateMemorySize64": 4079460352
+      },
+      {
+        "Id": 39760,
+        "CPU": 28.03125,
+        "WorkingSet64": 1614036992,
+        "PrivateMemorySize64": 4024315904
+      }
+    ]
+  },
+  {
+    "utc": "2026-10-16T03:06:56.0799920Z",
+    "leanCount": 8,
+    "leanWorkingSetGiB": 7.346,
+    "leanPrivateGiB": 18.417,
+    "availableGiB": 7.604,
+    "completed": 300,
+    "warningCount": 1,
+    "processes": [
+      {
+        "Id": 9820,
+        "CPU": 0.828125,
+        "WorkingSet64": 45424640,
+        "PrivateMemorySize64": 55828480
+      },
+      {
+        "Id": 33960,
+        "CPU": 19.6875,
+        "WorkingSet64": 1087873024,
+        "PrivateMemorySize64": 2463051776
+      },
+      {
+        "Id": 34868,
+        "CPU": 2.203125,
+        "WorkingSet64": 77123584,
+        "PrivateMemorySize64": 917057536
+      },
+      {
+        "Id": 35664,
+        "CPU": 9.890625,
+        "WorkingSet64": 874414080,
+        "PrivateMemorySize64": 2407538688
+      },
+      {
+        "Id": 39060,
+        "CPU": 51.140625,
+        "WorkingSet64": 1651408896,
+        "PrivateMemorySize64": 3667136512
+      },
+      {
+        "Id": 39092,
+        "CPU": 9.796875,
+        "WorkingSet64": 862371840,
+        "PrivateMemorySize64": 2147758080
+      },
+      {
+        "Id": 39216,
+        "CPU": 32.890625,
+        "WorkingSet64": 1661730816,
+        "PrivateMemorySize64": 4088651776
+      },
+      {
+        "Id": 39760,
+        "CPU": 31.515625,
+        "WorkingSet64": 1627619328,
+        "PrivateMemorySize64": 4027994112
+      }
+    ]
+  },
+  {
+    "utc": "2026-10-16T03:07:00.0275934Z",
+    "leanCount": 8,
+    "leanWorkingSetGiB": 7.896,
+    "leanPrivateGiB": 22.027,
+    "availableGiB": 7.376,
+    "completed": 300,
+    "warningCount": 1,
+    "processes": [
+      {
+        "Id": 9820,
+        "CPU": 4.046875,
+        "WorkingSet64": 120250368,
+        "PrivateMemorySize64": 2252976128
+      },
+      {
+        "Id": 33960,
+        "CPU": 25.046875,
+        "WorkingSet64": 1147568128,
+        "PrivateMemorySize64": 2496385024
+      },
+      {
+        "Id": 34868,
+        "CPU": 5.109375,
+        "WorkingSet64": 126476288,
+        "PrivateMemorySize64": 2406273024
+      },
+      {
+        "Id": 35664,
+        "CPU": 12.921875,
+        "WorkingSet64": 1009557504,
+        "PrivateMemorySize64": 2427330560
+      },
+      {
+        "Id": 39060,
+        "CPU": 53.984375,
+        "WorkingSet64": 1656823808,
+        "PrivateMemorySize64": 3672522752
+      },
+      {
+        "Id": 39092,
+        "CPU": 12.828125,
+        "WorkingSet64": 874328064,
+        "PrivateMemorySize64": 2125565952
+      },
+      {
+        "Id": 39216,
+        "CPU": 36.46875,
+        "WorkingSet64": 1801117696,
+        "PrivateMemorySize64": 4165554176
+      },
+      {
+        "Id": 39760,
+        "CPU": 34.5,
+        "WorkingSet64": 1742364672,
+        "PrivateMemorySize64": 4104364032
+      }
+    ]
+  },
+  {
+    "utc": "2026-10-16T03:07:03.9740465Z",
+    "leanCount": 7,
+    "leanWorkingSetGiB": 6.951,
+    "leanPrivateGiB": 20.641,
+    "availableGiB": 7.538,
+    "completed": 301,
+    "warningCount": 1,
+    "processes": [
+      {
+        "Id": 9820,
+        "CPU": 6.96875,
+        "WorkingSet64": 137420800,
+        "PrivateMemorySize64": 2746007552
+      },
+      {
+        "Id": 34868,
+        "CPU": 8.15625,
+        "WorkingSet64": 143642624,
+        "PrivateMemorySize64": 2883502080
+      },
+      {
+        "Id": 35664,
+        "CPU": 16.0625,
+        "WorkingSet64": 1020616704,
+        "PrivateMemorySize64": 2430152704
+      },
+      {
+        "Id": 39060,
+        "CPU": 57.0,
+        "WorkingSet64": 1661009920,
+        "PrivateMemorySize64": 3676790784
+      },
+      {
+        "Id": 39092,
+        "CPU": 15.8125,
+        "WorkingSet64": 886530048,
+        "PrivateMemorySize64": 2129506304
+      },
+      {
+        "Id": 39216,
+        "CPU": 40.734375,
+        "WorkingSet64": 1816248320,
+        "PrivateMemorySize64": 4172357632
+      },
+      {
+        "Id": 39760,
+        "CPU": 39.234375,
+        "WorkingSet64": 1797963776,
+        "PrivateMemorySize64": 4125007872
+      }
+    ]
+  },
+  {
+    "utc": "2026-10-16T03:07:07.7388167Z",
+    "leanCount": 8,
+    "leanWorkingSetGiB": 4.006,
+    "leanPrivateGiB": 16.46,
+    "availableGiB": 8.006,
+    "completed": 303,
+    "warningCount": 2,
+    "processes": [
+      {
+        "Id": 9820,
+        "CPU": 10.40625,
+        "WorkingSet64": 158965760,
+        "PrivateMemorySize64": 3397373952
+      },
+      {
+        "Id": 10696,
+        "CPU": 2.90625,
+        "WorkingSet64": 86618112,
+        "PrivateMemorySize64": 1254543360
+      },
+      {
+        "Id": 21336,
+        "CPU": 2.03125,
+        "WorkingSet64": 69210112,
+        "PrivateMemorySize64": 631697408
+      },
+      {
+        "Id": 34520,
+        "CPU": 1.75,
+        "WorkingSet64": 63795200,
+        "PrivateMemorySize64": 442593280
+      },
+      {
+        "Id": 34868,
+        "CPU": 11.65625,
+        "WorkingSet64": 165179392,
+        "PrivateMemorySize64": 3574550528
+      },
+      {
+        "Id": 35664,
+        "CPU": 19.5625,
+        "WorkingSet64": 1081839616,
+        "PrivateMemorySize64": 2475393024
+      },
+      {
+        "Id": 39060,
+        "CPU": 60.234375,
+        "WorkingSet64": 1666596864,
+        "PrivateMemorySize64": 3682267136
+      },
+      {
+        "Id": 39092,
+        "CPU": 21.59375,
+        "WorkingSet64": 1009537024,
+        "PrivateMemorySize64": 2215907328
+      }
+    ]
+  },
+  {
+    "utc": "2026-10-16T03:07:11.6443420Z",
+    "leanCount": 6,
+    "leanWorkingSetGiB": 4.411,
+    "leanPrivateGiB": 16.527,
+    "availableGiB": 8.077,
+    "completed": 305,
+    "warningCount": 3,
+    "processes": [
+      {
+        "Id": 9820,
+        "CPU": 13.40625,
+        "WorkingSet64": 711675904,
+        "PrivateMemorySize64": 3891662848
+      },
+      {
+        "Id": 10696,
+        "CPU": 5.953125,
+        "WorkingSet64": 721539072,
+        "PrivateMemorySize64": 2096844800
+      },
+      {
+        "Id": 21336,
+        "CPU": 5.1875,
+        "WorkingSet64": 111919104,
+        "PrivateMemorySize64": 2044084224
+      },
+      {
+        "Id": 34520,
+        "CPU": 4.984375,
+        "WorkingSet64": 111292416,
+        "PrivateMemorySize64": 2035150848
+      },
+      {
+        "Id": 34868,
+        "CPU": 14.546875,
+        "WorkingSet64": 1406935040,
+        "PrivateMemorySize64": 3989803008
+      },
+      {
+        "Id": 39060,
+        "CPU": 63.34375,
+        "WorkingSet64": 1672511488,
+        "PrivateMemorySize64": 3688177664
+      }
+    ]
+  },
+  {
+    "utc": "2026-10-16T03:07:15.4033403Z",
+    "leanCount": 6,
+    "leanWorkingSetGiB": 5.102,
+    "leanPrivateGiB": 17.577,
+    "availableGiB": 7.95,
+    "completed": 305,
+    "warningCount": 3,
+    "processes": [
+      {
+        "Id": 9820,
+        "CPU": 17.0,
+        "WorkingSet64": 1393655808,
+        "PrivateMemorySize64": 3948290048
+      },
+      {
+        "Id": 10696,
+        "CPU": 9.5,
+        "WorkingSet64": 735789056,
+        "PrivateMemorySize64": 2088513536
+      },
+      {
+        "Id": 21336,
+        "CPU": 8.609375,
+        "WorkingSet64": 133427200,
+        "PrivateMemorySize64": 2590445568
+      },
+      {
+        "Id": 34520,
+        "CPU": 8.46875,
+        "WorkingSet64": 132546560,
+        "PrivateMemorySize64": 2606084096
+      },
+      {
+        "Id": 34868,
+        "CPU": 18.046875,
+        "WorkingSet64": 1404248064,
+        "PrivateMemorySize64": 3945590784
+      },
+      {
+        "Id": 39060,
+        "CPU": 66.828125,
+        "WorkingSet64": 1678671872,
+        "PrivateMemorySize64": 3694350336
+      }
+    ]
+  },
+  {
+    "utc": "2026-10-16T03:07:19.1415222Z",
+    "leanCount": 8,
+    "leanWorkingSetGiB": 4.264,
+    "leanPrivateGiB": 18.959,
+    "availableGiB": 7.806,
+    "completed": 306,
+    "warningCount": 3,
+    "processes": [
+      {
+        "Id": 9820,
+        "CPU": 20.40625,
+        "WorkingSet64": 1568047104,
+        "PrivateMemorySize64": 3964022784
+      },
+      {
+        "Id": 10696,
+        "CPU": 12.84375,
+        "WorkingSet64": 865529856,
+        "PrivateMemorySize64": 2107174912
+      },
+      {
+        "Id": 15816,
+        "CPU": 2.90625,
+        "WorkingSet64": 89972736,
+        "PrivateMemorySize64": 1373032448
+      },
+      {
+        "Id": 21336,
+        "CPU": 11.921875,
+        "WorkingSet64": 158830592,
+        "PrivateMemorySize64": 3384217600
+      },
+      {
+        "Id": 24960,
+        "CPU": 1.203125,
+        "WorkingSet64": 54411264,
+        "PrivateMemorySize64": 285474816
+      },
+      {
+        "Id": 32316,
+        "CPU": 3.546875,
+        "WorkingSet64": 105369600,
+        "PrivateMemorySize64": 1908293632
+      },
+      {
+        "Id": 34520,
+        "CPU": 11.828125,
+        "WorkingSet64": 157962240,
+        "PrivateMemorySize64": 3361767424
+      },
+      {
+        "Id": 34868,
+        "CPU": 21.40625,
+        "WorkingSet64": 1578459136,
+        "PrivateMemorySize64": 3973267456
+      }
+    ]
+  },
+  {
+    "utc": "2026-10-16T03:07:23.1274583Z",
+    "leanCount": 8,
+    "leanWorkingSetGiB": 6.014,
+    "leanPrivateGiB": 22.646,
+    "availableGiB": 7.463,
+    "completed": 306,
+    "warningCount": 3,
+    "processes": [
+      {
+        "Id": 9820,
+        "CPU": 23.65625,
+        "WorkingSet64": 1581371392,
+        "PrivateMemorySize64": 3967434752
+      },
+      {
+        "Id": 10696,
+        "CPU": 16.078125,
+        "WorkingSet64": 889167872,
+        "PrivateMemorySize64": 2116169728
+      },
+      {
+        "Id": 15816,
+        "CPU": 5.921875,
+        "WorkingSet64": 118235136,
+        "PrivateMemorySize64": 2222804992
+      },
+      {
+        "Id": 21336,
+        "CPU": 15.109375,
+        "WorkingSet64": 1318592512,
+        "PrivateMemorySize64": 3712049152
+      },
+      {
+        "Id": 24960,
+        "CPU": 4.59375,
+        "WorkingSet64": 104800256,
+        "PrivateMemorySize64": 1894268928
+      },
+      {
+        "Id": 32316,
+        "CPU": 6.640625,
+        "WorkingSet64": 127025152,
+        "PrivateMemorySize64": 2415755264
+      },
+      {
+        "Id": 34520,
+        "CPU": 15.03125,
+        "WorkingSet64": 725749760,
+        "PrivateMemorySize64": 4010110976
+      },
+      {
+        "Id": 34868,
+        "CPU": 24.5,
+        "WorkingSet64": 1592750080,
+        "PrivateMemorySize64": 3976880128
+      }
+    ]
+  }
+]

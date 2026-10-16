@@ -8,6 +8,7 @@ namespace GinibreProducts.Ribbon.FlagMap
 
 variable {α : Type} (M : FlagMap α) [Fintype α]
 
+omit [Fintype α] in
 theorem halfedge_mk_eq_iff (a b : α) :
     (Quotient.mk M.halfedgeSetoid a : M.Halfedge) =
       Quotient.mk M.halfedgeSetoid b ↔ a = b ∨ M.r2 a = b := by
@@ -17,6 +18,7 @@ theorem halfedge_mk_eq_iff (a b : α) :
   · intro h
     exact Quotient.sound h
 
+omit [Fintype α] in
 theorem vertex_pair_of_r1_eq_r2 {c f : α}
     (h : M.r1 c = M.r2 c) (hf : M.vertexSetoid c f) :
     f = c ∨ f = M.r2 c := by

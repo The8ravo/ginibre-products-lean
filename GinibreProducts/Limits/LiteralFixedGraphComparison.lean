@@ -31,6 +31,7 @@ local instance literalComparisonDartsFintype (v : P.RotationOrbit) :
 def literalTrivalentGraphProfile {s : ℕ} (h : ℕ) (d : Fin s → ℕ)
     (S : SideIncidence (Edge := P.Pair) d) (x : Fin s → ℝ) : ℝ :=
   (8 * Real.pi ^ (3 / 2 : ℝ)) ^ (-(h : ℝ)) * graphIntegral d S x
+omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.flagMap.Corner] [DecidableEq P.Pair] in
 
 theorem continuousOn_literalTrivalentGraphProfile {s h : ℕ} (d : Fin s → ℕ)
     (S : SideIncidence (Edge := P.Pair) d) :

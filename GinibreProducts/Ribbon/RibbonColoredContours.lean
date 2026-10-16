@@ -139,8 +139,6 @@ theorem corePairing_partner_transpose (a : F.orientation.StartFlag) :
       if F.orientation.endpoint (F.map.r2 a.val) then (!(D.down a)) else D.down a := by
   rw [corePairing, FaceOrientation.startPairing_transpose,
     FaceOrientation.startPairing_partner_val]
-  change D.rawColoring.raw
-    (InvolutionPairColoring.start F.map.r0 F.orientation.endpoint (F.map.r2 a.val)) = _
   unfold InvolutionPairColoring.start
   split_ifs
   · rw [D.rawColoring.along, D.rawColoring.strip]

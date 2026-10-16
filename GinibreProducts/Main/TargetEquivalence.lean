@@ -1,8 +1,9 @@
 import GinibreProducts.Model.WindowAsymptotics
 import GinibreProducts.Model.WindowSupremum
 
-/-! Equivalent specifications of the unproved full comparison.
-The equivalence supplies no proof of either specification. -/
+/-! Equivalent specifications of the full comparison.
+This file proves their logical equivalence; `Main.Theorem` supplies closed
+proofs of both specifications. -/
 
 set_option autoImplicit false
 open Filter
@@ -17,7 +18,7 @@ theorem wishartComparisonUniform_iff_supremum_of_sublinear
   filter_upwards [eventually_gt_atTop 0] with N hN
   exact edgeScale_pos hN (hK.1 N hN)
 
-/-- The manuscript's finite-supremum statement, still an unproved proposition. -/
+/-- The manuscript's finite-supremum statement, proved in `Main.Theorem`. -/
 def MainSupremumStatement : Prop :=
   ∀ K : ℕ → ℕ, sublinearFactors K →
     ∀ s : ℕ, 0 < s → ∀ ε M : ℝ, 0 < ε → ε < M →

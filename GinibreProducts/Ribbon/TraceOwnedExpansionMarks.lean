@@ -32,6 +32,7 @@ variable {s K : ℕ} [NeZero K] {n : Fin s → ℕ}
 local instance coreStartFintype : Fintype D.core.orientation.StartFlag :=
   Fintype.ofFinite _
 
+omit [NeZero K] in
 private theorem original_cornerStart_slot
     (c : (traceFlagMap K n M).Corner) :
     ((traceFiniteOrientedRibbon K n M).orientation.cornerStartEquiv c).val.1 =
@@ -148,6 +149,7 @@ theorem expandedPeak_label (hn : ∀ j, 0 < n j) (j : Fin s) :
   (D.transport.traceExpansionSlots_label D.history.contractsDeletedSides
     (D.expandedPeak hn j)).symm.trans (D.expandedPeak_slots_face hn j)
 
+omit [NeZero K] in
 theorem expandedOwner_face (a : D.core.orientation.StartFlag) :
     D.transport.traceFaceLabel (D.core.map.sideFace (D.expandedOwner a)) =
       D.transport.traceExpansionLabel a := by

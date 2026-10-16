@@ -29,7 +29,7 @@ theorem canonical_corner_rising {a m p : ℕ} (hp0 : 0 < p) (hp : p < m - a) :
     simp only [canonicalColor, if_pos hcur]
   simpa only [hc] using h
 
-theorem canonical_corner_falling {a b m p : ℕ} (ha : a ≤ m) (hb : b ≤ m)
+theorem canonical_corner_falling {a b m p : ℕ} (ha : a ≤ m) (_hb : b ≤ m)
     (hpeak : m - a < p) (hL : p < canonicalLength a b m) :
     cornerAt (canonicalColor a m) p = ⟨2 * m - a - p, .monotone⟩ := by
   have hprev := canonical_descending_expr ha (show m - a ≤ p - 1 by omega)
@@ -46,7 +46,7 @@ theorem canonical_corner_falling {a b m p : ℕ} (ha : a ≤ m) (hb : b ≤ m)
   have h := cornerAt_monotone_down hleft hright
   simpa only [hcur] using h
 
-theorem canonical_corner_peak {a b m : ℕ} (ha : a < m) (hb : b < m) :
+theorem canonical_corner_peak {a b m : ℕ} (ha : a < m) (_hb : b < m) :
     cornerAt (canonicalColor a m) (m - a) = ⟨m, .upper⟩ := by
   have hp0 : 0 < m - a := by omega
   have hc := canonicalColor_peak (Nat.le_of_lt ha)
@@ -79,7 +79,7 @@ theorem descending_monotoneRun (b n : ℕ) :
 theorem canonical_rising_range {a m len : ℕ} (hbound : len ≤ m - a) :
     cornerRange (canonicalColor a m) 0 len = monotoneRun (a + 1) (len - 1) := by
   simp only [cornerRange, Nat.zero_add, Nat.sub_zero, List.range'_eq_map_range,
-    List.map_map, Function.comp_apply, monotoneRun]
+    List.map_map, monotoneRun]
   apply List.map_congr_left
   intro q hq
   have hqn := List.mem_range.mp hq
@@ -89,11 +89,11 @@ theorem canonical_rising_range {a m len : ℕ} (hbound : len ≤ m - a) :
   omega
 
 theorem canonical_falling_range {a b m lo : ℕ} (ha : a ≤ m) (hb : b ≤ m)
-    (hpeak : m - a ≤ lo) (hlo : lo ≤ canonicalLength a b m) :
+    (hpeak : m - a ≤ lo) (_hlo : lo ≤ canonicalLength a b m) :
     cornerRange (canonicalColor a m) lo (canonicalLength a b m) =
       (monotoneRun (b + 1) (canonicalLength a b m - lo - 1)).reverse := by
   rw [← descending_monotoneRun]
-  simp only [cornerRange, List.range'_eq_map_range, List.map_map, Function.comp_apply]
+  simp only [cornerRange, List.range'_eq_map_range, List.map_map]
   apply List.map_congr_left
   intro q hq
   have hqn := List.mem_range.mp hq
@@ -126,7 +126,7 @@ def canonicalInterior (a b m : ℕ) : List Corner :=
     if b = m then monotoneRun (a + 1) (m - a - 1) else blockCorners a m b
 
 theorem canonical_cornerRange {a b m : ℕ} (ha : a ≤ m) (hb : b ≤ m)
-    (hpos : 0 < canonicalLength a b m) :
+    (_hpos : 0 < canonicalLength a b m) :
     cornerRange (canonicalColor a m) 0 (canonicalLength a b m) =
       canonicalInterior a b m := by
   by_cases hae : a = m
@@ -155,7 +155,7 @@ theorem canonicalInterior_reverse (a b m : ℕ) :
 def endCorners (c m i : ℕ) : List Corner :=
   if c = m then decreasingEndCorners c i else increasingEndCorners c m i
 
-theorem canonicalInterior_add_lower_eq_end {c i m : ℕ} (hc : c ≤ m) (hi : i < m) :
+theorem canonicalInterior_add_lower_eq_end {c i m : ℕ} (_hc : c ≤ m) (hi : i < m) :
     canonicalInterior c i m ++ [⟨i, .lower⟩] = endCorners c m i := by
   have him : i ≠ m := Nat.ne_of_lt hi
   by_cases hcm : c = m

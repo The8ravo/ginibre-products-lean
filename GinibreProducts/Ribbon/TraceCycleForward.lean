@@ -90,6 +90,7 @@ def cycleExtractionCoordinates (τ : Bool) (hτ : D.cycleHolonomy root = τ) :
       rw [D.cycleOriginalWordChart_matching hdef root hδ] at h
       exact h }
 
+omit [NeZero K] in
 theorem cycleHeightWord_lower_count :
     Nat.card (CycleColorBlocks.lowerSet (D.cycleHeightWord hdef root).colors) =
       D.cycleLowerCount :=

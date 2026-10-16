@@ -64,7 +64,7 @@ theorem fixed_graph_regular_sectors_uniformly_zero {K : ℕ → ℕ}
   simpa only [Finset.sum_const_zero] using uniformlyCloseOn_finset_sum
     ((Finset.univ : Finset Edge).powerset.erase ∅) F (fun _ _ _ => (0 : ℝ)) hEach
 
-include instEdgeDecidableEq in
+omit instEdgeDecidableEq in
 /-- A nontrivalent reduced graph has strict edge deficit, so all its finitely
 many regular-edge sectors, including the all-singular sector, vanish. -/
 theorem fixed_graph_strict_deficit_uniformly_zero {K : ℕ → ℕ}

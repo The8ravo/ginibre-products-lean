@@ -23,6 +23,7 @@ private theorem packet_pairing_ext {α : Type} {R S : SignedPairing α}
   cases ht
   rfl
 
+omit [NeZero K] in
 private theorem packet_slot_ext {s : ℕ} {n : Fin s → ℕ} {t u : MixedTraceSlots K n}
     (hface : t.1 = u.1) (hval : t.2.val = u.2.val) : t = u := by
   rcases t with ⟨j, i⟩

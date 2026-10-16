@@ -31,6 +31,7 @@ variable {I R : Type*} [Fintype I] [DecidableEq I] [CommSemiring R]
 edge.  No aperiodicity or distinct-letter condition is imposed. -/
 def rootedCycleWordWeight (A : Matrix I I R) {r : ℕ} (w : Fin r → I) : R :=
   ∏ t : Fin r, A (w t) (w (finRotate r t))
+omit [Fintype I] [DecidableEq I] in
 
 @[simp] theorem rootedCycleWordWeight_one
     (A : Matrix I I R) (w : Fin 1 → I) :
@@ -44,6 +45,7 @@ private def cycleOpenPathWeight (A : Matrix I I R) (n : ℕ)
   ∏ t : Fin (n + 1),
     A ((Fin.cons i w : Fin (n + 1) → I) t)
       ((Fin.snoc w j : Fin (n + 1) → I) t)
+omit [Fintype I] [DecidableEq I] in
 
 private theorem cycleOpenPathWeight_cons (A : Matrix I I R) (n : ℕ)
     (w : Fin n → I) (i k j : I) :
@@ -77,6 +79,7 @@ private theorem matrix_pow_succ_apply_eq_word_sum
             cycleOpenPathWeight A (n + 1) w i j := by
           exact Fintype.sum_equiv (Fin.consEquiv (fun _ : Fin (n + 1) => I))
             _ _ (fun _ => rfl)
+omit [Fintype I] [DecidableEq I] in
 
 private theorem cycleOpenPathWeight_close (A : Matrix I I R) (n : ℕ)
     (w : Fin (n + 1) → I) :
@@ -129,6 +132,7 @@ theorem matrix_trace_diagonal_mul_pow_eq_sum_rootedCycleWords
   intro w hw
   exact rootedCycleWordWeight_diagonal_mul d B w
 
+omit [DecidableEq I] in
 /-- Relabeling every letter by an equivalence preserves the full rooted
 word sum.  This applies in particular to the reversal of the color indices. -/
 theorem sum_rootedCycleWords_relabel
@@ -140,6 +144,8 @@ theorem sum_rootedCycleWords_relabel
   apply Fintype.sum_equiv (Equiv.arrowCongr (Equiv.refl (Fin r)) e)
   intro w
   rfl
+
+omit [DecidableEq I] in
 
 /-- The rooted letters may use any equivalent finite color index set;
 the matrix coordinates are then obtained by the literal relabeling `e`. -/

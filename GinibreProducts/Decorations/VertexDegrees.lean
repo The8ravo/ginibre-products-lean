@@ -39,8 +39,6 @@ theorem card_dartsAt_eq_degree (v : P.RotationOrbit) :
       (P.flagMap).toMultigraph.degree (P.vertexEquiv.symm v) := by
   classical
   rw [← Fintype.card_congr (P.vertexIncidenceEquiv v)]
-  change Fintype.card {h : (P.flagMap).toMultigraph.Dart //
-      (P.flagMap).toMultigraph.vertex h = P.vertexEquiv.symm v} = _
   rw [Fintype.card_subtype]
   rfl
 

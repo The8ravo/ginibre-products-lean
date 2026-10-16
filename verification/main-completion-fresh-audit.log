@@ -1,0 +1,28 @@
+Checker slot: 1/12; checker PID: 37224
+Checking Lean source: Audit/MainCompletion.lean
+'GinibreProducts.mainTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.mainSupremum' depends on axioms: [propext, Classical.choice, Quot.sound]
+def GinibreProducts.MainTheoremStatement : Prop :=
+∀ (K : ℕ → ℕ),
+  GinibreProducts.sublinearFactors K →
+    ∀ (s : ℕ), 0 < s → ∀ (ε M : ℝ), 0 < ε → ε < M → GinibreProducts.WishartComparisonUniform K s ε M
+def GinibreProducts.MainSupremumStatement : Prop :=
+∀ (K : ℕ → ℕ),
+  GinibreProducts.sublinearFactors K →
+    ∀ (s : ℕ),
+      0 < s →
+        ∀ (ε M : ℝ),
+          0 < ε → ε < M → Filter.Tendsto (fun N => GinibreProducts.uniformErrorSup N (K N) ε M) Filter.atTop (nhds 0)
+def GinibreProducts.WishartComparisonUniform : (ℕ → ℕ) → ℕ → ℝ → ℝ → Prop :=
+fun K s ε M =>
+  ∀ (η : ℝ),
+    0 < η →
+      ∀ᶠ (N : ℕ) in Filter.atTop,
+        ∀ (n : Fin s → ℕ),
+          GinibreProducts.powerWindow N (K N) ε M n →
+            |GinibreProducts.mixedTraceMoment N (K N) n -
+                  GinibreProducts.mixedTraceMoment N 1 (GinibreProducts.matchedPowers (K N) n)| <
+              η
+def GinibreProducts.mixedTraceMoment : {s : ℕ} → ℕ → ℕ → (Fin s → ℕ) → ℝ :=
+fun {s} N K n =>
+  ∫ (ω : GinibreProducts.Sample N K), GinibreProducts.mixedTraceIntegrand N K n ω ∂GinibreProducts.gaussianMeasure N K

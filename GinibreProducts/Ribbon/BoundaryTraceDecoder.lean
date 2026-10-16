@@ -152,6 +152,8 @@ section Finite
 
 variable [Fintype α] [NeZero K]
 
+omit [Fintype α] in
+omit [NeZero K] in
 theorem phase_start (j : Fin s) : D.facePhase j (D.start j) = 0 :=
   BoundaryPhaseWord.phase_markedStart (D.next j) (D.facePhase j)
     (D.facePhase_next j) (D.marked j) (D.mark_phase j)

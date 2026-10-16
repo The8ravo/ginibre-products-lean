@@ -26,15 +26,18 @@ variable {I : Type*} [Fintype I] [DecidableEq I]
 retained coordinates are `s` and whose perimeter is `L`. -/
 def simplexChartSwap (s : Finset I) (i : I) (L : ℝ) (z : I → ℝ) : I → ℝ :=
   Function.update z i (L - ∑ j ∈ s, z j)
+omit [Fintype I] in
 
 @[simp] theorem simplexChartSwap_pivot (s : Finset I) (i : I) (L : ℝ) (z : I → ℝ) :
     simplexChartSwap s i L z i = L - ∑ j ∈ s, z j := by
   simp [simplexChartSwap]
+omit [Fintype I] in
 
 @[simp] theorem simplexChartSwap_other (s : Finset I) (i : I) (L : ℝ)
     (z : I → ℝ) {j : I} (hj : j ≠ i) :
     simplexChartSwap s i L z j = z j := by
   simp [simplexChartSwap, hj]
+omit [Fintype I] in
 
 theorem sum_simplexChartSwap (s : Finset I) (i : I) (hi : i ∈ s)
     (L : ℝ) (z : I → ℝ) :
@@ -43,6 +46,8 @@ theorem sum_simplexChartSwap (s : Finset I) (i : I) (hi : i ∈ s)
     simpa using (Finset.sum_update_of_mem hi z (z i))
   rw [simplexChartSwap, Finset.sum_update_of_mem hi]
   linarith
+
+omit [Fintype I] in
 
 theorem simplexChartSwap_involutive (s : Finset I) (i : I) (hi : i ∈ s) (L : ℝ) :
     Function.Involutive (simplexChartSwap s i L) := by
@@ -69,8 +74,12 @@ def simplexChartLinear (s : Finset I) (i : I) : (I → ℝ) →ₗ[ℝ] (I → �
       simp [Finset.mul_sum, smul_eq_mul]
     · simp [hj]
 
+omit [Fintype I] in
+
 @[simp] theorem simplexChartLinear_apply (s : Finset I) (i : I) (z : I → ℝ) :
     simplexChartLinear s i z = simplexChartSwap s i 0 z := rfl
+
+omit [Fintype I] in
 
 theorem simplexChartLinear_comp_self (s : Finset I) (i : I) (hi : i ∈ s) :
     (simplexChartLinear s i).comp (simplexChartLinear s i) = LinearMap.id := by
@@ -78,15 +87,21 @@ theorem simplexChartLinear_comp_self (s : Finset I) (i : I) (hi : i ∈ s) :
   intro z
   exact simplexChartSwap_involutive s i hi 0 z
 
+omit [Fintype I] in
+
 theorem simplexChartLinear_det_mul_self (s : Finset I) (i : I) (hi : i ∈ s) :
     LinearMap.det (simplexChartLinear s i) *
       LinearMap.det (simplexChartLinear s i) = 1 := by
   rw [← LinearMap.det_comp, simplexChartLinear_comp_self s i hi, LinearMap.det_id]
 
+omit [Fintype I] in
+
 theorem simplexChartLinear_abs_det (s : Finset I) (i : I) (hi : i ∈ s) :
     |LinearMap.det (simplexChartLinear s i)| = 1 := by
   rcases mul_self_eq_one_iff.mp (simplexChartLinear_det_mul_self s i hi) with h | h <;>
     simp [h]
+
+omit [Fintype I] in
 
 theorem simplexChartSwap_eq_translate (s : Finset I) (i : I) (L : ℝ) (z : I → ℝ) :
     simplexChartSwap s i L z = Pi.single i L + simplexChartLinear s i z := by
@@ -94,7 +109,7 @@ theorem simplexChartSwap_eq_translate (s : Finset I) (i : I) (L : ℝ) (z : I �
   by_cases hj : j = i
   · subst j
     simp [sub_eq_add_neg]
-  · simp [hj, Pi.single_apply]
+  · simp [hj]
 
 /-- A change of omitted coordinate as a linear equivalence. -/
 def simplexChartLinearEquiv (s : Finset I) (i : I) (hi : i ∈ s) :
@@ -109,6 +124,8 @@ def simplexChartAffineEquiv (s : Finset I) (i : I) (hi : i ∈ s) (L : ℝ) :
     (I → ℝ) ≃ᵃ[ℝ] (I → ℝ) :=
   (simplexChartLinearEquiv s i hi).toAffineEquiv.trans
     (AffineEquiv.constVAdd ℝ (I → ℝ) (Pi.single i L))
+
+omit [Fintype I] in
 
 @[simp] theorem simplexChartAffineEquiv_apply (s : Finset I) (i : I)
     (hi : i ∈ s) (L : ℝ) (z : I → ℝ) :

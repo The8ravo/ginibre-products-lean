@@ -63,6 +63,7 @@ noncomputable instance fintypeTotalBigrade (T : α → ℕ → ℕ → Type v)
 /-- The bivariate series defined from actual grade-by-grade cardinalities. -/
 def bigradeSeries (T : α → ℕ → ℕ → Type v) (a : α) : BivariateSeries ℕ :=
   PowerSeries.mk fun m => PowerSeries.mk fun n => Nat.card (T a m n)
+omit [Fintype α] in
 
 @[simp] theorem coeff_bigradeSeries (T : α → ℕ → ℕ → Type v)
     (a : α) (m n : ℕ) :

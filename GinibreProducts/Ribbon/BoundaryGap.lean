@@ -61,13 +61,14 @@ variable (p : Equiv.Perm α) (A : Set α) (b a : α) (n : ℕ)
 
 include hb hfirst hend
 
+omit hb in
 theorem endpoint_mem : a ∈ A := hend ▸ hfirst.hit
 
 /-- The interval uses its original forward order and actual occurrences. -/
 def gapPoint (i : Fin n) : {x : α // Arrival p A x a} := by
   let x := (p^[i.val + 1]) b
   refine ⟨x, ?_⟩
-  apply arrival_of_length_certificate (endpoint_mem p A b a n hb hfirst hend)
+  apply arrival_of_length_certificate (endpoint_mem p A b a n hfirst hend)
     (n := n - (i.val + 1))
   · change (p^[n - (i.val + 1)]) ((p^[i.val + 1]) b) = a
     rw [← Function.iterate_add_apply]
@@ -79,9 +80,11 @@ def gapPoint (i : Fin n) : {x : α // Arrival p A x a} := by
     rw [← Function.iterate_add_apply]
     exact hfirst.avoid (j + (i.val + 1)) (by omega) (by omega)
 
+omit hb in
 @[simp] theorem gapPoint_val (i : Fin n) :
-    (gapPoint p A b a n hb hfirst hend i).val = (p^[i.val + 1]) b := rfl
+    (gapPoint p A b a n hfirst hend i).val = (p^[i.val + 1]) b := rfl
 
+omit hend in
 private theorem no_repeat {i j : ℕ} (hi : 0 < i) (hij : i < j) (hj : j ≤ n) :
     (p^[i]) b ≠ (p^[j]) b := by
   intro heq
@@ -95,17 +98,17 @@ private theorem no_repeat {i j : ℕ} (hi : 0 < i) (hij : i < j) (hj : j ≤ n) 
   exact hnot (hcycle.symm ▸ hb)
 
 theorem gapPoint_injective :
-    Function.Injective (gapPoint p A b a n hb hfirst hend) := by
+    Function.Injective (gapPoint p A b a n hfirst hend) := by
   intro i j heq
   apply Fin.ext
   have hval : (p^[i.val + 1]) b = (p^[j.val + 1]) b := congrArg Subtype.val heq
   by_contra hne
   rcases lt_or_gt_of_ne hne with hij | hji
-  · exact no_repeat p A b a n hb hfirst hend (by omega) (by omega) (by omega) hval
-  · exact no_repeat p A b a n hb hfirst hend (by omega) (by omega) (by omega) hval.symm
+  · exact no_repeat p A b n hb hfirst (by omega) (by omega) (by omega) hval
+  · exact no_repeat p A b n hb hfirst (by omega) (by omega) (by omega) hval.symm
 
 theorem gapPoint_surjective :
-    Function.Surjective (gapPoint p A b a n hb hfirst hend) := by
+    Function.Surjective (gapPoint p A b a n hfirst hend) := by
   intro x
   obtain ⟨k, hk, havoid⟩ := x.property.length_certificate
   have hback : (p.symm^[n]) a = b := by
@@ -134,7 +137,7 @@ theorem gapPoint_surjective :
 
 /-- The complete arrival fibre is one literal half-open/half-closed gap. -/
 noncomputable def gapEquiv : Fin n ≃ {x : α // Arrival p A x a} :=
-  Equiv.ofBijective (gapPoint p A b a n hb hfirst hend)
+  Equiv.ofBijective (gapPoint p A b a n hfirst hend)
     ⟨gapPoint_injective p A b a n hb hfirst hend,
       gapPoint_surjective p A b a n hb hfirst hend⟩
 
@@ -146,21 +149,21 @@ the final retained side.  The supporting colours are not quotient labels. -/
 def deletedGapPoint (i : Fin (n - 1)) :
     {x : α // Arrival p A x a ∧ x ∉ A} := by
   let j : Fin n := ⟨i.val, by omega⟩
-  refine ⟨(gapPoint p A b a n hb hfirst hend j).val,
-    (gapPoint p A b a n hb hfirst hend j).property, ?_⟩
+  refine ⟨(gapPoint p A b a n hfirst hend j).val,
+    (gapPoint p A b a n hfirst hend j).property, ?_⟩
   exact hfirst.avoid (i.val + 1) (by omega) (by omega)
 
 theorem deletedGapPoint_injective :
-    Function.Injective (deletedGapPoint p A b a n hb hfirst hend) := by
+    Function.Injective (deletedGapPoint p A b a n hfirst hend) := by
   intro i j heq
   have hval : (p^[i.val + 1]) b = (p^[j.val + 1]) b := congrArg Subtype.val heq
-  have heq' : (gapPoint p A b a n hb hfirst hend ⟨i.val, by omega⟩) =
-      gapPoint p A b a n hb hfirst hend ⟨j.val, by omega⟩ := Subtype.ext hval
+  have heq' : (gapPoint p A b a n hfirst hend ⟨i.val, by omega⟩) =
+      gapPoint p A b a n hfirst hend ⟨j.val, by omega⟩ := Subtype.ext hval
   have h := gapPoint_injective p A b a n hb hfirst hend heq'
   exact Fin.ext (congrArg (fun z : Fin n => z.val) h)
 
 theorem deletedGapPoint_surjective :
-    Function.Surjective (deletedGapPoint p A b a n hb hfirst hend) := by
+    Function.Surjective (deletedGapPoint p A b a n hfirst hend) := by
   rintro ⟨x, hx, hxnot⟩
   obtain ⟨i, hi⟩ := gapPoint_surjective p A b a n hb hfirst hend ⟨x, hx⟩
   have hix : (p^[i.val + 1]) b = x := congrArg Subtype.val hi
@@ -174,7 +177,7 @@ theorem deletedGapPoint_surjective :
 
 noncomputable def deletedGapEquiv :
     Fin (n - 1) ≃ {x : α // Arrival p A x a ∧ x ∉ A} :=
-  Equiv.ofBijective (deletedGapPoint p A b a n hb hfirst hend)
+  Equiv.ofBijective (deletedGapPoint p A b a n hfirst hend)
     ⟨deletedGapPoint_injective p A b a n hb hfirst hend,
       deletedGapPoint_surjective p A b a n hb hfirst hend⟩
 

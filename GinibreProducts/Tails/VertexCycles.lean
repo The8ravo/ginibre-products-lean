@@ -129,7 +129,7 @@ theorem insertIntoCycle_edge_collapse {α : Type*} [DecidableEq α]
       have h : collapseInserted p (insertIntoCycle p σ (some a)) = σ a := by
         rw [insertIntoCycle_some]
         split_ifs with hp
-        · simpa [hp, collapseInserted]
+        · simp [hp, collapseInserted]
         · rfl
       rw [h]
       exact Relation.EqvGen.rel _ _ rfl
@@ -452,7 +452,7 @@ theorem card_rotationFiber_zero_zero :
   calc
     Nat.card (RotationFiber 0 0) = Nat.card (Equiv.Perm (Fin 0)) :=
       Nat.card_congr e
-    _ = 1 := by simp [Nat.card_eq_fintype_card, Fintype.card_perm]
+    _ = 1 := by simp [Nat.card_eq_fintype_card]
 
 theorem card_rotationFiber_zero_succ (k : ℕ) :
     Nat.card (RotationFiber 0 (k + 1)) = 0 := by

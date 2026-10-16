@@ -113,7 +113,6 @@ theorem fussBinomialMass_zero_upper {K m : ℕ} (hK : 0 < K) (hm : 0 < m) :
       (by positivity : 0 < (m : ℝ) + 1)).mpr
     have heq : (2 / Real.pi) * (Real.pi * (m : ℝ)) = 2 * m := by
       field_simp [Real.pi_ne_zero]
-      <;> ring
     rw [one_mul, heq]
     linarith
   have hsqrt : Real.sqrt (((K : ℝ) + 1) / (2 * Real.pi * K * m)) ≤
@@ -133,7 +132,6 @@ theorem fussBinomialMass_zero_upper {K m : ℕ} (hK : 0 < K) (hm : 0 < m) :
     unfold rho
     rw [inv_pow]
     field_simp
-    <;> ring
   rw [hmass]
   calc
     _ ≤ Real.sqrt (((K : ℝ) + 1) / (2 * Real.pi * K * m)) * Real.exp 1 :=

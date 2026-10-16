@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-10-16T02:04:24.9023396Z",
+  "owner": "/root/reuse_audit_max",
+  "status": "applied_sources_frozen_pending_root_compilation",
+  "authorization": "Root request after run32209 terminal exit1 with all workers drained, 113 accepted modules and only two unused-section-variable warnings.",
+  "scope": [
+    "GinibreProducts/Decorations/MixedColorEnvelope.lean",
+    "verification/cleanup-residual-05-applied-max.json"
+  ],
+  "compiler_run": false,
+  "tools_edited": false,
+  "git_run": false,
+  "source": {
+    "path": "GinibreProducts/Decorations/MixedColorEnvelope.lean",
+    "sha256_before": "9E0484AE53F533ABFF518CC66A9FA22907F8E79D17CBD608F909BCC166A50840",
+    "sha256_after": "F5B3895BB51B870E43D4AE06EF77478FA1C774F6A40AB6EA436F909D9C9B634C",
+    "encoding": "UTF-8 without BOM",
+    "line_endings_before": "LF",
+    "line_endings_after": "LF",
+    "only_omit_insertions_verified_by_reverse_replacement": true
+  },
+  "edits": [
+    {
+      "declaration": "graphSignEnvelope_nonneg",
+      "original_line": 141,
+      "declaration_line_after": 143,
+      "change": "Insert declaration-local omit [Fintype P.RotationOrbit] in.",
+      "direct_caller_review": "Exact-name source search found only this declaration; no direct source callers."
+    },
+    {
+      "declaration": "graph_sign_choice_card",
+      "original_line": 162,
+      "declaration_line_after": 166,
+      "change": "Insert declaration-local omit [Fintype P.RotationOrbit] in before the declaration documentation.",
+      "direct_caller_review": "Only caller is summed_graphSignEnvelope_le in the same file, original line194. Application graph_sign_choice_card P is positional; explicit parameter and conclusion are unchanged. No caller edits needed."
+    }
+  ],
+  "explicit_parameters_and_targets_preserved": true,
+  "proof_bodies_unchanged": true,
+  "main_theorem_guard": {
+    "path": "GinibreProducts/Main/Theorem.lean",
+    "sha256_before": "710433484D6C9C2F5F453133F8FA735497DFD0DE343A139DB92AE6B88B405D77",
+    "sha256_after": "710433484D6C9C2F5F453133F8FA735497DFD0DE343A139DB92AE6B88B405D77",
+    "unchanged": true
+  },
+  "further_edits": [],
+  "validation": [
+    "Exact frozen source and main hashes checked.",
+    "Both unique exact anchors checked.",
+    "Reverse replacement verifies edits consist only of the two omit insertions.",
+    "All direct source callers reviewed.",
+    "No compiler, Git, checker tools or other Lean source changes."
+  ]
+}

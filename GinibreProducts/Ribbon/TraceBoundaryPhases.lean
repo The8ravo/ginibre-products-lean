@@ -119,7 +119,8 @@ theorem traceFlagLevelNat_ascending_iff {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
     traceFlagLevelNat K n M (t, true) = traceFlagLevelNat K n M (t, false) + 1 ↔
       traceTranspose K n t = false := by
   rw [traceFlagLevelNat_start_eq, traceFlagLevelNat_end_eq]
-  cases traceTranspose K n t <;> simp <;> omega
+  cases traceTranspose K n t <;> simp
+  omega
 
 theorem traceFlagLevelNat_descending_iff {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
     (M : Probability.PerfectMatching (MixedTraceSlots K n))
@@ -127,7 +128,8 @@ theorem traceFlagLevelNat_descending_iff {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
     traceFlagLevelNat K n M (t, false) = traceFlagLevelNat K n M (t, true) + 1 ↔
       traceTranspose K n t = true := by
   rw [traceFlagLevelNat_start_eq, traceFlagLevelNat_end_eq]
-  cases traceTranspose K n t <;> simp <;> omega
+  cases traceTranspose K n t <;> simp
+  omega
 
 /-- An upward side has phase equal to its start level; a downward side has
 phase equal to the negative of its start level in the Gram-period ring. -/
@@ -151,8 +153,6 @@ theorem traceSlotPhase_eq_signed_startLevel {s : ℕ}
       simp only [traceFlagLevelNat_start_eq, traceTranspose, slotColor,
         slotLetter_traceSlotLayersEquiv_symm, Bool.toNat_true,
         ↓reduceIte]
-      change ((2 * K - 1 - a.val : ℕ) : ZMod (2 * K)) =
-        -((a.val + 1 : ℕ) : ZMod (2 * K))
       have ha := a.isLt
       have hsub : 2 * K - 1 - a.val = 2 * K - (a.val + 1) := by omega
       have hle : a.val + 1 ≤ 2 * K := by omega
@@ -166,7 +166,7 @@ theorem traceSlotPhase_eq_startLevel_of_ascending {s : ℕ}
       traceFlagLevelNat K n M (t, false) + 1) :
     traceSlotPhase K n t = (traceFlagLevelNat K n M (t, false) : ZMod (2 * K)) := by
   have ht := (traceFlagLevelNat_ascending_iff K n M t).mp hup
-  rw [traceSlotPhase_eq_signed_startLevel K n M t, ht] <;> rfl
+  rw [traceSlotPhase_eq_signed_startLevel K n M t, ht]; rfl
 
 theorem traceSlotPhase_eq_neg_startLevel_of_descending {s : ℕ}
     (K : ℕ) (n : Fin s → ℕ)
@@ -176,7 +176,7 @@ theorem traceSlotPhase_eq_neg_startLevel_of_descending {s : ℕ}
       traceFlagLevelNat K n M (t, true) + 1) :
     traceSlotPhase K n t = -(traceFlagLevelNat K n M (t, false) : ZMod (2 * K)) := by
   have ht := (traceFlagLevelNat_descending_iff K n M t).mp hdown
-  rw [traceSlotPhase_eq_signed_startLevel K n M t, ht] <;> rfl
+  rw [traceSlotPhase_eq_signed_startLevel K n M t, ht]; rfl
 
 theorem traceSlotPhase_add_one_eq_endLevel_of_ascending {s : ℕ}
     (K : ℕ) (n : Fin s → ℕ)

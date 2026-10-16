@@ -53,6 +53,7 @@ theorem traceExpansionPhase_seam (history : t.IsLeafPruning)
     H.orientation.sideStartEquiv.apply_symm_apply,
     H.orientation.boundaryStep.symm_apply_apply]
 
+omit [NeZero K] in
 theorem traceExpansionCorePairing_transpose (a : H.orientation.StartFlag) :
     t.traceExpansionCorePairing.transpose a =
       traceTranspose K n (t.startFlagEmbedding a).val.1 := by
@@ -68,6 +69,7 @@ theorem traceExpansion_terminalLetter (a : H.orientation.StartFlag) :
   exact (traceBoundaryColorTranspose_eq_ginibreLetter K n M (NeZero.pos K)
     (t.startFlagEmbedding a)).symm
 
+omit [NeZero K] in
 theorem traceExpansion_coreColor_compatible
     (h : WickQuotient.traceColorCompatible K n M) (a : H.orientation.StartFlag) :
     t.traceExpansionCoreColor (t.traceExpansionCorePairing.partner a) =

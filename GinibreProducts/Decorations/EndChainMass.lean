@@ -128,7 +128,7 @@ theorem terminal_color_power_sum {K c : ℕ} (hK : 0 < K) (hc : c ≤ K) :
   have hk : (K : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.ne_of_gt hK)
   have hτ : (K : ℝ) * tau K = (K : ℝ) + 1 := by
     unfold tau
-    field_simp [hk] <;> ring
+    field_simp [hk]
   revert hc
   induction c with
   | zero => intro _; simp

@@ -1,0 +1,19 @@
+* text=auto eol=lf
+*.pdf binary
+*.zip binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+"product RMT.tex" -text
+Lean_Formalization_Plan_Ginibre_Products.md -text
+verification/*-verified.json -text
+verification/verified-before-cleanup.json -text
+verification/main-closure-fresh-build.log -text
+verification/main-completion-fresh-audit.log -text
+website/dist/downloads/*.tex -text
+website/dist/downloads/*.json -text
+website/dist/downloads/*.log -text
+verification/*.json -text
+README.md -text
+verification/theorem-statement-fidelity-audit.md -text
+verification/main-completion-axiom-validation.log -text

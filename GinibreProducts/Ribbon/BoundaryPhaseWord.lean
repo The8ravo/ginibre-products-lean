@@ -22,6 +22,7 @@ open GinibreProducts.TraceExpansion
 
 variable {α : Type*} {K : ℕ} [NeZero K]
 
+omit [NeZero K] in
 theorem phase_iterate (p : Equiv.Perm α) (phase : α → ZMod (2 * K))
     (hstep : ∀ x, phase (p x) = phase x + 1) (x : α) (n : ℕ) :
     phase ((p^[n]) x) = phase x + (n : ZMod (2 * K)) := by
@@ -30,6 +31,7 @@ theorem phase_iterate (p : Equiv.Perm α) (phase : α → ZMod (2 * K))
   | succ n ih =>
       rw [Function.iterate_succ_apply', hstep, ih, Nat.cast_add, Nat.cast_one, add_assoc]
 
+omit [NeZero K] in
 theorem phase_symm (p : Equiv.Perm α) (phase : α → ZMod (2 * K))
     (hstep : ∀ x, phase (p x) = phase x + 1) (x : α) :
     phase (p.symm x) = phase x - 1 := by
@@ -38,6 +40,7 @@ theorem phase_symm (p : Equiv.Perm α) (phase : α → ZMod (2 * K))
   rw [p.apply_symm_apply] at h
   exact h.symm
 
+omit [NeZero K] in
 theorem phase_symm_iterate (p : Equiv.Perm α) (phase : α → ZMod (2 * K))
     (hstep : ∀ x, phase (p x) = phase x + 1) (x : α) (n : ℕ) :
     phase ((p.symm^[n]) x) = phase x - (n : ZMod (2 * K)) := by
@@ -51,17 +54,21 @@ theorem phase_symm_iterate (p : Equiv.Perm α) (phase : α → ZMod (2 * K))
 def markedStart (p : Equiv.Perm α) (distance : ℕ) (mark : α) : α :=
   (p.symm^[distance]) mark
 
+omit [NeZero K] in
 theorem phase_markedStart (p : Equiv.Perm α) (phase : α → ZMod (2 * K))
     (hstep : ∀ x, phase (p x) = phase x + 1) (mark : α)
     (hmark : phase mark = (K : ZMod (2 * K))) : phase (markedStart p K mark) = 0 := by
   rw [markedStart, phase_symm_iterate p phase hstep, hmark, sub_self]
 
+omit [NeZero K] in
 theorem forward_markedStart (p : Equiv.Perm α) (mark : α) :
     (p^[K]) (markedStart p K mark) = mark := (p.right_inv.iterate K) mark
 
+omit [NeZero K] in
 theorem markedStart_forward (p : Equiv.Perm α) (start : α) :
     markedStart p K ((p^[K]) start) = start := (p.left_inv.iterate K) start
 
+omit [NeZero K] in
 /-- Even a nonminimal return has a whole number of periods. Exact
 occurrence counts below use the proved circuit chart, not this return alone. -/
 theorem period_dvd_of_closed (p : Equiv.Perm α) (phase : α → ZMod (2 * K))
@@ -143,6 +150,7 @@ theorem indexEquiv_next (hcycle : ∀ x y : α, p.SameCycle x y)
   rw [Equiv.apply_symm_apply]
   exact BoundaryEnumeration.equiv_add_one p root hcycle _
 
+omit [NeZero K] in
 include root in
 theorem card_period_dvd (phase : α → ZMod (2 * K))
     (hstep : ∀ x, phase (p x) = phase x + 1)
@@ -151,6 +159,7 @@ theorem card_period_dvd (phase : α → ZMod (2 * K))
   have h := (BoundaryEnumeration.isCycleOn p hcycle).pow_card_apply (Finset.mem_univ root)
   simpa only [Finset.card_univ, Equiv.Perm.coe_pow] using h
 
+omit [NeZero K] in
 theorem phase_indexEquiv (phase : α → ZMod (2 * K))
     (hstep : ∀ x, phase (p x) = phase x + 1)
     (hcycle : ∀ x y : α, p.SameCycle x y) (hroot : phase root = 0)

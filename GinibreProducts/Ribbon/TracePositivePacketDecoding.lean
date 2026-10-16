@@ -210,6 +210,7 @@ theorem planWordChart_slots
           (levelDataSlotEquiv A.planLevelData_eq_pullback A.planPeriods x))) = _
   rw [A.planWordChart_original_coordinate]
 
+omit [NeZero K] in
 theorem planLabel_eq
     (a : (PositiveTracePacket.ribbon A.wordPlan).orientation.StartFlag) :
     (PositiveTracePacket.frame hs A.wordPlan).label a =

@@ -25,15 +25,18 @@ variable {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
 def matrixCoeffDerivative (A : Matrix ι ι (PowerSeries R)) :
     Matrix ι ι (PowerSeries R) :=
   Matrix.of fun i j => d⁄dX R (A i j)
+omit [Fintype ι] [DecidableEq ι] in
 
 @[simp] theorem matrixCoeffDerivative_apply
     (A : Matrix ι ι (PowerSeries R)) (i j : ι) :
     matrixCoeffDerivative A i j = d⁄dX R (A i j) := rfl
+omit [Fintype ι] [DecidableEq ι] in
 
 @[simp] theorem matrixCoeffDerivative_zero :
     matrixCoeffDerivative (0 : Matrix ι ι (PowerSeries R)) = 0 := by
   ext i j
   simp [matrixCoeffDerivative]
+omit [Fintype ι] in
 
 @[simp] theorem matrixCoeffDerivative_one :
     matrixCoeffDerivative (1 : Matrix ι ι (PowerSeries R)) = 0 := by
@@ -42,6 +45,7 @@ def matrixCoeffDerivative (A : Matrix ι ι (PowerSeries R)) :
   · subst j
     simp [matrixCoeffDerivative, Matrix.one_apply]
   · simp [matrixCoeffDerivative, Matrix.one_apply, h]
+omit [Fintype ι] [DecidableEq ι] in
 
 theorem matrixCoeffDerivative_add
     (A B : Matrix ι ι (PowerSeries R)) :
@@ -50,6 +54,7 @@ theorem matrixCoeffDerivative_add
   ext i j
   simp [matrixCoeffDerivative, map_add]
 
+omit [DecidableEq ι] in
 /-- Matrix Leibniz rule for the entrywise formal derivative. -/
 theorem matrixCoeffDerivative_mul
     (A B : Matrix ι ι (PowerSeries R)) :
@@ -95,6 +100,7 @@ theorem matrixCoeffDerivative_pow_sum
       simp only [Nat.sub_self, pow_zero, Matrix.one_mul]
       abel
 
+omit [DecidableEq ι] in
 /-- Formal differentiation commutes with a finite matrix trace. -/
 theorem derivative_matrix_trace
     (A : Matrix ι ι (PowerSeries R)) :
@@ -119,7 +125,7 @@ theorem trace_power_leibniz_term
 
 /-- Derivative of the trace of a matrix power, with the cyclic factor `n`. -/
 theorem derivative_matrix_trace_pow
-    (A : Matrix ι ι (PowerSeries R)) (n : ℕ) (hn : 0 < n) :
+    (A : Matrix ι ι (PowerSeries R)) (n : ℕ) (_hn : 0 < n) :
     d⁄dX R (Matrix.trace (A ^ n)) =
       (n : PowerSeries R) *
         Matrix.trace (matrixCoeffDerivative A * A ^ (n - 1)) := by

@@ -26,7 +26,6 @@ lemma fussBinomial_power_identity {K n : ℕ} (hK : 0 < K) :
     unfold lambda
     rw [inv_div, div_pow, pow_succ ((K : ℝ) + 1) K]
     field_simp [hk, hk1]
-    <;> ring
   calc
     _ = ((1 / ((K : ℝ) + 1)) *
         ((K : ℝ) / ((K : ℝ) + 1)) ^ K) ^ n := by

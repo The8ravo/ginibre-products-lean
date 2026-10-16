@@ -125,7 +125,7 @@ theorem exists_cycle_normal_form
       (∀ v : C.graph.Vertex, C.graph.degree v = 2) ∧
       (B.map.system.IsConnected → C.map.system.IsConnected) ∧
       Nonempty (B.map.Face ≃ C.map.Face) ∧
-      ∃ c : C.Flag, Fintype.card C.Flag = 4 ∧
+      ∃ _c : C.Flag, Fintype.card C.Flag = 4 ∧
         Nonempty ((Bool × Bool) ≃ C.Flag) ∧
         (((∀ f : C.Flag, C.map.r1 f = C.map.r0 f) ∧
             Nonempty (C.map.Face ≃ Bool) ∧

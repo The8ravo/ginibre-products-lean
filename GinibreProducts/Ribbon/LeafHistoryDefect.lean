@@ -24,7 +24,7 @@ theorem IsLeafPruning.defect_eq_of_terminal_connected (history : t.IsLeafPruning
     (hconn : H.graph.Connected) : H.graph.defect = F.graph.defect :=
   history.defect_eq (history.graph_connected_of_terminal hconn)
 
-theorem IsLeafPruning.face_card (history : t.IsLeafPruning) :
+theorem IsLeafPruning.face_card (_history : t.IsLeafPruning) :
     Nat.card H.map.Face = Nat.card F.map.Face :=
   (Nat.card_congr t.faces).symm
 

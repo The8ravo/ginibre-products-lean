@@ -148,6 +148,8 @@ def leadingColorSignTerm (K : ℕ) (colors : P.RotationOrbit → Fin (K + 1))
   (∏ d : Dart, directionEndMass K (colors (P.dartVertex d)).val (sign d)) *
     mixedGraphCornerProduct P colors sign
 
+omit [Fintype P.RotationOrbit] in
+
 private theorem leading_prod_owned_corners {K : ℕ}
     (colors : P.RotationOrbit → Fin (K + 1)) (sign : Dart → Bool) :
     (∏ e : P.Pair,
@@ -165,7 +167,8 @@ private theorem leading_prod_owned_corners {K : ℕ}
       cornerOwner.prod_comp (fun d : Dart =>
         (graphLiteralCorner P colors sign d).criticalMass)
     _ = _ := by
-      rw [mixedGraphCornerProduct_eq_dart_product] <;> rfl
+      rw [mixedGraphCornerProduct_eq_dart_product] ; rfl
+omit [Fintype Dart] [Fintype P.RotationOrbit] [Fintype P.Pair] [Fintype P.flagMap.Corner] in
 
 private theorem leading_sum_graphLiteralBlock_amplitudes {K : ℕ}
     (colors : P.RotationOrbit → Fin (K + 1)) (sign : Dart → Bool) (e : P.Pair) :
@@ -199,6 +202,8 @@ private theorem leading_sum_graphLiteralBlock_amplitudes {K : ℕ}
           (graphLiteralCorner P colors sign (cornerOwner (e, true))).criticalMass := by
       rw [Finset.sum_mul, Finset.sum_mul]
     _ = _ := by rw [leading_sum_block_endWeights]
+
+omit [Fintype P.RotationOrbit] in
 
 private theorem leading_edgeChoices_sum {K : ℕ}
     (colors : P.RotationOrbit → Fin (K + 1)) (sign : Dart → Bool) :
@@ -241,7 +246,7 @@ private theorem leading_edgeChoices_sum {K : ℕ}
       simp only [mixedGraphEndpointColor]
       rw [← P.prod_darts_eq_prod_pair_endpoints (fun d : Dart =>
         directionEndMass K (colors (P.dartVertex d)).val (sign d)),
-        leading_prod_owned_corners P cornerOwner colors sign] <;> rfl
+        leading_prod_owned_corners P cornerOwner colors sign] ; rfl
 
 theorem leadingGraphMass_eq_color_sign_sum (K : ℕ) :
     leadingGraphMass P cornerOwner K =
@@ -255,6 +260,8 @@ theorem leadingGraphMass_eq_color_sign_sum (K : ℕ) :
   apply Finset.sum_congr rfl
   intro sign _
   exact leading_edgeChoices_sum P cornerOwner colors sign
+
+omit [Fintype P.Pair] in
 
 /-- The dependent pushforward applies to actual dart end records, whose
 color-dependent types vary from one retained vertex to another. -/
@@ -276,7 +283,7 @@ theorem retainedGraphMass_eq_leadingColorSign_sum (K : ℕ) :
       apply Finset.sum_congr rfl
       intro ends _
       rw [retainedGraphWeight_eq_dart_products,
-        mixedGraphCornerProduct_eq_dart_product] <;> rfl
+        mixedGraphCornerProduct_eq_dart_product] ; rfl
     _ = _ :=
       finiteDependentFunction_weighted_pushforward
         (A := fun d : Dart => EndChainData K (colors (P.dartVertex d)).val)
@@ -296,6 +303,7 @@ theorem leadingGraphMass_cornerOwner_independent
     (otherOwner : P.Pair × Bool ≃ Dart) (K : ℕ) :
     leadingGraphMass P cornerOwner K = leadingGraphMass P otherOwner K := by
   rw [leadingGraphMass_eq_retainedGraphMass, leadingGraphMass_eq_retainedGraphMass]
+omit [Fintype P.flagMap.Corner] in
 
 theorem leadingGraphMass_nonneg {K : ℕ} (hK : 0 < K) :
     0 ≤ leadingGraphMass P cornerOwner K := by
