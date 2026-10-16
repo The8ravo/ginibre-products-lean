@@ -1,0 +1,15 @@
+.lake/
+work/
+development/
+website/node_modules/
+website/.git/
+*.log
+*.ticket
+*.lock
+!lake-manifest.json
+verification/checker-status.json
+verification/shared-checker.lock.queue/
+verification/*-before-completion.json
+.env
+.env.*
+!.env.example

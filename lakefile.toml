@@ -1,0 +1,15 @@
+name = "GinibreProducts"
+version = "0.1.0"
+defaultTargets = ["GinibreProducts", "Audit"]
+moreLeanArgs = ["-j2"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "520045ab14e26149ee970e2e617ca04b09bde5d6"
+
+[[lean_lib]]
+name = "GinibreProducts"
+
+[[lean_lib]]
+name = "Audit"
