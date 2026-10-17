@@ -1,44 +1,49 @@
 {
   "figures": {
+    "trace-word": {
+      "src": "figures/trace-word.svg",
+      "pdf": "figures/trace-word.pdf",
+      "alt": "A twelve-sided Q_N squared trace polygon at K equals three has clockwise colors zero one two three two one zero one two three two one zero. Colored arrows lie directly on every edge and always increase color. The first color-three corner is starred."
+    },
     "wick-gluing": {
       "src": "figures/wick-gluing.svg",
       "pdf": "figures/wick-gluing.pdf",
-      "alt": "Two occurrences of a color-a edge have identical row-to-column matrix arrows. Their face arrows agree with the matrix arrow for plus and oppose it for minus. Opposite-sign and same-sign pairs both identify row endpoints and column endpoints."
+      "alt": "Two vertically aligned plus and minus edge excerpts have matrix arrows in the same direction and opposite face arrows. A covariance of X_ij with transpose X_kl is glued by identifying i with l and j with k. Below, a single ribbon strip represents the common X_ij entry."
+    },
+    "polygon-gluing": {
+      "src": "figures/polygon-gluing.svg",
+      "pdf": "figures/polygon-gluing.pdf",
+      "alt": "An octagon at K equals two has four repeated edge letters A B B C C D D A. Gluing equal letters merges four color-one vertices into a central disc, with four rectangular edge strips ending at leaves of colors zero two zero two. The first color-two corner remains starred."
     },
     "ribbon-corners": {
       "src": "figures/ribbon-corners.svg",
       "pdf": "figures/ribbon-corners.pdf",
-      "alt": "A local thickened Y graph labels a corner on the boundary, an edge side, and a half-edge incidence. A thickened path with colors zero, one, zero has two distinct boundary corners above and below its single color-one vertex."
+      "alt": "Local three-valent ribbon vertex with all three half-edges, all three corners, and the two oppositely traversed sides of one open strip. A separate seven-vertex colored Y-tree has three length-two arms from a central color-two vertex to color-zero leaves, and three highlighted corners at the central vertex."
     },
     "reduction": {
       "src": "figures/reduction.svg",
       "pdf": "figures/reduction.pdf",
-      "alt": "Three ribbon theta graphs show the same map with an attached branching tree, after deleting the tree, and after suppressing three degree-two vertices. An original corner mark moves from the tree contour to its root corner and then to the corresponding reduced edge side. Edge minus vertex count remains one."
+      "alt": "Three stages of a theta-shaped ribbon graph. First, each of its three chains has three internal vertices and there are two attached branching trees. Next, the attached trees are removed and a highlighted mark is moved to its core corner. Last, all nine degree-two vertices are suppressed to leave two vertices and three edges, with the corresponding marked side retained. The vertex and edge counts are eighteen and nineteen, eleven and twelve, then two and three."
     },
     "marked-reduced": {
       "src": "figures/marked-reduced.svg",
       "pdf": "figures/marked-reduced.pdf",
-      "alt": "A thickened planar theta graph shows directions on all six edge sides and one diamond on a side of each of its three faces. Its cyclic orders are (e1,e2,e3) at the left vertex and (e1,e3,e2) at the right vertex, clockwise on the page."
+      "alt": "Three untwisted planar reduced ribbon graphs, each with three labeled oriented faces and one marked side per face: a theta graph with two vertices and three edges; a bouquet of two loops with one vertex of degree four; and a dumbbell of two loops and a bridge with two vertices of degree three. Both sides of the bridge border the same outer face."
     },
     "fuss-catalan": {
       "src": "figures/fuss-catalan.svg",
       "pdf": "figures/fuss-catalan.pdf",
-      "alt": "The trivial rooted tree is added to a forced path from color zero through one and two to three. Four dashed wedges, one at every spine vertex, represent independent attached trees. A mark at color three contributes z. This gives F_K equal to one plus z times F_K to the K+1."
+      "alt": "A tree slot is decomposed into a trivial root or a path from color zero through one and two to three. Each of its four vertices carries an independent dashed tree slot, and the color-three corner contributes z. All mathematical labels are native TeX."
     },
     "corner-factors": {
       "src": "figures/corner-factors.svg",
       "pdf": "figures/corner-factors.pdf",
-      "alt": "Three passage schematics show a monotone passage with one F slot, a lower turn at color two with a forced stem through one to zero and three F slots, and an upper turn at color one with a forced stem through two to three and three F slots plus z."
+      "alt": "Three native TeX diagrams show a monotone color passage with one tree slot, a lower turn at color two with a blue path to zero and three slots, and an upper turn at color one with a blue path to three and three slots plus z. Their factors are F_K(z), F_K(z) to the i+1, and z F_K(z) to the K-i+1."
     },
     "chain-decoration": {
       "src": "figures/chain-decoration.svg",
       "pdf": "figures/chain-decoration.pdf",
-      "alt": "A color walk 0,1,2,1,0,1,2,1,0 highlights two block interiors and their joining lower turn. A reduced edge strip has side variables u and v and splits into a left end, summed block sequence, and right end. A theta graph carries one edge datum on every edge, with common endpoint colors."
-    },
-    "trace-word": {
-      "src": "figures/trace-word.svg",
-      "pdf": "figures/trace-word.pdf",
-      "alt": "A six-edge polygon for one Q word at K=3. Clockwise vertex colors are 0,1,2,3,2,1. All matrix arrows run from a-1 to a. The plus arrows follow the face direction, the minus arrows oppose it, and the mark is the color-3 corner."
+      "alt": "Three retained K=2 blocks 01210, 010, 01210 have two joining lower turns and weight (uv)^3(fg)^10. A thin leader links the actual middle color-one upper turn to an inset restoring one of its two independent corners. The inset shows two opposite boundary arrows along one blue hanging edge from color one to color two, making the boundary passage 01210 on that face side. One reduced edge is split into fixed left end delta_x, summed middle M_K, and fixed right end delta_y, with side variables u and v. A theta graph and a dumbbell graph with two loops have one delta boundary condition per edge, with labels outside the drawn strips."
     }
   }
 }

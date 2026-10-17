@@ -1,0 +1,74 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,line cap=round,line join=round,>=latex]
+\definecolor{gpBlue}{HTML}{236793}
+\definecolor{gpOrange}{HTML}{B9702D}
+\definecolor{gpTeal}{HTML}{138477}
+\definecolor{gpInk}{HTML}{283C46}
+
+\path[use as bounding box] (-.3,-.4) rectangle (15.1,7.0);
+\coordinate (v0) at (1.9000,3.3000);
+\coordinate (v1) at (2.6369,4.5100);
+\coordinate (v2) at (4.6500,5.3958);
+\coordinate (v3) at (7.4000,5.7200);
+\coordinate (v4) at (10.1500,5.3958);
+\coordinate (v5) at (12.1631,4.5100);
+\coordinate (v6) at (12.9000,3.3000);
+\coordinate (v7) at (12.1631,2.0900);
+\coordinate (v8) at (10.1500,1.2042);
+\coordinate (v9) at (7.4000,0.8800);
+\coordinate (v10) at (4.6500,1.2042);
+\coordinate (v11) at (2.6369,2.0900);
+\draw[gpBlue,line width=1.3pt] (v0)--(v1);
+\draw[gpBlue,line width=1.3pt,->] (2.2168,3.8203)--(2.3495,4.0381);
+\node[rotate=58.660,text=gpBlue,font=\small,align=center] at (1.5534,3.9893) {$(1,1,+)$\\$X_1$};
+\draw[gpTeal,line width=1.3pt] (v1)--(v2);
+\draw[gpTeal,line width=1.3pt,->] (3.5025,4.8909)--(3.8649,5.0503);
+\node[rotate=23.749,text=gpTeal,font=\small,align=center] at (2.9844,5.2429) {$(1,2,+)$\\$X_2$};
+\draw[gpOrange,line width=1.3pt] (v2)--(v3);
+\draw[gpOrange,line width=1.3pt,->] (5.8325,5.5352)--(6.3275,5.5936);
+\node[rotate=6.724,text=gpOrange,font=\small,align=center] at (5.6505,6.1728) {$(1,3,+)$\\$X_3$};
+\draw[gpOrange,line width=1.3pt] (v3)--(v4);
+\draw[gpOrange,line width=1.3pt,->] (8.9675,5.5352)--(8.4725,5.5936);
+\node[rotate=-6.724,text=gpOrange,font=\small,align=center] at (9.1495,6.1728) {$(1,3,-)$\\$X_3^{\top}$};
+\draw[gpTeal,line width=1.3pt] (v4)--(v5);
+\draw[gpTeal,line width=1.3pt,->] (11.2975,4.8909)--(10.9351,5.0503);
+\node[rotate=-23.749,text=gpTeal,font=\small,align=center] at (11.8156,5.2429) {$(1,2,-)$\\$X_2^{\top}$};
+\draw[gpBlue,line width=1.3pt] (v5)--(v6);
+\draw[gpBlue,line width=1.3pt,->] (12.5832,3.8203)--(12.4505,4.0381);
+\node[rotate=-58.660,text=gpBlue,font=\small,align=center] at (13.2466,3.9893) {$(1,1,-)$\\$X_1^{\top}$};
+\draw[gpBlue,line width=1.3pt] (v6)--(v7);
+\draw[gpBlue,line width=1.3pt,->] (12.5832,2.7797)--(12.4505,2.5619);
+\node[rotate=58.660,text=gpBlue,font=\small,align=center] at (13.2466,2.6107) {$(2,1,+)$\\$X_1$};
+\draw[gpTeal,line width=1.3pt] (v7)--(v8);
+\draw[gpTeal,line width=1.3pt,->] (11.2975,1.7091)--(10.9351,1.5497);
+\node[rotate=23.749,text=gpTeal,font=\small,align=center] at (11.8156,1.3571) {$(2,2,+)$\\$X_2$};
+\draw[gpOrange,line width=1.3pt] (v8)--(v9);
+\draw[gpOrange,line width=1.3pt,->] (8.9675,1.0648)--(8.4725,1.0064);
+\node[rotate=6.724,text=gpOrange,font=\small,align=center] at (9.1495,0.4272) {$(2,3,+)$\\$X_3$};
+\draw[gpOrange,line width=1.3pt] (v9)--(v10);
+\draw[gpOrange,line width=1.3pt,->] (5.8325,1.0648)--(6.3275,1.0064);
+\node[rotate=-6.724,text=gpOrange,font=\small,align=center] at (5.6505,0.4272) {$(2,3,-)$\\$X_3^{\top}$};
+\draw[gpTeal,line width=1.3pt] (v10)--(v11);
+\draw[gpTeal,line width=1.3pt,->] (3.5025,1.7091)--(3.8649,1.5497);
+\node[rotate=-23.749,text=gpTeal,font=\small,align=center] at (2.9844,1.3571) {$(2,2,-)$\\$X_2^{\top}$};
+\draw[gpBlue,line width=1.3pt] (v11)--(v0);
+\draw[gpBlue,line width=1.3pt,->] (2.2168,2.7797)--(2.3495,2.5619);
+\node[rotate=-58.660,text=gpBlue,font=\small,align=center] at (1.5534,2.6107) {$(2,1,-)$\\$X_1^{\top}$};
+\node[circle,draw=gpInk,fill=white,inner sep=2.2pt,line width=.7pt] at (v0) {$0$};
+\node[circle,draw=gpInk,fill=white,inner sep=2.2pt,line width=.7pt] at (v1) {$1$};
+\node[circle,draw=gpInk,fill=white,inner sep=2.2pt,line width=.7pt] at (v2) {$2$};
+\node[circle,draw=gpInk,fill=white,inner sep=2.2pt,line width=.7pt] at (v3) {$3$};
+\node[circle,draw=gpInk,fill=white,inner sep=2.2pt,line width=.7pt] at (v4) {$2$};
+\node[circle,draw=gpInk,fill=white,inner sep=2.2pt,line width=.7pt] at (v5) {$1$};
+\node[circle,draw=gpInk,fill=white,inner sep=2.2pt,line width=.7pt] at (v6) {$0$};
+\node[circle,draw=gpInk,fill=white,inner sep=2.2pt,line width=.7pt] at (v7) {$1$};
+\node[circle,draw=gpInk,fill=white,inner sep=2.2pt,line width=.7pt] at (v8) {$2$};
+\node[circle,draw=gpInk,fill=white,inner sep=2.2pt,line width=.7pt] at (v9) {$3$};
+\node[circle,draw=gpInk,fill=white,inner sep=2.2pt,line width=.7pt] at (v10) {$2$};
+\node[circle,draw=gpInk,fill=white,inner sep=2.2pt,line width=.7pt] at (v11) {$1$};
+\node at (7.4,3.45) {$K=3,\qquad Q_N^2$};
+\draw[gpInk,dashed,->,line width=.8pt] (5.5,4.45).. controls (6.4,4.9) and (8.4,4.9).. (9.35,4.4);
+\node[font=\small] at (7.4,3.95) {face orientation};
+\node[text=gpBlue,font=\footnotesize,rotate=12] at (3.7,4.3) {matrix arrow};
+\node at (7.4,5.33) {$\star$};
+\node[font=\small,anchor=east] at (6.95,5.28) {mark};
+\end{tikzpicture}

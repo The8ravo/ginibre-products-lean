@@ -1,0 +1,110 @@
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+  every node/.style={font=\small},
+  cdvertex/.style={circle,draw=black!75,fill=white,inner sep=0pt,minimum size=4pt},
+  cdretained/.style={circle,fill=black!85,inner sep=0pt,minimum size=5pt}]
+\path[use as bounding box] (-.1,-13.3) rectangle (14.7,.4);
+\node[anchor=west,font=\small\bfseries] at (.1,0) {(a) Blocks, $K=2$};
+% Retained blocks 01210, 010, 01210. Their interiors have 3,2,3 slots per side.
+\foreach \xx in {.40,3.32,6.24}{
+  \fill[blue!4] (\xx+.2,-2.65) rectangle (\xx+2.72,-.55);
+}
+\draw[line width=1pt] (.4,-2.4)--(1.13,-1.65)--(1.86,-.9)--(2.59,-1.65)--(3.32,-2.4)
+ --(4.78,-1.65)--(6.24,-2.4)
+ --(6.97,-1.65)--(7.70,-.9)--(8.43,-1.65)--(9.16,-2.4);
+% The thin leader identifies the middle upper-turn CORNER illustrated in the inset.
+% It does not identify any retained chain edges.
+\draw[black!42,line width=.55pt] (4.78,-1.65)--(4.95,-1.65)--(5.35,-.15)--(10.5,-.15)--(11.05,-1.15)--(12.15,-1.88);
+\foreach \xx/\yy/\cc in {.4/-2.4/0,1.13/-1.65/1,1.86/-.9/2,2.59/-1.65/1,3.32/-2.4/0,4.78/-1.65/1,6.24/-2.4/0,6.97/-1.65/1,7.70/-.9/2,8.43/-1.65/1,9.16/-2.4/0}{
+  \node[cdvertex] at (\xx,\yy) {};
+  \node[above=4pt] at (\xx,\yy) {$\cc$};
+}
+\foreach \xx in {3.32,6.24}{\fill[orange!65!black] (\xx,-2.4) circle[radius=.065];}
+\foreach \xx/\nn in {.4/1,3.32/2,6.24/3}{
+  \draw[black!45,line width=.55pt] (\xx,-2.8)--(\xx,-2.95)--(\xx+2.92,-2.95)--(\xx+2.92,-2.8);
+  \node at (\xx+1.46,-3.2) {$B_{\nn}$};
+}
+\node[font=\normalsize] at (4.8,-3.82) {$(uv)^3(fg)^{10}$};
+\node at (4.8,-4.3) {$f=F_2(u),\quad g=F_2(v)$};
+% One of the middle upper turn's TWO independent corners is restored here.
+% Both arrows traverse ONE hanging edge; the other face side is restored independently.
+\draw[line width=.95pt,->] (11.0,-2.55)--(12.2,-1.9);
+\draw[line width=.95pt,->] (12.2,-1.9)--(13.4,-2.55);
+\draw[blue!50!black,line width=2.2pt] (12.2,-1.9)--(12.2,-.75);
+\draw[blue!50!black,->,line width=.7pt] (12.04,-1.72)--(12.04,-.93);
+\draw[blue!50!black,->,line width=.7pt] (12.36,-.93)--(12.36,-1.72);
+\foreach \xx/\yy/\cc in {11.0/-2.55/0,12.2/-1.9/1,13.4/-2.55/0,12.2/-.75/2}{
+  \node[cdvertex] at (\xx,\yy) {};
+}
+\node[below=4pt] at (11.0,-2.55) {$0$};
+\node[below=4pt] at (13.4,-2.55) {$0$};
+\node[below=4pt] at (12.2,-1.9) {$1$};
+\node[above=5pt] at (12.2,-.75) {$2$};
+\draw[blue!50!black,fill=blue!4,dashed,line width=.55pt] (12.25,-1.86)--(13.35,-1.6)--(13.35,-1.12)--cycle;
+\node[font=\footnotesize] at (13.0,-1.43) {$F_2$};
+\draw[blue!50!black,fill=blue!4,dashed,line width=.55pt] (12.25,-.71)--(13.35,-.45)--(13.35,.03)--cycle;
+\node[font=\footnotesize] at (13.0,-.28) {$F_2$};
+\node at (12.2,-3.35) {$1\to2\to1$};
+\node at (12.2,-3.87) {$zF_2(z)^2$};
+% One edge: the fixed end chains supply the boundary condition for the summed middle.
+\node[anchor=west,font=\small\bfseries] at (.1,-4.95) {(b) Boundary data on one reduced edge};
+\fill[blue!4] (1,-6.62) rectangle (4,-5.98);
+\fill[black!3] (4,-6.62) rectangle (10.4,-5.98);
+\fill[blue!4] (10.4,-6.62) rectangle (13.4,-5.98);
+\draw[line width=.75pt] (1,-5.98)--(13.4,-5.98);
+\draw[line width=.75pt] (1,-6.62)--(13.4,-6.62);
+\draw[blue!50!black,line width=.95pt] (1,-6.3)--(1.8,-6.17)--(2.5,-6.43)--(3.2,-6.17)--(4,-6.3);
+\draw[black!55,dashed,line width=.9pt] (4,-6.3)--(10.4,-6.3);
+\draw[blue!50!black,line width=.95pt] (10.4,-6.3)--(11.2,-6.17)--(11.9,-6.43)--(12.6,-6.17)--(13.4,-6.3);
+\node[cdretained] at (1,-6.3) {};
+\node[cdretained] at (13.4,-6.3) {};
+\node[cdvertex] at (4,-6.3) {};
+\node[cdvertex] at (10.4,-6.3) {};
+\node[above=7pt] at (1,-5.98) {$x$};
+\node[above=7pt] at (13.4,-5.98) {$y$};
+\node at (2.5,-5.58) {$\delta_x$};
+\node at (7.2,-5.58) {$(M_K)_{i_xi_y}$};
+\node at (11.9,-5.58) {$\delta_y$};
+\node[anchor=east] at (.75,-5.98) {$u$};
+\node[anchor=east] at (.75,-6.62) {$v$};
+\node[above=4pt] at (4,-5.98) {$i_x$};
+\node[above=4pt] at (10.4,-5.98) {$i_y$};
+\draw[black!45,line width=.55pt] (1,-6.93)--(1,-7.1)--(4,-7.1)--(4,-6.93);
+\draw[black!45,line width=.55pt] (10.4,-6.93)--(10.4,-7.1)--(13.4,-7.1)--(13.4,-6.93);
+\node at (7.2,-7.55) {$\delta_e=(\delta_x,\delta_y;\ \text{strip data})$};
+\node[font=\normalsize] at (7.2,-8.12) {$G_{\delta_e}(u,v)=L_{\delta_x}(u,v)(M_K(u,v))_{i_xi_y}R_{\delta_y}(u,v)$};
+% Whole-graph data: labels lie away from strips and have thin leader lines.
+\node[anchor=west,font=\small\bfseries] at (.1,-8.95) {(c) One boundary condition on each edge};
+\draw[black!12,line width=6pt] (1.1,-11.1)..controls(2.3,-9.5)and(4.4,-9.5)..(5.6,-11.1);
+\draw[black!12,line width=6pt] (1.1,-11.1)--(5.6,-11.1);
+\draw[black!12,line width=6pt] (1.1,-11.1)..controls(2.3,-12.7)and(4.4,-12.7)..(5.6,-11.1);
+\draw[line width=.85pt] (1.1,-11.1)..controls(2.3,-9.5)and(4.4,-9.5)..(5.6,-11.1);
+\draw[line width=.85pt] (1.1,-11.1)--(5.6,-11.1);
+\draw[line width=.85pt] (1.1,-11.1)..controls(2.3,-12.7)and(4.4,-12.7)..(5.6,-11.1);
+\node[cdretained] at (1.1,-11.1) {};
+\node[cdretained] at (5.6,-11.1) {};
+\node at (3.35,-9.55) {$\delta_{e_1}$};
+\draw[black!45,line width=.55pt] (3.35,-9.78)--(3.35,-9.98);
+\node at (3.35,-10.65) {$\delta_{e_2}$};
+\draw[black!45,line width=.55pt] (3.35,-10.86)--(3.35,-11.06);
+\node at (3.35,-12.70) {$\delta_{e_3}$};
+\draw[black!45,line width=.55pt] (3.35,-12.46)--(3.35,-12.24);
+\node[anchor=east] at (.85,-11.1) {$c_x$};
+\node[anchor=west] at (5.85,-11.1) {$c_y$};
+% Dumbbell: each endpoint has two loop incidences and one bridge incidence.
+\draw[black!12,line width=6pt] (9,-11.1)..controls(6.75,-8.7)and(6.75,-13.5)..(9,-11.1);
+\draw[black!12,line width=6pt] (9,-11.1)--(12.3,-11.1);
+\draw[black!12,line width=6pt] (12.3,-11.1)..controls(14.55,-8.7)and(14.55,-13.5)..(12.3,-11.1);
+\draw[line width=.85pt] (9,-11.1)..controls(6.75,-8.7)and(6.75,-13.5)..(9,-11.1);
+\draw[line width=.85pt] (9,-11.1)--(12.3,-11.1);
+\draw[line width=.85pt] (12.3,-11.1)..controls(14.55,-8.7)and(14.55,-13.5)..(12.3,-11.1);
+\node[cdretained] at (9,-11.1) {};
+\node[cdretained] at (12.3,-11.1) {};
+\node at (7.55,-9.55) {$\delta_{\ell_1}$};
+\draw[black!45,line width=.55pt] (7.55,-9.79)--(7.66,-10.26);
+\node at (10.65,-10.58) {$\delta_b$};
+\draw[black!45,line width=.55pt] (10.65,-10.82)--(10.65,-11.06);
+\node at (13.75,-9.55) {$\delta_{\ell_2}$};
+\draw[black!45,line width=.55pt] (13.75,-9.79)--(13.64,-10.26);
+\node[below=5pt] at (9,-11.1) {$c_x$};
+\node[below=5pt] at (12.3,-11.1) {$c_y$};
+\end{tikzpicture}

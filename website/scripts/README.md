@@ -54,13 +54,13 @@ the validator has checked the newly generated HTML.
 | --- | --- |
 | `metadata` | `title`, escaped `titleHtml`, `authors: [{name, affiliations: [text]}]`, manuscript `date`, and `source: {fileName, sha256, lineCount, byteSize}`. |
 | `abstractHtml` | Abstract paragraphs, with raw escaped TeX delimiters for local KaTeX. No duplicated title or authors. |
-| `sections` | Six ordered objects: `{id, number, title, titleHtml, level: 1, labels, source, html, blocks}`. `html` includes that section's h2, subsections, statements, proofs, paragraphs, equations, and lists. The bibliography is already at the end of the sixth section. |
+| `sections` | Main sections and alphabetically numbered appendices: `{id, number, title, titleHtml, level: 1, labels, source, html, blocks}`. `html` includes that section's h2, subsections, statements, proofs, paragraphs, equations, and lists. The bibliography is already at the end of the sixth section. |
 | `sections[].blocks` | Ordered top-level content blocks: `{id, kind, source, html}`. Statement and proof HTML retains its nested paragraphs and formulas. |
 | `toc` | Flat ordered heading list: `{id, number, title, titleHtml, level, parentId, starred, labels}`. The unnumbered “How the proof works” heading has `number: null`. |
 | `articleHtml` | Complete central-paper content, including `<header class="paper-title">`, abstract, all sections, and references. Use this **or** a custom metadata header plus `abstractHtml` and `sections[].html`; do not render both. |
 | `labels` | Map of each exact source label to `{id, kind, number, display, source: {line}}`. Aliases retain their own HTML anchors while `id` identifies their shared block. |
-| `statements` | Nineteen objects: `{id, kind, title, titleHtml, number, labels, sectionId, source, uses, usesKind, leanAnchorIds, leanNotes, annotationSource, proofIds}`. Shared theorem numbering follows the source preamble. Explicit TeX annotations supply the ordered links; shared notes explain split formal proofs or representation differences. |
-| `proofs` | Sixteen objects: `{id, title, proofOf, source}`. The final separately placed proof correctly targets `main-theorem`. |
+| `statements` | Numbered statement objects: `{id, kind, title, titleHtml, number, labels, sectionId, source, uses, usesKind, leanAnchorIds, leanNotes, annotationSource, proofIds}`. Shared theorem numbering follows the source preamble. Explicit TeX annotations supply the ordered links; shared notes explain split formal proofs or representation differences. |
+| `proofs` | Proof objects: `{id, title, proofOf, source}`. The final separately placed proof correctly targets `main-theorem`. |
 | `math` | Every display row: `{id, number, labels, tex, renderTex, source}`. `tex` retains its formula; `renderTex` only removes numbering controls and wraps align rows in KaTeX's `aligned` environment. Equation numbers are external HTML text. |
 | `leanAnchors` | Selected declarations: `{id, qualifiedName, name, kind, file, line, sourceEndLine, signature, signatureScope, sourceSha256, manuscriptLabels, statementLabels, statementNotes, retainedModule, role, note, verification}`. Definitions may include `definitionSource`. The signature is exact source text; section variables and typeclass context remain in the linked module. File paths are relative to the Lean repository root. |
 | `explicitLeanReferences` | Every `\\leanref{qualified.name}` annotation, with its exact statement ID and manuscript line. These references override fallback label mappings. |
@@ -97,7 +97,7 @@ definition is retained as a secondary specification link.
 ## Explicit manuscript annotations
 
 The reviewed manuscript contains `\leanref{fully.qualified.name}` calls
-immediately after all 36 numbered statements. The small preamble macro
+immediately after every numbered statement. The small preamble macro
 prints each exact name with `\nolinkurl` for safe line breaking in the PDF.
 The website parser records these calls as source annotations and renders
 the names through its correspondence footer. They do not become extra
@@ -137,7 +137,7 @@ proof. The roles `proof`, `component`, `definition`, and `specification` are
 kept distinct. In particular, Definition environments link actual
 carriers or definitions rather than receiving theorem-proof badges.
 
-`qa/statement-coverage.json` contains all 36 statements, their shared notes,
+`qa/statement-coverage.json` contains every numbered statement, their shared notes,
 and their exact declarations, source signatures, file/line locations, and
 SHA256 hashes. It checks those hashes against both the current local Lean
 files and the separately generated `dist/proof-data.json` retained module
@@ -176,21 +176,21 @@ PATH Node precedence, and the requirement that a fallback runtime actually
 exist. They do not need a second checkout, temporary source files, or a
 network connection.
 
-The current content contains six main sections, two appendices, 36 statements, 24 proofs, 130
-labels, 62 numbered equations, 163 resolved cross-references, one bibliography
-entry, and 447 selected Lean anchors. Every numbered item is mapped: 151
-explicit statement references cover all 36 items, with supporting definitions
-included in the source index. All 31 parser/content tests and 6 navigation tests pass. All 951 formulas (787 inline and 164
-display rows) parse successfully with the local KaTeX 0.19.0 library using
-`throwOnError: true` and `strict: error`. The only trusted math extension is
-`href` to an exact reviewed `#symbol-ID` fragment; arbitrary URLs, other
-trusted commands, and unknown fragments are rejected.
+The generated metadata and QA receipts record the current statement, proof,
+label, reference, formula, and source-anchor inventories. Every numbered item
+has reviewed exact correspondence notes; composed results remain distinct from
+single exported Lean theorems. The parser/content and navigation test suites
+check these inventories and source bindings. The formula validator uses the
+local KaTeX library with `throwOnError: true` and `strict: error`. The only
+trusted math extension is `href` to an exact reviewed `#symbol-ID` fragment;
+arbitrary URLs, other trusted commands, and unknown fragments are rejected.
 
 ## Symbols and displayed equations
 
-`navigation_links.json` is the reviewed map for 123 notation entries and 69
-formula correspondences: all 62 numbered equations and seven unnumbered defining
-displays. It does not claim that every formula has a single literal Lean
+`navigation_links.json` supplies the reviewed notation entries and formula
+correspondences, covering all numbered equations and selected unnumbered
+defining displays. Removed manuscript aliases are absent from the notation key;
+the corresponding exact Lean declarations remain in the source index. It does not claim that every formula has a single literal Lean
 theorem. Component notes retain changes of normalization, zero-based indices,
 coefficient representations, and hypotheses. The original matching count and
 the separately defined generating coefficient are kept distinct.
@@ -198,9 +198,8 @@ the separately defined generating coefficient are kept distinct.
 The TeX uses `\leansymbol{ID}{original math}` inside formulas and
 `\leanequation{LABEL}` after mapped displays. Its removable macro and equation
 annotation blocks leave the mathematical manuscript byte-identical to the
-approved illustrated baseline after stripping. The current source has 488 clickable
-symbol occurrences; the key also includes glossary-only objects and composed
-expressions. Whole composite estimates are not automatically linked over the
+approved illustrated baseline after stripping. The generated metadata records the current clickable symbol occurrences;
+the key also includes glossary-only objects and composed expressions. Whole composite estimates are not automatically linked over the
 top of their constituent named symbols.
 
 To refresh annotations from the existing reviewed `match` spellings:

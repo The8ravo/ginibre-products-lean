@@ -4,22 +4,22 @@
   "scope": "All numbered manuscript correspondences checked against exact source declarations, lines, signatures and hashes; formal compilation evidence is separate",
   "manuscript": {
     "fileName": "product RMT.tex",
-    "sha256": "92da3007fcb98d803f9dfe2bbab64579937d58f95a5fbedee80d28826f690fdd",
-    "lineCount": 2626,
-    "byteSize": 203841,
-    "originalSha256": "0e507faa155b50cdf702b1f1bf218d47793d43b2449cf2d272b7a471c7b4d1f6",
-    "recoveredOriginalSha256": "0e507faa155b50cdf702b1f1bf218d47793d43b2449cf2d272b7a471c7b4d1f6",
+    "sha256": "f94e5d69de1f0c9c6e37ca79076948de7dde51bbc4d86ab761df21a35a097361",
+    "lineCount": 2874,
+    "byteSize": 178837,
+    "originalSha256": "11fe5c7b2b15e141118deffca9fb2f9ee6ad5b88ddf6eb0c68b9e170b39aee1f",
+    "recoveredOriginalSha256": "11fe5c7b2b15e141118deffca9fb2f9ee6ad5b88ddf6eb0c68b9e170b39aee1f",
     "originalRecoveredByteExactly": true,
     "mathematicalContentChanged": false,
     "baselineScope": "Approved illustrated revision; unchanged by the navigation annotation step",
     "historicalMainTheoremUnchanged": true
   },
-  "paperSha256": "fb0625815478f16d47148a650247e03cabf2b972d26510df4a0873c852a4b951",
+  "paperSha256": "d98eeb3cae0fa8b3efd89d0c8bd9ccb60840234f5e35156745248946e3e20f16",
   "proofDataSha256": "a7913d3a7bca027274535c7ac4a6e2143b26903bb6c3a087c2aeb17ba62ca3a2",
   "statementCount": 36,
   "mappedStatementCount": 36,
   "unmappedStatements": [],
-  "explicitReferenceCount": 151,
+  "explicitReferenceCount": 156,
   "selectedAnchorCount": 447,
   "retainedModuleCount": 531,
   "sourceFileCount": 147,
@@ -36,8 +36,8 @@
       ],
       "sectionId": "section-1",
       "source": {
-        "line": 708,
-        "endLine": 723
+        "line": 882,
+        "endLine": 897
       },
       "uses": [
         "same-edge-coordinate",
@@ -60,7 +60,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-644"
+        "paper-proof-656"
       ],
       "correspondenceStatus": "direct-proof-and-specification",
       "anchors": [
@@ -176,10 +176,12 @@
       ],
       "sectionId": "full-diagram-section",
       "source": {
-        "line": 788,
-        "endLine": 795
+        "line": 962,
+        "endLine": 967
       },
-      "uses": [],
+      "uses": [
+        "fig:polygon-gluing"
+      ],
       "usesKind": "manuscript-cross-references",
       "leanAnchorIds": [
         "GinibreProducts.Ribbon.FlagMap",
@@ -308,8 +310,8 @@
       ],
       "sectionId": "full-diagram-section",
       "source": {
-        "line": 805,
-        "endLine": 812
+        "line": 982,
+        "endLine": 989
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -581,8 +583,8 @@
       ],
       "sectionId": "full-diagram-section",
       "source": {
-        "line": 847,
-        "endLine": 867
+        "line": 1024,
+        "endLine": 1044
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -597,7 +599,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-062"
+        "paper-proof-061"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -741,8 +743,8 @@
       ],
       "sectionId": "full-diagram-section",
       "source": {
-        "line": 901,
-        "endLine": 906
+        "line": 1078,
+        "endLine": 1083
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -978,8 +980,8 @@
       ],
       "sectionId": "full-diagram-section",
       "source": {
-        "line": 935,
-        "endLine": 944
+        "line": 1112,
+        "endLine": 1121
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -1179,8 +1181,8 @@
       ],
       "sectionId": "full-diagram-section",
       "source": {
-        "line": 980,
-        "endLine": 992
+        "line": 1157,
+        "endLine": 1169
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -1196,7 +1198,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-102"
+        "paper-proof-101"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -1362,16 +1364,16 @@
     {
       "id": "marked-reduction-fibre-definition",
       "kind": "definition",
-      "title": "Fibre of a marked reduced graph",
-      "titleHtml": "Fibre of a marked reduced graph",
+      "title": "Graph function",
+      "titleHtml": "Graph function",
       "number": "2.7",
       "labels": [
         "marked-reduction-fibre-definition"
       ],
       "sectionId": "full-diagram-section",
       "source": {
-        "line": 1010,
-        "endLine": 1013
+        "line": 1187,
+        "endLine": 1190
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -1537,8 +1539,8 @@
       ],
       "sectionId": "full-diagram-section",
       "source": {
-        "line": 1022,
-        "endLine": 1053
+        "line": 1199,
+        "endLine": 1230
       },
       "uses": [
         "marked-reduction-fibre-definition",
@@ -1560,7 +1562,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-117"
+        "paper-proof-116"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -1798,115 +1800,18 @@
       ]
     },
     {
-      "id": "fuss-catalan-tree-definition",
-      "kind": "definition",
-      "title": "Fuss–Catalan trees and their series",
-      "titleHtml": "Fuss–Catalan trees and their series",
-      "number": "3.1",
-      "labels": [
-        "fuss-catalan-tree-definition"
-      ],
-      "sectionId": "diagram-reduction-section",
-      "source": {
-        "line": 1092,
-        "endLine": 1103
-      },
-      "uses": [],
-      "usesKind": "manuscript-cross-references",
-      "leanAnchorIds": [
-        "GinibreProducts.Series.TreeContour.GinibreContour",
-        "GinibreProducts.Series.TreeContour.contourSeries"
-      ],
-      "leanNotes": [
-        "The manuscript defines the restricted colored rooted-plane-tree class by its full periodic contour. Lean uses the corresponding finite literal noncrossing matching carrier. This is not a mapping from arbitrary plane trees to Fuss–Catalan trees."
-      ],
-      "annotationSource": "tex",
-      "proofIds": [],
-      "correspondenceStatus": "definition-representation",
-      "anchors": [
-        {
-          "name": "GinibreContour",
-          "qualifiedName": "GinibreProducts.Series.TreeContour.GinibreContour",
-          "kind": "def",
-          "line": 215,
-          "signature": "def GinibreContour (K : ℕ) [NeZero K] (phase : ZMod (2 * K)) : ℕ → Type\n  | 0 => PUnit\n  | m + 1 => NonemptyGinibreContour K (m + 1) phase\n\ninstance (K : ℕ) [NeZero K] (phase : ZMod (2 * K)) (m : ℕ) :\n    Finite (GinibreContour K phase m)",
-          "sourceEndLine": 220,
-          "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
-          "definitionSource": "def GinibreContour (K : ℕ) [NeZero K] (phase : ZMod (2 * K)) : ℕ → Type\n  | 0 => PUnit\n  | m + 1 => NonemptyGinibreContour K (m + 1) phase\n\ninstance (K : ℕ) [NeZero K] (phase : ZMod (2 * K)) (m : ℕ) :\n    Finite (GinibreContour K phase m) := by\n  cases m with\n  | zero => unfold GinibreContour; infer_instance\n  | succ m => unfold GinibreContour NonemptyGinibreContour; infer_instance",
-          "id": "GinibreProducts.Series.TreeContour.GinibreContour",
-          "file": "GinibreProducts/Series/TreeContour.lean",
-          "sourceSha256": "7dbcf2d7a456f0a1fc6389c9b3fc81bb3522c4ae3e523de8be36c1344b71a61f",
-          "manuscriptLabels": [
-            "fuss-catalan-tree-definition"
-          ],
-          "role": "definition",
-          "note": "Actual phased periodic contour carrier, with a separate trivial size-zero carrier.",
-          "statementLabels": [
-            "fuss-catalan-tree-definition"
-          ],
-          "statementNotes": {
-            "fuss-catalan-tree-definition": "The manuscript defines the restricted colored rooted-plane-tree class by its full periodic contour. Lean uses the corresponding finite literal noncrossing matching carrier. This is not a mapping from arbitrary plane trees to Fuss–Catalan trees."
-          },
-          "retainedModule": true,
-          "verification": "source-index-only",
-          "checks": {
-            "declarationNameAndNamespace": "passed",
-            "line": "passed",
-            "sourceSignature": "passed",
-            "sourceSha256": "passed",
-            "retainedModuleMembership": "passed",
-            "sourceGraphSha256": "passed"
-          }
-        },
-        {
-          "name": "contourSeries",
-          "qualifiedName": "GinibreProducts.Series.TreeContour.contourSeries",
-          "kind": "def",
-          "line": 34,
-          "signature": "def contourSeries : PowerSeries ℕ",
-          "sourceEndLine": 34,
-          "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
-          "definitionSource": "def contourSeries : PowerSeries ℕ := PowerSeries.mk (contourCount K 0)",
-          "id": "GinibreProducts.Series.TreeContour.contourSeries",
-          "file": "GinibreProducts/Series/ContourForests.lean",
-          "sourceSha256": "7eb504ea9e3b721f7cc9a668db4018367a5282685c7df7b9d77e9f28cbeb517c",
-          "manuscriptLabels": [
-            "fuss-catalan-tree-definition"
-          ],
-          "role": "definition",
-          "note": "Natural-coefficient series defined from actual finite contour counts at phase zero.",
-          "statementLabels": [
-            "fuss-catalan-tree-definition"
-          ],
-          "statementNotes": {
-            "fuss-catalan-tree-definition": "The manuscript defines the restricted colored rooted-plane-tree class by its full periodic contour. Lean uses the corresponding finite literal noncrossing matching carrier. This is not a mapping from arbitrary plane trees to Fuss–Catalan trees."
-          },
-          "retainedModule": true,
-          "verification": "source-index-only",
-          "checks": {
-            "declarationNameAndNamespace": "passed",
-            "line": "passed",
-            "sourceSignature": "passed",
-            "sourceSha256": "passed",
-            "retainedModuleMembership": "passed",
-            "sourceGraphSha256": "passed"
-          }
-        }
-      ]
-    },
-    {
       "id": "fuss-catalan-tree-series",
       "kind": "lemma",
       "title": "The tree series",
       "titleHtml": "The tree series",
-      "number": "3.2",
+      "number": "3.1",
       "labels": [
         "fuss-catalan-tree-series"
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1120,
-        "endLine": 1140
+        "line": 1281,
+        "endLine": 1301
       },
       "uses": [
         "fig:fuss-catalan"
@@ -1924,7 +1829,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-145"
+        "paper-proof-136"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -2101,14 +2006,14 @@
       "kind": "definition",
       "title": "Corner passages",
       "titleHtml": "Corner passages",
-      "number": "3.3",
+      "number": "3.2",
       "labels": [
         "corner-passage-definition"
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1156,
-        "endLine": 1159
+        "line": 1317,
+        "endLine": 1320
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -2266,14 +2171,14 @@
       "kind": "lemma",
       "title": "Corner factors",
       "titleHtml": "Corner factors",
-      "number": "3.4",
+      "number": "3.3",
       "labels": [
         "corner-factor-lemma"
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1170,
-        "endLine": 1188
+        "line": 1331,
+        "endLine": 1349
       },
       "uses": [
         "fig:corner-factors",
@@ -2291,7 +2196,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-156"
+        "paper-proof-147"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -2434,14 +2339,14 @@
       "kind": "lemma",
       "title": "Weight of a fixed chain piece",
       "titleHtml": "Weight of a fixed chain piece",
-      "number": "3.5",
+      "number": "3.4",
       "labels": [
         "fixed-chain-piece-weight"
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1208,
-        "endLine": 1220
+        "line": 1369,
+        "endLine": 1381
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -2455,7 +2360,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-164"
+        "paper-proof-155"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -2568,14 +2473,14 @@
       "kind": "definition",
       "title": "Blocks and their series",
       "titleHtml": "Blocks and their series",
-      "number": "3.6",
+      "number": "3.5",
       "labels": [
         "chain-block-definition"
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1235,
-        "endLine": 1243
+        "line": 1396,
+        "endLine": 1404
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -2700,14 +2605,14 @@
       "kind": "lemma",
       "title": "The block series",
       "titleHtml": "The block series",
-      "number": "3.7",
+      "number": "3.6",
       "labels": [
         "chain-block-series"
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1253,
-        "endLine": 1265
+        "line": 1414,
+        "endLine": 1426
       },
       "uses": [
         "fixed-chain-piece-weight"
@@ -2722,7 +2627,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-177"
+        "paper-proof-168"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -2799,14 +2704,14 @@
       "kind": "definition",
       "title": "Joining lower turns and the chain matrix",
       "titleHtml": "Joining lower turns and the chain matrix",
-      "number": "3.8",
+      "number": "3.7",
       "labels": [
         "chain-matrix-definition"
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1280,
-        "endLine": 1293
+        "line": 1441,
+        "endLine": 1454
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -2930,14 +2835,14 @@
       "kind": "lemma",
       "title": "The chain-matrix identity",
       "titleHtml": "The chain-matrix identity",
-      "number": "3.9",
+      "number": "3.8",
       "labels": [
         "chain-matrix-geometric-identity"
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1301,
-        "endLine": 1315
+        "line": 1462,
+        "endLine": 1476
       },
       "uses": [
         "chain-matrix-definition"
@@ -2954,7 +2859,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-192"
+        "paper-proof-183"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -3099,16 +3004,18 @@
       "kind": "definition",
       "title": "Edge decorations",
       "titleHtml": "Edge decorations",
-      "number": "3.10",
+      "number": "3.9",
       "labels": [
         "edge-decoration-definition"
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1346,
-        "endLine": 1354
+        "line": 1507,
+        "endLine": 1515
       },
-      "uses": [],
+      "uses": [
+        "fig:chain-decoration"
+      ],
       "usesKind": "manuscript-cross-references",
       "leanAnchorIds": [
         "GinibreProducts.Decorations.MixedEdgeData",
@@ -3231,14 +3138,14 @@
       "kind": "lemma",
       "title": "The decorated-edge series",
       "titleHtml": "The decorated-edge series",
-      "number": "3.11",
+      "number": "3.10",
       "labels": [
         "decorated-edge-series-lemma"
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1393,
-        "endLine": 1410
+        "line": 1549,
+        "endLine": 1566
       },
       "uses": [
         "fixed-chain-piece-weight"
@@ -3255,7 +3162,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-221"
+        "paper-proof-209"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -3373,15 +3280,18 @@
           "file": "GinibreProducts/Decorations/LiteralOpenChainCounting.lean",
           "sourceSha256": "fcb3e208ec8ea9ad5bdc611c6b0b3970d658e96a60aa2ce9df6bbfc88ee46162",
           "manuscriptLabels": [
-            "decorated-edge-series-lemma"
+            "decorated-edge-series-lemma",
+            "decorated-edge-coefficient-estimates"
           ],
           "role": "component",
           "note": "Actual middle forests after arbitrary admissible finite prefixes are counted by the full reversed chain series.",
           "statementLabels": [
-            "decorated-edge-series-lemma"
+            "decorated-edge-series-lemma",
+            "decorated-edge-coefficient-estimates"
           ],
           "statementNotes": {
-            "decorated-edge-series-lemma": "The generic actual-open-chain theorem counts the middle after arbitrary finite before/after corner lists, so it can be specialized to the manuscript's end-only prefixes. Specialized literal edge theorems often include retained corner factors; those must be removed or regrouped when linking to G_delta, which excludes them."
+            "decorated-edge-series-lemma": "The generic actual-open-chain theorem counts the middle after arbitrary finite before/after corner lists, so it can be specialized to the manuscript's end-only prefixes. Specialized literal edge theorems often include retained corner factors; those must be removed or regrouped when linking to G_delta, which excludes them.",
+            "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire proposition for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices K-i_x,K-i_y. Only the end factors and finite singular multiplier have finite critical masses; no finite critical value or uniform singular-only asymptotic is asserted for the full block-chain G_delta. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -3401,14 +3311,14 @@
       "kind": "definition",
       "title": "Compatible decorations",
       "titleHtml": "Compatible decorations",
-      "number": "3.12",
+      "number": "3.11",
       "labels": [
         "compatible-decoration-definition"
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1430,
-        "endLine": 1433
+        "line": 1586,
+        "endLine": 1595
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -3531,14 +3441,14 @@
       "kind": "lemma",
       "title": "The decorated-graph series",
       "titleHtml": "The decorated-graph series",
-      "number": "3.13",
+      "number": "3.12",
       "labels": [
         "decorated-graph-series-lemma"
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1443,
-        "endLine": 1456
+        "line": 1605,
+        "endLine": 1618
       },
       "uses": [
         "corner-tree-table",
@@ -3556,7 +3466,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-232"
+        "paper-proof-225"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -3667,15 +3577,15 @@
       "kind": "proposition",
       "title": "The raw reconstruction count",
       "titleHtml": "The raw reconstruction count",
-      "number": "3.14",
+      "number": "3.13",
       "labels": [
         "exact-reconstruction",
         "marked-side-pointing-identity"
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1481,
-        "endLine": 1498
+        "line": 1643,
+        "endLine": 1660
       },
       "uses": [
         "marked-reduction-fibre-definition",
@@ -3702,7 +3612,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-243"
+        "paper-proof-236"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -3942,65 +3852,74 @@
       ]
     },
     {
-      "id": "chain-coefficient-bounds",
-      "kind": "lemma",
-      "title": "Coefficients of the chain kernel",
-      "titleHtml": "Coefficients of the chain kernel",
+      "id": "decorated-edge-coefficient-estimates",
+      "kind": "proposition",
+      "title": "Coefficients of a decorated edge",
+      "titleHtml": "Coefficients of a decorated edge",
       "number": "4.1",
       "labels": [
-        "chain-coefficient-bounds"
+        "decorated-edge-coefficient-estimates"
       ],
       "sectionId": "uniform-analysis-section",
       "source": {
-        "line": 1573,
-        "endLine": 1600
+        "line": 1693,
+        "endLine": 1739
       },
       "uses": [
-        "exact-marked-coefficients",
+        "end-chain-encoding-preimages",
+        "positive-kernel-split",
+        "decorated-edge-preimage-series",
+        "end-chain-factors",
         "uniform-fuss-estimates",
-        "critical-coefficient",
-        "B-asymptotic",
-        "B-upper-bound"
+        "chain-coefficient-bounds",
+        "singular-entry-bound",
+        "singular-entry-asymptotic"
       ],
       "usesKind": "manuscript-cross-references",
       "leanAnchorIds": [
-        "GinibreProducts.bivariateFussRegular_uniform_coefficient_bound",
-        "GinibreProducts.Limits.literal_singular_edge_coefficient_bound",
-        "GinibreProducts.Limits.literal_singular_edge_coefficient_error",
+        "GinibreProducts.uniform_fuss_power_estimates",
+        "GinibreProducts.bivariateFussChain_split",
         "GinibreProducts.bivariateFussRegular_coefficient_bound_all",
-        "GinibreProducts.Decorations.LiteralBlockEdgeData.regularSeries_weightedCoefficient_bound"
+        "GinibreProducts.Decorations.bivariateWeightedTerm_mul_fussPsi_bound",
+        "GinibreProducts.Limits.psiCoefficientConvolution_error",
+        "GinibreProducts.Decorations.bivariateWeightedTerm_mul_range",
+        "GinibreProducts.Decorations.LiteralOpenChainCounting.cast_natCard_middleForestFamily"
       ],
       "leanNotes": [
-        "The regular-entry estimate retains the mass d_ab; a coarser uniform bound is also linked. Literal finite corner prefixes are included in regularSeries, while the singular coefficient and its uniform weighted error have separate theorems with explicit cutoff hypotheses."
+        "COMPOSED correspondence: no single exported declaration states this entire proposition for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices K-i_x,K-i_y. Only the end factors and finite singular multiplier have finite critical masses; no finite critical value or uniform singular-only asymptotic is asserted for the full block-chain G_delta. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers."
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-340"
+        "paper-proof-354"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
         {
-          "name": "bivariateFussRegular_uniform_coefficient_bound",
-          "qualifiedName": "GinibreProducts.bivariateFussRegular_uniform_coefficient_bound",
+          "name": "uniform_fuss_power_estimates",
+          "qualifiedName": "GinibreProducts.uniform_fuss_power_estimates",
           "kind": "theorem",
-          "line": 335,
-          "signature": "theorem bivariateFussRegular_uniform_coefficient_bound {K : ℕ} (hK : 0 < K)\n    (a b : Fin K) (p : ℕ × ℕ) :\n    bivariateWeightedTerm (rho K) (bivariateFussRegular K a b) p ≤\n      (chainCoefficientEnvelopeConstant / ((K : ℝ) + 1)) *\n        (sideWeight p.1 * sideWeight p.2)",
-          "sourceEndLine": 339,
+          "line": 278,
+          "signature": "theorem uniform_fuss_power_estimates (c0 : ℝ) :\n    ∃ C : ℝ, 0 < C ∧ ∀ (K ν m M : ℕ), 0 < K →\n      (ν : ℝ) ≤ c0 * ((K : ℝ) + 1) →\n      normalizedFussPowerCoefficient K ν m ≤ C * sideWeight m ∧\n      (∑' j : ℕ, if M < j then normalizedFussPowerCoefficient K ν j else 0) ≤\n        C * ((M : ℝ) + 1) ^ (-(1 : ℝ) / 2)",
+          "sourceEndLine": 283,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
-          "id": "GinibreProducts.bivariateFussRegular_uniform_coefficient_bound",
-          "file": "GinibreProducts/Estimates/ChainCoefficientBounds.lean",
-          "sourceSha256": "a918a8e6c491bbd51952fb3e24705a8c6c1c88e49aaeb5e712b977f4b390301d",
+          "id": "GinibreProducts.uniform_fuss_power_estimates",
+          "file": "GinibreProducts/Estimates/FussBounds.lean",
+          "sourceSha256": "f26f8b9f28be0ea8b50eecc9f182f357ca7526e31ee1905f284cac5efe26649d",
           "manuscriptLabels": [
-            "chain-coefficient-bounds",
-            "regular-entry-bound"
+            "uniform-fuss-estimates",
+            "uniform-F-power",
+            "uniform-F-tail",
+            "decorated-edge-coefficient-estimates"
           ],
           "role": "component",
-          "note": "Uniform product bound for the regular chain coefficients.",
+          "note": "One positive constant controls all allowed powers, coefficients and tails uniformly in K.",
           "statementLabels": [
-            "chain-coefficient-bounds"
+            "uniform-fuss-estimates",
+            "decorated-edge-coefficient-estimates"
           ],
           "statementNotes": {
-            "chain-coefficient-bounds": "The regular-entry estimate retains the mass d_ab; a coarser uniform bound is also linked. Literal finite corner prefixes are included in regularSeries, while the singular coefficient and its uniform weighted error have separate theorems with explicit cutoff hypotheses."
+            "uniform-fuss-estimates": "The normalized Fuss power/tail estimates, exact B-coefficient formula and uniform B relative error are separate results. The relative error theorem supplies the paper uniform O(1/m) claim.",
+            "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire proposition for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices K-i_x,K-i_y. Only the end factors and finite singular multiplier have finite critical masses; no finite critical value or uniform singular-only asymptotic is asserted for the full block-chain G_delta. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -4014,57 +3933,30 @@
           }
         },
         {
-          "name": "literal_singular_edge_coefficient_bound",
-          "qualifiedName": "GinibreProducts.Limits.literal_singular_edge_coefficient_bound",
+          "name": "bivariateFussChain_split",
+          "qualifiedName": "GinibreProducts.bivariateFussChain_split",
           "kind": "theorem",
-          "line": 31,
-          "signature": "theorem literal_singular_edge_coefficient_bound {K : ℕ} (hK : 0 < K)\n    (d : LiteralBlockEdgeData K) (x y : ℕ) :\n    bivariateWeightedTerm (rho K) (d.multiplierSeries * bivariateFussPsi K) (x, y) ≤\n      literalSingularCoefficientConstant * d.multiplierAmplitude *\n        bCoefficientPrefactor K * sideWeight (x + y)",
-          "sourceEndLine": 35,
+          "line": 411,
+          "signature": "theorem bivariateFussChain_split (K : ℕ) (a b : Fin K) :\n    bivariateFussChain (R := R) K a b =\n      bivariateFussRegular K a b + bivariateFussMultiplier K a b * bivariateFussPsi K",
+          "sourceEndLine": 413,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
-          "id": "GinibreProducts.Limits.literal_singular_edge_coefficient_bound",
-          "file": "GinibreProducts/Limits/LiteralSingularEdge.lean",
-          "sourceSha256": "2e82314fab09778c3395c741bb23bd587ca440a525f0cbe5c2fe84d1a84524bb",
+          "id": "GinibreProducts.bivariateFussChain_split",
+          "file": "GinibreProducts/Series/BivariateChain.lean",
+          "sourceSha256": "dfa0e6d206c0813b10a5a96bf2f8f65962d121ec6a764bbfb59d7c510f9c541b",
           "manuscriptLabels": [
-            "singular-entry-bound",
-            "chain-coefficient-bounds"
+            "positive-kernel-split",
+            "decorated-edge-coefficient-estimates"
           ],
           "role": "component",
-          "note": "Singular sum-length bound including the actual finite multiplier.",
+          "note": "Exact split into the regular series and a finite multiplier times the singular series.",
           "statementLabels": [
-            "chain-coefficient-bounds"
+            "positive-kernel-split",
+            "decorated-edge-coefficient-estimates"
           ],
-          "statementNotes": {},
-          "retainedModule": true,
-          "verification": "source-index-only",
-          "checks": {
-            "declarationNameAndNamespace": "passed",
-            "line": "passed",
-            "sourceSignature": "passed",
-            "sourceSha256": "passed",
-            "retainedModuleMembership": "passed",
-            "sourceGraphSha256": "passed"
-          }
-        },
-        {
-          "name": "literal_singular_edge_coefficient_error",
-          "qualifiedName": "GinibreProducts.Limits.literal_singular_edge_coefficient_error",
-          "kind": "theorem",
-          "line": 48,
-          "signature": "theorem literal_singular_edge_coefficient_error {K L M x y : ℕ}\n    (hK : 0 < K) (hL : 0 < L) (hML : 2 * M ≤ L)\n    (hx : L + M ≤ x) (hy : L + M ≤ y) (d : LiteralBlockEdgeData K) :\n    |bivariateWeightedTerm (rho K) (d.multiplierSeries * bivariateFussPsi K) (x, y) -\n      d.multiplierAmplitude * bCoefficientPrefactor K * sideWeight (x + y)| ≤\n      (d.multiplierAmplitude * (bCoefficientPrefactor K * sideWeight (x + y))) *\n        (((44 + 6 * (M : ℝ)) / (L : ℝ)) +\n          25932 * sideFiniteCoefficientConstant ^ 2 * ((M : ℝ) + 1) ^ (-1 / 2 : ℝ))",
-          "sourceEndLine": 55,
-          "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
-          "id": "GinibreProducts.Limits.literal_singular_edge_coefficient_error",
-          "file": "GinibreProducts/Limits/LiteralSingularEdge.lean",
-          "sourceSha256": "2e82314fab09778c3395c741bb23bd587ca440a525f0cbe5c2fe84d1a84524bb",
-          "manuscriptLabels": [
-            "chain-coefficient-bounds"
-          ],
-          "role": "component",
-          "note": "Uniform relative-error control for an actual decorated singular edge.",
-          "statementLabels": [
-            "chain-coefficient-bounds"
-          ],
-          "statementNotes": {},
+          "statementNotes": {
+            "positive-kernel-split": "The exact split, nonnegativity of each piece, critical substitutions, actual weighted series masses, and row/column/total mass bounds are separate components. Lean uses zero-based Fin K indices; the paper indices are a.val+1 and b.val+1.",
+            "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire proposition for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices K-i_x,K-i_y. Only the end factors and finite singular multiplier have finite critical masses; no finite critical value or uniform singular-only asymptotic is asserted for the full block-chain G_delta. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers."
+          },
           "retainedModule": true,
           "verification": "source-index-only",
           "checks": {
@@ -4088,14 +3980,18 @@
           "file": "GinibreProducts/Estimates/ChainCoefficientBounds.lean",
           "sourceSha256": "a918a8e6c491bbd51952fb3e24705a8c6c1c88e49aaeb5e712b977f4b390301d",
           "manuscriptLabels": [
-            "chain-coefficient-bounds"
+            "chain-coefficient-bounds",
+            "decorated-edge-coefficient-estimates"
           ],
           "role": "component",
-          "note": "Coefficient estimate retaining the actual regular mass d_ab, uniformly in positive K and both power indices.",
+          "note": "Coefficient estimate retaining the actual regular mass rho_K^2*min(a,b)*tau_K^(a+b-1) in the paper one-based indices, uniformly in positive K and both power indices.",
           "statementLabels": [
-            "chain-coefficient-bounds"
+            "chain-coefficient-bounds",
+            "decorated-edge-coefficient-estimates"
           ],
-          "statementNotes": {},
+          "statementNotes": {
+            "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire proposition for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices K-i_x,K-i_y. Only the end factors and finite singular multiplier have finite critical masses; no finite critical value or uniform singular-only asymptotic is asserted for the full block-chain G_delta. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers."
+          },
           "retainedModule": true,
           "verification": "source-index-only",
           "checks": {
@@ -4108,25 +4004,129 @@
           }
         },
         {
-          "name": "regularSeries_weightedCoefficient_bound",
-          "qualifiedName": "GinibreProducts.Decorations.LiteralBlockEdgeData.regularSeries_weightedCoefficient_bound",
+          "name": "bivariateWeightedTerm_mul_fussPsi_bound",
+          "qualifiedName": "GinibreProducts.Decorations.bivariateWeightedTerm_mul_fussPsi_bound",
           "kind": "theorem",
-          "line": 400,
-          "signature": "theorem regularSeries_weightedCoefficient_bound (hK : 0 < K) (x y : ℕ) :\n    bivariateWeightedTerm (rho K) d.regularSeries (x, y) ≤\n      sideFiniteCoefficientConstant ^ 2 * d.regularAmplitude * sideWeight x * sideWeight y",
-          "sourceEndLine": 402,
+          "line": 174,
+          "signature": "theorem bivariateWeightedTerm_mul_fussPsi_bound {K : ℕ} (hK : 0 < K)\n    (A : BivariateSeries ℝ) {a : ℝ} (ha : 0 ≤ a)\n    (hA : ∀ x y, bivariateWeightedTerm (rho K) A (x, y) ≤\n      a * sideWeight x * sideWeight y) (x y : ℕ) :\n    bivariateWeightedTerm (rho K) (A * bivariateFussPsi K) (x, y) ≤\n      (12 * (24 : ℝ) ^ 2) * a / ((K : ℝ) + 1) * sideWeight (x + y)",
+          "sourceEndLine": 179,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
-          "id": "GinibreProducts.Decorations.LiteralBlockEdgeData.regularSeries_weightedCoefficient_bound",
-          "file": "GinibreProducts/Decorations/LiteralEdgeCoefficient.lean",
-          "sourceSha256": "02df4e3a2e871a90cc77a433f00fc0d6853120ed10a84e47a68e718e334392c8",
+          "id": "GinibreProducts.Decorations.bivariateWeightedTerm_mul_fussPsi_bound",
+          "file": "GinibreProducts/Decorations/BivariateCoefficientConvolution.lean",
+          "sourceSha256": "69d0954d4b23b8100f81a13b42d249d7d4ca8549381b9c255ad78280437808fa",
           "manuscriptLabels": [
-            "chain-coefficient-bounds"
+            "decorated-edge-coefficient-estimates"
           ],
           "role": "component",
-          "note": "The actual finite left and right corner factors are included in regularSeries; the bound retains their critical mass.",
+          "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
           "statementLabels": [
-            "chain-coefficient-bounds"
+            "decorated-edge-coefficient-estimates"
           ],
-          "statementNotes": {},
+          "statementNotes": {
+            "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire proposition for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices K-i_x,K-i_y. Only the end factors and finite singular multiplier have finite critical masses; no finite critical value or uniform singular-only asymptotic is asserted for the full block-chain G_delta. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers."
+          },
+          "retainedModule": true,
+          "verification": "source-index-only",
+          "checks": {
+            "declarationNameAndNamespace": "passed",
+            "line": "passed",
+            "sourceSignature": "passed",
+            "sourceSha256": "passed",
+            "retainedModuleMembership": "passed",
+            "sourceGraphSha256": "passed"
+          }
+        },
+        {
+          "name": "psiCoefficientConvolution_error",
+          "qualifiedName": "GinibreProducts.Limits.psiCoefficientConvolution_error",
+          "kind": "theorem",
+          "line": 109,
+          "signature": "theorem psiCoefficientConvolution_error {K L M x y : ℕ}\n    (hK : 0 < K) (hL : 0 < L) (hML : 2 * M ≤ L)\n    (hx : L + M ≤ x) (hy : L + M ≤ y)\n    (q : ℕ × ℕ → ℝ) (W C : ℝ) (hW : 0 ≤ W) (hC : 0 ≤ C)\n    (hq : ∀ p, 0 ≤ q p) (hMass : (∑' p, q p) = W)\n    (hBound : ∀ p, q p ≤ (C * W) * (sideWeight p.1 * sideWeight p.2)) :\n    |psiCoefficientConvolution K q x y - W * bCoefficientPrefactor K * sideWeight (x + y)| ≤\n      (W * (bCoefficientPrefactor K * sideWeight (x + y))) *\n        (((44 + 6 * (M : ℝ)) / (L : ℝ)) +\n          25932 * C * ((M : ℝ) + 1) ^ (-1 / 2 : ℝ))",
+          "sourceEndLine": 118,
+          "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
+          "id": "GinibreProducts.Limits.psiCoefficientConvolution_error",
+          "file": "GinibreProducts/Limits/SingularEdgeConvolution.lean",
+          "sourceSha256": "428afca35b7e9f173f5a69c2258f115fa0dcd320f2aa306a014dc51c1235a19b",
+          "manuscriptLabels": [
+            "decorated-edge-coefficient-estimates"
+          ],
+          "role": "component",
+          "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+          "statementLabels": [
+            "decorated-edge-coefficient-estimates"
+          ],
+          "statementNotes": {
+            "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire proposition for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices K-i_x,K-i_y. Only the end factors and finite singular multiplier have finite critical masses; no finite critical value or uniform singular-only asymptotic is asserted for the full block-chain G_delta. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers."
+          },
+          "retainedModule": true,
+          "verification": "source-index-only",
+          "checks": {
+            "declarationNameAndNamespace": "passed",
+            "line": "passed",
+            "sourceSignature": "passed",
+            "sourceSha256": "passed",
+            "retainedModuleMembership": "passed",
+            "sourceGraphSha256": "passed"
+          }
+        },
+        {
+          "name": "bivariateWeightedTerm_mul_range",
+          "qualifiedName": "GinibreProducts.Decorations.bivariateWeightedTerm_mul_range",
+          "kind": "theorem",
+          "line": 40,
+          "signature": "theorem bivariateWeightedTerm_mul_range (r : ℝ)\n    (A B : BivariateSeries ℝ) (x y : ℕ) :\n    bivariateWeightedTerm r (A * B) (x, y) =\n      ∑ i ∈ Finset.range (x + 1), ∑ j ∈ Finset.range (y + 1),\n        bivariateWeightedTerm r A (i, j) *\n          bivariateWeightedTerm r B (x - i, y - j)",
+          "sourceEndLine": 45,
+          "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
+          "id": "GinibreProducts.Decorations.bivariateWeightedTerm_mul_range",
+          "file": "GinibreProducts/Decorations/BivariateCoefficientConvolution.lean",
+          "sourceSha256": "69d0954d4b23b8100f81a13b42d249d7d4ca8549381b9c255ad78280437808fa",
+          "manuscriptLabels": [
+            "decorated-edge-coefficient-estimates"
+          ],
+          "role": "component",
+          "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+          "statementLabels": [
+            "decorated-edge-coefficient-estimates"
+          ],
+          "statementNotes": {
+            "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire proposition for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices K-i_x,K-i_y. Only the end factors and finite singular multiplier have finite critical masses; no finite critical value or uniform singular-only asymptotic is asserted for the full block-chain G_delta. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers."
+          },
+          "retainedModule": true,
+          "verification": "source-index-only",
+          "checks": {
+            "declarationNameAndNamespace": "passed",
+            "line": "passed",
+            "sourceSignature": "passed",
+            "sourceSha256": "passed",
+            "retainedModuleMembership": "passed",
+            "sourceGraphSha256": "passed"
+          }
+        },
+        {
+          "name": "cast_natCard_middleForestFamily",
+          "qualifiedName": "GinibreProducts.Decorations.LiteralOpenChainCounting.cast_natCard_middleForestFamily",
+          "kind": "theorem",
+          "line": 630,
+          "signature": "theorem cast_natCard_middleForestFamily {i j : Fin K} (before after : Bool → List Corner)\n    (phase : OpenChainPhases K i j before after)\n    (hb : ∀ s c, c ∈ before s → Admissible K c)\n    (ha : ∀ s c, c ∈ after s → Admissible K c) (N M : ℕ) :\n    (Nat.card (Σ d : LiteralMiddleChain K i j,\n      ActualFixedMiddleForests K before after phase d N M) : ℝ) =\n      bivariateCoeff N M (openChainPrefix K before after *\n        bivariateFussChain K (lowerColorChainEquiv K i) (lowerColorChainEquiv K j))",
+          "sourceEndLine": 637,
+          "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
+          "id": "GinibreProducts.Decorations.LiteralOpenChainCounting.cast_natCard_middleForestFamily",
+          "file": "GinibreProducts/Decorations/LiteralOpenChainCounting.lean",
+          "sourceSha256": "fcb3e208ec8ea9ad5bdc611c6b0b3970d658e96a60aa2ce9df6bbfc88ee46162",
+          "manuscriptLabels": [
+            "decorated-edge-series-lemma",
+            "decorated-edge-coefficient-estimates"
+          ],
+          "role": "component",
+          "note": "Actual middle forests after arbitrary admissible finite prefixes are counted by the full reversed chain series.",
+          "statementLabels": [
+            "decorated-edge-series-lemma",
+            "decorated-edge-coefficient-estimates"
+          ],
+          "statementNotes": {
+            "decorated-edge-series-lemma": "The generic actual-open-chain theorem counts the middle after arbitrary finite before/after corner lists, so it can be specialized to the manuscript's end-only prefixes. Specialized literal edge theorems often include retained corner factors; those must be removed or regrouped when linking to G_delta, which excludes them.",
+            "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire proposition for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices K-i_x,K-i_y. Only the end factors and finite singular multiplier have finite critical masses; no finite critical value or uniform singular-only asymptotic is asserted for the full block-chain G_delta. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers."
+          },
           "retainedModule": true,
           "verification": "source-index-only",
           "checks": {
@@ -4151,8 +4151,8 @@
       ],
       "sectionId": "uniform-analysis-section",
       "source": {
-        "line": 1615,
-        "endLine": 1637
+        "line": 1768,
+        "endLine": 1790
       },
       "uses": [
         "block-preimage-series",
@@ -4169,7 +4169,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-297"
+        "paper-proof-278"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -4285,8 +4285,8 @@
       ],
       "sectionId": "uniform-analysis-section",
       "source": {
-        "line": 1686,
-        "endLine": 1717
+        "line": 1847,
+        "endLine": 1879
       },
       "uses": [
         "chain-matrix-entry"
@@ -4312,7 +4312,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-327"
+        "paper-proof-312"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -4328,15 +4328,18 @@
           "file": "GinibreProducts/Series/BivariateChain.lean",
           "sourceSha256": "dfa0e6d206c0813b10a5a96bf2f8f65962d121ec6a764bbfb59d7c510f9c541b",
           "manuscriptLabels": [
-            "positive-kernel-split"
+            "positive-kernel-split",
+            "decorated-edge-coefficient-estimates"
           ],
           "role": "component",
           "note": "Exact split into the regular series and a finite multiplier times the singular series.",
           "statementLabels": [
-            "positive-kernel-split"
+            "positive-kernel-split",
+            "decorated-edge-coefficient-estimates"
           ],
           "statementNotes": {
-            "positive-kernel-split": "The exact split, nonnegativity of each piece, critical substitutions, actual weighted series masses, and row/column/total mass bounds are separate components. Lean uses zero-based Fin K indices; the paper indices are a.val+1 and b.val+1."
+            "positive-kernel-split": "The exact split, nonnegativity of each piece, critical substitutions, actual weighted series masses, and row/column/total mass bounds are separate components. Lean uses zero-based Fin K indices; the paper indices are a.val+1 and b.val+1.",
+            "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire proposition for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices K-i_x,K-i_y. Only the end factors and finite singular multiplier have finite critical masses; no finite critical value or uniform singular-only asymptotic is asserted for the full block-chain G_delta. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -4674,7 +4677,7 @@
             "positive-kernel-split"
           ],
           "role": "component",
-          "note": "The actual weighted critical series mass equals the regular mass d_ab.",
+          "note": "The actual weighted critical series mass equals the regular mass rho_K^2*min(a,b)*tau_K^(a+b-1) in the paper one-based indices.",
           "statementLabels": [
             "positive-kernel-split"
           ],
@@ -4724,6 +4727,210 @@
       ]
     },
     {
+      "id": "chain-coefficient-bounds",
+      "kind": "lemma",
+      "title": "Coefficients of the chain kernel",
+      "titleHtml": "Coefficients of the chain kernel",
+      "number": "4.4",
+      "labels": [
+        "chain-coefficient-bounds"
+      ],
+      "sectionId": "uniform-analysis-section",
+      "source": {
+        "line": 1909,
+        "endLine": 1942
+      },
+      "uses": [
+        "positive-kernel-split",
+        "singular-endpoint-mass",
+        "uniform-fuss-estimates",
+        "critical-coefficient",
+        "B-asymptotic",
+        "B-upper-bound"
+      ],
+      "usesKind": "manuscript-cross-references",
+      "leanAnchorIds": [
+        "GinibreProducts.bivariateFussRegular_uniform_coefficient_bound",
+        "GinibreProducts.Limits.literal_singular_edge_coefficient_bound",
+        "GinibreProducts.Limits.literal_singular_edge_coefficient_error",
+        "GinibreProducts.bivariateFussRegular_coefficient_bound_all",
+        "GinibreProducts.Decorations.LiteralBlockEdgeData.regularSeries_weightedCoefficient_bound"
+      ],
+      "leanNotes": [
+        "The regular-entry estimate retains the exact regular critical mass rho_K^2*min(a,b)*tau_K^(a+b-1) in one-based paper indices; a coarser uniform bound is also linked. Literal finite corner prefixes are included in regularSeries, while the singular coefficient and its uniform weighted error have separate theorems with explicit cutoff hypotheses."
+      ],
+      "annotationSource": "tex",
+      "proofIds": [
+        "paper-proof-337"
+      ],
+      "correspondenceStatus": "composed-formal-components",
+      "anchors": [
+        {
+          "name": "bivariateFussRegular_uniform_coefficient_bound",
+          "qualifiedName": "GinibreProducts.bivariateFussRegular_uniform_coefficient_bound",
+          "kind": "theorem",
+          "line": 335,
+          "signature": "theorem bivariateFussRegular_uniform_coefficient_bound {K : ℕ} (hK : 0 < K)\n    (a b : Fin K) (p : ℕ × ℕ) :\n    bivariateWeightedTerm (rho K) (bivariateFussRegular K a b) p ≤\n      (chainCoefficientEnvelopeConstant / ((K : ℝ) + 1)) *\n        (sideWeight p.1 * sideWeight p.2)",
+          "sourceEndLine": 339,
+          "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
+          "id": "GinibreProducts.bivariateFussRegular_uniform_coefficient_bound",
+          "file": "GinibreProducts/Estimates/ChainCoefficientBounds.lean",
+          "sourceSha256": "a918a8e6c491bbd51952fb3e24705a8c6c1c88e49aaeb5e712b977f4b390301d",
+          "manuscriptLabels": [
+            "chain-coefficient-bounds",
+            "regular-entry-bound"
+          ],
+          "role": "component",
+          "note": "Uniform product bound for the regular chain coefficients.",
+          "statementLabels": [
+            "chain-coefficient-bounds"
+          ],
+          "statementNotes": {
+            "chain-coefficient-bounds": "The regular-entry estimate retains the exact regular critical mass rho_K^2*min(a,b)*tau_K^(a+b-1) in one-based paper indices; a coarser uniform bound is also linked. Literal finite corner prefixes are included in regularSeries, while the singular coefficient and its uniform weighted error have separate theorems with explicit cutoff hypotheses."
+          },
+          "retainedModule": true,
+          "verification": "source-index-only",
+          "checks": {
+            "declarationNameAndNamespace": "passed",
+            "line": "passed",
+            "sourceSignature": "passed",
+            "sourceSha256": "passed",
+            "retainedModuleMembership": "passed",
+            "sourceGraphSha256": "passed"
+          }
+        },
+        {
+          "name": "literal_singular_edge_coefficient_bound",
+          "qualifiedName": "GinibreProducts.Limits.literal_singular_edge_coefficient_bound",
+          "kind": "theorem",
+          "line": 31,
+          "signature": "theorem literal_singular_edge_coefficient_bound {K : ℕ} (hK : 0 < K)\n    (d : LiteralBlockEdgeData K) (x y : ℕ) :\n    bivariateWeightedTerm (rho K) (d.multiplierSeries * bivariateFussPsi K) (x, y) ≤\n      literalSingularCoefficientConstant * d.multiplierAmplitude *\n        bCoefficientPrefactor K * sideWeight (x + y)",
+          "sourceEndLine": 35,
+          "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
+          "id": "GinibreProducts.Limits.literal_singular_edge_coefficient_bound",
+          "file": "GinibreProducts/Limits/LiteralSingularEdge.lean",
+          "sourceSha256": "2e82314fab09778c3395c741bb23bd587ca440a525f0cbe5c2fe84d1a84524bb",
+          "manuscriptLabels": [
+            "singular-entry-bound",
+            "chain-coefficient-bounds"
+          ],
+          "role": "component",
+          "note": "Singular sum-length bound including the actual finite multiplier.",
+          "statementLabels": [
+            "chain-coefficient-bounds"
+          ],
+          "statementNotes": {},
+          "retainedModule": true,
+          "verification": "source-index-only",
+          "checks": {
+            "declarationNameAndNamespace": "passed",
+            "line": "passed",
+            "sourceSignature": "passed",
+            "sourceSha256": "passed",
+            "retainedModuleMembership": "passed",
+            "sourceGraphSha256": "passed"
+          }
+        },
+        {
+          "name": "literal_singular_edge_coefficient_error",
+          "qualifiedName": "GinibreProducts.Limits.literal_singular_edge_coefficient_error",
+          "kind": "theorem",
+          "line": 48,
+          "signature": "theorem literal_singular_edge_coefficient_error {K L M x y : ℕ}\n    (hK : 0 < K) (hL : 0 < L) (hML : 2 * M ≤ L)\n    (hx : L + M ≤ x) (hy : L + M ≤ y) (d : LiteralBlockEdgeData K) :\n    |bivariateWeightedTerm (rho K) (d.multiplierSeries * bivariateFussPsi K) (x, y) -\n      d.multiplierAmplitude * bCoefficientPrefactor K * sideWeight (x + y)| ≤\n      (d.multiplierAmplitude * (bCoefficientPrefactor K * sideWeight (x + y))) *\n        (((44 + 6 * (M : ℝ)) / (L : ℝ)) +\n          25932 * sideFiniteCoefficientConstant ^ 2 * ((M : ℝ) + 1) ^ (-1 / 2 : ℝ))",
+          "sourceEndLine": 55,
+          "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
+          "id": "GinibreProducts.Limits.literal_singular_edge_coefficient_error",
+          "file": "GinibreProducts/Limits/LiteralSingularEdge.lean",
+          "sourceSha256": "2e82314fab09778c3395c741bb23bd587ca440a525f0cbe5c2fe84d1a84524bb",
+          "manuscriptLabels": [
+            "chain-coefficient-bounds"
+          ],
+          "role": "component",
+          "note": "Uniform relative-error control for an actual decorated singular edge.",
+          "statementLabels": [
+            "chain-coefficient-bounds"
+          ],
+          "statementNotes": {},
+          "retainedModule": true,
+          "verification": "source-index-only",
+          "checks": {
+            "declarationNameAndNamespace": "passed",
+            "line": "passed",
+            "sourceSignature": "passed",
+            "sourceSha256": "passed",
+            "retainedModuleMembership": "passed",
+            "sourceGraphSha256": "passed"
+          }
+        },
+        {
+          "name": "bivariateFussRegular_coefficient_bound_all",
+          "qualifiedName": "GinibreProducts.bivariateFussRegular_coefficient_bound_all",
+          "kind": "theorem",
+          "line": 299,
+          "signature": "theorem bivariateFussRegular_coefficient_bound_all {K : ℕ} (hK : 0 < K)\n    (a b : Fin K) (p : ℕ × ℕ) :\n    bivariateWeightedTerm (rho K) (bivariateFussRegular K a b) p ≤\n      chainCoefficientEnvelopeConstant * regularMassMatrix K a b *\n        (sideWeight p.1 * sideWeight p.2)",
+          "sourceEndLine": 303,
+          "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
+          "id": "GinibreProducts.bivariateFussRegular_coefficient_bound_all",
+          "file": "GinibreProducts/Estimates/ChainCoefficientBounds.lean",
+          "sourceSha256": "a918a8e6c491bbd51952fb3e24705a8c6c1c88e49aaeb5e712b977f4b390301d",
+          "manuscriptLabels": [
+            "chain-coefficient-bounds",
+            "decorated-edge-coefficient-estimates"
+          ],
+          "role": "component",
+          "note": "Coefficient estimate retaining the actual regular mass rho_K^2*min(a,b)*tau_K^(a+b-1) in the paper one-based indices, uniformly in positive K and both power indices.",
+          "statementLabels": [
+            "chain-coefficient-bounds",
+            "decorated-edge-coefficient-estimates"
+          ],
+          "statementNotes": {
+            "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire proposition for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices K-i_x,K-i_y. Only the end factors and finite singular multiplier have finite critical masses; no finite critical value or uniform singular-only asymptotic is asserted for the full block-chain G_delta. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers."
+          },
+          "retainedModule": true,
+          "verification": "source-index-only",
+          "checks": {
+            "declarationNameAndNamespace": "passed",
+            "line": "passed",
+            "sourceSignature": "passed",
+            "sourceSha256": "passed",
+            "retainedModuleMembership": "passed",
+            "sourceGraphSha256": "passed"
+          }
+        },
+        {
+          "name": "regularSeries_weightedCoefficient_bound",
+          "qualifiedName": "GinibreProducts.Decorations.LiteralBlockEdgeData.regularSeries_weightedCoefficient_bound",
+          "kind": "theorem",
+          "line": 400,
+          "signature": "theorem regularSeries_weightedCoefficient_bound (hK : 0 < K) (x y : ℕ) :\n    bivariateWeightedTerm (rho K) d.regularSeries (x, y) ≤\n      sideFiniteCoefficientConstant ^ 2 * d.regularAmplitude * sideWeight x * sideWeight y",
+          "sourceEndLine": 402,
+          "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
+          "id": "GinibreProducts.Decorations.LiteralBlockEdgeData.regularSeries_weightedCoefficient_bound",
+          "file": "GinibreProducts/Decorations/LiteralEdgeCoefficient.lean",
+          "sourceSha256": "02df4e3a2e871a90cc77a433f00fc0d6853120ed10a84e47a68e718e334392c8",
+          "manuscriptLabels": [
+            "chain-coefficient-bounds"
+          ],
+          "role": "component",
+          "note": "The actual finite left and right corner factors are included in regularSeries; the bound retains their critical mass.",
+          "statementLabels": [
+            "chain-coefficient-bounds"
+          ],
+          "statementNotes": {},
+          "retainedModule": true,
+          "verification": "source-index-only",
+          "checks": {
+            "declarationNameAndNamespace": "passed",
+            "line": "passed",
+            "sourceSignature": "passed",
+            "sourceSha256": "passed",
+            "retainedModuleMembership": "passed",
+            "sourceGraphSha256": "passed"
+          }
+        }
+      ]
+    },
+    {
       "id": "decoration-sum-bound",
       "kind": "lemma",
       "title": "Sum over compatible decorations",
@@ -4734,14 +4941,15 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 1825,
-        "endLine": 1848
+        "line": 2066,
+        "endLine": 2089
       },
       "uses": [
         "singular-endpoint-mass",
         "end-chain-factors",
         "corner-tree-table",
-        "chain-coefficient-bounds",
+        "decorated-edge-coefficient-estimates",
+        "positive-kernel-split",
         "uniform-fuss-estimates"
       ],
       "usesKind": "manuscript-cross-references",
@@ -4757,7 +4965,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-374"
+        "paper-proof-385"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -4931,8 +5139,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 1937,
-        "endLine": 1954
+        "line": 2178,
+        "endLine": 2195
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -5058,8 +5266,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 1964,
-        "endLine": 1974
+        "line": 2205,
+        "endLine": 2215
       },
       "uses": [
         "side-convolution-bound",
@@ -5076,7 +5284,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-419"
+        "paper-proof-430"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -5188,17 +5396,16 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 2012,
-        "endLine": 2020
+        "line": 2253,
+        "endLine": 2261
       },
       "uses": [
         "grouped-defect-decomposition",
         "decoration-coefficient-bound",
         "side-convolution-bound",
         "face-convolution-appendix",
-        "edge-scale-relation",
         "uniform-fuss-estimates",
-        "singular-entry-asymptotic",
+        "decorated-edge-leading-asymptotic",
         "moving-fiber-riemann",
         "critical-level-sum"
       ],
@@ -5214,7 +5421,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-439"
+        "paper-proof-450"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -5329,8 +5536,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 2092,
-        "endLine": 2104
+        "line": 2344,
+        "endLine": 2356
       },
       "uses": [
         "side-convolution-bound",
@@ -5346,7 +5553,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-468"
+        "paper-proof-483"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -5396,8 +5603,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 2167,
-        "endLine": 2200
+        "line": 2419,
+        "endLine": 2452
       },
       "uses": [
         "grouped-defect-decomposition",
@@ -5418,7 +5625,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-508"
+        "paper-proof-523"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -5564,8 +5771,8 @@
       ],
       "sectionId": "wishart-section",
       "source": {
-        "line": 2329,
-        "endLine": 2357
+        "line": 2577,
+        "endLine": 2605
       },
       "uses": [
         "tree-pruning-preimages",
@@ -5587,7 +5794,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-575"
+        "paper-proof-587"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -5826,8 +6033,8 @@
       ],
       "sectionId": "wishart-section",
       "source": {
-        "line": 2417,
-        "endLine": 2438
+        "line": 2665,
+        "endLine": 2686
       },
       "uses": [
         "matrix-determinant",
@@ -5845,7 +6052,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-616"
+        "paper-proof-628"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -5989,8 +6196,8 @@
       ],
       "sectionId": "uniform-coefficients-appendix",
       "source": {
-        "line": 2525,
-        "endLine": 2555
+        "line": 2773,
+        "endLine": 2803
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -6005,7 +6212,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-668"
+        "paper-proof-680"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -6055,15 +6262,18 @@
           "manuscriptLabels": [
             "uniform-fuss-estimates",
             "uniform-F-power",
-            "uniform-F-tail"
+            "uniform-F-tail",
+            "decorated-edge-coefficient-estimates"
           ],
           "role": "component",
           "note": "One positive constant controls all allowed powers, coefficients and tails uniformly in K.",
           "statementLabels": [
-            "uniform-fuss-estimates"
+            "uniform-fuss-estimates",
+            "decorated-edge-coefficient-estimates"
           ],
           "statementNotes": {
-            "uniform-fuss-estimates": "The normalized Fuss power/tail estimates, exact B-coefficient formula and uniform B relative error are separate results. The relative error theorem supplies the paper uniform O(1/m) claim."
+            "uniform-fuss-estimates": "The normalized Fuss power/tail estimates, exact B-coefficient formula and uniform B relative error are separate results. The relative error theorem supplies the paper uniform O(1/m) claim.",
+            "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire proposition for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices K-i_x,K-i_y. Only the end factors and finite singular multiplier have finite critical masses; no finite critical value or uniform singular-only asymptotic is asserted for the full block-chain G_delta. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -6151,8 +6361,8 @@
       ],
       "sectionId": "face-convolution-appendix",
       "source": {
-        "line": 2582,
-        "endLine": 2598
+        "line": 2830,
+        "endLine": 2846
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -6165,7 +6375,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-684"
+        "paper-proof-696"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [

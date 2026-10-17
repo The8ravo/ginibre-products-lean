@@ -1,0 +1,109 @@
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+  font=\small, every node/.style={inner sep=1.6pt},
+  edge outer/.style={draw=fbInk,line width=7.5pt},
+  edge inner/.style={draw=fbPale,line width=5.8pt},
+  centre/.style={draw=fbGrey,line width=.45pt,densely dashed},
+  lead/.style={draw=fbGrey,line width=.55pt},
+  flow/.style={draw=fbInk,line width=.65pt,->},
+  corner/.style={draw=fbRust,fill=white,line width=.9pt},
+  point/.style={draw=fbInk,fill=white,line width=.65pt}]
+\definecolor{fbInk}{HTML}{263744}
+\definecolor{fbGrey}{HTML}{75838C}
+\definecolor{fbPale}{HTML}{EDF2F4}
+\definecolor{fbBlue}{HTML}{407D9A}
+\definecolor{fbBluePale}{HTML}{DDEBF1}
+\definecolor{fbRust}{HTML}{B5663F}
+\definecolor{fbRustPale}{HTML}{F5E4D9}
+
+\path[use as bounding box] (0,0) rectangle (14.65,6.10);
+\node at (1.9,5.85) {\textbf{(a)}\quad $G$};
+\node at (7.2,5.85) {\textbf{(b)}\quad $\operatorname{prune}(G)$};
+\node at (12.5,5.85) {\textbf{(c)}\quad $S$};
+\begin{scope}[shift={(0,0)}]
+\draw[edge outer] (.35,2.65)..controls (.95,4.05) and (2.85,4.05)..(3.45,2.65);
+\draw[edge outer] (.35,2.65)--(3.45,2.65);
+\draw[edge outer] (.35,2.65)..controls (.95,1.25) and (2.85,1.25)..(3.45,2.65);
+\draw[edge inner] (.35,2.65)..controls (.95,4.05) and (2.85,4.05)..(3.45,2.65);
+\draw[edge inner] (.35,2.65)--(3.45,2.65);
+\draw[edge inner] (.35,2.65)..controls (.95,1.25) and (2.85,1.25)..(3.45,2.65);
+\draw[edge outer] (1.9,3.70)--(1.9,4.24);
+\draw[edge outer] (1.9,4.24)--(1.28,4.77);
+\draw[edge outer] (1.9,4.24)--(2.52,4.77);
+\draw[edge outer] (2.52,4.77)--(2.52,5.22);
+\draw[edge outer] (1.0031,1.8625)--(.83,1.10);
+\draw[edge outer] (.83,1.10)--(.34,.55);
+\draw[edge outer] (.83,1.10)--(1.27,.48);
+\draw[draw=fbRustPale,line width=5.8pt] (1.9,3.70)--(1.9,4.24);
+\draw[draw=fbRustPale,line width=5.8pt] (1.9,4.24)--(1.28,4.77);
+\draw[draw=fbRustPale,line width=5.8pt] (1.9,4.24)--(2.52,4.77);
+\draw[draw=fbRustPale,line width=5.8pt] (2.52,4.77)--(2.52,5.22);
+\draw[draw=fbRustPale,line width=5.8pt] (1.0031,1.8625)--(.83,1.10);
+\draw[draw=fbRustPale,line width=5.8pt] (.83,1.10)--(.34,.55);
+\draw[draw=fbRustPale,line width=5.8pt] (.83,1.10)--(1.27,.48);
+\draw[point,fill=fbRustPale] (1.9,4.24) circle (.085);
+\draw[point,fill=fbRustPale] (1.28,4.77) circle (.085);
+\draw[point,fill=fbRustPale] (2.52,4.77) circle (.085);
+\draw[point,fill=fbRustPale] (2.52,5.22) circle (.085);
+\draw[point,fill=fbRustPale] (0.83,1.1) circle (.085);
+\draw[point,fill=fbRustPale] (0.34,0.55) circle (.085);
+\draw[point,fill=fbRustPale] (1.27,0.48) circle (.085);
+\draw[point,fill=fbPale] (1.0031,3.4375) circle (.085);
+\draw[point,fill=fbPale] (1.9000,3.7000) circle (.085);
+\draw[point,fill=fbPale] (2.7969,3.4375) circle (.085);
+\draw[point,fill=fbPale] (1.1250,2.6500) circle (.085);
+\draw[point,fill=fbPale] (1.9000,2.6500) circle (.085);
+\draw[point,fill=fbPale] (2.6750,2.6500) circle (.085);
+\draw[point,fill=fbPale] (1.0031,1.8625) circle (.085);
+\draw[point,fill=fbPale] (1.9000,1.6000) circle (.085);
+\draw[point,fill=fbPale] (2.7969,1.8625) circle (.085);
+\draw[point,fill=fbPale] (0.35,2.65) circle (.145);
+\draw[point,fill=fbPale] (3.45,2.65) circle (.145);
+
+\draw[corner] (2.52,5.33) circle (.065);
+\node[anchor=west] at (2.73,5.30) {$\zeta_r$};
+\node at (1.9,.03) {$V=18,\quad E=19$};
+\end{scope}
+\begin{scope}[shift={(5.3,0)}]
+\draw[edge outer] (.35,2.65)..controls (.95,4.05) and (2.85,4.05)..(3.45,2.65);
+\draw[edge outer] (.35,2.65)--(3.45,2.65);
+\draw[edge outer] (.35,2.65)..controls (.95,1.25) and (2.85,1.25)..(3.45,2.65);
+\draw[edge inner] (.35,2.65)..controls (.95,4.05) and (2.85,4.05)..(3.45,2.65);
+\draw[edge inner] (.35,2.65)--(3.45,2.65);
+\draw[edge inner] (.35,2.65)..controls (.95,1.25) and (2.85,1.25)..(3.45,2.65);
+\draw[point,fill=fbPale] (1.0031,3.4375) circle (.085);
+\draw[point,fill=fbPale] (1.9000,3.7000) circle (.085);
+\draw[point,fill=fbPale] (2.7969,3.4375) circle (.085);
+\draw[point,fill=fbPale] (1.1250,2.6500) circle (.085);
+\draw[point,fill=fbPale] (1.9000,2.6500) circle (.085);
+\draw[point,fill=fbPale] (2.6750,2.6500) circle (.085);
+\draw[point,fill=fbPale] (1.0031,1.8625) circle (.085);
+\draw[point,fill=fbPale] (1.9000,1.6000) circle (.085);
+\draw[point,fill=fbPale] (2.7969,1.8625) circle (.085);
+\draw[point,fill=fbPale] (0.35,2.65) circle (.145);
+\draw[point,fill=fbPale] (3.45,2.65) circle (.145);
+
+\draw[corner] (1.9,3.83) circle (.065);
+\node at (1.9,4.24) {$\zeta_r$};
+\node at (1.9,.03) {$V=11,\quad E=12$};
+\end{scope}
+\begin{scope}[shift={(10.6,0)}]
+\draw[edge outer] (.35,2.65)..controls (.95,4.05) and (2.85,4.05)..(3.45,2.65);
+\draw[edge outer] (.35,2.65)--(3.45,2.65);
+\draw[edge outer] (.35,2.65)..controls (.95,1.25) and (2.85,1.25)..(3.45,2.65);
+\draw[edge inner] (.35,2.65)..controls (.95,4.05) and (2.85,4.05)..(3.45,2.65);
+\draw[edge inner] (.35,2.65)--(3.45,2.65);
+\draw[edge inner] (.35,2.65)..controls (.95,1.25) and (2.85,1.25)..(3.45,2.65);
+\draw[point,fill=fbPale] (0.35,2.65) circle (.145);
+\draw[point,fill=fbPale] (3.45,2.65) circle (.145);
+
+\path[draw=fbRust,fill=fbRust] (1.9,3.77)--(1.97,3.84)--(1.9,3.91)--(1.83,3.84)--cycle;
+\node at (1.9,4.24) {$\zeta_r$};
+\node at (1.9,.03) {$V=2,\quad E=3$};
+\end{scope}
+
+\draw[->,fbGrey,line width=.85pt] (4.00,2.65)--(5.03,2.65);
+\node[font=\footnotesize] at (4.50,3.06) {prune};
+\draw[->,fbGrey,line width=.85pt] (9.30,2.65)--(10.33,2.65);
+\node[font=\footnotesize] at (9.80,3.06) {suppress};
+
+\end{tikzpicture}

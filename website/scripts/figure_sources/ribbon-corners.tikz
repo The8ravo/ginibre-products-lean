@@ -1,0 +1,89 @@
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+  font=\small, every node/.style={inner sep=1.6pt},
+  edge outer/.style={draw=fbInk,line width=7.5pt},
+  edge inner/.style={draw=fbPale,line width=5.8pt},
+  centre/.style={draw=fbGrey,line width=.45pt,densely dashed},
+  lead/.style={draw=fbGrey,line width=.55pt},
+  flow/.style={draw=fbInk,line width=.65pt,->},
+  corner/.style={draw=fbRust,fill=white,line width=.9pt},
+  point/.style={draw=fbInk,fill=white,line width=.65pt}]
+\definecolor{fbInk}{HTML}{263744}
+\definecolor{fbGrey}{HTML}{75838C}
+\definecolor{fbPale}{HTML}{EDF2F4}
+\definecolor{fbBlue}{HTML}{407D9A}
+\definecolor{fbBluePale}{HTML}{DDEBF1}
+\definecolor{fbRust}{HTML}{B5663F}
+\definecolor{fbRustPale}{HTML}{F5E4D9}
+
+\path[use as bounding box] (0,0) rectangle (14.65,6.1);
+\node[anchor=west] at (.05,5.88) {\textbf{(a)}\quad Sides, half-edges, and corners};
+\node[anchor=west] at (7.55,5.88) {\textbf{(b)}\quad $K=2$};
+% Three strips stop without transverse end caps.
+\begin{scope}[shift={(3.1,2.9)}]
+  \foreach \a in {0,120,240}{
+    \begin{scope}[rotate=\a]
+      \fill[fbPale] (.20,-.145) rectangle (2.45,.145);
+      \draw[fbInk,line width=.7pt,line cap=butt] (.20,.145)--(2.45,.145);
+      \draw[fbInk,line width=.7pt,line cap=butt] (.20,-.145)--(2.45,-.145);
+      \draw[centre] (.2,0)--(2.45,0);
+      \node at (2.75,0) {$\cdots$};
+    \end{scope}
+  }
+  \draw[point,fill=fbPale] (0,0) circle (.36);
+  % An incidence for each of the three half-edges.
+  \foreach \a in {0,120,240}{
+    \draw[fbBlue,line width=1.25pt] (\a:.08)--(\a:.62);
+    \fill[fbBlue] (\a:.48) circle (.043);
+  }
+  \node[fill=fbPale,inner sep=.6pt] at (0,0) {$v$};
+  \node at (1.0,-.48) {$h_1$};
+  \draw[lead] (.89,-.35)--(.49,-.04);
+  \node at (-.96,1.10) {$h_2$};
+  \draw[lead] (-.82,.96)--(-.28,.44);
+  \node at (-.96,-1.10) {$h_3$};
+  \draw[lead] (-.82,-.96)--(-.28,-.44);
+  % All three sectors at the disc boundary are visibly distinct corners.
+  \foreach \a in {60,180,300}{\draw[corner] (\a:.38) circle (.062);}
+  \node at (.92,.92) {$c_1$};
+  \draw[lead] (.75,.77)--(.23,.37);
+  \node at (-1.02,0) {$c_2$};
+  \draw[lead] (-.82,0)--(-.45,0);
+  \node at (.92,-.92) {$c_3$};
+  \draw[lead] (.75,-.77)--(.23,-.37);
+  \draw[flow] (1.28,.145)--(1.92,.145);
+  \draw[flow] (1.92,-.145)--(1.28,-.145);
+  \node at (1.65,.50) {$s_e^+$};
+  \node at (1.65,-.52) {$s_e^-$};
+\end{scope}
+% A plane tree with three two-edge arms and a single boundary circuit.
+\begin{scope}[shift={(10.95,2.8)}]
+  \foreach \a in {90,210,330}{\draw[edge outer] (0,0)--(\a:2.12);}
+  \foreach \a in {90,210,330}{
+    \draw[draw=fbRustPale,line width=5.8pt] (0,0)--(\a:1.0);
+    \draw[draw=fbBluePale,line width=5.8pt] (\a:1.0)--(\a:2.12);
+  }
+  \foreach \a in {90,210,330}{
+    \draw[point,fill=fbBluePale] (\a:1.0) circle (.18);
+    \node at (\a:1.0) {$1$};
+    \draw[point] (\a:2.12) circle (.18);
+    \node at (\a:2.12) {$0$};
+  }
+  \draw[point,fill=fbRustPale] (0,0) circle (.36);
+  \node at (0,0) {$2$};
+  \foreach \a in {30,150,270}{\draw[corner] (\a:.38) circle (.062);}
+  \node at (.94,.72) {$c_1$};
+  \draw[lead] (.77,.60)--(.39,.25);
+  \node at (-.94,.72) {$c_2$};
+  \draw[lead] (-.77,.60)--(-.39,.25);
+  \node at (.45,-.85) {$c_3$};
+  \draw[lead] (.30,-.69)--(.02,-.45);
+  % Arrows on separate long sides belong to the same tree boundary.
+  \draw[flow] (-.132,1.30)--(-.132,1.66);
+  \draw[flow] (.132,1.65)--(.132,1.29);
+  \begin{scope}[rotate=210]
+    \draw[flow] (1.30,.132)--(1.68,.132);
+    \draw[flow] (1.68,-.132)--(1.30,-.132);
+  \end{scope}
+\end{scope}
+
+\end{tikzpicture}

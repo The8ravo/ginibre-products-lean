@@ -1,0 +1,31 @@
+{
+  "scope": "Fresh reader review of definitions, Sections 3-5, latest notation cuts, all nine previews and revised Section 4 organization; not a mathematical proof certificate or full article pagination check.",
+  "source_sha256": "11fe5c7b2b15e141118deffca9fb2f9ee6ad5b88ddf6eb0c68b9e170b39aee1f",
+  "last_integration_diff": "Only the shortened Figure 9 caption differs from final Section 4 integration ad10322c...",
+  "figure_png_sha256": {
+    "chain-decoration.png": "c798305f77dd364a9bd35815a9c43ab8c944875587c65aae331aa02876da060e",
+    "corner-factors.png": "1bcebcaaee341f4447e734c7aa8a8e867cb580cda633415f075e99b5823354ab",
+    "fuss-catalan.png": "5036b14a1174ee1758a0ee1c143dc2ca24048ddedab573e2f8dc25ca5a97d616",
+    "marked-reduced.png": "563e67785cd68b213da5bdd809e859180c5914e628c6b6a41a8b6b11c0542fbd",
+    "polygon-gluing.png": "f3654bdda9c8da9d365b0ac6c75cd52c8ba00b8d5c108003e709be03d5666146",
+    "reduction.png": "525563874d65ec11c6969f08f2fe60cdb5117c8d31585a722224fc085ea4b57d",
+    "ribbon-corners.png": "0350eb9099e8b13206aaf2133774f4b1b3d6f9129bf307e715f5c5eaf189266d",
+    "trace-word.png": "8bd5d69cf08f10e75354d97c0236f6630d2855a07b4fd72bcab5d6efa95371eb",
+    "wick-gluing.png": "e4c613681e7731263d33e4e5524443fa75db241f9354a578283009f5d01b535c"
+  },
+  "author_comment_repairs_checked": [
+    "Q_N squared polygon and on-edge matrix arrows",
+    "rendered mathematical labels and unobstructed placement",
+    "aligned Wick pairing and expectation after identifications",
+    "polygon-to-colored-ribbon quotient",
+    "all central half-edges and corners, open strips, larger tree",
+    "larger pruning example and three marked reduced examples",
+    "clean tree decomposition and corner factors",
+    "middle 010 block with paired 121 tree excursion and factor10, endpoint data and loop example",
+    "short definitions, graph function terminology, itemized compatibility",
+    "nine unnecessary aliases removed",
+    "full decorated-edge conclusion first; reverse-index matrix notation delayed"
+  ],
+  "findings_unresolved_in_scope": [],
+  "verification_boundary": "Theorem proof and final compilation/deployment remain separate checks."
+}

@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+  every node/.style={font=\small},
+  fcvertex/.style={circle,draw=black!75,fill=white,inner sep=0pt,minimum size=4pt},
+  fcslot/.style={draw=blue!50!black,fill=blue!5,dashed,line width=.65pt}]
+\path[use as bounding box] (-.8,-1.05) rectangle (14.45,3.25);
+\node[font=\large] at (7.1,2.85) {$F_K(z)=1+zF_K(z)^{K+1}$};
+\draw[fcslot] (.1,0)--(-.6,1.5)--(.8,1.5)--cycle;
+\node at (.1,1.03) {$F_K(z)$};
+\node[fcvertex] at (.1,0) {};
+\node[below=5pt] at (.1,0) {$0$};
+\node[font=\Large] at (1.6,.65) {$=$};
+\node[fcvertex] at (2.9,0) {};
+\node[below=6pt] at (2.9,0) {$0$};
+\node at (2.9,1.0) {$1$};
+\node[font=\Large] at (4.0,.65) {$+$};
+\draw[blue!50!black,line width=1.25pt] (5.25,0)--(13.05,0);
+\foreach \xx/\cc in {5.25/0,7.85/1,10.45/2,13.05/3}{
+  \draw[fcslot] (\xx,.05)--(\xx-.72,1.55)--(\xx+.72,1.55)--cycle;
+  \node at (\xx,1.05) {$F_K(z)$};
+  \node[fcvertex] at (\xx,0) {};
+  \node[below=6pt] at (\xx,0) {$\cc$};
+}
+\draw[orange!65!black,line width=.85pt,fill=white] (13.30,-.17) circle[radius=.08];
+\node[anchor=west] at (13.55,-.17) {$z$};
+\node[font=\small] at (9.15,-.85) {$K=3$};
+\end{tikzpicture}

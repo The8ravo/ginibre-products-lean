@@ -1,0 +1,77 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,line cap=round,line join=round,>=latex]
+\definecolor{gpBlue}{HTML}{236793}
+\definecolor{gpOrange}{HTML}{B9702D}
+\definecolor{gpTeal}{HTML}{138477}
+\definecolor{gpInk}{HTML}{283C46}
+
+\path[use as bounding box] (-.2,.1) rectangle (15.1,7.1);
+\node[anchor=west] at (.0,6.8) {\textbf{(a)} $K=2,\ Q_N^2$};
+\node[anchor=west] at (8.15,6.8) {\textbf{(b)}};
+\coordinate (p0) at (0.8000,3.5500);
+\coordinate (p1) at (1.5469,4.9996);
+\coordinate (p2) at (3.3500,5.6000);
+\coordinate (p3) at (5.1531,4.9996);
+\coordinate (p4) at (5.9000,3.5500);
+\coordinate (p5) at (5.1531,2.1004);
+\coordinate (p6) at (3.3500,1.5000);
+\coordinate (p7) at (1.5469,2.1004);
+\draw[gpBlue,line width=1.2pt] (p0)--(p1);
+\draw[gpBlue,line width=1.2pt,->] (1.1137,4.1588)--(1.2855,4.4922);
+\node[text=gpBlue,font=\small] at (0.4178,4.6641) {$e_1\!:\,A$};
+\draw[gpOrange,line width=1.2pt] (p1)--(p2);
+\draw[gpOrange,line width=1.2pt,->] (2.3042,5.2517)--(2.7189,5.3898);
+\node[text=gpOrange,font=\small] at (2.3221,5.6793) {$e_2\!:\,B$};
+\draw[gpOrange,line width=1.2pt] (p2)--(p3);
+\draw[gpOrange,line width=1.2pt,->] (4.3958,5.2517)--(3.9811,5.3898);
+\node[text=gpOrange,font=\small] at (4.3779,5.6793) {$e_3\!:\,B$};
+\draw[gpBlue,line width=1.2pt] (p3)--(p4);
+\draw[gpBlue,line width=1.2pt,->] (5.5863,4.1588)--(5.4145,4.4922);
+\node[text=gpBlue,font=\small] at (6.2822,4.6641) {$e_4\!:\,C$};
+\draw[gpBlue,line width=1.2pt] (p4)--(p5);
+\draw[gpBlue,line width=1.2pt,->] (5.5863,2.9412)--(5.4145,2.6078);
+\node[text=gpBlue,font=\small] at (6.2822,2.4359) {$e_5\!:\,C$};
+\draw[gpOrange,line width=1.2pt] (p5)--(p6);
+\draw[gpOrange,line width=1.2pt,->] (4.3958,1.8483)--(3.9811,1.7102);
+\node[text=gpOrange,font=\small] at (4.3779,1.4207) {$e_6\!:\,D$};
+\draw[gpOrange,line width=1.2pt] (p6)--(p7);
+\draw[gpOrange,line width=1.2pt,->] (2.3042,1.8483)--(2.7189,1.7102);
+\node[text=gpOrange,font=\small] at (2.3221,1.4207) {$e_7\!:\,D$};
+\draw[gpBlue,line width=1.2pt] (p7)--(p0);
+\draw[gpBlue,line width=1.2pt,->] (1.1137,2.9412)--(1.2855,2.6078);
+\node[text=gpBlue,font=\small] at (0.4178,2.4359) {$e_8\!:\,A$};
+\node[circle,draw=gpInk,fill=white,inner sep=2.0pt,line width=.7pt] at (p0) {$0$};
+\node[circle,draw=gpInk,fill=white,inner sep=2.0pt,line width=.7pt] at (p1) {$1$};
+\node[circle,draw=gpInk,fill=white,inner sep=2.0pt,line width=.7pt] at (p2) {$2$};
+\node[circle,draw=gpInk,fill=white,inner sep=2.0pt,line width=.7pt] at (p3) {$1$};
+\node[circle,draw=gpInk,fill=white,inner sep=2.0pt,line width=.7pt] at (p4) {$0$};
+\node[circle,draw=gpInk,fill=white,inner sep=2.0pt,line width=.7pt] at (p5) {$1$};
+\node[circle,draw=gpInk,fill=white,inner sep=2.0pt,line width=.7pt] at (p6) {$2$};
+\node[circle,draw=gpInk,fill=white,inner sep=2.0pt,line width=.7pt] at (p7) {$1$};
+\node at (3.35,5.17) {$\star$};
+\draw[gpInk,dashed,->] (2.35,4.45).. controls (3.1,4.75) and (3.8,4.75)..(4.45,4.35);
+\draw[gpInk,line width=.9pt,->] (6.65,3.55)--(7.65,3.55);
+\filldraw[draw=gpBlue,fill=gpBlue!13,line width=.8pt] (8.55,3.42) rectangle (11.25,3.68);
+\filldraw[draw=gpOrange,fill=gpOrange!13,line width=.8pt] (11.12,3.55) rectangle (11.38,5.85);
+\filldraw[draw=gpBlue,fill=gpBlue!13,line width=.8pt] (11.25,3.42) rectangle (13.95,3.68);
+\filldraw[draw=gpOrange,fill=gpOrange!13,line width=.8pt] (11.12,1.25) rectangle (11.38,3.55);
+\draw[gpBlue,->,line width=1.05pt] (9.4,3.55)--(10.3,3.55);
+\draw[gpOrange,->,line width=1.05pt] (11.25,4.25)--(11.25,5.1);
+\draw[gpBlue,->,line width=1.05pt] (13.1,3.55)--(12.2,3.55);
+\draw[gpOrange,->,line width=1.05pt] (11.25,2.85)--(11.25,2.0);
+\draw[gpInk,->,line width=.75pt] (9.4,3.68)--(10.3,3.68);
+\filldraw[draw=gpInk,fill=gpInk!7,line width=.9pt] (11.25,3.55) circle (.43);
+\node at (11.25,3.55) {$1$};
+\foreach \x/\y/\c in {8.55/3.55/0,11.25/5.85/2,13.95/3.55/0,11.25/1.25/2}{
+  \filldraw[draw=gpInk,fill=white,line width=.8pt] (\x,\y) circle (.28);
+  \node at (\x,\y) {$\c$};
+}
+\node[text=gpBlue] at (9.9,3.1) {$A$};
+\node[text=gpOrange] at (11.8,4.7) {$B$};
+\node[text=gpBlue] at (12.7,3.1) {$C$};
+\node[text=gpOrange] at (11.8,2.35) {$D$};
+\node at (11.65,6.12) {$\star$};
+\node[anchor=east,font=\footnotesize] at (10.35,5.7) {vertex disc};
+\draw[gpInk,line width=.65pt] (10.45,5.7)--(10.98,5.78);
+\node[font=\footnotesize] at (13.0,4.85) {edge strip};
+\draw[gpInk,line width=.65pt] (13.0,4.57)--(13.0,3.75);
+\end{tikzpicture}

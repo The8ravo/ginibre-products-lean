@@ -490,7 +490,7 @@ class ActualManuscriptTests(unittest.TestCase):
     def test_all_source_figures_have_one_local_asset_caption_and_real_reference_target(self):
         figures = self.paper["figures"]
         parsed = [node for node in self.parser.nodes if node["kind"] == "figure"]
-        expected_labels = {"fig:" + slug for slug in ("trace-word", "wick-gluing", "ribbon-corners", "reduction",
+        expected_labels = {"fig:" + slug for slug in ("trace-word", "wick-gluing", "polygon-gluing", "ribbon-corners", "reduction",
                                                      "marked-reduced", "fuss-catalan", "corner-factors", "chain-decoration")}
         self.assertEqual({label for figure in figures for label in figure["labels"]}, expected_labels)
         self.assertEqual(self.paper["diagnostics"]["figureCount"], self.paper["diagnostics"]["sourceFigureCount"])

@@ -1,9 +1,9 @@
 {
   "status": "author-requested-revision",
-  "previousAnnotatedSourceSha256": "bf0f639cbc59135e0745d82937a3caee8eba091b739441794e716610f2794e6f",
-  "approvedBaselineSha256": "0e507faa155b50cdf702b1f1bf218d47793d43b2449cf2d272b7a471c7b4d1f6",
+  "previousAnnotatedSourceSha256": "92da3007fcb98d803f9dfe2bbab64579937d58f95a5fbedee80d28826f690fdd",
+  "approvedBaselineSha256": "11fe5c7b2b15e141118deffca9fb2f9ee6ad5b88ddf6eb0c68b9e170b39aee1f",
   "baselinePath": "scripts/manuscript-baseline.tex",
   "historicalMainTheoremUnchanged": true,
-  "figureCount": 8,
-  "scope": "Illustrated presentational revision with additional definitions and proved identities; original theorem, model and normalization retained. Annotation audits compare this revised baseline, not the superseded manuscript."
+  "figureCount": 9,
+  "scope": "Author-directed illustrated revision: genuine TeX mathematics in nine figures; nine unnecessary aliases removed; diagram-led definitions; full decorated-edge conclusion first in Section 4, matrix estimates as proof inputs. Main theorem, model, normalization and Lean sources retained."
 }

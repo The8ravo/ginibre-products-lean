@@ -1,0 +1,46 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,line cap=round,line join=round,>=latex]
+\definecolor{gpBlue}{HTML}{236793}
+\definecolor{gpOrange}{HTML}{B9702D}
+\definecolor{gpTeal}{HTML}{138477}
+\definecolor{gpInk}{HTML}{283C46}
+
+\path[use as bounding box] (-.05,.2) rectangle (15.1,6.8);
+\node[anchor=west] at (.2,6.5) {\textbf{(a)}};
+\node[anchor=west] at (8.0,6.5) {\textbf{(b)}};
+\node at (3.35,5.95) {$(t,a,+)$};
+\node[text=gpBlue,font=\footnotesize] at (3.35,5.27) {matrix arrow};
+\draw[gpBlue,line width=1.5pt] (1.0,4.9)--(5.7,4.9);
+\draw[gpBlue,line width=1.5pt,->] (2.65,4.9)--(3.8,4.9);
+\node[circle,draw=gpInk,fill=white,minimum size=25pt,inner sep=1pt] at (1,4.9) {$a-1$};
+\node[circle,draw=gpInk,fill=white,minimum size=25pt,inner sep=1pt] at (5.7,4.9) {$a$};
+\draw[gpInk,->] (1.9,4.2)--(4.8,4.2);
+\node[font=\footnotesize] at (3.35,3.83) {face orientation};
+\node at (3.35,2.95) {$(t,a,-)$};
+\draw[gpBlue,line width=1.5pt] (1.0,2.3)--(5.7,2.3);
+\draw[gpBlue,line width=1.5pt,->] (2.65,2.3)--(3.8,2.3);
+\node[circle,draw=gpInk,fill=white,minimum size=25pt,inner sep=1pt] at (1,2.3) {$a-1$};
+\node[circle,draw=gpInk,fill=white,minimum size=25pt,inner sep=1pt] at (5.7,2.3) {$a$};
+\draw[gpInk,->] (4.8,1.6)--(1.9,1.6);
+\node[font=\footnotesize] at (3.35,1.23) {face orientation};
+%
+\node at (11.3,6.2) {$\mathbb{E}\!\left[(X_a)_{ij}(X_a^{\top})_{kl}\right]$};
+\draw[gpBlue,line width=1.5pt] (9.0,5.1)--(13.6,5.1);
+\draw[gpBlue,line width=1.5pt,->] (10.55,5.1)--(11.8,5.1);
+\draw[gpBlue,line width=1.5pt] (9.0,3.95)--(13.6,3.95);
+\draw[gpBlue,line width=1.5pt,->] (10.55,3.95)--(11.8,3.95);
+\foreach \x/\top/\bottom in {9.0/i/l,13.6/j/k}{
+  \draw[densely dotted,gpInk,line width=.8pt] (\x,5.05)--(\x,4.0);
+  \fill[white] (\x,5.1) circle (.075);
+  \draw[gpInk,line width=.7pt] (\x,5.1) circle (.075);
+  \fill[white] (\x,3.95) circle (.075);
+  \draw[gpInk,line width=.7pt] (\x,3.95) circle (.075);
+  \node at (\x,5.45) {$\top$};
+  \node at (\x,3.6) {$\bottom$};
+}
+\draw[gpInk,line width=.85pt,->] (11.3,3.2)--(11.3,2.65);
+\filldraw[fill=gpBlue!11,draw=gpBlue,line width=.85pt] (9.0,1.84) rectangle (13.6,2.22);
+\draw[gpBlue,line width=1.2pt,->] (10.55,2.03)--(11.8,2.03);
+\node[circle,draw=gpInk,fill=white,inner sep=2.1pt] at (9.0,2.03) {$i$};
+\node[circle,draw=gpInk,fill=white,inner sep=2.1pt] at (13.6,2.03) {$j$};
+\node at (11.3,1.0) {$\mathbb{E}\!\left[(X_a)_{ij}(X_a)_{ij}\right]$};
+\end{tikzpicture}

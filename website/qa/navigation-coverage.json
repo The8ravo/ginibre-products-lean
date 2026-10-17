@@ -1,27 +1,27 @@
 {
   "status": "passed",
   "scope": "Exact navigation/source/document audit; not a Lean compilation certificate",
-  "sourceSha256": "92da3007fcb98d803f9dfe2bbab64579937d58f95a5fbedee80d28826f690fdd",
+  "sourceSha256": "f94e5d69de1f0c9c6e37ca79076948de7dde51bbc4d86ab761df21a35a097361",
   "originalRecoveredByteExactly": true,
-  "originalSha256": "0e507faa155b50cdf702b1f1bf218d47793d43b2449cf2d272b7a471c7b4d1f6",
+  "originalSha256": "11fe5c7b2b15e141118deffca9fb2f9ee6ad5b88ddf6eb0c68b9e170b39aee1f",
   "mathematicalContentChanged": false,
   "baselineScope": "Approved illustrated revision; unchanged by the annotation step",
   "historicalMainTheoremUnchanged": true,
-  "symbolCount": 123,
-  "symbolsWithInlineLinks": 66,
-  "glossaryOnlySymbols": 57,
-  "inlineSymbolLinkCount": 488,
-  "equationCount": 69,
-  "numberedEquationCount": 62,
+  "symbolCount": 115,
+  "symbolsWithInlineLinks": 59,
+  "glossaryOnlySymbols": 56,
+  "inlineSymbolLinkCount": 512,
+  "equationCount": 73,
+  "numberedEquationCount": 66,
   "unlabeledDisplayCount": 7,
   "equationRoles": {
     "definition": 8,
     "identity": 22,
     "proof": 1,
-    "component": 38
+    "component": 42
   },
-  "checkedUniqueDeclarations": 375,
-  "checkedSourceFiles": 123,
+  "checkedUniqueDeclarations": 363,
+  "checkedSourceFiles": 124,
   "targetHashesAndSignaturesChecked": true,
   "unlinkedResearchItems": [
     {
@@ -33,7 +33,7 @@
         "exceptional-diagram-subsection",
         "one-face"
       ],
-      "note": "Current TeX 1317–1319. Do not attach a proof-equivalence link to this rate: the inspected formal supplier uniform_cycle_binomial_half proves factor-uniform qualitative convergence using paired atoms and a window radius, not this O(n^-1/2) rate. A related-component link may go in explanatory prose to uniform_cycle_binomial_half; it must be labeled qualitative convergence, not a formalization of this rate."
+      "note": "Section 6, in the one-face cycle proof. Do not attach a proof-equivalence link to this rate: the inspected formal supplier uniform_cycle_binomial_half proves factor-uniform qualitative convergence using paired atoms and a window radius, not this O(n^-1/2) rate. A related-component link may go in explanatory prose to uniform_cycle_binomial_half; it must be labeled qualitative convergence, not a formalization of this rate."
     }
   ],
   "symbols": [
@@ -59,7 +59,7 @@
       ],
       "occurrenceCount": 1,
       "sourceLines": [
-        662
+        836
       ]
     },
     {
@@ -80,36 +80,12 @@
       "leanAnchorIds": [
         "GinibreProducts.scaledMatrix"
       ],
-      "occurrenceCount": 6,
+      "occurrenceCount": 8,
       "sourceLines": [
-        662,
-        759,
-        764,
-        771
-      ]
-    },
-    {
-      "id": "model-product-matrix",
-      "tex": "P_N",
-      "title": "Ordered product of the scaled factors",
-      "qualifiedNames": [
-        "GinibreProducts.productMatrix"
-      ],
-      "scopeLabels": [
-        "normalizations"
-      ],
-      "note": "Model/Definitions.lean:39–41. List.ofFn enumerates the factors in increasing layer order.",
-      "role": "definition",
-      "match": [
-        "P_N"
-      ],
-      "leanAnchorIds": [
-        "GinibreProducts.productMatrix"
-      ],
-      "occurrenceCount": 3,
-      "sourceLines": [
-        662,
-        759
+        836,
+        933,
+        945,
+        957
       ]
     },
     {
@@ -122,7 +98,7 @@
       "scopeLabels": [
         "normalizations"
       ],
-      "note": "Model/Definitions.lean:43–44. This is P times P.transpose, exactly PPᵀ.",
+      "note": "Model/Definitions.lean:39–44. gramMatrix is productMatrix multiplied by its transpose. Unfolding the ordered product gives the displayed factors X_1 ... X_K X_K^T ... X_1^T, without an additional manuscript product-matrix symbol.",
       "role": "definition",
       "match": [
         "Q_N"
@@ -130,19 +106,21 @@
       "leanAnchorIds": [
         "GinibreProducts.gramMatrix"
       ],
-      "occurrenceCount": 12,
+      "occurrenceCount": 15,
       "sourceLines": [
-        662,
-        673,
-        750,
-        764,
-        811,
-        824,
-        852,
-        856,
-        857,
-        2221,
-        2488
+        836,
+        847,
+        924,
+        933,
+        938,
+        978,
+        988,
+        1001,
+        1029,
+        1033,
+        1034,
+        2473,
+        2736
       ]
     },
     {
@@ -167,27 +145,27 @@
       ],
       "occurrenceCount": 21,
       "sourceLines": [
-        670,
-        673,
-        1038,
-        1043,
-        1078,
-        1526,
-        2016,
-        2076,
-        2171,
-        2182,
-        2193,
-        2213,
-        2271,
-        2273,
-        2346,
-        2349,
-        2398,
-        2404,
-        2431,
-        2480,
-        2488
+        844,
+        847,
+        1215,
+        1220,
+        1255,
+        1688,
+        2257,
+        2328,
+        2423,
+        2434,
+        2445,
+        2465,
+        2519,
+        2521,
+        2594,
+        2597,
+        2646,
+        2652,
+        2679,
+        2728,
+        2736
       ]
     },
     {
@@ -212,12 +190,12 @@
       ],
       "occurrenceCount": 7,
       "sourceLines": [
-        655,
-        671,
-        688,
-        690,
-        2059,
-        2400
+        829,
+        845,
+        862,
+        864,
+        2311,
+        2648
       ]
     },
     {
@@ -243,40 +221,40 @@
       ],
       "occurrenceCount": 41,
       "sourceLines": [
-        672,
-        680,
-        714,
-        1531,
-        1538,
-        1962,
-        1966,
-        1968,
-        1971,
-        1985,
-        1987,
-        1993,
-        1995,
-        1996,
-        1998,
-        2000,
-        2002,
-        2005,
-        2014,
-        2032,
-        2039,
-        2046,
-        2049,
-        2053,
-        2067,
-        2079,
-        2086,
-        2169,
-        2182,
-        2193,
-        2211,
-        2216,
-        2218,
-        2344
+        846,
+        854,
+        888,
+        2203,
+        2207,
+        2209,
+        2212,
+        2226,
+        2228,
+        2234,
+        2236,
+        2237,
+        2239,
+        2241,
+        2243,
+        2246,
+        2255,
+        2272,
+        2279,
+        2284,
+        2291,
+        2298,
+        2301,
+        2305,
+        2319,
+        2331,
+        2338,
+        2421,
+        2434,
+        2445,
+        2463,
+        2468,
+        2470,
+        2592
       ]
     },
     {
@@ -301,12 +279,12 @@
       ],
       "occurrenceCount": 8,
       "sourceLines": [
-        673,
-        682,
-        1037,
-        2503,
-        2504,
-        2505
+        847,
+        856,
+        1214,
+        2751,
+        2752,
+        2753
       ]
     },
     {
@@ -332,8 +310,8 @@
       ],
       "occurrenceCount": 3,
       "sourceLines": [
-        682,
-        2488
+        856,
+        2736
       ]
     },
     {
@@ -356,7 +334,7 @@
       ],
       "occurrenceCount": 1,
       "sourceLines": [
-        690
+        864
       ]
     },
     {
@@ -474,8 +452,8 @@
       ],
       "occurrenceCount": 2,
       "sourceLines": [
-        834,
-        853
+        1011,
+        1030
       ]
     },
     {
@@ -499,12 +477,12 @@
       ],
       "occurrenceCount": 6,
       "sourceLines": [
-        834,
-        858,
-        1012,
-        1026,
-        1039,
-        1041
+        1011,
+        1035,
+        1189,
+        1203,
+        1216,
+        1218
       ]
     },
     {
@@ -643,12 +621,13 @@
         "GinibreProducts.Ribbon.TraceReducedCore.markedSide",
         "GinibreProducts.Ribbon.TraceReducedCore.mark"
       ],
-      "occurrenceCount": 4,
+      "occurrenceCount": 5,
       "sourceLines": [
-        959,
-        1012,
-        1513,
-        1946
+        1107,
+        1136,
+        1189,
+        1675,
+        2187
       ]
     },
     {
@@ -676,23 +655,23 @@
       ],
       "occurrenceCount": 11,
       "sourceLines": [
-        1027,
-        1044,
-        2076,
-        2078,
-        2136,
-        2171,
-        2182,
-        2193,
-        2213,
-        2267,
-        2273
+        1204,
+        1221,
+        2328,
+        2330,
+        2388,
+        2423,
+        2434,
+        2445,
+        2465,
+        2515,
+        2521
       ]
     },
     {
       "id": "ribbon-reconstruction-fibre",
       "tex": "\\mathfrak F_{K,S,\\zeta}(n)",
-      "title": "Original matching count over a marked reduced class",
+      "title": "Graph function of a marked reduced graph",
       "qualifiedNames": [
         "GinibreProducts.Ribbon.TracePositiveClassFibre.Fibre",
         "GinibreProducts.Limits.literalUnsplitGraphCount",
@@ -703,7 +682,7 @@
         "marked-reduction-fibre-definition",
         "exact-marked-coefficients"
       ],
-      "note": "The literal original carrier is Fibre, whose Nat.card is the count; literalUnsplitGraphCount is the equivalent unweighted coefficient sum. Fibre is indexed by a positive-defect class and carries positivity hypotheses. The raw analytic representative is literalUnsplitGraphCount (LiteralFullSeries.lean:216–221), with actual P, cornerOwner, face sizes d and side incidence. Its identification with the original matching fiber uses the packet cardinality and class-fiber equivalence, rather than definitional equality. literalFullGraphSector is λ_K^(−p) times this count, not the raw count itself.",
+      "note": "The paper calls this counting function the graph function. The literal original carrier is Fibre, whose Nat.card is the count; literalUnsplitGraphCount is the equivalent unweighted coefficient sum. Fibre is indexed by a positive-defect class and carries positivity hypotheses. The raw analytic representative is literalUnsplitGraphCount (LiteralFullSeries.lean:216–221), with actual P, cornerOwner, face sizes d and side incidence. Its identification with the original matching fiber uses the packet cardinality and class-fiber equivalence, rather than definitional equality. literalFullGraphSector is λ_K^(−p) times this count, not the raw count itself.",
       "role": "definition",
       "match": [
         "\\mathfrak F_{K,S,\\zeta}(n)",
@@ -717,21 +696,21 @@
       ],
       "occurrenceCount": 15,
       "sourceLines": [
-        1012,
-        1028,
-        1045,
-        1081,
-        1085,
-        1486,
-        1795,
-        2016,
-        2076,
-        2171,
-        2182,
-        2193,
-        2213,
-        2267,
-        2273
+        1189,
+        1205,
+        1222,
+        1258,
+        1262,
+        1648,
+        2035,
+        2257,
+        2328,
+        2423,
+        2434,
+        2445,
+        2465,
+        2515,
+        2521
       ]
     },
     {
@@ -775,12 +754,12 @@
       ],
       "occurrenceCount": 7,
       "sourceLines": [
-        941,
-        985,
-        1003,
-        1927,
-        1929,
-        2017
+        1118,
+        1162,
+        1180,
+        2168,
+        2170,
+        2258
       ]
     },
     {
@@ -795,7 +774,7 @@
         "one-face",
         "two-faces"
       ],
-      "note": "Section 6 uses only the local exceptional abbreviations C_{K,-1} and C_{K,0}: respectively, the actual original one-face tree count and the one- or two-face cycle-core count. connectedGraphDefectCount is their common formal cardinality carrier at defects -1 and 0, with the number of faces specified by the local arguments. Positive defects are written in the manuscript as marked reduced fibre sums; this symbol has no global C_{K,h} aliases.",
+      "note": "Section 6 uses only the local exceptional abbreviations C_{K,-1} and C_{K,0}: respectively, the actual original one-face tree count and the one- or two-face cycle-core count. connectedGraphDefectCount is their common formal cardinality carrier at defects -1 and 0, with the number of faces specified by the local arguments. Positive defects are written in the manuscript as sums of marked reduced graph functions; this symbol has no global C_{K,h} aliases.",
       "role": "definition",
       "match": [],
       "leanAnchorIds": [
@@ -825,12 +804,12 @@
       ],
       "occurrenceCount": 6,
       "sourceLines": [
-        838,
-        856,
-        890,
-        1037,
-        2503,
-        2504
+        1015,
+        1033,
+        1067,
+        1214,
+        2751,
+        2752
       ]
     },
     {
@@ -854,23 +833,25 @@
         "GinibreProducts.fussCatalanSeries",
         "GinibreProducts.fussCatalanSeriesOver"
       ],
-      "occurrenceCount": 15,
+      "occurrenceCount": 17,
       "sourceLines": [
-        1100,
-        1124,
-        1133,
-        1177,
-        1178,
-        1204,
-        1751,
-        2373,
-        2379,
-        2383,
-        2529,
-        2531,
-        2567,
-        2571,
-        2574
+        910,
+        1271,
+        1276,
+        1285,
+        1294,
+        1338,
+        1339,
+        1365,
+        1956,
+        2621,
+        2627,
+        2631,
+        2777,
+        2779,
+        2815,
+        2819,
+        2822
       ]
     },
     {
@@ -937,8 +918,8 @@
       ],
       "occurrenceCount": 3,
       "sourceLines": [
-        1242,
-        1257
+        1403,
+        1418
       ]
     },
     {
@@ -969,19 +950,19 @@
       ],
       "occurrenceCount": 19,
       "sourceLines": [
-        1242,
-        1306,
-        1307,
-        1334,
-        1336,
-        1628,
-        1648,
-        1655,
-        2305,
-        2307,
-        2309,
-        2313,
-        2383
+        1403,
+        1467,
+        1468,
+        1495,
+        1497,
+        1781,
+        1801,
+        1808,
+        2553,
+        2555,
+        2557,
+        2561,
+        2631
       ]
     },
     {
@@ -1007,18 +988,18 @@
       ],
       "occurrenceCount": 14,
       "sourceLines": [
-        1284,
-        1306,
-        1307,
-        1334,
-        1336,
-        1628,
-        1649,
-        1655,
-        2307,
-        2309,
-        2313,
-        2383
+        1445,
+        1467,
+        1468,
+        1495,
+        1497,
+        1781,
+        1802,
+        1808,
+        2555,
+        2557,
+        2561,
+        2631
       ]
     },
     {
@@ -1046,14 +1027,15 @@
         "GinibreProducts.matrixFormalBlockChain",
         "GinibreProducts.Decorations.lowerColorChainEquiv"
       ],
-      "occurrenceCount": 6,
+      "occurrenceCount": 7,
       "sourceLines": [
-        1292,
-        1305,
-        1399,
-        1420,
-        1542,
-        1655
+        1453,
+        1466,
+        1526,
+        1555,
+        1576,
+        1758,
+        1808
       ]
     },
     {
@@ -1077,9 +1059,10 @@
         "GinibreProducts.Decorations.EndChainData",
         "GinibreProducts.Decorations.DirectionalEndData"
       ],
-      "occurrenceCount": 1,
+      "occurrenceCount": 2,
       "sourceLines": [
-        1350
+        1511,
+        1526
       ]
     },
     {
@@ -1105,10 +1088,12 @@
         "GinibreProducts.Decorations.endChainTerminalFin",
         "GinibreProducts.Decorations.lowerColorChainEquiv"
       ],
-      "occurrenceCount": 2,
+      "occurrenceCount": 4,
       "sourceLines": [
-        1350,
-        1814
+        1511,
+        1700,
+        1751,
+        2055
       ]
     },
     {
@@ -1132,9 +1117,10 @@
         "GinibreProducts.Decorations.endChainCorners",
         "GinibreProducts.Ribbon.CornerFactors.pieceFactor"
       ],
-      "occurrenceCount": 1,
+      "occurrenceCount": 2,
       "sourceLines": [
-        1377
+        1533,
+        1700
       ]
     },
     {
@@ -1160,16 +1146,29 @@
         "GinibreProducts.Decorations.DirectChainData",
         "GinibreProducts.Decorations.BlockData"
       ],
-      "occurrenceCount": 9,
+      "occurrenceCount": 26,
       "sourceLines": [
-        1348,
-        1353,
-        1365,
-        1395,
-        1397,
-        1432,
-        1449,
-        1511
+        1509,
+        1514,
+        1526,
+        1551,
+        1553,
+        1588,
+        1611,
+        1673,
+        1684,
+        1695,
+        1697,
+        1698,
+        1700,
+        1702,
+        1715,
+        1728,
+        1730,
+        1738,
+        2003,
+        2006,
+        2023
       ]
     },
     {
@@ -1194,9 +1193,9 @@
       ],
       "occurrenceCount": 3,
       "sourceLines": [
-        1432,
-        1487,
-        1829
+        1594,
+        1649,
+        2070
       ]
     },
     {
@@ -1220,9 +1219,9 @@
       ],
       "occurrenceCount": 3,
       "sourceLines": [
-        1445,
-        1448,
-        1817
+        1607,
+        1610,
+        2058
       ]
     },
     {
@@ -1246,9 +1245,9 @@
       ],
       "occurrenceCount": 3,
       "sourceLines": [
-        1445,
-        1448,
-        1817
+        1607,
+        1610,
+        2058
       ]
     },
     {
@@ -1276,12 +1275,12 @@
       ],
       "occurrenceCount": 6,
       "sourceLines": [
-        1441,
-        1447,
-        1479,
-        1490,
-        1522,
-        1791
+        1603,
+        1609,
+        1641,
+        1652,
+        2026,
+        2031
       ]
     },
     {
@@ -1310,15 +1309,15 @@
       ],
       "occurrenceCount": 9,
       "sourceLines": [
-        1470,
-        1488,
-        1517,
-        1796,
-        1837,
-        1968,
-        2001,
-        2043,
-        2096
+        1632,
+        1650,
+        1679,
+        2036,
+        2078,
+        2209,
+        2242,
+        2295,
+        2348
       ]
     },
     {
@@ -1343,14 +1342,14 @@
       ],
       "occurrenceCount": 8,
       "sourceLines": [
-        1479,
-        1489,
-        1513,
-        1797,
-        1969,
-        2003,
-        2044,
-        2096
+        1641,
+        1651,
+        1675,
+        2037,
+        2210,
+        2244,
+        2296,
+        2348
       ]
     },
     {
@@ -1378,15 +1377,13 @@
         "GinibreProducts.fussCatalanSeries",
         "GinibreProducts.Series.TreeContour.contourSeries_eq_fussCatalanSeries"
       ],
-      "occurrenceCount": 7,
+      "occurrenceCount": 5,
       "sourceLines": [
-        1115,
-        1122,
-        1124,
-        1448,
-        1527,
-        1747,
-        2565
+        1285,
+        1610,
+        1689,
+        1952,
+        2813
       ]
     },
     {
@@ -1411,19 +1408,21 @@
         "GinibreProducts.bivariateFussLeft",
         "GinibreProducts.bivariateUMap"
       ],
-      "occurrenceCount": 13,
+      "occurrenceCount": 14,
       "sourceLines": [
-        1212,
-        1258,
-        1285,
-        1339,
-        1377,
-        1540,
-        1770,
-        1899,
-        2450,
-        2454,
-        2463
+        1373,
+        1419,
+        1446,
+        1489,
+        1500,
+        1533,
+        1756,
+        1976,
+        2023,
+        2140,
+        2698,
+        2702,
+        2711
       ]
     },
     {
@@ -1448,19 +1447,21 @@
         "GinibreProducts.bivariateFussRight",
         "GinibreProducts.bivariateVMap"
       ],
-      "occurrenceCount": 13,
+      "occurrenceCount": 14,
       "sourceLines": [
-        1212,
-        1258,
-        1285,
-        1339,
-        1377,
-        1540,
-        1770,
-        1899,
-        2450,
-        2454,
-        2463
+        1373,
+        1419,
+        1446,
+        1489,
+        1500,
+        1533,
+        1756,
+        1976,
+        2023,
+        2140,
+        2698,
+        2702,
+        2711
       ]
     },
     {
@@ -1490,38 +1491,50 @@
         "GinibreProducts.lambda",
         "GinibreProducts.rho_mul_tau_pow_K"
       ],
-      "occurrenceCount": 36,
+      "occurrenceCount": 55,
       "sourceLines": [
-        1526,
-        1527,
-        1529,
-        1567,
-        1577,
-        1580,
-        1591,
-        1599,
-        1700,
+        1688,
+        1689,
+        1691,
+        1702,
         1703,
-        1704,
-        1741,
-        1768,
-        1817,
-        1819,
-        1820,
-        1839,
-        1867,
-        1901,
+        1715,
+        1716,
+        1728,
+        1730,
+        1861,
+        1862,
+        1864,
+        1865,
+        1876,
         1903,
-        1905,
-        2029,
-        2043,
-        2096,
-        2280,
-        2529,
-        2531,
-        2543,
-        2545,
-        2571
+        1919,
+        1920,
+        1922,
+        1923,
+        1933,
+        1934,
+        1973,
+        1974,
+        1980,
+        2018,
+        2058,
+        2061,
+        2062,
+        2080,
+        2103,
+        2142,
+        2144,
+        2146,
+        2281,
+        2295,
+        2348,
+        2528,
+        2777,
+        2779,
+        2791,
+        2793,
+        2819
       ]
     },
     {
@@ -1551,24 +1564,35 @@
         "GinibreProducts.tsum_fussCatalan_critical",
         "GinibreProducts.tsum_fussCatalanSeriesOver_pow_critical"
       ],
-      "occurrenceCount": 22,
+      "occurrenceCount": 34,
       "sourceLines": [
-        1527,
-        1566,
-        1567,
-        1704,
-        1741,
-        1817,
-        1864,
+        1689,
+        1705,
+        1717,
+        1862,
         1865,
-        1867,
-        1868,
-        1872,
-        1873,
-        1880,
-        2529,
-        2531,
-        2571
+        1875,
+        1903,
+        1920,
+        1923,
+        1934,
+        1974,
+        2018,
+        2019,
+        2058,
+        2060,
+        2103,
+        2105,
+        2106,
+        2107,
+        2108,
+        2109,
+        2113,
+        2114,
+        2121,
+        2777,
+        2779,
+        2819
       ]
     },
     {
@@ -1600,13 +1624,16 @@
         "GinibreProducts.sub_mul_thetaLower",
         "GinibreProducts.thetaLower_self"
       ],
-      "occurrenceCount": 9,
+      "occurrenceCount": 15,
       "sourceLines": [
-        1546,
-        1670,
-        1672,
-        1674,
-        1681
+        1763,
+        1823,
+        1825,
+        1827,
+        1834,
+        1842,
+        1861,
+        1974
       ]
     },
     {
@@ -1661,13 +1688,14 @@
         "GinibreProducts.bivariateFussChain_entry",
         "GinibreProducts.Decorations.lowerColorChainEquiv_one_based"
       ],
-      "occurrenceCount": 5,
+      "occurrenceCount": 6,
       "sourceLines": [
-        1542,
-        1619,
-        1655,
-        1679,
-        1690
+        1758,
+        1772,
+        1808,
+        1832,
+        1851,
+        1913
       ]
     },
     {
@@ -1771,45 +1799,11 @@
       ],
       "occurrenceCount": 5,
       "sourceLines": [
-        1749,
-        1752,
-        1757,
-        2541,
-        2574
-      ]
-    },
-    {
-      "id": "series-psi-kernel",
-      "tex": "\\psi_K",
-      "title": "Positive singular divided-difference kernel",
-      "qualifiedNames": [
-        "GinibreProducts.bivariateFussPsi",
-        "GinibreProducts.bivariateFussPsi_coeff",
-        "GinibreProducts.bivariateFussPsi_factor"
-      ],
-      "scopeLabels": [
-        "chain-kernel-analysis",
-        "critical-coefficient",
-        "positive-kernel-split",
-        "chain-coefficient-bounds"
-      ],
-      "note": "Defined formally as v times the coefficientwise divided difference of z*F_K(z)^K. The factor identity recovers the quotient expression after multiplication by f*g, and the coefficient theorem includes the vanishing y=0 axis. No analytic quotient at u=v, or finite critical joint mass for psi, is asserted.",
-      "role": "definition",
-      "match": [
-        "\\psi_K"
-      ],
-      "leanAnchorIds": [
-        "GinibreProducts.bivariateFussPsi",
-        "GinibreProducts.bivariateFussPsi_coeff",
-        "GinibreProducts.bivariateFussPsi_factor"
-      ],
-      "occurrenceCount": 5,
-      "sourceLines": [
-        1553,
-        1560,
-        1739,
-        1754,
-        1756
+        1954,
+        1957,
+        1962,
+        2789,
+        2822
       ]
     },
     {
@@ -1836,10 +1830,10 @@
       ],
       "occurrenceCount": 4,
       "sourceLines": [
-        1577,
-        1580,
-        1591,
-        1756
+        1919,
+        1922,
+        1933,
+        1961
       ]
     },
     {
@@ -1866,48 +1860,14 @@
         "GinibreProducts.bivariateFussRegular",
         "GinibreProducts.bivariateFussRegular_nonnegative"
       ],
-      "occurrenceCount": 4,
-      "sourceLines": [
-        1559,
-        1580,
-        1690,
-        1703
-      ]
-    },
-    {
-      "id": "series-singular-multiplier",
-      "tex": "P_{K,ab}",
-      "title": "Finite multiplier of the singular chain kernel",
-      "qualifiedNames": [
-        "GinibreProducts.bivariateFussMultiplier",
-        "GinibreProducts.bivariateFussMultiplier_expansion",
-        "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier"
-      ],
-      "scopeLabels": [
-        "positive-kernel-split",
-        "singular-endpoint-mass",
-        "chain-coefficient-bounds",
-        "singular-entry-bound",
-        "singular-entry-asymptotic"
-      ],
-      "note": "The bare finite multiplier uv*f*g*Theta_(m-1)*Theta_(r-1). The separated expansion and actual joint critical-mass theorem justify normalization by ell_a*ell_b. LiteralBlockEdgeData.multiplierSeries is a distinct prefixed product.",
-      "role": "definition",
-      "match": [
-        "P_{K,ab}"
-      ],
-      "leanAnchorIds": [
-        "GinibreProducts.bivariateFussMultiplier",
-        "GinibreProducts.bivariateFussMultiplier_expansion",
-        "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier"
-      ],
       "occurrenceCount": 6,
       "sourceLines": [
-        1558,
-        1560,
-        1700,
-        1766,
-        1768,
-        1770
+        1841,
+        1851,
+        1864,
+        1876,
+        1915,
+        1922
       ]
     },
     {
@@ -1934,191 +1894,13 @@
         "GinibreProducts.bivariateFussChain_split",
         "GinibreProducts.bivariateFussSingular_nonnegative"
       ],
-      "occurrenceCount": 4,
+      "occurrenceCount": 5,
       "sourceLines": [
-        1560,
-        1577,
-        1591,
-        1691
-      ]
-    },
-    {
-      "id": "series-endpoint-mass",
-      "tex": "\\ell_{K,a}",
-      "title": "Endpoint critical mass",
-      "qualifiedNames": [
-        "GinibreProducts.chainEndpointMass",
-        "GinibreProducts.endpointMass",
-        "GinibreProducts.endpointMass_bounds"
-      ],
-      "scopeLabels": [
-        "positive-kernel-split",
-        "singular-endpoint-mass",
-        "chain-coefficient-bounds",
-        "decoration-sum-bound",
-        "critical-level-sum"
-      ],
-      "note": "chainEndpointMass rho tau a is rho*a*tau^a in the paper's one-based natural index. endpointMass K a for a : Fin K instead uses a.val+1. At a terminal lower color i, the paper ell_{K,K-i} uses the reversed index K-i-1.",
-      "role": "definition",
-      "match": [
-        "\\ell_{K,a}",
-        "\\ell_{K,b}",
-        "\\ell_{K,c}"
-      ],
-      "leanAnchorIds": [
-        "GinibreProducts.chainEndpointMass",
-        "GinibreProducts.endpointMass",
-        "GinibreProducts.endpointMass_bounds"
-      ],
-      "occurrenceCount": 12,
-      "sourceLines": [
-        1566,
-        1578,
-        1592,
-        1701,
-        1714,
-        1768,
-        1862,
-        1899
-      ]
-    },
-    {
-      "id": "series-regular-mass",
-      "tex": "d_{K,ab}",
-      "title": "Exact regular-entry critical mass",
-      "qualifiedNames": [
-        "GinibreProducts.chainRegularCriticalValue",
-        "GinibreProducts.regularMassMatrix",
-        "GinibreProducts.bivariateWeightedMass_bivariateFussRegular"
-      ],
-      "scopeLabels": [
-        "positive-kernel-split",
-        "regular-entry-mass",
-        "regular-entry-bound",
-        "chain-coefficient-bounds",
-        "decoration-sum-bound"
-      ],
-      "note": "The generic polynomial is rho^2*(min a b+1)*tau^(a+b+1) in zero-based indices; regularMassMatrix specializes it to the actual rho,tau. The joint coefficient sum theorem proves that this polynomial equals the convergent critical mass, rather than merely naming it.",
-      "role": "definition",
-      "match": [
-        "d_{K,ab}"
-      ],
-      "leanAnchorIds": [
-        "GinibreProducts.chainRegularCriticalValue",
-        "GinibreProducts.regularMassMatrix",
-        "GinibreProducts.bivariateWeightedMass_bivariateFussRegular"
-      ],
-      "occurrenceCount": 7,
-      "sourceLines": [
-        1567,
-        1581,
-        1703,
-        1714,
-        1716,
-        1741,
-        1899
-      ]
-    },
-    {
-      "id": "series-endpoint-product-mass",
-      "tex": "\\ell_{K,a}\\ell_{K,b}",
-      "title": "Critical mass of the finite singular multiplier",
-      "qualifiedNames": [
-        "GinibreProducts.multiplierMassMatrix",
-        "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier"
-      ],
-      "scopeLabels": [
-        "singular-endpoint-mass",
-        "singular-entry-bound",
-        "singular-entry-asymptotic",
-        "chain-coefficient-bounds"
-      ],
-      "note": "multiplierMassMatrix K a b is endpointMass K a * endpointMass K b, so paper endpoint indices are a.val+1,b.val+1. This is the finite multiplier's mass, not a finite mass for P*psi or the full chain at the critical diagonal.",
-      "role": "definition",
-      "match": [],
-      "leanAnchorIds": [
-        "GinibreProducts.multiplierMassMatrix",
-        "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier"
-      ],
-      "occurrenceCount": 0,
-      "sourceLines": []
-    },
-    {
-      "id": "series-side-weight",
-      "tex": "w_m",
-      "title": "Summable coefficient weight",
-      "qualifiedNames": [
-        "GinibreProducts.sideWeight",
-        "GinibreProducts.summable_sideWeight",
-        "GinibreProducts.Estimates.graphEdgeWeight"
-      ],
-      "scopeLabels": [
-        "uniform-fuss-estimates",
-        "chain-coefficient-bounds",
-        "decoration-sum-bound",
-        "side-convolution-bound",
-        "moving-fiber-riemann",
-        "fixed-diagram-limit-subsection"
-      ],
-      "note": "sideWeight m=(m+1)^(-3/2); graphEdgeWeight repeats this same formula for graph side sums. The positive +1 shift covers zero side counts. It differs from the raw positive-index asymptotic m^(-3/2). Convolution.lean:25 and SideSumDefinition.lean:14 give the same real value (m+1)^(−3/2). graphEdgeWeight is the spelling used by the actual graph-side sum; sideWeight is used by coefficient and convolution estimates.",
-      "role": "definition",
-      "match": [
-        "w_m",
-        "w_x",
-        "w_y",
-        "w_{x+y}",
-        "w_{m_e^u+m_e^v}"
-      ],
-      "leanAnchorIds": [
-        "GinibreProducts.sideWeight",
-        "GinibreProducts.summable_sideWeight",
-        "GinibreProducts.Estimates.graphEdgeWeight"
-      ],
-      "occurrenceCount": 7,
-      "sourceLines": [
-        1578,
-        1840,
-        1899,
-        1970,
-        2004,
-        2029,
-        2527
-      ]
-    },
-    {
-      "id": "series-b-leading-prefactor",
-      "tex": "b_K",
-      "title": "Exact singular coefficient prefactor",
-      "qualifiedNames": [
-        "GinibreProducts.bCoefficientPrefactor",
-        "GinibreProducts.bCoefficientLeading_eq_prefactor"
-      ],
-      "scopeLabels": [
-        "uniform-fuss-estimates",
-        "B-asymptotic",
-        "singular-entry-asymptotic",
-        "fixed-diagram-limit-subsection",
-        "trivalent-cancellation"
-      ],
-      "note": "The scalar is sqrt K/(sqrt(2*pi)*(K+1)^(3/2)). The second theorem identifies the Stirling leading expression used in the actual coefficient theorem with b_K*m^(-3/2), for positive K,m. It is distinct from the indexed coefficient b_{K,m}.",
-      "role": "definition",
-      "match": [
-        "b_K"
-      ],
-      "leanAnchorIds": [
-        "GinibreProducts.bCoefficientPrefactor",
-        "GinibreProducts.bCoefficientLeading_eq_prefactor"
-      ],
-      "occurrenceCount": 8,
-      "sourceLines": [
-        1569,
-        1592,
-        1823,
-        2046,
-        2049,
-        2053,
-        2059,
-        2527
+        1842,
+        1852,
+        1914,
+        1919,
+        1933
       ]
     },
     {
@@ -2168,7 +1950,7 @@
       ],
       "occurrenceCount": 1,
       "sourceLines": [
-        2527
+        2775
       ]
     },
     {
@@ -2198,10 +1980,10 @@
       ],
       "occurrenceCount": 4,
       "sourceLines": [
-        1793,
-        1798,
-        1839,
-        2096
+        2033,
+        2038,
+        2080,
+        2348
       ]
     },
     {
@@ -2219,7 +2001,7 @@
         "critical-level-sum",
         "fixed-diagram-limit"
       ],
-      "note": "literalSingularGraphMass is the product of the actual per-edge finite multiplier amplitudes. The end-chain-weight identity separates precisely the two endpoint masses and retained corner factors, matching the local factors in W_delta when the records are those of delta. The scalar b_K is intentionally excluded; global reconstruction of the records is a separate interface. For a fixed all-block δ, set D e=graphLiteralBlock P cornerOwner δ.1 δ.2.1 e (δ.2.2 e). literalSingularGraphMass D=∏e (D e).multiplierAmplitude, without b_K (LiteralSingularGraph.lean:24–25). The per-edge identity in LeadingGraphMass.lean:105–115 gives the two endpoint-weighted end chains and two owned retained corners. Terminal lower color i becomes zero-based matrix index K−i−1, so its one-based paper index is K−i (TerminalColorIndex.lean:23–36).",
+      "note": "literalSingularGraphMass is the product of the actual per-edge finite multiplier amplitudes. The end-chain-weight identity separates precisely the two endpoint masses and retained corner factors, matching the local factors in W_delta when the records are those of delta. The scalar sqrt(K)/(sqrt(2*pi)*(K+1)^(3/2)) is intentionally excluded; global reconstruction of the records is a separate interface. For a fixed all-block δ, set D e=graphLiteralBlock P cornerOwner δ.1 δ.2.1 e (δ.2.2 e). literalSingularGraphMass D=∏e (D e).multiplierAmplitude, without that scalar prefactor (LiteralSingularGraph.lean:24–25). The per-edge identity in LeadingGraphMass.lean:105–115 gives the two endpoint-weighted end chains and two owned retained corners. Terminal lower color i becomes zero-based matrix index K−i−1, so its one-based paper index is K−i (TerminalColorIndex.lean:23–36).",
       "role": "definition",
       "match": [
         "W_\\delta"
@@ -2229,13 +2011,14 @@
         "GinibreProducts.Decorations.LiteralBlockEdgeData.multiplierAmplitude",
         "GinibreProducts.Decorations.LiteralBlockEdgeData.multiplierAmplitude_eq_endChainWeights"
       ],
-      "occurrenceCount": 5,
+      "occurrenceCount": 6,
       "sourceLines": [
-        1816,
-        1823,
-        1829,
-        2046,
-        2051
+        2057,
+        2064,
+        2070,
+        2298,
+        2301,
+        2303
       ]
     },
     {
@@ -2362,12 +2145,12 @@
       ],
       "occurrenceCount": 6,
       "sourceLines": [
-        1943,
-        1971,
-        2018,
-        2047,
-        2055,
-        2079
+        2184,
+        2212,
+        2259,
+        2299,
+        2307,
+        2331
       ]
     },
     {
@@ -2460,8 +2243,8 @@
       ],
       "occurrenceCount": 2,
       "sourceLines": [
-        2041,
-        2045
+        2293,
+        2297
       ]
     },
     {
@@ -2736,9 +2519,9 @@
       ],
       "occurrenceCount": 3,
       "sourceLines": [
-        2280,
-        2289,
-        2293
+        2528,
+        2537,
+        2541
       ]
     },
     {
@@ -2767,11 +2550,11 @@
       ],
       "occurrenceCount": 5,
       "sourceLines": [
-        2244,
-        2248,
-        2252,
-        2259,
-        2268
+        2492,
+        2496,
+        2500,
+        2507,
+        2516
       ]
     },
     {
@@ -2797,7 +2580,7 @@
       ],
       "occurrenceCount": 1,
       "sourceLines": [
-        2231
+        2479
       ]
     },
     {
@@ -2875,10 +2658,10 @@
       ],
       "occurrenceCount": 4,
       "sourceLines": [
-        2302,
-        2333,
-        2346,
-        2373
+        2550,
+        2581,
+        2594,
+        2621
       ]
     },
     {
@@ -2904,12 +2687,12 @@
       ],
       "occurrenceCount": 6,
       "sourceLines": [
-        2302,
-        2315,
-        2336,
-        2349,
-        2391,
-        2404
+        2550,
+        2563,
+        2584,
+        2597,
+        2639,
+        2652
       ]
     },
     {
@@ -2935,10 +2718,10 @@
       ],
       "occurrenceCount": 4,
       "sourceLines": [
-        2302,
-        2318,
-        2421,
-        2431
+        2550,
+        2566,
+        2669,
+        2679
       ]
     },
     {
@@ -2968,9 +2751,9 @@
       ],
       "occurrenceCount": 3,
       "sourceLines": [
-        2307,
-        2319,
-        2450
+        2555,
+        2567,
+        2698
       ]
     },
     {
@@ -2998,8 +2781,8 @@
       ],
       "occurrenceCount": 2,
       "sourceLines": [
-        2316,
-        2387
+        2564,
+        2635
       ]
     },
     {
@@ -3345,9 +3128,9 @@
       ],
       "occurrenceCount": 3,
       "sourceLines": [
-        2402,
-        2404,
-        2412
+        2650,
+        2652,
+        2660
       ]
     },
     {
@@ -3397,11 +3180,11 @@
       ],
       "occurrenceCount": 5,
       "sourceLines": [
-        2465,
-        2468,
-        2470,
-        2472,
-        2473
+        2713,
+        2716,
+        2718,
+        2720,
+        2721
       ]
     },
     {
@@ -3469,11 +3252,11 @@
       ],
       "occurrenceCount": 6,
       "sourceLines": [
-        2491,
-        2494,
-        2495,
-        2504,
-        2505
+        2739,
+        2742,
+        2743,
+        2752,
+        2753
       ]
     },
     {
@@ -3501,10 +3284,10 @@
       ],
       "occurrenceCount": 5,
       "sourceLines": [
-        2491,
-        2495,
-        2497,
-        2499
+        2739,
+        2743,
+        2745,
+        2747
       ]
     },
     {
@@ -3553,7 +3336,7 @@
         "GinibreProducts.normalizedTrace"
       ],
       "sourceKind": "equation",
-      "annotationLine": 677
+      "annotationLine": 851
     },
     {
       "label": "navigation-model-matrices",
@@ -3564,9 +3347,9 @@
         "GinibreProducts.gramMatrix"
       ],
       "role": "definition",
-      "note": "The definitions give Gaussian entries, N^(-1/2) scaling, the ordered matrix product, and P Pᵀ. Factor indices are zero based in Lean; order and normalization match the paper.",
+      "note": "The definitions give Gaussian entries, N^(-1/2) scaling, the increasing ordered product, and its product with its transpose. The manuscript now writes these factors directly in Q_N instead of introducing a separate product-matrix symbol. This is definition unfolding; factor indices are zero based in Lean and order/normalization are unchanged.",
       "targetId": "paper-display-006",
-      "targetTexSha256": "dc080c78bb3b90c91065227256b18d5b17744623ae0b3cf6a2c5db28db18b384",
+      "targetTexSha256": "fbde59a268aba525d577606648a0c9164d5357f65e908d278b62f2a7b4ac4d58",
       "id": "navigation-model-matrices",
       "equationId": "paper-display-006",
       "number": null,
@@ -3577,7 +3360,7 @@
         "GinibreProducts.gramMatrix"
       ],
       "sourceKind": "display",
-      "annotationLine": 665
+      "annotationLine": 839
     },
     {
       "label": "navigation-wishart-model",
@@ -3599,7 +3382,7 @@
         "GinibreProducts.lambda_one"
       ],
       "sourceKind": "display",
-      "annotationLine": 685
+      "annotationLine": 859
     },
     {
       "label": "navigation-match-ratio",
@@ -3617,7 +3400,7 @@
         "GinibreProducts.matchRatio"
       ],
       "sourceKind": "display",
-      "annotationLine": 694
+      "annotationLine": 868
     },
     {
       "label": "same-edge-coordinate",
@@ -3637,7 +3420,7 @@
         "GinibreProducts.edgeScale_matchRatio"
       ],
       "sourceKind": "equation",
-      "annotationLine": 704
+      "annotationLine": 878
     },
     {
       "label": "main-limit",
@@ -3661,7 +3444,7 @@
         "GinibreProducts.CumulantTransfer.uniformlyCloseOn_moments_of_cumulants"
       ],
       "sourceKind": "equation",
-      "annotationLine": 720
+      "annotationLine": 894
     },
     {
       "label": "one-Q-trace-word",
@@ -3683,7 +3466,7 @@
         "GinibreProducts.TraceExpansion.letterCoordinate"
       ],
       "sourceKind": "equation",
-      "annotationLine": 756
+      "annotationLine": 930
     },
     {
       "label": "navigation-entry-covariance",
@@ -3703,7 +3486,7 @@
         "GinibreProducts.scaledMatrix"
       ],
       "sourceKind": "display",
-      "annotationLine": 775
+      "annotationLine": 949
     },
     {
       "label": "navigation-joint-cumulant-definition",
@@ -3713,17 +3496,17 @@
       ],
       "role": "component",
       "note": "Lean defines joint cumulants by recursive partition inversion and proves their inverse moment relation. These links support the same cumulant convention; they do not literally state the displayed signed Möbius sum.",
-      "targetId": "paper-display-056",
+      "targetId": "paper-display-055",
       "targetTexSha256": "260d920e1be8e5481be597bba02d6e095acbaa9d1a9585342f36f7428c08bb0b",
       "id": "navigation-joint-cumulant-definition",
-      "equationId": "paper-display-056",
+      "equationId": "paper-display-055",
       "number": null,
       "leanAnchorIds": [
         "GinibreProducts.Cumulants.jointCumulant",
         "GinibreProducts.Cumulants.jointCumulant_satisfies_relation"
       ],
       "sourceKind": "display",
-      "annotationLine": 843
+      "annotationLine": 1020
     },
     {
       "label": "factorization-moment",
@@ -3743,7 +3526,7 @@
         "GinibreProducts.Ribbon.traceGraph_vertexCount"
       ],
       "sourceKind": "equation",
-      "annotationLine": 863
+      "annotationLine": 1040
     },
     {
       "label": "connected-cumulant-expansion",
@@ -3761,7 +3544,7 @@
         "GinibreProducts.Ribbon.traceGraph_dimensionWeight_eq_zpow"
       ],
       "sourceKind": "equation",
-      "annotationLine": 864
+      "annotationLine": 1041
     },
     {
       "label": "cumulant-convention",
@@ -3781,7 +3564,7 @@
         "GinibreProducts.Cumulants.traceSubsetMoment_eq_partitionSum"
       ],
       "sourceKind": "equation",
-      "annotationLine": 894
+      "annotationLine": 1071
     },
     {
       "label": "topological-index",
@@ -3801,7 +3584,7 @@
         "GinibreProducts.Ribbon.TraceReducedCore"
       ],
       "sourceKind": "equation",
-      "annotationLine": 971
+      "annotationLine": 1148
     },
     {
       "label": "navigation-reduced-size-bounds",
@@ -3814,10 +3597,10 @@
       ],
       "role": "component",
       "note": "Minimum degree three and handshaking give the size bounds and degree-excess identity. The lower edge bound uses nonempty vertices. The trivalence criterion is a separate linked theorem.",
-      "targetId": "paper-display-100",
+      "targetId": "paper-display-099",
       "targetTexSha256": "13c61d0a0c95810e2719f489a3ef34091e99ce4440bafc73993b9a99ba1fac82",
       "id": "navigation-reduced-size-bounds",
-      "equationId": "paper-display-100",
+      "equationId": "paper-display-099",
       "number": null,
       "leanAnchorIds": [
         "GinibreProducts.Ribbon.ReducedDegreeData.vertex_le_two_defect",
@@ -3827,7 +3610,7 @@
         "GinibreProducts.Ribbon.ReducedDegreeData.edge_eq_three_defect_iff"
       ],
       "sourceKind": "display",
-      "annotationLine": 988
+      "annotationLine": 1165
     },
     {
       "label": "normalized-surface-cumulant-expansion",
@@ -3851,7 +3634,7 @@
         "GinibreProducts.Ribbon.FlagMap.degreeTwoCycleFace_card"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1049
+      "annotationLine": 1226
     },
     {
       "label": "grouped-defect-decomposition",
@@ -3869,7 +3652,7 @@
         "GinibreProducts.Limits.ActualClassCountSum.connectedGraphDefectCount_eq_sum_presented"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1032
+      "annotationLine": 1209
     },
     {
       "label": "fuss-catalan-tree-equation",
@@ -3891,7 +3674,7 @@
         "GinibreProducts.fussCatalanSeriesOver_equation"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1128
+      "annotationLine": 1289
     },
     {
       "label": "Fuss-Catalan-coefficients",
@@ -3911,7 +3694,7 @@
         "GinibreProducts.coeff_fussCatalanSeriesOver"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1137
+      "annotationLine": 1298
     },
     {
       "label": "corner-tree-table",
@@ -3935,7 +3718,7 @@
         "GinibreProducts.Ribbon.CornerFactors.sideFactor_upper"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1184
+      "annotationLine": 1345
     },
     {
       "label": "tree-generating-function-over-a-piece",
@@ -3953,7 +3736,7 @@
         "GinibreProducts.Ribbon.CornerFactors.pieceFactor_eq_sidePieceFactors"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1216
+      "annotationLine": 1377
     },
     {
       "label": "block-preimage-series",
@@ -3973,7 +3756,7 @@
         "GinibreProducts.Decorations.literalBlockKernel_eq_chainBlockMatrix"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1262
+      "annotationLine": 1423
     },
     {
       "label": "lower-turning-generating-matrix",
@@ -3991,7 +3774,7 @@
         "GinibreProducts.Decorations.literalLowerTurn_eq_chainTurningMatrix"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1289
+      "annotationLine": 1450
     },
     {
       "label": "navigation-block-sequence-weight",
@@ -3999,17 +3782,17 @@
         "GinibreProducts.Decorations.LiteralMiddleChainSeries.sum_middleChoices_pieceFactor"
       ],
       "role": "component",
-      "note": "The theorem sums the independent intermediate colors and gives B(DB)^n at reversed endpoints, with n=L-1. It supplies the summed matrix-product step; it is a component of the displayed fixed-color product.",
-      "targetId": "paper-display-195",
-      "targetTexSha256": "8c9e67179fea0a1520f007a2e2f57cd15174ab28c7fd89f36b9e286b17760462",
+      "note": "The theorem sums independent intermediate colors and gives B(DB)^n at reversed endpoints, with n=L-1. Each displayed factor (F_K(u)F_K(v))^(i_j+1) is the corresponding diagonal entry of D_K. It supplies the summed matrix-product step, as a component of the displayed fixed-color product.",
+      "targetId": "paper-display-186",
+      "targetTexSha256": "0f45661dfab0a270bef11a48af325a0e079848237cfdb81e31238d84b06d226b",
       "id": "navigation-block-sequence-weight",
-      "equationId": "paper-display-195",
+      "equationId": "paper-display-186",
       "number": null,
       "leanAnchorIds": [
         "GinibreProducts.Decorations.LiteralMiddleChainSeries.sum_middleChoices_pieceFactor"
       ],
       "sourceKind": "display",
-      "annotationLine": 1331
+      "annotationLine": 1492
     },
     {
       "label": "chain-matrix-geometric-series",
@@ -4031,7 +3814,7 @@
         "GinibreProducts.Decorations.LiteralMiddleChainSeries.bivariateCoeff_prefix_fussChain"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1311
+      "annotationLine": 1472
     },
     {
       "label": "end-chain-factors",
@@ -4051,7 +3834,7 @@
         "GinibreProducts.Decorations.endChainCorners"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1388
+      "annotationLine": 1544
     },
     {
       "label": "decorated-edge-preimage-series",
@@ -4073,7 +3856,7 @@
         "GinibreProducts.Decorations.LiteralOpenChainCoding.endpointWordsDataEquiv"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1406
+      "annotationLine": 1562
     },
     {
       "label": "unmarked-reconstruction-product",
@@ -4093,7 +3876,7 @@
         "GinibreProducts.Limits.literalUnsplitGraphCount"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1453
+      "annotationLine": 1615
     },
     {
       "label": "side-count-lattice",
@@ -4113,7 +3896,7 @@
         "GinibreProducts.Estimates.sideCountFiberEquiv"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1476
+      "annotationLine": 1638
     },
     {
       "label": "exact-marked-coefficients",
@@ -4133,7 +3916,7 @@
         "GinibreProducts.Ribbon.PositiveTracePacket.natCard_packetAt_eq_literalUnsplitGraphCount"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1494
+      "annotationLine": 1656
     },
     {
       "label": "edge-scale-relation",
@@ -4144,12 +3927,12 @@
       "note": "Direct two-sided inequality with a_N=edgeScale N K, assuming positive N,K. The source proves the exact sqrt(2) and 4 constants.",
       "id": "edge-scale-relation",
       "equationId": "edge-scale-relation",
-      "number": "4.1",
+      "number": "5.5",
       "leanAnchorIds": [
         "GinibreProducts.factorRatio_edgeScale_bounds"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1535
+      "annotationLine": 2276
     },
     {
       "label": "chain-matrix-entry",
@@ -4162,14 +3945,14 @@
       "note": "Actual coefficientwise formal chain entry. Paper one-based a,b correspond to Lean a.val+1,b.val+1. The quotient is represented by bivariateDividedDifference of X*F^r; this does not assert numerical analytic continuity at u=v.",
       "id": "chain-matrix-entry",
       "equationId": "chain-matrix-entry",
-      "number": "4.5",
+      "number": "4.4",
       "leanAnchorIds": [
         "GinibreProducts.bivariateFussChain_entry",
         "GinibreProducts.bivariateDividedDifference_identity",
         "GinibreProducts.matrixFormalBlockChain_eq_mul_inverse"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1623
+      "annotationLine": 1776
     },
     {
       "label": "matrix-determinant",
@@ -4183,7 +3966,7 @@
       "note": "The quotient formula is proved in cross-multiplied form under tree equations and nonzero uv,fg. The continuant theorem gives the denominator determinant, the bivariate-operator theorem specializes the actual independent formal variables over Q, and the diagonal theorem separately gives F^K*((K+1)-K*F). None of these is an analytic continuity theorem; do not cancel f-g after setting f=g.",
       "id": "matrix-determinant",
       "equationId": "matrix-determinant",
-      "number": "4.6",
+      "number": "4.5",
       "leanAnchorIds": [
         "GinibreProducts.chainResolvent_det_difference",
         "GinibreProducts.chainResolvent_det",
@@ -4191,7 +3974,7 @@
         "GinibreProducts.cycleDiagonal_chainDet"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1633
+      "annotationLine": 1786
     },
     {
       "label": "tridiagonal-H",
@@ -4202,10 +3985,10 @@
         "GinibreProducts.chainTridiagonal_det"
       ],
       "role": "definition",
-      "note": "Exact displayed tridiagonal matrix, including K=1 and the modified last diagonal. The multiplication identity and determinant calculation connect this definition to the block matrix and chain continuant. This H is distinct from reconstruction-series notation H_delta.",
+      "note": "The displayed tridiagonal entries, including K=1 and the modified last diagonal, are chainTridiagonal. The multiplication and determinant theorems connect this definition to the scaled inverse of the reversed chain matrix. No separate manuscript symbol for that tridiagonal matrix is needed; reconstruction-series H_delta is unrelated.",
       "id": "tridiagonal-H",
       "equationId": "tridiagonal-H",
-      "number": "4.7",
+      "number": "4.6",
       "leanAnchorIds": [
         "GinibreProducts.chainTridiagonal",
         "GinibreProducts.chainDiagonal",
@@ -4213,7 +3996,7 @@
         "GinibreProducts.chainTridiagonal_det"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1667
+      "annotationLine": 1820
     },
     {
       "label": "critical-coefficient",
@@ -4222,16 +4005,16 @@
         "GinibreProducts.Limits.normalizedPsiCoefficient_eq"
       ],
       "role": "identity",
-      "note": "Exact coefficient statement for all natural x,y, with the y=0 axis zero. Since x is already natural there is no additional x>=0 indicator in Lean. The normalized theorem multiplies by rho^(x+y).",
+      "note": "The displayed unnamed formal divided difference is bivariateFussPsi K. Its leading v factor is essential: for natural x,y, its coefficient is b_(K,x+y) when y>=1 and is zero on y=0. The normalized theorem multiplies by rho^(x+y); no analytic quotient at u=v is claimed.",
       "id": "critical-coefficient",
       "equationId": "critical-coefficient",
-      "number": "4.11",
+      "number": "4.13",
       "leanAnchorIds": [
         "GinibreProducts.bivariateFussPsi_coeff",
         "GinibreProducts.Limits.normalizedPsiCoefficient_eq"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1761
+      "annotationLine": 1966
     },
     {
       "label": "positive-kernel-decomposition",
@@ -4244,14 +4027,14 @@
       "note": "Exact split of the actual formal chain plus nonnegativity of each separate piece. This is the bare kernel; prefixed literal-edge splitting is a distinct later identity.",
       "id": "positive-kernel-decomposition",
       "equationId": "positive-kernel-decomposition",
-      "number": "4.8",
+      "number": "4.7",
       "leanAnchorIds": [
         "GinibreProducts.bivariateFussChain_split",
         "GinibreProducts.bivariateFussRegular_nonnegative",
         "GinibreProducts.bivariateFussSingular_nonnegative"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1695
+      "annotationLine": 1856
     },
     {
       "label": "singular-endpoint-mass",
@@ -4260,16 +4043,16 @@
         "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier"
       ],
       "role": "identity",
-      "note": "The first declaration proves the polynomial substitution P(rho,rho)=ell_a*ell_b with zero-to-one-based index conversion; the second proves that the same value is the actual jointly summable weighted coefficient mass at the genuine critical rho,tau.",
+      "note": "The polynomial substitution theorem evaluates the explicit finite multiplier uv*f*g*Theta_(a-1)*Theta_(b-1) at rho,rho as rho_K^2*a*b*tau_K^(a+b), converting the paper one-based indices to Lean zero-based indices. The weighted-mass theorem proves that this value is the actual jointly summable coefficient mass. It is not a finite critical mass for the full singular chain.",
       "id": "singular-endpoint-mass",
       "equationId": "singular-endpoint-mass",
-      "number": "4.9",
+      "number": "4.8",
       "leanAnchorIds": [
         "GinibreProducts.chainMultiplier_critical",
         "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1708
+      "annotationLine": 1869
     },
     {
       "label": "regular-entry-mass",
@@ -4282,14 +4065,14 @@
       "note": "Actual regular critical mass. For zero-based a,b the exponent is a.val+b.val+1, which equals the paper's one-based a+b-1. The pair-indexed critical sum is proved, not assumed.",
       "id": "regular-entry-mass",
       "equationId": "regular-entry-mass",
-      "number": "4.10",
+      "number": "4.9",
       "leanAnchorIds": [
         "GinibreProducts.chainRegular_critical",
         "GinibreProducts.regularMassMatrix",
         "GinibreProducts.bivariateWeightedMass_bivariateFussRegular"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1709
+      "annotationLine": 1870
     },
     {
       "label": "uniform-F-power",
@@ -4307,7 +4090,7 @@
         "GinibreProducts.uniform_fuss_power_estimates"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2535
+      "annotationLine": 2783
     },
     {
       "label": "uniform-F-tail",
@@ -4325,7 +4108,7 @@
         "GinibreProducts.uniform_fuss_power_estimates"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2536
+      "annotationLine": 2784
     },
     {
       "label": "B-coefficient",
@@ -4343,7 +4126,7 @@
         "GinibreProducts.fussCatalanBCoefficient_succ"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2549
+      "annotationLine": 2797
     },
     {
       "label": "B-upper-bound",
@@ -4353,7 +4136,7 @@
         "GinibreProducts.Decorations.bCoefficientPrefactor_le_inverse_colorCount"
       ],
       "role": "component",
-      "note": "The shifted Fuss theorem uses source index m for the paper coefficient m+1 and gives the paper's own successor weight. Alternatively, the direct normalized-B majorant and b_K<=1/(K+1) give the same all-index form. Keep the coefficient index shift explicit.",
+      "note": "The shifted Fuss theorem uses source index m for the paper coefficient m+1 and gives the successor weight. Alternatively, the direct normalized-B majorant and sqrt(K)/(sqrt(2*pi)*(K+1)^(3/2)) <= 1/(K+1) give the same all-index form. Keep the coefficient shift explicit.",
       "id": "B-upper-bound",
       "equationId": "B-upper-bound",
       "number": "A.4",
@@ -4363,7 +4146,7 @@
         "GinibreProducts.Decorations.bCoefficientPrefactor_le_inverse_colorCount"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2550
+      "annotationLine": 2798
     },
     {
       "label": "B-asymptotic",
@@ -4372,7 +4155,7 @@
         "GinibreProducts.bCoefficientLeading_eq_prefactor"
       ],
       "role": "component",
-      "note": "Relative error is explicitly at most 2/m for all positive K,m; the second theorem identifies bCoefficientLeading with exactly b_K*m^(-3/2). This establishes the paper's K-uniform O(1/m) normalization.",
+      "note": "Relative error is explicitly at most 2/m for positive K,m. The prefactor-identity theorem identifies bCoefficientLeading with sqrt(K)/(sqrt(2*pi)*(K+1)^(3/2))*m^(-3/2), exactly the expanded constant in the manuscript, establishing its K-uniform O(1/m) normalization.",
       "id": "B-asymptotic",
       "equationId": "B-asymptotic",
       "number": "A.5",
@@ -4381,7 +4164,7 @@
         "GinibreProducts.bCoefficientLeading_eq_prefactor"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2551
+      "annotationLine": 2799
     },
     {
       "label": "singular-entry-bound",
@@ -4391,17 +4174,17 @@
         "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier"
       ],
       "role": "component",
-      "note": "The original public API gives the bare estimate by applying the generic convolution bound to A=bivariateFussMultiplier with amplitude chainCoefficientEnvelopeConstant*ell_a*ell_b. There is no original bare wrapper under the paper equation name. LiteralSingularEdge's theorem includes mandatory actual end/corner prefixes and is not a direct empty-prefix specialization; the isolated audit wrapper must not be linked as public API.",
+      "note": "The original public API proves the bare estimate by applying the generic convolution bound to bivariateFussMultiplier with amplitude chainCoefficientEnvelopeConstant*rho_K^2*a*b*tau_K^(a+b), in paper one-based indices. There is no exported wrapper with the exact bare manuscript statement. LiteralSingularEdge includes mandatory actual end/corner prefixes and is not an empty-prefix specialization; no isolated audit wrapper is linked.",
       "id": "singular-entry-bound",
       "equationId": "singular-entry-bound",
-      "number": "4.2",
+      "number": "4.10",
       "leanAnchorIds": [
         "GinibreProducts.Decorations.bivariateWeightedTerm_mul_fussPsi_bound",
         "GinibreProducts.bivariateFussMultiplier_coefficient_bound_all",
         "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1585
+      "annotationLine": 1927
     },
     {
       "label": "regular-entry-bound",
@@ -4410,16 +4193,16 @@
         "GinibreProducts.Decorations.LiteralBlockEdgeData.regularSeries_weightedCoefficient_bound"
       ],
       "role": "component",
-      "note": "The first theorem directly proves the bare all-index bound with the exact regularMassMatrix=d_ab, rather than only the coarser inverse-color bound. The second supplies the stated extension with actual finite end and retained-corner prefixes.",
+      "note": "The first theorem directly proves the bare all-index bound with exact regularMassMatrix = rho_K^2*min(a,b)*tau_K^(a+b-1) in paper one-based indices. The second supplies an extension with actual finite ends and one retained corner on each side. It is a component, not an exact end-only G_delta theorem.",
       "id": "regular-entry-bound",
       "equationId": "regular-entry-bound",
-      "number": "4.3",
+      "number": "4.11",
       "leanAnchorIds": [
         "GinibreProducts.bivariateFussRegular_coefficient_bound_all",
         "GinibreProducts.Decorations.LiteralBlockEdgeData.regularSeries_weightedCoefficient_bound"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1586
+      "annotationLine": 1928
     },
     {
       "label": "singular-entry-asymptotic",
@@ -4431,10 +4214,10 @@
         "GinibreProducts.Limits.raw_singularWeight_error"
       ],
       "role": "component",
-      "note": "Specialize the generic q/W/C error theorem to weighted coefficients of P, W=ell_a*ell_b, C=chainCoefficientEnvelopeConstant. Taking L=2(M+1)^2 and x,y>=L+M gives a common error tending to zero, independently of K,a,b. raw_singularWeight_error converts (x+y+1)^(-3/2) to the paper's raw positive power. Original source has these components, not a packaged bare limit theorem; do not link the isolated audit wrapper.",
+      "note": "Specialize the generic q/W/C error theorem to weighted coefficients of the explicit finite multiplier uv*f*g*Theta_(a-1)*Theta_(b-1), with W=rho_K^2*a*b*tau_K^(a+b) and C=chainCoefficientEnvelopeConstant. Taking L=2(M+1)^2 and x,y>=L+M gives a common error tending to zero independently of K,a,b. raw_singularWeight_error converts the shifted weight to the positive raw power. These are composed components, not a packaged bare limit theorem.",
       "id": "singular-entry-asymptotic",
       "equationId": "singular-entry-asymptotic",
-      "number": "4.4",
+      "number": "4.12",
       "leanAnchorIds": [
         "GinibreProducts.Limits.psiCoefficientConvolution_error",
         "GinibreProducts.bivariateFussMultiplier_coefficient_bound_all",
@@ -4443,7 +4226,7 @@
         "GinibreProducts.Limits.raw_singularWeight_error"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1596
+      "annotationLine": 1938
     },
     {
       "label": "split-marked-coefficients",
@@ -4456,14 +4239,14 @@
       "note": "These prove the finite expansion over J and its marked side-count/critical-normalization identities for the literal coefficient arrays. The original source represents H^J coefficientwise. Identification with all Wick matchings of the paper's graph class is a separate reconstruction bridge; these local array identities alone do not establish it.",
       "id": "split-marked-coefficients",
       "equationId": "split-marked-coefficients",
-      "number": "4.12",
+      "number": "4.15",
       "leanAnchorIds": [
         "GinibreProducts.Decorations.sum_literalFixedRegularCoefficient_eq_fullSeries",
         "GinibreProducts.Limits.literalFullGraphSector_eq_fullSeries",
         "GinibreProducts.Limits.literalFullGraphSector_eq_lambda_normalized_count"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1802
+      "annotationLine": 2042
     },
     {
       "label": "decoration-coefficient-bound",
@@ -4483,7 +4266,7 @@
         "GinibreProducts.Decorations.graphLiteralEdgeKernel_eq_mixedGraphEdgeWeight"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1845
+      "annotationLine": 2086
     },
     {
       "label": "critical-level-sum",
@@ -4505,7 +4288,7 @@
         "GinibreProducts.Decorations.retainedGraphMass_trivalent"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1834
+      "annotationLine": 2075
     },
     {
       "label": "side-convolution-estimate",
@@ -4525,7 +4308,7 @@
         "GinibreProducts.faceGrowthTarget"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2594
+      "annotationLine": 2842
     },
     {
       "label": "decoration-color-exponent",
@@ -4545,7 +4328,7 @@
         "GinibreProducts.Decorations.summed_graphSignEnvelope_le_pow"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1923
+      "annotationLine": 2164
     },
     {
       "label": "graph-integral",
@@ -4567,7 +4350,7 @@
         "GinibreProducts.Estimates.free_dimension_add_faces"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1951
+      "annotationLine": 2192
     },
     {
       "label": "nonleading-graph-bound",
@@ -4580,14 +4363,14 @@
       "note": "These inequalities give the stated fixed-graph estimate and the scaling conversion a=edgeScale N K. The factor 4^h and all fixed-graph/J constants are absorbed into C_{S,U}. The common-J theorem chooses one constant before N,K,n,J. This is not an exact scaling identity.",
       "id": "nonleading-graph-bound",
       "equationId": "nonleading-graph-bound",
-      "number": "5.5",
+      "number": "5.6",
       "leanAnchorIds": [
         "GinibreProducts.Limits.literalMarkedGraphSector_normalized_le",
         "GinibreProducts.Estimates.defect_scaling_le",
         "GinibreProducts.Limits.exists_uniform_literal_regular_sector_bound"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2036
+      "annotationLine": 2288
     },
     {
       "label": "trivalent-cancellation",
@@ -4596,16 +4379,16 @@
         "GinibreProducts.trivalent_dimensional_cancellation_rpow"
       ],
       "role": "identity",
-      "note": "trivalent_cancellation_rpow exactly matches the displayed b_K^(3h)*((K+1)^2/2)^(2h)*α_K^(3h/2)=(8π^(3/2))^(−h), with paper b_K=bCoefficientPrefactor K, α_K=alpha K and natural h. The dimensional variant additionally incorporates N^(−h)*a_N^(3h/2); keep these two identity scopes distinct.",
+      "note": "trivalent_cancellation_rpow gives the scalar cancellation after expanding bCoefficientPrefactor K = sqrt(K)/(sqrt(2*pi)*(K+1)^(3/2)) and combining its 3h power with (alpha K)^(3h/2). This is exactly the displayed (K*alpha_K/(2*pi*(K+1)^3))^(3h/2)*((K+1)^2/2)^(2h)=(8*pi^(3/2))^(-h), for positive K and natural h. The dimensional variant separately incorporates N^(-h) and a_N=alpha_K*N^(2/3).",
       "id": "trivalent-cancellation",
       "equationId": "trivalent-cancellation",
-      "number": "5.6",
+      "number": "5.7",
       "leanAnchorIds": [
         "GinibreProducts.trivalent_cancellation_rpow",
         "GinibreProducts.trivalent_dimensional_cancellation_rpow"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2064
+      "annotationLine": 2316
     },
     {
       "label": "fixed-genus-limit-equation",
@@ -4620,7 +4403,7 @@
       "note": "COMPOSED result: no single named theorem in the checked source states this entire displayed aggregate integral-sum asymptotic. Use the trivalent and strict-deficit per-graph limits, finite-sum uniformity, and exact original-count/class-sum identification. literalTrivalentGraphProfile is only one graph; fixedLiteralDefectSector_matched_bounds proves matched comparison/bounds and must not be described as this explicit profile-sum limit.",
       "id": "fixed-genus-limit-equation",
       "equationId": "fixed-genus-limit-equation",
-      "number": "5.7",
+      "number": "5.8",
       "leanAnchorIds": [
         "GinibreProducts.Limits.literalFullGraphSector_trivalent_limit",
         "GinibreProducts.Limits.literalFullGraphSector_strict_deficit_limit",
@@ -4629,7 +4412,7 @@
         "GinibreProducts.ActualPositiveCounts.positiveDefectCounts"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2083
+      "annotationLine": 2335
     },
     {
       "label": "one-diagram-bound",
@@ -4640,12 +4423,12 @@
       "note": "Formal inequality matching the displayed bound after k=card P.Pair−J.card, p=Σf n f and h=card P.Pair−card P.RotationOrbit. The coefficient's λ_K^(−p) normalization is already inside literalMarkedGraphSector. An explicit face-count constant replaces C_s; this is a bound, not an identity.",
       "id": "one-diagram-bound",
       "equationId": "one-diagram-bound",
-      "number": "5.8",
+      "number": "5.9",
       "leanAnchorIds": [
         "GinibreProducts.Limits.literalMarkedGraphSector_le_oneGraph"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2101
+      "annotationLine": 2353
     },
     {
       "label": "real-map-count",
@@ -4656,12 +4439,12 @@
       "note": "Inequality for actual connected reduced signed flag-map classes: Nat.card(Classes E s V)≤(64*4^s)^E*E^(h+s), assuming s>0,E>0,V+h=E. Thus 64*4^s is one valid paper C_s. The source counts marked oriented faces through flags and allows multiple vertex presentations mapping to one actual class.",
       "id": "real-map-count",
       "equationId": "real-map-count",
-      "number": "5.9",
+      "number": "5.10",
       "leanAnchorIds": [
         "GinibreProducts.Tails.card_actualMapClasses_le"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2141
+      "annotationLine": 2393
     },
     {
       "label": "moderate-defect-bound",
@@ -4674,14 +4457,14 @@
       "note": "The result is the inequality encoded by EventuallyModerateDominated, instantiated with the concrete unweighted count supplier. h is positive integer in that predicate, converted to h.toNat for moderateMajorant; n/a in U is enclosed by a fixed ε,M rectangle. The bound has one explicit C(s,M) before all N,n,h≤6p. Do not advertise the of_counts theorem by itself as unconditional.",
       "id": "moderate-defect-bound",
       "equationId": "moderate-defect-bound",
-      "number": "5.10",
+      "number": "5.11",
       "leanAnchorIds": [
         "GinibreProducts.Limits.ActualFixedDefect.eventuallyModerateDominated_of_counts",
         "GinibreProducts.ActualPositiveCounts.positiveDefectCounts",
         "GinibreProducts.Tails.moderateMajorant"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2177
+      "annotationLine": 2429
     },
     {
       "label": "large-defect-tail",
@@ -4694,14 +4477,14 @@
       "note": "The actual theorem states eventual uniform ε-smallness for all n in powerWindow of the finite image sum over h>6Σn, rather than literally Tendsto of the written supremum. Nonnegative terms and the support bound h≤Kp identify it with the full displayed high tail. No extra reconstruction-count hypothesis is needed for this high-tail theorem.",
       "id": "large-defect-tail",
       "equationId": "large-defect-tail",
-      "number": "5.11",
+      "number": "5.12",
       "leanAnchorIds": [
         "GinibreProducts.Ribbon.connectedGraphDefectImage_high_tail_uniformly_small",
         "GinibreProducts.Ribbon.connectedGraphDefectImage_le_edgeCount",
         "GinibreProducts.Ribbon.connectedGraphDefectCount_eq_zero_of_edgeCount_lt"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2187
+      "annotationLine": 2439
     },
     {
       "label": "all-graph-tail",
@@ -4715,7 +4498,7 @@
       "note": "COMPOSED quantifier-form tail result, instantiated with concrete positiveDefectCounts. UniformImageTails is ∀η>0 ∃H₀ ∀H≥H₀, eventually N, ∀n in the fixed rectangle, imageTail H<η. Since imageTail is h>H, the paper h≥H tail uses the cutoff H−1 for H≥1. Monotonicity/nonnegativity and an ε,M box containing U yield the displayed iterated limsup/sup conclusion; it is not an exact finite-sum identity.",
       "id": "all-graph-tail",
       "equationId": "all-graph-tail",
-      "number": "5.12",
+      "number": "5.13",
       "leanAnchorIds": [
         "GinibreProducts.Limits.ActualFixedDefect.uniformImageTails_of_counts",
         "GinibreProducts.ActualPositiveCounts.positiveDefectCounts",
@@ -4723,7 +4506,7 @@
         "GinibreProducts.DefectTruncation.imageTail_eq_ge_succ"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2197
+      "annotationLine": 2449
     },
     {
       "label": "matching-defect-identity",
@@ -4736,14 +4519,14 @@
       "note": "Exact identity for the actual color-compatible trace matching after transporting factors to Fin p: p=Σj n j and h=Kp−traceVertexCount. The first theorem writes the integer defect expression; the second assumes its equality to natural h and gives Σd=p+h. traceGraph_defect connects that integer to the original ribbon graph defect. There are K+1 distances between K interior matchings plus both boundaries.",
       "id": "matching-defect-identity",
       "equationId": "matching-defect-identity",
-      "number": "5.13",
+      "number": "5.14",
       "leanAnchorIds": [
         "GinibreProducts.Probability.LayerMatchings.actual_finite_sum_distance_eq_defect",
         "GinibreProducts.Probability.LayerMatchings.actual_finite_sum_distance_eq_add",
         "GinibreProducts.Ribbon.traceGraph_defect"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2238
+      "annotationLine": 2486
     },
     {
       "label": "one-face-cycle-series",
@@ -4765,7 +4548,7 @@
         "GinibreProducts.oneFaceCycleFromTrace_eq_neg_logOf_det_one_sub"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2323
+      "annotationLine": 2571
     },
     {
       "label": "two-face-cycle-series",
@@ -4789,7 +4572,7 @@
         "GinibreProducts.twoFaceCycleFromTrace_eq_neg_logOf_det_one_sub"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2324
+      "annotationLine": 2572
     },
     {
       "label": "one-face-tree-exact",
@@ -4809,7 +4592,7 @@
         "GinibreProducts.fussCatalanCoefficient_closed"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2340
+      "annotationLine": 2588
     },
     {
       "label": "one-face-cycle-exact",
@@ -4831,7 +4614,7 @@
         "GinibreProducts.oneFaceCycleCoefficient_eq_diagonalLog"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2341
+      "annotationLine": 2589
     },
     {
       "label": "one-face-tree-limit",
@@ -4853,7 +4636,7 @@
         "GinibreProducts.tree_prefactor_eq_critical_scale"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2353
+      "annotationLine": 2601
     },
     {
       "label": "one-face-cycle-limit",
@@ -4875,7 +4658,7 @@
         "GinibreProducts.ActualCycleComparison.defectTerm_zero_uniformlyCloseOn_profile"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2354
+      "annotationLine": 2602
     },
     {
       "label": "two-faces-exact",
@@ -4897,7 +4680,7 @@
         "GinibreProducts.twoFaceCycle_binomial_telescope"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2426
+      "annotationLine": 2674
     },
     {
       "label": "two-faces-asymptotic",
@@ -4919,7 +4702,7 @@
         "GinibreProducts.twoFaceCycleTerm_uniform_on_window"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2435
+      "annotationLine": 2683
     },
     {
       "label": "cumulant-comparison",
@@ -4943,7 +4726,99 @@
         "GinibreProducts.ActualPositiveCounts.positiveDefectCounts"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2510
+      "annotationLine": 2758
+    },
+    {
+      "label": "decorated-edge-leading-bound",
+      "qualifiedNames": [
+        "GinibreProducts.Decorations.bivariateWeightedTerm_mul_fussPsi_bound",
+        "GinibreProducts.uniform_fuss_power_estimates",
+        "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier",
+        "GinibreProducts.Decorations.bCoefficientPrefactor_le_inverse_colorCount"
+      ],
+      "role": "component",
+      "note": "COMPOSED end-only singular coefficient bound. The finite end factors are normalized by their positive critical product, and the explicit endpoint mass rho_K^2*(K-i_x)*(K-i_y)*tau_K^(2K-i_x-i_y) equals the displayed (K-i_x)*(K-i_y)*tau_K^(-i_x-i_y)/(K+1)^2. Generic Fuss-prefix/convolution bounds and the scalar prefactor bound supply the estimate. G_delta excludes retained-vertex corners; no specialized literal-edge wrapper is claimed.",
+      "id": "decorated-edge-leading-bound",
+      "equationId": "decorated-edge-leading-bound",
+      "number": "4.1",
+      "leanAnchorIds": [
+        "GinibreProducts.Decorations.bivariateWeightedTerm_mul_fussPsi_bound",
+        "GinibreProducts.uniform_fuss_power_estimates",
+        "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier",
+        "GinibreProducts.Decorations.bCoefficientPrefactor_le_inverse_colorCount"
+      ],
+      "sourceKind": "equation",
+      "annotationLine": 1710
+    },
+    {
+      "label": "decorated-edge-leading-asymptotic",
+      "qualifiedNames": [
+        "GinibreProducts.Limits.psiCoefficientConvolution_error",
+        "GinibreProducts.Decorations.bivariateWeightedTerm_mul_range",
+        "GinibreProducts.uniform_fuss_power_estimates",
+        "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier",
+        "GinibreProducts.Limits.raw_singularWeight_error"
+      ],
+      "role": "component",
+      "note": "COMPOSED uniform asymptotic for the singular part only, with two end-only prefixes and reversed indices a=K-i_x,b=K-i_y. Finite-prefix coefficient/tail bounds and the generic normalized convolution error give a common relative modulus; the raw-weight conversion removes the +1 shift. Only the finite endpoint multiplier and end factors have critical masses. This does not assert a singular-only uniform relative asymptotic or finite critical value for full G_delta.",
+      "id": "decorated-edge-leading-asymptotic",
+      "equationId": "decorated-edge-leading-asymptotic",
+      "number": "4.2",
+      "leanAnchorIds": [
+        "GinibreProducts.Limits.psiCoefficientConvolution_error",
+        "GinibreProducts.Decorations.bivariateWeightedTerm_mul_range",
+        "GinibreProducts.uniform_fuss_power_estimates",
+        "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier",
+        "GinibreProducts.Limits.raw_singularWeight_error"
+      ],
+      "sourceKind": "equation",
+      "annotationLine": 1723
+    },
+    {
+      "label": "decorated-edge-remainder-bound",
+      "qualifiedNames": [
+        "GinibreProducts.bivariateFussRegular_coefficient_bound_all",
+        "GinibreProducts.uniform_fuss_power_estimates",
+        "GinibreProducts.Decorations.bivariateWeightedTerm_mul_range"
+      ],
+      "role": "component",
+      "note": "COMPOSED product coefficient bound with the exact finite critical mass of the remainder. For block data, convolve the bare regular kernel with the two end-only finite Fuss prefixes. For a direct chain, use its finite monomial-times-Fuss series, bounded shifts and O(K) exponents. Specialized regularSeries bounds include retained corners and are not presented as literal equalities for G_delta.",
+      "id": "decorated-edge-remainder-bound",
+      "equationId": "decorated-edge-remainder-bound",
+      "number": "4.3",
+      "leanAnchorIds": [
+        "GinibreProducts.bivariateFussRegular_coefficient_bound_all",
+        "GinibreProducts.uniform_fuss_power_estimates",
+        "GinibreProducts.Decorations.bivariateWeightedTerm_mul_range"
+      ],
+      "sourceKind": "equation",
+      "annotationLine": 1735
+    },
+    {
+      "label": "decorated-edge-positive-split",
+      "qualifiedNames": [
+        "GinibreProducts.Decorations.LiteralOpenChainCounting.cast_natCard_middleForestFamily",
+        "GinibreProducts.Ribbon.CornerFactors.decreasingEnd_factor",
+        "GinibreProducts.Ribbon.CornerFactors.increasingEnd_factor",
+        "GinibreProducts.bivariateFussChain_split",
+        "GinibreProducts.bivariateFussRegular_nonnegative",
+        "GinibreProducts.bivariateFussSingular_nonnegative"
+      ],
+      "role": "component",
+      "note": "COMPOSED reconstruction identity: specialize arbitrary admissible finite before/after corner lists to the two end chains, then multiply the positive bare-chain split by those factors. Exterior lower colors use reversed one-based chain indices K-i_x,K-i_y. The manuscript G_delta omits retained-vertex corners, so specialized literal-edge series carrying extra retained corners are not direct matches.",
+      "id": "decorated-edge-positive-split",
+      "equationId": "decorated-edge-positive-split",
+      "number": "4.14",
+      "leanAnchorIds": [
+        "GinibreProducts.Decorations.LiteralOpenChainCounting.cast_natCard_middleForestFamily",
+        "GinibreProducts.Ribbon.CornerFactors.decreasingEnd_factor",
+        "GinibreProducts.Ribbon.CornerFactors.increasingEnd_factor",
+        "GinibreProducts.bivariateFussChain_split",
+        "GinibreProducts.bivariateFussRegular_nonnegative",
+        "GinibreProducts.bivariateFussSingular_nonnegative"
+      ],
+      "sourceKind": "equation",
+      "annotationLine": 2011
     }
   ]
 }

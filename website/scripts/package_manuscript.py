@@ -28,8 +28,8 @@ def package(source):
                 members["figures/source/" + path.name] = path.read_bytes()
     members["README.txt"] = (
         "Compile product RMT.tex with a current LaTeX installation including TikZ.\n"
-        "The seven external vector PDF figures are in figures/.\n"
-        "All eight figures also have embedded TikZ versions in the TeX; the source\n"
+        "The nine external vector PDF figures are in figures/.\n"
+        "All nine figures also have embedded TikZ versions in the TeX; the source\n"
         "therefore compiles on its own when the external figures are unavailable.\n"
         "The website uses matching SVG artwork. Source code is in figures/source/.\n"
         "The original main theorem, model and trace normalization are unchanged.\n"

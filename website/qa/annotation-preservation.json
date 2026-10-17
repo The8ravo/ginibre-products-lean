@@ -1,13 +1,13 @@
 {
   "status": "passed",
-  "originalSha256": "0e507faa155b50cdf702b1f1bf218d47793d43b2449cf2d272b7a471c7b4d1f6",
-  "annotatedSha256": "ceeee102298fe0109f5d2fb9fd3180afd8591c2c62fbb5e04089fd9b80ba9922",
-  "recoveredOriginalSha256": "0e507faa155b50cdf702b1f1bf218d47793d43b2449cf2d272b7a471c7b4d1f6",
+  "originalSha256": "11fe5c7b2b15e141118deffca9fb2f9ee6ad5b88ddf6eb0c68b9e170b39aee1f",
+  "annotatedSha256": "497b71bda9df8b2c9a2a939a60d4a850f62908193aabdab8f4d59898657b29e7",
+  "recoveredOriginalSha256": "11fe5c7b2b15e141118deffca9fb2f9ee6ad5b88ddf6eb0c68b9e170b39aee1f",
   "originalRecoveredExactly": true,
   "byteExactRecovery": true,
   "mathematicalContentChanged": false,
   "statementCount": 36,
-  "annotationCount": 151,
+  "annotationCount": 156,
   "statements": [
     {
       "id": "main-theorem",
@@ -108,16 +108,8 @@
       ]
     },
     {
-      "id": "fuss-catalan-tree-definition",
-      "number": "3.1",
-      "references": [
-        "GinibreProducts.Series.TreeContour.GinibreContour",
-        "GinibreProducts.Series.TreeContour.contourSeries"
-      ]
-    },
-    {
       "id": "fuss-catalan-tree-series",
-      "number": "3.2",
+      "number": "3.1",
       "references": [
         "GinibreProducts.Series.TreeContour.contourSeries_equation",
         "GinibreProducts.Series.TreeContour.ginibreContour_card_phase_independent",
@@ -128,7 +120,7 @@
     },
     {
       "id": "corner-passage-definition",
-      "number": "3.3",
+      "number": "3.2",
       "references": [
         "GinibreProducts.Ribbon.CornerFactors.Admissible",
         "GinibreProducts.Ribbon.CornerFactors.Passage",
@@ -138,7 +130,7 @@
     },
     {
       "id": "corner-factor-lemma",
-      "number": "3.4",
+      "number": "3.3",
       "references": [
         "GinibreProducts.Ribbon.CornerFactors.sideFactor_monotone",
         "GinibreProducts.Ribbon.CornerFactors.sideFactor_lower",
@@ -148,7 +140,7 @@
     },
     {
       "id": "fixed-chain-piece-weight",
-      "number": "3.5",
+      "number": "3.4",
       "references": [
         "GinibreProducts.Ribbon.CornerFactors.pieceFactor_eq_counts",
         "GinibreProducts.Ribbon.CornerFactors.pieceFactor_eq_sidePieceFactors",
@@ -157,7 +149,7 @@
     },
     {
       "id": "chain-block-definition",
-      "number": "3.6",
+      "number": "3.5",
       "references": [
         "GinibreProducts.Decorations.literalBlockKernel",
         "GinibreProducts.Decorations.LiteralBlockUpper",
@@ -166,7 +158,7 @@
     },
     {
       "id": "chain-block-series",
-      "number": "3.7",
+      "number": "3.6",
       "references": [
         "GinibreProducts.Decorations.literalBlockKernel_eq_chainBlockMatrix",
         "GinibreProducts.Ribbon.CornerFactors.block_factor"
@@ -174,7 +166,7 @@
     },
     {
       "id": "chain-matrix-definition",
-      "number": "3.8",
+      "number": "3.7",
       "references": [
         "GinibreProducts.Decorations.literalLowerTurn_eq_chainTurningMatrix",
         "GinibreProducts.matrixFormalBlockChain",
@@ -183,7 +175,7 @@
     },
     {
       "id": "chain-matrix-geometric-identity",
-      "number": "3.9",
+      "number": "3.8",
       "references": [
         "GinibreProducts.matrixFormalBlockChain_eq_mul_inverse",
         "GinibreProducts.Decorations.LiteralMiddleChainSeries.sum_middleChoices_pieceFactor",
@@ -193,7 +185,7 @@
     },
     {
       "id": "edge-decoration-definition",
-      "number": "3.10",
+      "number": "3.9",
       "references": [
         "GinibreProducts.Decorations.MixedEdgeData",
         "GinibreProducts.Decorations.LiteralOpenChainCoding.endpointWordsDataEquiv",
@@ -202,7 +194,7 @@
     },
     {
       "id": "decorated-edge-series-lemma",
-      "number": "3.11",
+      "number": "3.10",
       "references": [
         "GinibreProducts.Ribbon.CornerFactors.decreasingEnd_factor",
         "GinibreProducts.Ribbon.CornerFactors.increasingEnd_factor",
@@ -212,7 +204,7 @@
     },
     {
       "id": "compatible-decoration-definition",
-      "number": "3.12",
+      "number": "3.11",
       "references": [
         "GinibreProducts.Decorations.MixedGraphDecoration",
         "GinibreProducts.Decorations.FaceCompatibleCornerOwnership",
@@ -221,7 +213,7 @@
     },
     {
       "id": "decorated-graph-series-lemma",
-      "number": "3.13",
+      "number": "3.12",
       "references": [
         "GinibreProducts.Decorations.graphLiteralFullEdgeSeries",
         "GinibreProducts.Ribbon.PositiveTracePacket.cast_natCard_codedEdgeForests",
@@ -230,7 +222,7 @@
     },
     {
       "id": "exact-reconstruction",
-      "number": "3.14",
+      "number": "3.13",
       "references": [
         "GinibreProducts.Limits.literalUnsplitGraphCount",
         "GinibreProducts.Ribbon.TracePositiveClassFibre.presentedMatchingEquiv",
@@ -242,14 +234,16 @@
       ]
     },
     {
-      "id": "chain-coefficient-bounds",
+      "id": "decorated-edge-coefficient-estimates",
       "number": "4.1",
       "references": [
-        "GinibreProducts.bivariateFussRegular_uniform_coefficient_bound",
-        "GinibreProducts.Limits.literal_singular_edge_coefficient_bound",
-        "GinibreProducts.Limits.literal_singular_edge_coefficient_error",
+        "GinibreProducts.uniform_fuss_power_estimates",
+        "GinibreProducts.bivariateFussChain_split",
         "GinibreProducts.bivariateFussRegular_coefficient_bound_all",
-        "GinibreProducts.Decorations.LiteralBlockEdgeData.regularSeries_weightedCoefficient_bound"
+        "GinibreProducts.Decorations.bivariateWeightedTerm_mul_fussPsi_bound",
+        "GinibreProducts.Limits.psiCoefficientConvolution_error",
+        "GinibreProducts.Decorations.bivariateWeightedTerm_mul_range",
+        "GinibreProducts.Decorations.LiteralOpenChainCounting.cast_natCard_middleForestFamily"
       ]
     },
     {
@@ -278,6 +272,17 @@
         "GinibreProducts.bivariateFussSingular_nonnegative",
         "GinibreProducts.bivariateWeightedMass_bivariateFussRegular",
         "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier"
+      ]
+    },
+    {
+      "id": "chain-coefficient-bounds",
+      "number": "4.4",
+      "references": [
+        "GinibreProducts.bivariateFussRegular_uniform_coefficient_bound",
+        "GinibreProducts.Limits.literal_singular_edge_coefficient_bound",
+        "GinibreProducts.Limits.literal_singular_edge_coefficient_error",
+        "GinibreProducts.bivariateFussRegular_coefficient_bound_all",
+        "GinibreProducts.Decorations.LiteralBlockEdgeData.regularSeries_weightedCoefficient_bound"
       ]
     },
     {
@@ -376,6 +381,5 @@
         "GinibreProducts.nat_mul_mixedFaceConvolution_le"
       ]
     }
-  ],
-  "baselineScope": "Approved illustrated manuscript revision; this receipt checks only annotation insertion"
+  ]
 }

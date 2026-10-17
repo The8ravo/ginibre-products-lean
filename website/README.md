@@ -6,8 +6,8 @@ the academic layout of the Axiom prime-gaps paper site, with an original
 Ginibre identity and the complete manuscript rather than a summary.
 
 The site includes the PDF, annotated manuscript source, cross-references,
-151 exact Lean references covering all 36 numbered statements, 488 clickable
-symbol occurrences, a searchable key with 123 notation entries, 69 equation
+reviewed exact Lean references covering every numbered statement, clickable
+symbol occurrences, a searchable notation key, reviewed equation
 correspondences, a searchable source explorer, actual module imports,
 and a verification record tied to the exact published Lean sources.
 The two main proofs are `GinibreProducts.mainTheorem` and
@@ -49,7 +49,7 @@ constructs, missing labels, and unresolved references. The math validator
 checks every formula with the bundled KaTeX library. See `scripts/README.md`
 for its schema and command options.
 
-The illustrated revision adds eight original diagrams, explicit definitions,
+The illustrated revision adds nine original diagrams with TeX-rendered mathematics, shorter definitions,
 and proved reconstruction identities, puts the chain estimate first, and moves
 two technical lemmas to Appendices A and B. Its main theorem is unchanged.
 The TeX annotations preserve the approved revised baseline byte for byte;

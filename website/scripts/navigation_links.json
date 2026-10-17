@@ -37,22 +37,6 @@
       ]
     },
     {
-      "id": "model-product-matrix",
-      "tex": "P_N",
-      "title": "Ordered product of the scaled factors",
-      "qualifiedNames": [
-        "GinibreProducts.productMatrix"
-      ],
-      "scopeLabels": [
-        "normalizations"
-      ],
-      "note": "Model/Definitions.lean:39–41. List.ofFn enumerates the factors in increasing layer order.",
-      "role": "definition",
-      "match": [
-        "P_N"
-      ]
-    },
-    {
       "id": "model-gram-matrix",
       "tex": "Q_N",
       "title": "Product Gram matrix",
@@ -62,7 +46,7 @@
       "scopeLabels": [
         "normalizations"
       ],
-      "note": "Model/Definitions.lean:43–44. This is P times P.transpose, exactly PPᵀ.",
+      "note": "Model/Definitions.lean:39–44. gramMatrix is productMatrix multiplied by its transpose. Unfolding the ordered product gives the displayed factors X_1 ... X_K X_K^T ... X_1^T, without an additional manuscript product-matrix symbol.",
       "role": "definition",
       "match": [
         "Q_N"
@@ -397,7 +381,7 @@
     {
       "id": "ribbon-reconstruction-fibre",
       "tex": "\\mathfrak F_{K,S,\\zeta}(n)",
-      "title": "Original matching count over a marked reduced class",
+      "title": "Graph function of a marked reduced graph",
       "qualifiedNames": [
         "GinibreProducts.Ribbon.TracePositiveClassFibre.Fibre",
         "GinibreProducts.Limits.literalUnsplitGraphCount",
@@ -408,7 +392,7 @@
         "marked-reduction-fibre-definition",
         "exact-marked-coefficients"
       ],
-      "note": "The literal original carrier is Fibre, whose Nat.card is the count; literalUnsplitGraphCount is the equivalent unweighted coefficient sum. Fibre is indexed by a positive-defect class and carries positivity hypotheses. The raw analytic representative is literalUnsplitGraphCount (LiteralFullSeries.lean:216–221), with actual P, cornerOwner, face sizes d and side incidence. Its identification with the original matching fiber uses the packet cardinality and class-fiber equivalence, rather than definitional equality. literalFullGraphSector is λ_K^(−p) times this count, not the raw count itself.",
+      "note": "The paper calls this counting function the graph function. The literal original carrier is Fibre, whose Nat.card is the count; literalUnsplitGraphCount is the equivalent unweighted coefficient sum. Fibre is indexed by a positive-defect class and carries positivity hypotheses. The raw analytic representative is literalUnsplitGraphCount (LiteralFullSeries.lean:216–221), with actual P, cornerOwner, face sizes d and side incidence. Its identification with the original matching fiber uses the packet cardinality and class-fiber equivalence, rather than definitional equality. literalFullGraphSector is λ_K^(−p) times this count, not the raw count itself.",
       "role": "definition",
       "match": [
         "\\mathfrak F_{K,S,\\zeta}(n)",
@@ -458,7 +442,7 @@
         "one-face",
         "two-faces"
       ],
-      "note": "Section 6 uses only the local exceptional abbreviations C_{K,-1} and C_{K,0}: respectively, the actual original one-face tree count and the one- or two-face cycle-core count. connectedGraphDefectCount is their common formal cardinality carrier at defects -1 and 0, with the number of faces specified by the local arguments. Positive defects are written in the manuscript as marked reduced fibre sums; this symbol has no global C_{K,h} aliases.",
+      "note": "Section 6 uses only the local exceptional abbreviations C_{K,-1} and C_{K,0}: respectively, the actual original one-face tree count and the one- or two-face cycle-core count. connectedGraphDefectCount is their common formal cardinality carrier at defects -1 and 0, with the number of faces specified by the local arguments. Positive defects are written in the manuscript as sums of marked reduced graph functions; this symbol has no global C_{K,h} aliases.",
       "role": "definition",
       "match": []
     },
@@ -1033,27 +1017,6 @@
       ]
     },
     {
-      "id": "series-psi-kernel",
-      "tex": "\\psi_K",
-      "title": "Positive singular divided-difference kernel",
-      "qualifiedNames": [
-        "GinibreProducts.bivariateFussPsi",
-        "GinibreProducts.bivariateFussPsi_coeff",
-        "GinibreProducts.bivariateFussPsi_factor"
-      ],
-      "scopeLabels": [
-        "chain-kernel-analysis",
-        "critical-coefficient",
-        "positive-kernel-split",
-        "chain-coefficient-bounds"
-      ],
-      "note": "Defined formally as v times the coefficientwise divided difference of z*F_K(z)^K. The factor identity recovers the quotient expression after multiplication by f*g, and the coefficient theorem includes the vanishing y=0 axis. No analytic quotient at u=v, or finite critical joint mass for psi, is asserted.",
-      "role": "definition",
-      "match": [
-        "\\psi_K"
-      ]
-    },
-    {
       "id": "series-bivariate-coefficient",
       "tex": "[u^xv^y]",
       "title": "Coefficient in the two independent formal variables",
@@ -1095,28 +1058,6 @@
       ]
     },
     {
-      "id": "series-singular-multiplier",
-      "tex": "P_{K,ab}",
-      "title": "Finite multiplier of the singular chain kernel",
-      "qualifiedNames": [
-        "GinibreProducts.bivariateFussMultiplier",
-        "GinibreProducts.bivariateFussMultiplier_expansion",
-        "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier"
-      ],
-      "scopeLabels": [
-        "positive-kernel-split",
-        "singular-endpoint-mass",
-        "chain-coefficient-bounds",
-        "singular-entry-bound",
-        "singular-entry-asymptotic"
-      ],
-      "note": "The bare finite multiplier uv*f*g*Theta_(m-1)*Theta_(r-1). The separated expansion and actual joint critical-mass theorem justify normalization by ell_a*ell_b. LiteralBlockEdgeData.multiplierSeries is a distinct prefixed product.",
-      "role": "definition",
-      "match": [
-        "P_{K,ab}"
-      ]
-    },
-    {
       "id": "series-singular-kernel",
       "tex": "\\widehat M^{\\mathrm{sing}}_{ab}",
       "title": "Bare singular chain-kernel part",
@@ -1135,118 +1076,6 @@
       "role": "component",
       "match": [
         "\\widehat M^{\\mathrm{sing}}_{ab}"
-      ]
-    },
-    {
-      "id": "series-endpoint-mass",
-      "tex": "\\ell_{K,a}",
-      "title": "Endpoint critical mass",
-      "qualifiedNames": [
-        "GinibreProducts.chainEndpointMass",
-        "GinibreProducts.endpointMass",
-        "GinibreProducts.endpointMass_bounds"
-      ],
-      "scopeLabels": [
-        "positive-kernel-split",
-        "singular-endpoint-mass",
-        "chain-coefficient-bounds",
-        "decoration-sum-bound",
-        "critical-level-sum"
-      ],
-      "note": "chainEndpointMass rho tau a is rho*a*tau^a in the paper's one-based natural index. endpointMass K a for a : Fin K instead uses a.val+1. At a terminal lower color i, the paper ell_{K,K-i} uses the reversed index K-i-1.",
-      "role": "definition",
-      "match": [
-        "\\ell_{K,a}",
-        "\\ell_{K,b}",
-        "\\ell_{K,c}"
-      ]
-    },
-    {
-      "id": "series-regular-mass",
-      "tex": "d_{K,ab}",
-      "title": "Exact regular-entry critical mass",
-      "qualifiedNames": [
-        "GinibreProducts.chainRegularCriticalValue",
-        "GinibreProducts.regularMassMatrix",
-        "GinibreProducts.bivariateWeightedMass_bivariateFussRegular"
-      ],
-      "scopeLabels": [
-        "positive-kernel-split",
-        "regular-entry-mass",
-        "regular-entry-bound",
-        "chain-coefficient-bounds",
-        "decoration-sum-bound"
-      ],
-      "note": "The generic polynomial is rho^2*(min a b+1)*tau^(a+b+1) in zero-based indices; regularMassMatrix specializes it to the actual rho,tau. The joint coefficient sum theorem proves that this polynomial equals the convergent critical mass, rather than merely naming it.",
-      "role": "definition",
-      "match": [
-        "d_{K,ab}"
-      ]
-    },
-    {
-      "id": "series-endpoint-product-mass",
-      "tex": "\\ell_{K,a}\\ell_{K,b}",
-      "title": "Critical mass of the finite singular multiplier",
-      "qualifiedNames": [
-        "GinibreProducts.multiplierMassMatrix",
-        "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier"
-      ],
-      "scopeLabels": [
-        "singular-endpoint-mass",
-        "singular-entry-bound",
-        "singular-entry-asymptotic",
-        "chain-coefficient-bounds"
-      ],
-      "note": "multiplierMassMatrix K a b is endpointMass K a * endpointMass K b, so paper endpoint indices are a.val+1,b.val+1. This is the finite multiplier's mass, not a finite mass for P*psi or the full chain at the critical diagonal.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "series-side-weight",
-      "tex": "w_m",
-      "title": "Summable coefficient weight",
-      "qualifiedNames": [
-        "GinibreProducts.sideWeight",
-        "GinibreProducts.summable_sideWeight",
-        "GinibreProducts.Estimates.graphEdgeWeight"
-      ],
-      "scopeLabels": [
-        "uniform-fuss-estimates",
-        "chain-coefficient-bounds",
-        "decoration-sum-bound",
-        "side-convolution-bound",
-        "moving-fiber-riemann",
-        "fixed-diagram-limit-subsection"
-      ],
-      "note": "sideWeight m=(m+1)^(-3/2); graphEdgeWeight repeats this same formula for graph side sums. The positive +1 shift covers zero side counts. It differs from the raw positive-index asymptotic m^(-3/2). Convolution.lean:25 and SideSumDefinition.lean:14 give the same real value (m+1)^(−3/2). graphEdgeWeight is the spelling used by the actual graph-side sum; sideWeight is used by coefficient and convolution estimates.",
-      "role": "definition",
-      "match": [
-        "w_m",
-        "w_x",
-        "w_y",
-        "w_{x+y}",
-        "w_{m_e^u+m_e^v}"
-      ]
-    },
-    {
-      "id": "series-b-leading-prefactor",
-      "tex": "b_K",
-      "title": "Exact singular coefficient prefactor",
-      "qualifiedNames": [
-        "GinibreProducts.bCoefficientPrefactor",
-        "GinibreProducts.bCoefficientLeading_eq_prefactor"
-      ],
-      "scopeLabels": [
-        "uniform-fuss-estimates",
-        "B-asymptotic",
-        "singular-entry-asymptotic",
-        "fixed-diagram-limit-subsection",
-        "trivalent-cancellation"
-      ],
-      "note": "The scalar is sqrt K/(sqrt(2*pi)*(K+1)^(3/2)). The second theorem identifies the Stirling leading expression used in the actual coefficient theorem with b_K*m^(-3/2), for positive K,m. It is distinct from the indexed coefficient b_{K,m}.",
-      "role": "definition",
-      "match": [
-        "b_K"
       ]
     },
     {
@@ -1321,7 +1150,7 @@
         "critical-level-sum",
         "fixed-diagram-limit"
       ],
-      "note": "literalSingularGraphMass is the product of the actual per-edge finite multiplier amplitudes. The end-chain-weight identity separates precisely the two endpoint masses and retained corner factors, matching the local factors in W_delta when the records are those of delta. The scalar b_K is intentionally excluded; global reconstruction of the records is a separate interface. For a fixed all-block δ, set D e=graphLiteralBlock P cornerOwner δ.1 δ.2.1 e (δ.2.2 e). literalSingularGraphMass D=∏e (D e).multiplierAmplitude, without b_K (LiteralSingularGraph.lean:24–25). The per-edge identity in LeadingGraphMass.lean:105–115 gives the two endpoint-weighted end chains and two owned retained corners. Terminal lower color i becomes zero-based matrix index K−i−1, so its one-based paper index is K−i (TerminalColorIndex.lean:23–36).",
+      "note": "literalSingularGraphMass is the product of the actual per-edge finite multiplier amplitudes. The end-chain-weight identity separates precisely the two endpoint masses and retained corner factors, matching the local factors in W_delta when the records are those of delta. The scalar sqrt(K)/(sqrt(2*pi)*(K+1)^(3/2)) is intentionally excluded; global reconstruction of the records is a separate interface. For a fixed all-block δ, set D e=graphLiteralBlock P cornerOwner δ.1 δ.2.1 e (δ.2.2 e). literalSingularGraphMass D=∏e (D e).multiplierAmplitude, without that scalar prefactor (LiteralSingularGraph.lean:24–25). The per-edge identity in LeadingGraphMass.lean:105–115 gives the two endpoint-weighted end chains and two owned retained corners. Terminal lower color i becomes zero-based matrix index K−i−1, so its one-based paper index is K−i (TerminalColorIndex.lean:23–36).",
       "role": "definition",
       "match": [
         "W_\\delta"
@@ -2242,9 +2071,9 @@
         "GinibreProducts.gramMatrix"
       ],
       "role": "definition",
-      "note": "The definitions give Gaussian entries, N^(-1/2) scaling, the ordered matrix product, and P Pᵀ. Factor indices are zero based in Lean; order and normalization match the paper.",
+      "note": "The definitions give Gaussian entries, N^(-1/2) scaling, the increasing ordered product, and its product with its transpose. The manuscript now writes these factors directly in Q_N instead of introducing a separate product-matrix symbol. This is definition unfolding; factor indices are zero based in Lean and order/normalization are unchanged.",
       "targetId": "paper-display-006",
-      "targetTexSha256": "dc080c78bb3b90c91065227256b18d5b17744623ae0b3cf6a2c5db28db18b384"
+      "targetTexSha256": "fbde59a268aba525d577606648a0c9164d5357f65e908d278b62f2a7b4ac4d58"
     },
     {
       "label": "navigation-wishart-model",
@@ -2320,7 +2149,7 @@
       ],
       "role": "component",
       "note": "Lean defines joint cumulants by recursive partition inversion and proves their inverse moment relation. These links support the same cumulant convention; they do not literally state the displayed signed Möbius sum.",
-      "targetId": "paper-display-056",
+      "targetId": "paper-display-055",
       "targetTexSha256": "260d920e1be8e5481be597bba02d6e095acbaa9d1a9585342f36f7428c08bb0b"
     },
     {
@@ -2373,7 +2202,7 @@
       ],
       "role": "component",
       "note": "Minimum degree three and handshaking give the size bounds and degree-excess identity. The lower edge bound uses nonempty vertices. The trivalence criterion is a separate linked theorem.",
-      "targetId": "paper-display-100",
+      "targetId": "paper-display-099",
       "targetTexSha256": "13c61d0a0c95810e2719f489a3ef34091e99ce4440bafc73993b9a99ba1fac82"
     },
     {
@@ -2464,9 +2293,9 @@
         "GinibreProducts.Decorations.LiteralMiddleChainSeries.sum_middleChoices_pieceFactor"
       ],
       "role": "component",
-      "note": "The theorem sums the independent intermediate colors and gives B(DB)^n at reversed endpoints, with n=L-1. It supplies the summed matrix-product step; it is a component of the displayed fixed-color product.",
-      "targetId": "paper-display-195",
-      "targetTexSha256": "8c9e67179fea0a1520f007a2e2f57cd15174ab28c7fd89f36b9e286b17760462"
+      "note": "The theorem sums independent intermediate colors and gives B(DB)^n at reversed endpoints, with n=L-1. Each displayed factor (F_K(u)F_K(v))^(i_j+1) is the corresponding diagonal entry of D_K. It supplies the summed matrix-product step, as a component of the displayed fixed-color product.",
+      "targetId": "paper-display-186",
+      "targetTexSha256": "0f45661dfab0a270bef11a48af325a0e079848237cfdb81e31238d84b06d226b"
     },
     {
       "label": "chain-matrix-geometric-series",
@@ -2568,7 +2397,7 @@
         "GinibreProducts.chainTridiagonal_det"
       ],
       "role": "definition",
-      "note": "Exact displayed tridiagonal matrix, including K=1 and the modified last diagonal. The multiplication identity and determinant calculation connect this definition to the block matrix and chain continuant. This H is distinct from reconstruction-series notation H_delta."
+      "note": "The displayed tridiagonal entries, including K=1 and the modified last diagonal, are chainTridiagonal. The multiplication and determinant theorems connect this definition to the scaled inverse of the reversed chain matrix. No separate manuscript symbol for that tridiagonal matrix is needed; reconstruction-series H_delta is unrelated."
     },
     {
       "label": "critical-coefficient",
@@ -2577,7 +2406,7 @@
         "GinibreProducts.Limits.normalizedPsiCoefficient_eq"
       ],
       "role": "identity",
-      "note": "Exact coefficient statement for all natural x,y, with the y=0 axis zero. Since x is already natural there is no additional x>=0 indicator in Lean. The normalized theorem multiplies by rho^(x+y)."
+      "note": "The displayed unnamed formal divided difference is bivariateFussPsi K. Its leading v factor is essential: for natural x,y, its coefficient is b_(K,x+y) when y>=1 and is zero on y=0. The normalized theorem multiplies by rho^(x+y); no analytic quotient at u=v is claimed."
     },
     {
       "label": "positive-kernel-decomposition",
@@ -2596,7 +2425,7 @@
         "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier"
       ],
       "role": "identity",
-      "note": "The first declaration proves the polynomial substitution P(rho,rho)=ell_a*ell_b with zero-to-one-based index conversion; the second proves that the same value is the actual jointly summable weighted coefficient mass at the genuine critical rho,tau."
+      "note": "The polynomial substitution theorem evaluates the explicit finite multiplier uv*f*g*Theta_(a-1)*Theta_(b-1) at rho,rho as rho_K^2*a*b*tau_K^(a+b), converting the paper one-based indices to Lean zero-based indices. The weighted-mass theorem proves that this value is the actual jointly summable coefficient mass. It is not a finite critical mass for the full singular chain."
     },
     {
       "label": "regular-entry-mass",
@@ -2643,7 +2472,7 @@
         "GinibreProducts.Decorations.bCoefficientPrefactor_le_inverse_colorCount"
       ],
       "role": "component",
-      "note": "The shifted Fuss theorem uses source index m for the paper coefficient m+1 and gives the paper's own successor weight. Alternatively, the direct normalized-B majorant and b_K<=1/(K+1) give the same all-index form. Keep the coefficient index shift explicit."
+      "note": "The shifted Fuss theorem uses source index m for the paper coefficient m+1 and gives the successor weight. Alternatively, the direct normalized-B majorant and sqrt(K)/(sqrt(2*pi)*(K+1)^(3/2)) <= 1/(K+1) give the same all-index form. Keep the coefficient shift explicit."
     },
     {
       "label": "B-asymptotic",
@@ -2652,7 +2481,7 @@
         "GinibreProducts.bCoefficientLeading_eq_prefactor"
       ],
       "role": "component",
-      "note": "Relative error is explicitly at most 2/m for all positive K,m; the second theorem identifies bCoefficientLeading with exactly b_K*m^(-3/2). This establishes the paper's K-uniform O(1/m) normalization."
+      "note": "Relative error is explicitly at most 2/m for positive K,m. The prefactor-identity theorem identifies bCoefficientLeading with sqrt(K)/(sqrt(2*pi)*(K+1)^(3/2))*m^(-3/2), exactly the expanded constant in the manuscript, establishing its K-uniform O(1/m) normalization."
     },
     {
       "label": "singular-entry-bound",
@@ -2662,7 +2491,7 @@
         "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier"
       ],
       "role": "component",
-      "note": "The original public API gives the bare estimate by applying the generic convolution bound to A=bivariateFussMultiplier with amplitude chainCoefficientEnvelopeConstant*ell_a*ell_b. There is no original bare wrapper under the paper equation name. LiteralSingularEdge's theorem includes mandatory actual end/corner prefixes and is not a direct empty-prefix specialization; the isolated audit wrapper must not be linked as public API."
+      "note": "The original public API proves the bare estimate by applying the generic convolution bound to bivariateFussMultiplier with amplitude chainCoefficientEnvelopeConstant*rho_K^2*a*b*tau_K^(a+b), in paper one-based indices. There is no exported wrapper with the exact bare manuscript statement. LiteralSingularEdge includes mandatory actual end/corner prefixes and is not an empty-prefix specialization; no isolated audit wrapper is linked."
     },
     {
       "label": "regular-entry-bound",
@@ -2671,7 +2500,7 @@
         "GinibreProducts.Decorations.LiteralBlockEdgeData.regularSeries_weightedCoefficient_bound"
       ],
       "role": "component",
-      "note": "The first theorem directly proves the bare all-index bound with the exact regularMassMatrix=d_ab, rather than only the coarser inverse-color bound. The second supplies the stated extension with actual finite end and retained-corner prefixes."
+      "note": "The first theorem directly proves the bare all-index bound with exact regularMassMatrix = rho_K^2*min(a,b)*tau_K^(a+b-1) in paper one-based indices. The second supplies an extension with actual finite ends and one retained corner on each side. It is a component, not an exact end-only G_delta theorem."
     },
     {
       "label": "singular-entry-asymptotic",
@@ -2683,7 +2512,7 @@
         "GinibreProducts.Limits.raw_singularWeight_error"
       ],
       "role": "component",
-      "note": "Specialize the generic q/W/C error theorem to weighted coefficients of P, W=ell_a*ell_b, C=chainCoefficientEnvelopeConstant. Taking L=2(M+1)^2 and x,y>=L+M gives a common error tending to zero, independently of K,a,b. raw_singularWeight_error converts (x+y+1)^(-3/2) to the paper's raw positive power. Original source has these components, not a packaged bare limit theorem; do not link the isolated audit wrapper."
+      "note": "Specialize the generic q/W/C error theorem to weighted coefficients of the explicit finite multiplier uv*f*g*Theta_(a-1)*Theta_(b-1), with W=rho_K^2*a*b*tau_K^(a+b) and C=chainCoefficientEnvelopeConstant. Taking L=2(M+1)^2 and x,y>=L+M gives a common error tending to zero independently of K,a,b. raw_singularWeight_error converts the shifted weight to the positive raw power. These are composed components, not a packaged bare limit theorem."
     },
     {
       "label": "split-marked-coefficients",
@@ -2764,7 +2593,7 @@
         "GinibreProducts.trivalent_dimensional_cancellation_rpow"
       ],
       "role": "identity",
-      "note": "trivalent_cancellation_rpow exactly matches the displayed b_K^(3h)*((K+1)^2/2)^(2h)*α_K^(3h/2)=(8π^(3/2))^(−h), with paper b_K=bCoefficientPrefactor K, α_K=alpha K and natural h. The dimensional variant additionally incorporates N^(−h)*a_N^(3h/2); keep these two identity scopes distinct."
+      "note": "trivalent_cancellation_rpow gives the scalar cancellation after expanding bCoefficientPrefactor K = sqrt(K)/(sqrt(2*pi)*(K+1)^(3/2)) and combining its 3h power with (alpha K)^(3h/2). This is exactly the displayed (K*alpha_K/(2*pi*(K+1)^3))^(3h/2)*((K+1)^2/2)^(2h)=(8*pi^(3/2))^(-h), for positive K and natural h. The dimensional variant separately incorporates N^(-h) and a_N=alpha_K*N^(2/3)."
     },
     {
       "label": "fixed-genus-limit-equation",
@@ -2934,6 +2763,52 @@
       ],
       "role": "component",
       "note": "The source proves this cumulant comparison through composition: actual cumulants equal connected sums, finite-cutoff comparison plus actual tails compares those sums, and fixedDefect_matched_bounds_of_counts supplies sectors. The last two are supplier components; fixedDefect_matched_bounds_of_counts still takes the one/two-face exact count hypotheses, filled by ActualCycleCounts.oneFaceCycleCount/twoFaceCycleCount, and positiveDefectCounts fills the positive-defect count structure. There is no separately exported closed declaration with exactly this standalone cumulant-limit statement. Do not present the conditional assembly lemma as an unconditional original-count theorem."
+    },
+    {
+      "label": "decorated-edge-leading-bound",
+      "qualifiedNames": [
+        "GinibreProducts.Decorations.bivariateWeightedTerm_mul_fussPsi_bound",
+        "GinibreProducts.uniform_fuss_power_estimates",
+        "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier",
+        "GinibreProducts.Decorations.bCoefficientPrefactor_le_inverse_colorCount"
+      ],
+      "role": "component",
+      "note": "COMPOSED end-only singular coefficient bound. The finite end factors are normalized by their positive critical product, and the explicit endpoint mass rho_K^2*(K-i_x)*(K-i_y)*tau_K^(2K-i_x-i_y) equals the displayed (K-i_x)*(K-i_y)*tau_K^(-i_x-i_y)/(K+1)^2. Generic Fuss-prefix/convolution bounds and the scalar prefactor bound supply the estimate. G_delta excludes retained-vertex corners; no specialized literal-edge wrapper is claimed."
+    },
+    {
+      "label": "decorated-edge-leading-asymptotic",
+      "qualifiedNames": [
+        "GinibreProducts.Limits.psiCoefficientConvolution_error",
+        "GinibreProducts.Decorations.bivariateWeightedTerm_mul_range",
+        "GinibreProducts.uniform_fuss_power_estimates",
+        "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier",
+        "GinibreProducts.Limits.raw_singularWeight_error"
+      ],
+      "role": "component",
+      "note": "COMPOSED uniform asymptotic for the singular part only, with two end-only prefixes and reversed indices a=K-i_x,b=K-i_y. Finite-prefix coefficient/tail bounds and the generic normalized convolution error give a common relative modulus; the raw-weight conversion removes the +1 shift. Only the finite endpoint multiplier and end factors have critical masses. This does not assert a singular-only uniform relative asymptotic or finite critical value for full G_delta."
+    },
+    {
+      "label": "decorated-edge-remainder-bound",
+      "qualifiedNames": [
+        "GinibreProducts.bivariateFussRegular_coefficient_bound_all",
+        "GinibreProducts.uniform_fuss_power_estimates",
+        "GinibreProducts.Decorations.bivariateWeightedTerm_mul_range"
+      ],
+      "role": "component",
+      "note": "COMPOSED product coefficient bound with the exact finite critical mass of the remainder. For block data, convolve the bare regular kernel with the two end-only finite Fuss prefixes. For a direct chain, use its finite monomial-times-Fuss series, bounded shifts and O(K) exponents. Specialized regularSeries bounds include retained corners and are not presented as literal equalities for G_delta."
+    },
+    {
+      "label": "decorated-edge-positive-split",
+      "qualifiedNames": [
+        "GinibreProducts.Decorations.LiteralOpenChainCounting.cast_natCard_middleForestFamily",
+        "GinibreProducts.Ribbon.CornerFactors.decreasingEnd_factor",
+        "GinibreProducts.Ribbon.CornerFactors.increasingEnd_factor",
+        "GinibreProducts.bivariateFussChain_split",
+        "GinibreProducts.bivariateFussRegular_nonnegative",
+        "GinibreProducts.bivariateFussSingular_nonnegative"
+      ],
+      "role": "component",
+      "note": "COMPOSED reconstruction identity: specialize arbitrary admissible finite before/after corner lists to the two end chains, then multiply the positive bare-chain split by those factors. Exterior lower colors use reversed one-based chain indices K-i_x,K-i_y. The manuscript G_delta omits retained-vertex corners, so specialized literal-edge series carrying extra retained corners are not direct matches."
     }
   ],
   "unlinkedResearchItems": [
@@ -2946,7 +2821,7 @@
         "exceptional-diagram-subsection",
         "one-face"
       ],
-      "note": "Current TeX 1317–1319. Do not attach a proof-equivalence link to this rate: the inspected formal supplier uniform_cycle_binomial_half proves factor-uniform qualitative convergence using paired atoms and a window radius, not this O(n^-1/2) rate. A related-component link may go in explanatory prose to uniform_cycle_binomial_half; it must be labeled qualitative convergence, not a formalization of this rate."
+      "note": "Section 6, in the one-face cycle proof. Do not attach a proof-equivalence link to this rate: the inspected formal supplier uniform_cycle_binomial_half proves factor-uniform qualitative convergence using paired atoms and a window radius, not this O(n^-1/2) rate. A related-component link may go in explanatory prose to uniform_cycle_binomial_half; it must be labeled qualitative convergence, not a formalization of this rate."
     }
   ]
 }

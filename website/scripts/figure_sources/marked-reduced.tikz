@@ -1,0 +1,86 @@
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+  font=\small, every node/.style={inner sep=1.6pt},
+  edge outer/.style={draw=fbInk,line width=7.5pt},
+  edge inner/.style={draw=fbPale,line width=5.8pt},
+  centre/.style={draw=fbGrey,line width=.45pt,densely dashed},
+  lead/.style={draw=fbGrey,line width=.55pt},
+  flow/.style={draw=fbInk,line width=.65pt,->},
+  corner/.style={draw=fbRust,fill=white,line width=.9pt},
+  point/.style={draw=fbInk,fill=white,line width=.65pt}]
+\definecolor{fbInk}{HTML}{263744}
+\definecolor{fbGrey}{HTML}{75838C}
+\definecolor{fbPale}{HTML}{EDF2F4}
+\definecolor{fbBlue}{HTML}{407D9A}
+\definecolor{fbBluePale}{HTML}{DDEBF1}
+\definecolor{fbRust}{HTML}{B5663F}
+\definecolor{fbRustPale}{HTML}{F5E4D9}
+
+\path[use as bounding box] (0,0) rectangle (14.90,6.00);
+\node at (2.20,5.75) {\textbf{(a)}\quad Theta graph};
+\node at (7.35,5.75) {\textbf{(b)}\quad Two loops};
+\node at (12.50,5.75) {\textbf{(c)}\quad Two loops and a bridge};
+% Each ribbon is an untwisted strip with both long boundaries visible.
+\foreach \style in {edge outer,edge inner}{
+  \draw[\style] (.45,2.95)..controls (1.05,5.0) and (3.35,5.0)..(3.95,2.95);
+  \draw[\style] (.45,2.95)--(3.95,2.95);
+  \draw[\style] (.45,2.95)..controls (1.05,.90) and (3.35,.90)..(3.95,2.95);
+  \draw[\style] (7.35,2.95)..controls (6.5,4.95) and (5.4,4.85)..(5.4,2.95)
+    ..controls (5.4,1.05) and (6.5,.95)..(7.35,2.95);
+  \draw[\style] (7.35,2.95)..controls (8.2,4.95) and (9.3,4.85)..(9.3,2.95)
+    ..controls (9.3,1.05) and (8.2,.95)..(7.35,2.95);
+  \draw[\style] (11.3,2.95)..controls (10.1,3.45) and (10.1,5.05)..(11.3,5.05)
+    ..controls (12.5,5.05) and (12.5,3.45)..(11.3,2.95);
+  \draw[\style] (13.7,2.95)..controls (12.5,3.45) and (12.5,5.05)..(13.7,5.05)
+    ..controls (14.9,5.05) and (14.9,3.45)..(13.7,2.95);
+  \draw[\style] (11.3,2.95)--(13.7,2.95);
+}
+\foreach \x in {.45,3.95,7.35,11.3,13.7}{\draw[point,fill=fbPale] (\x,2.95) circle (.15);}
+% A small diamond is a point in a side interior, not a vertex.
+\def\fbmark#1#2{\path[draw=fbRust,fill=fbRust] (#1,{#2+.067})--({#1+.067},#2)--(#1,{#2-.067})--({#1-.067},#2)--cycle;}
+% Theta: the top, bottom, and outer faces.
+\node at (2.2,3.62) {$1$};
+\node at (2.2,2.25) {$2$};
+\node at (.60,4.75) {$3$};
+\fbmark{2.2}{4.36}
+\node at (2.2,4.03) {$\zeta_1$};
+\fbmark{2.2}{1.54}
+\node at (2.2,1.87) {$\zeta_2$};
+\fbmark{2.2}{4.61}
+\node at (2.2,5.03) {$\zeta_3$};
+\draw[flow] (1.35,4.15)--(1.70,4.30);
+\draw[flow] (1.70,1.61)--(1.35,1.77);
+\draw[flow] (3.05,4.49)--(2.71,4.62);
+% Bouquet: the two bounded faces and their common outer face.
+\node at (6.25,2.95) {$1$};
+\node at (8.45,2.95) {$2$};
+\node at (7.35,5.03) {$3$};
+\fbmark{5.53}{2.95}
+\node at (5.97,3.43) {$\zeta_1$};
+\fbmark{9.17}{2.95}
+\node at (8.73,3.43) {$\zeta_2$};
+\fbmark{8.653}{4.55}
+\node at (8.88,5.00) {$\zeta_3$};
+\draw[flow] (5.54,2.50)--(5.54,2.82);
+\draw[flow] (9.16,3.40)--(9.16,3.08);
+\draw[flow] (8.02,4.45)--(8.34,4.56);
+% Dumbbell: the two monogon faces and the outer face, which sees the bridge twice.
+\node at (11.3,3.88) {$1$};
+\node at (13.7,3.88) {$2$};
+\node at (12.5,1.87) {$3$};
+\fbmark{11.3}{4.92}
+\node at (11.3,4.53) {$\zeta_1$};
+\fbmark{13.7}{4.92}
+\node at (13.7,4.53) {$\zeta_2$};
+\fbmark{12.5}{2.82}
+\node at (12.5,2.40) {$\zeta_3$};
+\draw[flow] (10.87,4.89)--(11.14,4.92);
+\draw[flow] (13.27,4.89)--(13.54,4.92);
+\draw[flow] (12.04,2.82)--(12.34,2.82);
+\node at (2.2,.56) {$V=2,\quad E=3$};
+\node at (7.35,.56) {$V=1,\quad E=2$};
+\node at (12.5,.56) {$V=2,\quad E=3$};
+\node at (2.2,.15) {$\deg(v)=\deg(w)=3$};
+\node at (7.35,.15) {$\deg(v)=4$};
+\node at (12.5,.15) {$\deg(v)=\deg(w)=3$};
+
+\end{tikzpicture}

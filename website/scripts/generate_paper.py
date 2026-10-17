@@ -54,7 +54,7 @@ def discover_default_inputs(site_dir: Path = SITE_DIR, home_dir: Path | None = N
 DEFAULT_TEX, DEFAULT_LEAN, DEFAULT_LAYOUT = discover_default_inputs()
 STATEMENTS = {"theorem", "proposition", "lemma", "definition"}
 MATH_ENVS = {"equation", "equation*", "align", "align*", "gather", "gather*"}
-LAYOUT_COMMANDS = {"maketitle", "noindent", "medskip", "smallskip", "bigskip"}
+LAYOUT_COMMANDS = {"maketitle", "noindent", "medskip", "smallskip", "bigskip", "phantomsection"}
 
 
 def appendix_letter(number: int) -> str:

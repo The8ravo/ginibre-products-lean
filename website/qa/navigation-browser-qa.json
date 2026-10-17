@@ -1,24 +1,20 @@
 {
   "status": "passed",
-  "scope": "Actual browser interaction and figure-layout checks; separate from mathematical proof and Lean compilation",
-  "sourceSha256": "92da3007fcb98d803f9dfe2bbab64579937d58f95a5fbedee80d28826f690fdd",
-  "previewUrl": "http://127.0.0.1:33817/",
-  "loadedVectorFigures": 8,
+  "sourceSha256": "f94e5d69de1f0c9c6e37ca79076948de7dde51bbc4d86ab761df21a35a097361",
+  "scope": "Final local browser rendering and source-link interaction; separate from mathematical proof and Lean compilation.",
+  "previewUrl": "http://127.0.0.1:33818/",
+  "loadedVectorFigures": 9,
   "formulaErrors": 0,
-  "desktopViewportWidth": 1265,
+  "desktopViewportWidth": 1280,
   "desktopDocumentScrollWidth": 1265,
-  "mobileViewportWidth": 375,
-  "mobileDocumentScrollWidth": 375,
-  "temporaryViewportOverrideReset": true,
   "checks": [
-    "All eight figures were visited and their vector images loaded successfully.",
-    "Trace-word arrows and corner mark were visually inspected with their surrounding paragraph and caption.",
-    "The Fuss-Catalan decomposition was visually inspected in the actual reader.",
-    "The new colored-ribbon definition opens GinibreProducts.Ribbon.FlagMap at Flags.lean:23, with its exact source hash.",
-    "Appendix B navigation shows Lemma B.1 with alphabetic equation and theorem numbering.",
-    "No whole-page horizontal overflow was present at desktop and phone widths.",
-    "The current TeX and TeX/figure ZIP downloads are present; the earlier PDF is explicitly labeled historical."
+    "All nine vector figures loaded after navigating the illustrated paper.",
+    "Section 4 begins with Estimates for a decorated edge and Proposition 4.1 for the full G_delta series.",
+    "The Proposition 4.1 uniform_fuss_power_estimates component opens FussBounds.lean at line 278 with SHA256 f26f8b9f28be0ea8b50eecc9f182f357ca7526e31ee1905f284cac5efe26649d.",
+    "No KaTeX errors or whole-page desktop horizontal overflow.",
+    "Current TeX and source ZIP download links are present; earlier PDF remains labeled historical."
   ],
-  "inlineSymbolLinks": 488,
-  "equationButtons": 69
+  "verificationLimit": "Final mobile layout was not rechecked in this browser pass; prior-version mobile receipts are not reused.",
+  "inlineSymbolLinks": 512,
+  "equationButtons": 73
 }
