@@ -1,13 +1,13 @@
 {
   "status": "passed",
-  "originalSha256": "832fdd621234e62c96bfda46269e153e35a624c8de86e96cb84cc24cec56239d",
-  "annotatedSha256": "00f9ba7a6dd59c87b016680bc12138f2fd21fa9d9b308d16c5b6fed8bc7f328a",
-  "recoveredOriginalSha256": "832fdd621234e62c96bfda46269e153e35a624c8de86e96cb84cc24cec56239d",
+  "originalSha256": "5dc1def4db7e8668a9378b8f7eb9605cff541251898c1cd8827e54a3e6f83c0c",
+  "annotatedSha256": "c8baf50489df0d469164ffd9e71cd1cfff18760d8c72c37290e6e0fa2cfb3c6f",
+  "recoveredOriginalSha256": "5dc1def4db7e8668a9378b8f7eb9605cff541251898c1cd8827e54a3e6f83c0c",
   "originalRecoveredExactly": true,
   "byteExactRecovery": true,
   "mathematicalContentChanged": false,
   "statementCount": 36,
-  "annotationCount": 158,
+  "annotationCount": 160,
   "statements": [
     {
       "id": "main-theorem",
@@ -89,6 +89,7 @@
       "number": "2.7",
       "references": [
         "GinibreProducts.Ribbon.TracePositiveClassFibre.Fibre",
+        "GinibreProducts.Ribbon.connectedGraphDefectCount",
         "GinibreProducts.Ribbon.TracePositiveClassFibre.Matching",
         "GinibreProducts.Ribbon.TracePositiveClassFibre.ClassIndex",
         "GinibreProducts.Ribbon.TracePositiveClassFibre.classIndex"
@@ -98,6 +99,7 @@
       "id": "marked-reduced-cumulant-expansion",
       "number": "2.8",
       "references": [
+        "GinibreProducts.Ribbon.jointCumulant_eq_grouped_graph_defect_sum",
         "GinibreProducts.Ribbon.jointCumulant_eq_tree_cycle_positive_defects",
         "GinibreProducts.Ribbon.TracePositiveClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
         "GinibreProducts.Ribbon.traceGraph_dimensionWeight_tree",

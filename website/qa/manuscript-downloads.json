@@ -1,9 +1,9 @@
 {
   "status": "passed",
-  "texSha256": "464297eeba78d5e40b086f9432ccf2c52aca29f2b6c0cdf67b2bce90ec096f48",
-  "archiveSha256": "11a4ea76c79bbfe4574caf81da2831a1dc5235ddee031e9e5259e2cc995711bf",
+  "texSha256": "2ebe321b3f533991de4fba141e6c7ccc1008f6dcb45b2178d98f0b43950a62cb",
+  "archiveSha256": "0a64b695f847f527f9abb9cbee0f06ee4fff3cc699fc8703b64fd8534937db67",
   "members": {
-    "product RMT.tex": "464297eeba78d5e40b086f9432ccf2c52aca29f2b6c0cdf67b2bce90ec096f48",
+    "product RMT.tex": "2ebe321b3f533991de4fba141e6c7ccc1008f6dcb45b2178d98f0b43950a62cb",
     "figures/chain-decoration.pdf": "93a5eba7d9031606f34f07b9d37a3dd2174959ad92d6d2d7e524a4eaf31999f7",
     "figures/chain-decoration.svg": "59a77efc27d8c24112c84827a8fe865b253b0a75288a27fa13e638f2f0aba545",
     "figures/corner-factors.pdf": "525ed99577b135e8dd31b9052da5b1e8e4aa0403d7c43ada4274cde5a122da97",
@@ -23,11 +23,12 @@
     "figures/wick-gluing.pdf": "c496b174cd7291bfbfab3ef953aea4a180d2a60f8e77bb4bf9e4a914dde41c7f",
     "figures/wick-gluing.svg": "9a8167742620328edf70f4228c8a3056d11e146046f58e014c8cc382c66e7f0b",
     "figures/source/build_figures.py": "f8d44c8610c5ebbd2c82984fac365c0256629fc0944ac497fb01e04b90c1b145",
-    "figures/source/captions.json": "540c9bea302ad338eaa32b43b544b437fae339a11b01b57e48531f7904164ac3",
+    "figures/source/captions.json": "9e2df285173d62192f090e9a4ac512183fb302a18baa5545303cf9d90799ef37",
     "figures/source/chain-decoration.tikz": "92688af00e4d24dc87b8de8cd30ea0cf9904ccac197d619afbfc022835c5afb1",
     "figures/source/corner-factors.tikz": "f4c69dd86f4c1b6975690e297c69684f4d977710c6f7638bf637fcc69a23ebed",
+    "figures/source/embedded-figures.tex": "f4e8764ecfcf9bfbf8dd244e27f7c6eb03b0f70680be64c69ae31ee65aeea4c0",
     "figures/source/fuss-catalan.tikz": "43ffcc13370e325b460d2e32738b60748057fcdd093491ae294102e2064788a4",
-    "figures/source/manifest.json": "fd48729dd519c65b49506404bf162058e3c64e86a19cb23da279dad411bcef19",
+    "figures/source/manifest.json": "c1c0423cda2feb0dec383b3c2a8fcec92d4753ebe1b6623595273d9f27b71e13",
     "figures/source/marked-reduced.tikz": "0847e68c9539555ea2f07b82f805c6e2e51266ae61cb96e5ba43fb4328b3a123",
     "figures/source/polygon-gluing.tikz": "9ac2b8f91b4f7a9b69b052a19dca06ecbfaef4898fe2e242e93e30fa987f6fd6",
     "figures/source/README.md": "caaeba8921011cd45adaf89a45e418ffaaf0a5cedaec5fde265a8da6775fb221",
@@ -35,7 +36,10 @@
     "figures/source/ribbon-corners.tikz": "85b1a08c6424c2bffef8c94304b36ab5bc5d2d73aaba8f96af03f2abb6328cdc",
     "figures/source/trace-word.tikz": "86a4ea2881ef2ae1dfec53deab5356fbefd10d72c4caffa22d7aaf930ebdc4da",
     "figures/source/wick-gluing.tikz": "8a93fa393bde6235f754a97734ade5de03068e7023e1f8f6d7fb044812203f1b",
-    "README.txt": "60c18c596e37adfbed7f0b7b4ec7672f6536b7217569d343e458a03e6026c7b6"
+    "README.txt": "004acb5062d724ffc457233ab8ec154895714e90ee1a67bd3d24694a8e577986"
   },
+  "requiredTexInputs": [
+    "figures/source/embedded-figures.tex"
+  ],
   "sameSourceAsRenderedPaper": true
 }

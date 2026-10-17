@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "scope": "Website integration of the author-supplied TeX; no Lean source or author prose edited",
+  "authorSourceSha256": "5dc1def4db7e8668a9378b8f7eb9605cff541251898c1cd8827e54a3e6f83c0c",
+  "renderedAnnotatedSourceSha256": "2ebe321b3f533991de4fba141e6c7ccc1008f6dcb45b2178d98f0b43950a62cb",
+  "paperSha256": "5dc14baa67dcc21ee08638525d8f252cf2b1c38124143aa9acabe6a73e5dca2b",
+  "authorSourceRecoveredByteExactly": true,
+  "statements": 36,
+  "figures": 9,
+  "references": 162,
+  "equationLinks": 72,
+  "inlineSymbolLinks": 482,
+  "mathValidation": {
+    "version": "0.19.0",
+    "count": 879,
+    "inlineCount": 719,
+    "displayCount": 160,
+    "status": "passed",
+    "articleHtmlSha256": "1f88508c2835f9b49c993895c5016ce1dc2bd8f1f29650ec43e73a4560af94e9",
+    "katexSha256": "a1747100e4a8324e2ffcde63547fc46b21bb247ec08d4ef89e874823221f5d67",
+    "options": {
+      "throwOnError": true,
+      "strict": "error",
+      "trust": "Only href commands to exact reviewed #symbol-ID fragments"
+    },
+    "scope": "Formula parsing using the local KaTeX library; browser layout is separate"
+  },
+  "checks": {
+    "parserTests": 31,
+    "navigationTests": 6,
+    "packagingTests": 6,
+    "frontendRender": "passed",
+    "frontendNavigation": "passed",
+    "sourceStatementAudit": "passed",
+    "sourceNavigationAudit": "passed",
+    "strictKaTeX": "879 formulas, 0 errors",
+    "browserPreview": "Author abstract, chapter headings, Figure 1 and new caption, and Section 4 verified; no browser formula errors"
+  },
+  "desktopManuscriptEdited": false
+}

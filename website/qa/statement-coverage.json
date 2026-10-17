@@ -3,23 +3,23 @@
   "status": "passed",
   "scope": "All numbered manuscript correspondences checked against exact source declarations, lines, signatures and hashes; formal compilation evidence is separate",
   "manuscript": {
-    "fileName": "product RMT.tex",
-    "sha256": "464297eeba78d5e40b086f9432ccf2c52aca29f2b6c0cdf67b2bce90ec096f48",
-    "lineCount": 2889,
-    "byteSize": 179757,
-    "originalSha256": "832fdd621234e62c96bfda46269e153e35a624c8de86e96cb84cc24cec56239d",
-    "recoveredOriginalSha256": "832fdd621234e62c96bfda46269e153e35a624c8de86e96cb84cc24cec56239d",
+    "fileName": "annotated-product-RMT.tex",
+    "sha256": "2ebe321b3f533991de4fba141e6c7ccc1008f6dcb45b2178d98f0b43950a62cb",
+    "lineCount": 2138,
+    "byteSize": 131784,
+    "originalSha256": "5dc1def4db7e8668a9378b8f7eb9605cff541251898c1cd8827e54a3e6f83c0c",
+    "recoveredOriginalSha256": "5dc1def4db7e8668a9378b8f7eb9605cff541251898c1cd8827e54a3e6f83c0c",
     "originalRecoveredByteExactly": true,
     "mathematicalContentChanged": false,
     "baselineScope": "Approved illustrated revision; unchanged by the navigation annotation step",
     "historicalMainTheoremUnchanged": true
   },
-  "paperSha256": "e3b055e6398de3bc6f28a4ac94a24526b00615d645094d40d28cb20c89550775",
+  "paperSha256": "5dc14baa67dcc21ee08638525d8f252cf2b1c38124143aa9acabe6a73e5dca2b",
   "proofDataSha256": "a7913d3a7bca027274535c7ac4a6e2143b26903bb6c3a087c2aeb17ba62ca3a2",
   "statementCount": 36,
   "mappedStatementCount": 36,
   "unmappedStatements": [],
-  "explicitReferenceCount": 158,
+  "explicitReferenceCount": 160,
   "selectedAnchorCount": 447,
   "retainedModuleCount": 531,
   "sourceFileCount": 147,
@@ -36,8 +36,8 @@
       ],
       "sectionId": "section-1",
       "source": {
-        "line": 882,
-        "endLine": 897
+        "line": 107,
+        "endLine": 123
       },
       "uses": [
         "same-edge-coordinate",
@@ -60,7 +60,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-658"
+        "paper-proof-651"
       ],
       "correspondenceStatus": "direct-proof-and-specification",
       "anchors": [
@@ -176,8 +176,8 @@
       ],
       "sectionId": "full-diagram-section",
       "source": {
-        "line": 962,
-        "endLine": 967
+        "line": 185,
+        "endLine": 190
       },
       "uses": [
         "fig:polygon-gluing"
@@ -310,8 +310,8 @@
       ],
       "sectionId": "full-diagram-section",
       "source": {
-        "line": 982,
-        "endLine": 989
+        "line": 205,
+        "endLine": 212
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -583,8 +583,8 @@
       ],
       "sectionId": "full-diagram-section",
       "source": {
-        "line": 1024,
-        "endLine": 1044
+        "line": 246,
+        "endLine": 267
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -599,7 +599,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-061"
+        "paper-proof-059"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -743,8 +743,8 @@
       ],
       "sectionId": "full-diagram-section",
       "source": {
-        "line": 1080,
-        "endLine": 1085
+        "line": 303,
+        "endLine": 308
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -972,16 +972,16 @@
     {
       "id": "reduced-diagram-definition",
       "kind": "definition",
-      "title": "Reduced and marked reduced graphs",
-      "titleHtml": "Reduced and marked reduced graphs",
+      "title": "Reduced and marked reduced ribbon graphs",
+      "titleHtml": "Reduced and marked reduced ribbon graphs",
       "number": "2.5",
       "labels": [
         "reduced-diagram-definition"
       ],
       "sectionId": "full-diagram-section",
       "source": {
-        "line": 1114,
-        "endLine": 1119
+        "line": 336,
+        "endLine": 341
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -1181,8 +1181,8 @@
       ],
       "sectionId": "full-diagram-section",
       "source": {
-        "line": 1155,
-        "endLine": 1167
+        "line": 377,
+        "endLine": 390
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -1198,7 +1198,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-099"
+        "paper-proof-097"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -1364,27 +1364,28 @@
     {
       "id": "marked-reduction-fibre-definition",
       "kind": "definition",
-      "title": "Graph function",
-      "titleHtml": "Graph function",
+      "title": "Ribbon graph counts",
+      "titleHtml": "Ribbon graph counts",
       "number": "2.7",
       "labels": [
         "marked-reduction-fibre-definition"
       ],
       "sectionId": "full-diagram-section",
       "source": {
-        "line": 1185,
-        "endLine": 1188
+        "line": 410,
+        "endLine": 415
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
       "leanAnchorIds": [
         "GinibreProducts.Ribbon.TracePositiveClassFibre.Fibre",
+        "GinibreProducts.Ribbon.connectedGraphDefectCount",
         "GinibreProducts.Ribbon.TracePositiveClassFibre.Matching",
         "GinibreProducts.Ribbon.TracePositiveClassFibre.ClassIndex",
         "GinibreProducts.Ribbon.TracePositiveClassFibre.classIndex"
       ],
       "leanNotes": [
-        "Fibre is the literal subtype of original compatible connected Wick matchings at a fixed positive defect whose selected actual marked reduced class is a given ClassIndex. The index retains the edge count and marked isomorphism class, and classIndex uses the common actual reduction and transported original peak marks. Its finite cardinality is the formal counterpart of mathfrak F for positive h. The declarations require positive s, K, every n_j, and h. This is a finite count definition; it makes no generating-series or asymptotic claim."
+        "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,S,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
       ],
       "annotationSource": "tex",
       "proofIds": [],
@@ -1411,7 +1412,41 @@
             "marked-reduction-fibre-definition"
           ],
           "statementNotes": {
-            "marked-reduction-fibre-definition": "Fibre is the literal subtype of original compatible connected Wick matchings at a fixed positive defect whose selected actual marked reduced class is a given ClassIndex. The index retains the edge count and marked isomorphism class, and classIndex uses the common actual reduction and transported original peak marks. Its finite cardinality is the formal counterpart of mathfrak F for positive h. The declarations require positive s, K, every n_j, and h. This is a finite count definition; it makes no generating-series or asymptotic claim."
+            "marked-reduction-fibre-definition": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,S,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
+          },
+          "retainedModule": true,
+          "verification": "source-index-only",
+          "checks": {
+            "declarationNameAndNamespace": "passed",
+            "line": "passed",
+            "sourceSignature": "passed",
+            "sourceSha256": "passed",
+            "retainedModuleMembership": "passed",
+            "sourceGraphSha256": "passed"
+          }
+        },
+        {
+          "name": "connectedGraphDefectCount",
+          "qualifiedName": "GinibreProducts.Ribbon.connectedGraphDefectCount",
+          "kind": "def",
+          "line": 136,
+          "signature": "def connectedGraphDefectCount {s : ℕ}\n    (K : ℕ) (n : Fin s → ℕ) (h : ℤ) : ℕ",
+          "sourceEndLine": 137,
+          "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
+          "definitionSource": "def connectedGraphDefectCount {s : ℕ}\n    (K : ℕ) (n : Fin s → ℕ) (h : ℤ) : ℕ :=\n  ((Finset.univ : Finset (Cumulants.CompatibleTraceConnectedMatching K n)).filter\n    (fun M => (traceGraph K n M.1.1).defect = h)).card",
+          "id": "GinibreProducts.Ribbon.connectedGraphDefectCount",
+          "file": "GinibreProducts/Ribbon/TraceWeight.lean",
+          "sourceSha256": "3bc54df0d5e3eadbf7caf3297e7305a29f575c43e65ba4fc7e2ab970c954aa1a",
+          "manuscriptLabels": [
+            "marked-reduction-fibre-definition"
+          ],
+          "role": "definition",
+          "note": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,S,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim.",
+          "statementLabels": [
+            "marked-reduction-fibre-definition"
+          ],
+          "statementNotes": {
+            "marked-reduction-fibre-definition": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,S,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -1440,12 +1475,12 @@
             "marked-reduction-fibre-definition"
           ],
           "role": "definition",
-          "note": "Fibre is the literal subtype of original compatible connected Wick matchings at a fixed positive defect whose selected actual marked reduced class is a given ClassIndex. The index retains the edge count and marked isomorphism class, and classIndex uses the common actual reduction and transported original peak marks. Its finite cardinality is the formal counterpart of mathfrak F for positive h. The declarations require positive s, K, every n_j, and h. This is a finite count definition; it makes no generating-series or asymptotic claim.",
+          "note": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,S,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim.",
           "statementLabels": [
             "marked-reduction-fibre-definition"
           ],
           "statementNotes": {
-            "marked-reduction-fibre-definition": "Fibre is the literal subtype of original compatible connected Wick matchings at a fixed positive defect whose selected actual marked reduced class is a given ClassIndex. The index retains the edge count and marked isomorphism class, and classIndex uses the common actual reduction and transported original peak marks. Its finite cardinality is the formal counterpart of mathfrak F for positive h. The declarations require positive s, K, every n_j, and h. This is a finite count definition; it makes no generating-series or asymptotic claim."
+            "marked-reduction-fibre-definition": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,S,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -1474,12 +1509,12 @@
             "marked-reduction-fibre-definition"
           ],
           "role": "definition",
-          "note": "Fibre is the literal subtype of original compatible connected Wick matchings at a fixed positive defect whose selected actual marked reduced class is a given ClassIndex. The index retains the edge count and marked isomorphism class, and classIndex uses the common actual reduction and transported original peak marks. Its finite cardinality is the formal counterpart of mathfrak F for positive h. The declarations require positive s, K, every n_j, and h. This is a finite count definition; it makes no generating-series or asymptotic claim.",
+          "note": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,S,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim.",
           "statementLabels": [
             "marked-reduction-fibre-definition"
           ],
           "statementNotes": {
-            "marked-reduction-fibre-definition": "Fibre is the literal subtype of original compatible connected Wick matchings at a fixed positive defect whose selected actual marked reduced class is a given ClassIndex. The index retains the edge count and marked isomorphism class, and classIndex uses the common actual reduction and transported original peak marks. Its finite cardinality is the formal counterpart of mathfrak F for positive h. The declarations require positive s, K, every n_j, and h. This is a finite count definition; it makes no generating-series or asymptotic claim."
+            "marked-reduction-fibre-definition": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,S,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -1508,12 +1543,12 @@
             "marked-reduction-fibre-definition"
           ],
           "role": "definition",
-          "note": "Fibre is the literal subtype of original compatible connected Wick matchings at a fixed positive defect whose selected actual marked reduced class is a given ClassIndex. The index retains the edge count and marked isomorphism class, and classIndex uses the common actual reduction and transported original peak marks. Its finite cardinality is the formal counterpart of mathfrak F for positive h. The declarations require positive s, K, every n_j, and h. This is a finite count definition; it makes no generating-series or asymptotic claim.",
+          "note": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,S,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim.",
           "statementLabels": [
             "marked-reduction-fibre-definition"
           ],
           "statementNotes": {
-            "marked-reduction-fibre-definition": "Fibre is the literal subtype of original compatible connected Wick matchings at a fixed positive defect whose selected actual marked reduced class is a given ClassIndex. The index retains the edge count and marked isomorphism class, and classIndex uses the common actual reduction and transported original peak marks. Its finite cardinality is the formal counterpart of mathfrak F for positive h. The declarations require positive s, K, every n_j, and h. This is a finite count definition; it makes no generating-series or asymptotic claim."
+            "marked-reduction-fibre-definition": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,S,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -1531,24 +1566,25 @@
     {
       "id": "marked-reduced-cumulant-expansion",
       "kind": "proposition",
-      "title": "Connected expansion by marked reduced graphs",
-      "titleHtml": "Connected expansion by marked reduced graphs",
+      "title": "Connected expansion by topological index",
+      "titleHtml": "Connected expansion by topological index",
       "number": "2.8",
       "labels": [
         "marked-reduced-cumulant-expansion"
       ],
       "sectionId": "full-diagram-section",
       "source": {
-        "line": 1197,
-        "endLine": 1228
+        "line": 425,
+        "endLine": 439
       },
       "uses": [
-        "marked-reduction-fibre-definition",
+        "topological-index",
         "connected-cumulant-expansion",
-        "topological-index"
+        "marked-reduction-fibre-definition"
       ],
       "usesKind": "manuscript-cross-references",
       "leanAnchorIds": [
+        "GinibreProducts.Ribbon.jointCumulant_eq_grouped_graph_defect_sum",
         "GinibreProducts.Ribbon.jointCumulant_eq_tree_cycle_positive_defects",
         "GinibreProducts.Ribbon.TracePositiveClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
         "GinibreProducts.Ribbon.traceGraph_dimensionWeight_tree",
@@ -1558,14 +1594,47 @@
         "GinibreProducts.Ribbon.TraceCorePruning.cycleTraceFace_card"
       ],
       "leanNotes": [
-        "The first theorem splits the exact normalized cumulant into defects -1, 0 and positive defects, with dimension weights N, 1 and N^(-h). The second partitions each positive-defect Wick count into marked reduced class fibres and supports grouped-defect-decomposition. The weight lemmas and tree face theorem supply the exceptional terms. degreeTwoCycleFace_card gives one or two faces according to the edge gluing data around the cycle; cycleTraceFace_card preserves the original trace face count through tree removal. Together these give the counting and normalization content of the proposition. No single listed theorem is a word-for-word formalization of its whole topological classification. No new Lean build or full proof certification was performed in this exposition revision."
+        "The exact displayed cumulant identity is jointCumulant_eq_grouped_graph_defect_sum, with connectedGraphDefectCount denoted by mathfrak F_{K,h}(n). Its finite integer-defect image is equivalent to h>=-1 because connected defects are bounded below and counts outside the image vanish. The tree/cycle split, graph-weight identities and face theorems provide the exceptional h=-1 and h=0 interpretation. connectedGraphDefectCount_eq_sum_classFibres gives the positive-defect grouping by marked reduced classes. These declarations are separate components of the displayed identity and following geometric classification."
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-114"
+        "paper-proof-109"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
+        {
+          "name": "jointCumulant_eq_grouped_graph_defect_sum",
+          "qualifiedName": "GinibreProducts.Ribbon.jointCumulant_eq_grouped_graph_defect_sum",
+          "kind": "theorem",
+          "line": 215,
+          "signature": "theorem jointCumulant_eq_grouped_graph_defect_sum\n    {s : ℕ} (N K : ℕ) (n : Fin s → ℕ)\n    (hs : 0 < s) (hN : 0 < N) (hK : 0 < K)\n    (hn : ∀ j : Fin s, 0 < n j) :\n    Cumulants.jointCumulant\n        (Cumulants.traceSubsetMoment N K n) Finset.univ =\n      (lambda K)⁻¹ ^ (∑ j : Fin s, n j) *\n        ∑ h ∈ connectedGraphDefectImage K n,\n          (connectedGraphDefectCount K n h : ℝ) * (N : ℝ) ^ (-h)",
+          "sourceEndLine": 223,
+          "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
+          "id": "GinibreProducts.Ribbon.jointCumulant_eq_grouped_graph_defect_sum",
+          "file": "GinibreProducts/Ribbon/TraceWeight.lean",
+          "sourceSha256": "3bc54df0d5e3eadbf7caf3297e7305a29f575c43e65ba4fc7e2ab970c954aa1a",
+          "manuscriptLabels": [
+            "marked-reduced-cumulant-expansion"
+          ],
+          "role": "component",
+          "note": "The exact displayed cumulant identity is jointCumulant_eq_grouped_graph_defect_sum, with connectedGraphDefectCount denoted by mathfrak F_{K,h}(n). Its finite integer-defect image is equivalent to h>=-1 because connected defects are bounded below and counts outside the image vanish. The tree/cycle split, graph-weight identities and face theorems provide the exceptional h=-1 and h=0 interpretation. connectedGraphDefectCount_eq_sum_classFibres gives the positive-defect grouping by marked reduced classes. These declarations are separate components of the displayed identity and following geometric classification.",
+          "statementLabels": [
+            "marked-reduced-cumulant-expansion"
+          ],
+          "statementNotes": {
+            "marked-reduced-cumulant-expansion": "The exact displayed cumulant identity is jointCumulant_eq_grouped_graph_defect_sum, with connectedGraphDefectCount denoted by mathfrak F_{K,h}(n). Its finite integer-defect image is equivalent to h>=-1 because connected defects are bounded below and counts outside the image vanish. The tree/cycle split, graph-weight identities and face theorems provide the exceptional h=-1 and h=0 interpretation. connectedGraphDefectCount_eq_sum_classFibres gives the positive-defect grouping by marked reduced classes. These declarations are separate components of the displayed identity and following geometric classification."
+          },
+          "retainedModule": true,
+          "verification": "source-index-only",
+          "checks": {
+            "declarationNameAndNamespace": "passed",
+            "line": "passed",
+            "sourceSignature": "passed",
+            "sourceSha256": "passed",
+            "retainedModuleMembership": "passed",
+            "sourceGraphSha256": "passed"
+          }
+        },
         {
           "name": "jointCumulant_eq_tree_cycle_positive_defects",
           "qualifiedName": "GinibreProducts.Ribbon.jointCumulant_eq_tree_cycle_positive_defects",
@@ -1586,7 +1655,7 @@
             "marked-reduced-cumulant-expansion"
           ],
           "statementNotes": {
-            "marked-reduced-cumulant-expansion": "The first theorem splits the exact normalized cumulant into defects -1, 0 and positive defects, with dimension weights N, 1 and N^(-h). The second partitions each positive-defect Wick count into marked reduced class fibres and supports grouped-defect-decomposition. The weight lemmas and tree face theorem supply the exceptional terms. degreeTwoCycleFace_card gives one or two faces according to the edge gluing data around the cycle; cycleTraceFace_card preserves the original trace face count through tree removal. Together these give the counting and normalization content of the proposition. No single listed theorem is a word-for-word formalization of its whole topological classification. No new Lean build or full proof certification was performed in this exposition revision."
+            "marked-reduced-cumulant-expansion": "The exact displayed cumulant identity is jointCumulant_eq_grouped_graph_defect_sum, with connectedGraphDefectCount denoted by mathfrak F_{K,h}(n). Its finite integer-defect image is equivalent to h>=-1 because connected defects are bounded below and counts outside the image vanish. The tree/cycle split, graph-weight identities and face theorems provide the exceptional h=-1 and h=0 interpretation. connectedGraphDefectCount_eq_sum_classFibres gives the positive-defect grouping by marked reduced classes. These declarations are separate components of the displayed identity and following geometric classification."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -1619,7 +1688,7 @@
             "marked-reduced-cumulant-expansion"
           ],
           "statementNotes": {
-            "marked-reduced-cumulant-expansion": "The first theorem splits the exact normalized cumulant into defects -1, 0 and positive defects, with dimension weights N, 1 and N^(-h). The second partitions each positive-defect Wick count into marked reduced class fibres and supports grouped-defect-decomposition. The weight lemmas and tree face theorem supply the exceptional terms. degreeTwoCycleFace_card gives one or two faces according to the edge gluing data around the cycle; cycleTraceFace_card preserves the original trace face count through tree removal. Together these give the counting and normalization content of the proposition. No single listed theorem is a word-for-word formalization of its whole topological classification. No new Lean build or full proof certification was performed in this exposition revision."
+            "marked-reduced-cumulant-expansion": "The exact displayed cumulant identity is jointCumulant_eq_grouped_graph_defect_sum, with connectedGraphDefectCount denoted by mathfrak F_{K,h}(n). Its finite integer-defect image is equivalent to h>=-1 because connected defects are bounded below and counts outside the image vanish. The tree/cycle split, graph-weight identities and face theorems provide the exceptional h=-1 and h=0 interpretation. connectedGraphDefectCount_eq_sum_classFibres gives the positive-defect grouping by marked reduced classes. These declarations are separate components of the displayed identity and following geometric classification."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -1647,12 +1716,12 @@
             "marked-reduced-cumulant-expansion"
           ],
           "role": "component",
-          "note": "The first theorem splits the exact normalized cumulant into defects -1, 0 and positive defects, with dimension weights N, 1 and N^(-h). The second partitions each positive-defect Wick count into marked reduced class fibres and supports grouped-defect-decomposition. The weight lemmas and tree face theorem supply the exceptional terms. degreeTwoCycleFace_card gives one or two faces according to the edge gluing data around the cycle; cycleTraceFace_card preserves the original trace face count through tree removal. Together these give the counting and normalization content of the proposition. No single listed theorem is a word-for-word formalization of its whole topological classification. No new Lean build or full proof certification was performed in this exposition revision.",
+          "note": "The exact displayed cumulant identity is jointCumulant_eq_grouped_graph_defect_sum, with connectedGraphDefectCount denoted by mathfrak F_{K,h}(n). Its finite integer-defect image is equivalent to h>=-1 because connected defects are bounded below and counts outside the image vanish. The tree/cycle split, graph-weight identities and face theorems provide the exceptional h=-1 and h=0 interpretation. connectedGraphDefectCount_eq_sum_classFibres gives the positive-defect grouping by marked reduced classes. These declarations are separate components of the displayed identity and following geometric classification.",
           "statementLabels": [
             "marked-reduced-cumulant-expansion"
           ],
           "statementNotes": {
-            "marked-reduced-cumulant-expansion": "The first theorem splits the exact normalized cumulant into defects -1, 0 and positive defects, with dimension weights N, 1 and N^(-h). The second partitions each positive-defect Wick count into marked reduced class fibres and supports grouped-defect-decomposition. The weight lemmas and tree face theorem supply the exceptional terms. degreeTwoCycleFace_card gives one or two faces according to the edge gluing data around the cycle; cycleTraceFace_card preserves the original trace face count through tree removal. Together these give the counting and normalization content of the proposition. No single listed theorem is a word-for-word formalization of its whole topological classification. No new Lean build or full proof certification was performed in this exposition revision."
+            "marked-reduced-cumulant-expansion": "The exact displayed cumulant identity is jointCumulant_eq_grouped_graph_defect_sum, with connectedGraphDefectCount denoted by mathfrak F_{K,h}(n). Its finite integer-defect image is equivalent to h>=-1 because connected defects are bounded below and counts outside the image vanish. The tree/cycle split, graph-weight identities and face theorems provide the exceptional h=-1 and h=0 interpretation. connectedGraphDefectCount_eq_sum_classFibres gives the positive-defect grouping by marked reduced classes. These declarations are separate components of the displayed identity and following geometric classification."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -1680,12 +1749,12 @@
             "marked-reduced-cumulant-expansion"
           ],
           "role": "component",
-          "note": "The first theorem splits the exact normalized cumulant into defects -1, 0 and positive defects, with dimension weights N, 1 and N^(-h). The second partitions each positive-defect Wick count into marked reduced class fibres and supports grouped-defect-decomposition. The weight lemmas and tree face theorem supply the exceptional terms. degreeTwoCycleFace_card gives one or two faces according to the edge gluing data around the cycle; cycleTraceFace_card preserves the original trace face count through tree removal. Together these give the counting and normalization content of the proposition. No single listed theorem is a word-for-word formalization of its whole topological classification. No new Lean build or full proof certification was performed in this exposition revision.",
+          "note": "The exact displayed cumulant identity is jointCumulant_eq_grouped_graph_defect_sum, with connectedGraphDefectCount denoted by mathfrak F_{K,h}(n). Its finite integer-defect image is equivalent to h>=-1 because connected defects are bounded below and counts outside the image vanish. The tree/cycle split, graph-weight identities and face theorems provide the exceptional h=-1 and h=0 interpretation. connectedGraphDefectCount_eq_sum_classFibres gives the positive-defect grouping by marked reduced classes. These declarations are separate components of the displayed identity and following geometric classification.",
           "statementLabels": [
             "marked-reduced-cumulant-expansion"
           ],
           "statementNotes": {
-            "marked-reduced-cumulant-expansion": "The first theorem splits the exact normalized cumulant into defects -1, 0 and positive defects, with dimension weights N, 1 and N^(-h). The second partitions each positive-defect Wick count into marked reduced class fibres and supports grouped-defect-decomposition. The weight lemmas and tree face theorem supply the exceptional terms. degreeTwoCycleFace_card gives one or two faces according to the edge gluing data around the cycle; cycleTraceFace_card preserves the original trace face count through tree removal. Together these give the counting and normalization content of the proposition. No single listed theorem is a word-for-word formalization of its whole topological classification. No new Lean build or full proof certification was performed in this exposition revision."
+            "marked-reduced-cumulant-expansion": "The exact displayed cumulant identity is jointCumulant_eq_grouped_graph_defect_sum, with connectedGraphDefectCount denoted by mathfrak F_{K,h}(n). Its finite integer-defect image is equivalent to h>=-1 because connected defects are bounded below and counts outside the image vanish. The tree/cycle split, graph-weight identities and face theorems provide the exceptional h=-1 and h=0 interpretation. connectedGraphDefectCount_eq_sum_classFibres gives the positive-defect grouping by marked reduced classes. These declarations are separate components of the displayed identity and following geometric classification."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -1713,12 +1782,12 @@
             "marked-reduced-cumulant-expansion"
           ],
           "role": "component",
-          "note": "The first theorem splits the exact normalized cumulant into defects -1, 0 and positive defects, with dimension weights N, 1 and N^(-h). The second partitions each positive-defect Wick count into marked reduced class fibres and supports grouped-defect-decomposition. The weight lemmas and tree face theorem supply the exceptional terms. degreeTwoCycleFace_card gives one or two faces according to the edge gluing data around the cycle; cycleTraceFace_card preserves the original trace face count through tree removal. Together these give the counting and normalization content of the proposition. No single listed theorem is a word-for-word formalization of its whole topological classification. No new Lean build or full proof certification was performed in this exposition revision.",
+          "note": "The exact displayed cumulant identity is jointCumulant_eq_grouped_graph_defect_sum, with connectedGraphDefectCount denoted by mathfrak F_{K,h}(n). Its finite integer-defect image is equivalent to h>=-1 because connected defects are bounded below and counts outside the image vanish. The tree/cycle split, graph-weight identities and face theorems provide the exceptional h=-1 and h=0 interpretation. connectedGraphDefectCount_eq_sum_classFibres gives the positive-defect grouping by marked reduced classes. These declarations are separate components of the displayed identity and following geometric classification.",
           "statementLabels": [
             "marked-reduced-cumulant-expansion"
           ],
           "statementNotes": {
-            "marked-reduced-cumulant-expansion": "The first theorem splits the exact normalized cumulant into defects -1, 0 and positive defects, with dimension weights N, 1 and N^(-h). The second partitions each positive-defect Wick count into marked reduced class fibres and supports grouped-defect-decomposition. The weight lemmas and tree face theorem supply the exceptional terms. degreeTwoCycleFace_card gives one or two faces according to the edge gluing data around the cycle; cycleTraceFace_card preserves the original trace face count through tree removal. Together these give the counting and normalization content of the proposition. No single listed theorem is a word-for-word formalization of its whole topological classification. No new Lean build or full proof certification was performed in this exposition revision."
+            "marked-reduced-cumulant-expansion": "The exact displayed cumulant identity is jointCumulant_eq_grouped_graph_defect_sum, with connectedGraphDefectCount denoted by mathfrak F_{K,h}(n). Its finite integer-defect image is equivalent to h>=-1 because connected defects are bounded below and counts outside the image vanish. The tree/cycle split, graph-weight identities and face theorems provide the exceptional h=-1 and h=0 interpretation. connectedGraphDefectCount_eq_sum_classFibres gives the positive-defect grouping by marked reduced classes. These declarations are separate components of the displayed identity and following geometric classification."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -1746,12 +1815,12 @@
             "marked-reduced-cumulant-expansion"
           ],
           "role": "component",
-          "note": "The first theorem splits the exact normalized cumulant into defects -1, 0 and positive defects, with dimension weights N, 1 and N^(-h). The second partitions each positive-defect Wick count into marked reduced class fibres and supports grouped-defect-decomposition. The weight lemmas and tree face theorem supply the exceptional terms. degreeTwoCycleFace_card gives one or two faces according to the edge gluing data around the cycle; cycleTraceFace_card preserves the original trace face count through tree removal. Together these give the counting and normalization content of the proposition. No single listed theorem is a word-for-word formalization of its whole topological classification. No new Lean build or full proof certification was performed in this exposition revision.",
+          "note": "The exact displayed cumulant identity is jointCumulant_eq_grouped_graph_defect_sum, with connectedGraphDefectCount denoted by mathfrak F_{K,h}(n). Its finite integer-defect image is equivalent to h>=-1 because connected defects are bounded below and counts outside the image vanish. The tree/cycle split, graph-weight identities and face theorems provide the exceptional h=-1 and h=0 interpretation. connectedGraphDefectCount_eq_sum_classFibres gives the positive-defect grouping by marked reduced classes. These declarations are separate components of the displayed identity and following geometric classification.",
           "statementLabels": [
             "marked-reduced-cumulant-expansion"
           ],
           "statementNotes": {
-            "marked-reduced-cumulant-expansion": "The first theorem splits the exact normalized cumulant into defects -1, 0 and positive defects, with dimension weights N, 1 and N^(-h). The second partitions each positive-defect Wick count into marked reduced class fibres and supports grouped-defect-decomposition. The weight lemmas and tree face theorem supply the exceptional terms. degreeTwoCycleFace_card gives one or two faces according to the edge gluing data around the cycle; cycleTraceFace_card preserves the original trace face count through tree removal. Together these give the counting and normalization content of the proposition. No single listed theorem is a word-for-word formalization of its whole topological classification. No new Lean build or full proof certification was performed in this exposition revision."
+            "marked-reduced-cumulant-expansion": "The exact displayed cumulant identity is jointCumulant_eq_grouped_graph_defect_sum, with connectedGraphDefectCount denoted by mathfrak F_{K,h}(n). Its finite integer-defect image is equivalent to h>=-1 because connected defects are bounded below and counts outside the image vanish. The tree/cycle split, graph-weight identities and face theorems provide the exceptional h=-1 and h=0 interpretation. connectedGraphDefectCount_eq_sum_classFibres gives the positive-defect grouping by marked reduced classes. These declarations are separate components of the displayed identity and following geometric classification."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -1779,12 +1848,12 @@
             "marked-reduced-cumulant-expansion"
           ],
           "role": "component",
-          "note": "The first theorem splits the exact normalized cumulant into defects -1, 0 and positive defects, with dimension weights N, 1 and N^(-h). The second partitions each positive-defect Wick count into marked reduced class fibres and supports grouped-defect-decomposition. The weight lemmas and tree face theorem supply the exceptional terms. degreeTwoCycleFace_card gives one or two faces according to the edge gluing data around the cycle; cycleTraceFace_card preserves the original trace face count through tree removal. Together these give the counting and normalization content of the proposition. No single listed theorem is a word-for-word formalization of its whole topological classification. No new Lean build or full proof certification was performed in this exposition revision.",
+          "note": "The exact displayed cumulant identity is jointCumulant_eq_grouped_graph_defect_sum, with connectedGraphDefectCount denoted by mathfrak F_{K,h}(n). Its finite integer-defect image is equivalent to h>=-1 because connected defects are bounded below and counts outside the image vanish. The tree/cycle split, graph-weight identities and face theorems provide the exceptional h=-1 and h=0 interpretation. connectedGraphDefectCount_eq_sum_classFibres gives the positive-defect grouping by marked reduced classes. These declarations are separate components of the displayed identity and following geometric classification.",
           "statementLabels": [
             "marked-reduced-cumulant-expansion"
           ],
           "statementNotes": {
-            "marked-reduced-cumulant-expansion": "The first theorem splits the exact normalized cumulant into defects -1, 0 and positive defects, with dimension weights N, 1 and N^(-h). The second partitions each positive-defect Wick count into marked reduced class fibres and supports grouped-defect-decomposition. The weight lemmas and tree face theorem supply the exceptional terms. degreeTwoCycleFace_card gives one or two faces according to the edge gluing data around the cycle; cycleTraceFace_card preserves the original trace face count through tree removal. Together these give the counting and normalization content of the proposition. No single listed theorem is a word-for-word formalization of its whole topological classification. No new Lean build or full proof certification was performed in this exposition revision."
+            "marked-reduced-cumulant-expansion": "The exact displayed cumulant identity is jointCumulant_eq_grouped_graph_defect_sum, with connectedGraphDefectCount denoted by mathfrak F_{K,h}(n). Its finite integer-defect image is equivalent to h>=-1 because connected defects are bounded below and counts outside the image vanish. The tree/cycle split, graph-weight identities and face theorems provide the exceptional h=-1 and h=0 interpretation. connectedGraphDefectCount_eq_sum_classFibres gives the positive-defect grouping by marked reduced classes. These declarations are separate components of the displayed identity and following geometric classification."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -1810,8 +1879,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1279,
-        "endLine": 1299
+        "line": 482,
+        "endLine": 504
       },
       "uses": [
         "fig:fuss-catalan"
@@ -1829,7 +1898,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-134"
+        "paper-proof-127"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -2012,8 +2081,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1315,
-        "endLine": 1318
+        "line": 520,
+        "endLine": 523
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -2177,8 +2246,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1329,
-        "endLine": 1347
+        "line": 534,
+        "endLine": 553
       },
       "uses": [
         "fig:corner-factors",
@@ -2196,7 +2265,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-145"
+        "paper-proof-138"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -2345,8 +2414,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1367,
-        "endLine": 1379
+        "line": 573,
+        "endLine": 585
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -2360,7 +2429,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-153"
+        "paper-proof-145"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -2479,8 +2548,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1394,
-        "endLine": 1402
+        "line": 602,
+        "endLine": 610
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -2611,8 +2680,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1412,
-        "endLine": 1424
+        "line": 620,
+        "endLine": 633
       },
       "uses": [
         "fixed-chain-piece-weight"
@@ -2627,7 +2696,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-166"
+        "paper-proof-159"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -2710,8 +2779,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1439,
-        "endLine": 1452
+        "line": 648,
+        "endLine": 662
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -2841,8 +2910,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1460,
-        "endLine": 1474
+        "line": 670,
+        "endLine": 685
       },
       "uses": [
         "chain-matrix-definition"
@@ -2859,7 +2928,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-181"
+        "paper-proof-174"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -3010,8 +3079,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1505,
-        "endLine": 1513
+        "line": 717,
+        "endLine": 725
       },
       "uses": [
         "fig:chain-decoration"
@@ -3144,8 +3213,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1547,
-        "endLine": 1564
+        "line": 759,
+        "endLine": 777
       },
       "uses": [
         "fixed-chain-piece-weight"
@@ -3162,7 +3231,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-207"
+        "paper-proof-200"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -3317,8 +3386,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1584,
-        "endLine": 1593
+        "line": 799,
+        "endLine": 808
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -3447,8 +3516,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1603,
-        "endLine": 1616
+        "line": 818,
+        "endLine": 832
       },
       "uses": [
         "corner-tree-table",
@@ -3466,7 +3535,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-223"
+        "paper-proof-217"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -3575,8 +3644,8 @@
     {
       "id": "exact-reconstruction",
       "kind": "proposition",
-      "title": "The raw reconstruction count",
-      "titleHtml": "The raw reconstruction count",
+      "title": "The reconstruction formula",
+      "titleHtml": "The reconstruction formula",
       "number": "3.13",
       "labels": [
         "exact-reconstruction",
@@ -3584,8 +3653,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1641,
-        "endLine": 1658
+        "line": 858,
+        "endLine": 875
       },
       "uses": [
         "marked-reduction-fibre-definition",
@@ -3612,7 +3681,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-234"
+        "paper-proof-227"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -3862,16 +3931,16 @@
       ],
       "sectionId": "uniform-analysis-section",
       "source": {
-        "line": 1696,
-        "endLine": 1732
+        "line": 910,
+        "endLine": 948
       },
       "uses": [
         "chain-kernel-analysis",
         "singular-endpoint-mass",
         "uniform-fuss-estimates",
         "critical-coefficient",
-        "B-asymptotic",
-        "B-upper-bound"
+        "B-upper-bound",
+        "B-asymptotic"
       ],
       "usesKind": "manuscript-cross-references",
       "leanAnchorIds": [
@@ -3888,7 +3957,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-324"
+        "paper-proof-318"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -4150,8 +4219,8 @@
       ],
       "sectionId": "uniform-analysis-section",
       "source": {
-        "line": 1761,
-        "endLine": 1783
+        "line": 978,
+        "endLine": 1002
       },
       "uses": [
         "block-preimage-series",
@@ -4168,7 +4237,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-277"
+        "paper-proof-269"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -4276,16 +4345,16 @@
     {
       "id": "positive-kernel-split",
       "kind": "lemma",
-      "title": "Positive chain-kernel split",
-      "titleHtml": "Positive chain-kernel split",
+      "title": "Nonnegative split",
+      "titleHtml": "Nonnegative split",
       "number": "4.3",
       "labels": [
         "positive-kernel-split"
       ],
       "sectionId": "uniform-analysis-section",
       "source": {
-        "line": 1840,
-        "endLine": 1872
+        "line": 1067,
+        "endLine": 1101
       },
       "uses": [
         "chain-matrix-entry"
@@ -4311,7 +4380,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-311"
+        "paper-proof-306"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -4740,16 +4809,15 @@
       ],
       "sectionId": "uniform-analysis-section",
       "source": {
-        "line": 1962,
-        "endLine": 2008
+        "line": 1199,
+        "endLine": 1248
       },
       "uses": [
-        "end-chain-encoding-preimages",
         "positive-kernel-split",
         "decorated-edge-preimage-series",
         "end-chain-factors",
-        "uniform-fuss-estimates",
         "chain-coefficient-bounds",
+        "uniform-fuss-estimates",
         "singular-entry-bound",
         "singular-entry-asymptotic"
       ],
@@ -4768,7 +4836,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-359"
+        "paper-proof-360"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -5039,8 +5107,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 2081,
-        "endLine": 2104
+        "line": 1323,
+        "endLine": 1348
       },
       "uses": [
         "singular-endpoint-mass",
@@ -5063,7 +5131,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-387"
+        "paper-proof-388"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -5237,8 +5305,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 2193,
-        "endLine": 2210
+        "line": 1439,
+        "endLine": 1455
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -5364,8 +5432,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 2220,
-        "endLine": 2230
+        "line": 1465,
+        "endLine": 1475
       },
       "uses": [
         "side-convolution-bound",
@@ -5382,7 +5450,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-432"
+        "paper-proof-433"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -5494,14 +5562,13 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 2268,
-        "endLine": 2276
+        "line": 1511,
+        "endLine": 1519
       },
       "uses": [
-        "grouped-defect-decomposition",
         "decoration-coefficient-bound",
         "side-convolution-bound",
-        "face-convolution-appendix",
+        "reduced-graph-lemma",
         "uniform-fuss-estimates",
         "decorated-edge-leading-asymptotic",
         "moving-fiber-riemann",
@@ -5634,8 +5701,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 2359,
-        "endLine": 2371
+        "line": 1600,
+        "endLine": 1613
       },
       "uses": [
         "side-convolution-bound",
@@ -5651,7 +5718,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-485"
+        "paper-proof-482"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -5701,11 +5768,10 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 2434,
-        "endLine": 2467
+        "line": 1674,
+        "endLine": 1710
       },
       "uses": [
-        "grouped-defect-decomposition",
         "one-diagram-bound",
         "real-map-count",
         "edge-scale-relation",
@@ -5723,7 +5789,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-525"
+        "paper-proof-519"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -5869,11 +5935,12 @@
       ],
       "sectionId": "wishart-section",
       "source": {
-        "line": 2592,
-        "endLine": 2620
+        "line": 1835,
+        "endLine": 1865
       },
       "uses": [
-        "tree-pruning-preimages",
+        "Fuss-Catalan-coefficients",
+        "fuss-catalan-tree-series",
         "matrix-determinant",
         "one-face-cycle-series"
       ],
@@ -5892,7 +5959,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-589"
+        "paper-proof-584"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -6131,8 +6198,8 @@
       ],
       "sectionId": "wishart-section",
       "source": {
-        "line": 2680,
-        "endLine": 2701
+        "line": 1919,
+        "endLine": 1943
       },
       "uses": [
         "matrix-determinant",
@@ -6150,7 +6217,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-630"
+        "paper-proof-620"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -6294,8 +6361,8 @@
       ],
       "sectionId": "uniform-coefficients-appendix",
       "source": {
-        "line": 2788,
-        "endLine": 2818
+        "line": 2036,
+        "endLine": 2068
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -6310,7 +6377,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-682"
+        "paper-proof-676"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -6459,8 +6526,8 @@
       ],
       "sectionId": "face-convolution-appendix",
       "source": {
-        "line": 2845,
-        "endLine": 2861
+        "line": 2095,
+        "endLine": 2111
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -6473,7 +6540,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-698"
+        "paper-proof-691"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [

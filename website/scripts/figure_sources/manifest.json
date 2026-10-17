@@ -8,7 +8,7 @@
   "figures": [
     {
       "label": "fig:trace-word",
-      "caption_tex": "The polygon for \\(Q_N^2\\) when \\(K=3\\). Its clockwise vertex-color word is \\(0,1,2,3,2,1,0,1,2,3,2,1,0\\). The upper and lower halves are the words \\(t=1\\) and \\(t=2\\). A color-\\(a\\) matrix arrow lies on its edge and points from row color \\(a-1\\) to column color \\(a\\). It follows the face direction on a \\(+\\)-edge and opposes it on a \\(-\\)-edge. The star marks the color-\\(3\\) corner of the first word.",
+      "caption_tex": "The polygon for \\(Q_N^2\\), \\(K=3\\), with clockwise vertex-color word \\(0,1,2,3,2,1,0,1,2,3,2,1,0\\). The upper and lower halves are words \\(t=1,2\\). Matrix arrows point from row color \\(a-1\\) to column color \\(a\\). The star marks the first color-\\(3\\) corner.",
       "alt": "A twelve-sided Q_N squared trace polygon at K equals three has clockwise colors zero one two three two one zero one two three two one zero. Colored arrows lie directly on every edge and always increase color. The first color-three corner is starred.",
       "slug": "trace-word",
       "pdf": "output/pdf/trace-word.pdf",
@@ -43,7 +43,7 @@
     },
     {
       "label": "fig:wick-gluing",
-      "caption_tex": "The local Wick gluing rule for color \\(a\\). (a) A matrix arrow points from the row endpoint of color \\(a-1\\) to the column endpoint of color \\(a\\); it agrees with the face direction on a \\(+\\)-edge and opposes it on a \\(-\\)-edge. (b) Since \\((X_a^{\\top})_{kl}=(X_a)_{lk}\\), the illustrated pairing identifies \\(i\\) with \\(l\\) and \\(j\\) with \\(k\\). After these identifications, both entries are \\((X_a)_{ij}\\), giving the expectation below the glued edge. The two aligned matrix arrows become the single arrow on that edge. The real Wick rule also permits pairings of two \\(+\\)-edges or two \\(-\\)-edges.",
+      "caption_tex": "Wick pairing for color \\(a\\). (a) Matrix arrows run from row color \\(a-1\\) to column color \\(a\\), following the face direction on \\(+\\)-edges and opposing it on \\(-\\)-edges. (b) Since \\((X_a^{\\top})_{kl}=(X_a)_{lk}\\), the pairing identifies \\(i=l\\) and \\(j=k\\), making both entries \\((X_a)_{ij}\\). The aligned arrows become one arrow. The real Wick rule also permits two \\(+\\)-edges or two \\(-\\)-edges to be paired.",
       "alt": "Two vertically aligned plus and minus edge excerpts have matrix arrows in the same direction and opposite face arrows. A covariance of X_ij with transpose X_kl is glued by identifying i with l and j with k. Below, a single ribbon edge represents the common X_ij entry.",
       "slug": "wick-gluing",
       "pdf": "output/pdf/wick-gluing.pdf",
@@ -79,7 +79,7 @@
     },
     {
       "label": "fig:polygon-gluing",
-      "caption_tex": "A polygon gluing and its colored ribbon graph, for \\(K=2\\) and \\(Q_N^2\\). (a) Pair the sides with the same letter: \\(A=(e_1,e_8)\\), \\(B=(e_2,e_3)\\), \\(C=(e_4,e_5)\\) and \\(D=(e_6,e_7)\\). Aligning matrix arrows identifies the four color-\\(1\\) vertices and leaves the four other vertices distinct. (b) The quotient is a four-arm tree; both sides of each edge are drawn. Its one boundary circuit reads \\(0,1,2,1,0,1,2,1,0\\), and its cyclic order records the polygon pairing. The star retains the first color-\\(2\\) corner. Matrix arrows are preserved by the gluing.",
+      "caption_tex": "A ribbon graph for \\(K=2\\) and \\(Q_N^2\\). (a) Pair \\(A=(e_1,e_8)\\), \\(B=(e_2,e_3)\\), \\(C=(e_4,e_5)\\), \\(D=(e_6,e_7)\\) with arrows aligned. The four color-\\(1\\) vertices merge; the others stay distinct. (b) The resulting ribbon graph is a four-arm tree with boundary word \\(0,1,2,1,0,1,2,1,0\\). Both edge sides are drawn; the cyclic order records the pairing. The star and matrix arrows are retained.",
       "alt": "An octagon at K equals two has four repeated edge letters A B B C C D D A. Gluing equal letters merges four color-one vertices into a central vertex, with four ribbon edges ending at leaves of colors zero two zero two. The first color-two corner remains starred.",
       "slug": "polygon-gluing",
       "pdf": "output/pdf/polygon-gluing.pdf",
@@ -112,7 +112,7 @@
     },
     {
       "label": "fig:ribbon-corners",
-      "caption_tex": "Ribbon data and a colored tree. (a) The three half-edges \\(h_1,h_2,h_3\\) at \\(v\\) determine three distinct corners \\(c_1,c_2,c_3\\). The two sides \\(s_e^+,s_e^-\\) of one edge are shown with boundary directions; the unclosed ends indicate that the edges continue beyond the drawing. (b) For \\(K=2\\), a plane tree with three arms of colors \\(2,1,0\\) has one boundary circuit, with color word \\(0121012101210\\) when read from a color-\\(0\\) leaf. Its three color-\\(2\\) corners \\(c_1,c_2,c_3\\) are distinct visits to the same vertex.",
+      "caption_tex": "(a) Three half-edges \\(h_1,h_2,h_3\\) determine corners \\(c_1,c_2,c_3\\). The directed sides \\(s_e^+,s_e^-\\) are distinct; open ends continue beyond the drawing. (b) For \\(K=2\\), the three-arm tree has boundary word \\(0121012101210\\) from a color-\\(0\\) leaf. Its color-\\(2\\) corners are three visits to the same vertex.",
       "alt": "Local three-valent ribbon vertex with all three half-edges, all three corners, and the two oppositely traversed sides of one open edge. A separate seven-vertex colored Y-tree has three length-two arms from a central color-two vertex to color-zero leaves, and three highlighted corners at the central vertex.",
       "slug": "ribbon-corners",
       "pdf": "output/pdf/ribbon-corners.pdf",
@@ -147,7 +147,7 @@
     },
     {
       "label": "fig:reduction",
-      "caption_tex": "Okounkov contraction. (a) Three chains join the two retained vertices; each chain has three internal vertices, and seven further vertices lie in attached trees. (b) Collapse the attached trees and carry the mark \\(\\zeta_r\\) to its root corner. (c) Remove the nine degree-two vertices and replace each chain by one edge to obtain the reduced theta graph \\(S\\); the mark is assigned to its corresponding side. In all three panels, \\(|E|-|V|=1\\). The mark keeps its boundary visit, not only its supporting vertex.",
+      "caption_tex": "Okounkov contraction. (a) Three chains, each with three internal vertices, join two retained vertices; seven further vertices lie in trees. (b) Collapse the trees and carry \\(\\zeta_r\\) to its root corner. (c) Replace the chains by edges, assigning the mark to a side of the reduced theta graph \\(S\\). Throughout, \\(|E|-|V|=1\\), and the mark keeps its boundary visit.",
       "alt": "Three stages of a theta-shaped ribbon graph. First, each of its three chains has three internal vertices and there are two attached branching trees. Next, the attached trees are removed and a highlighted mark is moved to its corner on the remaining graph. Last, the chains through all nine degree-two vertices are contracted to leave two vertices and three edges, with the corresponding marked side retained. The vertex and edge counts are eighteen and nineteen, eleven and twelve, then two and three.",
       "slug": "reduction",
       "pdf": "output/pdf/reduction.pdf",
@@ -181,7 +181,7 @@
     },
     {
       "label": "fig:marked-reduced",
-      "caption_tex": "Three marked reduced ribbon graphs with \\(s=3\\) and \\(|E|-|V|=1\\). Each graph is shown with its planar embedding. (a) A theta graph. (b) Two loops at one vertex. (c) Two loops joined by a bridge. Face \\(r\\) has a direction and a mark \\(\\zeta_r\\) in a side interior; the outer face is labeled \\(3\\). A loop contributes two half-edges. In (c), both sides of the bridge lie on the outer boundary circuit and are distinct sides. Euler's formula gives \\(\\chi=|V|-|E|+s=2\\) in each example.",
+      "caption_tex": "Planar marked reduced graphs with \\(s=3\\) and \\(|E|-|V|=1\\): (a) a theta graph; (b) two loops at one vertex; (c) two loops joined by a bridge. Face \\(r\\) has a direction and side mark \\(\\zeta_r\\); face \\(3\\) is outer. Loops contribute two half-edges, and the bridge has two distinct sides on the outer face. In each case, \\(\\chi=|V|-|E|+s=2\\).",
       "alt": "Three untwisted planar reduced ribbon graphs, each with three labeled oriented faces and one marked side per face: a theta graph with two vertices and three edges; a bouquet of two loops with one vertex of degree four; and a dumbbell of two loops and a bridge with two vertices of degree three. Both sides of the bridge border the same outer face.",
       "slug": "marked-reduced",
       "pdf": "output/pdf/marked-reduced.pdf",
@@ -215,7 +215,7 @@
     {
       "slug": "fuss-catalan",
       "label": "fig:fuss-catalan",
-      "caption_tex": "The first-branch decomposition, drawn for \\(K=3\\). The trivial tree has weight \\(1\\). In a nontrivial tree rooted at color \\(0\\), the first branch reaches color \\(K\\), giving one color-\\(K\\) corner of weight \\(z\\). The dashed wedges are \\(K+1\\) independent tree slots: one at each visited color \\(1,\\ldots,K\\), and the remaining branches at the root. This gives \\(F_K(z)=1+zF_K(z)^{K+1}\\).",
+      "caption_tex": "First-branch decomposition for \\(K=3\\). The trivial tree has weight \\(1\\). The first ascending branch contributes one color-\\(K\\) corner of weight \\(z\\); dashed wedges mark \\(K+1\\) corners for independent rooted trees, one at each path vertex. Hence \\(F_K(z)=1+zF_K(z)^{K+1}\\).",
       "alt": "A tree slot is decomposed into a trivial root or a path from color zero through one and two to three. Each of its four vertices carries an independent dashed tree slot, and the color-three corner contributes z. All mathematical labels are native TeX.",
       "pdf": "output/pdf/fuss-catalan.pdf",
       "svg": "output/svg/fuss-catalan.svg",
@@ -249,7 +249,7 @@
     {
       "slug": "corner-factors",
       "label": "fig:corner-factors",
-      "caption_tex": "The corner factors. The drawings use \\(K=3\\); the formulas below them hold for general \\(K\\). Black arrows read the retained passage in its face direction, blue segments are the tree paths added at the corner, and each dashed wedge contributes \\(F_K(z)\\). (a) A monotone passage has one slot. (b) A lower turn at color \\(i\\) reaches color \\(0\\) and returns, giving \\(i+1\\) slots. (c) An upper turn reaches color \\(K\\) and returns, giving \\(K-i+1\\) slots and one color-\\(K\\) corner of weight \\(z\\). The formulas include the length-zero paths at \\(i=0\\) and \\(i=K\\).",
+      "caption_tex": "Corner factors, drawn for \\(K=3\\). Black arrows give the face direction, blue segments are restored paths, and each dashed wedge contributes \\(F_K(z)\\). (a) Monotone passages have one exposed corner. (b) Lower turns reach \\(0\\) and return, leaving \\(i+1\\) exposed corners. (c) Upper turns reach \\(K\\) and return, leaving \\(K-i+1\\) exposed corners and a color-\\(K\\) corner of weight \\(z\\). The formulas hold for all \\(K\\), including the zero-length paths at \\(i=0,K\\).",
       "alt": "Three native TeX diagrams show a monotone color passage with one tree slot, a lower turn at color two with a blue path to zero and three slots, and an upper turn at color one with a blue path to three and three slots plus z. Their factors are F_K(z), F_K(z) to the i+1, and z F_K(z) to the K-i+1.",
       "pdf": "output/pdf/corner-factors.pdf",
       "svg": "output/svg/corner-factors.svg",
@@ -286,7 +286,7 @@
     {
       "slug": "chain-decoration",
       "label": "fig:chain-decoration",
-      "caption_tex": "Blocks and edge boundary data. (a) For \\(K=2\\), the retained blocks \\(01210\\), \\(010\\), and \\(01210\\) give \\((uv)^3(fg)^{10}\\), including their two joining lower turns but excluding the exterior lower corners; here \\(f=F_2(u)\\), \\(g=F_2(v)\\). The leader expands one corner of the middle upper turn. Its boundary passage \\(010\\) becomes \\(01210\\) by traversing both sides of one hanging edge \\(1-2\\), with factor \\(zF_2(z)^2\\). The other corner is restored independently. (b) The end chains \\(\\delta_x,\\delta_y\\) and edge gluing data form \\(\\delta_e\\); the middle block sequence is summed by \\((\\mathsf M_K)_{i_xi_y}\\). Terminal lower turns belong to the end chains, and retained-vertex corners are excluded. (c) Each edge has its own boundary data. A loop has two separate half-edges at its vertex, with the same vertex color as the bridge incidence there.",
+      "caption_tex": "Blocks and edge data. (a) For \\(K=2\\), the two \\(01210\\) block interiors, the \\(010\\) interior and the two joining lower turns contribute \\(3+3+2+2=10\\) exposed corners per side. The three upper turns give \\((uv)^3\\), so the weight is \\((uv)^3(fg)^{10}\\), where \\(f=F_2(u)\\), \\(g=F_2(v)\\). The two exterior lower-turn corners are excluded and counted in the end chains. The enlarged upper corner changes \\(010\\) to \\(01210\\) along both sides of a hanging edge \\(1-2\\), giving \\(zF_2(z)^2\\); the other side is restored independently. (b) The decoration \\(\\delta_e\\) records end chains \\(\\delta_x,\\delta_y\\) and edge identifications; \\((\\mathsf M_K)_{i_xi_y}\\) sums the middle blocks. Terminal lower turns belong to the end chains; retained-vertex corners are excluded. (c) A loop has two half-edges, sharing the bridge's vertex color.",
       "alt": "Three retained K=2 blocks 01210, 010, 01210 have two joining lower turns and weight (uv)^3(fg)^10. A thin leader links the actual middle color-one upper turn to an inset restoring one of its two independent corners. The inset shows two opposite boundary arrows along one blue hanging edge from color one to color two, making the boundary passage 01210 on that face side. One reduced edge is split into fixed left end delta_x, summed middle M_K, and fixed right end delta_y, with side variables u and v. A theta graph and a dumbbell graph with two loops have one delta boundary condition per edge, with labels outside the drawn edges.",
       "pdf": "output/pdf/chain-decoration.pdf",
       "svg": "output/svg/chain-decoration.svg",

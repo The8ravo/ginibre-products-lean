@@ -62,8 +62,10 @@ and `qa/pdf-qa.json` record the content, source and artifact-specific PDF checks
 symbol/equation links to the current TeX and exact Lean source signatures.
 The editor's current-source compilation is recorded separately. The earlier
 PDF and its receipt remain explicitly historical; current downloads are the
-revised TeX and the TeX/figure source bundle. The TeX embeds TikZ fallbacks, so
-it also compiles without the external vector PDF directory.
+revised TeX and the TeX/figure source bundle. The source bundle includes the TikZ fallback file loaded by the supplied
+TeX; keep figures/source/embedded-figures.tex beside the manuscript. The
+website now follows the author-supplied TeX in manuscript-baseline.tex, with
+only reversible Lean navigation annotations added.
 
 Click an underlined symbol to read its formal correspondence and open the
 exact Lean definition. Each mapped display has a compact **Lean** control;

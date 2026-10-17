@@ -420,7 +420,7 @@ class ActualManuscriptTests(unittest.TestCase):
         self.assertEqual(proof["source"]["line"], parsed_proof["source"]["line"])
         owning_sections = [section for section in self.paper["sections"] if 'id="' + proof["id"] + '"' in section["html"]]
         self.assertEqual(len(owning_sections), 1)
-        self.assertIn("The finite partition sum gives", owning_sections[0]["html"])
+        self.assertIn(self.parser.render(parsed_proof), owning_sections[0]["html"])
         self.assertIn('id="references"', self.paper["articleHtml"])
         self.assertIn("arxiv.org/abs/2508.17838v2", self.paper["articleHtml"])
 

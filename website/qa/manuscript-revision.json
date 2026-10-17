@@ -1,9 +1,10 @@
 {
-  "status": "author-requested-revision",
-  "previousAnnotatedSourceSha256": "e38e09625bd3ed3ca01a929dac0274f3a3c02a759fbebf8e5d6bd63044852105",
-  "approvedBaselineSha256": "832fdd621234e62c96bfda46269e153e35a624c8de86e96cb84cc24cec56239d",
+  "status": "author-supplied-source",
+  "previousAnnotatedSourceSha256": "464297eeba78d5e40b086f9432ccf2c52aca29f2b6c0cdf67b2bce90ec096f48",
+  "approvedBaselineSha256": "5dc1def4db7e8668a9378b8f7eb9605cff541251898c1cd8827e54a3e6f83c0c",
   "baselinePath": "scripts/manuscript-baseline.tex",
+  "attachmentId": "0f1f025b-5a28-43c4-8638-84e8cabd9f61",
   "historicalMainTheoremUnchanged": true,
   "figureCount": 9,
-  "scope": "Simplify ribbon language to embedded graph, face boundaries and Okounkov contraction; remove the intermediate pruned-core terminology. Shorten Definition 2.5, remove its degree-notation introduction, and consistently write edge/vertex cardinalities as |E| and |V|. Preserve corner/side marks, embedding, twists, mathematical counts and Section 4 architecture. Inspect all nine figures and synchronize labels, vector assets and native fallbacks."
+  "scope": "Render the author-supplied TeX verbatim, adding reversible Lean navigation only. Keep existing matching vector figures. No changes to author prose or mathematical content. The separate open Desktop manuscript is not edited by this website-only update."
 }
