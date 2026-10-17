@@ -300,6 +300,7 @@
         "GinibreProducts.Estimates.SideIncidence"
       ],
       "scopeLabels": [
+        "ribbon-boundary-data-definition",
         "reduced-diagram-definition",
         "side-count-lattice"
       ],
@@ -317,7 +318,8 @@
         "GinibreProducts.Ribbon.FlagMap.cornerFace"
       ],
       "scopeLabels": [
-        "reduced-diagram-definition",
+        "ribbon-boundary-data-definition",
+        "corner-passage-definition",
         "corner-tree-table"
       ],
       "note": "Ribbon/Flags.lean:66–73,156–164. A corner is an r1-orbit with both a vertex and a face; it is not identified with the vertex.",
@@ -333,7 +335,8 @@
         "GinibreProducts.Ribbon.TraceReducedCore.peakCorner"
       ],
       "scopeLabels": [
-        "one-Q-trace-word",
+        "ribbon-boundary-data-definition",
+        "marked-reduction-fibre-definition",
         "reduced-diagram-definition"
       ],
       "note": "Ribbon/TracePeakMark.lean:53–58 selects the end flag of the first word's last ascending factor; TraceReducedCore.peakCorner takes the associated corner orbit.",
@@ -402,7 +405,7 @@
         "GinibreProducts.Ribbon.PositiveTracePacket.natCard_packetAt_eq_literalUnsplitGraphCount"
       ],
       "scopeLabels": [
-        "reduced-diagram-definition",
+        "marked-reduction-fibre-definition",
         "exact-marked-coefficients"
       ],
       "note": "The literal original carrier is Fibre, whose Nat.card is the count; literalUnsplitGraphCount is the equivalent unweighted coefficient sum. Fibre is indexed by a positive-defect class and carries positivity hypotheses. The raw analytic representative is literalUnsplitGraphCount (LiteralFullSeries.lean:216–221), with actual P, cornerOwner, face sizes d and side incidence. Its identification with the original matching fiber uses the packet cardinality and class-fiber equivalence, rather than definitional equality. literalFullGraphSector is λ_K^(−p) times this count, not the raw count itself.",
@@ -445,23 +448,19 @@
     },
     {
       "id": "ribbon-defect-count",
-      "tex": "C_{K,h}(n)",
-      "title": "Exact connected Wick count at integer defect",
+      "tex": "C_{K,-1},\\quad C_{K,0}",
+      "title": "Local exceptional tree and cycle Wick counts",
       "qualifiedNames": [
-        "GinibreProducts.Ribbon.connectedGraphDefectCount",
-        "GinibreProducts.Limits.ActualFixedGraphComparison.fixedLiteralDefectCount",
-        "GinibreProducts.ActualPositiveCounts.positiveDefectCounts"
+        "GinibreProducts.Ribbon.connectedGraphDefectCount"
       ],
       "scopeLabels": [
-        "normalized-surface-cumulant-expansion",
-        "grouped-defect-decomposition"
+        "exceptional-diagram-subsection",
+        "one-face",
+        "two-faces"
       ],
-      "note": "Ribbon/TraceWeight.lean:134–139. A finite fiber cardinality over CompatibleTraceConnectedMatching; h is an integer, including exceptional −1 and 0. connectedGraphDefectCount K n h is a natural cardinality of the exact connected compatible matching fiber at integer h (TraceWeight.lean:136–139). The positive-defect graph-class sum fixedLiteralDefectCount uses natural h and E∈[h+1,3h]; equality to the real cast of the matching count is supplied by positiveDefectCounts, not definitional equality. defines the original finite matching count; TraceWeight.lean:134–139 defines it as a filtered cardinality of CompatibleTraceConnectedMatching. This is the primary definition link for C, including its exceptional specializations. It is not oneFaceCycleCoefficient or twoFaceCycleCoefficient.",
+      "note": "Section 6 uses only the local exceptional abbreviations C_{K,-1} and C_{K,0}: respectively, the actual original one-face tree count and the one- or two-face cycle-core count. connectedGraphDefectCount is their common formal cardinality carrier at defects -1 and 0, with the number of faces specified by the local arguments. Positive defects are written in the manuscript as marked reduced fibre sums; this symbol has no global C_{K,h} aliases.",
       "role": "definition",
-      "match": [
-        "C_{K,h}(n)",
-        "C_{K,h}"
-      ]
+      "match": []
     },
     {
       "id": "ribbon-joint-cumulant",
@@ -594,7 +593,8 @@
         "GinibreProducts.Decorations.lowerColorChainEquiv"
       ],
       "scopeLabels": [
-        "block-compression-preimages",
+        "chain-matrix-definition",
+        "chain-matrix-geometric-series",
         "decorated-edge-preimage-series"
       ],
       "note": "Series/BivariateChain.lean:271–275. The formal geometric series uses reversed lower indices; exterior lower-turn corners remain outside the middle chain.",
@@ -1553,7 +1553,7 @@
     },
     {
       "id": "limits-normalized-defect-sector",
-      "tex": "N^{-h}\\lambda_K^{-p}C_{K,h}(n)",
+      "tex": "N^{-h}\\lambda_K^{-p}\\sum_{\\substack{[(S,\\zeta)]:\\\\|E(S)|-|V(S)|=h}}\\mathfrak F_{K,S,\\zeta}(n)",
       "title": "Normalized defect sector",
       "qualifiedNames": [
         "GinibreProducts.DefectTruncation.defectTerm",
@@ -1566,13 +1566,13 @@
         "large-defect-tail",
         "all-graph-tail"
       ],
-      "note": "defectTerm uses h:ℤ and integer zpow for N (DefectTruncation.lean:30–32). The literal finite-class sector uses h:ℕ and real exponent −(h:ℝ), and includes the sum over E and actual map classes (ActualFixedGraphSector.lean:34–43). The bridge theorem converts exponents and substitutes an exact unweighted count equality. DefectTruncation.lean:30–32 defines lambda(K)^(-sum n) times the original count times N^(-h). This specializes to the N multiplier in the tree sector and no N multiplier in the cycle sector. The paper does not give this expression an extra symbol.",
+      "note": "defectTerm uses h:ℤ and integer zpow for N (DefectTruncation.lean:30–32). The literal finite-class sector uses h:ℕ and real exponent −(h:ℝ), and includes the sum over E and actual map classes (ActualFixedGraphSector.lean:34–43). The bridge theorem converts exponents and substitutes an exact unweighted count equality. DefectTruncation.lean:30–32 defines lambda(K)^(-sum n) times the original count times N^(-h). This specializes to the N multiplier in the tree sector and no N multiplier in the cycle sector. The paper does not give this expression an extra symbol. For positive h, the revised manuscript writes the original Wick count as the sum over marked reduced fibres. The formal defect-count carrier and its exact class partition provide that identification; no global manuscript C_{K,h} is introduced.",
       "role": "definition",
       "match": []
     },
     {
       "id": "limits-defect-support",
-      "tex": "\\{h:C_{K,h}(n)>0\\}",
+      "tex": "\\{h:\\text{a connected Wick gluing has defect }h\\}",
       "title": "Actual finite support of graph defects",
       "qualifiedNames": [
         "GinibreProducts.Ribbon.connectedGraphDefectImage",
@@ -1582,15 +1582,13 @@
         "large-defect-tail",
         "all-graph-tail"
       ],
-      "note": "The Lean finite set is the image of the exact connected matching carrier under integer graph defect (TraceWeight.lean:129–139); its equality to positive support is proved. It is not an artificially chosen finite cutoff for an infinite genus sum.",
+      "note": "The finite formal set is the image of the actual connected compatible matching carrier under integer graph defect. The positivity-support theorem relates this image to its finite fibre cardinalities. In the revised manuscript, positive-defect cardinalities are written as sums over marked reduced fibres, while the exceptional -1 and 0 counts are local to Section 6.",
       "role": "definition",
-      "match": [
-        "\\{h:C_{K,h}(n)>0\\}"
-      ]
+      "match": []
     },
     {
       "id": "limits-fixed-cutoff-tail",
-      "tex": "\\sum_{h\\geq H}N^{-h}\\lambda_K^{-p}C_{K,h}(n)",
+      "tex": "\\sum_{h\\geq H}N^{-h}\\lambda_K^{-p}\\sum_{\\substack{[(S,\\zeta)]:\\\\|E(S)|-|V(S)|=h}}\\mathfrak F_{K,S,\\zeta}(n)",
       "title": "Normalized tail from a fixed defect cutoff",
       "qualifiedNames": [
         "GinibreProducts.DefectTruncation.imageTail",
@@ -1600,13 +1598,13 @@
       "scopeLabels": [
         "all-graph-tail"
       ],
-      "note": "imageTail H is STRICTLY h>H on the actual finite defect image (DefectTruncation.lean:43–46). The paper's h≥H tail for natural H≥1 is imageTail (H−1). imageTail_eq_ge_succ gives h>H iff h≥H+1; counts outside the actual image are zero, so the finite image formula represents the full displayed sum.",
+      "note": "imageTail H is STRICTLY h>H on the actual finite defect image (DefectTruncation.lean:43–46). The paper's h≥H tail for natural H≥1 is imageTail (H−1). imageTail_eq_ge_succ gives h>H iff h≥H+1; counts outside the actual image are zero, so the finite image formula represents the full displayed sum. For positive h, the revised manuscript writes the original Wick count as the sum over marked reduced fibres. The formal defect-count carrier and its exact class partition provide that identification; no global manuscript C_{K,h} is introduced.",
       "role": "definition",
       "match": []
     },
     {
       "id": "limits-high-defect-tail",
-      "tex": "\\sum_{h>6p}N^{-h}\\lambda_K^{-p}C_{K,h}(n)",
+      "tex": "\\sum_{h>6p}N^{-h}\\lambda_K^{-p}\\sum_{\\substack{[(S,\\zeta)]:\\\\|E(S)|-|V(S)|=h}}\\mathfrak F_{K,S,\\zeta}(n)",
       "title": "Complete high-defect tail",
       "qualifiedNames": [
         "GinibreProducts.DefectTruncation.imageTail",
@@ -1617,13 +1615,13 @@
         "large-defect-tail",
         "all-graph-tail"
       ],
-      "note": "Use imageTail (6*Σj n j) with p=Σj n j. connectedGraphDefectImage_high_tail_uniformly_small states eventual uniform ε-smallness over the full power window, not literally a Tendsto of a supremum. The support theorem h≤Kp identifies the finite expression with the entire actual high tail.",
+      "note": "Use imageTail (6*Σj n j) with p=Σj n j. connectedGraphDefectImage_high_tail_uniformly_small states eventual uniform ε-smallness over the full power window, not literally a Tendsto of a supremum. The support theorem h≤Kp identifies the finite expression with the entire actual high tail. For positive h, the revised manuscript writes the original Wick count as the sum over marked reduced fibres. The formal defect-count carrier and its exact class partition provide that identification; no global manuscript C_{K,h} is introduced.",
       "role": "definition",
       "match": []
     },
     {
       "id": "limits-moderate-tail",
-      "tex": "\\sum_{H<h\\leq6p}N^{-h}\\lambda_K^{-p}C_{K,h}(n)",
+      "tex": "\\sum_{H<h\\leq6p}N^{-h}\\lambda_K^{-p}\\sum_{\\substack{[(S,\\zeta)]:\\\\|E(S)|-|V(S)|=h}}\\mathfrak F_{K,S,\\zeta}(n)",
       "title": "Moderate part of the defect tail",
       "qualifiedNames": [
         "GinibreProducts.DefectTruncation.moderateImageTail",
@@ -1633,13 +1631,13 @@
         "moderate-defect-bound",
         "all-graph-tail"
       ],
-      "note": "Definition in Main/DefectTails.lean:26–30 keeps the strict lower cutoff H<h and integer upper cutoff h≤6p. The splitting theorem is exact but retains H<h in the high part too; replacing that high part by imageTail (6p) is a subsequent inequality.",
+      "note": "Definition in Main/DefectTails.lean:26–30 keeps the strict lower cutoff H<h and integer upper cutoff h≤6p. The splitting theorem is exact but retains H<h in the high part too; replacing that high part by imageTail (6p) is a subsequent inequality. For positive h, the revised manuscript writes the original Wick count as the sum over marked reduced fibres. The formal defect-count carrier and its exact class partition provide that identification; no global manuscript C_{K,h} is introduced.",
       "role": "definition",
       "match": []
     },
     {
       "id": "limits-uniform-tail-property",
-      "tex": "\\lim_{H\\to\\infty}\\limsup_{N\\to\\infty}\\sup_{n/a_N\\in U}\\sum_{h\\geq H}N^{-h}\\lambda_K^{-p}C_{K,h}(n)=0",
+      "tex": "\\lim_{H\\to\\infty}\\limsup_{N\\to\\infty}\\sup_{n/a_N\\in U}\\sum_{h\\geq H}N^{-h}\\lambda_K^{-p}\\sum_{\\substack{[(S,\\zeta)]:\\\\|E(S)|-|V(S)|=h}}\\mathfrak F_{K,S,\\zeta}(n)=0",
       "title": "Uniform smallness after a fixed cutoff",
       "qualifiedNames": [
         "GinibreProducts.DefectTruncation.UniformImageTails"
@@ -1647,7 +1645,7 @@
       "scopeLabels": [
         "all-graph-tail"
       ],
-      "note": "The formal property is ∀η>0 ∃H₀ ∀H≥H₀, eventually N, ∀n in powerWindow, imageTail H<η (DefectTruncation.lean:222–225). It uses strict tails and an ε,M rectangle containing U, so the paper's inclusive cutoff needs the shift noted under imageTail. This is a quantifier-form encoding of the nonnegative iterated-tail limit, not a definition of its written limsup/sup expression.",
+      "note": "The formal property is ∀η>0 ∃H₀ ∀H≥H₀, eventually N, ∀n in powerWindow, imageTail H<η (DefectTruncation.lean:222–225). It uses strict tails and an ε,M rectangle containing U, so the paper's inclusive cutoff needs the shift noted under imageTail. This is a quantifier-form encoding of the nonnegative iterated-tail limit, not a definition of its written limsup/sup expression. For positive h, the revised manuscript writes the original Wick count as the sum over marked reduced fibres. The formal defect-count carrier and its exact class partition provide that identification; no global manuscript C_{K,h} is introduced.",
       "role": "definition",
       "match": []
     },
@@ -2311,8 +2309,8 @@
       ],
       "role": "component",
       "note": "The general model-coordinate Wick theorem supplies the two-slot Kronecker covariance, and scaledMatrix supplies N^(-1). These are components of the displayed four-index formula, not a dedicated theorem with that literal conclusion.",
-      "targetId": "paper-display-038",
-      "targetTexSha256": "085a91ff69ead0651d96e605c83e5557292357ada13be1be3ca906ced1eabd5e"
+      "targetId": "paper-display-039",
+      "targetTexSha256": "f2f655f9590c2e61ef7a25f8f4526b38b70e1da82bd6b5964e7da3e4947675b8"
     },
     {
       "label": "navigation-joint-cumulant-definition",
@@ -2322,7 +2320,7 @@
       ],
       "role": "component",
       "note": "Lean defines joint cumulants by recursive partition inversion and proves their inverse moment relation. These links support the same cumulant convention; they do not literally state the displayed signed Möbius sum.",
-      "targetId": "paper-display-048",
+      "targetId": "paper-display-056",
       "targetTexSha256": "260d920e1be8e5481be597bba02d6e095acbaa9d1a9585342f36f7428c08bb0b"
     },
     {
@@ -2375,29 +2373,20 @@
       ],
       "role": "component",
       "note": "Minimum degree three and handshaking give the size bounds and degree-excess identity. The lower edge bound uses nonempty vertices. The trivalence criterion is a separate linked theorem.",
-      "targetId": "paper-display-083",
+      "targetId": "paper-display-100",
       "targetTexSha256": "13c61d0a0c95810e2719f489a3ef34091e99ce4440bafc73993b9a99ba1fac82"
-    },
-    {
-      "label": "navigation-defect-count-definition",
-      "qualifiedNames": [
-        "GinibreProducts.Ribbon.connectedGraphDefectCount"
-      ],
-      "role": "definition",
-      "note": "The carrier consists of actual compatible connected Wick matchings. Its integer-defect fibre is counted before any spectral or dimension normalization.",
-      "targetId": "paper-display-090",
-      "targetTexSha256": "b3cebf1f420f949df5b4809b6087af3cf0b47db8b89b68ffdb0f58c04bf1e3a3"
     },
     {
       "label": "normalized-surface-cumulant-expansion",
       "qualifiedNames": [
-        "GinibreProducts.Ribbon.jointCumulant_eq_grouped_graph_defect_sum",
-        "GinibreProducts.Ribbon.connectedGraphDefectImage_ge_face_sub_two",
-        "GinibreProducts.Ribbon.connectedGraphDefectCount",
-        "GinibreProducts.Ribbon.jointCumulant_eq_tree_cycle_positive_defects"
+        "GinibreProducts.Ribbon.jointCumulant_eq_tree_cycle_positive_defects",
+        "GinibreProducts.Ribbon.TracePositiveClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
+        "GinibreProducts.Ribbon.traceGraph_dimensionWeight_eq_zpow",
+        "GinibreProducts.Ribbon.traceMatching_defect_neg_one_faces_eq_one",
+        "GinibreProducts.Ribbon.FlagMap.degreeTwoCycleFace_card"
       ],
-      "role": "identity",
-      "note": "The main equality is a finite sum over the actual defect image, rather than an explicitly infinite sum h≥s−2; the support theorem puts that image in the stated range. Coefficients off the image are zero by the finite fiber definition. All trace normalizations match. The exact finite formal sum is over connectedGraphDefectImage; absent integer defects have zero count. The final split theorem supplies the tree/cycle/positive-defect form used by Section 6. The displayed infinite-support notation is represented by this finite support identity, not by defining C as a limiting coefficient."
+      "role": "component",
+      "note": "The revised formula separates literal tree and cycle-core Wick sums, of weights N and 1, from the positive-defect marked reduced fibre sums of weight N^(-h). The exact normalized cumulant split and finite class-fibre partition supply these parts separately; the graph-weight identity supplies the dimension power. Tree support and cycle face-cardinality components support the exceptional face ranges. No global manuscript coefficient C_{K,h} is defined, and the listed algebraic/counting components are not a single formalization of the full geometric description."
     },
     {
       "label": "grouped-defect-decomposition",
@@ -2406,10 +2395,10 @@
         "GinibreProducts.Limits.ActualClassCountSum.connectedGraphDefectCount_eq_sum_presented"
       ],
       "role": "identity",
-      "note": "For positive h, the original coefficient is the finite sum of cardinalities of original marked-class fibers. The presented-matching version adds the unique representative chart without changing cardinality. The additional identification of a fiber with its coefficient sum is linked at exact-marked-coefficients."
+      "note": "For positive h, the original connected compatible Wick-gluing cardinality is partitioned by its actual marked reduced isomorphism class, and equals the sum of the corresponding Fibre cardinalities. The presented-matching version adds the unique representative chart without changing cardinality. This is the positive-defect fibre partition; it does not introduce a global C_{K,h}. The separate exact reconstruction proposition identifies each raw fibre count with its marked coefficient sum."
     },
     {
-      "label": "navigation-fuss-tree-equation",
+      "label": "fuss-catalan-tree-equation",
       "qualifiedNames": [
         "GinibreProducts.fussCatalanSeries_equation",
         "GinibreProducts.constantCoeff_fussCatalanSeries",
@@ -2417,9 +2406,7 @@
         "GinibreProducts.fussCatalanSeriesOver_equation"
       ],
       "role": "identity",
-      "note": "The linked results give the formal equation F=1+X F^(K+1), constant coefficient one, and uniqueness. The series is constructed over natural coefficients and extended to the chosen coefficient ring.",
-      "targetId": "paper-display-107",
-      "targetTexSha256": "9c00df31df1b4e8815e53fd858304935f8b6de4389a5de5abc404a253a675beb"
+      "note": "The stable labeled equation defines the formal tree series by F=1+z F^(K+1) and constant coefficient one. The linked algebraic results give the equation, initial coefficient and uniqueness; the actual phased contour interpretation is supplied by the separate fuss-catalan-tree-series statement mapping."
     },
     {
       "label": "Fuss-Catalan-coefficients",
@@ -2478,11 +2465,11 @@
       ],
       "role": "component",
       "note": "The theorem sums the independent intermediate colors and gives B(DB)^n at reversed endpoints, with n=L-1. It supplies the summed matrix-product step; it is a component of the displayed fixed-color product.",
-      "targetId": "paper-display-134",
-      "targetTexSha256": "d1102b9d557782fa6a9efa16ca37e319587b814c3f39bef98dfd38017ce7609f"
+      "targetId": "paper-display-195",
+      "targetTexSha256": "8c9e67179fea0a1520f007a2e2f57cd15174ab28c7fd89f36b9e286b17760462"
     },
     {
-      "label": "navigation-nonempty-chain-matrix",
+      "label": "chain-matrix-geometric-series",
       "qualifiedNames": [
         "GinibreProducts.matrixFormalBlockChain",
         "GinibreProducts.matrixFormalBlockChain_eq_mul_inverse",
@@ -2490,20 +2477,7 @@
         "GinibreProducts.Decorations.LiteralMiddleChainSeries.bivariateCoeff_prefix_fussChain"
       ],
       "role": "identity",
-      "note": "The matrix geometric construction is finite at each coefficient and equals B(1-DB)^(-1) under the vanishing constant-block hypothesis. The bivariate specialization and literal finite sum use the stated reversed lower indices.",
-      "targetId": "paper-display-138",
-      "targetTexSha256": "89f964d4bbed6181a8ddca5957a20b99ddb502a22fa2a08f8f28f51cca74caf3"
-    },
-    {
-      "label": "navigation-open-chain-split",
-      "qualifiedNames": [
-        "GinibreProducts.Decorations.LiteralOpenChainCoding.endpointWordsDataEquiv",
-        "GinibreProducts.Decorations.LiteralOpenChainCoding.ExteriorChainData"
-      ],
-      "role": "component",
-      "note": "Positive endpoint unit words are equivalent to direct words or two outward ends with a literal middle. The surrounding ribbon data retain strip compatibility. These carriers support the split together with its direct-chain alternative.",
-      "targetId": "paper-display-143",
-      "targetTexSha256": "ddec9f29b5a224c43cddc66f37c06db76977a7549505df6a7297a02b9ccd3d4d"
+      "note": "The stable labeled identity uses the coefficientwise finite geometric construction and its equality to B(1-DB)^(-1), under the zero constant-block hypothesis. The formal algebra and the literal nonempty block enumeration are separate components. Lean uses reversed lower-color indices; both exterior lower-turn corners remain outside the middle chain."
     },
     {
       "label": "end-chain-factors",

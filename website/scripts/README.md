@@ -97,7 +97,7 @@ definition is retained as a secondary specification link.
 ## Explicit manuscript annotations
 
 The reviewed manuscript contains `\leanref{fully.qualified.name}` calls
-immediately after all 19 numbered statements. The small preamble macro
+immediately after all 36 numbered statements. The small preamble macro
 prints each exact name with `\nolinkurl` for safe line breaking in the PDF.
 The website parser records these calls as source annotations and renders
 the names through its correspondence footer. They do not become extra
@@ -134,10 +134,10 @@ explicit names are looked up in the retained source closure and must
 resolve exactly, or generation reports an error. A newly resolved name
 without curated metadata is conservatively a `component`, not a complete
 proof. The roles `proof`, `component`, `definition`, and `specification` are
-kept distinct. In particular, Definitions 2.2, 3.1, and 5.3 link actual
+kept distinct. In particular, Definition environments link actual
 carriers or definitions rather than receiving theorem-proof badges.
 
-`qa/statement-coverage.json` contains all 19 statements, their shared notes,
+`qa/statement-coverage.json` contains all 36 statements, their shared notes,
 and their exact declarations, source signatures, file/line locations, and
 SHA256 hashes. It checks those hashes against both the current local Lean
 files and the separately generated `dist/proof-data.json` retained module
@@ -166,7 +166,7 @@ math row breaks, escaping, accent conversion, unknown-construct retention,
 all section/statement/proof/label inventories, every content node's presence
 exactly once, unique anchors, all local fragment links, preservation of every
 display formula and the inline formula count, the separately placed main
-proof, the bibliography, the unchanged manuscript hash, and every selected
+proof, the bibliography, the approved revised-baseline hash and unchanged historical main theorem, and every selected
 Lean source line/hash. They also check explicit annotation ownership,
 complete numbered-statement coverage, definition/proof roles, byte-exact
 original recovery, namespaces, same-line attributes, and local `letI` in
@@ -176,11 +176,11 @@ PATH Node precedence, and the requirement that a fallback runtime actually
 exist. They do not need a second checkout, temporary source files, or a
 network connection.
 
-The current content contains six sections, 19 statements, 16 proofs, 100
-labels, 60 numbered equations, 97 resolved cross-references, one bibliography
-entry, and 400 selected Lean anchors. Every numbered item is mapped: 79
-explicit statement references cover all 19 items, with supporting definitions
-included in the source index. All 22 content tests pass. All 841 formulas (684 inline and 157
+The current content contains six main sections, two appendices, 36 statements, 24 proofs, 130
+labels, 62 numbered equations, 163 resolved cross-references, one bibliography
+entry, and 447 selected Lean anchors. Every numbered item is mapped: 151
+explicit statement references cover all 36 items, with supporting definitions
+included in the source index. All 31 parser/content tests and 6 navigation tests pass. All 951 formulas (787 inline and 164
 display rows) parse successfully with the local KaTeX 0.19.0 library using
 `throwOnError: true` and `strict: error`. The only trusted math extension is
 `href` to an exact reviewed `#symbol-ID` fragment; arbitrary URLs, other
@@ -188,8 +188,8 @@ trusted commands, and unknown fragments are rejected.
 
 ## Symbols and displayed equations
 
-`navigation_links.json` is the reviewed map for 123 notation entries and 71
-formula correspondences: all 60 numbered equations and 11 unnumbered defining
+`navigation_links.json` is the reviewed map for 123 notation entries and 69
+formula correspondences: all 62 numbered equations and seven unnumbered defining
 displays. It does not claim that every formula has a single literal Lean
 theorem. Component notes retain changes of normalization, zero-based indices,
 coefficient representations, and hypotheses. The original matching count and
@@ -198,7 +198,7 @@ the separately defined generating coefficient are kept distinct.
 The TeX uses `\leansymbol{ID}{original math}` inside formulas and
 `\leanequation{LABEL}` after mapped displays. Its removable macro and equation
 annotation blocks leave the mathematical manuscript byte-identical to the
-designated original after stripping. The current source has 462 clickable
+approved illustrated baseline after stripping. The current source has 488 clickable
 symbol occurrences; the key also includes glossary-only objects and composed
 expressions. Whole composite estimates are not automatically linked over the
 top of their constituent named symbols.
@@ -232,3 +232,15 @@ artifact-specific `qa/pdf-qa.json` remains a dated record for its own named PDF
 and source hash; it does not attest a different later source snapshot.
 `math-validation.json` records the HTML and KaTeX hashes. This syntactic
 validation does not replace the frontend's separate browser/layout review.
+
+## Illustrated revision and downloads
+
+The author-requested revision is recorded in `qa/manuscript-revision.json`;
+`manuscript-baseline.tex` is its approved unannotated source. All annotation
+audits compare that revision, while an independent historical hash protects
+the original main theorem. Figures use `\paperfigure{slug}`, local SVG assets
+and `figure_manifest.json`; alphabetic appendix counters follow LaTeX.
+
+`package_manuscript.py --source "../product RMT.tex"` prepares the current
+TeX and vector-figure ZIP, validating every member and the rendered-source hash.
+The PDF link labeled Earlier PDF retains its historical source-specific receipt.

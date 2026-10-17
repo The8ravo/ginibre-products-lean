@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="6.5in" height="6.513889in" viewBox="0 0 468 469">
+<title>chain decoration</title>
+<g stroke-linecap="round" stroke-linejoin="round">
+<text x="10.000" y="16.000" fill="#222222" font-family="Arial" font-size="11.000" font-weight="bold">(a) Two blocks and their joining lower turn, K = 2</text>
+<path d="M 56.000,47.000 L 204.000,47.000 L 204.000,138.000 L 56.000,138.000 Z" stroke="none" stroke-width="1" fill="#E6EEF2"/>
+<path d="M 256.000,47.000 L 404.000,47.000 L 404.000,138.000 L 256.000,138.000 Z" stroke="none" stroke-width="1" fill="#E6EEF2"/>
+<path d="M 30.000,128.000 L 80.000,94.000 L 130.000,60.000 L 180.000,94.000 L 230.000,128.000 L 280.000,94.000 L 330.000,60.000 L 380.000,94.000 L 430.000,128.000" stroke="#222222" stroke-width="1.8" fill="none"/>
+<circle cx="30.000" cy="128.000" r="3.600" fill="#FFFFFF" stroke="#222222" stroke-width="0.9"/>
+<text x="27.000" y="117.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">0</text>
+<circle cx="80.000" cy="94.000" r="3.600" fill="#222222" stroke="#222222" stroke-width="0.9"/>
+<text x="77.000" y="83.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">1</text>
+<circle cx="130.000" cy="60.000" r="3.600" fill="#222222" stroke="#222222" stroke-width="0.9"/>
+<text x="127.000" y="49.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">2</text>
+<circle cx="180.000" cy="94.000" r="3.600" fill="#222222" stroke="#222222" stroke-width="0.9"/>
+<text x="177.000" y="83.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">1</text>
+<circle cx="230.000" cy="128.000" r="3.600" fill="#A05D32" stroke="#222222" stroke-width="0.9"/>
+<text x="227.000" y="117.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">0</text>
+<circle cx="280.000" cy="94.000" r="3.600" fill="#222222" stroke="#222222" stroke-width="0.9"/>
+<text x="277.000" y="83.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">1</text>
+<circle cx="330.000" cy="60.000" r="3.600" fill="#222222" stroke="#222222" stroke-width="0.9"/>
+<text x="327.000" y="49.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">2</text>
+<circle cx="380.000" cy="94.000" r="3.600" fill="#222222" stroke="#222222" stroke-width="0.9"/>
+<text x="377.000" y="83.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">1</text>
+<circle cx="430.000" cy="128.000" r="3.600" fill="#FFFFFF" stroke="#222222" stroke-width="0.9"/>
+<text x="427.000" y="117.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">0</text>
+<text x="101.571" y="157.000" fill="#222222" font-family="Times New Roman" font-size="10.500">block interior</text>
+<text x="301.571" y="157.000" fill="#222222" font-family="Times New Roman" font-size="10.500">block interior</text>
+<text x="192.089" y="180.000" fill="#222222" font-family="Times New Roman" font-size="10.500">joining lower turn</text>
+<path d="M 230.000,165.000 L 230.000,135.000" stroke="#707070" stroke-width="0.7" fill="none"/>
+<text x="140.146" y="207.000" fill="#222222" font-family="Times New Roman" font-size="14.000" font-style="italic">uv(fg)</text>
+<text x="173.573" y="201.260" fill="#222222" font-family="Times New Roman" font-size="10.220" font-style="italic">3</text>
+<text x="178.683" y="207.000" fill="#222222" font-family="Times New Roman" font-size="14.000" font-style="italic"> · (fg) · uv(fg)</text>
+<text x="253.325" y="201.260" fill="#222222" font-family="Times New Roman" font-size="10.220" font-style="italic">3</text>
+<text x="258.435" y="207.000" fill="#222222" font-family="Times New Roman" font-size="14.000" font-style="italic"> = (uv)</text>
+<text x="297.420" y="201.260" fill="#222222" font-family="Times New Roman" font-size="10.220" font-style="italic">2</text>
+<text x="302.530" y="207.000" fill="#222222" font-family="Times New Roman" font-size="14.000" font-style="italic">(fg)</text>
+<text x="322.744" y="201.260" fill="#222222" font-family="Times New Roman" font-size="10.220" font-style="italic">7</text>
+<text x="120.446" y="227.000" fill="#222222" font-family="Times New Roman" font-size="10.500">f = F</text>
+<text x="140.953" y="229.415" fill="#222222" font-family="Times New Roman" font-size="7.665">2</text>
+<text x="144.786" y="227.000" fill="#222222" font-family="Times New Roman" font-size="10.500">(u),  g = F</text>
+<text x="187.165" y="229.415" fill="#222222" font-family="Times New Roman" font-size="7.665">2</text>
+<text x="190.998" y="227.000" fill="#222222" font-family="Times New Roman" font-size="10.500">(v); exterior lower turns are excluded</text>
+<text x="10.000" y="256.000" fill="#222222" font-family="Arial" font-size="11.000" font-weight="bold">(b) One reduced edge and its data δ</text>
+<text x="196.979" y="258.530" fill="#222222" font-family="Arial" font-size="8.030" font-weight="bold">e</text>
+<path d="M 34.000,284.000 L 434.000,284.000 L 434.000,310.000 L 34.000,310.000 Z" stroke="#222222" stroke-width="1" fill="#F2F2F0"/>
+<circle cx="34.000" cy="297.000" r="5.000" fill="#222222" stroke="none" stroke-width="1"/>
+<circle cx="434.000" cy="297.000" r="5.000" fill="#222222" stroke="none" stroke-width="1"/>
+<circle cx="137.000" cy="297.000" r="3.500" fill="#FFFFFF" stroke="#222222" stroke-width="1"/>
+<circle cx="331.000" cy="297.000" r="3.500" fill="#FFFFFF" stroke="#222222" stroke-width="1"/>
+<text x="72.112" y="301.000" fill="#222222" font-family="Times New Roman" font-size="10.500">left end</text>
+<text x="201.785" y="301.000" fill="#222222" font-family="Times New Roman" font-size="10.500">block sequence</text>
+<text x="363.192" y="301.000" fill="#222222" font-family="Times New Roman" font-size="10.500">right end</text>
+<text x="31.337" y="276.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">x</text>
+<text x="431.337" y="276.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">y</text>
+<text x="133.389" y="329.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">i</text>
+<text x="136.723" y="331.760" fill="#222222" font-family="Times New Roman" font-size="8.760" font-style="italic">x</text>
+<text x="327.389" y="329.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">i</text>
+<text x="330.723" y="331.760" fill="#222222" font-family="Times New Roman" font-size="8.760" font-style="italic">y</text>
+<text x="231.000" y="278.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">u</text>
+<text x="231.337" y="328.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">v</text>
+<text x="175.629" y="353.000" fill="#222222" font-family="Times New Roman" font-size="14.000" font-style="italic">G</text>
+<text x="185.740" y="356.220" fill="#222222" font-family="Times New Roman" font-size="10.220" font-style="italic">δ</text>
+<text x="190.490" y="358.571" fill="#222222" font-family="Times New Roman" font-size="7.461" font-style="italic">e</text>
+<text x="193.802" y="353.000" fill="#222222" font-family="Times New Roman" font-size="14.000" font-style="italic"> = L</text>
+<text x="218.035" y="356.220" fill="#222222" font-family="Times New Roman" font-size="10.220" font-style="italic">δ</text>
+<text x="222.786" y="358.571" fill="#222222" font-family="Times New Roman" font-size="7.461" font-style="italic">x</text>
+<text x="226.097" y="353.000" fill="#222222" font-family="Times New Roman" font-size="14.000" font-style="italic"> (M</text>
+<text x="245.921" y="356.220" fill="#222222" font-family="Times New Roman" font-size="10.220" font-style="italic">K</text>
+<text x="252.738" y="353.000" fill="#222222" font-family="Times New Roman" font-size="14.000" font-style="italic">)</text>
+<text x="257.400" y="356.220" fill="#222222" font-family="Times New Roman" font-size="10.220" font-style="italic">i</text>
+<text x="260.240" y="358.571" fill="#222222" font-family="Times New Roman" font-size="7.461" font-style="italic">x</text>
+<text x="263.551" y="356.220" fill="#222222" font-family="Times New Roman" font-size="10.220" font-style="italic">,i</text>
+<text x="268.945" y="358.571" fill="#222222" font-family="Times New Roman" font-size="7.461" font-style="italic">y</text>
+<text x="272.257" y="353.000" fill="#222222" font-family="Times New Roman" font-size="14.000" font-style="italic"> R</text>
+<text x="284.309" y="356.220" fill="#222222" font-family="Times New Roman" font-size="10.220" font-style="italic">δ</text>
+<text x="289.059" y="358.571" fill="#222222" font-family="Times New Roman" font-size="7.461" font-style="italic">y</text>
+<text x="10.000" y="380.000" fill="#222222" font-family="Arial" font-size="11.000" font-weight="bold">(c) Compatible choices on the whole reduced graph S</text>
+<path d="M 35.000,427.000 C 62.500 389.000 132.500 389.000 160.000 427.000" stroke="#222222" stroke-width="7" fill="none"/>
+<path d="M 35.000,427.000 L 160.000,427.000" stroke="#222222" stroke-width="7" fill="none"/>
+<path d="M 35.000,427.000 C 62.500 465.000 132.500 465.000 160.000 427.000" stroke="#222222" stroke-width="7" fill="none"/>
+<circle cx="35.000" cy="427.000" r="4.340" fill="#222222" stroke="none" stroke-width="1"/>
+<circle cx="160.000" cy="427.000" r="4.340" fill="#222222" stroke="none" stroke-width="1"/>
+<path d="M 35.000,427.000 C 62.500 389.000 132.500 389.000 160.000 427.000" stroke="#F2F2F0" stroke-width="5" fill="none"/>
+<path d="M 35.000,427.000 L 160.000,427.000" stroke="#F2F2F0" stroke-width="5" fill="none"/>
+<path d="M 35.000,427.000 C 62.500 465.000 132.500 465.000 160.000 427.000" stroke="#F2F2F0" stroke-width="5" fill="none"/>
+<circle cx="35.000" cy="427.000" r="3.240" fill="#F2F2F0" stroke="none" stroke-width="1"/>
+<circle cx="160.000" cy="427.000" r="3.240" fill="#F2F2F0" stroke="none" stroke-width="1"/>
+<circle cx="35.000" cy="427.000" r="2.600" fill="#222222" stroke="none" stroke-width="1"/>
+<circle cx="160.000" cy="427.000" r="2.600" fill="#222222" stroke="none" stroke-width="1"/>
+<text x="93.196" y="397.000" fill="#222222" font-family="Times New Roman" font-size="11.000" font-style="italic">δ</text>
+<text x="98.309" y="399.530" fill="#222222" font-family="Times New Roman" font-size="8.030" font-style="italic">e</text>
+<text x="101.873" y="401.377" fill="#222222" font-family="Times New Roman" font-size="5.862" font-style="italic">1</text>
+<text x="93.196" y="420.000" fill="#222222" font-family="Times New Roman" font-size="11.000" font-style="italic">δ</text>
+<text x="98.309" y="422.530" fill="#222222" font-family="Times New Roman" font-size="8.030" font-style="italic">e</text>
+<text x="101.873" y="424.377" fill="#222222" font-family="Times New Roman" font-size="5.862" font-style="italic">2</text>
+<text x="93.196" y="460.000" fill="#222222" font-family="Times New Roman" font-size="11.000" font-style="italic">δ</text>
+<text x="98.309" y="462.530" fill="#222222" font-family="Times New Roman" font-size="8.030" font-style="italic">e</text>
+<text x="101.873" y="464.377" fill="#222222" font-family="Times New Roman" font-size="5.862" font-style="italic">3</text>
+<text x="12.777" y="431.000" fill="#222222" font-family="Times New Roman" font-size="11.000" font-style="italic">c</text>
+<text x="17.659" y="433.530" fill="#222222" font-family="Times New Roman" font-size="8.030" font-style="italic">v</text>
+<text x="174.881" y="431.000" fill="#222222" font-family="Times New Roman" font-size="11.000" font-style="italic">c</text>
+<text x="179.763" y="433.530" fill="#222222" font-family="Times New Roman" font-size="8.030" font-style="italic">w</text>
+<text x="214.000" y="408.000" fill="#222222" font-family="Times New Roman" font-size="10.500">One common color at each vertex.</text>
+<text x="214.000" y="431.000" fill="#222222" font-family="Times New Roman" font-size="10.500">Cyclic orders and strip data agree with S.</text>
+<text x="214.000" y="454.000" fill="#222222" font-family="Times New Roman" font-size="10.500">Restore trees and the original corner marks.</text>
+</g>
+</svg>

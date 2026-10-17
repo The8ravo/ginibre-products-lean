@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="6.5in" height="3.972222in" viewBox="0 0 468 286">
+<title>wick gluing</title>
+<g stroke-linecap="round" stroke-linejoin="round">
+<text x="10.000" y="16.000" fill="#222222" font-family="Arial" font-size="11.000" font-weight="bold">(a) Matrix arrows and face arrows</text>
+<text x="248.000" y="16.000" fill="#222222" font-family="Arial" font-size="11.000" font-weight="bold">(b) Pairing two color-a edges</text>
+<path d="M 37.000,67.000 L 204.000,67.000" stroke="#416B82" stroke-width="2.2" fill="none"/>
+<path d="M 102.000,67.000 L 145.000,67.000" stroke="#416B82" stroke-width="2.2" fill="none"/>
+<path d="M 145.000,67.000 L 138.000,70.220 L 138.000,63.780 Z" stroke="#416B82" stroke-width="0.35" fill="#416B82"/>
+<circle cx="37.000" cy="67.000" r="5.000" fill="#FFFFFF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="204.000" cy="67.000" r="5.000" fill="#BFCBD1" stroke="#222222" stroke-width="1.2"/>
+<text x="25.039" y="91.000" fill="#222222" font-family="Times New Roman" font-size="11.000" font-style="italic">a − 1</text>
+<text x="201.250" y="91.000" fill="#222222" font-family="Times New Roman" font-size="11.000" font-style="italic">a</text>
+<text x="101.288" y="54.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">(t, a, +)</text>
+<path d="M 60.000,103.000 L 181.000,103.000" stroke="#222222" stroke-width="0.9" fill="none"/>
+<path d="M 181.000,103.000 L 176.300,105.162 L 176.300,100.838 Z" stroke="#222222" stroke-width="0.35" fill="#222222"/>
+<text x="92.656" y="120.000" fill="#222222" font-family="Times New Roman" font-size="10.000">face direction</text>
+<path d="M 37.000,155.000 L 204.000,155.000" stroke="#416B82" stroke-width="2.2" fill="none"/>
+<path d="M 102.000,155.000 L 145.000,155.000" stroke="#416B82" stroke-width="2.2" fill="none"/>
+<path d="M 145.000,155.000 L 138.000,158.220 L 138.000,151.780 Z" stroke="#416B82" stroke-width="0.35" fill="#416B82"/>
+<circle cx="37.000" cy="155.000" r="5.000" fill="#FFFFFF" stroke="#222222" stroke-width="1.2"/>
+<circle cx="204.000" cy="155.000" r="5.000" fill="#BFCBD1" stroke="#222222" stroke-width="1.2"/>
+<text x="25.039" y="179.000" fill="#222222" font-family="Times New Roman" font-size="11.000" font-style="italic">a − 1</text>
+<text x="201.250" y="179.000" fill="#222222" font-family="Times New Roman" font-size="11.000" font-style="italic">a</text>
+<text x="101.288" y="142.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">(t, a, −)</text>
+<path d="M 181.000,191.000 L 60.000,191.000" stroke="#222222" stroke-width="0.9" fill="none"/>
+<path d="M 60.000,191.000 L 64.700,188.838 L 64.700,193.162 Z" stroke="#222222" stroke-width="0.35" fill="#222222"/>
+<text x="92.656" y="208.000" fill="#222222" font-family="Times New Roman" font-size="10.000">face direction</text>
+<text x="10.477" y="228.000" fill="#222222" font-family="Times New Roman" font-size="10.000">row endpoint</text>
+<text x="170.255" y="228.000" fill="#222222" font-family="Times New Roman" font-size="10.000">column endpoint</text>
+<text x="14.000" y="259.000" fill="#222222" font-family="Times New Roman" font-size="10.500">Blue arrow: row → column, for both signs.</text>
+<path d="M 294.000,54.000 L 431.000,54.000" stroke="#416B82" stroke-width="2" fill="none"/>
+<path d="M 342.000,54.000 L 382.000,54.000" stroke="#416B82" stroke-width="2" fill="none"/>
+<path d="M 382.000,54.000 L 376.000,56.760 L 376.000,51.240 Z" stroke="#416B82" stroke-width="0.35" fill="#416B82"/>
+<circle cx="294.000" cy="54.000" r="4.300" fill="#FFFFFF" stroke="#222222" stroke-width="1"/>
+<circle cx="431.000" cy="54.000" r="4.300" fill="#BFCBD1" stroke="#222222" stroke-width="1"/>
+<text x="267.951" y="58.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">+</text>
+<path d="M 313.000,67.000 L 412.000,67.000" stroke="#222222" stroke-width="0.8" fill="none"/>
+<path d="M 412.000,67.000 L 408.000,68.840 L 408.000,65.160 Z" stroke="#222222" stroke-width="0.35" fill="#222222"/>
+<path d="M 294.000,97.000 L 431.000,97.000" stroke="#416B82" stroke-width="2" fill="none"/>
+<path d="M 342.000,97.000 L 382.000,97.000" stroke="#416B82" stroke-width="2" fill="none"/>
+<path d="M 382.000,97.000 L 376.000,99.760 L 376.000,94.240 Z" stroke="#416B82" stroke-width="0.35" fill="#416B82"/>
+<circle cx="294.000" cy="97.000" r="4.300" fill="#FFFFFF" stroke="#222222" stroke-width="1"/>
+<circle cx="431.000" cy="97.000" r="4.300" fill="#BFCBD1" stroke="#222222" stroke-width="1"/>
+<text x="267.951" y="101.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">−</text>
+<path d="M 412.000,110.000 L 313.000,110.000" stroke="#222222" stroke-width="0.8" fill="none"/>
+<path d="M 313.000,110.000 L 317.000,108.160 L 317.000,111.840 Z" stroke="#222222" stroke-width="0.35" fill="#222222"/>
+<path d="M 294.000,60.000 L 294.000,91.000" stroke="#707070" stroke-width="0.8" fill="none" stroke-dasharray="2,2"/>
+<path d="M 431.000,60.000 L 431.000,91.000" stroke="#707070" stroke-width="0.8" fill="none" stroke-dasharray="2,2"/>
+<text x="312.143" y="132.000" fill="#222222" font-family="Times New Roman" font-size="10.500">opposite face directions</text>
+<path d="M 294.000,166.000 L 431.000,166.000" stroke="#416B82" stroke-width="2" fill="none"/>
+<path d="M 342.000,166.000 L 382.000,166.000" stroke="#416B82" stroke-width="2" fill="none"/>
+<path d="M 382.000,166.000 L 376.000,168.760 L 376.000,163.240 Z" stroke="#416B82" stroke-width="0.35" fill="#416B82"/>
+<circle cx="294.000" cy="166.000" r="4.300" fill="#FFFFFF" stroke="#222222" stroke-width="1"/>
+<circle cx="431.000" cy="166.000" r="4.300" fill="#BFCBD1" stroke="#222222" stroke-width="1"/>
+<text x="267.951" y="170.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">+</text>
+<path d="M 313.000,179.000 L 412.000,179.000" stroke="#222222" stroke-width="0.8" fill="none"/>
+<path d="M 412.000,179.000 L 408.000,180.840 L 408.000,177.160 Z" stroke="#222222" stroke-width="0.35" fill="#222222"/>
+<path d="M 294.000,209.000 L 431.000,209.000" stroke="#416B82" stroke-width="2" fill="none"/>
+<path d="M 342.000,209.000 L 382.000,209.000" stroke="#416B82" stroke-width="2" fill="none"/>
+<path d="M 382.000,209.000 L 376.000,211.760 L 376.000,206.240 Z" stroke="#416B82" stroke-width="0.35" fill="#416B82"/>
+<circle cx="294.000" cy="209.000" r="4.300" fill="#FFFFFF" stroke="#222222" stroke-width="1"/>
+<circle cx="431.000" cy="209.000" r="4.300" fill="#BFCBD1" stroke="#222222" stroke-width="1"/>
+<text x="267.951" y="213.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">+</text>
+<path d="M 313.000,222.000 L 412.000,222.000" stroke="#222222" stroke-width="0.8" fill="none"/>
+<path d="M 412.000,222.000 L 408.000,223.840 L 408.000,220.160 Z" stroke="#222222" stroke-width="0.35" fill="#222222"/>
+<path d="M 294.000,172.000 L 294.000,203.000" stroke="#707070" stroke-width="0.8" fill="none" stroke-dasharray="2,2"/>
+<path d="M 431.000,172.000 L 431.000,203.000" stroke="#707070" stroke-width="0.8" fill="none" stroke-dasharray="2,2"/>
+<text x="296.124" y="244.000" fill="#222222" font-family="Times New Roman" font-size="10.500">same face directions (real case)</text>
+<text x="273.128" y="34.000" fill="#222222" font-family="Times New Roman" font-size="10.000">row = row</text>
+<text x="413.463" y="34.000" fill="#222222" font-family="Times New Roman" font-size="10.000">col = col</text>
+<text x="249.000" y="275.000" fill="#222222" font-family="Times New Roman" font-size="10.500">Only equal edge colors may be paired.</text>
+</g>
+</svg>

@@ -1,0 +1,156 @@
+{
+  "source": "build_figures.py",
+  "figure_width_in": 6.5,
+  "authoring_marker": {
+    "operation_kind": "create",
+    "expected_output_count": 7,
+    "output_format": "pdf",
+    "status": "success before first authoring run"
+  },
+  "reference": {
+    "url": "https://arxiv.org/html/2508.17838v2",
+    "figures_inspected": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "use": "Conceptual inspiration only; original drawings and Ginibre-specific color and corner conventions."
+  },
+  "native_tikz_fallback": "output/tikz/embedded-figures.tex; invoke \\csname ginibreFigure@<slug>\\endcsname",
+  "mathematical_checks": {
+    "theta_face_cycles": [
+      [
+        "v2",
+        "w1"
+      ],
+      [
+        "w3",
+        "v1"
+      ],
+      [
+        "w2",
+        "v3"
+      ]
+    ],
+    "theta_counts": {
+      "V": 2,
+      "E": 3,
+      "s": 3,
+      "h": 1,
+      "chi": 2
+    },
+    "reduction_EV": [
+      [
+        9,
+        8
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "two_K2_blocks": {
+      "upper_turns": 2,
+      "slots_per_side": 7
+    }
+  },
+  "figures": [
+    {
+      "label": "fig:wick-gluing",
+      "caption_tex": "The local Wick gluing rule. A matrix arrow always runs from vertex color \\(a-1\\) (row) to vertex color \\(a\\) (column). It follows the polygon direction on a \\(+\\)-edge and opposes it on a \\(-\\)-edge. Dotted lines identify row with row and column with column. Real Wick pairings also allow the same-sign case shown below, and can produce nonorientable surfaces. These are local boundary excerpts; no global surface or specific strip twist is asserted by the drawing.",
+      "alt": "Two occurrences of a color-a edge have identical row-to-column matrix arrows. Their face arrows agree with the matrix arrow for plus and oppose it for minus. Opposite-sign and same-sign pairs both identify row endpoints and column endpoints.",
+      "slug": "wick-gluing",
+      "pdf": "output\\pdf\\wick-gluing.pdf",
+      "svg": "output\\svg\\wick-gluing.svg",
+      "tikz": "output\\tikz\\wick-gluing.tikz",
+      "width_pt": 468,
+      "height_pt": 286,
+      "minimum_base_label_size_pt": 10,
+      "original_vector_artwork": true
+    },
+    {
+      "label": "fig:ribbon-corners",
+      "caption_tex": "Sides, half-edges and corners. (a) A local ribbon neighborhood at a vertex of degree three; the open circle marks a corner, not the supporting vertex. The two long boundaries of an edge strip are its sides. (b) The tree with colors \\(0,1,0\\) has one boundary circuit. Its two visits \\(c_1,c_2\\) to the color-\\(1\\) vertex are two different color-\\(1\\) corners; one may carry the original marked point.",
+      "alt": "A local thickened Y graph labels a corner on the boundary, an edge side, and a half-edge incidence. A thickened path with colors zero, one, zero has two distinct boundary corners above and below its single color-one vertex.",
+      "slug": "ribbon-corners",
+      "pdf": "output\\pdf\\ribbon-corners.pdf",
+      "svg": "output\\svg\\ribbon-corners.svg",
+      "tikz": "output\\tikz\\ribbon-corners.tikz",
+      "width_pt": 468,
+      "height_pt": 269,
+      "minimum_base_label_size_pt": 10,
+      "original_vector_artwork": true
+    },
+    {
+      "label": "fig:reduction",
+      "caption_tex": "Pruning and suppression, with colors omitted. (a) A theta graph has one internal degree-two vertex on each chain and an attached three-edge tree. (b) Pruning contracts the tree contour and its mark to the attachment corner. (c) Suppression replaces each degree-two chain by one edge, and the mark records its assigned edge side. The ribbon order and surface are retained. Each step removes equally many edges and vertices, so \\(h=E-V=1\\). The drawing is a ribbon schematic, not a specified colored Wick gluing.",
+      "alt": "Three ribbon theta graphs show the same map with an attached branching tree, after deleting the tree, and after suppressing three degree-two vertices. An original corner mark moves from the tree contour to its root corner and then to the corresponding reduced edge side. Edge minus vertex count remains one.",
+      "slug": "reduction",
+      "pdf": "output\\pdf\\reduction.pdf",
+      "svg": "output\\svg\\reduction.svg",
+      "tikz": "output\\tikz\\reduction.tikz",
+      "width_pt": 468,
+      "height_pt": 261,
+      "minimum_base_label_size_pt": 10,
+      "original_vector_artwork": true
+    },
+    {
+      "label": "fig:marked-reduced",
+      "caption_tex": "A marked reduced graph \\((S,\\zeta)\\). The untwisted planar theta graph has two trivalent vertices and three labeled oriented faces, including the outer face. Each \\(\\zeta_r\\) lies in the interior of one side on face \\(r\\). The opposite cyclic orders at the two vertices give \\(V=2\\), \\(E=3\\), \\(s=3\\), \\(\\chi=2\\), and \\(h=1\\). The reduced marks specify sides; the original color-\\(K\\) corners are chosen after reconstruction.",
+      "alt": "A thickened planar theta graph shows directions on all six edge sides and one diamond on a side of each of its three faces. Its cyclic orders are (e1,e2,e3) at the left vertex and (e1,e3,e2) at the right vertex, clockwise on the page.",
+      "slug": "marked-reduced",
+      "pdf": "output\\pdf\\marked-reduced.pdf",
+      "svg": "output\\svg\\marked-reduced.svg",
+      "tikz": "output\\tikz\\marked-reduced.tikz",
+      "width_pt": 468,
+      "height_pt": 279,
+      "minimum_base_label_size_pt": 10,
+      "original_vector_artwork": true
+    },
+    {
+      "label": "fig:fuss-catalan",
+      "caption_tex": "The first-branch decomposition of the attached-tree series. The constant term is the trivial tree. In a nontrivial tree rooted at color \\(0\\), follow the first branch to color \\(K\\). This gives one color-\\(K\\) corner, of weight \\(z\\), and one independent attached-tree slot at each visited color \\(1,\\ldots,K\\), together with the remaining branches at the root. Thus \\(F_K=1+zF_K^{K+1}\\). The case \\(K=3\\) is drawn; each dashed wedge denotes an arbitrary independent tree, not a fixed branch.",
+      "alt": "The trivial rooted tree is added to a forced path from color zero through one and two to three. Four dashed wedges, one at every spine vertex, represent independent attached trees. A mark at color three contributes z. This gives F_K equal to one plus z times F_K to the K+1.",
+      "slug": "fuss-catalan",
+      "pdf": "output\\pdf\\fuss-catalan.pdf",
+      "svg": "output\\svg\\fuss-catalan.svg",
+      "tikz": "output\\tikz\\fuss-catalan.tikz",
+      "width_pt": 468,
+      "height_pt": 274,
+      "minimum_base_label_size_pt": 10,
+      "original_vector_artwork": true
+    },
+    {
+      "label": "fig:corner-factors",
+      "caption_tex": "The three corner factors, drawn as color-walk schematics for \\(K=3\\). Black arrows read the pruned passage in its face direction; blue segments are forced paths inside the deleted tree. A monotone passage exposes one tree slot. A lower turn at color \\(i\\) forces a path to \\(0\\) and back, exposing \\(i+1\\) slots and no forced factor \\(z\\). An upper turn forces a path to \\(K\\) and back, exposing \\(K-i+1\\) slots and one color-\\(K\\) corner of weight \\(z\\). The dashed wedges carry independent factors \\(F_K(z)\\). The displayed formulas apply to general \\(K\\), including the length-zero paths at \\(i=0\\) and \\(i=K\\).",
+      "alt": "Three passage schematics show a monotone passage with one F slot, a lower turn at color two with a forced stem through one to zero and three F slots, and an upper turn at color one with a forced stem through two to three and three F slots plus z.",
+      "slug": "corner-factors",
+      "pdf": "output\\pdf\\corner-factors.pdf",
+      "svg": "output\\svg\\corner-factors.svg",
+      "tikz": "output\\tikz\\corner-factors.tikz",
+      "width_pt": 468,
+      "height_pt": 309,
+      "minimum_base_label_size_pt": 10,
+      "original_vector_artwork": true
+    },
+    {
+      "label": "fig:chain-decoration",
+      "caption_tex": "Blocks, edge data and compatible decorations. (a) For \\(K=2\\), each shown block has color sequence \\(0,1,2,1,0\\). Its interior contributes \\(uv(fg)^3\\), while their joining lower turn contributes \\(fg\\), where \\(f=F_2(u)\\) and \\(g=F_2(v)\\). The exterior lower turns are excluded, so the shown two-block chain has weight \\((uv)^2(fg)^7\\). (b) In a chain with at least two internal lower turns, the first and last split it into two end chains and a block sequence. The end chains include these two lower turns; retained-vertex corners are excluded. The finite data \\(\\delta_e\\) retain the end chains and strip identification, while \\(M_K\\) sums the block sequence. A chain with fewer than two internal lower turns is instead retained as a direct chain. (c) A decoration chooses such data at every reduced edge, with a common color at each retained vertex and the prescribed cyclic orders and strip identifications. The lower panel is schematic.",
+      "alt": "A color walk 0,1,2,1,0,1,2,1,0 highlights two block interiors and their joining lower turn. A reduced edge strip has side variables u and v and splits into a left end, summed block sequence, and right end. A theta graph carries one edge datum on every edge, with common endpoint colors.",
+      "slug": "chain-decoration",
+      "pdf": "output\\pdf\\chain-decoration.pdf",
+      "svg": "output\\svg\\chain-decoration.svg",
+      "tikz": "output\\tikz\\chain-decoration.tikz",
+      "width_pt": 468,
+      "height_pt": 469,
+      "minimum_base_label_size_pt": 10,
+      "original_vector_artwork": true
+    }
+  ]
+}

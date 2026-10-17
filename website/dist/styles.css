@@ -107,6 +107,12 @@ button svg, .header-link svg, .field-search svg, .global-search-field svg { widt
 .paper-proof { margin: 20px 0 33px; }
 .paper-proof .proof-heading, .paper-proof > strong:first-child { font-style: italic; font-weight: 400; }
 .paper-proof .qed { float: right; }
+.paper-article .paper-figure { margin: 34px 0 38px; padding: 20px 22px 17px; border: 1px solid #dce3ec; border-radius: 5px; background: #fff; }
+.paper-figure picture { display: block; width: 100%; }
+.paper-figure-image { display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto; }
+.paper-figure figcaption { margin-top: 17px; color: #526175; font: 14px/1.8 var(--serif); }
+.paper-figure .figure-number { color: #304b6f; font-weight: 600; }
+.paper-figure-missing { padding: 30px 14px; color: #7b6650; background: #faf7f1; text-align: center; font: 13px/1.6 var(--sans); }
 .statement-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 12px; font: 10px/1.6 var(--sans); margin: 10px 0 13px; color: #8a94a4; }
 .statement-correspondence { display: block; margin: 19px 0 0; padding-top: 13px; border-top: 1px solid #dfe6ef; }
 .correspondence-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; color: #4f698c; font-size: 10px; line-height: 1.8; }
@@ -359,6 +365,8 @@ dialog::backdrop { background: rgba(23,36,56,.25); backdrop-filter: blur(2px); }
   .paper-article h2 { font-size: 25px; margin-top: 43px; }
   .paper-article h3 { font-size: 21px; }
   .paper-article .paper-statement { margin-inline: -8px; padding: 15px 16px; }
+  .paper-article .paper-figure { margin: 28px 0; padding: 13px 12px 12px; }
+  .paper-figure figcaption { margin-top: 12px; font-size: 13px; line-height: 1.8; }
   .statement-tools { gap: 6px 9px; }
   .correspondence-declaration { display: block; }
   .correspondence-role { display: block; margin-bottom: 3px; }
@@ -423,6 +431,8 @@ dialog::backdrop { background: rgba(23,36,56,.25); backdrop-filter: blur(2px); }
   .paper-article h2 { font-size: 17pt; margin: 30px 0 15px; color: #000; break-after: avoid; border-bottom-color: #999; }
   .paper-article h3 { font-size: 13pt; color: #000; break-after: avoid; }
   .paper-article .paper-statement { background: none; border-left-color: #999; padding: 7px 13px; margin: 17px 0; }
+  .paper-article .paper-figure { break-inside: avoid; padding: 10px 0; margin: 18px 0; border: 0; }
+  .paper-figure figcaption { color: #000; font-size: 9pt; line-height: 1.6; }
   .paper-statement h3, .paper-statement h4, .paper-statement .statement-heading { color: #000; font-size: 10.5pt; }
   .paper-article p { orphans: 3; widows: 3; }
   .paper-article a { color: #000; text-decoration: none; }

@@ -6,8 +6,8 @@ the academic layout of the Axiom prime-gaps paper site, with an original
 Ginibre identity and the complete manuscript rather than a summary.
 
 The site includes the PDF, annotated manuscript source, cross-references,
-79 exact Lean references covering all 19 numbered statements, 462 clickable
-symbol occurrences, a searchable key with 123 notation entries, 71 equation
+151 exact Lean references covering all 36 numbered statements, 488 clickable
+symbol occurrences, a searchable key with 123 notation entries, 69 equation
 correspondences, a searchable source explorer, actual module imports,
 and a verification record tied to the exact published Lean sources.
 The two main proofs are `GinibreProducts.mainTheorem` and
@@ -49,15 +49,21 @@ constructs, missing labels, and unresolved references. The math validator
 checks every formula with the bundled KaTeX library. See `scripts/README.md`
 for its schema and command options.
 
-The TeX annotations preserve every original mathematical line. Their source
-audit checks exact declaration names, signatures, current lines and file hashes.
+The illustrated revision adds eight original diagrams, explicit definitions,
+and proved reconstruction identities, puts the chain estimate first, and moves
+two technical lemmas to Appendices A and B. Its main theorem is unchanged.
+The TeX annotations preserve the approved revised baseline byte for byte;
+`qa/manuscript-revision.json` identifies that baseline and the superseded source.
+Their source audit checks exact declaration names, signatures, current lines and file hashes.
 The website distinguishes definitions, specifications, direct proofs and
 composed results. `qa/annotation-preservation.json`, `qa/statement-coverage.json`
 and `qa/pdf-qa.json` record the content, source and artifact-specific PDF checks.
 `qa/navigation-preservation.json` and `qa/navigation-coverage.json` bind the
 symbol/equation links to the current TeX and exact Lean source signatures.
-The editor's current-source compilation is recorded separately; the PDF
-receipt identifies the exact PDF and source snapshot that it checked.
+The editor's current-source compilation is recorded separately. The earlier
+PDF and its receipt remain explicitly historical; current downloads are the
+revised TeX and the TeX/figure source bundle. The TeX embeds TikZ fallbacks, so
+it also compiles without the external vector PDF directory.
 
 Click an underlined symbol to read its formal correspondence and open the
 exact Lean definition. Each mapped display has a compact **Lean** control;

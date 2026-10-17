@@ -11,3 +11,10 @@ scripts/*.json -text
 qa/*.json -text
 qa/pdf-qa.md -text
 dist/*.json -text
+dist/figures/* -text
+scripts/manuscript-baseline.tex -text
+scripts/figure_sources/* -text
+qa/*.md -text
+README.md -text
+scripts/README.md -text
+*.zip binary

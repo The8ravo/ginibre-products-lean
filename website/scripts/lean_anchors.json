@@ -47,7 +47,9 @@
     "labels": [
       "normalizations"
     ],
-    "role": "definition"
+    "role": "definition",
+    "navigationOnly": true,
+    "note": "Model/Definitions.lean:46–47. ((K+1)^(K+1))/K^K over ℝ; the theorem uses positive K."
   },
   {
     "file": "GinibreProducts/Model/Definitions.lean",
@@ -55,7 +57,9 @@
     "labels": [
       "normalizations"
     ],
-    "role": "definition"
+    "role": "definition",
+    "navigationOnly": true,
+    "note": "Model/Definitions.lean:51–52. Real exponent 1/3; no change of normalization."
   },
   {
     "file": "GinibreProducts/Model/Definitions.lean",
@@ -63,7 +67,9 @@
     "labels": [
       "normalizations"
     ],
-    "role": "definition"
+    "role": "definition",
+    "navigationOnly": true,
+    "note": "Model/Definitions.lean:53. Lean retains both arguments N,K rather than suppressing the sequence K=K_N. The paper's a_N, with K possibly K_N, is edgeScale N K=alpha K*N^(2/3). The two-sided local scale bound requires N>0 and K>0. This scope prevents a link to an unrelated generic a."
   },
   {
     "file": "GinibreProducts/Model/Definitions.lean",
@@ -71,7 +77,9 @@
     "labels": [
       "normalizations"
     ],
-    "role": "definition"
+    "role": "definition",
+    "navigationOnly": true,
+    "note": "Model/Definitions.lean:59–60. Uses the unnormalized Matrix.trace and (lambda K)⁻¹^n."
   },
   {
     "file": "GinibreProducts/Model/Scales.lean",
@@ -79,7 +87,9 @@
     "labels": [
       "same-edge-coordinate"
     ],
-    "role": "supporting-lemma"
+    "role": "supporting-lemma",
+    "navigationOnly": true,
+    "note": "Model/Definitions.lean:55–57 and Model/Scales.lean:79–83. Lean uses natural floor; the integer-floor equality is proved for positive K."
   },
   {
     "file": "GinibreProducts/Model/Scales.lean",
@@ -87,7 +97,9 @@
     "labels": [
       "same-edge-coordinate"
     ],
-    "role": "supporting-lemma"
+    "role": "supporting-lemma",
+    "navigationOnly": true,
+    "note": "Model/Scales.lean:79–122 gives the stronger uniform error bound <1/edgeScale N 1, plus natural/integer floor agreement. Its substitution edgeScale N 1=alpha 1*N^(2/3) gives the paper's O(N^(−2/3))."
   },
   {
     "file": "GinibreProducts/Probability/TraceWick.lean",
@@ -112,7 +124,9 @@
       "connected-wick-cumulant",
       "connected-cumulant-expansion"
     ],
-    "role": "related-formal-component"
+    "role": "related-formal-component",
+    "navigationOnly": true,
+    "note": "The source proves this cumulant comparison through composition: actual cumulants equal connected sums, finite-cutoff comparison plus actual tails compares those sums, and fixedDefect_matched_bounds_of_counts supplies sectors. The last two are supplier components; fixedDefect_matched_bounds_of_counts still takes the one/two-face exact count hypotheses, filled by ActualCycleCounts.oneFaceCycleCount/twoFaceCycleCount, and positiveDefectCounts fills the positive-defect count structure. There is no separately exported closed declaration with exactly this standalone cumulant-limit statement. Do not present the conditional assembly lemma as an unconditional original-count theorem."
   },
   {
     "file": "GinibreProducts/Ribbon/DegreeBounds.lean",
@@ -159,7 +173,9 @@
     "labels": [
       "tree-pruning-preimages"
     ],
-    "role": "supporting-lemma"
+    "role": "supporting-lemma",
+    "navigationOnly": true,
+    "note": "The stable labeled equation defines the formal tree series by F=1+z F^(K+1) and constant coefficient one. The linked algebraic results give the equation, initial coefficient and uniqueness; the actual phased contour interpretation is supplied by the separate fuss-catalan-tree-series statement mapping."
   },
   {
     "file": "GinibreProducts/Series/FussCoefficients.lean",
@@ -364,7 +380,9 @@
       "one-face",
       "one-face-tree-limit"
     ],
-    "role": "related-formal-component"
+    "role": "related-formal-component",
+    "navigationOnly": true,
+    "note": "The actual-sector theorem already incorporates the unconditional original tree count. The explicit coefficient limit and error theorem are components, while tree_prefactor_eq_critical_scale checks alpha_K and the factor 1/(2 sqrt(pi)). The formal window statements use positive sublinearFactors K and thresholds independent of the power n. This is not merely a fixed-K Stirling limit."
   },
   {
     "file": "GinibreProducts/Exceptional/CycleUniform.lean",
@@ -418,7 +436,8 @@
       "cumulant-comparison"
     ],
     "role": "related-formal-component",
-    "note": "This transfer theorem has explicit cumulant comparison and boundedness inputs; this source index does not erase those hypotheses."
+    "note": "This transfer theorem has explicit cumulant comparison and boundedness inputs; this source index does not erase those hypotheses.",
+    "navigationOnly": true
   },
   {
     "file": "GinibreProducts/Probability/WickQuotient.lean",
@@ -468,7 +487,7 @@
       "reduced-diagram-definition"
     ],
     "statementNotes": {
-      "reduced-diagram-definition": "The representation is split between an actual marked flag map, its isomorphism quotient, and the fibre of original connected Wick matchings over the extracted class. The fibre cardinality is the manuscript count; no generating-function count is built into this definition."
+      "reduced-diagram-definition": "Revised existing definition: target the reduced graph and its marked isomorphism class, not a fibre cardinality. MarkedMap has the edge and vertex size parameters, connectedness, minimum degree three, and one indexed oriented mark on each face; Classes is its actual flag-isomorphism quotient. TraceReducedCore retains the original common pruning/suppression data and defect equality, markedSide transports each original peak mark, and exists_standardMarkedClass supplies a corresponding marked representative. The last declaration is a component connecting the construction to the class definition. The fibre definition has moved to marked-reduction-fibre-definition."
     }
   },
   {
@@ -481,19 +500,25 @@
     "note": "Quotient by actual flag isomorphisms preserving every indexed mark.",
     "statementLabels": [
       "reduced-diagram-definition"
-    ]
+    ],
+    "statementNotes": {
+      "reduced-diagram-definition": "Revised existing definition: target the reduced graph and its marked isomorphism class, not a fibre cardinality. MarkedMap has the edge and vertex size parameters, connectedness, minimum degree three, and one indexed oriented mark on each face; Classes is its actual flag-isomorphism quotient. TraceReducedCore retains the original common pruning/suppression data and defect equality, markedSide transports each original peak mark, and exists_standardMarkedClass supplies a corresponding marked representative. The last declaration is a component connecting the construction to the class definition. The fibre definition has moved to marked-reduction-fibre-definition."
+    }
   },
   {
     "file": "GinibreProducts/Ribbon/TracePositiveClassFibre.lean",
     "name": "Fibre",
     "labels": [
-      "reduced-diagram-definition"
+      "marked-reduction-fibre-definition"
     ],
     "role": "definition",
     "note": "Original connected compatible Wick matchings with the specified marked reduced class.",
     "statementLabels": [
-      "reduced-diagram-definition"
-    ]
+      "marked-reduction-fibre-definition"
+    ],
+    "statementNotes": {
+      "marked-reduction-fibre-definition": "Fibre is the literal subtype of original compatible connected Wick matchings at a fixed positive defect whose selected actual marked reduced class is a given ClassIndex. The index retains the edge count and marked isomorphism class, and classIndex uses the common actual reduction and transported original peak marks. Its finite cardinality is the formal counterpart of mathfrak F for positive h. The declarations require positive s, K, every n_j, and h. This is a finite count definition; it makes no generating-series or asymptotic claim."
+    }
   },
   {
     "file": "GinibreProducts/Ribbon/DegreeBounds.lean",
@@ -531,7 +556,7 @@
       "compatible-decoration-definition"
     ],
     "statementNotes": {
-      "compatible-decoration-definition": "Colors are assigned to actual vertex orbits, signs to distinct darts, and dependent edge data to actual edge pairs. The direct/block mode is an explicit outer index. Face-compatible corner ownership separately records the prescribed boundary assignment."
+      "compatible-decoration-definition": "Expanded prose definition; formal graph decoration packages common vertex colors, outward signs and compatible per-edge data. The fixed ribbon presentation carries cyclic orders and strip/face information."
     }
   },
   {
@@ -550,13 +575,16 @@
     "file": "GinibreProducts/Limits/LiteralFullSeries.lean",
     "name": "literalUnsplitGraphCount",
     "labels": [
-      "compatible-decoration-definition"
+      "exact-reconstruction"
     ],
     "role": "definition",
     "note": "Sums all direct/block modes and actual decorations, retaining marked side factors.",
     "statementLabels": [
-      "compatible-decoration-definition"
-    ]
+      "exact-reconstruction"
+    ],
+    "statementNotes": {
+      "exact-reconstruction": "The existing proposition is retained and made explicitly raw. Full correspondence combines the original fibre-to-presentation equivalence, packet equivalence, and exact unweighted packet count. Use literalUnsplitGraphCount, not a normalized graph-sector identity, as the count endpoint."
+    }
   },
   {
     "file": "GinibreProducts/Ribbon/TraceClassFibrePresentation.lean",
@@ -595,19 +623,25 @@
     "note": "Actual packet cardinality equals the literal marked unsplit coefficient sum.",
     "statementLabels": [
       "exact-reconstruction"
-    ]
+    ],
+    "statementNotes": {
+      "exact-reconstruction": "The existing proposition is retained and made explicitly raw. Full correspondence combines the original fibre-to-presentation equivalence, packet equivalence, and exact unweighted packet count. Use literalUnsplitGraphCount, not a normalized graph-sector identity, as the count endpoint."
+    }
   },
   {
     "file": "GinibreProducts/Limits/LiteralFullSeries.lean",
     "name": "literalFullGraphSector_eq_lambda_normalized_count",
     "labels": [
-      "exact-reconstruction"
+      "fixed-diagram-limit"
     ],
     "role": "component",
     "note": "Identifies the exact critical normalization of that count.",
     "statementLabels": [
-      "exact-reconstruction"
-    ]
+      "fixed-diagram-limit"
+    ],
+    "statementNotes": {
+      "fixed-diagram-limit": "This component identifies the spectral normalization of the exact raw marked graph count. The raw reconstruction proposition uses literalUnsplitGraphCount; this separate bridge is used when taking the normalized fixed-graph limit."
+    }
   },
   {
     "file": "GinibreProducts/Main/ActualPositiveCounts.lean",
@@ -654,13 +688,18 @@
     "file": "GinibreProducts/Series/ChainMatrix.lean",
     "name": "matrixFormalBlockChain_eq_mul_inverse",
     "labels": [
-      "chain-matrix-inverse"
+      "chain-matrix-inverse",
+      "chain-matrix-geometric-identity"
     ],
     "role": "component",
     "note": "The coefficientwise geometric block chain equals its matrix-resolvent expression.",
     "statementLabels": [
-      "chain-matrix-inverse"
-    ]
+      "chain-matrix-inverse",
+      "chain-matrix-geometric-identity"
+    ],
+    "statementNotes": {
+      "chain-matrix-geometric-identity": "The formal inverse and finite coefficient cutoff are proved algebraically. The enumerative path sum is a separate literal-middle theorem. The manuscript combines them and states the stronger bidegree observation that L blocks require u-degree and v-degree at least L."
+    }
   },
   {
     "file": "GinibreProducts/Series/BivariateChain.lean",
@@ -1403,11 +1442,17 @@
   {
     "file": "GinibreProducts/Ribbon/TracePeakMark.lean",
     "name": "tracePeakMark",
-    "labels": [],
-    "statementLabels": [],
+    "labels": [
+      "ribbon-boundary-data-definition"
+    ],
+    "statementLabels": [
+      "ribbon-boundary-data-definition"
+    ],
     "role": "definition",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
+    "statementNotes": {
+      "ribbon-boundary-data-definition": "The four quotient relations distinguish half-edges, edge sides, boundary faces, and corner occurrences. cornerEquiv identifies literal cyclic-word corner occurrences, so repeated visits to one vertex remain separate. tracePeakMark is the upper-turn mark of the first Gram block, rather than the level-zero traceFaceMark. tracePeakFaceFiberEquiv identifies eligible peak-corner occurrences on one original trace face with its factor occurrences; it supplies the multiplicity interpretation. These definitions and equivalences cover the named data without equating corners with graph vertices."
+    }
   },
   {
     "file": "GinibreProducts/Ribbon/TraceReducedCore.lean",
@@ -1421,20 +1466,32 @@
   {
     "file": "GinibreProducts/Ribbon/TraceReducedCore.lean",
     "name": "TraceReducedCore",
-    "labels": [],
-    "statementLabels": [],
+    "labels": [
+      "reduced-diagram-definition"
+    ],
+    "statementLabels": [
+      "reduced-diagram-definition"
+    ],
     "role": "definition",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
+    "statementNotes": {
+      "reduced-diagram-definition": "Revised existing definition: target the reduced graph and its marked isomorphism class, not a fibre cardinality. MarkedMap has the edge and vertex size parameters, connectedness, minimum degree three, and one indexed oriented mark on each face; Classes is its actual flag-isomorphism quotient. TraceReducedCore retains the original common pruning/suppression data and defect equality, markedSide transports each original peak mark, and exists_standardMarkedClass supplies a corresponding marked representative. The last declaration is a component connecting the construction to the class definition. The fibre definition has moved to marked-reduction-fibre-definition."
+    }
   },
   {
     "file": "GinibreProducts/Ribbon/TraceReducedCore.lean",
     "name": "markedSide",
-    "labels": [],
-    "statementLabels": [],
+    "labels": [
+      "reduced-diagram-definition"
+    ],
+    "statementLabels": [
+      "reduced-diagram-definition"
+    ],
     "role": "definition",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
+    "statementNotes": {
+      "reduced-diagram-definition": "Revised existing definition: target the reduced graph and its marked isomorphism class, not a fibre cardinality. MarkedMap has the edge and vertex size parameters, connectedness, minimum degree three, and one indexed oriented mark on each face; Classes is its actual flag-isomorphism quotient. TraceReducedCore retains the original common pruning/suppression data and defect equality, markedSide transports each original peak mark, and exists_standardMarkedClass supplies a corresponding marked representative. The last declaration is a component connecting the construction to the class definition. The fibre definition has moved to marked-reduction-fibre-definition."
+    }
   },
   {
     "file": "GinibreProducts/Ribbon/TraceReducedCore.lean",
@@ -1565,11 +1622,17 @@
   {
     "file": "GinibreProducts/Decorations/TerminalColorIndex.lean",
     "name": "literalBlockKernel",
-    "labels": [],
-    "statementLabels": [],
+    "labels": [
+      "chain-block-definition"
+    ],
+    "statementLabels": [
+      "chain-block-definition"
+    ],
     "role": "definition",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
+    "statementNotes": {
+      "chain-block-definition": "The manuscript gives the explicit valley-free color sequence with both endpoint corners omitted. Lean separates the allowed upper-color subtype, literal interior corner list and summed polynomial."
+    }
   },
   {
     "file": "GinibreProducts/Series/ChainMatrix.lean",
@@ -1601,11 +1664,17 @@
   {
     "file": "GinibreProducts/Decorations/TerminalColorIndex.lean",
     "name": "literalBlockKernel_eq_chainBlockMatrix",
-    "labels": [],
-    "statementLabels": [],
+    "labels": [
+      "chain-block-series"
+    ],
+    "statementLabels": [
+      "chain-block-series"
+    ],
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
+    "statementNotes": {
+      "chain-block-series": "The interior exponent and upper-color sum are supported separately. The matrix bridge uses reversed Fin K indices, while the manuscript keeps actual lower colors here."
+    }
   },
   {
     "file": "GinibreProducts/Series/ChainMatrix.lean",
@@ -1619,11 +1688,17 @@
   {
     "file": "GinibreProducts/Decorations/TerminalColorIndex.lean",
     "name": "literalLowerTurn_eq_chainTurningMatrix",
-    "labels": [],
-    "statementLabels": [],
+    "labels": [
+      "chain-matrix-definition"
+    ],
+    "statementLabels": [
+      "chain-matrix-definition"
+    ],
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
+    "statementNotes": {
+      "chain-matrix-definition": "The manuscript uses actual lower-color indices. Lean's chainTurningMatrix and chainBlockMatrix use reversed zero-based index K-i-1. The formal chain excludes both exterior turning corners."
+    }
   },
   {
     "file": "GinibreProducts/Series/BivariateChain.lean",
@@ -1637,11 +1712,17 @@
   {
     "file": "GinibreProducts/Series/ChainMatrix.lean",
     "name": "matrixFormalBlockChain",
-    "labels": [],
-    "statementLabels": [],
+    "labels": [
+      "chain-matrix-definition"
+    ],
+    "statementLabels": [
+      "chain-matrix-definition"
+    ],
     "role": "definition",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
+    "statementNotes": {
+      "chain-matrix-definition": "The manuscript uses actual lower-color indices. Lean's chainTurningMatrix and chainBlockMatrix use reversed zero-based index K-i-1. The formal chain excludes both exterior turning corners."
+    }
   },
   {
     "file": "GinibreProducts/Decorations/EndChainMass.lean",
@@ -1691,11 +1772,17 @@
   {
     "file": "GinibreProducts/Decorations/MixedEdgeWeights.lean",
     "name": "MixedEdgeData",
-    "labels": [],
-    "statementLabels": [],
+    "labels": [
+      "edge-decoration-definition"
+    ],
+    "statementLabels": [
+      "edge-decoration-definition"
+    ],
     "role": "definition",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
+    "statementNotes": {
+      "edge-decoration-definition": "The data split into a positive-length direct word or two positive end records with reserved nonempty middle. The strip, face and side identifications belong to the fixed ribbon presentation rather than a separate scalar edge datum in the listed Lean code."
+    }
   },
   {
     "file": "GinibreProducts/Decorations/DirectChainBounds.lean",
@@ -1736,11 +1823,17 @@
   {
     "file": "GinibreProducts/Limits/LiteralFullSeries.lean",
     "name": "graphLiteralFullEdgeSeries",
-    "labels": [],
-    "statementLabels": [],
+    "labels": [
+      "decorated-graph-series-lemma"
+    ],
+    "statementLabels": [
+      "decorated-graph-series-lemma"
+    ],
     "role": "definition",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
+    "statementNotes": {
+      "decorated-graph-series-lemma": "The manuscript places every retained corner in a separate side product. The source folds each such corner into its uniquely owned edge-side prefix. The fixed-decoration per-edge count and finite product assembly support the same regrouped coefficient identity; no single declaration literally states the manuscript's multivariable H_delta formula."
+    }
   },
   {
     "file": "GinibreProducts/Decorations/LiteralEdgeCoefficient.lean",
@@ -3248,20 +3341,32 @@
   {
     "file": "GinibreProducts/Ribbon/TraceWeightConnected.lean",
     "name": "jointCumulant_eq_tree_cycle_positive_defects",
-    "labels": [],
-    "statementLabels": [],
+    "labels": [
+      "marked-reduced-cumulant-expansion"
+    ],
+    "statementLabels": [
+      "marked-reduced-cumulant-expansion"
+    ],
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
+    "statementNotes": {
+      "marked-reduced-cumulant-expansion": "The first theorem splits the exact normalized cumulant into defect -1, defect 0, and positive defects, with dimension weights N, 1, and N^(-h). The second partitions each positive-defect Wick count into actual marked reduced class fibres and directly supports grouped-defect-decomposition. The weight lemmas and tree face theorem support the explicit exceptional terms. degreeTwoCycleFace_card gives one or two boundary faces according to the actual cycle holonomy, while cycleTraceFace_card retains the original trace face count through pruning. Combining these components gives the counting and normalization content of the new proposition; no single listed theorem is represented as a word-for-word formalization of its full geometric statement about disc, annulus, Mobius band, sphere, and projective plane. No new Lean build or full proof certification was performed."
+    }
   },
   {
     "file": "GinibreProducts/Ribbon/TracePositiveClassFibre.lean",
     "name": "connectedGraphDefectCount_eq_sum_classFibres",
-    "labels": [],
-    "statementLabels": [],
+    "labels": [
+      "marked-reduced-cumulant-expansion"
+    ],
+    "statementLabels": [
+      "marked-reduced-cumulant-expansion"
+    ],
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
+    "statementNotes": {
+      "marked-reduced-cumulant-expansion": "The first theorem splits the exact normalized cumulant into defect -1, defect 0, and positive defects, with dimension weights N, 1, and N^(-h). The second partitions each positive-defect Wick count into actual marked reduced class fibres and directly supports grouped-defect-decomposition. The weight lemmas and tree face theorem support the explicit exceptional terms. degreeTwoCycleFace_card gives one or two boundary faces according to the actual cycle holonomy, while cycleTraceFace_card retains the original trace face count through pruning. Combining these components gives the counting and normalization content of the new proposition; no single listed theorem is represented as a word-for-word formalization of its full geometric statement about disc, annulus, Mobius band, sphere, and projective plane. No new Lean build or full proof certification was performed."
+    }
   },
   {
     "file": "GinibreProducts/Limits/ActualClassCountSum.lean",
@@ -3320,92 +3425,152 @@
   {
     "file": "GinibreProducts/Ribbon/CornerFactors.lean",
     "name": "Admissible",
-    "labels": [],
-    "statementLabels": [],
+    "labels": [
+      "corner-passage-definition"
+    ],
+    "statementLabels": [
+      "corner-passage-definition"
+    ],
     "role": "definition",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
+    "statementNotes": {
+      "corner-passage-definition": "The formal enum is combined with literal vertex-level tests to represent the manuscript's explicit triples. The enum alone does not certify the geometric classification."
+    }
   },
   {
     "file": "GinibreProducts/Ribbon/CornerFactors.lean",
     "name": "sideFactor_monotone",
-    "labels": [],
-    "statementLabels": [],
+    "labels": [
+      "corner-factor-lemma"
+    ],
+    "statementLabels": [
+      "corner-factor-lemma"
+    ],
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
+    "statementNotes": {
+      "corner-factor-lemma": "The actual partial-contour counting theorem establishes the coefficients of the three cases. The polynomial specializations supply the displayed table, including the upper forced mark. The figure is not part of formal coverage."
+    }
   },
   {
     "file": "GinibreProducts/Ribbon/CornerFactors.lean",
     "name": "sideFactor_lower",
-    "labels": [],
-    "statementLabels": [],
+    "labels": [
+      "corner-factor-lemma"
+    ],
+    "statementLabels": [
+      "corner-factor-lemma"
+    ],
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
+    "statementNotes": {
+      "corner-factor-lemma": "The actual partial-contour counting theorem establishes the coefficients of the three cases. The polynomial specializations supply the displayed table, including the upper forced mark. The figure is not part of formal coverage."
+    }
   },
   {
     "file": "GinibreProducts/Ribbon/CornerFactors.lean",
     "name": "sideFactor_upper",
-    "labels": [],
-    "statementLabels": [],
+    "labels": [
+      "corner-factor-lemma"
+    ],
+    "statementLabels": [
+      "corner-factor-lemma"
+    ],
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
+    "statementNotes": {
+      "corner-factor-lemma": "The actual partial-contour counting theorem establishes the coefficients of the three cases. The polynomial specializations supply the displayed table, including the upper forced mark. The figure is not part of formal coverage."
+    }
   },
   {
     "file": "GinibreProducts/Ribbon/CornerFactors.lean",
     "name": "pieceFactor_eq_counts",
-    "labels": [],
-    "statementLabels": [],
+    "labels": [
+      "fixed-chain-piece-weight"
+    ],
+    "statementLabels": [
+      "fixed-chain-piece-weight"
+    ],
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
+    "statementNotes": {
+      "fixed-chain-piece-weight": "The displayed product identity is exact for an assigned list of corner occurrences. Its interpretation as actual independent corner restorations uses a separate finite-forest theorem; endpoints must be included or excluded by the list exactly as in the manuscript."
+    }
   },
   {
     "file": "GinibreProducts/Ribbon/CornerFactors.lean",
     "name": "pieceFactor_eq_sidePieceFactors",
-    "labels": [],
-    "statementLabels": [],
+    "labels": [
+      "fixed-chain-piece-weight"
+    ],
+    "statementLabels": [
+      "fixed-chain-piece-weight"
+    ],
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
+    "statementNotes": {
+      "fixed-chain-piece-weight": "The displayed product identity is exact for an assigned list of corner occurrences. Its interpretation as actual independent corner restorations uses a separate finite-forest theorem; endpoints must be included or excluded by the list exactly as in the manuscript."
+    }
   },
   {
     "file": "GinibreProducts/Ribbon/CornerFactors.lean",
     "name": "block_factor",
-    "labels": [],
-    "statementLabels": [],
+    "labels": [
+      "chain-block-series"
+    ],
+    "statementLabels": [
+      "chain-block-series"
+    ],
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
+    "statementNotes": {
+      "chain-block-series": "The interior exponent and upper-color sum are supported separately. The matrix bridge uses reversed Fin K indices, while the manuscript keeps actual lower colors here."
+    }
   },
   {
     "file": "GinibreProducts/Decorations/LiteralMiddleChainSeries.lean",
     "name": "sum_middleChoices_pieceFactor",
-    "labels": [],
-    "statementLabels": [],
+    "labels": [
+      "chain-matrix-geometric-identity"
+    ],
+    "statementLabels": [
+      "chain-matrix-geometric-identity"
+    ],
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
+    "statementNotes": {
+      "chain-matrix-geometric-identity": "The formal inverse and finite coefficient cutoff are proved algebraically. The enumerative path sum is a separate literal-middle theorem. The manuscript combines them and states the stronger bidegree observation that L blocks require u-degree and v-degree at least L."
+    }
   },
   {
     "file": "GinibreProducts/Decorations/LiteralMiddleChainSeries.lean",
     "name": "bivariateCoeff_prefix_fussChain",
-    "labels": [],
-    "statementLabels": [],
+    "labels": [
+      "chain-matrix-geometric-identity"
+    ],
+    "statementLabels": [
+      "chain-matrix-geometric-identity"
+    ],
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
+    "statementNotes": {
+      "chain-matrix-geometric-identity": "The formal inverse and finite coefficient cutoff are proved algebraically. The enumerative path sum is a separate literal-middle theorem. The manuscript combines them and states the stronger bidegree observation that L blocks require u-degree and v-degree at least L."
+    }
   },
   {
     "file": "GinibreProducts/Decorations/LiteralOpenChainCoding.lean",
     "name": "endpointWordsDataEquiv",
-    "labels": [],
-    "statementLabels": [],
+    "labels": [
+      "edge-decoration-definition"
+    ],
+    "statementLabels": [
+      "edge-decoration-definition"
+    ],
     "role": "definition",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
+    "statementNotes": {
+      "edge-decoration-definition": "The data split into a positive-length direct word or two positive end records with reserved nonempty middle. The strip, face and side identifications belong to the fixed ribbon presentation rather than a separate scalar edge datum in the listed Lean code."
+    }
   },
   {
     "file": "GinibreProducts/Decorations/LiteralOpenChainCoding.lean",
@@ -3419,20 +3584,32 @@
   {
     "file": "GinibreProducts/Ribbon/CornerFactors.lean",
     "name": "decreasingEnd_factor",
-    "labels": [],
-    "statementLabels": [],
+    "labels": [
+      "decorated-edge-series-lemma"
+    ],
+    "statementLabels": [
+      "decorated-edge-series-lemma"
+    ],
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
+    "statementNotes": {
+      "decorated-edge-series-lemma": "The generic actual-open-chain theorem counts the middle after arbitrary finite before/after corner lists, so it can be specialized to the manuscript's end-only prefixes. Specialized literal edge theorems often include retained corner factors; those must be removed or regrouped when linking to G_delta, which excludes them."
+    }
   },
   {
     "file": "GinibreProducts/Ribbon/CornerFactors.lean",
     "name": "increasingEnd_factor",
-    "labels": [],
-    "statementLabels": [],
+    "labels": [
+      "decorated-edge-series-lemma"
+    ],
+    "statementLabels": [
+      "decorated-edge-series-lemma"
+    ],
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
+    "statementNotes": {
+      "decorated-edge-series-lemma": "The generic actual-open-chain theorem counts the middle after arbitrary finite before/after corner lists, so it can be specialized to the manuscript's end-only prefixes. Specialized literal edge theorems often include retained corner factors; those must be removed or regrouped when linking to G_delta, which excludes them."
+    }
   },
   {
     "file": "GinibreProducts/Limits/LiteralFullSeries.lean",
@@ -3901,5 +4078,713 @@
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
     "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/Flags.lean",
+    "name": "FlagMap",
+    "labels": [
+      "colored-ribbon-graph-definition"
+    ],
+    "role": "definition",
+    "note": "FlagMap is the three-involution combinatorial carrier retaining edge, vertex, face, and strip incidence. traceFiniteOrientedRibbon equips an actual Wick trace map with its face orientation data, and traceVertexLevel gives its compatible vertex colors in Fin (K + 1). These are definition-level counterparts of the ribbon and color data; the prose description by local vertex discs and strip attachment maps is geometric explanation, not one identically worded Lean definition. No global surface orientation is asserted.",
+    "statementLabels": [
+      "colored-ribbon-graph-definition"
+    ],
+    "statementNotes": {
+      "colored-ribbon-graph-definition": "FlagMap is the three-involution combinatorial carrier retaining edge, vertex, face, and strip incidence. traceFiniteOrientedRibbon equips an actual Wick trace map with its face orientation data, and traceVertexLevel gives its compatible vertex colors in Fin (K + 1). These are definition-level counterparts of the ribbon and color data; the prose description by local vertex discs and strip attachment maps is geometric explanation, not one identically worded Lean definition. No global surface orientation is asserted."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TracePruning.lean",
+    "name": "traceFiniteOrientedRibbon",
+    "labels": [
+      "colored-ribbon-graph-definition"
+    ],
+    "role": "definition",
+    "note": "FlagMap is the three-involution combinatorial carrier retaining edge, vertex, face, and strip incidence. traceFiniteOrientedRibbon equips an actual Wick trace map with its face orientation data, and traceVertexLevel gives its compatible vertex colors in Fin (K + 1). These are definition-level counterparts of the ribbon and color data; the prose description by local vertex discs and strip attachment maps is geometric explanation, not one identically worded Lean definition. No global surface orientation is asserted.",
+    "statementLabels": [
+      "colored-ribbon-graph-definition"
+    ],
+    "statementNotes": {
+      "colored-ribbon-graph-definition": "FlagMap is the three-involution combinatorial carrier retaining edge, vertex, face, and strip incidence. traceFiniteOrientedRibbon equips an actual Wick trace map with its face orientation data, and traceVertexLevel gives its compatible vertex colors in Fin (K + 1). These are definition-level counterparts of the ribbon and color data; the prose description by local vertex discs and strip attachment maps is geometric explanation, not one identically worded Lean definition. No global surface orientation is asserted."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceLevels.lean",
+    "name": "traceVertexLevel",
+    "labels": [
+      "colored-ribbon-graph-definition"
+    ],
+    "role": "definition",
+    "note": "FlagMap is the three-involution combinatorial carrier retaining edge, vertex, face, and strip incidence. traceFiniteOrientedRibbon equips an actual Wick trace map with its face orientation data, and traceVertexLevel gives its compatible vertex colors in Fin (K + 1). These are definition-level counterparts of the ribbon and color data; the prose description by local vertex discs and strip attachment maps is geometric explanation, not one identically worded Lean definition. No global surface orientation is asserted.",
+    "statementLabels": [
+      "colored-ribbon-graph-definition"
+    ],
+    "statementNotes": {
+      "colored-ribbon-graph-definition": "FlagMap is the three-involution combinatorial carrier retaining edge, vertex, face, and strip incidence. traceFiniteOrientedRibbon equips an actual Wick trace map with its face orientation data, and traceVertexLevel gives its compatible vertex colors in Fin (K + 1). These are definition-level counterparts of the ribbon and color data; the prose description by local vertex discs and strip attachment maps is geometric explanation, not one identically worded Lean definition. No global surface orientation is asserted."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/Flags.lean",
+    "name": "halfedgeSetoid",
+    "labels": [
+      "ribbon-boundary-data-definition"
+    ],
+    "role": "definition",
+    "note": "The four quotient relations distinguish half-edges, edge sides, boundary faces, and corner occurrences. cornerEquiv identifies literal cyclic-word corner occurrences, so repeated visits to one vertex remain separate. tracePeakMark is the upper-turn mark of the first Gram block, rather than the level-zero traceFaceMark. tracePeakFaceFiberEquiv identifies eligible peak-corner occurrences on one original trace face with its factor occurrences; it supplies the multiplicity interpretation. These definitions and equivalences cover the named data without equating corners with graph vertices.",
+    "statementLabels": [
+      "ribbon-boundary-data-definition"
+    ],
+    "statementNotes": {
+      "ribbon-boundary-data-definition": "The four quotient relations distinguish half-edges, edge sides, boundary faces, and corner occurrences. cornerEquiv identifies literal cyclic-word corner occurrences, so repeated visits to one vertex remain separate. tracePeakMark is the upper-turn mark of the first Gram block, rather than the level-zero traceFaceMark. tracePeakFaceFiberEquiv identifies eligible peak-corner occurrences on one original trace face with its factor occurrences; it supplies the multiplicity interpretation. These definitions and equivalences cover the named data without equating corners with graph vertices."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/Flags.lean",
+    "name": "sideSetoid",
+    "labels": [
+      "ribbon-boundary-data-definition"
+    ],
+    "role": "definition",
+    "note": "The four quotient relations distinguish half-edges, edge sides, boundary faces, and corner occurrences. cornerEquiv identifies literal cyclic-word corner occurrences, so repeated visits to one vertex remain separate. tracePeakMark is the upper-turn mark of the first Gram block, rather than the level-zero traceFaceMark. tracePeakFaceFiberEquiv identifies eligible peak-corner occurrences on one original trace face with its factor occurrences; it supplies the multiplicity interpretation. These definitions and equivalences cover the named data without equating corners with graph vertices.",
+    "statementLabels": [
+      "ribbon-boundary-data-definition"
+    ],
+    "statementNotes": {
+      "ribbon-boundary-data-definition": "The four quotient relations distinguish half-edges, edge sides, boundary faces, and corner occurrences. cornerEquiv identifies literal cyclic-word corner occurrences, so repeated visits to one vertex remain separate. tracePeakMark is the upper-turn mark of the first Gram block, rather than the level-zero traceFaceMark. tracePeakFaceFiberEquiv identifies eligible peak-corner occurrences on one original trace face with its factor occurrences; it supplies the multiplicity interpretation. These definitions and equivalences cover the named data without equating corners with graph vertices."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/Flags.lean",
+    "name": "faceSetoid",
+    "labels": [
+      "ribbon-boundary-data-definition"
+    ],
+    "role": "definition",
+    "note": "The four quotient relations distinguish half-edges, edge sides, boundary faces, and corner occurrences. cornerEquiv identifies literal cyclic-word corner occurrences, so repeated visits to one vertex remain separate. tracePeakMark is the upper-turn mark of the first Gram block, rather than the level-zero traceFaceMark. tracePeakFaceFiberEquiv identifies eligible peak-corner occurrences on one original trace face with its factor occurrences; it supplies the multiplicity interpretation. These definitions and equivalences cover the named data without equating corners with graph vertices.",
+    "statementLabels": [
+      "ribbon-boundary-data-definition"
+    ],
+    "statementNotes": {
+      "ribbon-boundary-data-definition": "The four quotient relations distinguish half-edges, edge sides, boundary faces, and corner occurrences. cornerEquiv identifies literal cyclic-word corner occurrences, so repeated visits to one vertex remain separate. tracePeakMark is the upper-turn mark of the first Gram block, rather than the level-zero traceFaceMark. tracePeakFaceFiberEquiv identifies eligible peak-corner occurrences on one original trace face with its factor occurrences; it supplies the multiplicity interpretation. These definitions and equivalences cover the named data without equating corners with graph vertices."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/Flags.lean",
+    "name": "cornerSetoid",
+    "labels": [
+      "ribbon-boundary-data-definition"
+    ],
+    "role": "definition",
+    "note": "The four quotient relations distinguish half-edges, edge sides, boundary faces, and corner occurrences. cornerEquiv identifies literal cyclic-word corner occurrences, so repeated visits to one vertex remain separate. tracePeakMark is the upper-turn mark of the first Gram block, rather than the level-zero traceFaceMark. tracePeakFaceFiberEquiv identifies eligible peak-corner occurrences on one original trace face with its factor occurrences; it supplies the multiplicity interpretation. These definitions and equivalences cover the named data without equating corners with graph vertices.",
+    "statementLabels": [
+      "ribbon-boundary-data-definition"
+    ],
+    "statementNotes": {
+      "ribbon-boundary-data-definition": "The four quotient relations distinguish half-edges, edge sides, boundary faces, and corner occurrences. cornerEquiv identifies literal cyclic-word corner occurrences, so repeated visits to one vertex remain separate. tracePeakMark is the upper-turn mark of the first Gram block, rather than the level-zero traceFaceMark. tracePeakFaceFiberEquiv identifies eligible peak-corner occurrences on one original trace face with its factor occurrences; it supplies the multiplicity interpretation. These definitions and equivalences cover the named data without equating corners with graph vertices."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/FlagCorners.lean",
+    "name": "cornerEquiv",
+    "labels": [
+      "ribbon-boundary-data-definition"
+    ],
+    "role": "definition",
+    "note": "The four quotient relations distinguish half-edges, edge sides, boundary faces, and corner occurrences. cornerEquiv identifies literal cyclic-word corner occurrences, so repeated visits to one vertex remain separate. tracePeakMark is the upper-turn mark of the first Gram block, rather than the level-zero traceFaceMark. tracePeakFaceFiberEquiv identifies eligible peak-corner occurrences on one original trace face with its factor occurrences; it supplies the multiplicity interpretation. These definitions and equivalences cover the named data without equating corners with graph vertices.",
+    "statementLabels": [
+      "ribbon-boundary-data-definition"
+    ],
+    "statementNotes": {
+      "ribbon-boundary-data-definition": "The four quotient relations distinguish half-edges, edge sides, boundary faces, and corner occurrences. cornerEquiv identifies literal cyclic-word corner occurrences, so repeated visits to one vertex remain separate. tracePeakMark is the upper-turn mark of the first Gram block, rather than the level-zero traceFaceMark. tracePeakFaceFiberEquiv identifies eligible peak-corner occurrences on one original trace face with its factor occurrences; it supplies the multiplicity interpretation. These definitions and equivalences cover the named data without equating corners with graph vertices."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TracePruning.lean",
+    "name": "tracePeakFaceFiberEquiv",
+    "labels": [
+      "ribbon-boundary-data-definition"
+    ],
+    "role": "definition",
+    "note": "The four quotient relations distinguish half-edges, edge sides, boundary faces, and corner occurrences. cornerEquiv identifies literal cyclic-word corner occurrences, so repeated visits to one vertex remain separate. tracePeakMark is the upper-turn mark of the first Gram block, rather than the level-zero traceFaceMark. tracePeakFaceFiberEquiv identifies eligible peak-corner occurrences on one original trace face with its factor occurrences; it supplies the multiplicity interpretation. These definitions and equivalences cover the named data without equating corners with graph vertices.",
+    "statementLabels": [
+      "ribbon-boundary-data-definition"
+    ],
+    "statementNotes": {
+      "ribbon-boundary-data-definition": "The four quotient relations distinguish half-edges, edge sides, boundary faces, and corner occurrences. cornerEquiv identifies literal cyclic-word corner occurrences, so repeated visits to one vertex remain separate. tracePeakMark is the upper-turn mark of the first Gram block, rather than the level-zero traceFaceMark. tracePeakFaceFiberEquiv identifies eligible peak-corner occurrences on one original trace face with its factor occurrences; it supplies the multiplicity interpretation. These definitions and equivalences cover the named data without equating corners with graph vertices."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceCorePruning.lean",
+    "name": "TraceCorePruning",
+    "labels": [
+      "pruning-suppression-definition"
+    ],
+    "role": "definition",
+    "note": "TraceCorePruning and extract retain a common actual leaf history, the surviving two-core incidence, and its face/corner transport under the explicit nonempty-core hypothesis. LocalSuppressionData and suppress implement a local degree-two suppression in the full flag map; RibbonSuppressionTransport and assignedReducedSide compose the side assignment with pruning. These are construction and transport counterparts. This entry does not claim that these definition declarations alone prove independence of all pruning orders, or cover discarding the final isolated vertex of an exceptional tree.",
+    "statementLabels": [
+      "pruning-suppression-definition"
+    ],
+    "statementNotes": {
+      "pruning-suppression-definition": "TraceCorePruning and extract retain a common actual leaf history, the surviving two-core incidence, and its face/corner transport under the explicit nonempty-core hypothesis. LocalSuppressionData and suppress implement a local degree-two suppression in the full flag map; RibbonSuppressionTransport and assignedReducedSide compose the side assignment with pruning. These are construction and transport counterparts. This entry does not claim that these definition declarations alone prove independence of all pruning orders, or cover discarding the final isolated vertex of an exceptional tree."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceCorePruning.lean",
+    "name": "extract",
+    "labels": [
+      "pruning-suppression-definition"
+    ],
+    "role": "definition",
+    "note": "TraceCorePruning and extract retain a common actual leaf history, the surviving two-core incidence, and its face/corner transport under the explicit nonempty-core hypothesis. LocalSuppressionData and suppress implement a local degree-two suppression in the full flag map; RibbonSuppressionTransport and assignedReducedSide compose the side assignment with pruning. These are construction and transport counterparts. This entry does not claim that these definition declarations alone prove independence of all pruning orders, or cover discarding the final isolated vertex of an exceptional tree.",
+    "statementLabels": [
+      "pruning-suppression-definition"
+    ],
+    "statementNotes": {
+      "pruning-suppression-definition": "TraceCorePruning and extract retain a common actual leaf history, the surviving two-core incidence, and its face/corner transport under the explicit nonempty-core hypothesis. LocalSuppressionData and suppress implement a local degree-two suppression in the full flag map; RibbonSuppressionTransport and assignedReducedSide compose the side assignment with pruning. These are construction and transport counterparts. This entry does not claim that these definition declarations alone prove independence of all pruning orders, or cover discarding the final isolated vertex of an exceptional tree."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/FlagSuppression.lean",
+    "name": "LocalSuppressionData",
+    "labels": [
+      "pruning-suppression-definition"
+    ],
+    "role": "definition",
+    "note": "TraceCorePruning and extract retain a common actual leaf history, the surviving two-core incidence, and its face/corner transport under the explicit nonempty-core hypothesis. LocalSuppressionData and suppress implement a local degree-two suppression in the full flag map; RibbonSuppressionTransport and assignedReducedSide compose the side assignment with pruning. These are construction and transport counterparts. This entry does not claim that these definition declarations alone prove independence of all pruning orders, or cover discarding the final isolated vertex of an exceptional tree.",
+    "statementLabels": [
+      "pruning-suppression-definition"
+    ],
+    "statementNotes": {
+      "pruning-suppression-definition": "TraceCorePruning and extract retain a common actual leaf history, the surviving two-core incidence, and its face/corner transport under the explicit nonempty-core hypothesis. LocalSuppressionData and suppress implement a local degree-two suppression in the full flag map; RibbonSuppressionTransport and assignedReducedSide compose the side assignment with pruning. These are construction and transport counterparts. This entry does not claim that these definition declarations alone prove independence of all pruning orders, or cover discarding the final isolated vertex of an exceptional tree."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/FlagSuppressionReduction.lean",
+    "name": "suppress",
+    "labels": [
+      "pruning-suppression-definition"
+    ],
+    "role": "definition",
+    "note": "TraceCorePruning and extract retain a common actual leaf history, the surviving two-core incidence, and its face/corner transport under the explicit nonempty-core hypothesis. LocalSuppressionData and suppress implement a local degree-two suppression in the full flag map; RibbonSuppressionTransport and assignedReducedSide compose the side assignment with pruning. These are construction and transport counterparts. This entry does not claim that these definition declarations alone prove independence of all pruning orders, or cover discarding the final isolated vertex of an exceptional tree.",
+    "statementLabels": [
+      "pruning-suppression-definition"
+    ],
+    "statementNotes": {
+      "pruning-suppression-definition": "TraceCorePruning and extract retain a common actual leaf history, the surviving two-core incidence, and its face/corner transport under the explicit nonempty-core hypothesis. LocalSuppressionData and suppress implement a local degree-two suppression in the full flag map; RibbonSuppressionTransport and assignedReducedSide compose the side assignment with pruning. These are construction and transport counterparts. This entry does not claim that these definition declarations alone prove independence of all pruning orders, or cover discarding the final isolated vertex of an exceptional tree."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/SuppressionTransport.lean",
+    "name": "RibbonSuppressionTransport",
+    "labels": [
+      "pruning-suppression-definition"
+    ],
+    "role": "definition",
+    "note": "TraceCorePruning and extract retain a common actual leaf history, the surviving two-core incidence, and its face/corner transport under the explicit nonempty-core hypothesis. LocalSuppressionData and suppress implement a local degree-two suppression in the full flag map; RibbonSuppressionTransport and assignedReducedSide compose the side assignment with pruning. These are construction and transport counterparts. This entry does not claim that these definition declarations alone prove independence of all pruning orders, or cover discarding the final isolated vertex of an exceptional tree.",
+    "statementLabels": [
+      "pruning-suppression-definition"
+    ],
+    "statementNotes": {
+      "pruning-suppression-definition": "TraceCorePruning and extract retain a common actual leaf history, the surviving two-core incidence, and its face/corner transport under the explicit nonempty-core hypothesis. LocalSuppressionData and suppress implement a local degree-two suppression in the full flag map; RibbonSuppressionTransport and assignedReducedSide compose the side assignment with pruning. These are construction and transport counterparts. This entry does not claim that these definition declarations alone prove independence of all pruning orders, or cover discarding the final isolated vertex of an exceptional tree."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/SuppressionTransport.lean",
+    "name": "assignedReducedSide",
+    "labels": [
+      "pruning-suppression-definition"
+    ],
+    "role": "definition",
+    "note": "TraceCorePruning and extract retain a common actual leaf history, the surviving two-core incidence, and its face/corner transport under the explicit nonempty-core hypothesis. LocalSuppressionData and suppress implement a local degree-two suppression in the full flag map; RibbonSuppressionTransport and assignedReducedSide compose the side assignment with pruning. These are construction and transport counterparts. This entry does not claim that these definition declarations alone prove independence of all pruning orders, or cover discarding the final isolated vertex of an exceptional tree.",
+    "statementLabels": [
+      "pruning-suppression-definition"
+    ],
+    "statementNotes": {
+      "pruning-suppression-definition": "TraceCorePruning and extract retain a common actual leaf history, the surviving two-core incidence, and its face/corner transport under the explicit nonempty-core hypothesis. LocalSuppressionData and suppress implement a local degree-two suppression in the full flag map; RibbonSuppressionTransport and assignedReducedSide compose the side assignment with pruning. These are construction and transport counterparts. This entry does not claim that these definition declarations alone prove independence of all pruning orders, or cover discarding the final isolated vertex of an exceptional tree."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceReducedCore.lean",
+    "name": "exists_standardMarkedClass",
+    "labels": [
+      "reduced-diagram-definition"
+    ],
+    "role": "component",
+    "note": "Revised existing definition: target the reduced graph and its marked isomorphism class, not a fibre cardinality. MarkedMap has the edge and vertex size parameters, connectedness, minimum degree three, and one indexed oriented mark on each face; Classes is its actual flag-isomorphism quotient. TraceReducedCore retains the original common pruning/suppression data and defect equality, markedSide transports each original peak mark, and exists_standardMarkedClass supplies a corresponding marked representative. The last declaration is a component connecting the construction to the class definition. The fibre definition has moved to marked-reduction-fibre-definition.",
+    "statementLabels": [
+      "reduced-diagram-definition"
+    ],
+    "statementNotes": {
+      "reduced-diagram-definition": "Revised existing definition: target the reduced graph and its marked isomorphism class, not a fibre cardinality. MarkedMap has the edge and vertex size parameters, connectedness, minimum degree three, and one indexed oriented mark on each face; Classes is its actual flag-isomorphism quotient. TraceReducedCore retains the original common pruning/suppression data and defect equality, markedSide transports each original peak mark, and exists_standardMarkedClass supplies a corresponding marked representative. The last declaration is a component connecting the construction to the class definition. The fibre definition has moved to marked-reduction-fibre-definition."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TracePositiveClassFibre.lean",
+    "name": "Matching",
+    "labels": [
+      "marked-reduction-fibre-definition"
+    ],
+    "role": "definition",
+    "note": "Fibre is the literal subtype of original compatible connected Wick matchings at a fixed positive defect whose selected actual marked reduced class is a given ClassIndex. The index retains the edge count and marked isomorphism class, and classIndex uses the common actual reduction and transported original peak marks. Its finite cardinality is the formal counterpart of mathfrak F for positive h. The declarations require positive s, K, every n_j, and h. This is a finite count definition; it makes no generating-series or asymptotic claim.",
+    "statementLabels": [
+      "marked-reduction-fibre-definition"
+    ],
+    "statementNotes": {
+      "marked-reduction-fibre-definition": "Fibre is the literal subtype of original compatible connected Wick matchings at a fixed positive defect whose selected actual marked reduced class is a given ClassIndex. The index retains the edge count and marked isomorphism class, and classIndex uses the common actual reduction and transported original peak marks. Its finite cardinality is the formal counterpart of mathfrak F for positive h. The declarations require positive s, K, every n_j, and h. This is a finite count definition; it makes no generating-series or asymptotic claim."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TracePositiveClassFibre.lean",
+    "name": "ClassIndex",
+    "labels": [
+      "marked-reduction-fibre-definition"
+    ],
+    "role": "definition",
+    "note": "Fibre is the literal subtype of original compatible connected Wick matchings at a fixed positive defect whose selected actual marked reduced class is a given ClassIndex. The index retains the edge count and marked isomorphism class, and classIndex uses the common actual reduction and transported original peak marks. Its finite cardinality is the formal counterpart of mathfrak F for positive h. The declarations require positive s, K, every n_j, and h. This is a finite count definition; it makes no generating-series or asymptotic claim.",
+    "statementLabels": [
+      "marked-reduction-fibre-definition"
+    ],
+    "statementNotes": {
+      "marked-reduction-fibre-definition": "Fibre is the literal subtype of original compatible connected Wick matchings at a fixed positive defect whose selected actual marked reduced class is a given ClassIndex. The index retains the edge count and marked isomorphism class, and classIndex uses the common actual reduction and transported original peak marks. Its finite cardinality is the formal counterpart of mathfrak F for positive h. The declarations require positive s, K, every n_j, and h. This is a finite count definition; it makes no generating-series or asymptotic claim."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TracePositiveClassFibre.lean",
+    "name": "classIndex",
+    "labels": [
+      "marked-reduction-fibre-definition"
+    ],
+    "role": "definition",
+    "note": "Fibre is the literal subtype of original compatible connected Wick matchings at a fixed positive defect whose selected actual marked reduced class is a given ClassIndex. The index retains the edge count and marked isomorphism class, and classIndex uses the common actual reduction and transported original peak marks. Its finite cardinality is the formal counterpart of mathfrak F for positive h. The declarations require positive s, K, every n_j, and h. This is a finite count definition; it makes no generating-series or asymptotic claim.",
+    "statementLabels": [
+      "marked-reduction-fibre-definition"
+    ],
+    "statementNotes": {
+      "marked-reduction-fibre-definition": "Fibre is the literal subtype of original compatible connected Wick matchings at a fixed positive defect whose selected actual marked reduced class is a given ClassIndex. The index retains the edge count and marked isomorphism class, and classIndex uses the common actual reduction and transported original peak marks. Its finite cardinality is the formal counterpart of mathfrak F for positive h. The declarations require positive s, K, every n_j, and h. This is a finite count definition; it makes no generating-series or asymptotic claim."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceWeight.lean",
+    "name": "traceGraph_dimensionWeight_tree",
+    "labels": [
+      "marked-reduced-cumulant-expansion"
+    ],
+    "role": "component",
+    "note": "The first theorem splits the exact normalized cumulant into defect -1, defect 0, and positive defects, with dimension weights N, 1, and N^(-h). The second partitions each positive-defect Wick count into actual marked reduced class fibres and directly supports grouped-defect-decomposition. The weight lemmas and tree face theorem support the explicit exceptional terms. degreeTwoCycleFace_card gives one or two boundary faces according to the actual cycle holonomy, while cycleTraceFace_card retains the original trace face count through pruning. Combining these components gives the counting and normalization content of the new proposition; no single listed theorem is represented as a word-for-word formalization of its full geometric statement about disc, annulus, Mobius band, sphere, and projective plane. No new Lean build or full proof certification was performed.",
+    "statementLabels": [
+      "marked-reduced-cumulant-expansion"
+    ],
+    "statementNotes": {
+      "marked-reduced-cumulant-expansion": "The first theorem splits the exact normalized cumulant into defect -1, defect 0, and positive defects, with dimension weights N, 1, and N^(-h). The second partitions each positive-defect Wick count into actual marked reduced class fibres and directly supports grouped-defect-decomposition. The weight lemmas and tree face theorem support the explicit exceptional terms. degreeTwoCycleFace_card gives one or two boundary faces according to the actual cycle holonomy, while cycleTraceFace_card retains the original trace face count through pruning. Combining these components gives the counting and normalization content of the new proposition; no single listed theorem is represented as a word-for-word formalization of its full geometric statement about disc, annulus, Mobius band, sphere, and projective plane. No new Lean build or full proof certification was performed."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceWeight.lean",
+    "name": "traceGraph_dimensionWeight_cycle",
+    "labels": [
+      "marked-reduced-cumulant-expansion"
+    ],
+    "role": "component",
+    "note": "The first theorem splits the exact normalized cumulant into defect -1, defect 0, and positive defects, with dimension weights N, 1, and N^(-h). The second partitions each positive-defect Wick count into actual marked reduced class fibres and directly supports grouped-defect-decomposition. The weight lemmas and tree face theorem support the explicit exceptional terms. degreeTwoCycleFace_card gives one or two boundary faces according to the actual cycle holonomy, while cycleTraceFace_card retains the original trace face count through pruning. Combining these components gives the counting and normalization content of the new proposition; no single listed theorem is represented as a word-for-word formalization of its full geometric statement about disc, annulus, Mobius band, sphere, and projective plane. No new Lean build or full proof certification was performed.",
+    "statementLabels": [
+      "marked-reduced-cumulant-expansion"
+    ],
+    "statementNotes": {
+      "marked-reduced-cumulant-expansion": "The first theorem splits the exact normalized cumulant into defect -1, defect 0, and positive defects, with dimension weights N, 1, and N^(-h). The second partitions each positive-defect Wick count into actual marked reduced class fibres and directly supports grouped-defect-decomposition. The weight lemmas and tree face theorem support the explicit exceptional terms. degreeTwoCycleFace_card gives one or two boundary faces according to the actual cycle holonomy, while cycleTraceFace_card retains the original trace face count through pruning. Combining these components gives the counting and normalization content of the new proposition; no single listed theorem is represented as a word-for-word formalization of its full geometric statement about disc, annulus, Mobius band, sphere, and projective plane. No new Lean build or full proof certification was performed."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/WickTreeFaceBound.lean",
+    "name": "traceMatching_defect_neg_one_faces_eq_one",
+    "labels": [
+      "marked-reduced-cumulant-expansion"
+    ],
+    "role": "component",
+    "note": "The first theorem splits the exact normalized cumulant into defect -1, defect 0, and positive defects, with dimension weights N, 1, and N^(-h). The second partitions each positive-defect Wick count into actual marked reduced class fibres and directly supports grouped-defect-decomposition. The weight lemmas and tree face theorem support the explicit exceptional terms. degreeTwoCycleFace_card gives one or two boundary faces according to the actual cycle holonomy, while cycleTraceFace_card retains the original trace face count through pruning. Combining these components gives the counting and normalization content of the new proposition; no single listed theorem is represented as a word-for-word formalization of its full geometric statement about disc, annulus, Mobius band, sphere, and projective plane. No new Lean build or full proof certification was performed.",
+    "statementLabels": [
+      "marked-reduced-cumulant-expansion"
+    ],
+    "statementNotes": {
+      "marked-reduced-cumulant-expansion": "The first theorem splits the exact normalized cumulant into defect -1, defect 0, and positive defects, with dimension weights N, 1, and N^(-h). The second partitions each positive-defect Wick count into actual marked reduced class fibres and directly supports grouped-defect-decomposition. The weight lemmas and tree face theorem support the explicit exceptional terms. degreeTwoCycleFace_card gives one or two boundary faces according to the actual cycle holonomy, while cycleTraceFace_card retains the original trace face count through pruning. Combining these components gives the counting and normalization content of the new proposition; no single listed theorem is represented as a word-for-word formalization of its full geometric statement about disc, annulus, Mobius band, sphere, and projective plane. No new Lean build or full proof certification was performed."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/CycleFlagModel.lean",
+    "name": "degreeTwoCycleFace_card",
+    "labels": [
+      "marked-reduced-cumulant-expansion"
+    ],
+    "role": "component",
+    "note": "The first theorem splits the exact normalized cumulant into defect -1, defect 0, and positive defects, with dimension weights N, 1, and N^(-h). The second partitions each positive-defect Wick count into actual marked reduced class fibres and directly supports grouped-defect-decomposition. The weight lemmas and tree face theorem support the explicit exceptional terms. degreeTwoCycleFace_card gives one or two boundary faces according to the actual cycle holonomy, while cycleTraceFace_card retains the original trace face count through pruning. Combining these components gives the counting and normalization content of the new proposition; no single listed theorem is represented as a word-for-word formalization of its full geometric statement about disc, annulus, Mobius band, sphere, and projective plane. No new Lean build or full proof certification was performed.",
+    "statementLabels": [
+      "marked-reduced-cumulant-expansion"
+    ],
+    "statementNotes": {
+      "marked-reduced-cumulant-expansion": "The first theorem splits the exact normalized cumulant into defect -1, defect 0, and positive defects, with dimension weights N, 1, and N^(-h). The second partitions each positive-defect Wick count into actual marked reduced class fibres and directly supports grouped-defect-decomposition. The weight lemmas and tree face theorem support the explicit exceptional terms. degreeTwoCycleFace_card gives one or two boundary faces according to the actual cycle holonomy, while cycleTraceFace_card retains the original trace face count through pruning. Combining these components gives the counting and normalization content of the new proposition; no single listed theorem is represented as a word-for-word formalization of its full geometric statement about disc, annulus, Mobius band, sphere, and projective plane. No new Lean build or full proof certification was performed."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceZeroCore.lean",
+    "name": "cycleTraceFace_card",
+    "labels": [
+      "marked-reduced-cumulant-expansion"
+    ],
+    "role": "component",
+    "note": "The first theorem splits the exact normalized cumulant into defect -1, defect 0, and positive defects, with dimension weights N, 1, and N^(-h). The second partitions each positive-defect Wick count into actual marked reduced class fibres and directly supports grouped-defect-decomposition. The weight lemmas and tree face theorem support the explicit exceptional terms. degreeTwoCycleFace_card gives one or two boundary faces according to the actual cycle holonomy, while cycleTraceFace_card retains the original trace face count through pruning. Combining these components gives the counting and normalization content of the new proposition; no single listed theorem is represented as a word-for-word formalization of its full geometric statement about disc, annulus, Mobius band, sphere, and projective plane. No new Lean build or full proof certification was performed.",
+    "statementLabels": [
+      "marked-reduced-cumulant-expansion"
+    ],
+    "statementNotes": {
+      "marked-reduced-cumulant-expansion": "The first theorem splits the exact normalized cumulant into defect -1, defect 0, and positive defects, with dimension weights N, 1, and N^(-h). The second partitions each positive-defect Wick count into actual marked reduced class fibres and directly supports grouped-defect-decomposition. The weight lemmas and tree face theorem support the explicit exceptional terms. degreeTwoCycleFace_card gives one or two boundary faces according to the actual cycle holonomy, while cycleTraceFace_card retains the original trace face count through pruning. Combining these components gives the counting and normalization content of the new proposition; no single listed theorem is represented as a word-for-word formalization of its full geometric statement about disc, annulus, Mobius band, sphere, and projective plane. No new Lean build or full proof certification was performed."
+    }
+  },
+  {
+    "file": "GinibreProducts/Series/TreeContour.lean",
+    "name": "GinibreContour",
+    "labels": [
+      "fuss-catalan-tree-definition"
+    ],
+    "role": "definition",
+    "note": "Actual phased periodic contour carrier, with a separate trivial size-zero carrier.",
+    "statementLabels": [
+      "fuss-catalan-tree-definition"
+    ],
+    "statementNotes": {
+      "fuss-catalan-tree-definition": "The manuscript defines the restricted colored rooted-plane-tree class by its full periodic contour. Lean uses the corresponding finite literal noncrossing matching carrier. This is not a mapping from arbitrary plane trees to Fuss–Catalan trees."
+    }
+  },
+  {
+    "file": "GinibreProducts/Series/ContourForests.lean",
+    "name": "contourSeries",
+    "labels": [
+      "fuss-catalan-tree-definition"
+    ],
+    "role": "definition",
+    "note": "Natural-coefficient series defined from actual finite contour counts at phase zero.",
+    "statementLabels": [
+      "fuss-catalan-tree-definition"
+    ],
+    "statementNotes": {
+      "fuss-catalan-tree-definition": "The manuscript defines the restricted colored rooted-plane-tree class by its full periodic contour. Lean uses the corresponding finite literal noncrossing matching carrier. This is not a mapping from arbitrary plane trees to Fuss–Catalan trees."
+    }
+  },
+  {
+    "file": "GinibreProducts/Series/ContourCounting.lean",
+    "name": "contourSeries_equation",
+    "labels": [
+      "fuss-catalan-tree-series"
+    ],
+    "role": "component",
+    "note": "Equation is proved from the actual root-cut equivalence.",
+    "statementLabels": [
+      "fuss-catalan-tree-series"
+    ],
+    "statementNotes": {
+      "fuss-catalan-tree-series": "The grouped manuscript lemma combines phase independence, a literal root cut/glue equation, formal uniqueness, and closed coefficients. The listed sources support these parts separately."
+    }
+  },
+  {
+    "file": "GinibreProducts/Series/TreeContour.lean",
+    "name": "ginibreContour_card_phase_independent",
+    "labels": [
+      "fuss-catalan-tree-series"
+    ],
+    "role": "component",
+    "note": "All phases have the same finite count, including size zero.",
+    "statementLabels": [
+      "fuss-catalan-tree-series"
+    ],
+    "statementNotes": {
+      "fuss-catalan-tree-series": "The grouped manuscript lemma combines phase independence, a literal root cut/glue equation, formal uniqueness, and closed coefficients. The listed sources support these parts separately."
+    }
+  },
+  {
+    "file": "GinibreProducts/Series/ContourCounting.lean",
+    "name": "contourRootEquiv",
+    "labels": [
+      "fuss-catalan-tree-series"
+    ],
+    "role": "component",
+    "note": "Literal ascending-spine cut and inverse grafting.",
+    "statementLabels": [
+      "fuss-catalan-tree-series"
+    ],
+    "statementNotes": {
+      "fuss-catalan-tree-series": "The grouped manuscript lemma combines phase independence, a literal root cut/glue equation, formal uniqueness, and closed coefficients. The listed sources support these parts separately."
+    }
+  },
+  {
+    "file": "GinibreProducts/Series/ContourCounting.lean",
+    "name": "contourCount_closed",
+    "labels": [
+      "fuss-catalan-tree-series"
+    ],
+    "role": "component",
+    "note": "Closed binomial count at every phase.",
+    "statementLabels": [
+      "fuss-catalan-tree-series"
+    ],
+    "statementNotes": {
+      "fuss-catalan-tree-series": "The grouped manuscript lemma combines phase independence, a literal root cut/glue equation, formal uniqueness, and closed coefficients. The listed sources support these parts separately."
+    }
+  },
+  {
+    "file": "GinibreProducts/Series/FussCatalan.lean",
+    "name": "fussCatalanSeries_equation_unique",
+    "labels": [
+      "fuss-catalan-tree-series"
+    ],
+    "role": "component",
+    "note": "Uniqueness of a solution of the formal tree equation.",
+    "statementLabels": [
+      "fuss-catalan-tree-series"
+    ],
+    "statementNotes": {
+      "fuss-catalan-tree-series": "The grouped manuscript lemma combines phase independence, a literal root cut/glue equation, formal uniqueness, and closed coefficients. The listed sources support these parts separately."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/CornerFactors.lean",
+    "name": "Passage",
+    "labels": [
+      "corner-passage-definition"
+    ],
+    "role": "definition",
+    "note": "Monotone, lower and upper passage constructors.",
+    "statementLabels": [
+      "corner-passage-definition"
+    ],
+    "statementNotes": {
+      "corner-passage-definition": "The formal enum is combined with literal vertex-level tests to represent the manuscript's explicit triples. The enum alone does not certify the geometric classification."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/RibbonColoredContours.lean",
+    "name": "passage_lower_iff",
+    "labels": [
+      "corner-passage-definition"
+    ],
+    "role": "component",
+    "note": "Actual adjacent-level characterization of a lower passage.",
+    "statementLabels": [
+      "corner-passage-definition"
+    ],
+    "statementNotes": {
+      "corner-passage-definition": "The formal enum is combined with literal vertex-level tests to represent the manuscript's explicit triples. The enum alone does not certify the geometric classification."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/RibbonColoredContours.lean",
+    "name": "passage_upper_iff",
+    "labels": [
+      "corner-passage-definition"
+    ],
+    "role": "component",
+    "note": "Actual adjacent-level characterization of an upper passage.",
+    "statementLabels": [
+      "corner-passage-definition"
+    ],
+    "statementNotes": {
+      "corner-passage-definition": "The formal enum is combined with literal vertex-level tests to represent the manuscript's explicit triples. The enum alone does not certify the geometric classification."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/BoundaryCornerSeries.lean",
+    "name": "natCard_cornerContourAtPeaks",
+    "labels": [
+      "corner-factor-lemma"
+    ],
+    "role": "component",
+    "note": "Actual finite partial contours are counted by coefficients of sideFactor under the table's admissibility conditions.",
+    "statementLabels": [
+      "corner-factor-lemma"
+    ],
+    "statementNotes": {
+      "corner-factor-lemma": "The actual partial-contour counting theorem establishes the coefficients of the three cases. The polynomial specializations supply the displayed table, including the upper forced mark. The figure is not part of formal coverage."
+    }
+  },
+  {
+    "file": "GinibreProducts/Decorations/LiteralOpenChainCounting.lean",
+    "name": "cast_natCard_actualCornerForests_list",
+    "labels": [
+      "fixed-chain-piece-weight",
+      "decorated-edge-series-lemma"
+    ],
+    "role": "component",
+    "note": "Literal repeated occurrences and independent two-side contour allocations have exactly the stated product coefficients.",
+    "statementLabels": [
+      "fixed-chain-piece-weight",
+      "decorated-edge-series-lemma"
+    ],
+    "statementNotes": {
+      "fixed-chain-piece-weight": "The displayed product identity is exact for an assigned list of corner occurrences. Its interpretation as actual independent corner restorations uses a separate finite-forest theorem; endpoints must be included or excluded by the list exactly as in the manuscript.",
+      "decorated-edge-series-lemma": "The generic actual-open-chain theorem counts the middle after arbitrary finite before/after corner lists, so it can be specialized to the manuscript's end-only prefixes. Specialized literal edge theorems often include retained corner factors; those must be removed or regrouped when linking to G_delta, which excludes them."
+    }
+  },
+  {
+    "file": "GinibreProducts/Decorations/TerminalColorIndex.lean",
+    "name": "LiteralBlockUpper",
+    "labels": [
+      "chain-block-definition"
+    ],
+    "role": "definition",
+    "note": "Upper color strictly above both actual lower colors.",
+    "statementLabels": [
+      "chain-block-definition"
+    ],
+    "statementNotes": {
+      "chain-block-definition": "The manuscript gives the explicit valley-free color sequence with both endpoint corners omitted. Lean separates the allowed upper-color subtype, literal interior corner list and summed polynomial."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/CornerFactors.lean",
+    "name": "blockCorners",
+    "labels": [
+      "chain-block-definition"
+    ],
+    "role": "definition",
+    "note": "Interior-only corner list; both lower endpoints are absent.",
+    "statementLabels": [
+      "chain-block-definition"
+    ],
+    "statementNotes": {
+      "chain-block-definition": "The manuscript gives the explicit valley-free color sequence with both endpoint corners omitted. Lean separates the allowed upper-color subtype, literal interior corner list and summed polynomial."
+    }
+  },
+  {
+    "file": "GinibreProducts/Decorations/LiteralOpenChainCoding.lean",
+    "name": "LiteralMiddleChain",
+    "labels": [
+      "chain-matrix-definition"
+    ],
+    "role": "definition",
+    "note": "Nonempty block sequence with explicit interior lower colors and strict upper choices.",
+    "statementLabels": [
+      "chain-matrix-definition"
+    ],
+    "statementNotes": {
+      "chain-matrix-definition": "The manuscript uses actual lower-color indices. Lean's chainTurningMatrix and chainBlockMatrix use reversed zero-based index K-i-1. The formal chain excludes both exterior turning corners."
+    }
+  },
+  {
+    "file": "GinibreProducts/Series/MatrixGeometric.lean",
+    "name": "coeff_matrixGeometricSeries_eq_sum_range_of_le",
+    "labels": [
+      "chain-matrix-geometric-identity"
+    ],
+    "role": "component",
+    "note": "Any sufficient finite coefficient cutoff gives the same formal geometric coefficient.",
+    "statementLabels": [
+      "chain-matrix-geometric-identity"
+    ],
+    "statementNotes": {
+      "chain-matrix-geometric-identity": "The formal inverse and finite coefficient cutoff are proved algebraically. The enumerative path sum is a separate literal-middle theorem. The manuscript combines them and states the stronger bidegree observation that L blocks require u-degree and v-degree at least L."
+    }
+  },
+  {
+    "file": "GinibreProducts/Decorations/LiteralOpenChainCoding.lean",
+    "name": "LiteralEndColors",
+    "labels": [
+      "edge-decoration-definition"
+    ],
+    "role": "definition",
+    "note": "End upper/lower bounds retain strict lower<upper and base<=upper; decreasing case forces upper=base.",
+    "statementLabels": [
+      "edge-decoration-definition"
+    ],
+    "statementNotes": {
+      "edge-decoration-definition": "The data split into a positive-length direct word or two positive end records with reserved nonempty middle. The strip, face and side identifications belong to the fixed ribbon presentation rather than a separate scalar edge datum in the listed Lean code."
+    }
+  },
+  {
+    "file": "GinibreProducts/Decorations/LiteralOpenChainCounting.lean",
+    "name": "cast_natCard_middleForestFamily",
+    "labels": [
+      "decorated-edge-series-lemma"
+    ],
+    "role": "component",
+    "note": "Actual middle forests after arbitrary admissible finite prefixes are counted by the full reversed chain series.",
+    "statementLabels": [
+      "decorated-edge-series-lemma"
+    ],
+    "statementNotes": {
+      "decorated-edge-series-lemma": "The generic actual-open-chain theorem counts the middle after arbitrary finite before/after corner lists, so it can be specialized to the manuscript's end-only prefixes. Specialized literal edge theorems often include retained corner factors; those must be removed or regrouped when linking to G_delta, which excludes them."
+    }
+  },
+  {
+    "file": "GinibreProducts/Decorations/MixedGraphWeights.lean",
+    "name": "MixedGraphEdgeData",
+    "labels": [
+      "compatible-decoration-definition"
+    ],
+    "role": "definition",
+    "note": "Endpoint- and sign-compatible data on each partner-orbit edge.",
+    "statementLabels": [
+      "compatible-decoration-definition"
+    ],
+    "statementNotes": {
+      "compatible-decoration-definition": "Expanded prose definition; formal graph decoration packages common vertex colors, outward signs and compatible per-edge data. The fixed ribbon presentation carries cyclic orders and strip/face information."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/PositiveTraceCodedPacketForests.lean",
+    "name": "cast_natCard_codedEdgeForests",
+    "labels": [
+      "decorated-graph-series-lemma"
+    ],
+    "role": "component",
+    "note": "Fixed decoration and edge have the full series coefficient, including the owned retained corner.",
+    "statementLabels": [
+      "decorated-graph-series-lemma"
+    ],
+    "statementNotes": {
+      "decorated-graph-series-lemma": "The manuscript places every retained corner in a separate side product. The source folds each such corner into its uniquely owned edge-side prefix. The fixed-decoration per-edge count and finite product assembly support the same regrouped coefficient identity; no single declaration literally states the manuscript's multivariable H_delta formula."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/PositiveTracePacketCounting.lean",
+    "name": "cast_natCard_assembledForests",
+    "labels": [
+      "decorated-graph-series-lemma"
+    ],
+    "role": "component",
+    "note": "Finite products over edges and sums over decorations with the marked-side slot factors.",
+    "statementLabels": [
+      "decorated-graph-series-lemma"
+    ],
+    "statementNotes": {
+      "decorated-graph-series-lemma": "The manuscript places every retained corner in a separate side product. The source folds each such corner into its uniquely owned edge-side prefix. The fixed-decoration per-edge count and finite product assembly support the same regrouped coefficient identity; no single declaration literally states the manuscript's multivariable H_delta formula."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceClassFibrePresentation.lean",
+    "name": "card_fibre_eq_card_presented",
+    "labels": [
+      "exact-reconstruction"
+    ],
+    "role": "component",
+    "note": "Original matching fibre has the same cardinality as the fixed-representative presented matching carrier.",
+    "statementLabels": [
+      "exact-reconstruction"
+    ],
+    "statementNotes": {
+      "exact-reconstruction": "The existing proposition is retained and made explicitly raw. Full correspondence combines the original fibre-to-presentation equivalence, packet equivalence, and exact unweighted packet count. Use literalUnsplitGraphCount, not a normalized graph-sector identity, as the count endpoint."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TracePositivePacketEquiv.lean",
+    "name": "natCard_presentedMatching_eq_packetAt",
+    "labels": [
+      "exact-reconstruction"
+    ],
+    "role": "component",
+    "note": "Literal decode/encode equivalence with the positive trace packet.",
+    "statementLabels": [
+      "exact-reconstruction"
+    ],
+    "statementNotes": {
+      "exact-reconstruction": "The existing proposition is retained and made explicitly raw. Full correspondence combines the original fibre-to-presentation equivalence, packet equivalence, and exact unweighted packet count. Use literalUnsplitGraphCount, not a normalized graph-sector identity, as the count endpoint."
+    }
   }
 ]

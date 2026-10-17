@@ -1,0 +1,9 @@
+{
+  "status": "author-requested-revision",
+  "previousAnnotatedSourceSha256": "bf0f639cbc59135e0745d82937a3caee8eba091b739441794e716610f2794e6f",
+  "approvedBaselineSha256": "0e507faa155b50cdf702b1f1bf218d47793d43b2449cf2d272b7a471c7b4d1f6",
+  "baselinePath": "scripts/manuscript-baseline.tex",
+  "historicalMainTheoremUnchanged": true,
+  "figureCount": 8,
+  "scope": "Illustrated presentational revision with additional definitions and proved identities; original theorem, model and normalization retained. Annotation audits compare this revised baseline, not the superseded manuscript."
+}

@@ -2,7 +2,6 @@
   "status": "success",
   "compiler": "Built-in current-document compiler",
   "source": "product RMT.tex",
-  "sourceSha256": "BF0F639CBC59135E0745D82937A3CAEE8EBA091B739441794E716610F2794E6F",
-  "scope": "Existing open source compiled successfully; no separate PDF exported",
-  "recordedUtc": "2026-10-16T11:00:20.7973242Z"
+  "sourceSha256": "92da3007fcb98d803f9dfe2bbab64579937d58f95a5fbedee80d28826f690fdd",
+  "scope": "Final illustrated source with embedded native TikZ fallbacks and Lean links compiled successfully in the existing document editor; no separate article PDF exported"
 }

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="6.5in" height="3.875000in" viewBox="0 0 468 279">
+<title>marked reduced</title>
+<g stroke-linecap="round" stroke-linejoin="round">
+<text x="10.000" y="16.000" fill="#222222" font-family="Arial" font-size="11.000" font-weight="bold">(a) A marked planar theta graph</text>
+<text x="320.000" y="16.000" fill="#222222" font-family="Arial" font-size="11.000" font-weight="bold">(b) Its ribbon data</text>
+<path d="M 42.000,143.000 C 94.360 31.000 227.640 31.000 280.000 143.000" stroke="#222222" stroke-width="15" fill="none"/>
+<path d="M 42.000,143.000 L 280.000,143.000" stroke="#222222" stroke-width="15" fill="none"/>
+<path d="M 42.000,143.000 C 94.360 255.000 227.640 255.000 280.000 143.000" stroke="#222222" stroke-width="15" fill="none"/>
+<circle cx="42.000" cy="143.000" r="9.300" fill="#222222" stroke="none" stroke-width="1"/>
+<circle cx="280.000" cy="143.000" r="9.300" fill="#222222" stroke="none" stroke-width="1"/>
+<path d="M 42.000,143.000 C 94.360 31.000 227.640 31.000 280.000 143.000" stroke="#F2F2F0" stroke-width="13" fill="none"/>
+<path d="M 42.000,143.000 L 280.000,143.000" stroke="#F2F2F0" stroke-width="13" fill="none"/>
+<path d="M 42.000,143.000 C 94.360 255.000 227.640 255.000 280.000 143.000" stroke="#F2F2F0" stroke-width="13" fill="none"/>
+<circle cx="42.000" cy="143.000" r="8.200" fill="#F2F2F0" stroke="none" stroke-width="1"/>
+<circle cx="280.000" cy="143.000" r="8.200" fill="#F2F2F0" stroke="none" stroke-width="1"/>
+<path d="M 42.000,143.000 C 94.360 31.000 227.640 31.000 280.000 143.000" stroke="#707070" stroke-width="0.65" fill="none" stroke-dasharray="2,2.5"/>
+<path d="M 42.000,143.000 L 280.000,143.000" stroke="#707070" stroke-width="0.65" fill="none" stroke-dasharray="2,2.5"/>
+<path d="M 42.000,143.000 C 94.360 255.000 227.640 255.000 280.000 143.000" stroke="#707070" stroke-width="0.65" fill="none" stroke-dasharray="2,2.5"/>
+<circle cx="42.000" cy="143.000" r="2.600" fill="#222222" stroke="none" stroke-width="1"/>
+<circle cx="280.000" cy="143.000" r="2.600" fill="#222222" stroke="none" stroke-width="1"/>
+<path d="M 124.729,56.746 L 138.325,53.407" stroke="#222222" stroke-width="1" fill="none"/>
+<path d="M 138.325,53.407 L 134.362,56.559 L 133.353,52.449 Z" stroke="#222222" stroke-width="0.35" fill="#222222"/>
+<path d="M 198.710,73.021 L 185.290,69.035" stroke="#222222" stroke-width="1" fill="none"/>
+<path d="M 185.290,69.035 L 190.302,68.316 L 189.097,72.373 Z" stroke="#222222" stroke-width="0.35" fill="#222222"/>
+<path d="M 128.307,214.687 L 141.903,218.026" stroke="#222222" stroke-width="1" fill="none"/>
+<path d="M 141.903,218.026 L 136.931,218.984 L 137.940,214.874 Z" stroke="#222222" stroke-width="0.35" fill="#222222"/>
+<path d="M 202.981,227.358 L 189.561,231.344" stroke="#222222" stroke-width="1" fill="none"/>
+<path d="M 189.561,231.344 L 193.368,228.006 L 194.573,232.063 Z" stroke="#222222" stroke-width="0.35" fill="#222222"/>
+<path d="M 132.000,135.500 L 154.000,135.500" stroke="#222222" stroke-width="1" fill="none"/>
+<path d="M 154.000,135.500 L 149.300,137.662 L 149.300,133.338 Z" stroke="#222222" stroke-width="0.35" fill="#222222"/>
+<path d="M 192.000,150.500 L 170.000,150.500" stroke="#222222" stroke-width="1" fill="none"/>
+<path d="M 170.000,150.500 L 174.700,148.338 L 174.700,152.662 Z" stroke="#222222" stroke-width="0.35" fill="#222222"/>
+<path d="M 161.000,47.500 L 165.000,51.500 L 161.000,55.500 L 157.000,51.500 Z" stroke="#A05D32" stroke-width="0.6" fill="#A05D32"/>
+<path d="M 178.000,131.500 L 182.000,135.500 L 178.000,139.500 L 174.000,135.500 Z" stroke="#A05D32" stroke-width="0.6" fill="#A05D32"/>
+<path d="M 161.000,215.500 L 165.000,219.500 L 161.000,223.500 L 157.000,219.500 Z" stroke="#A05D32" stroke-width="0.6" fill="#A05D32"/>
+<text x="183.381" y="46.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">ζ</text>
+<text x="188.239" y="48.760" fill="#222222" font-family="Times New Roman" font-size="8.760" font-style="italic">3</text>
+<text x="199.381" y="127.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">ζ</text>
+<text x="204.239" y="129.760" fill="#222222" font-family="Times New Roman" font-size="8.760" font-style="italic">1</text>
+<text x="200.381" y="252.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">ζ</text>
+<text x="205.239" y="254.760" fill="#222222" font-family="Times New Roman" font-size="8.760" font-style="italic">2</text>
+<text x="146.513" y="103.000" fill="#222222" font-family="Times New Roman" font-size="12.000">face 1</text>
+<text x="146.513" y="190.000" fill="#222222" font-family="Times New Roman" font-size="12.000">face 2</text>
+<text x="24.000" y="45.000" fill="#222222" font-family="Times New Roman" font-size="11.000">face 3</text>
+<text x="25.000" y="60.000" fill="#222222" font-family="Times New Roman" font-size="10.500">(outer)</text>
+<text x="104.147" y="50.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">e</text>
+<text x="109.473" y="52.760" fill="#222222" font-family="Times New Roman" font-size="8.760" font-style="italic">1</text>
+<text x="91.147" y="162.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">e</text>
+<text x="96.473" y="164.760" fill="#222222" font-family="Times New Roman" font-size="8.760" font-style="italic">2</text>
+<text x="104.147" y="245.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">e</text>
+<text x="109.473" y="247.760" fill="#222222" font-family="Times New Roman" font-size="8.760" font-style="italic">3</text>
+<text x="22.337" y="151.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">v</text>
+<text x="292.998" y="151.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">w</text>
+<text x="322.000" y="52.000" fill="#222222" font-family="Times New Roman" font-size="10.500">Clockwise cyclic orders:</text>
+<text x="357.284" y="78.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">v: (e</text>
+<text x="378.928" y="80.760" fill="#222222" font-family="Times New Roman" font-size="8.760" font-style="italic">1</text>
+<text x="383.308" y="78.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">, e</text>
+<text x="394.634" y="80.760" fill="#222222" font-family="Times New Roman" font-size="8.760" font-style="italic">2</text>
+<text x="399.014" y="78.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">, e</text>
+<text x="410.340" y="80.760" fill="#222222" font-family="Times New Roman" font-size="8.760" font-style="italic">3</text>
+<text x="414.720" y="78.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">)</text>
+<text x="355.945" y="102.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">w: (e</text>
+<text x="380.267" y="104.760" fill="#222222" font-family="Times New Roman" font-size="8.760" font-style="italic">1</text>
+<text x="384.647" y="102.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">, e</text>
+<text x="395.973" y="104.760" fill="#222222" font-family="Times New Roman" font-size="8.760" font-style="italic">3</text>
+<text x="400.353" y="102.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">, e</text>
+<text x="411.679" y="104.760" fill="#222222" font-family="Times New Roman" font-size="8.760" font-style="italic">2</text>
+<text x="416.059" y="102.000" fill="#222222" font-family="Times New Roman" font-size="12.000" font-style="italic">)</text>
+<text x="322.000" y="137.000" fill="#222222" font-family="Times New Roman" font-size="10.500">All three strips are untwisted.</text>
+<text x="322.000" y="165.000" fill="#222222" font-family="Times New Roman" font-size="11.000">V = 2,  E = 3,  s = 3</text>
+<text x="322.000" y="188.000" fill="#222222" font-family="Times New Roman" font-size="11.000">h = E − V = 1</text>
+<text x="322.000" y="211.000" fill="#222222" font-family="Times New Roman" font-size="11.000">χ = V − E + s = 2</text>
+<path d="M 327.000,238.300 L 330.700,242.000 L 327.000,245.700 L 323.300,242.000 Z" stroke="#A05D32" stroke-width="0.6" fill="#A05D32"/>
+<text x="340.000" y="246.000" fill="#222222" font-family="Times New Roman" font-size="10.500">mark in a side interior</text>
+<text x="10.000" y="271.000" fill="#222222" font-family="Times New Roman" font-size="10.500">Each face has its own direction and its own marked side.</text>
+</g>
+</svg>

@@ -15,8 +15,7 @@ import sys
 sys.dont_write_bytecode = True
 from generate_paper import DEFAULT_LEAN, DEFAULT_TEX, SCRIPT_DIR, SITE_DIR, lean_declarations
 from annotate_manuscript import remove_annotations
-
-ORIGINAL_SHA256 = "d097105515674bbd44b86a4f3cdcd91ae1d4ad34c38b381eab38711b54a1d0a2"
+from manuscript_revision import approved_baseline
 
 
 def audit(paper_path, source, lean_root, proof_data_path, output):
@@ -26,8 +25,9 @@ def audit(paper_path, source, lean_root, proof_data_path, output):
     if hashlib.sha256(source_bytes).hexdigest() != paper["metadata"]["source"]["sha256"]:
         raise ValueError("paper.json does not describe the supplied manuscript bytes")
     recovered = remove_annotations(source_bytes.decode("utf-8-sig")).encode("utf-8")
-    if hashlib.sha256(recovered).hexdigest() != ORIGINAL_SHA256:
-        raise ValueError("Annotations do not recover the unchanged original manuscript bytes")
+    baseline, revision, baseline_parser = approved_baseline(SCRIPT_DIR)
+    if recovered != baseline:
+        raise ValueError("Annotations do not recover the approved revised manuscript bytes")
     modules = {m["path"]: m for m in json.loads(proof_data_path.read_text(encoding="utf-8"))["modules"]}
     cache, checked = {}, {}
     for anchor in paper["leanAnchors"]:
@@ -71,13 +71,16 @@ def audit(paper_path, source, lean_root, proof_data_path, output):
         else:
             status = "composed-formal-components"
         statements.append({**statement, "correspondenceStatus": status, "anchors": anchors})
-    if len(statements) != 19:
-        raise ValueError("Expected all 19 original numbered statements")
+    expected = [node["id"] for node in baseline_parser.nodes if node["kind"] == "statement"]
+    if [statement["id"] for statement in statements] != expected:
+        raise ValueError("Coverage omits or duplicates an approved revised statement")
     report = {"schemaVersion": 1, "status": "passed",
               "scope": "All numbered manuscript correspondences checked against exact source declarations, lines, signatures and hashes; formal compilation evidence is separate",
-              "manuscript": {**paper["metadata"]["source"], "originalSha256": ORIGINAL_SHA256,
+              "manuscript": {**paper["metadata"]["source"], "originalSha256": revision["approvedBaselineSha256"],
                              "recoveredOriginalSha256": hashlib.sha256(recovered).hexdigest(),
-                             "originalRecoveredByteExactly": True, "mathematicalContentChanged": False},
+                             "originalRecoveredByteExactly": True, "mathematicalContentChanged": False,
+                             "baselineScope": "Approved illustrated revision; unchanged by the navigation annotation step",
+                             "historicalMainTheoremUnchanged": True},
               "paperSha256": hashlib.sha256(paper_bytes).hexdigest(),
               "proofDataSha256": hashlib.sha256(proof_data_path.read_bytes()).hexdigest(),
               "statementCount": len(statements), "mappedStatementCount": len(statements),

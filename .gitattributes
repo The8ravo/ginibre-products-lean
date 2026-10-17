@@ -17,3 +17,4 @@ verification/*.json -text
 README.md -text
 verification/theorem-statement-fidelity-audit.md -text
 verification/main-completion-axiom-validation.log -text
+figures/** -text

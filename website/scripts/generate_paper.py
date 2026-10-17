@@ -14,7 +14,7 @@ import bisect
 import hashlib
 import html
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import sys
 import unicodedata
@@ -55,6 +55,40 @@ DEFAULT_TEX, DEFAULT_LEAN, DEFAULT_LAYOUT = discover_default_inputs()
 STATEMENTS = {"theorem", "proposition", "lemma", "definition"}
 MATH_ENVS = {"equation", "equation*", "align", "align*", "gather", "gather*"}
 LAYOUT_COMMANDS = {"maketitle", "noindent", "medskip", "smallskip", "bigskip"}
+
+
+def appendix_letter(number: int) -> str:
+    """Use TeX's alphabetic section counter, without losing document order."""
+    if number < 1:
+        return "0"
+    letters = ""
+    while number:
+        number, remainder = divmod(number - 1, 26)
+        letters = chr(65 + remainder) + letters
+    return letters
+
+
+def load_figure_manifest(path: Path) -> dict[str, dict]:
+    """Read only registered assets; never derive an image URL from TeX input."""
+    if not path.is_file():
+        return {}
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    entries = manifest.get("figures", manifest) if isinstance(manifest, dict) else manifest
+    if isinstance(entries, list):
+        entries = {entry["slug"]: entry for entry in entries}
+    if not isinstance(entries, dict) or any(not isinstance(item, dict) for item in entries.values()):
+        raise ValueError("The figure manifest must contain a mapping of slugs to assets")
+    return entries
+
+
+def safe_figure_path(value: str, suffix: str) -> str:
+    """Accept portable local figure paths, without schemes or path traversal."""
+    if not isinstance(value, str) or not re.fullmatch(r"figures/[A-Za-z0-9_./-]+", value):
+        raise ValueError("A registered figure path must be relative to figures/")
+    path = PurePosixPath(value)
+    if any(part in {".", ".."} for part in value.split("/")) or "//" in value or path.suffix.lower() != suffix:
+        raise ValueError("A registered figure path has an unsafe path or file type")
+    return path.as_posix()
 
 
 def strip_comments(text: str) -> str:
@@ -125,7 +159,8 @@ def plain_text(value: str) -> str:
 
 
 class PaperParser:
-    def __init__(self, original: str):
+    def __init__(self, original: str, figure_manifest: dict[str, dict] | None = None,
+                 asset_root: Path | None = None):
         self.original = original
         self.text = strip_comments(original)
         self.newlines = [i for i, ch in enumerate(original) if ch == "\n"]
@@ -138,11 +173,17 @@ class PaperParser:
         self.lean_annotations: list[dict] = []
         self.equation_annotations: list[dict] = []
         self.bibliography: list[dict] = []
+        self.figure_manifest = (load_figure_manifest(SCRIPT_DIR / "figure_manifest.json")
+                                if figure_manifest is None else figure_manifest)
+        self.asset_root = asset_root or SITE_DIR / "dist"
         self.section = 0
+        self.section_index = 0
+        self.appendix = False
         self.subsection = 0
         self.subsubsection = 0
         self.equation = 0
         self.theorem = 0
+        self.figure = 0
         self.current_target: dict | None = None
         self.latest_statement: dict | None = None
         self.latest_headings: dict[int, dict] = {}
@@ -158,8 +199,111 @@ class PaperParser:
 
     def node(self, kind: str, start: int, end: int, **fields) -> dict:
         result = {"kind": kind, "_uid": len(self.nodes) + 1, "_start": start, "_end": end,
-                  "sectionIndex": self.section, "labels": [], **fields}
+                  "sectionIndex": self.section_index, "labels": [], **fields}
         self.nodes.append(result)
+        return result
+
+    def section_number(self) -> str:
+        return appendix_letter(self.section) if self.appendix else str(self.section)
+
+    def figure_asset(self, slug: str | None, source: str | None, labels: list[str], offset: int) -> dict | None:
+        if slug is None and source is not None:
+            candidates = []
+            for key, entry in self.figure_manifest.items():
+                aliases = [entry.get("pdf"), entry.get("source"), entry.get("src"), *entry.get("sources", [])]
+                if source in aliases:
+                    candidates.append(key)
+            if len(candidates) == 1:
+                slug = candidates[0]
+            elif len(candidates) > 1:
+                self.report("ambiguous-figure-asset", f"More than one registered asset matches {source!r}", offset, "error")
+                return None
+        if slug is None and source is None:
+            candidates = [label.removeprefix("fig:") for label in labels
+                          if label.removeprefix("fig:") in self.figure_manifest]
+            if len(set(candidates)) == 1:
+                slug = candidates[0]
+        entry = self.figure_manifest.get(slug or "")
+        if not entry:
+            self.report("unregistered-figure", f"No registered website asset for {slug or source or labels!r}", offset, "error")
+            return None
+        try:
+            if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug or ""):
+                raise ValueError("The figure slug must use lowercase words separated by hyphens")
+            src = safe_figure_path(entry.get("src", ""), ".svg")
+            registered_root = (self.asset_root / "figures").resolve()
+            asset_path = (self.asset_root / src).resolve()
+            if not registered_root.is_relative_to(self.asset_root.resolve()) or not asset_path.is_relative_to(registered_root):
+                raise ValueError("The resolved figure asset leaves the registered figures directory")
+            if not asset_path.is_file():
+                raise ValueError("The registered SVG file does not exist")
+            alt = entry.get("alt", "")
+            if not isinstance(alt, str) or not alt.strip():
+                raise ValueError("The registered figure needs nonempty alternative text")
+        except ValueError as error:
+            self.report("unsafe-or-missing-figure-asset", f"{slug!r}: {error}", offset, "error")
+            return None
+        return {"slug": slug, "src": src, "alt": alt.strip()}
+
+    def parse_figure(self, start: int, body_start: int, body_end: int, end: int) -> dict:
+        self.figure += 1
+        result = self.node("figure", start, end, number=str(self.figure), caption="", captionOffset=body_start,
+                           asset=None, tex=self.text[start:end])
+        labels: list[tuple[str, int]] = []
+        slug = source = None
+        image_count = caption_count = 0
+        i = body_start
+        while i < body_end:
+            i = skip_space(self.text, i)
+            if i >= body_end:
+                break
+            if self.text[i] != "\\":
+                stop = self.text.find("\\", i, body_end)
+                stop = body_end if stop < 0 else stop
+                self.report("unsupported-figure-content", "Unexpected figure content retained in source", i, "error")
+                i = stop
+                continue
+            cmd, stop = command_at(self.text, i)
+            if cmd == "paperfigure":
+                slug, stop, _ = group_at(self.text, stop)
+                image_count += 1
+            elif cmd in {"includegraphics", "includegraphics*"}:
+                pos = skip_space(self.text, stop)
+                if pos < body_end and self.text[pos] == "[":
+                    _, stop, _ = group_at(self.text, pos, "[", "]")
+                source, stop, _ = group_at(self.text, stop)
+                image_count += 1
+            elif cmd == "caption":
+                pos = skip_space(self.text, stop)
+                if pos < body_end and self.text[pos] == "[":
+                    _, stop, _ = group_at(self.text, pos, "[", "]")
+                caption, stop, caption_start = group_at(self.text, stop)
+                caption_count += 1
+                if caption_count == 1:
+                    result["caption"] = caption
+                    result["captionOffset"] = caption_start
+                for match in re.finditer(r"\\label\s*\{([^{}]+)\}", caption):
+                    labels.append((match.group(1), caption_start + match.start()))
+            elif cmd == "label":
+                label, stop, _ = group_at(self.text, stop)
+                labels.append((label, i))
+            elif cmd == "begin":
+                env, native_start, _ = group_at(self.text, stop)
+                _, stop = self.environment_end(env, native_start, body_end)
+                if env != "tikzpicture":
+                    self.report("unsupported-figure-environment", f"Unsupported figure environment {env!r}", i, "error")
+                image_count += 1
+            elif cmd not in LAYOUT_COMMANDS | {"centering"}:
+                self.report("unsupported-figure-command", f"Unsupported figure command \\{cmd}", i, "error")
+            i = stop
+        if image_count != 1:
+            self.report("figure-image-count", f"Expected exactly one registered image; found {image_count}", start, "error")
+        if caption_count != 1:
+            self.report("figure-caption-count", f"Expected exactly one caption; found {caption_count}", start, "error")
+        self.current_target = result
+        for label, offset in labels:
+            self.bind(label, result, offset)
+        result["asset"] = self.figure_asset(slug, source, result["labels"], start)
         return result
 
     def bind(self, label: str, target: dict | None, offset: int) -> None:
@@ -230,7 +374,7 @@ class PaperParser:
             number = None
             if numbered:
                 self.equation += 1
-                number = f"{self.section}.{self.equation}"
+                number = f"{self.section_number()}.{self.equation}"
             row = self.node("equation" if numbered else "display", row_start, row_start + len(raw),
                             number=number, tex=raw, aligned=env.startswith("align"))
             if numbered:
@@ -295,11 +439,24 @@ class PaperParser:
                 i += 1
                 continue
             cmd, cmd_end = command_at(self.text, i)
+            if cmd == "appendix":
+                flush(i)
+                if self.appendix:
+                    self.report("repeated-appendix", "The appendix counter was reset more than once", i, "error")
+                self.appendix = True
+                self.section = self.subsection = self.subsubsection = self.equation = self.theorem = 0
+                self.current_target = self.latest_statement = None
+                self.latest_headings.clear()
+                i = cmd_end
+                paragraph_start = i
+                continue
             if cmd in {"section", "section*", "subsection", "subsection*", "subsubsection", "subsubsection*"}:
                 flush(i)
                 title, stop, _ = group_at(self.text, cmd_end)
                 level = {"section": 1, "subsection": 2, "subsubsection": 3}[cmd.rstrip("*")]
                 starred = cmd.endswith("*")
+                if level == 1:
+                    self.section_index += 1
                 if not starred:
                     if level == 1:
                         self.section += 1
@@ -309,9 +466,9 @@ class PaperParser:
                         self.subsubsection = 0
                     else:
                         self.subsubsection += 1
-                numbers = [self.section, self.subsection, self.subsubsection]
+                numbers = [self.section_number(), self.subsection, self.subsubsection]
                 number = None if starred else ".".join(str(n) for n in numbers[:level])
-                node = self.node("heading", i, stop, title=title, level=level, number=number, starred=starred,
+                node = self.node("heading", i, stop, title=title, level=level, number=number, starred=starred, appendix=self.appendix,
                                  _parentUid=self.latest_headings.get(level - 1, {}).get("_uid"))
                 nodes.append(node)
                 self.latest_headings[level] = node
@@ -351,17 +508,19 @@ class PaperParser:
                 env, body_start, _ = group_at(self.text, cmd_end)
                 title = ""
                 pos = skip_space(self.text, body_start)
-                if env in STATEMENTS | {"proof"} and pos < end and self.text[pos] == "[":
+                if env in STATEMENTS | {"proof", "figure", "figure*"} and pos < end and self.text[pos] == "[":
                     title, body_start, _ = group_at(self.text, pos, "[", "]")
                 elif env == "thebibliography":
                     _, body_start, _ = group_at(self.text, body_start)
                 body_end, stop = self.environment_end(env, body_start, end)
                 if env in MATH_ENVS:
                     nodes.append(self.math_node(env, i, body_start, body_end, stop))
+                elif env in {"figure", "figure*"}:
+                    nodes.append(self.parse_figure(i, body_start, body_end, stop))
                 elif env in STATEMENTS:
                     self.theorem += 1
                     node = self.node("statement", i, stop, statementKind=env, title=title,
-                                     number=f"{self.section}.{self.theorem}", children=[])
+                                     number=f"{self.section_number()}.{self.theorem}", children=[])
                     self.current_target = self.latest_statement = node
                     node["children"] = self.parse_flow(body_start, body_end)
                     nodes.append(node)
@@ -422,7 +581,7 @@ class PaperParser:
             if kind == "heading":
                 kind = {1: "section", 2: "subsection", 3: "subsubsection"}[node["level"]]
             number = node.get("number")
-            display = f"{kind.capitalize()} {number}" if kind in STATEMENTS else (f"({number})" if kind == "equation" else str(number or node.get("title", label)))
+            display = f"{kind.capitalize()} {number}" if kind in STATEMENTS | {"figure"} else (f"({number})" if kind == "equation" else str(number or node.get("title", label)))
             self.label_map[label] = {"id": node["id"], "kind": kind, "number": number,
                                      "display": display, "source": {"line": self.label_lines[label]}}
         for node in self.nodes:
@@ -471,7 +630,7 @@ class PaperParser:
                     if target:
                         number = target["number"] or target["display"]
                         text = f"({number})" if cmd == "eqref" else str(number)
-                        out.append(f'<a class="paper-ref" data-label="{html.escape(key, quote=True)}" href="#{quote(key)}">{html.escape(text)}</a>')
+                        out.append(f'<a class="paper-ref" data-label="{html.escape(key, quote=True)}" data-reference-kind="{html.escape(target["kind"], quote=True)}" href="#{quote(key)}">{html.escape(text)}</a>')
                     else:
                         self.report("unresolved-reference", f"Unknown label {key!r}", source_offset + i, "error")
                         out.append(html.escape("?? (" + key + ")"))
@@ -567,6 +726,15 @@ class PaperParser:
                 rows.append(f'<div class="equation-row" id="{html.escape(row["id"], quote=True)}">' + self.aliases(row) +
                             '<div class="math">' + html.escape(r"\[" + tex + r"\]") + "</div>" + number + "</div>")
             return f'<div class="math-block" id="{ident}">' + aliases + "".join(rows) + "</div>"
+        if kind == "figure":
+            asset = node["asset"]
+            image = ('<picture><img class="paper-figure-image" src="' + html.escape(asset["src"], quote=True) +
+                     '" alt="' + html.escape(asset["alt"], quote=True) + '" loading="lazy" decoding="async"></picture>') if asset else '<div class="paper-figure-missing">Illustration unavailable.</div>'
+            caption_id = ident + "-caption"
+            return (f'<figure class="paper-figure" id="{ident}" data-number="{node["number"]}" '
+                    f'data-source-line="{node["source"]["line"]}" aria-labelledby="{caption_id}">' + aliases + image +
+                    f'<figcaption id="{caption_id}"><span class="figure-number">Figure {node["number"]}.</span> ' +
+                    self.inline(node["caption"], node["captionOffset"]) + "</figcaption></figure>")
         if kind == "statement":
             title = " (" + self.inline(node["title"], node["_start"]) + ")" if node["title"] else ""
             heading = html.escape(node["statementKind"].capitalize() + " " + node["number"]) + title
@@ -768,10 +936,12 @@ def descendant_labels(node: dict) -> set[str]:
     return labels
 
 
-def generate(source_path: Path, lean_root: Path, output_path: Path, config_path: Path) -> dict:
+def generate(source_path: Path, lean_root: Path, output_path: Path, config_path: Path,
+             figure_manifest_path: Path | None = None) -> dict:
     original_bytes = source_path.read_bytes()
     original = original_bytes.decode("utf-8-sig")
-    parser = PaperParser(original)
+    figure_manifest = load_figure_manifest(figure_manifest_path or SCRIPT_DIR / "figure_manifest.json")
+    parser = PaperParser(original, figure_manifest=figure_manifest, asset_root=SITE_DIR / "dist")
     root = parser.parse()
     metadata = parser.metadata()
     metadata["source"] = {"fileName": source_path.name, "sha256": hashlib.sha256(original_bytes).hexdigest(),
@@ -788,6 +958,7 @@ def generate(source_path: Path, lean_root: Path, output_path: Path, config_path:
         if node["kind"] == "heading" and node["level"] == 1:
             current = {"id": node["id"], "number": node["number"], "title": plain_text(node["title"]),
                        "titleHtml": parser.inline(node["title"], node["_start"]), "level": 1,
+                       "appendix": node["appendix"],
                        "labels": node["labels"], "source": node["source"], "html": "", "blocks": []}
             sections.append(current)
         if current is not None:
@@ -800,7 +971,8 @@ def generate(source_path: Path, lean_root: Path, output_path: Path, config_path:
             parent = parser.uid_map.get(node.get("_parentUid"))
             toc.append({"id": node["id"], "number": node["number"], "title": plain_text(node["title"]),
                         "titleHtml": parser.inline(node["title"], node["_start"]), "level": node["level"],
-                        "parentId": parent["id"] if parent else None, "starred": node["starred"], "labels": node["labels"]})
+                        "parentId": parent["id"] if parent else None, "starred": node["starred"],
+                        "appendix": node["appendix"], "labels": node["labels"]})
     statements = []
     for node in parser.nodes:
         if node["kind"] != "statement":
@@ -837,7 +1009,8 @@ def generate(source_path: Path, lean_root: Path, output_path: Path, config_path:
         kind, label = match.groups()
         target = parser.label_map.get(label)
         refs.append({"label": label, "kind": kind, "line": parser.line(body_start + match.start()),
-                     "resolved": bool(target), "targetId": target["id"] if target else None})
+                     "resolved": bool(target), "targetId": target["id"] if target else None,
+                     "targetKind": target["kind"] if target else None})
     citations = []
     for match in re.finditer(r"\\cite\s*\{([^{}]+)\}", parser.text[body_start:body_end]):
         for key in match.group(1).split(","):
@@ -845,7 +1018,7 @@ def generate(source_path: Path, lean_root: Path, output_path: Path, config_path:
             citations.append({"key": key, "line": parser.line(body_start + match.start()),
                               "resolved": any(entry["key"] == key for entry in parser.bibliography)})
     source_labels = re.findall(r"\\label\s*\{([^{}]+)\}", parser.text)
-    inventory = {env: len(re.findall(r"\\begin\{" + re.escape(env) + r"\}", parser.text)) for env in sorted(STATEMENTS | {"proof"})}
+    inventory = {env: len(re.findall(r"\\begin\s*\{" + re.escape(env) + r"\}", parser.text)) for env in sorted(STATEMENTS | {"proof"})}
     parsed_counts = {env: sum(n["kind"] == "statement" and n["statementKind"] == env for n in parser.nodes) for env in sorted(STATEMENTS)}
     parsed_counts["proof"] = sum(n["kind"] == "proof" for n in parser.nodes)
     parsed_counts = dict(sorted(parsed_counts.items()))
@@ -853,6 +1026,14 @@ def generate(source_path: Path, lean_root: Path, output_path: Path, config_path:
         parser.report("inventory-mismatch", f"Source {inventory!r} differs from parsed {parsed_counts!r}", 0, "error")
     if len(source_labels) != len(parser.bindings):
         parser.report("label-coverage", "Not every source label has one exact parsed target", 0, "error")
+    figures = [{"id": n["id"], "number": n["number"], "labels": n["labels"], "caption": n["caption"],
+                "captionHtml": parser.inline(n["caption"], n["captionOffset"]), "asset": n["asset"],
+                "source": n["source"], "captionSource": {"line": parser.line(n["captionOffset"])},
+                "sectionId": sections[n["sectionIndex"] - 1]["id"] if n["sectionIndex"] else None}
+               for n in parser.nodes if n["kind"] == "figure"]
+    source_figure_count = len(re.findall(r"\\begin\s*\{figure\*?\}", parser.text[body_start:body_end]))
+    if source_figure_count != len(figures):
+        parser.report("figure-inventory-mismatch", "Not every source figure has one exact parsed target", 0, "error")
     math = [{"id": n["id"], "number": n["number"], "labels": n["labels"], "tex": n["tex"],
              "renderTex": (r"\begin{aligned}" + parser.math_tex(n["tex"]) + r"\end{aligned}") if n["aligned"] else parser.math_tex(n["tex"]),
              "source": n["source"]} for n in parser.nodes if n["kind"] in {"equation", "display"}]
@@ -860,7 +1041,7 @@ def generate(source_path: Path, lean_root: Path, output_path: Path, config_path:
               "toc": toc, "articleHtml": article_html, "labels": parser.label_map, "statements": statements,
               "proofs": [{"id": n["id"], "title": plain_text(n["title"]), "proofOf": n.get("proofOf"), "source": n["source"]}
                          for n in parser.nodes if n["kind"] == "proof"],
-              "math": math, "leanAnchors": anchors, "references": refs, "citations": citations,
+              "math": math, "figures": figures, "leanAnchors": anchors, "references": refs, "citations": citations,
               "symbols": symbols, "equationLinks": equation_links, "symbolOccurrences": symbol_occurrences,
               "explicitLeanReferences": [{"qualifiedName": ref["qualifiedName"], "statementId": parser.uid_map[ref["statementUid"]]["id"], "line": ref["line"]} for ref in parser.lean_annotations],
               "bibliography": parser.bibliography,
@@ -869,6 +1050,7 @@ def generate(source_path: Path, lean_root: Path, output_path: Path, config_path:
                               "proofCount": parsed_counts["proof"], "sourceLabelCount": len(source_labels),
                               "resolvedLabelCount": len(parser.bindings), "equationCount": sum(n["kind"] == "equation" for n in parser.nodes),
                               "displayMathCount": len(math), "leanAnchorCount": len(anchors),
+                              "figureCount": len(figures), "sourceFigureCount": source_figure_count,
                               "unresolvedReferences": [r for r in refs if not r["resolved"]],
                               "unsupported": parser.diagnostics, "completeDocumentParsed": True,
                               "mathRendering": "TeX preserved for local KaTeX; browser rendering must be validated separately",
@@ -888,6 +1070,8 @@ def main() -> int:
                     help="Root containing GinibreProducts/Main/Theorem.lean; defaults to the discovered repository")
     ap.add_argument("--output", type=Path, default=SITE_DIR / "dist" / "paper.json")
     ap.add_argument("--anchors", type=Path, default=SCRIPT_DIR / "lean_anchors.json")
+    ap.add_argument("--figures", type=Path, default=SCRIPT_DIR / "figure_manifest.json",
+                    help="Registered PDF/TikZ to local SVG figure assets and alternative text")
     args = ap.parse_args()
     if args.source is None or args.lean_root is None:
         ap.error("Cannot discover manuscript and Lean sources. Supply --source and --lean-root explicitly.")
@@ -895,9 +1079,9 @@ def main() -> int:
         ap.error("The --source manuscript file does not exist.")
     if not (args.lean_root / "GinibreProducts" / "Main" / "Theorem.lean").is_file():
         ap.error("The --lean-root directory must contain GinibreProducts/Main/Theorem.lean.")
-    result = generate(args.source, args.lean_root, args.output, args.anchors)
+    result = generate(args.source, args.lean_root, args.output, args.anchors, args.figures)
     diagnostics = result["diagnostics"]
-    print(json.dumps({key: diagnostics[key] for key in ("sectionCount", "statementCount", "proofCount", "sourceLabelCount", "resolvedLabelCount", "equationCount", "leanAnchorCount")}, indent=2))
+    print(json.dumps({key: diagnostics[key] for key in ("sectionCount", "statementCount", "proofCount", "sourceLabelCount", "resolvedLabelCount", "equationCount", "figureCount", "leanAnchorCount")}, indent=2))
     for item in diagnostics["unsupported"]:
         print(f"{item['severity'].upper()}: {item['code']}: line {item.get('line', '?')}: {item['message']}")
     return 1 if any(item["severity"] == "error" for item in diagnostics["unsupported"]) else 0

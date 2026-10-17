@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="6.5in" height="3.625000in" viewBox="0 0 468 261">
+<title>reduction</title>
+<g stroke-linecap="round" stroke-linejoin="round">
+<text x="10.000" y="16.000" fill="#222222" font-family="Arial" font-size="11.000" font-weight="bold">(a) Attached trees</text>
+<text x="171.000" y="16.000" fill="#222222" font-family="Arial" font-size="11.000" font-weight="bold">(b) Pruned core</text>
+<text x="335.000" y="16.000" fill="#222222" font-family="Arial" font-size="11.000" font-weight="bold">(c) Reduced graph</text>
+<path d="M 25.000,142.000 C 48.540 72.000 108.460 72.000 132.000 142.000" stroke="#222222" stroke-width="10" fill="none"/>
+<path d="M 25.000,142.000 L 132.000,142.000" stroke="#222222" stroke-width="10" fill="none"/>
+<path d="M 25.000,142.000 C 48.540 212.000 108.460 212.000 132.000 142.000" stroke="#222222" stroke-width="10" fill="none"/>
+<path d="M 78.500,89.500 L 78.500,61.000" stroke="#222222" stroke-width="10" fill="none"/>
+<path d="M 78.500,61.000 L 60.000,42.000" stroke="#222222" stroke-width="10" fill="none"/>
+<path d="M 78.500,61.000 L 97.000,42.000" stroke="#222222" stroke-width="10" fill="none"/>
+<circle cx="25.000" cy="142.000" r="6.200" fill="#222222" stroke="none" stroke-width="1"/>
+<circle cx="132.000" cy="142.000" r="6.200" fill="#222222" stroke="none" stroke-width="1"/>
+<path d="M 25.000,142.000 C 48.540 72.000 108.460 72.000 132.000 142.000" stroke="#F2F2F0" stroke-width="8" fill="none"/>
+<path d="M 25.000,142.000 L 132.000,142.000" stroke="#F2F2F0" stroke-width="8" fill="none"/>
+<path d="M 25.000,142.000 C 48.540 212.000 108.460 212.000 132.000 142.000" stroke="#F2F2F0" stroke-width="8" fill="none"/>
+<path d="M 78.500,89.500 L 78.500,61.000" stroke="#F2F2F0" stroke-width="8" fill="none"/>
+<path d="M 78.500,61.000 L 60.000,42.000" stroke="#F2F2F0" stroke-width="8" fill="none"/>
+<path d="M 78.500,61.000 L 97.000,42.000" stroke="#F2F2F0" stroke-width="8" fill="none"/>
+<circle cx="25.000" cy="142.000" r="5.100" fill="#F2F2F0" stroke="none" stroke-width="1"/>
+<circle cx="132.000" cy="142.000" r="5.100" fill="#F2F2F0" stroke="none" stroke-width="1"/>
+<path d="M 25.000,142.000 C 48.540 72.000 108.460 72.000 132.000 142.000" stroke="#707070" stroke-width="0.65" fill="none" stroke-dasharray="2,2.5"/>
+<path d="M 25.000,142.000 L 132.000,142.000" stroke="#707070" stroke-width="0.65" fill="none" stroke-dasharray="2,2.5"/>
+<path d="M 25.000,142.000 C 48.540 212.000 108.460 212.000 132.000 142.000" stroke="#707070" stroke-width="0.65" fill="none" stroke-dasharray="2,2.5"/>
+<path d="M 78.500,89.500 L 78.500,61.000" stroke="#707070" stroke-width="0.65" fill="none" stroke-dasharray="2,2.5"/>
+<path d="M 78.500,61.000 L 60.000,42.000" stroke="#707070" stroke-width="0.65" fill="none" stroke-dasharray="2,2.5"/>
+<path d="M 78.500,61.000 L 97.000,42.000" stroke="#707070" stroke-width="0.65" fill="none" stroke-dasharray="2,2.5"/>
+<circle cx="25.000" cy="142.000" r="2.600" fill="#222222" stroke="none" stroke-width="1"/>
+<circle cx="132.000" cy="142.000" r="2.600" fill="#222222" stroke="none" stroke-width="1"/>
+<circle cx="78.500" cy="89.500" r="2.700" fill="#222222" stroke="none" stroke-width="1"/>
+<circle cx="78.500" cy="142.000" r="2.700" fill="#222222" stroke="none" stroke-width="1"/>
+<circle cx="78.500" cy="194.500" r="2.700" fill="#222222" stroke="none" stroke-width="1"/>
+<circle cx="78.500" cy="61.000" r="2.700" fill="#222222" stroke="none" stroke-width="1"/>
+<circle cx="60.000" cy="42.000" r="2.700" fill="#222222" stroke="none" stroke-width="1"/>
+<circle cx="97.000" cy="42.000" r="2.700" fill="#222222" stroke="none" stroke-width="1"/>
+<circle cx="57.000" cy="38.000" r="3.500" fill="#FFFFFF" stroke="#A05D32" stroke-width="1.7"/>
+<text x="26.000" y="217.000" fill="#222222" font-family="Times New Roman" font-size="10.500">V = 8, E = 9</text>
+<path d="M 188.000,142.000 C 211.540 72.000 271.460 72.000 295.000 142.000" stroke="#222222" stroke-width="10" fill="none"/>
+<path d="M 188.000,142.000 L 295.000,142.000" stroke="#222222" stroke-width="10" fill="none"/>
+<path d="M 188.000,142.000 C 211.540 212.000 271.460 212.000 295.000 142.000" stroke="#222222" stroke-width="10" fill="none"/>
+<circle cx="188.000" cy="142.000" r="6.200" fill="#222222" stroke="none" stroke-width="1"/>
+<circle cx="295.000" cy="142.000" r="6.200" fill="#222222" stroke="none" stroke-width="1"/>
+<path d="M 188.000,142.000 C 211.540 72.000 271.460 72.000 295.000 142.000" stroke="#F2F2F0" stroke-width="8" fill="none"/>
+<path d="M 188.000,142.000 L 295.000,142.000" stroke="#F2F2F0" stroke-width="8" fill="none"/>
+<path d="M 188.000,142.000 C 211.540 212.000 271.460 212.000 295.000 142.000" stroke="#F2F2F0" stroke-width="8" fill="none"/>
+<circle cx="188.000" cy="142.000" r="5.100" fill="#F2F2F0" stroke="none" stroke-width="1"/>
+<circle cx="295.000" cy="142.000" r="5.100" fill="#F2F2F0" stroke="none" stroke-width="1"/>
+<path d="M 188.000,142.000 C 211.540 72.000 271.460 72.000 295.000 142.000" stroke="#707070" stroke-width="0.65" fill="none" stroke-dasharray="2,2.5"/>
+<path d="M 188.000,142.000 L 295.000,142.000" stroke="#707070" stroke-width="0.65" fill="none" stroke-dasharray="2,2.5"/>
+<path d="M 188.000,142.000 C 211.540 212.000 271.460 212.000 295.000 142.000" stroke="#707070" stroke-width="0.65" fill="none" stroke-dasharray="2,2.5"/>
+<circle cx="188.000" cy="142.000" r="2.600" fill="#222222" stroke="none" stroke-width="1"/>
+<circle cx="295.000" cy="142.000" r="2.600" fill="#222222" stroke="none" stroke-width="1"/>
+<circle cx="241.500" cy="89.500" r="2.700" fill="#222222" stroke="none" stroke-width="1"/>
+<circle cx="241.500" cy="142.000" r="2.700" fill="#222222" stroke="none" stroke-width="1"/>
+<circle cx="241.500" cy="194.500" r="2.700" fill="#222222" stroke="none" stroke-width="1"/>
+<circle cx="241.500" cy="84.500" r="3.500" fill="#FFFFFF" stroke="#A05D32" stroke-width="1.7"/>
+<text x="190.000" y="217.000" fill="#222222" font-family="Times New Roman" font-size="10.500">V = 5, E = 6</text>
+<path d="M 351.000,142.000 C 372.560 72.000 427.440 72.000 449.000 142.000" stroke="#222222" stroke-width="10" fill="none"/>
+<path d="M 351.000,142.000 L 449.000,142.000" stroke="#222222" stroke-width="10" fill="none"/>
+<path d="M 351.000,142.000 C 372.560 212.000 427.440 212.000 449.000 142.000" stroke="#222222" stroke-width="10" fill="none"/>
+<circle cx="351.000" cy="142.000" r="6.200" fill="#222222" stroke="none" stroke-width="1"/>
+<circle cx="449.000" cy="142.000" r="6.200" fill="#222222" stroke="none" stroke-width="1"/>
+<path d="M 351.000,142.000 C 372.560 72.000 427.440 72.000 449.000 142.000" stroke="#F2F2F0" stroke-width="8" fill="none"/>
+<path d="M 351.000,142.000 L 449.000,142.000" stroke="#F2F2F0" stroke-width="8" fill="none"/>
+<path d="M 351.000,142.000 C 372.560 212.000 427.440 212.000 449.000 142.000" stroke="#F2F2F0" stroke-width="8" fill="none"/>
+<circle cx="351.000" cy="142.000" r="5.100" fill="#F2F2F0" stroke="none" stroke-width="1"/>
+<circle cx="449.000" cy="142.000" r="5.100" fill="#F2F2F0" stroke="none" stroke-width="1"/>
+<path d="M 351.000,142.000 C 372.560 72.000 427.440 72.000 449.000 142.000" stroke="#707070" stroke-width="0.65" fill="none" stroke-dasharray="2,2.5"/>
+<path d="M 351.000,142.000 L 449.000,142.000" stroke="#707070" stroke-width="0.65" fill="none" stroke-dasharray="2,2.5"/>
+<path d="M 351.000,142.000 C 372.560 212.000 427.440 212.000 449.000 142.000" stroke="#707070" stroke-width="0.65" fill="none" stroke-dasharray="2,2.5"/>
+<circle cx="351.000" cy="142.000" r="2.600" fill="#222222" stroke="none" stroke-width="1"/>
+<circle cx="449.000" cy="142.000" r="2.600" fill="#222222" stroke="none" stroke-width="1"/>
+<path d="M 400.000,80.800 L 403.700,84.500 L 400.000,88.200 L 396.300,84.500 Z" stroke="#A05D32" stroke-width="0.6" fill="#A05D32"/>
+<text x="351.000" y="217.000" fill="#222222" font-family="Times New Roman" font-size="10.500">V = 2, E = 3</text>
+<path d="M 140.000,142.000 L 177.000,142.000" stroke="#707070" stroke-width="1.3" fill="none"/>
+<path d="M 177.000,142.000 L 171.000,144.760 L 171.000,139.240 Z" stroke="#707070" stroke-width="0.35" fill="#707070"/>
+<path d="M 304.000,142.000 L 340.000,142.000" stroke="#707070" stroke-width="1.3" fill="none"/>
+<path d="M 340.000,142.000 L 334.000,144.760 L 334.000,139.240 Z" stroke="#707070" stroke-width="0.35" fill="#707070"/>
+<text x="148.616" y="164.000" fill="#222222" font-family="Times New Roman" font-size="10.000">prune</text>
+<text x="304.778" y="164.000" fill="#222222" font-family="Times New Roman" font-size="10.000">suppress</text>
+<text x="103.885" y="242.000" fill="#222222" font-family="Times New Roman" font-size="11.000">h = E − V = 1 throughout; the marked face-side is retained.</text>
+</g>
+</svg>

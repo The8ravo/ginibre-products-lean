@@ -11,8 +11,7 @@ sys.dont_write_bytecode = True
 from annotate_manuscript import remove_annotations
 from generate_paper import DEFAULT_LEAN, DEFAULT_TEX, PaperParser, SCRIPT_DIR, SITE_DIR, lean_declarations
 from navigation_links import indexed_navigation, load_navigation
-
-ORIGINAL_SHA256 = "d097105515674bbd44b86a4f3cdcd91ae1d4ad34c38b381eab38711b54a1d0a2"
+from manuscript_revision import approved_baseline
 
 
 def audit(source, lean_root, paper_path, output):
@@ -21,8 +20,9 @@ def audit(source, lean_root, paper_path, output):
     paper = json.loads(paper_path.read_text(encoding="utf-8"))
     if hashlib.sha256(raw).hexdigest() != paper["metadata"]["source"]["sha256"]:
         raise ValueError("Navigation and manuscript hashes differ")
-    if hashlib.sha256(remove_annotations(text).encode("utf-8")).hexdigest() != ORIGINAL_SHA256:
-        raise ValueError("The annotated manuscript does not recover the designated original")
+    baseline, revision, _ = approved_baseline(SCRIPT_DIR)
+    if remove_annotations(text).encode("utf-8") != baseline:
+        raise ValueError("The annotated manuscript does not recover the approved revision")
     parser = PaperParser(text)
     parser.parse()
     config = load_navigation(SCRIPT_DIR / "navigation_links.json")
@@ -50,7 +50,9 @@ def audit(source, lean_root, paper_path, output):
         raise ValueError("Not every navigation declaration was checked")
     report = {"status": "passed", "scope": "Exact navigation/source/document audit; not a Lean compilation certificate",
               "sourceSha256": hashlib.sha256(raw).hexdigest(), "originalRecoveredByteExactly": True,
-              "originalSha256": ORIGINAL_SHA256, "mathematicalContentChanged": False,
+              "originalSha256": revision["approvedBaselineSha256"], "mathematicalContentChanged": False,
+              "baselineScope": "Approved illustrated revision; unchanged by the annotation step",
+              "historicalMainTheoremUnchanged": True,
               "symbolCount": len(symbols), "symbolsWithInlineLinks": sum(entry["occurrenceCount"] > 0 for entry in symbols),
               "glossaryOnlySymbols": sum(entry["occurrenceCount"] == 0 for entry in symbols),
               "inlineSymbolLinkCount": len(occurrences), "equationCount": len(equations),

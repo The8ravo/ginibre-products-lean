@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "texSha256": "92da3007fcb98d803f9dfe2bbab64579937d58f95a5fbedee80d28826f690fdd",
+  "archiveSha256": "a8183b90a1428355917a3b1ca59d73f8344a22db1e2f4e79c949440d9de38d07",
+  "members": {
+    "product RMT.tex": "92da3007fcb98d803f9dfe2bbab64579937d58f95a5fbedee80d28826f690fdd",
+    "figures/chain-decoration.pdf": "e894f7f894669e343e836246668fe360d13f56abf71ef272f84b2835df8eead4",
+    "figures/chain-decoration.svg": "1a793083371a18894e859c03a8e409188cd517c32ea1b08b24fd2691627ea9a4",
+    "figures/corner-factors.pdf": "6fbb22906be775cd470089b747b66a8c8a33e899bcceb8f63a35ad1a21fa71fe",
+    "figures/corner-factors.svg": "88db9f30d02e91c607f8ec9f7f68d4d475adac5fc4b75f87ddf5e7f5ce9e0919",
+    "figures/fuss-catalan.pdf": "4d10a453b8fe8cdb310b42d4c465d82422f149f98d62615d0df4ed032cac6263",
+    "figures/fuss-catalan.svg": "9ba2bda7716750cc85e73151b0cd55bfebe59c97ad11a2cacc5937a0f1986df6",
+    "figures/marked-reduced.pdf": "b8d14ac505152c45798544f2a1ff51e0ffd2d46161f55b0e0fec51f9eff3ce44",
+    "figures/marked-reduced.svg": "6cc94ec1174a775ac959b1c48bd58a06fd2e39273acccba749861612e2088387",
+    "figures/reduction.pdf": "817c7bb1c0847a2287f22e301e101d3ca2857d4d5a0b826cd4fbd7fd8ccf6354",
+    "figures/reduction.svg": "8e63d73c14e7217f6f9007bfc2b9496f7250776aff3866b7dda01532b638247b",
+    "figures/ribbon-corners.pdf": "b1dd244ef2153166823fd966fa81bafd30de4c716a2b2b5691c51c9bbcfa8071",
+    "figures/ribbon-corners.svg": "69a6ef0cb73637755e1f428e0fbff4eb185dcd6f0b750d5aa690011223e17639",
+    "figures/trace-word.svg": "66cccf281b0c9b1ff7d6e06d7aa4a6ea11ce39aa292265d74acf802a792315ee",
+    "figures/wick-gluing.pdf": "741ec9461cf1b5a7a1ee99b0463150dfd6f56b9d9a15e0c9c667d62883e4efde",
+    "figures/wick-gluing.svg": "8cab940181cef481f2b19d6ae16c33705bbbff6d1312d0e005e1e950d487f84f",
+    "figures/source/build_figures.py": "0874bcf9cca11238a4e5e629386a7dc58ebace2e13a217b9b6381ddb2bfbc57b",
+    "figures/source/draw_trace_word.py": "33ef0a0996ee07ff03cf8d17495cba1ba8592ddb7f89127e9d412e00b9e81f5c",
+    "figures/source/manifest.json": "2dfb17c2f42eb6c622e75828a4de7d5d60daa362f2cdf2a6b08ed1dd103edca6",
+    "figures/source/trace-word.tex": "65a4932325ff62bba85cd988265da1a15f2f329430e0cde68249eda60d619a99",
+    "README.txt": "7b1dc183ba0529d4c9dbdb0c8893b72257cd4aeccb4980b2135e7f08480447fa"
+  },
+  "sameSourceAsRenderedPaper": true
+}

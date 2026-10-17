@@ -10,12 +10,44 @@ const dist = path.resolve(__dirname, '../dist');
 const script = fs.readFileSync(path.join(dist, 'app.js'), 'utf8');
 const paper = JSON.parse(fs.readFileSync(path.join(dist, 'paper.json'), 'utf8'));
 const proof = JSON.parse(fs.readFileSync(path.join(dist, 'proof-data.json'), 'utf8'));
+const approvedSource = fs.readFileSync(path.resolve(__dirname, '../scripts/manuscript-baseline.tex'), 'utf8');
+const sourceBody = approvedSource.split('\\begin{document}')[1]?.split('\\end{document}')[0];
+assert.ok(sourceBody, 'The approved revised baseline has a complete document');
+const sourceStatementCount = [...sourceBody.matchAll(/\\begin\s*\{(?:theorem|proposition|lemma|definition)\}/g)].length;
+const sourceFigureCount = [...sourceBody.matchAll(/\\begin\s*\{figure\*?\}/g)].length;
+assert.equal(paper.statements.length, sourceStatementCount, 'Every approved numbered statement is present');
+assert.equal(paper.sections.length, [...sourceBody.matchAll(/\\section\*?\s*\{/g)].length, 'Every approved section is present');
+assert.deepEqual(paper.sections.filter((section) => section.appendix).map((section) => section.number), ['A', 'B'], 'Appendices use alphabetic section numbers');
 const manuscript = (paper.abstractHtml || '') + paper.sections.map((section) => section.html).join('\n');
 const htmlIds = [...manuscript.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
 const modulesByPath = new Map(proof.modules.map((module) => [module.path, module]));
 for (const statement of paper.statements) {
   assert.equal(htmlIds.filter((id) => id === statement.id).length, 1, `${statement.id}: one actual manuscript anchor`);
   assert.ok(manuscript.includes(`data-statement-id="${statement.id}"`), `${statement.id}: actual manuscript statement hook`);
+}
+assert.equal(paper.figures.length, sourceFigureCount, 'Every approved figure has generated metadata');
+assert.equal([...manuscript.matchAll(/<figure\b/g)].length, sourceFigureCount, 'Every approved figure is displayed');
+assert.equal([...manuscript.matchAll(/<figcaption\b/g)].length, sourceFigureCount, 'Every displayed figure has one caption');
+assert.equal([...manuscript.matchAll(/<picture\b/g)].length, sourceFigureCount, 'Every figure uses a responsive picture');
+assert.ok(!manuscript.includes('paper-figure-missing'), 'The displayed paper has no missing image placeholders');
+for (const [index, figure] of paper.figures.entries()) {
+  assert.equal(figure.number, String(index + 1), `${figure.id}: global figure counter`);
+  assert.equal(htmlIds.filter((id) => id === figure.id).length, 1, `${figure.id}: one actual figure anchor`);
+  assert.ok(figure.asset.alt.trim(), `${figure.id}: meaningful alternative text is supplied`);
+  assert.match(figure.asset.src, /^figures\/[A-Za-z0-9_./-]+\.svg$/, `${figure.id}: registered relative SVG`);
+  assert.ok(!figure.asset.src.split('/').includes('..'), `${figure.id}: no asset traversal`);
+  const assetPath = fs.realpathSync(path.resolve(dist, figure.asset.src));
+  assert.ok(assetPath.startsWith(fs.realpathSync(path.join(dist, 'figures')) + path.sep), `${figure.id}: resolved asset stays in figures`);
+  assert.ok(fs.statSync(assetPath).isFile(), `${figure.id}: deployed image exists`);
+  assert.ok(Number.isInteger(figure.source.line) && figure.source.line > 0, `${figure.id}: exact source position`);
+  assert.ok(figure.captionHtml && manuscript.includes(figure.captionHtml), `${figure.id}: caption math and prose are displayed`);
+  for (const label of figure.labels) {
+    assert.equal(paper.labels[label].kind, 'figure', `${figure.id}: reference type`);
+    assert.equal(paper.labels[label].id, figure.id, `${figure.id}: reference target`);
+  }
+}
+for (const reference of paper.references) {
+  assert.equal(reference.targetKind, paper.labels[reference.label].kind, `${reference.label}: reference type agrees with its target`);
 }
 
 class Element {
@@ -71,7 +103,7 @@ const context = vm.createContext({
 vm.runInContext(between('  function enhanceStatements(', '  function buildPaperSearch('), context);
 vm.runInContext('enhanceStatements(paper)', context);
 
-assert.equal(paper.statements.length, 19, 'The complete nineteen-statement manuscript is present');
+assert.equal(paper.statements.length, sourceStatementCount, 'The complete revised manuscript is present');
 const anchors = new Map(paper.leanAnchors.map((anchor) => [anchor.id, anchor]));
 let linkCount = 0;
 for (const statement of paper.statements) {
@@ -215,4 +247,4 @@ context.location.hash = '#verification';
 vm.runInContext('handleRoute()', context);
 assert.equal(context.state.tocNavigation, null, 'Changing views cancels a pending scroll lock');
 assert.deepEqual(activeToc(), [], 'A non-paper view clears the contents highlight');
-console.log(`PASS: ${paper.statements.length}/19 actual manuscript anchors, ${linkCount} exact source links with published locations/hashes, roles/notes/source actions, four certificate gates, and deep-link TOC navigation.`);
+console.log(`PASS: ${paper.statements.length}/${sourceStatementCount} actual manuscript anchors, ${paper.figures.length}/${sourceFigureCount} registered illustrations, ${linkCount} exact source links with published locations/hashes, roles/notes/source actions, four certificate gates, and deep-link TOC navigation.`);
