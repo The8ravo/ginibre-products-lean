@@ -1,11 +1,11 @@
 {
   "status": "author-requested-notation-revision",
   "previousAnnotatedSourceSha256": "464297eeba78d5e40b086f9432ccf2c52aca29f2b6c0cdf67b2bce90ec096f48",
-  "approvedBaselineSha256": "9416aa6f9bb41779995387cbb509af28d0de6a834f3500054714bb2bb86828e9",
+  "approvedBaselineSha256": "621b5716f7e38314780109fec67dce7649cc48f6d49c362742e6a12fcf98d7f4",
   "baselinePath": "scripts/manuscript-baseline.tex",
   "attachmentId": "0f1f025b-5a28-43c4-8638-84e8cabd9f61",
   "historicalMainTheoremUnchanged": true,
   "figureCount": 9,
-  "scope": "Author-requested repeated statement audit: repair the residual C_S graph subscript to C_Gamma; all mathematical statements and the main theorem remain unchanged. The Desktop standalone source is synchronized in place.",
-  "previousBaselineSha256": "55efb77a1562327078c2fad2a3ccd5e3cd84ac0da55973138e6cc72c0bae37ee"
+  "scope": "Requested Figures 2, 5, 6, 7, 9 and synchronized captions; complete notation audit; all 36 numbered statements and the main theorem unchanged.",
+  "previousBaselineSha256": "9416aa6f9bb41779995387cbb509af28d0de6a834f3500054714bb2bb86828e9"
 }

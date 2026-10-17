@@ -2,8 +2,7 @@
   every node/.style={font=\small},
   fcvertex/.style={circle,draw=black!75,fill=white,inner sep=0pt,minimum size=4pt},
   fcslot/.style={draw=blue!50!black,fill=blue!5,dashed,line width=.65pt}]
-\path[use as bounding box] (-.8,-1.05) rectangle (14.45,3.25);
-\node[font=\large] at (7.1,2.85) {$F_K(z)=1+zF_K(z)^{K+1}$};
+\path[use as bounding box] (-.8,-1.05) rectangle (14.45,1.80);
 \draw[fcslot] (.1,0)--(-.6,1.5)--(.8,1.5)--cycle;
 \node at (.1,1.03) {$F_K(z)$};
 \node[fcvertex] at (.1,0) {};

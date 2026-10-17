@@ -1,23 +1,23 @@
 {
   "status": "passed",
-  "scope": "Current author TeX, one residual Gamma subscript correction, and the repeated statement audit; mathematical statements unchanged.",
-  "authorSourceSha256": "9416aa6f9bb41779995387cbb509af28d0de6a834f3500054714bb2bb86828e9",
-  "renderedAnnotatedSourceSha256": "3ea466581d4d8314c22a822463e434f96c443302ef8fab4363b05ef1d4c44523",
-  "paperSha256": "071de1affa78af4b45eeb0fd3e678b91a5ded8786f73353534fe04a7facdb152",
+  "scope": "Requested figure and notation revision, including the additional Figure6(c) alignment; all numbered mathematical statements unchanged.",
+  "authorSourceSha256": "621b5716f7e38314780109fec67dce7649cc48f6d49c362742e6a12fcf98d7f4",
+  "renderedAnnotatedSourceSha256": "03486927ef8ee20bae881be0abbb66fe4d23dc39c4a8369fccb5b55010bde6cb",
+  "paperSha256": "fe37cf786a9849f7207a35af5966e5da7be7d1cfb99145a7d0fd09355836252d",
   "authorSourceRecoveredByteExactly": true,
   "statements": 36,
   "figures": 9,
   "references": 162,
   "equationLinks": 72,
-  "inlineSymbolLinks": 483,
+  "inlineSymbolLinks": 485,
   "mathValidation": {
     "version": "0.19.0",
-    "count": 879,
-    "inlineCount": 719,
+    "count": 883,
+    "inlineCount": 723,
     "displayCount": 160,
     "errors": [],
     "status": "passed",
-    "articleHtmlSha256": "7588786a3f9a68c9aaa8fc2318e9782aa5eb6f26bcbd459c17ef2507e046d831",
+    "articleHtmlSha256": "95bbf955984e126154a39bc6f6cfdaab717c596dcc05ad3ca02d82f2854fb7f1",
     "katexSha256": "a1747100e4a8324e2ffcde63547fc46b21bb247ec08d4ef89e874823221f5d67",
     "options": {
       "throwOnError": true,
@@ -34,13 +34,13 @@
     "frontendNavigation": "passed",
     "sourceStatementAudit": "passed",
     "sourceNavigationAudit": "passed",
-    "strictKaTeX": "879 formulas, 0 errors",
-    "browserPreview": "No layout or interaction changes in this pass; 32 PDF pages pixel-identical to the previously reviewed version and the only changed page freshly visually reviewed."
+    "strictKaTeX": "883 formulas, 0 errors",
+    "browserPreview": "Partial extra browser check; final vector/PDF visual review and frontend tests passed. See figure-notation-revision.json for scope."
   },
   "desktopManuscriptEdited": true,
-  "desktopStandaloneSourceSha256": "64af0bd4a511b985b77128f875afba1dd2ba04c80bda13191cf9fc99a0d3dac6",
+  "desktopStandaloneSourceSha256": "57d1fffd4d7d4a2b887b228e9f9a8f872ce810b8d15a153bcac45ac9220942b5",
   "leanCleanupCheckedUtc": "2026-10-17T11:18:34.5256480Z",
   "selectedLeanDeclarations": 446,
   "explicitLeanReferences": 159,
-  "auditReport": "repeat-statement-audit.md"
+  "auditReport": "figure-notation-revision.md"
 }

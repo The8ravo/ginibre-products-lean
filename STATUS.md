@@ -22,3 +22,5 @@ Current evidence: `verification/main-completion-verified.json` and
 Private website: https://ginibre-products-paper.zouguangyi2001.chatgpt.site
 
 Private GitHub: https://github.com/The8ravo/ginibre-products-lean
+
+Current illustration and notation revision: Figures 2, 5, 6, 7 and 9, with all 36 numbered mathematical statements and all Lean sources unchanged. Current visual evidence: `website/qa/figure-notation-revision.md`.

@@ -16,9 +16,9 @@
 \definecolor{fbRustPale}{HTML}{F5E4D9}
 
 \path[use as bounding box] (0,0) rectangle (14.65,6.10);
-\node at (1.9,5.85) {\textbf{(a)}\quad $\Upsilon$};
+\node at (1.9,5.85) {\textbf{(a)}\quad Ribbon graph $\Upsilon$};
 \node at (7.2,5.85) {\textbf{(b)}\quad After removing trees};
-\node at (12.5,5.85) {\textbf{(c)}\quad $\Gamma$};
+\node at (12.5,5.85) {\textbf{(c)}\quad Reduced ribbon graph $\Gamma$};
 \begin{scope}[shift={(0,0)}]
 \draw[edge outer] (.35,2.65)..controls (.95,4.05) and (2.85,4.05)..(3.45,2.65);
 \draw[edge outer] (.35,2.65)--(3.45,2.65);

@@ -1,16 +1,16 @@
 {
   "status": "passed",
   "scope": "Exact navigation/source/document audit; not a Lean compilation certificate",
-  "sourceSha256": "3ea466581d4d8314c22a822463e434f96c443302ef8fab4363b05ef1d4c44523",
+  "sourceSha256": "03486927ef8ee20bae881be0abbb66fe4d23dc39c4a8369fccb5b55010bde6cb",
   "originalRecoveredByteExactly": true,
-  "originalSha256": "9416aa6f9bb41779995387cbb509af28d0de6a834f3500054714bb2bb86828e9",
+  "originalSha256": "621b5716f7e38314780109fec67dce7649cc48f6d49c362742e6a12fcf98d7f4",
   "mathematicalContentChanged": false,
   "baselineScope": "Approved illustrated revision; unchanged by the annotation step",
   "historicalMainTheoremUnchanged": true,
   "symbolCount": 115,
   "symbolsWithInlineLinks": 60,
   "glossaryOnlySymbols": 55,
-  "inlineSymbolLinkCount": 483,
+  "inlineSymbolLinkCount": 485,
   "equationCount": 72,
   "numberedEquationCount": 65,
   "unlabeledDisplayCount": 7,
@@ -80,7 +80,7 @@
       "leanAnchorIds": [
         "GinibreProducts.scaledMatrix"
       ],
-      "occurrenceCount": 8,
+      "occurrenceCount": 10,
       "sourceLines": [
         65,
         157,

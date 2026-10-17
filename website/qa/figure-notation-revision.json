@@ -1,0 +1,197 @@
+{
+  "status": "passed",
+  "changedFigureSlugs": [
+    "wick-gluing",
+    "reduction",
+    "marked-reduced",
+    "fuss-catalan",
+    "chain-decoration"
+  ],
+  "changedCaptions": [
+    "wick-gluing",
+    "chain-decoration"
+  ],
+  "numberedStatementsByteUnchanged": 36,
+  "mainTheoremUnchanged": true,
+  "notationAudit": "No additional global manuscript symbol correction was justified.",
+  "previousBaselineSha256": "9416aa6f9bb41779995387cbb509af28d0de6a834f3500054714bb2bb86828e9",
+  "baselineSha256": "621b5716f7e38314780109fec67dce7649cc48f6d49c362742e6a12fcf98d7f4",
+  "standaloneTeXSha256": "57d1fffd4d7d4a2b887b228e9f9a8f872ce810b8d15a153bcac45ac9220942b5",
+  "annotatedTeXSha256": "03486927ef8ee20bae881be0abbb66fe4d23dc39c4a8369fccb5b55010bde6cb",
+  "figureSourceManifestSha256": "0768a11b44ffc90ba3b2288b0b323d72116532be4650633da375e54d337ab110",
+  "additionalUserRequest": "Align Figure6(c) outer-face label 3 and zeta_3 above the graph with panels a/b; keep mark on outer face 3.",
+  "checkedUtc": "2026-10-17T17:08:14.042712+00:00",
+  "pdfSha256": "5e1bd8039405de6144b56ab077dc4c1f14f1f250388494a23b59bca334f53995",
+  "pdfPages": 33,
+  "desktopCompiler": "success",
+  "allNumberedStatementsUnchanged": 36,
+  "leanSourceClosureUnchanged": 531,
+  "selectedLeanDeclarations": 446,
+  "siteChecks": {
+    "status": "passed",
+    "checkedUtc": "2026-10-17T17:07:23.942032+00:00",
+    "checks": [
+      {
+        "name": "paper",
+        "exitCode": 0
+      },
+      {
+        "name": "source-package",
+        "exitCode": 0
+      },
+      {
+        "name": "math",
+        "exitCode": 0
+      },
+      {
+        "name": "parser",
+        "exitCode": 0
+      },
+      {
+        "name": "navigation",
+        "exitCode": 0
+      },
+      {
+        "name": "packaging",
+        "exitCode": 0
+      },
+      {
+        "name": "frontend-render",
+        "exitCode": 0
+      },
+      {
+        "name": "frontend-navigation",
+        "exitCode": 0
+      },
+      {
+        "name": "statement-coverage",
+        "exitCode": 0
+      },
+      {
+        "name": "navigation-coverage",
+        "exitCode": 0
+      }
+    ],
+    "leanSourcesUnchanged": 531,
+    "leanCertificateCheckedUtc": "2026-10-17T11:18:34.5256480Z",
+    "leanCertificateRerunRequired": false,
+    "selectedPaperDeclarations": 446,
+    "numberedStatements": 36,
+    "figures": 9,
+    "inlineSymbolLinks": 485,
+    "explicitLeanReferences": 159,
+    "equationLinks": 72
+  },
+  "mathValidation": {
+    "version": "0.19.0",
+    "count": 883,
+    "inlineCount": 723,
+    "displayCount": 160,
+    "errors": [],
+    "status": "passed",
+    "articleHtmlSha256": "95bbf955984e126154a39bc6f6cfdaab717c596dcc05ad3ca02d82f2854fb7f1",
+    "katexSha256": "a1747100e4a8324e2ffcde63547fc46b21bb247ec08d4ef89e874823221f5d67",
+    "options": {
+      "throwOnError": true,
+      "strict": "error",
+      "trust": "Only href commands to exact reviewed #symbol-ID fragments"
+    },
+    "scope": "Formula parsing using the local KaTeX library; browser layout is separate"
+  },
+  "figure6Alignment": {
+    "graphCentreY": 2.95,
+    "graphShiftY": -1.05,
+    "face3LabelY": 5.03,
+    "zeta3LabelY": 5.0,
+    "outerFacePreserved": true,
+    "shapeAndTopologyUnchanged": true
+  },
+  "figure9BoundaryLeaders": {
+    "decorationLabels": 6,
+    "endSegments": 12,
+    "leaders": 12,
+    "loopIncidencesDistinct": true
+  },
+  "confirmedNotationRepairs": [
+    "Figure9 endpoint labels c_x,c_y changed to x,y.",
+    "Both Figure9 chain-matrix occurrences use mathsf M_K consistently with the text."
+  ],
+  "optionalReadabilityChange": "Figure9 fixed block labels B_1/B_2/B_3 replaced by plain block 1/2/3.",
+  "fullManuscriptNotationAudit": "All six sections, both appendices, nine captions and nine figure sources reviewed; no additional global symbol inconsistency confirmed.",
+  "pdfVisualReview": {
+    "status": "passed",
+    "allPagesReviewedAt90dpi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ],
+    "detailPagesAt1600px": [
+      4,
+      7,
+      9,
+      14
+    ],
+    "changedStandaloneFiguresReviewedAt150dpi": [
+      2,
+      5,
+      6,
+      7,
+      9
+    ],
+    "independentFigureReadabilityReview": "passed",
+    "findings": [],
+    "additionalFigure6Review": "figure6-review.md",
+    "finalRevisionPixelComparison": {
+      "pages": 33,
+      "changedPages": [
+        7
+      ],
+      "otherPagesPixelIdenticalToReviewedIntermediate": 32
+    },
+    "notes": [
+      "All 33 current pages reviewed in six contact sheets.",
+      "Each revised figure and its actual paper page reviewed enlarged; the final Figure 6 update changes only page 7, freshly reviewed again. The other 32 pages are pixel-identical to the reviewed intermediate.",
+      "Both raw covariance cases preserve matrix arrows; their face arrows are distinct.",
+      "Every decoration label has two leaders to short end portions; loop incidences stay distinct.",
+      "Four unchanged vector figures reused only after checking exact source/PDF/SVG hashes."
+    ],
+    "scope": "Document and diagram layout; mathematical statement identity and notation scope recorded separately."
+  },
+  "browserPreview": {
+    "status": "partial",
+    "initialFigure2Loaded": true,
+    "initialKaTeXErrors": 0,
+    "currentPdfLinkVerifiedBeforeAdditionalFigure6Edit": true,
+    "limit": "The subsequent multi-figure browser automation batch timed out. No claim of a complete browser visual pass is made; final document/vector visual review and frontend tests passed."
+  }
+}

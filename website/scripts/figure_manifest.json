@@ -8,7 +8,7 @@
     "wick-gluing": {
       "src": "figures/wick-gluing.svg",
       "pdf": "figures/wick-gluing.pdf",
-      "alt": "Two vertically aligned plus and minus edge excerpts have matrix arrows in the same direction and opposite face arrows. A covariance of X_ij with transpose X_kl is glued by identifying i with l and j with k. Below, a single ribbon edge represents the common X_ij entry."
+      "alt": "Three aligned panels distinguish blue matrix arrows from thin black face arrows. Panel a shows a plus edge with matching arrows and a minus edge with opposite arrows. Panel b glues X_ij to transpose X_kl: raw matrix endpoints i and l coincide, as do j and k; the face arrows are opposite. Panel c glues X_ij to X_kl: i and k coincide, as do j and l; the face arrows agree. Matrix arrows align in both cases."
     },
     "polygon-gluing": {
       "src": "figures/polygon-gluing.svg",
@@ -23,17 +23,17 @@
     "reduction": {
       "src": "figures/reduction.svg",
       "pdf": "figures/reduction.pdf",
-      "alt": "Three stages of a theta-shaped ribbon graph. First, each of its three chains has three internal vertices and there are two attached branching trees. Next, the attached trees are removed and a highlighted mark is moved to its corner on the remaining graph. Last, the chains through all nine degree-two vertices are contracted to leave two vertices and three edges, with the corresponding marked side retained. The vertex and edge counts are eighteen and nineteen, eleven and twelve, then two and three. The original graph is labeled Upsilon, and the reduced graph is labeled Gamma."
+      "alt": "Okounkov contraction in three aligned panels. Panel a is titled Ribbon graph Upsilon and shows three subdivided chains with attached trees. Panel b removes the trees and moves the marked boundary visit to its root corner. Panel c is titled Reduced ribbon graph Gamma and replaces each chain by one edge, carrying the mark to a side."
     },
     "marked-reduced": {
       "src": "figures/marked-reduced.svg",
       "pdf": "figures/marked-reduced.pdf",
-      "alt": "Three untwisted planar reduced ribbon graphs, each with three labeled oriented faces and one marked side per face: a theta graph with two vertices and three edges; a bouquet of two loops with one vertex of degree four; and a dumbbell of two loops and a bridge with two vertices of degree three. Both sides of the bridge border the same outer face."
+      "alt": "Three planar marked reduced graphs: a theta graph, two loops at one vertex, and two loops joined by a bridge. The label for outer face three and its side mark zeta three appear above each graph. In panel c the zeta-three diamond lies on the upper exterior side of the right loop, while zeta one and zeta two remain on the two inner faces. The two bridge sides are distinct parts of the outer face."
     },
     "fuss-catalan": {
       "src": "figures/fuss-catalan.svg",
       "pdf": "figures/fuss-catalan.pdf",
-      "alt": "A tree slot is decomposed into a trivial root or a path from color zero through one and two to three. Each of its four vertices carries an independent dashed tree slot, and the color-three corner contributes z. All mathematical labels are native TeX."
+      "alt": "For K equals three, a rooted colored tree is either the trivial tree of weight one or a path from color zero to color three with four independent rooted-tree slots, each labelled F_K(z), and one color-K corner of weight z. The generating-function equation is stated in the caption only."
     },
     "corner-factors": {
       "src": "figures/corner-factors.svg",
@@ -43,7 +43,7 @@
     "chain-decoration": {
       "src": "figures/chain-decoration.svg",
       "pdf": "figures/chain-decoration.pdf",
-      "alt": "Three retained K=2 blocks 01210, 010, 01210 have two joining lower turns and weight (uv)^3(fg)^10. A thin leader links the actual middle color-one upper turn to an inset restoring one of its two independent corners. The inset shows two opposite boundary arrows along one blue hanging edge from color one to color two, making the boundary passage 01210 on that face side. One reduced edge is split into fixed left end delta_x, summed middle M_K, and fixed right end delta_y, with side variables u and v. A theta graph and a dumbbell graph with two loops have one delta boundary condition per edge, with labels outside the drawn edges."
+      "alt": "Blocks and fixed end-chain boundary data. Three blocks are labelled block 1, block 2, block 3. The end-chain factors delta_x and delta_y flank the middle matrix mathsf M_K, with vertices x and y. In a theta graph and a dumbbell graph, each of six decoration labels has two thin leaders to two short blue endpoint segments of its edge. Loop endpoints are two distinct incidences at one supporting vertex. All supporting vertices are labelled x or y."
     }
   }
 }

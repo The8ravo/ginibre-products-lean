@@ -94,49 +94,83 @@
 \definecolor{ginibrePale}{HTML}{EEF4F8}%
 \begin{tikzpicture}[x=1cm,y=1cm,font=\small,line cap=round,line join=round,>=latex]
 \definecolor{gpBlue}{HTML}{236793}
-\definecolor{gpOrange}{HTML}{B9702D}
-\definecolor{gpTeal}{HTML}{138477}
 \definecolor{gpInk}{HTML}{283C46}
 
-\path[use as bounding box] (-.05,.2) rectangle (15.1,6.8);
-\node[anchor=west] at (.2,6.5) {\textbf{(a)}};
-\node[anchor=west] at (8.0,6.5) {\textbf{(b)}};
-\node at (3.35,5.95) {$(t,a,+)$};
-\node[text=gpBlue,font=\footnotesize] at (3.35,5.27) {matrix arrow};
-\draw[gpBlue,line width=1.5pt] (1.0,4.9)--(5.7,4.9);
-\draw[gpBlue,line width=1.5pt,->] (2.65,4.9)--(3.8,4.9);
-\node[circle,draw=gpInk,fill=white,minimum size=25pt,inner sep=1pt] at (1,4.9) {$a-1$};
-\node[circle,draw=gpInk,fill=white,minimum size=25pt,inner sep=1pt] at (5.7,4.9) {$a$};
-\draw[gpInk,->] (1.9,4.2)--(4.8,4.2);
-\node[font=\footnotesize] at (3.35,3.83) {face orientation};
-\node at (3.35,2.95) {$(t,a,-)$};
-\draw[gpBlue,line width=1.5pt] (1.0,2.3)--(5.7,2.3);
-\draw[gpBlue,line width=1.5pt,->] (2.65,2.3)--(3.8,2.3);
-\node[circle,draw=gpInk,fill=white,minimum size=25pt,inner sep=1pt] at (1,2.3) {$a-1$};
-\node[circle,draw=gpInk,fill=white,minimum size=25pt,inner sep=1pt] at (5.7,2.3) {$a$};
-\draw[gpInk,->] (4.8,1.6)--(1.9,1.6);
-\node[font=\footnotesize] at (3.35,1.23) {face orientation};
-%
-\node at (11.3,6.2) {$\mathbb{E}\!\left[(X_a)_{ij}(X_a^{\top})_{kl}\right]$};
-\draw[gpBlue,line width=1.5pt] (9.0,5.1)--(13.6,5.1);
-\draw[gpBlue,line width=1.5pt,->] (10.55,5.1)--(11.8,5.1);
-\draw[gpBlue,line width=1.5pt] (9.0,3.95)--(13.6,3.95);
-\draw[gpBlue,line width=1.5pt,->] (10.55,3.95)--(11.8,3.95);
-\foreach \x/\top/\bottom in {9.0/i/l,13.6/j/k}{
-  \draw[densely dotted,gpInk,line width=.8pt] (\x,5.05)--(\x,4.0);
-  \fill[white] (\x,5.1) circle (.075);
-  \draw[gpInk,line width=.7pt] (\x,5.1) circle (.075);
-  \fill[white] (\x,3.95) circle (.075);
-  \draw[gpInk,line width=.7pt] (\x,3.95) circle (.075);
-  \node at (\x,5.45) {$\top$};
-  \node at (\x,3.6) {$\bottom$};
+\path[use as bounding box] (-.05,-.1) rectangle (14.95,6.7);
+\node[anchor=west] at (.15,6.42) {\textbf{(a)}};
+\node[anchor=west] at (5.15,6.42) {\textbf{(b)}};
+\node[anchor=west] at (10.35,6.42) {\textbf{(c)}};
+
+% Matrix arrows refer to the underlying X_a-entry, in both signs.
+\node at (2.35,5.98) {$(t,a,+)$};
+\node[text=gpBlue,font=\footnotesize] at (2.35,5.53) {matrix arrow};
+\draw[gpBlue,line width=1.4pt] (.65,5.10)--(4.05,5.10);
+\draw[gpBlue,line width=1.4pt,->] (1.82,5.10)--(2.88,5.10);
+\node[circle,draw=gpInk,fill=white,minimum size=23pt,inner sep=1pt] at (.65,5.10) {$a-1$};
+\node[circle,draw=gpInk,fill=white,minimum size=23pt,inner sep=1pt] at (4.05,5.10) {$a$};
+\draw[gpInk,line width=.8pt,->] (1.10,4.58)--(3.60,4.58);
+\node[font=\footnotesize] at (2.35,4.20) {face direction};
+
+\node at (2.35,3.60) {$(t,a,-)$};
+\node[text=gpBlue,font=\footnotesize] at (2.35,3.15) {matrix arrow};
+\draw[gpBlue,line width=1.4pt] (.65,2.72)--(4.05,2.72);
+\draw[gpBlue,line width=1.4pt,->] (1.82,2.72)--(2.88,2.72);
+\node[circle,draw=gpInk,fill=white,minimum size=23pt,inner sep=1pt] at (.65,2.72) {$a-1$};
+\node[circle,draw=gpInk,fill=white,minimum size=23pt,inner sep=1pt] at (4.05,2.72) {$a$};
+\draw[gpInk,line width=.8pt,->] (3.60,2.20)--(1.10,2.20);
+\node[font=\footnotesize] at (2.35,1.82) {face direction};
+
+% Opposite signs: (X_a^top)_{kl}=(X_a)_{lk}.
+\node at (7.35,5.98) {$\mathbb{E}\!\left[(X_a)_{ij}(X_a^{\top})_{kl}\right]$};
+\draw[gpBlue,line width=1.4pt] (5.55,5.10)--(9.15,5.10);
+\draw[gpBlue,line width=1.4pt,->] (6.82,5.10)--(7.88,5.10);
+\draw[gpInk,line width=.8pt,->] (6.10,4.72)--(8.60,4.72);
+\draw[gpBlue,line width=1.4pt] (5.55,3.75)--(9.15,3.75);
+\draw[gpBlue,line width=1.4pt,->] (6.82,3.75)--(7.88,3.75);
+\draw[gpInk,line width=.8pt,->] (8.60,4.13)--(6.10,4.13);
+\foreach \x/\upper/\lower in {5.55/i/l,9.15/j/k}{
+  \draw[densely dotted,gpInk,line width=.7pt] (\x,5.05)--(\x,3.80);
+  \filldraw[fill=white,draw=gpInk,line width=.7pt] (\x,5.10) circle (.065);
+  \filldraw[fill=white,draw=gpInk,line width=.7pt] (\x,3.75) circle (.065);
+  \node at (\x,5.48) {$\upper$};
+  \node at (\x,3.37) {$\lower$};
 }
-\draw[gpInk,line width=.85pt,->] (11.3,3.2)--(11.3,2.65);
-\filldraw[fill=gpBlue!11,draw=gpBlue,line width=.85pt] (9.0,1.84) rectangle (13.6,2.22);
-\draw[gpBlue,line width=1.2pt,->] (10.55,2.03)--(11.8,2.03);
-\node[circle,draw=gpInk,fill=white,inner sep=2.1pt] at (9.0,2.03) {$i$};
-\node[circle,draw=gpInk,fill=white,inner sep=2.1pt] at (13.6,2.03) {$j$};
-\node at (11.3,1.0) {$\mathbb{E}\!\left[(X_a)_{ij}(X_a)_{ij}\right]$};
+\draw[gpInk,line width=.85pt,->] (7.35,2.95)--(7.35,2.48);
+\filldraw[fill=gpBlue!11,draw=gpBlue,line width=.8pt] (5.55,1.43) rectangle (9.15,2.11);
+\draw[gpInk,line width=.8pt,->] (6.10,2.11)--(8.60,2.11);
+\draw[gpInk,line width=.8pt,->] (8.60,1.43)--(6.10,1.43);
+\draw[gpBlue,line width=1.4pt,->] (6.82,1.77)--(7.88,1.77);
+\node[circle,draw=gpInk,fill=white,inner sep=2.1pt] at (5.55,1.77) {$i$};
+\node[circle,draw=gpInk,fill=white,inner sep=2.1pt] at (9.15,1.77) {$j$};
+\node at (5.55,.95) {$i=l$};
+\node at (9.15,.95) {$j=k$};
+\node at (7.35,.2) {$\mathbb{E}\!\left[(X_a)_{ij}(X_a)_{ij}\right]$};
+
+% Equal signs: the raw row and column indices are k and l.
+\node at (12.55,5.98) {$\mathbb{E}\!\left[(X_a)_{ij}(X_a)_{kl}\right]$};
+\draw[gpBlue,line width=1.4pt] (10.75,5.10)--(14.35,5.10);
+\draw[gpBlue,line width=1.4pt,->] (12.02,5.10)--(13.08,5.10);
+\draw[gpInk,line width=.8pt,->] (11.30,4.72)--(13.80,4.72);
+\draw[gpBlue,line width=1.4pt] (10.75,3.75)--(14.35,3.75);
+\draw[gpBlue,line width=1.4pt,->] (12.02,3.75)--(13.08,3.75);
+\draw[gpInk,line width=.8pt,->] (11.30,4.13)--(13.80,4.13);
+\foreach \x/\upper/\lower in {10.75/i/k,14.35/j/l}{
+  \draw[densely dotted,gpInk,line width=.7pt] (\x,5.05)--(\x,3.80);
+  \filldraw[fill=white,draw=gpInk,line width=.7pt] (\x,5.10) circle (.065);
+  \filldraw[fill=white,draw=gpInk,line width=.7pt] (\x,3.75) circle (.065);
+  \node at (\x,5.48) {$\upper$};
+  \node at (\x,3.37) {$\lower$};
+}
+\draw[gpInk,line width=.85pt,->] (12.55,2.95)--(12.55,2.48);
+\filldraw[fill=gpBlue!11,draw=gpBlue,line width=.8pt] (10.75,1.43) rectangle (14.35,2.11);
+\draw[gpInk,line width=.8pt,->] (11.30,2.11)--(13.80,2.11);
+\draw[gpInk,line width=.8pt,->] (11.30,1.43)--(13.80,1.43);
+\draw[gpBlue,line width=1.4pt,->] (12.02,1.77)--(13.08,1.77);
+\node[circle,draw=gpInk,fill=white,inner sep=2.1pt] at (10.75,1.77) {$i$};
+\node[circle,draw=gpInk,fill=white,inner sep=2.1pt] at (14.35,1.77) {$j$};
+\node at (10.75,.95) {$i=k$};
+\node at (14.35,.95) {$j=l$};
+\node at (12.55,.2) {$\mathbb{E}\!\left[(X_a)_{ij}(X_a)_{ij}\right]$};
 \end{tikzpicture}%
 \endgroup%
 }
@@ -355,9 +389,9 @@
 \definecolor{fbRustPale}{HTML}{F5E4D9}
 
 \path[use as bounding box] (0,0) rectangle (14.65,6.10);
-\node at (1.9,5.85) {\textbf{(a)}\quad $\Upsilon$};
+\node at (1.9,5.85) {\textbf{(a)}\quad Ribbon graph $\Upsilon$};
 \node at (7.2,5.85) {\textbf{(b)}\quad After removing trees};
-\node at (12.5,5.85) {\textbf{(c)}\quad $\Gamma$};
+\node at (12.5,5.85) {\textbf{(c)}\quad Reduced ribbon graph $\Gamma$};
 \begin{scope}[shift={(0,0)}]
 \draw[edge outer] (.35,2.65)..controls (.95,4.05) and (2.85,4.05)..(3.45,2.65);
 \draw[edge outer] (.35,2.65)--(3.45,2.65);
@@ -487,13 +521,8 @@
     ..controls (5.4,1.05) and (6.5,.95)..(7.35,2.95);
   \draw[\style] (7.35,2.95)..controls (8.2,4.95) and (9.3,4.85)..(9.3,2.95)
     ..controls (9.3,1.05) and (8.2,.95)..(7.35,2.95);
-  \draw[\style] (11.3,2.95)..controls (10.1,3.45) and (10.1,5.05)..(11.3,5.05)
-    ..controls (12.5,5.05) and (12.5,3.45)..(11.3,2.95);
-  \draw[\style] (13.7,2.95)..controls (12.5,3.45) and (12.5,5.05)..(13.7,5.05)
-    ..controls (14.9,5.05) and (14.9,3.45)..(13.7,2.95);
-  \draw[\style] (11.3,2.95)--(13.7,2.95);
 }
-\foreach \x in {.45,3.95,7.35,11.3,13.7}{\draw[point,fill=fbPale] (\x,2.95) circle (.15);}
+\foreach \x in {.45,3.95,7.35}{\draw[point,fill=fbPale] (\x,2.95) circle (.15);}
 % A small diamond is a point in a side interior, not a vertex.
 \def\fbmark##1##2{\path[draw=fbRust,fill=fbRust] (##1,{##2+.067})--({##1+.067},##2)--(##1,{##2-.067})--({##1-.067},##2)--cycle;}
 % Theta: the top, bottom, and outer faces.
@@ -523,18 +552,31 @@
 \draw[flow] (9.16,3.40)--(9.16,3.08);
 \draw[flow] (8.02,4.45)--(8.34,4.56);
 % Dumbbell: the two monogon faces and the outer face, which sees the bridge twice.
+\node at (12.5,5.03) {$3$};
+\node at (14.55,5.00) {$\zeta_3$};
+\draw[lead,line width=.4pt] (14.55,4.77)--(14.639,3.68);
+% Translate the whole drawing to align its visual centre with panels (a) and (b).
+\begin{scope}[yshift=-1.05cm]
+\foreach \style in {edge outer,edge inner}{
+  \draw[\style] (11.3,2.95)..controls (10.1,3.45) and (10.1,5.05)..(11.3,5.05)
+    ..controls (12.5,5.05) and (12.5,3.45)..(11.3,2.95);
+  \draw[\style] (13.7,2.95)..controls (12.5,3.45) and (12.5,5.05)..(13.7,5.05)
+    ..controls (14.9,5.05) and (14.9,3.45)..(13.7,2.95);
+  \draw[\style] (11.3,2.95)--(13.7,2.95);
+}
+\foreach \x in {11.3,13.7}{\draw[point,fill=fbPale] (\x,2.95) circle (.15);}
 \node at (11.3,3.88) {$1$};
 \node at (13.7,3.88) {$2$};
-\node at (12.5,1.87) {$3$};
 \fbmark{11.3}{4.92}
 \node at (11.3,4.53) {$\zeta_1$};
 \fbmark{13.7}{4.92}
 \node at (13.7,4.53) {$\zeta_2$};
-\fbmark{12.5}{2.82}
-\node at (12.5,2.40) {$\zeta_3$};
+% The upper exterior side of the right loop also belongs to outer face 3.
+\fbmark{14.639}{4.632}
 \draw[flow] (10.87,4.89)--(11.14,4.92);
 \draw[flow] (13.27,4.89)--(13.54,4.92);
-\draw[flow] (12.04,2.82)--(12.34,2.82);
+\draw[flow] (14.732,4.12)--(14.705,4.43);
+\end{scope}
 \node at (2.2,.56) {$|V|=2,\quad |E|=3$};
 \node at (7.35,.56) {$|V|=1,\quad |E|=2$};
 \node at (12.5,.56) {$|V|=2,\quad |E|=3$};
@@ -558,8 +600,7 @@
   every node/.style={font=\small},
   fcvertex/.style={circle,draw=black!75,fill=white,inner sep=0pt,minimum size=4pt},
   fcslot/.style={draw=blue!50!black,fill=blue!5,dashed,line width=.65pt}]
-\path[use as bounding box] (-.8,-1.05) rectangle (14.45,3.25);
-\node[font=\large] at (7.1,2.85) {$F_K(z)=1+zF_K(z)^{K+1}$};
+\path[use as bounding box] (-.8,-1.05) rectangle (14.45,1.80);
 \draw[fcslot] (.1,0)--(-.6,1.5)--(.8,1.5)--cycle;
 \node at (.1,1.03) {$F_K(z)$};
 \node[fcvertex] at (.1,0) {};
@@ -682,7 +723,7 @@
 \foreach \xx in {3.32,6.24}{\fill[orange!65!black] (\xx,-2.4) circle[radius=.065];}
 \foreach \xx/\nn in {.4/1,3.32/2,6.24/3}{
   \draw[black!45,line width=.55pt] (\xx,-2.8)--(\xx,-2.95)--(\xx+2.92,-2.95)--(\xx+2.92,-2.8);
-  \node at (\xx+1.46,-3.2) {$B_{\nn}$};
+  \node at (\xx+1.46,-3.2) {block \nn};
 }
 \node[font=\normalsize] at (4.8,-3.82) {$(uv)^3(fg)^{10}$};
 \node at (4.8,-4.3) {$f=F_2(u),\quad g=F_2(v)$};
@@ -723,7 +764,7 @@
 \node[above=7pt] at (1,-5.98) {$x$};
 \node[above=7pt] at (13.4,-5.98) {$y$};
 \node at (2.5,-5.58) {$\delta_x$};
-\node at (7.2,-5.58) {$(M_K)_{i_xi_y}$};
+\node at (7.2,-5.58) {$(\mathsf M_K)_{i_xi_y}$};
 \node at (11.9,-5.58) {$\delta_y$};
 \node[anchor=east] at (.75,-5.98) {$u$};
 \node[anchor=east] at (.75,-6.62) {$v$};
@@ -732,8 +773,8 @@
 \draw[black!45,line width=.55pt] (1,-6.93)--(1,-7.1)--(4,-7.1)--(4,-6.93);
 \draw[black!45,line width=.55pt] (10.4,-6.93)--(10.4,-7.1)--(13.4,-7.1)--(13.4,-6.93);
 \node at (7.2,-7.55) {$\delta_e=(\delta_x,\delta_y;\ \text{gluing data})$};
-\node[font=\normalsize] at (7.2,-8.12) {$G_{\delta_e}(u,v)=L_{\delta_x}(u,v)(M_K(u,v))_{i_xi_y}R_{\delta_y}(u,v)$};
-% Whole-graph data: labels lie away from strips and have thin leader lines.
+\node[font=\normalsize] at (7.2,-8.12) {$G_{\delta_e}(u,v)=L_{\delta_x}(u,v)(\mathsf M_K(u,v))_{i_xi_y}R_{\delta_y}(u,v)$};
+% Each decoration identifies the two highlighted end segments of its edge.
 \node[anchor=west,font=\small\bfseries] at (.1,-8.95) {(c) One boundary condition on each edge};
 \draw[black!12,line width=6pt] (1.1,-11.1)..controls(2.3,-9.5)and(4.4,-9.5)..(5.6,-11.1);
 \draw[black!12,line width=6pt] (1.1,-11.1)--(5.6,-11.1);
@@ -741,16 +782,26 @@
 \draw[line width=.85pt] (1.1,-11.1)..controls(2.3,-9.5)and(4.4,-9.5)..(5.6,-11.1);
 \draw[line width=.85pt] (1.1,-11.1)--(5.6,-11.1);
 \draw[line width=.85pt] (1.1,-11.1)..controls(2.3,-12.7)and(4.4,-12.7)..(5.6,-11.1);
+% Exact restrictions of the curved edges to their first and last 16 percent.
+\draw[blue!50!black,line width=2.5pt] (1.1,-11.1)..controls(1.292,-10.844)and(1.50704,-10.62896)..(1.7377472,-10.45488);
+\draw[blue!50!black,line width=2.5pt] (5.6,-11.1)..controls(5.408,-10.844)and(5.19296,-10.62896)..(4.9622528,-10.45488);
+\draw[blue!50!black,line width=2.5pt] (1.1,-11.1)--(1.74,-11.1);
+\draw[blue!50!black,line width=2.5pt] (4.96,-11.1)--(5.6,-11.1);
+\draw[blue!50!black,line width=2.5pt] (1.1,-11.1)..controls(1.292,-11.356)and(1.50704,-11.57104)..(1.7377472,-11.74512);
+\draw[blue!50!black,line width=2.5pt] (5.6,-11.1)..controls(5.408,-11.356)and(5.19296,-11.57104)..(4.9622528,-11.74512);
+\node (cdthetau) at (3.35,-9.55) {$\delta_{e_1}$};
+\draw[black!45,line width=.55pt] (cdthetau.south west)--(1.4852,-9.82)--(1.4852,-10.668);
+\draw[black!45,line width=.55pt] (cdthetau.south east)--(5.2148,-9.82)--(5.2148,-10.668);
+\node (cdthetam) at (3.35,-10.65) {$\delta_{e_2}$};
+\draw[black!45,line width=.55pt] (cdthetam.south west)--(1.48,-11.1);
+\draw[black!45,line width=.55pt] (cdthetam.south east)--(5.22,-11.1);
+\node (cdthetal) at (3.35,-12.70) {$\delta_{e_3}$};
+\draw[black!45,line width=.55pt] (cdthetal.north west)--(1.4852,-12.43)--(1.4852,-11.532);
+\draw[black!45,line width=.55pt] (cdthetal.north east)--(5.2148,-12.43)--(5.2148,-11.532);
 \node[cdretained] at (1.1,-11.1) {};
 \node[cdretained] at (5.6,-11.1) {};
-\node at (3.35,-9.55) {$\delta_{e_1}$};
-\draw[black!45,line width=.55pt] (3.35,-9.78)--(3.35,-9.98);
-\node at (3.35,-10.65) {$\delta_{e_2}$};
-\draw[black!45,line width=.55pt] (3.35,-10.86)--(3.35,-11.06);
-\node at (3.35,-12.70) {$\delta_{e_3}$};
-\draw[black!45,line width=.55pt] (3.35,-12.46)--(3.35,-12.24);
-\node[anchor=east] at (.85,-11.1) {$c_x$};
-\node[anchor=west] at (5.85,-11.1) {$c_y$};
+\node[anchor=east] at (.85,-11.1) {$x$};
+\node[anchor=west] at (5.85,-11.1) {$y$};
 % Dumbbell: each endpoint has two loop incidences and one bridge incidence.
 \draw[black!12,line width=6pt] (9,-11.1)..controls(6.75,-8.7)and(6.75,-13.5)..(9,-11.1);
 \draw[black!12,line width=6pt] (9,-11.1)--(12.3,-11.1);
@@ -758,16 +809,26 @@
 \draw[line width=.85pt] (9,-11.1)..controls(6.75,-8.7)and(6.75,-13.5)..(9,-11.1);
 \draw[line width=.85pt] (9,-11.1)--(12.3,-11.1);
 \draw[line width=.85pt] (12.3,-11.1)..controls(14.55,-8.7)and(14.55,-13.5)..(12.3,-11.1);
+% The two short restrictions of each loop approach its vertex separately.
+\draw[blue!50!black,line width=2.5pt] (9,-11.1)..controls(8.73,-10.812)and(8.4924,-10.62768)..(8.2872,-10.5221376);
+\draw[blue!50!black,line width=2.5pt] (9,-11.1)..controls(8.73,-11.388)and(8.4924,-11.57232)..(8.2872,-11.6778624);
+\draw[blue!50!black,line width=2.5pt] (9,-11.1)--(9.66,-11.1);
+\draw[blue!50!black,line width=2.5pt] (11.64,-11.1)--(12.3,-11.1);
+\draw[blue!50!black,line width=2.5pt] (12.3,-11.1)..controls(12.57,-10.812)and(12.8076,-10.62768)..(13.0128,-10.5221376);
+\draw[blue!50!black,line width=2.5pt] (12.3,-11.1)..controls(12.57,-11.388)and(12.8076,-11.57232)..(13.0128,-11.6778624);
+\node (cdloopl) at (7.95,-11.1) {$\delta_{\ell_1}$};
+\draw[black!45,line width=.55pt] (cdloopl.north east)--(8.6193,-10.7426496);
+\draw[black!45,line width=.55pt] (cdloopl.south east)--(8.6193,-11.4573504);
+\node (cdbridge) at (10.65,-10.47) {$\delta_b$};
+\draw[black!45,line width=.55pt] (cdbridge.south west)--(9.33,-11.1);
+\draw[black!45,line width=.55pt] (cdbridge.south east)--(11.97,-11.1);
+\node (cdloopr) at (13.35,-11.1) {$\delta_{\ell_2}$};
+\draw[black!45,line width=.55pt] (cdloopr.north west)--(12.6807,-10.7426496);
+\draw[black!45,line width=.55pt] (cdloopr.south west)--(12.6807,-11.4573504);
 \node[cdretained] at (9,-11.1) {};
 \node[cdretained] at (12.3,-11.1) {};
-\node at (7.55,-9.55) {$\delta_{\ell_1}$};
-\draw[black!45,line width=.55pt] (7.55,-9.79)--(7.66,-10.26);
-\node at (10.65,-10.58) {$\delta_b$};
-\draw[black!45,line width=.55pt] (10.65,-10.82)--(10.65,-11.06);
-\node at (13.75,-9.55) {$\delta_{\ell_2}$};
-\draw[black!45,line width=.55pt] (13.75,-9.79)--(13.64,-10.26);
-\node[below=5pt] at (9,-11.1) {$c_x$};
-\node[below=5pt] at (12.3,-11.1) {$c_y$};
+\node[below=5pt] at (9,-11.1) {$x$};
+\node[below=5pt] at (12.3,-11.1) {$y$};
 \end{tikzpicture}%
 \endgroup%
 }

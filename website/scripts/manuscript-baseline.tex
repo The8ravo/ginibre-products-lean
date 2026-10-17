@@ -132,7 +132,7 @@ where \(\delta_{ij}=1\) if \(i=j\) and \(0\) otherwise. Give the row and column 
 \begin{figure}[htbp]
 \centering
 \paperfigure{wick-gluing}
-\caption{Wick pairing for color \(a\). (a) Matrix arrows run from row color \(a-1\) to column color \(a\), following the face direction on \(+\)-edges and opposing it on \(-\)-edges. (b) Since \((X_a^{\top})_{kl}=(X_a)_{lk}\), the pairing identifies \(i=l\) and \(j=k\), making both entries \((X_a)_{ij}\). The aligned arrows become one arrow. The real Wick rule also permits two \(+\)-edges or two \(-\)-edges to be paired.}
+\caption{Wick pairing for color \(a\). (a) Matrix arrows point from row color \(a-1\) to column color \(a\), following the face direction on \(+\)-edges and opposing it on \(-\)-edges. (b) Pairing \((X_a)_{ij}\) with \((X_a^\top)_{kl}=(X_a)_{lk}\) identifies \(i=l\), \(j=k\); the face arrows are opposite. (c) Pairing \((X_a)_{ij}\) with \((X_a)_{kl}\) identifies \(i=k\), \(j=l\); the face arrows agree. Matrix arrows align in both gluings. Two \(-\)-edges may also be paired.}
 \label{fig:wick-gluing}
 \end{figure}
 
@@ -505,7 +505,7 @@ In both cases, record the colors and edge identifications, without attached tree
 \begin{figure}[htbp]
 \centering
 \paperfigure{chain-decoration}
-\caption{Blocks and edge data. (a) For \(K=2\), the two \(01210\) block interiors, the \(010\) interior and the two joining lower turns contribute \(3+3+2+2=10\) exposed corners per side. The three upper turns give \((uv)^3\), so the weight is \((uv)^3(fg)^{10}\), where \(f=F_2(u)\), \(g=F_2(v)\). The two exterior lower-turn corners are excluded and counted in the end chains. The enlarged upper corner changes \(010\) to \(01210\) along both sides of a hanging edge \(1-2\), giving \(zF_2(z)^2\); the other side is restored independently. (b) The decoration \(\delta_e\) records end chains \(\delta_x,\delta_y\) and edge identifications; \((\mathsf M_K)_{i_xi_y}\) sums the middle blocks. Terminal lower turns belong to the end chains; retained-vertex corners are excluded. (c) A loop has two half-edges, sharing the bridge's vertex color.}
+\caption{Blocks and edge data. (a) For \(K=2\), the two \(01210\) block interiors, the \(010\) interior and the two joining lower turns contribute \(3+3+2+2=10\) exposed corners per side. The three upper turns give \((uv)^3\), so the weight is \((uv)^3(fg)^{10}\), where \(f=F_2(u)\), \(g=F_2(v)\). The two exterior lower-turn corners are excluded and counted in the end chains. The enlarged upper corner changes \(010\) to \(01210\) along both sides of a hanging edge \(1-2\), giving \(zF_2(z)^2\); the other side is restored independently. (b) The decoration \(\delta_e\) records end chains \(\delta_x,\delta_y\) and edge identifications; \((\mathsf M_K)_{i_xi_y}\) sums the middle blocks. Terminal lower turns belong to the end chains; retained-vertex corners are excluded. (c) Each decoration label points to both end portions of its edge, including the two distinct incidences of a loop. The endpoints are vertices \(x,y\).}
 \label{fig:chain-decoration}
 \end{figure}
 
