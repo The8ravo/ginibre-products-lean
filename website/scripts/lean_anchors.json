@@ -220,7 +220,7 @@
     ],
     "statementNotes": {
       "uniform-fuss-estimates": "The normalized Fuss power/tail estimates, exact B-coefficient formula and uniform B relative error are separate results. The relative error theorem supplies the paper uniform O(1/m) claim.",
-      "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire proposition for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices K-i_x,K-i_y. Only the end factors and finite singular multiplier have finite critical masses; no finite critical value or uniform singular-only asymptotic is asserted for the full block-chain G_delta. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers."
+      "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire lemma for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices a=K-i_x,b=K-i_y, corresponding to Lean Fin K values a-1,b-1. Only the end factors and finite singular multiplier have finite critical masses; this does not assert a finite critical value for full block-chain G_delta or a uniform relative approximation of full G_delta by its singular part. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers."
     }
   },
   {
@@ -232,12 +232,8 @@
     ],
     "role": "component",
     "note": "Uniform product bound for the regular chain coefficients.",
-    "statementLabels": [
-      "chain-coefficient-bounds"
-    ],
-    "statementNotes": {
-      "chain-coefficient-bounds": "The regular-entry estimate retains the exact regular critical mass rho_K^2*min(a,b)*tau_K^(a+b-1) in one-based paper indices; a coarser uniform bound is also linked. Literal finite corner prefixes are included in regularSeries, while the singular coefficient and its uniform weighted error have separate theorems with explicit cutoff hypotheses."
-    }
+    "statementLabels": [],
+    "statementNotes": {}
   },
   {
     "file": "GinibreProducts/Limits/LiteralSingularEdge.lean",
@@ -248,9 +244,7 @@
     ],
     "role": "component",
     "note": "Singular sum-length bound including the actual finite multiplier.",
-    "statementLabels": [
-      "chain-coefficient-bounds"
-    ]
+    "statementLabels": []
   },
   {
     "file": "GinibreProducts/Decorations/CubicMass.lean",
@@ -722,7 +716,7 @@
     ],
     "statementNotes": {
       "positive-kernel-split": "The exact split, nonnegativity of each piece, critical substitutions, actual weighted series masses, and row/column/total mass bounds are separate components. Lean uses zero-based Fin K indices; the paper indices are a.val+1 and b.val+1.",
-      "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire proposition for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices K-i_x,K-i_y. Only the end factors and finite singular multiplier have finite critical masses; no finite critical value or uniform singular-only asymptotic is asserted for the full block-chain G_delta. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers."
+      "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire lemma for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices a=K-i_x,b=K-i_y, corresponding to Lean Fin K values a-1,b-1. Only the end factors and finite singular multiplier have finite critical masses; this does not assert a finite critical value for full block-chain G_delta or a uniform relative approximation of full G_delta by its singular part. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers."
     }
   },
   {
@@ -853,9 +847,7 @@
     ],
     "role": "component",
     "note": "Uniform relative-error control for an actual decorated singular edge.",
-    "statementLabels": [
-      "chain-coefficient-bounds"
-    ]
+    "statementLabels": []
   },
   {
     "file": "GinibreProducts/Decorations/GraphFaceCoefficientEnvelope.lean",
@@ -1066,7 +1058,8 @@
       "decorated-edge-coefficient-estimates"
     ],
     "statementNotes": {
-      "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire proposition for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices K-i_x,K-i_y. Only the end factors and finite singular multiplier have finite critical masses; no finite critical value or uniform singular-only asymptotic is asserted for the full block-chain G_delta. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers."
+      "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire lemma for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices a=K-i_x,b=K-i_y, corresponding to Lean Fin K values a-1,b-1. Only the end factors and finite singular multiplier have finite critical masses; this does not assert a finite critical value for full block-chain G_delta or a uniform relative approximation of full G_delta by its singular part. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers.",
+      "chain-coefficient-bounds": "COMPOSED correspondence for the bare chain matrix: no single exported declaration states this entire proposition. The positive split and exact-mass regular bound are proved separately; the singular bound and uniform asymptotic compose the finite multiplier coefficient/mass estimates with the generic singular convolution bound and error theorem. The manuscript uses lower colors 0<=i,j<K; set a=K-i,b=K-j for the one-based distance indices in the formulas, corresponding to Lean Fin K values a-1,b-1. In particular rho_K^2*tau_K^(2K)=1/(K+1)^2 converts the mass factors to the displayed original-color factors. Source coefficient degrees x,y are the manuscript m_u,m_v. The literal-edge theorems with mandatory end and retained-corner prefixes are not literal wrappers for this bare matrix statement."
     }
   },
   {
@@ -1077,9 +1070,7 @@
     ],
     "role": "component",
     "note": "The actual finite left and right corner factors are included in regularSeries; the bound retains their critical mass.",
-    "statementLabels": [
-      "chain-coefficient-bounds"
-    ]
+    "statementLabels": []
   },
   {
     "file": "GinibreProducts/Decorations/LeadingGraphMass.lean",
@@ -1193,13 +1184,18 @@
     "file": "GinibreProducts/Series/ChainCriticalMass.lean",
     "name": "bivariateWeightedMass_bivariateFussMultiplier",
     "labels": [
-      "positive-kernel-split"
+      "positive-kernel-split",
+      "chain-coefficient-bounds"
     ],
     "role": "component",
-    "note": "The actual weighted critical series mass equals the multiplier mass c_ab.",
+    "note": "The actual weighted critical coefficient mass equals rho_K^2*a*b*tau_K^(a+b), with one-based a,b equal to the Lean Fin values plus one. The manuscript uses this mass explicitly, without introducing a scalar alias.",
     "statementLabels": [
-      "positive-kernel-split"
-    ]
+      "positive-kernel-split",
+      "chain-coefficient-bounds"
+    ],
+    "statementNotes": {
+      "chain-coefficient-bounds": "COMPOSED correspondence for the bare chain matrix: no single exported declaration states this entire proposition. The positive split and exact-mass regular bound are proved separately; the singular bound and uniform asymptotic compose the finite multiplier coefficient/mass estimates with the generic singular convolution bound and error theorem. The manuscript uses lower colors 0<=i,j<K; set a=K-i,b=K-j for the one-based distance indices in the formulas, corresponding to Lean Fin K values a-1,b-1. In particular rho_K^2*tau_K^(2K)=1/(K+1)^2 converts the mass factors to the displayed original-color factors. Source coefficient degrees x,y are the manuscript m_u,m_v. The literal-edge theorems with mandatory end and retained-corner prefixes are not literal wrappers for this bare matrix statement."
+    }
   },
   {
     "file": "GinibreProducts/Model/Definitions.lean",
@@ -3764,67 +3760,90 @@
     "file": "GinibreProducts/Decorations/BivariateCoefficientConvolution.lean",
     "name": "bivariateWeightedTerm_mul_fussPsi_bound",
     "labels": [
-      "decorated-edge-coefficient-estimates"
+      "decorated-edge-coefficient-estimates",
+      "chain-coefficient-bounds"
     ],
     "statementLabels": [
-      "decorated-edge-coefficient-estimates"
+      "decorated-edge-coefficient-estimates",
+      "chain-coefficient-bounds"
     ],
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
     "navigationOnly": true,
     "statementNotes": {
-      "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire proposition for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices K-i_x,K-i_y. Only the end factors and finite singular multiplier have finite critical masses; no finite critical value or uniform singular-only asymptotic is asserted for the full block-chain G_delta. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers."
+      "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire lemma for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices a=K-i_x,b=K-i_y, corresponding to Lean Fin K values a-1,b-1. Only the end factors and finite singular multiplier have finite critical masses; this does not assert a finite critical value for full block-chain G_delta or a uniform relative approximation of full G_delta by its singular part. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers.",
+      "chain-coefficient-bounds": "COMPOSED correspondence for the bare chain matrix: no single exported declaration states this entire proposition. The positive split and exact-mass regular bound are proved separately; the singular bound and uniform asymptotic compose the finite multiplier coefficient/mass estimates with the generic singular convolution bound and error theorem. The manuscript uses lower colors 0<=i,j<K; set a=K-i,b=K-j for the one-based distance indices in the formulas, corresponding to Lean Fin K values a-1,b-1. In particular rho_K^2*tau_K^(2K)=1/(K+1)^2 converts the mass factors to the displayed original-color factors. Source coefficient degrees x,y are the manuscript m_u,m_v. The literal-edge theorems with mandatory end and retained-corner prefixes are not literal wrappers for this bare matrix statement."
     }
   },
   {
     "file": "GinibreProducts/Estimates/ChainCoefficientBounds.lean",
     "name": "bivariateFussMultiplier_coefficient_bound_all",
-    "labels": [],
-    "statementLabels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Limits/SingularEdgeConvolution.lean",
-    "name": "psiCoefficientConvolution_error",
     "labels": [
-      "decorated-edge-coefficient-estimates"
+      "chain-coefficient-bounds"
     ],
     "statementLabels": [
-      "decorated-edge-coefficient-estimates"
+      "chain-coefficient-bounds"
     ],
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
     "navigationOnly": true,
     "statementNotes": {
-      "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire proposition for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices K-i_x,K-i_y. Only the end factors and finite singular multiplier have finite critical masses; no finite critical value or uniform singular-only asymptotic is asserted for the full block-chain G_delta. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers."
+      "chain-coefficient-bounds": "COMPOSED correspondence for the bare chain matrix: no single exported declaration states this entire proposition. The positive split and exact-mass regular bound are proved separately; the singular bound and uniform asymptotic compose the finite multiplier coefficient/mass estimates with the generic singular convolution bound and error theorem. The manuscript uses lower colors 0<=i,j<K; set a=K-i,b=K-j for the one-based distance indices in the formulas, corresponding to Lean Fin K values a-1,b-1. In particular rho_K^2*tau_K^(2K)=1/(K+1)^2 converts the mass factors to the displayed original-color factors. Source coefficient degrees x,y are the manuscript m_u,m_v. The literal-edge theorems with mandatory end and retained-corner prefixes are not literal wrappers for this bare matrix statement."
+    }
+  },
+  {
+    "file": "GinibreProducts/Limits/SingularEdgeConvolution.lean",
+    "name": "psiCoefficientConvolution_error",
+    "labels": [
+      "decorated-edge-coefficient-estimates",
+      "chain-coefficient-bounds"
+    ],
+    "statementLabels": [
+      "decorated-edge-coefficient-estimates",
+      "chain-coefficient-bounds"
+    ],
+    "role": "component",
+    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "navigationOnly": true,
+    "statementNotes": {
+      "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire lemma for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices a=K-i_x,b=K-i_y, corresponding to Lean Fin K values a-1,b-1. Only the end factors and finite singular multiplier have finite critical masses; this does not assert a finite critical value for full block-chain G_delta or a uniform relative approximation of full G_delta by its singular part. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers.",
+      "chain-coefficient-bounds": "COMPOSED correspondence for the bare chain matrix: no single exported declaration states this entire proposition. The positive split and exact-mass regular bound are proved separately; the singular bound and uniform asymptotic compose the finite multiplier coefficient/mass estimates with the generic singular convolution bound and error theorem. The manuscript uses lower colors 0<=i,j<K; set a=K-i,b=K-j for the one-based distance indices in the formulas, corresponding to Lean Fin K values a-1,b-1. In particular rho_K^2*tau_K^(2K)=1/(K+1)^2 converts the mass factors to the displayed original-color factors. Source coefficient degrees x,y are the manuscript m_u,m_v. The literal-edge theorems with mandatory end and retained-corner prefixes are not literal wrappers for this bare matrix statement."
     }
   },
   {
     "file": "GinibreProducts/Decorations/BivariateCoefficientConvolution.lean",
     "name": "bivariateWeightedTerm_mul_range",
     "labels": [
-      "decorated-edge-coefficient-estimates"
+      "decorated-edge-coefficient-estimates",
+      "chain-coefficient-bounds"
     ],
     "statementLabels": [
-      "decorated-edge-coefficient-estimates"
+      "decorated-edge-coefficient-estimates",
+      "chain-coefficient-bounds"
     ],
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
     "navigationOnly": true,
     "statementNotes": {
-      "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire proposition for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices K-i_x,K-i_y. Only the end factors and finite singular multiplier have finite critical masses; no finite critical value or uniform singular-only asymptotic is asserted for the full block-chain G_delta. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers."
+      "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire lemma for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices a=K-i_x,b=K-i_y, corresponding to Lean Fin K values a-1,b-1. Only the end factors and finite singular multiplier have finite critical masses; this does not assert a finite critical value for full block-chain G_delta or a uniform relative approximation of full G_delta by its singular part. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers.",
+      "chain-coefficient-bounds": "COMPOSED correspondence for the bare chain matrix: no single exported declaration states this entire proposition. The positive split and exact-mass regular bound are proved separately; the singular bound and uniform asymptotic compose the finite multiplier coefficient/mass estimates with the generic singular convolution bound and error theorem. The manuscript uses lower colors 0<=i,j<K; set a=K-i,b=K-j for the one-based distance indices in the formulas, corresponding to Lean Fin K values a-1,b-1. In particular rho_K^2*tau_K^(2K)=1/(K+1)^2 converts the mass factors to the displayed original-color factors. Source coefficient degrees x,y are the manuscript m_u,m_v. The literal-edge theorems with mandatory end and retained-corner prefixes are not literal wrappers for this bare matrix statement."
     }
   },
   {
     "file": "GinibreProducts/Limits/SingularProductAsymptotic.lean",
     "name": "raw_singularWeight_error",
-    "labels": [],
-    "statementLabels": [],
+    "labels": [
+      "chain-coefficient-bounds"
+    ],
+    "statementLabels": [
+      "chain-coefficient-bounds"
+    ],
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
+    "navigationOnly": true,
+    "statementNotes": {
+      "chain-coefficient-bounds": "COMPOSED correspondence for the bare chain matrix: no single exported declaration states this entire proposition. The positive split and exact-mass regular bound are proved separately; the singular bound and uniform asymptotic compose the finite multiplier coefficient/mass estimates with the generic singular convolution bound and error theorem. The manuscript uses lower colors 0<=i,j<K; set a=K-i,b=K-j for the one-based distance indices in the formulas, corresponding to Lean Fin K values a-1,b-1. In particular rho_K^2*tau_K^(2K)=1/(K+1)^2 converts the mass factors to the displayed original-color factors. Source coefficient degrees x,y are the manuscript m_u,m_v. The literal-edge theorems with mandatory end and retained-corner prefixes are not literal wrappers for this bare matrix statement."
+    }
   },
   {
     "file": "GinibreProducts/Limits/LiteralFullSeries.lean",
@@ -4121,12 +4140,12 @@
       "colored-ribbon-graph-definition"
     ],
     "role": "definition",
-    "note": "FlagMap is the three-involution combinatorial carrier retaining edge, vertex, face, and strip incidence. traceFiniteOrientedRibbon equips an actual Wick trace map with its face orientation data, and traceVertexLevel gives its compatible vertex colors in Fin (K + 1). These are definition-level counterparts of the ribbon and color data; the prose description by local vertex discs and strip attachment maps is geometric explanation, not one identically worded Lean definition. No global surface orientation is asserted.",
+    "note": "The manuscript follows the cellular surface-embedding definition in LZ25, Definition 2.1; its vertex-disc and edge-strip neighborhood describes the retained embedding data. FlagMap is the three-involution combinatorial carrier for edge, vertex, face and strip incidence. traceFiniteOrientedRibbon equips an actual Wick trace map with its face boundary directions, and traceVertexLevel gives its colors in Fin (K + 1). These are definition-level combinatorial counterparts, not a Lean definition or theorem classifying arbitrary surface embeddings or proving their equivalence to cellular maps. The carrying surface is not assumed connected or orientable. Component boundary circuits are retained separately, and no global surface orientation is asserted.",
     "statementLabels": [
       "colored-ribbon-graph-definition"
     ],
     "statementNotes": {
-      "colored-ribbon-graph-definition": "FlagMap is the three-involution combinatorial carrier retaining edge, vertex, face, and strip incidence. traceFiniteOrientedRibbon equips an actual Wick trace map with its face orientation data, and traceVertexLevel gives its compatible vertex colors in Fin (K + 1). These are definition-level counterparts of the ribbon and color data; the prose description by local vertex discs and strip attachment maps is geometric explanation, not one identically worded Lean definition. No global surface orientation is asserted."
+      "colored-ribbon-graph-definition": "The manuscript follows the cellular surface-embedding definition in LZ25, Definition 2.1; its vertex-disc and edge-strip neighborhood describes the retained embedding data. FlagMap is the three-involution combinatorial carrier for edge, vertex, face and strip incidence. traceFiniteOrientedRibbon equips an actual Wick trace map with its face boundary directions, and traceVertexLevel gives its colors in Fin (K + 1). These are definition-level combinatorial counterparts, not a Lean definition or theorem classifying arbitrary surface embeddings or proving their equivalence to cellular maps. The carrying surface is not assumed connected or orientable. Component boundary circuits are retained separately, and no global surface orientation is asserted."
     }
   },
   {
@@ -4136,12 +4155,12 @@
       "colored-ribbon-graph-definition"
     ],
     "role": "definition",
-    "note": "FlagMap is the three-involution combinatorial carrier retaining edge, vertex, face, and strip incidence. traceFiniteOrientedRibbon equips an actual Wick trace map with its face orientation data, and traceVertexLevel gives its compatible vertex colors in Fin (K + 1). These are definition-level counterparts of the ribbon and color data; the prose description by local vertex discs and strip attachment maps is geometric explanation, not one identically worded Lean definition. No global surface orientation is asserted.",
+    "note": "The manuscript follows the cellular surface-embedding definition in LZ25, Definition 2.1; its vertex-disc and edge-strip neighborhood describes the retained embedding data. FlagMap is the three-involution combinatorial carrier for edge, vertex, face and strip incidence. traceFiniteOrientedRibbon equips an actual Wick trace map with its face boundary directions, and traceVertexLevel gives its colors in Fin (K + 1). These are definition-level combinatorial counterparts, not a Lean definition or theorem classifying arbitrary surface embeddings or proving their equivalence to cellular maps. The carrying surface is not assumed connected or orientable. Component boundary circuits are retained separately, and no global surface orientation is asserted.",
     "statementLabels": [
       "colored-ribbon-graph-definition"
     ],
     "statementNotes": {
-      "colored-ribbon-graph-definition": "FlagMap is the three-involution combinatorial carrier retaining edge, vertex, face, and strip incidence. traceFiniteOrientedRibbon equips an actual Wick trace map with its face orientation data, and traceVertexLevel gives its compatible vertex colors in Fin (K + 1). These are definition-level counterparts of the ribbon and color data; the prose description by local vertex discs and strip attachment maps is geometric explanation, not one identically worded Lean definition. No global surface orientation is asserted."
+      "colored-ribbon-graph-definition": "The manuscript follows the cellular surface-embedding definition in LZ25, Definition 2.1; its vertex-disc and edge-strip neighborhood describes the retained embedding data. FlagMap is the three-involution combinatorial carrier for edge, vertex, face and strip incidence. traceFiniteOrientedRibbon equips an actual Wick trace map with its face boundary directions, and traceVertexLevel gives its colors in Fin (K + 1). These are definition-level combinatorial counterparts, not a Lean definition or theorem classifying arbitrary surface embeddings or proving their equivalence to cellular maps. The carrying surface is not assumed connected or orientable. Component boundary circuits are retained separately, and no global surface orientation is asserted."
     }
   },
   {
@@ -4151,12 +4170,12 @@
       "colored-ribbon-graph-definition"
     ],
     "role": "definition",
-    "note": "FlagMap is the three-involution combinatorial carrier retaining edge, vertex, face, and strip incidence. traceFiniteOrientedRibbon equips an actual Wick trace map with its face orientation data, and traceVertexLevel gives its compatible vertex colors in Fin (K + 1). These are definition-level counterparts of the ribbon and color data; the prose description by local vertex discs and strip attachment maps is geometric explanation, not one identically worded Lean definition. No global surface orientation is asserted.",
+    "note": "The manuscript follows the cellular surface-embedding definition in LZ25, Definition 2.1; its vertex-disc and edge-strip neighborhood describes the retained embedding data. FlagMap is the three-involution combinatorial carrier for edge, vertex, face and strip incidence. traceFiniteOrientedRibbon equips an actual Wick trace map with its face boundary directions, and traceVertexLevel gives its colors in Fin (K + 1). These are definition-level combinatorial counterparts, not a Lean definition or theorem classifying arbitrary surface embeddings or proving their equivalence to cellular maps. The carrying surface is not assumed connected or orientable. Component boundary circuits are retained separately, and no global surface orientation is asserted.",
     "statementLabels": [
       "colored-ribbon-graph-definition"
     ],
     "statementNotes": {
-      "colored-ribbon-graph-definition": "FlagMap is the three-involution combinatorial carrier retaining edge, vertex, face, and strip incidence. traceFiniteOrientedRibbon equips an actual Wick trace map with its face orientation data, and traceVertexLevel gives its compatible vertex colors in Fin (K + 1). These are definition-level counterparts of the ribbon and color data; the prose description by local vertex discs and strip attachment maps is geometric explanation, not one identically worded Lean definition. No global surface orientation is asserted."
+      "colored-ribbon-graph-definition": "The manuscript follows the cellular surface-embedding definition in LZ25, Definition 2.1; its vertex-disc and edge-strip neighborhood describes the retained embedding data. FlagMap is the three-involution combinatorial carrier for edge, vertex, face and strip incidence. traceFiniteOrientedRibbon equips an actual Wick trace map with its face boundary directions, and traceVertexLevel gives its colors in Fin (K + 1). These are definition-level combinatorial counterparts, not a Lean definition or theorem classifying arbitrary surface embeddings or proving their equivalence to cellular maps. The carrying surface is not assumed connected or orientable. Component boundary circuits are retained separately, and no global surface orientation is asserted."
     }
   },
   {
@@ -4741,7 +4760,7 @@
     ],
     "statementNotes": {
       "decorated-edge-series-lemma": "The generic actual-open-chain theorem counts the middle after arbitrary finite before/after corner lists, so it can be specialized to the manuscript's end-only prefixes. Specialized literal edge theorems often include retained corner factors; those must be removed or regrouped when linking to G_delta, which excludes them.",
-      "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire proposition for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices K-i_x,K-i_y. Only the end factors and finite singular multiplier have finite critical masses; no finite critical value or uniform singular-only asymptotic is asserted for the full block-chain G_delta. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers."
+      "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire lemma for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices a=K-i_x,b=K-i_y, corresponding to Lean Fin K values a-1,b-1. Only the end factors and finite singular multiplier have finite critical masses; this does not assert a finite critical value for full block-chain G_delta or a uniform relative approximation of full G_delta by its singular part. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers."
     }
   },
   {

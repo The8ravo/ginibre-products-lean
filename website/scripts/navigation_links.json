@@ -908,11 +908,13 @@
         "GinibreProducts.matrixFormalBlockChain_eq_mul_inverse"
       ],
       "scopeLabels": [
+        "uniform-analysis-section",
+        "chain-coefficient-bounds",
         "chain-kernel-analysis",
         "chain-matrix-inverse",
         "edge-split-subsection"
       ],
-      "note": "The actual series is constructed by coefficientwise finite geometric sums and is then proved equal to B*(1-D*B)^(-1). Its Lean Fin K matrix is in reversed distance-from-top indices: paper lower color i corresponds to Fin value K-i-1. It is not a matrix of finite critical masses.",
+      "note": "The actual series is constructed by coefficientwise finite geometric sums and is then proved equal to B*(1-D*B)^(-1). Manuscript entries have original lower colors 0<=i,j<K. Set one-based a=K-i,b=K-j; the Lean Fin K values are a-1,b-1. The reversed entries used only in the matrix proof are widehat M_ab=M_(K-a,K-b). This is a formal series matrix, not a matrix of finite critical masses.",
       "role": "definition",
       "match": [
         "\\mathsf M_K"
@@ -1030,10 +1032,11 @@
         "singular-entry-asymptotic",
         "chain-coefficient-bounds"
       ],
-      "note": "bivariateCoeff x y A means coeff y (coeff x A) in PowerSeries (PowerSeries R): x is the outer u degree and y is the inner v degree. Restrict this link to the bivariate extraction operator; the multivariate [mathbf z^m] notation has a different interface.",
+      "note": "bivariateCoeff x y A means coeff y (coeff x A) in PowerSeries (PowerSeries R): x is the outer u degree and y is the inner v degree. Restrict this link to the bivariate extraction operator; the multivariate [mathbf z^m] notation has a different interface. The manuscript's m_u,m_v spellings use exactly those same outer and inner degrees.",
       "role": "definition",
       "match": [
-        "[u^xv^y]"
+        "[u^xv^y]",
+        "[u^{m_u}v^{m_v}]"
       ]
     },
     {
@@ -1049,12 +1052,15 @@
         "positive-kernel-decomposition",
         "regular-entry-mass",
         "regular-entry-bound",
-        "edge-split-subsection"
+        "edge-split-subsection",
+        "chain-coefficient-bounds",
+        "uniform-analysis-section"
       ],
-      "note": "The bare definition is uv*f^r*Theta_(m-1). Paper a,b equal Lean Fin values plus one. This must not be confused with LiteralBlockEdgeData.regularSeries, which also includes mandatory actual end and retained-corner prefixes.",
+      "note": "The bare definition is uv*f^r*Theta_(m-1). Paper a,b equal Lean Fin values plus one. This must not be confused with LiteralBlockEdgeData.regularSeries, which also includes mandatory actual end and retained-corner prefixes. In Proposition 4.1, the original-color matrix part M^{reg}_{ij} is this bare term with one-based a=K-i,b=K-j and Lean Fin values a-1,b-1. The widehat notation later denotes the same entries in the reversed one-based coordinates.",
       "role": "definition",
       "match": [
-        "\\widehat M^{\\mathrm{reg}}_{ab}"
+        "\\widehat M^{\\mathrm{reg}}_{ab}",
+        "\\mathsf M_K^{\\mathrm{reg}}"
       ]
     },
     {
@@ -1070,12 +1076,15 @@
         "positive-kernel-decomposition",
         "singular-entry-bound",
         "singular-entry-asymptotic",
-        "edge-split-subsection"
+        "edge-split-subsection",
+        "chain-coefficient-bounds",
+        "uniform-analysis-section"
       ],
-      "note": "In the original public API this bare term is the expression bivariateFussMultiplier K a b * bivariateFussPsi K, identified in the exact split and nonnegativity statements. There is no separate bare singular-series definition under this paper name. Do not replace it with the prefixed LiteralBlockEdgeData.singularSeries.",
+      "note": "In the original public API this bare term is the expression bivariateFussMultiplier K a b * bivariateFussPsi K, identified in the exact split and nonnegativity statements. There is no separate bare singular-series definition under this paper name. Do not replace it with the prefixed LiteralBlockEdgeData.singularSeries. In Proposition 4.1, the original-color matrix part M^{sing}_{ij} is this bare term with one-based a=K-i,b=K-j and Lean Fin values a-1,b-1. The widehat notation later denotes the same entries in the reversed one-based coordinates.",
       "role": "component",
       "match": [
-        "\\widehat M^{\\mathrm{sing}}_{ab}"
+        "\\widehat M^{\\mathrm{sing}}_{ab}",
+        "\\mathsf M_K^{\\mathrm{sing}}"
       ]
     },
     {
@@ -2202,7 +2211,7 @@
       ],
       "role": "component",
       "note": "Minimum degree three and handshaking give the size bounds and degree-excess identity. The lower edge bound uses nonempty vertices. The trivalence criterion is a separate linked theorem.",
-      "targetId": "paper-display-099",
+      "targetId": "paper-display-100",
       "targetTexSha256": "13c61d0a0c95810e2719f489a3ef34091e99ce4440bafc73993b9a99ba1fac82"
     },
     {
@@ -2285,7 +2294,7 @@
         "GinibreProducts.Decorations.literalLowerTurn_eq_chainTurningMatrix"
       ],
       "role": "identity",
-      "note": "At reversed chain index a=K−i−1 the diagonal exponent K−a becomes i+1, yielding exactly the paper's D_i=(F_K(u)F_K(v))^(i+1)."
+      "note": "At the Lean Fin index with value K-i-1, the diagonal exponent K-(K-i-1) is i+1. This gives exactly the manuscript diagonal entry (F_K(u)F_K(v))^(i+1) of the turning matrix. No separate D_i alias is introduced."
     },
     {
       "label": "navigation-block-sequence-weight",
@@ -2294,7 +2303,7 @@
       ],
       "role": "component",
       "note": "The theorem sums independent intermediate colors and gives B(DB)^n at reversed endpoints, with n=L-1. Each displayed factor (F_K(u)F_K(v))^(i_j+1) is the corresponding diagonal entry of D_K. It supplies the summed matrix-product step, as a component of the displayed fixed-color product.",
-      "targetId": "paper-display-186",
+      "targetId": "paper-display-187",
       "targetTexSha256": "0f45661dfab0a270bef11a48af325a0e079848237cfdb81e31238d84b06d226b"
     },
     {
@@ -2491,7 +2500,7 @@
         "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier"
       ],
       "role": "component",
-      "note": "The original public API proves the bare estimate by applying the generic convolution bound to bivariateFussMultiplier with amplitude chainCoefficientEnvelopeConstant*rho_K^2*a*b*tau_K^(a+b), in paper one-based indices. There is no exported wrapper with the exact bare manuscript statement. LiteralSingularEdge includes mandatory actual end/corner prefixes and is not an empty-prefix specialization; no isolated audit wrapper is linked."
+      "note": "The original public API proves the bare estimate by applying the generic convolution bound to bivariateFussMultiplier with amplitude chainCoefficientEnvelopeConstant*rho_K^2*a*b*tau_K^(a+b), in paper one-based indices. There is no exported wrapper with the exact bare manuscript statement. LiteralSingularEdge includes mandatory actual end/corner prefixes and is not an empty-prefix specialization; no isolated audit wrapper is linked. The revised displayed formula uses original lower colors i,j: set a=K-i,b=K-j (Lean Fin values a-1,b-1). The identity rho_K^2*tau_K^(2K)=1/(K+1)^2 gives the displayed powers and prefactors. Its degree names m_u,m_v correspond to source x,y."
     },
     {
       "label": "regular-entry-bound",
@@ -2500,7 +2509,7 @@
         "GinibreProducts.Decorations.LiteralBlockEdgeData.regularSeries_weightedCoefficient_bound"
       ],
       "role": "component",
-      "note": "The first theorem directly proves the bare all-index bound with exact regularMassMatrix = rho_K^2*min(a,b)*tau_K^(a+b-1) in paper one-based indices. The second supplies an extension with actual finite ends and one retained corner on each side. It is a component, not an exact end-only G_delta theorem."
+      "note": "The first theorem directly proves the bare all-index bound with exact regularMassMatrix = rho_K^2*min(a,b)*tau_K^(a+b-1) in paper one-based indices. The second supplies an extension with actual finite ends and one retained corner on each side. It is a component, not an exact end-only G_delta theorem. The revised displayed formula uses original lower colors i,j: set a=K-i,b=K-j (Lean Fin values a-1,b-1). The identity rho_K^2*tau_K^(2K)=1/(K+1)^2 gives the displayed powers and prefactors. Its degree names m_u,m_v correspond to source x,y."
     },
     {
       "label": "singular-entry-asymptotic",
@@ -2512,7 +2521,7 @@
         "GinibreProducts.Limits.raw_singularWeight_error"
       ],
       "role": "component",
-      "note": "Specialize the generic q/W/C error theorem to weighted coefficients of the explicit finite multiplier uv*f*g*Theta_(a-1)*Theta_(b-1), with W=rho_K^2*a*b*tau_K^(a+b) and C=chainCoefficientEnvelopeConstant. Taking L=2(M+1)^2 and x,y>=L+M gives a common error tending to zero independently of K,a,b. raw_singularWeight_error converts the shifted weight to the positive raw power. These are composed components, not a packaged bare limit theorem."
+      "note": "Specialize the generic q/W/C error theorem to weighted coefficients of the explicit finite multiplier uv*f*g*Theta_(a-1)*Theta_(b-1), with W=rho_K^2*a*b*tau_K^(a+b) and C=chainCoefficientEnvelopeConstant. Taking L=2(M+1)^2 and x,y>=L+M gives a common error tending to zero independently of K,a,b. raw_singularWeight_error converts the shifted weight to the positive raw power. These are composed components, not a packaged bare limit theorem. The revised displayed formula uses original lower colors i,j: set a=K-i,b=K-j (Lean Fin values a-1,b-1). The identity rho_K^2*tau_K^(2K)=1/(K+1)^2 gives the displayed powers and prefactors. Its degree names m_u,m_v correspond to source x,y."
     },
     {
       "label": "split-marked-coefficients",
@@ -2785,7 +2794,7 @@
         "GinibreProducts.Limits.raw_singularWeight_error"
       ],
       "role": "component",
-      "note": "COMPOSED uniform asymptotic for the singular part only, with two end-only prefixes and reversed indices a=K-i_x,b=K-i_y. Finite-prefix coefficient/tail bounds and the generic normalized convolution error give a common relative modulus; the raw-weight conversion removes the +1 shift. Only the finite endpoint multiplier and end factors have critical masses. This does not assert a singular-only uniform relative asymptotic or finite critical value for full G_delta."
+      "note": "COMPOSED uniform asymptotic for the singular part only, with two end-only prefixes and reversed indices a=K-i_x,b=K-i_y. Finite-prefix coefficient/tail bounds and the generic normalized convolution error give a common relative modulus; the raw-weight conversion removes the +1 shift. Only the finite endpoint multiplier and end factors have critical masses. This does not assert a uniform relative approximation of full G_delta by its singular part or a finite critical value for full G_delta."
     },
     {
       "label": "decorated-edge-remainder-bound",

@@ -1,0 +1,12 @@
+{
+  "status": "integrated",
+  "baselinePlainSha256": "11fe5c7b2b15e141118deffca9fb2f9ee6ad5b88ddf6eb0c68b9e170b39aee1f",
+  "finalPlainSha256": "2fda48c9ad0a85409071e09146fb014f8037ec65c1c38d034a9554b41f80f47d",
+  "terminologySha256": "26b4a0a7ba42cc5a58d6d33dcc94eb78a3ac5735972b5d64d24cd446e2b0e8f0",
+  "section4Sha256": "c9b80707f7607b45204f0e0c86997167be548f76612ec6a89ddc2dd92ce57540",
+  "labelsPreserved": 137,
+  "statements": 36,
+  "figures": 9,
+  "mainTheoremUnchanged": true,
+  "scope": "LZ25 cellular-embedding terminology with existing corner/side conventions; G=LMR before chain-matrix Proposition 4.1; decorated-edge estimates as later consequence."
+}

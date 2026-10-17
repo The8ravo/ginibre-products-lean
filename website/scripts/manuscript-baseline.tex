@@ -912,7 +912,7 @@ where \(\delta_{ij}=1\) for \(i=j\) and \(0\) otherwise. Give the row and column
 
 \begin{definition}[Colored ribbon graphs]
 \label{colored-ribbon-graph-definition}
-A \emph{ribbon graph} is a finite graph thickened to vertex discs and edge strips, with the strip attachments kept as part of the data; see Figure~\ref{fig:polygon-gluing}. The strips may be twisted. Capping each boundary circuit with a disc gives the \emph{carrying surface}; the added discs are its faces. In a trace gluing, the faces carry the labels and boundary directions of the original polygons.
+A \emph{ribbon graph} is a finite graph embedded in a compact surface such that every component of its complement is an open disc, called a \emph{face}; see Definition~2.1 of \cite{liu2025edge}. Here the surface is closed and may be disconnected or nonorientable. We call it the \emph{carrying surface}. Thickening the embedded graph gives a \emph{ribbon neighborhood} made of vertex discs and edge strips, with their attachments fixed by the embedding; see Figure~\ref{fig:polygon-gluing}. In a trace gluing, the faces keep the labels and boundary directions of the original polygons.
 
 A \emph{colored ribbon graph} has vertex colors in \(\{0,\ldots,K\}\). Every color-\(a\) edge joins colors \(a-1\) and \(a\), and its matrix arrow points from \(a-1\) to \(a\). For a graph \(\Upsilon\), write \(V(\Upsilon)\) and \(E(\Upsilon)\) for its vertex and edge sets.
 \end{definition}
@@ -990,6 +990,8 @@ We will recover mixed moments at the end from the inverse relation
 \subsection{Removing trees and degree-two chains}
 \label{pruning-diagram-subsection}
 
+We use the tree removal and chain suppression of the Okounkov contraction in Definition~2.3 of \cite{liu2025edge}, with the face marks carried to sides by the rule below.
+
 \begin{definition}[Pruning and degree-two suppression]
 \label{pruning-suppression-definition}
 To \emph{prune} a connected ribbon graph, repeatedly delete a degree-one vertex and its incident edge, and discard any isolated vertex left at the end. All surviving disc and strip attachments are inherited. The remaining graph is its \emph{pruned core}.
@@ -1017,7 +1019,7 @@ Each original color-\(K\) corner is assigned to one side, including a corner at 
 
 \begin{definition}[Reduced and marked reduced graphs]
 \label{reduced-diagram-definition}
-A \emph{reduced graph} is a nonempty connected ribbon graph \(S\) of minimum degree at least three, with labeled oriented boundary circuits. Write
+A \emph{reduced ribbon graph}, or \emph{diagram}, is a nonempty connected ribbon graph \(S\) of minimum degree at least three, with labeled oriented boundary circuits. Write
 \[
  E=|E(S)|,\qquad V=|V(S)|,\qquad h=E-V,
 \]
@@ -1026,7 +1028,7 @@ and write \(\deg_S(v)\) for the degree of \(v\in V(S)\). Thus \(E(S),V(S)\) are 
 The reduced graph of a connected Wick gluing whose core is nonempty and is not a cycle is obtained by pruning and suppression, then forgetting the colors and internal chain data. Its vertex disc and edge strip attachments and its labeled oriented boundary circuits are retained. A \emph{marked reduced graph} is a pair \((S,\zeta)\), where \(\zeta=(\zeta_1,\ldots,\zeta_s)\) chooses one side on boundary circuit \(r\) for each \(r\). Equivalently, it marks a point in that side's interior, up to movement within the side. The marked reduction of a Wick gluing uses the sides assigned to its original marked points by the preceding rule.
 \end{definition}
 
-The reduced mark records a side. During reconstruction, each color-\(K\) corner assigned to that side gives a possible restoration of the original marked point. Figure~\ref{fig:marked-reduced} shows the retained data. The attachment maps of each new strip include the twists inherited from its chain.
+We use the term diagram as in Definition~2.2 of \cite{liu2025edge}; here face marks lie on sides, so all degree-two vertices are suppressed. During reconstruction, each color-\(K\) corner assigned to the marked side gives a possible restoration of the original marked point. Figure~\ref{fig:marked-reduced} shows the retained data. The attachment maps of each new strip include the twists inherited from its chain.
 
 \begin{figure}[htbp]
 \centering
@@ -1396,55 +1398,53 @@ The marked point and orientation of each face recover its original polygon label
 
 Finally, fixed \(K\) gives finitely many decorations. A block contributes at least one color-\(K\) corner to each side, so only finitely many block lengths enter a fixed coefficient by Lemma~\ref{chain-matrix-geometric-identity}. Tree coefficients are finite by \eqref{Fuss-Catalan-coefficients}, \(\Lambda_S(n)\) is finite, and the marked-point factor is at most \(\prod_r n_r\). Hence all coefficient sums in \eqref{exact-marked-coefficients} are finite.
 \end{proof}
-\section{Estimates for a decorated edge}
+\section{Estimates for the chain matrix}
 \label{uniform-analysis-section}
 
-The reconstruction formula \eqref{unmarked-reconstruction-product} is a product of edge series and retained-vertex corner factors. This section estimates the edge series \(G_{\delta_e}\) from Lemma~\ref{decorated-edge-series-lemma}. Its leading part has decay in the total length of the two sides. Its remainder has a summable product bound in the two lengths separately. Section~\ref{fixed-diagram-limit-subsection} uses these estimates to find the fixed-graph limit and to bound the sum over graphs.
+For an edge with a block sequence, Lemma~\ref{decorated-edge-series-lemma} gives
+\[
+ G_{\delta_e}(u,v)
+ =L_{\delta_x}(u,v)(\mathsf M_K(u,v))_{i_xi_y}R_{\delta_y}(u,v).
+\]
+The end chains are fixed by \(\delta_e\); the matrix \(\mathsf M_K\) sums the nonempty block sequences between their terminal lower colors \(i_x,i_y\). We first estimate this matrix. Multiplying by the end-chain factors then gives the estimates for \(G_{\delta_e}\) used in Section~\ref{fixed-diagram-limit-subsection}. Direct chains have no matrix factor and are estimated separately. The two retained-vertex corners are excluded throughout.
 
 Write
 \[
  \rho_K=\lambda_K^{-1}=\frac{K^K}{(K+1)^{K+1}},\qquad
  \tau_K=F_K(\rho_K)=\frac{K+1}{K}.
 \]
-The \emph{critical value} of a local factor means its value when its generating variables are set to \(\rho_K\), when this value is finite. The end-chain, direct-chain and retained-vertex corner factors have finite critical values; a full edge series with a block sequence need not have one.
+The \emph{critical value} of a local factor means its value when its generating variables are set to \(\rho_K\), when this value is finite. The end-chain, direct-chain and retained-vertex corner factors have finite critical values; a chain-matrix entry need not have one.
 
-\begin{proposition}[Coefficients of a decorated edge]
-\label{decorated-edge-coefficient-estimates}
-For every edge decoration \(\delta_e\), there is a decomposition
+\begin{proposition}[Coefficients of the chain matrix]
+\label{chain-coefficient-bounds}
+The chain matrix has a split
 \[
- G_{\delta_e}=G_{\delta_e}^{\mathrm{sing}}
-                  +G_{\delta_e}^{\mathrm{reg}}
+ \mathsf M_K=\mathsf M_K^{\mathrm{sing}}+\mathsf M_K^{\mathrm{reg}}
 \]
-into series with nonnegative coefficients. If \(\delta_e\) records two end chains, let \(i_x,i_y\) and \(L_{\delta_x},R_{\delta_y}\) be their terminal lower colors and end-chain factors from Section~\ref{end-chain-encoding-preimages}. Then, for integers \(m_u,m_v\geq0\),
-\begin{equation}
- \frac{\rho_K^{m_u+m_v}[u^{m_u}v^{m_v}]G_{\delta_e}^{\mathrm{sing}}(u,v)}
- {L_{\delta_x}(\rho_K,\rho_K)R_{\delta_y}(\rho_K,\rho_K)}
- \leq
- \frac{C(K-i_x)(K-i_y)\tau_K^{-i_x-i_y}}
- {(K+1)^3(m_u+m_v+1)^{3/2}}.
- \label{decorated-edge-leading-bound}
-\end{equation}
+into matrices of series with nonnegative coefficients. Uniformly for \(K\geq1\), \(0\leq i,j<K\), and integers \(m_u,m_v\geq0\),
+\begin{align}
+\rho_K^{m_u+m_v}[u^{m_u}v^{m_v}](\mathsf M_K^{\mathrm{sing}})_{ij}(u,v)
+&\leq\frac{C(K-i)(K-j)\tau_K^{-i-j}}
+{(K+1)^3(m_u+m_v+1)^{3/2}},
+\label{singular-entry-bound}\\
+\rho_K^{m_u+m_v}[u^{m_u}v^{m_v}](\mathsf M_K^{\mathrm{reg}})_{ij}(u,v)
+&\leq\frac{C\min\{K-i,K-j\}\tau_K^{-i-j-1}}
+{(K+1)^2(m_u+1)^{3/2}(m_v+1)^{3/2}}.
+\label{regular-entry-bound}
+\end{align}
 As \(\min\{m_u,m_v\}\to\infty\),
 \begin{equation}
- \frac{\rho_K^{m_u+m_v}[u^{m_u}v^{m_v}]G_{\delta_e}^{\mathrm{sing}}(u,v)}
- {L_{\delta_x}(\rho_K,\rho_K)R_{\delta_y}(\rho_K,\rho_K)}
- =\frac{(K-i_x)(K-i_y)\tau_K^{-i_x-i_y}}{(K+1)^2}
-   \frac{\sqrt K}{\sqrt{2\pi}(K+1)^{3/2}(m_u+m_v)^{3/2}}
-   (1+o(1)).
- \label{decorated-edge-leading-asymptotic}
+\begin{split}
+&\rho_K^{m_u+m_v}[u^{m_u}v^{m_v}](\mathsf M_K^{\mathrm{sing}})_{ij}(u,v)\\
+&\quad=\frac{(K-i)(K-j)\tau_K^{-i-j}}{(K+1)^2}
+\frac{\sqrt K}{\sqrt{2\pi}\,(K+1)^{3/2}(m_u+m_v)^{3/2}}(1+o(1)),
+\end{split}
+\label{singular-entry-asymptotic}
 \end{equation}
-For every decoration, the remainder has a finite critical value and satisfies
-\begin{equation}
- \rho_K^{m_u+m_v}[u^{m_u}v^{m_v}]G_{\delta_e}^{\mathrm{reg}}(u,v)
- \leq
- \frac{C G_{\delta_e}^{\mathrm{reg}}(\rho_K,\rho_K)}
- {(m_u+1)^{3/2}(m_v+1)^{3/2}}.
- \label{decorated-edge-remainder-bound}
-\end{equation}
-For a direct chain, set \(G_{\delta_e}^{\mathrm{sing}}=0\) and \(G_{\delta_e}^{\mathrm{reg}}=G_{\delta_e}\). The constant and the error above are uniform in \(K\geq1\) and all edge decorations. As in the definition of \(G_{\delta_e}\), the two retained-vertex corners are excluded.
+uniformly in \(i,j,K\). The split is specified in Section~\ref{chain-kernel-analysis}.
 \end{proposition}
 
-The factor involving \(i_x,i_y\) in \eqref{decorated-edge-leading-asymptotic} is kept for the exact color sum in Section~\ref{local-color-sum-subsection}. The proof below first computes the chain matrix, then estimates its coefficients, and finally includes the two end chains. The split used in the proposition is specified by \eqref{decorated-edge-positive-split}.
+The singular bound and leading asymptotic use the total length of the two sides; the remainder has a summable product bound in the two lengths separately. The color factors are kept for the exact sum in Section~\ref{local-color-sum-subsection}. We compute the matrix and its positive split in Section~\ref{chain-kernel-analysis}, prove the coefficient estimates in Section~\ref{chain-coefficient-proof}, and include the end chains in Lemma~\ref{decorated-edge-coefficient-estimates}.
 
 \subsection{The explicit chain matrix and its positive split}
 \label{chain-kernel-analysis}
@@ -1453,7 +1453,7 @@ For the matrix calculation, write \(f=F_K(u)\), \(g=F_K(v)\), and reverse the lo
 \[
  \widehat M_{ab}=(\mathsf M_K)_{K-a,K-b},\qquad 1\leq a,b\leq K.
 \]
-This change of indices is used only in the matrix calculation and its coefficient estimates.
+Write \(\widehat M^{\mathrm{sing}}_{ab}=(\mathsf M_K^{\mathrm{sing}})_{K-a,K-b}\) and \(\widehat M^{\mathrm{reg}}_{ab}=(\mathsf M_K^{\mathrm{reg}})_{K-a,K-b}\) for the two parts in Proposition~\ref{chain-coefficient-bounds}. This change of indices is used only in the matrix calculation and its proof.
 For an integer \(\ell\geq0\), define
 \[
 \Theta_\ell(f,g)=\sum_{j=0}^{\ell}f^{\ell-j}g^j
@@ -1556,34 +1556,9 @@ f^r-g^r=(f-g)\Theta_{r-1}(f,g),\qquad
 This proves the decomposition and coefficient positivity. At \(u=v=\rho_K\), use \(\Theta_j(\tau_K,\tau_K)=(j+1)\tau_K^j\) to obtain \eqref{singular-endpoint-mass} and \eqref{regular-entry-mass}. The bounds follow from \(\rho_K\tau_K^K=\frac{1}{K+1}\) and \(1\leq a,b\leq K\).
 \end{proof}
 
-\subsection{Coefficients of the chain matrix}
+\subsection{Proof of the coefficient estimates}
 \label{chain-coefficient-proof}
 
-\begin{lemma}[Coefficients of the chain kernel]
-\label{chain-coefficient-bounds}
-The chain entry has a split
-\[
- \widehat M_{ab}
- =\widehat M^{\mathrm{sing}}_{ab}
-  +\widehat M^{\mathrm{reg}}_{ab}
-\]
-into two series with nonnegative coefficients. Uniformly for \(K\geq1\), \(1\leq a,b\leq K\), and integers \(x,y\geq0\),
-\begin{align}
-\rho_K^{x+y}[u^xv^y]\widehat M^{\mathrm{sing}}_{ab}(u,v)
-&\leq\frac{C\rho_K^2ab\tau_K^{a+b}}{(K+1)(x+y+1)^{3/2}},
-\label{singular-entry-bound}\\
-\rho_K^{x+y}[u^xv^y]\widehat M^{\mathrm{reg}}_{ab}(u,v)
-&\leq\frac{C\rho_K^2\min\{a,b\}\tau_K^{a+b-1}}{(x+1)^{3/2}(y+1)^{3/2}}.
-\label{regular-entry-bound}
-\end{align}
-As \(\min\{x,y\}\to\infty\),
-\begin{equation}
-\rho_K^{x+y}[u^xv^y]\widehat M^{\mathrm{sing}}_{ab}(u,v)
-=\frac{\sqrt K\,\rho_K^2ab\tau_K^{a+b}}{\sqrt{2\pi}\,(K+1)^{3/2}(x+y)^{3/2}}(1+o(1)),
-\label{singular-entry-asymptotic}
-\end{equation}
-uniformly in \(a,b,K\). The two parts are those in Lemma~\ref{positive-kernel-split}.
-\end{lemma}
 
 Lemma~\ref{uniform-fuss-estimates} in Appendix~\ref{uniform-coefficients-appendix} gives the uniform estimates for powers of \(F_K\). These also control the end-chain and corner factors, since their tree-series exponents are bounded by a fixed multiple of \(K+1\). To apply that lemma to the singular kernel, write its scalar coefficients as follows.
 
@@ -1592,61 +1567,103 @@ Define the coefficients \(b_{K,m}\) by
  zF_K(z)^K=1-F_K(z)^{-1}
  =\sum_{m\geq1}b_{K,m}z^m,\qquad b_{K,0}=0.
 \]
-The divided difference in the singular part therefore satisfies
+For integers \(x,y\geq0\), the divided difference in the singular part satisfies
 \begin{equation}
 [u^xv^y]\left(v\frac{uF_K(u)^K-vF_K(v)^K}{u-v}\right)
 =\mathbf1_{\{x\geq0,\ y\geq1\}}b_{K,x+y}.
 \label{critical-coefficient}
 \end{equation}
 
-\begin{proof}[Proof of Lemma~\ref{chain-coefficient-bounds}]
-Normalize the coefficients of the finite factor in the singular part by setting
+\begin{proof}[Proof of Proposition~\ref{chain-coefficient-bounds}]
+We work in the reversed indices, with \(a=K-i\) and \(b=K-j\). The constants satisfy
 \[
-t_{ij}=\frac{\rho_K^{i+j}[u^iv^j]
+ \begin{aligned}
+ \rho_K^2ab\tau_K^{a+b}
+ &=\frac{(K-i)(K-j)\tau_K^{-i-j}}{(K+1)^2},\\
+ \rho_K^2\min\{a,b\}\tau_K^{a+b-1}
+ &=\frac{\min\{K-i,K-j\}\tau_K^{-i-j-1}}{(K+1)^2}.
+\end{aligned}
+\]
+These identities convert the constants to those in the proposition. In this proof, let \(x,y\) denote the two coefficient indices. Normalize the coefficients of the finite factor in the singular part by setting
+\[
+t_{pq}=\frac{\rho_K^{p+q}[u^pv^q]
  \bigl(uvfg\Theta_{a-1}(f,g)\Theta_{b-1}(f,g)\bigr)}{\rho_K^2ab\tau_K^{a+b}}.
 \]
-They are nonnegative and sum to one by \eqref{singular-endpoint-mass}. The finite factor is a sum of monomials times \(F_K(u)^\mu F_K(v)^\nu\), with nonnegative integer exponents \(\mu,\nu\leq2K\). Lemma~\ref{uniform-fuss-estimates} therefore gives \(t_{ij}\leq C(i+1)^{-3/2}(j+1)^{-3/2}\) and a uniform tail bound. The normalized regular part has the same product bound. Convolving with \eqref{critical-coefficient}, and using \(\sum_{j=0}^m(j+1)^{-3/2}(m-j+1)^{-3/2}\leq C(m+1)^{-3/2}\), gives \eqref{singular-entry-bound} and \eqref{regular-entry-bound}.
+They are nonnegative and sum to one by \eqref{singular-endpoint-mass}. The finite factor is a sum of monomials times \(F_K(u)^\mu F_K(v)^\nu\), with nonnegative integer exponents \(\mu,\nu\leq2K\). Lemma~\ref{uniform-fuss-estimates} therefore gives \(t_{pq}\leq C(p+1)^{-3/2}(q+1)^{-3/2}\) and a uniform tail bound. The normalized regular part has the same product bound. Convolving with \eqref{critical-coefficient}, and using \(\sum_{q=0}^m(q+1)^{-3/2}(m-q+1)^{-3/2}\leq C(m+1)^{-3/2}\), gives \eqref{singular-entry-bound} and \eqref{regular-entry-bound}.
 
-For the asymptotic formula, put \(n=x+y\) within this proof. On \(i+j\leq n/2\), \eqref{B-asymptotic} gives
+For the asymptotic formula, put \(n=x+y\) within this proof. On \(p+q\leq n/2\), \eqref{B-asymptotic} gives
 \[
- \rho_K^{n-i-j}b_{K,n-i-j}
+ \rho_K^{n-p-q}b_{K,n-p-q}
  =\frac{\sqrt K}{\sqrt{2\pi}\,(K+1)^{3/2}n^{3/2}}
-   \left(1+O\left(\frac{i+j+1}{n}\right)\right).
+   \left(1+O\left(\frac{p+q+1}{n}\right)\right).
 \]
-The bound \(t_{ij}\leq C(i+1)^{-3/2}(j+1)^{-3/2}\) gives
+The bound \(t_{pq}\leq C(p+1)^{-3/2}(q+1)^{-3/2}\) gives
 \[
-\sum_{i+j\leq n/2}(i+j+1)t_{ij}\leq C\sqrt n.
+\sum_{p+q\leq n/2}(p+q+1)t_{pq}\leq C\sqrt n.
 \]
-The omitted probability is at most \(C\min\{x,y\}^{-1/2}\), including terms outside \(i\leq x\), \(j\leq y-1\).
+The omitted probability is at most \(C\min\{x,y\}^{-1/2}\), including terms outside \(p\leq x\), \(q\leq y-1\).
 
-On \(i+j>n/2\), either \(i>n/4\) or \(j>n/4\). For the latter part, \eqref{B-upper-bound} and \(t_{ij}\leq C(i+1)^{-3/2}(j+1)^{-3/2}\) bound the convolution by
+On \(p+q>n/2\), either \(p>n/4\) or \(q>n/4\). For the latter part, \eqref{B-upper-bound} and \(t_{pq}\leq C(p+1)^{-3/2}(q+1)^{-3/2}\) bound the convolution by
 \begin{align*}
 &\frac{C\sqrt K}{\sqrt{2\pi}\,(K+1)^{3/2}n^{3/2}}
- \sum_{i=0}^x(i+1)^{-3/2}\sum_{l\geq x-i+1}(l+1)^{-3/2}\\
+ \sum_{p=0}^x(p+1)^{-3/2}\sum_{l\geq x-p+1}(l+1)^{-3/2}\\
 &\qquad\leq\frac{C\sqrt K}{\sqrt{2\pi}\,(K+1)^{3/2}n^{3/2}(x+1)^{1/2}}.
 \end{align*}
 The other part has the same bound with \(y\) in place of \(x\). These estimates prove \eqref{singular-entry-asymptotic} uniformly as \(\min\{x,y\}\to\infty\).
 
 \end{proof}
 
-\begin{proof}[Proof of Proposition~\ref{decorated-edge-coefficient-estimates}]
+\subsection{Including the end chains}
+
+\begin{lemma}[Coefficients of a decorated edge]
+\label{decorated-edge-coefficient-estimates}
+For every edge decoration \(\delta_e\), there is a decomposition
+\[
+ G_{\delta_e}=G_{\delta_e}^{\mathrm{sing}}
+                  +G_{\delta_e}^{\mathrm{reg}}
+\]
+into series with nonnegative coefficients. If \(\delta_e\) records two end chains, let \(i_x,i_y\) and \(L_{\delta_x},R_{\delta_y}\) be their terminal lower colors and end-chain factors from Section~\ref{end-chain-encoding-preimages}. Then, for integers \(m_u,m_v\geq0\),
+\begin{equation}
+ \frac{\rho_K^{m_u+m_v}[u^{m_u}v^{m_v}]G_{\delta_e}^{\mathrm{sing}}(u,v)}
+ {L_{\delta_x}(\rho_K,\rho_K)R_{\delta_y}(\rho_K,\rho_K)}
+ \leq
+ \frac{C(K-i_x)(K-i_y)\tau_K^{-i_x-i_y}}
+ {(K+1)^3(m_u+m_v+1)^{3/2}}.
+ \label{decorated-edge-leading-bound}
+\end{equation}
+As \(\min\{m_u,m_v\}\to\infty\),
+\begin{equation}
+ \frac{\rho_K^{m_u+m_v}[u^{m_u}v^{m_v}]G_{\delta_e}^{\mathrm{sing}}(u,v)}
+ {L_{\delta_x}(\rho_K,\rho_K)R_{\delta_y}(\rho_K,\rho_K)}
+ =\frac{(K-i_x)(K-i_y)\tau_K^{-i_x-i_y}}{(K+1)^2}
+   \frac{\sqrt K}{\sqrt{2\pi}(K+1)^{3/2}(m_u+m_v)^{3/2}}
+   (1+o(1)).
+ \label{decorated-edge-leading-asymptotic}
+\end{equation}
+For every decoration, the remainder has a finite critical value and satisfies
+\begin{equation}
+ \rho_K^{m_u+m_v}[u^{m_u}v^{m_v}]G_{\delta_e}^{\mathrm{reg}}(u,v)
+ \leq
+ \frac{C G_{\delta_e}^{\mathrm{reg}}(\rho_K,\rho_K)}
+ {(m_u+1)^{3/2}(m_v+1)^{3/2}}.
+ \label{decorated-edge-remainder-bound}
+\end{equation}
+For a direct chain, set \(G_{\delta_e}^{\mathrm{sing}}=0\) and \(G_{\delta_e}^{\mathrm{reg}}=G_{\delta_e}\). The constant and the error above are uniform in \(K\geq1\) and all edge decorations. As in the definition of \(G_{\delta_e}\), the two retained-vertex corners are excluded.
+\end{lemma}
+
+\begin{proof}
 For a decoration recording two end chains, use the positive split of Lemma~\ref{positive-kernel-split} in the reconstruction identity \eqref{decorated-edge-preimage-series}:
 \begin{equation}
  G_{\delta_e}^{\mathrm{sing}}
- =L_{\delta_x}\widehat M_{K-i_x,K-i_y}^{\mathrm{sing}}R_{\delta_y},
+ =L_{\delta_x}(\mathsf M_K^{\mathrm{sing}})_{i_xi_y}R_{\delta_y},
  \qquad
  G_{\delta_e}^{\mathrm{reg}}
- =L_{\delta_x}\widehat M_{K-i_x,K-i_y}^{\mathrm{reg}}R_{\delta_y}.
+ =L_{\delta_x}(\mathsf M_K^{\mathrm{reg}})_{i_xi_y}R_{\delta_y}.
  \label{decorated-edge-positive-split}
 \end{equation}
 These series have nonnegative coefficients. The two end-chain factors together have a monomial shift at most two in each variable and tree-series powers at most \(4K\), by \eqref{end-chain-factors}. Normalize them by the product of their critical values. Lemma~\ref{uniform-fuss-estimates} gives uniform product coefficient bounds and summable tails for the resulting coefficients.
 
-Include these factors in the convolution proof of Lemma~\ref{chain-coefficient-bounds}. The finite multiplier then has tree-series powers at most \(6K\) and shifts at most three, so the same estimates apply with an absolute constant. Using
-\[
- \rho_K^2(K-i_x)(K-i_y)\tau_K^{2K-i_x-i_y}
- =\frac{(K-i_x)(K-i_y)\tau_K^{-i_x-i_y}}{(K+1)^2}
-\]
-in \eqref{singular-entry-bound} and \eqref{singular-entry-asymptotic} gives \eqref{decorated-edge-leading-bound} and \eqref{decorated-edge-leading-asymptotic}. The normalized regular part has the same product coefficient bound; its critical value is multiplied by those of the two end factors. This proves \eqref{decorated-edge-remainder-bound} in the block-sequence case.
+Include these factors in the convolution proof of Proposition~\ref{chain-coefficient-bounds}. The finite multiplier then has tree-series powers at most \(6K\) and shifts at most three, so the same estimates apply with an absolute constant. Taking \(i=i_x,j=i_y\) in \eqref{singular-entry-bound} and \eqref{singular-entry-asymptotic} gives \eqref{decorated-edge-leading-bound} and \eqref{decorated-edge-leading-asymptotic}. The normalized regular part has the same product coefficient bound; its critical value is multiplied by those of the two end factors. This proves \eqref{decorated-edge-remainder-bound} in the block-sequence case.
 
 A direct chain has at most one internal lower turn, so it has at most two upper turns and at most four monotone runs. There are at most \(4K\) monotone vertices and three turns, each of which exposes at most \(K\) corners. Thus its series is \((uv)^t(F_K(u)F_K(v))^d\), with \(t\leq2\) and \(d\leq7K\). Apply Lemma~\ref{uniform-fuss-estimates} in each variable, allowing the bounded shifts, to prove \eqref{decorated-edge-remainder-bound} with \(G_{\delta_e}^{\mathrm{reg}}=G_{\delta_e}\).
 \end{proof}
@@ -1656,7 +1673,7 @@ Retained-vertex corner factors are included only when we form the whole-graph pr
 \subsection{Separating the leading edge terms}
 \label{edge-split-subsection}
 
-In each reconstruction product \(H_\delta\), use the decorated-edge split from Proposition~\ref{decorated-edge-coefficient-estimates}. The leading edge estimate depends on the sum of its two side lengths; the remainder has a product bound. We collect terms according to the set \(J\) of edges on which the leading kernel is absent.
+In each reconstruction product \(H_\delta\), use the decorated-edge split from Lemma~\ref{decorated-edge-coefficient-estimates}. The leading edge estimate depends on the sum of its two side lengths; the remainder has a product bound. We collect terms according to the set \(J\) of edges on which the leading kernel is absent.
 
 Precisely, for \(J\subseteq E(S)\), let \(H_{K,S}^J\) be the sum over decorations with the following rule: on an edge outside \(J\), use a block sequence and its singular part; on an edge in \(J\), use either a block sequence and its regular part or a direct chain. Retain the same end-chain and corner factors in every product. All coefficients are nonnegative, and the exact formula becomes
 \begin{equation}
@@ -1745,7 +1762,7 @@ The sums at different vertices are now independent. Their product proves \eqref{
 
 \smallskip
 \noindent\textit{Bounding the sum over colors.}
-For an edge containing a block sequence, use Proposition~\ref{decorated-edge-coefficient-estimates} and the critical-value bounds in Lemma~\ref{positive-kernel-split}. Its singular term is bounded by \(C(K+1)^{-1}(m_e^u+m_e^v+1)^{-3/2}\), and its regular term by \(C(K+1)^{-1}(m_e^u+1)^{-3/2}(m_e^v+1)^{-3/2}\). An edge without a block sequence has a fixed color sequence. Its generating function is a monomial times powers of \(F_K(u)\) and \(F_K(v)\), so it gives \((m_e^u+1)^{-3/2}(m_e^v+1)^{-3/2}\). The same coefficient estimates apply to the end-chain and corner factors. We therefore need to bound the sum of their critical values.
+For an edge containing a block sequence, use Lemma~\ref{decorated-edge-coefficient-estimates} and the critical-value bounds in Lemma~\ref{positive-kernel-split}. Its singular term is bounded by \(C(K+1)^{-1}(m_e^u+m_e^v+1)^{-3/2}\), and its regular term by \(C(K+1)^{-1}(m_e^u+1)^{-3/2}(m_e^v+1)^{-3/2}\). An edge without a block sequence has a fixed color sequence. Its generating function is a monomial times powers of \(F_K(u)\) and \(F_K(v)\), so it gives \((m_e^u+1)^{-3/2}(m_e^v+1)^{-3/2}\). The same coefficient estimates apply to the end-chain and corner factors. We therefore need to bound the sum of their critical values.
 
 At a vertex \(v\), let \(a_v\) count the half-edges whose first step away from \(v\) decreases, and let \(b_v\) count the cyclically consecutive pairs of such half-edges. Count the two half-edges of a loop separately. Each pair counted by \(b_v\) gives an upper-turn corner, and hence a factor \(\rho_K\).
 
@@ -2255,7 +2272,7 @@ Finally apply the moment--cumulant identity \eqref{cumulant-convention}. By \eqr
 \section{Uniform coefficients for the tree series}
 \label{uniform-coefficients-appendix}
 
-These scalar estimates are used in Lemma~\ref{chain-coefficient-bounds} and in the sum over decorations. The notation agrees with Section~\ref{uniform-analysis-section}.
+These scalar estimates are used in Proposition~\ref{chain-coefficient-bounds} and in the sum over decorations. The notation agrees with Section~\ref{uniform-analysis-section}.
 
 \begin{lemma}[Uniform coefficients]
 \label{uniform-fuss-estimates}

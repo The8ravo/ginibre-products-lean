@@ -1,0 +1,71 @@
+{
+  "status": "passed",
+  "scope": "Reviewed correspondence-map changes only; no manuscript or Lean files edited",
+  "sourceSha256": "2fda48c9ad0a85409071e09146fb014f8037ec65c1c38d034a9554b41f80f47d",
+  "chainStatementComponents": [
+    "bivariateFussRegular_coefficient_bound_all",
+    "bivariateWeightedMass_bivariateFussMultiplier",
+    "bivariateWeightedTerm_mul_fussPsi_bound",
+    "bivariateFussMultiplier_coefficient_bound_all",
+    "psiCoefficientConvolution_error",
+    "bivariateWeightedTerm_mul_range",
+    "raw_singularWeight_error"
+  ],
+  "sharedChainNoteCount": 1,
+  "sharedDecoratedEdgeNoteCount": 1,
+  "unnumberedTargets": [
+    {
+      "label": "navigation-model-matrices",
+      "oldTargetId": "paper-display-006",
+      "targetId": "paper-display-006",
+      "formulaHashUnchanged": true,
+      "targetTexSha256": "fbde59a268aba525d577606648a0c9164d5357f65e908d278b62f2a7b4ac4d58"
+    },
+    {
+      "label": "navigation-wishart-model",
+      "oldTargetId": "paper-display-012",
+      "targetId": "paper-display-012",
+      "formulaHashUnchanged": true,
+      "targetTexSha256": "1855345874800cc4831c69def530b8fb796891a6e207a848eb8ba4e2713fd9b9"
+    },
+    {
+      "label": "navigation-match-ratio",
+      "oldTargetId": "paper-display-015",
+      "targetId": "paper-display-015",
+      "formulaHashUnchanged": true,
+      "targetTexSha256": "ebf1b6e2c8d6b694d1a93dc744c4b84d37308dd7bd46ac64a1dc96e03212e74c"
+    },
+    {
+      "label": "navigation-entry-covariance",
+      "oldTargetId": "paper-display-039",
+      "targetId": "paper-display-039",
+      "formulaHashUnchanged": true,
+      "targetTexSha256": "f2f655f9590c2e61ef7a25f8f4526b38b70e1da82bd6b5964e7da3e4947675b8"
+    },
+    {
+      "label": "navigation-joint-cumulant-definition",
+      "oldTargetId": "paper-display-055",
+      "targetId": "paper-display-055",
+      "formulaHashUnchanged": true,
+      "targetTexSha256": "260d920e1be8e5481be597bba02d6e095acbaa9d1a9585342f36f7428c08bb0b"
+    },
+    {
+      "label": "navigation-reduced-size-bounds",
+      "oldTargetId": "paper-display-099",
+      "targetId": "paper-display-100",
+      "formulaHashUnchanged": true,
+      "targetTexSha256": "13c61d0a0c95810e2719f489a3ef34091e99ce4440bafc73993b9a99ba1fac82"
+    },
+    {
+      "label": "navigation-block-sequence-weight",
+      "oldTargetId": "paper-display-186",
+      "targetId": "paper-display-187",
+      "formulaHashUnchanged": true,
+      "targetTexSha256": "0f45661dfab0a270bef11a48af325a0e079848237cfdb81e31238d84b06d226b"
+    }
+  ],
+  "mapHashes": {
+    "lean_anchors.json": "a47312ad418525c0fa148aa459b7b4529d3f9bab56b3df344ee94a1a5829a050",
+    "navigation_links.json": "19e34bb250608c0347b46816f9bd028a57792c2f30a10553a1721e389008a26d"
+  }
+}

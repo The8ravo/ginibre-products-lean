@@ -1,13 +1,13 @@
 {
   "status": "passed",
-  "originalSha256": "11fe5c7b2b15e141118deffca9fb2f9ee6ad5b88ddf6eb0c68b9e170b39aee1f",
-  "annotatedSha256": "497b71bda9df8b2c9a2a939a60d4a850f62908193aabdab8f4d59898657b29e7",
-  "recoveredOriginalSha256": "11fe5c7b2b15e141118deffca9fb2f9ee6ad5b88ddf6eb0c68b9e170b39aee1f",
+  "originalSha256": "2fda48c9ad0a85409071e09146fb014f8037ec65c1c38d034a9554b41f80f47d",
+  "annotatedSha256": "d145acbd7b77448ce7768e170818ceae31a3172cd112dac33dada90668e07ff4",
+  "recoveredOriginalSha256": "2fda48c9ad0a85409071e09146fb014f8037ec65c1c38d034a9554b41f80f47d",
   "originalRecoveredExactly": true,
   "byteExactRecovery": true,
   "mathematicalContentChanged": false,
   "statementCount": 36,
-  "annotationCount": 156,
+  "annotationCount": 158,
   "statements": [
     {
       "id": "main-theorem",
@@ -234,16 +234,16 @@
       ]
     },
     {
-      "id": "decorated-edge-coefficient-estimates",
+      "id": "chain-coefficient-bounds",
       "number": "4.1",
       "references": [
-        "GinibreProducts.uniform_fuss_power_estimates",
-        "GinibreProducts.bivariateFussChain_split",
         "GinibreProducts.bivariateFussRegular_coefficient_bound_all",
+        "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier",
         "GinibreProducts.Decorations.bivariateWeightedTerm_mul_fussPsi_bound",
+        "GinibreProducts.bivariateFussMultiplier_coefficient_bound_all",
         "GinibreProducts.Limits.psiCoefficientConvolution_error",
         "GinibreProducts.Decorations.bivariateWeightedTerm_mul_range",
-        "GinibreProducts.Decorations.LiteralOpenChainCounting.cast_natCard_middleForestFamily"
+        "GinibreProducts.Limits.raw_singularWeight_error"
       ]
     },
     {
@@ -275,14 +275,16 @@
       ]
     },
     {
-      "id": "chain-coefficient-bounds",
+      "id": "decorated-edge-coefficient-estimates",
       "number": "4.4",
       "references": [
-        "GinibreProducts.bivariateFussRegular_uniform_coefficient_bound",
-        "GinibreProducts.Limits.literal_singular_edge_coefficient_bound",
-        "GinibreProducts.Limits.literal_singular_edge_coefficient_error",
+        "GinibreProducts.uniform_fuss_power_estimates",
+        "GinibreProducts.bivariateFussChain_split",
         "GinibreProducts.bivariateFussRegular_coefficient_bound_all",
-        "GinibreProducts.Decorations.LiteralBlockEdgeData.regularSeries_weightedCoefficient_bound"
+        "GinibreProducts.Decorations.bivariateWeightedTerm_mul_fussPsi_bound",
+        "GinibreProducts.Limits.psiCoefficientConvolution_error",
+        "GinibreProducts.Decorations.bivariateWeightedTerm_mul_range",
+        "GinibreProducts.Decorations.LiteralOpenChainCounting.cast_natCard_middleForestFamily"
       ]
     },
     {

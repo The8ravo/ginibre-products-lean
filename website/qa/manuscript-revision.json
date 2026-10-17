@@ -1,9 +1,9 @@
 {
   "status": "author-requested-revision",
-  "previousAnnotatedSourceSha256": "92da3007fcb98d803f9dfe2bbab64579937d58f95a5fbedee80d28826f690fdd",
-  "approvedBaselineSha256": "11fe5c7b2b15e141118deffca9fb2f9ee6ad5b88ddf6eb0c68b9e170b39aee1f",
+  "previousAnnotatedSourceSha256": "f94e5d69de1f0c9c6e37ca79076948de7dde51bbc4d86ab761df21a35a097361",
+  "approvedBaselineSha256": "2fda48c9ad0a85409071e09146fb014f8037ec65c1c38d034a9554b41f80f47d",
   "baselinePath": "scripts/manuscript-baseline.tex",
   "historicalMainTheoremUnchanged": true,
   "figureCount": 9,
-  "scope": "Author-directed illustrated revision: genuine TeX mathematics in nine figures; nine unnecessary aliases removed; diagram-led definitions; full decorated-edge conclusion first in Section 4, matrix estimates as proof inputs. Main theorem, model, normalization and Lean sources retained."
+  "scope": "LZ25 Definitions 2.1--2.3 terminology aligned with current corner/side mark conventions retained. Section 4 opens with G=LMR and Proposition 4.1 for the chain matrix; full decorated-edge estimates follow as Lemma 4.4. Main theorem, normalization, graph counts, figures and Lean proof sources unchanged."
 }

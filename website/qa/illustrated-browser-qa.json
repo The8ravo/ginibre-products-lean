@@ -1,18 +1,18 @@
 {
   "status": "passed",
-  "sourceSha256": "f94e5d69de1f0c9c6e37ca79076948de7dde51bbc4d86ab761df21a35a097361",
-  "scope": "Final local browser rendering and source-link interaction; separate from mathematical proof and Lean compilation.",
+  "sourceSha256": "e38e09625bd3ed3ca01a929dac0274f3a3c02a759fbebf8e5d6bd63044852105",
   "previewUrl": "http://127.0.0.1:33818/",
-  "loadedVectorFigures": 9,
+  "scope": "Affected Section 2 definition and Section 4 opening/proposition rendering and source-link interaction, separate from proof and Lean build checks.",
   "formulaErrors": 0,
   "desktopViewportWidth": 1280,
   "desktopDocumentScrollWidth": 1265,
   "checks": [
-    "All nine vector figures loaded after navigating the illustrated paper.",
-    "Section 4 begins with Estimates for a decorated edge and Proposition 4.1 for the full G_delta series.",
-    "The Proposition 4.1 uniform_fuss_power_estimates component opens FussBounds.lean at line 278 with SHA256 f26f8b9f28be0ea8b50eecc9f182f357ca7526e31ee1905f284cac5efe26649d.",
-    "No KaTeX errors or whole-page desktop horizontal overflow.",
-    "Current TeX and source ZIP download links are present; earlier PDF remains labeled historical."
+    "Definition 2.1 visibly uses the cellular-embedding definition and LZ25 citation.",
+    "Section 4 opening contains G=L M R with the direct-chain exception outside Proposition 4.1.",
+    "Proposition 4.1 visibly states chain-matrix singular, regular and asymptotic estimates in original color indices.",
+    "The complete decorated-edge consequence is Lemma 4.4.",
+    "The regular-coefficient component opens ChainCoefficientBounds.lean at line 299 with SHA256 a918a8e6c491bbd51952fb3e24705a8c6c1c88e49aaeb5e712b977f4b390301d.",
+    "No formula errors or whole-page desktop horizontal overflow."
   ],
-  "verificationLimit": "Final mobile layout was not rechecked in this browser pass; prior-version mobile receipts are not reused."
+  "verificationLimit": "This pass checks the edited sections; unchanged vector artwork retains its separate asset-specific review. No new mobile check claimed."
 }
