@@ -70,7 +70,7 @@
 \node[above=4pt] at (10.4,-5.98) {$i_y$};
 \draw[black!45,line width=.55pt] (1,-6.93)--(1,-7.1)--(4,-7.1)--(4,-6.93);
 \draw[black!45,line width=.55pt] (10.4,-6.93)--(10.4,-7.1)--(13.4,-7.1)--(13.4,-6.93);
-\node at (7.2,-7.55) {$\delta_e=(\delta_x,\delta_y;\ \text{strip data})$};
+\node at (7.2,-7.55) {$\delta_e=(\delta_x,\delta_y;\ \text{gluing data})$};
 \node[font=\normalsize] at (7.2,-8.12) {$G_{\delta_e}(u,v)=L_{\delta_x}(u,v)(M_K(u,v))_{i_xi_y}R_{\delta_y}(u,v)$};
 % Whole-graph data: labels lie away from strips and have thin leader lines.
 \node[anchor=west,font=\small\bfseries] at (.1,-8.95) {(c) One boundary condition on each edge};

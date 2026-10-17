@@ -4,17 +4,17 @@
   "scope": "All numbered manuscript correspondences checked against exact source declarations, lines, signatures and hashes; formal compilation evidence is separate",
   "manuscript": {
     "fileName": "product RMT.tex",
-    "sha256": "e38e09625bd3ed3ca01a929dac0274f3a3c02a759fbebf8e5d6bd63044852105",
-    "lineCount": 2893,
-    "byteSize": 180757,
-    "originalSha256": "2fda48c9ad0a85409071e09146fb014f8037ec65c1c38d034a9554b41f80f47d",
-    "recoveredOriginalSha256": "2fda48c9ad0a85409071e09146fb014f8037ec65c1c38d034a9554b41f80f47d",
+    "sha256": "464297eeba78d5e40b086f9432ccf2c52aca29f2b6c0cdf67b2bce90ec096f48",
+    "lineCount": 2889,
+    "byteSize": 179757,
+    "originalSha256": "832fdd621234e62c96bfda46269e153e35a624c8de86e96cb84cc24cec56239d",
+    "recoveredOriginalSha256": "832fdd621234e62c96bfda46269e153e35a624c8de86e96cb84cc24cec56239d",
     "originalRecoveredByteExactly": true,
     "mathematicalContentChanged": false,
     "baselineScope": "Approved illustrated revision; unchanged by the navigation annotation step",
     "historicalMainTheoremUnchanged": true
   },
-  "paperSha256": "e5781b88487d8be4a20d77119bd22b332eb218a619cdd3db6c805ad5822fdfb3",
+  "paperSha256": "e3b055e6398de3bc6f28a4ac94a24526b00615d645094d40d28cb20c89550775",
   "proofDataSha256": "a7913d3a7bca027274535c7ac4a6e2143b26903bb6c3a087c2aeb17ba62ca3a2",
   "statementCount": 36,
   "mappedStatementCount": 36,
@@ -60,7 +60,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-661"
+        "paper-proof-658"
       ],
       "correspondenceStatus": "direct-proof-and-specification",
       "anchors": [
@@ -189,7 +189,7 @@
         "GinibreProducts.Ribbon.traceVertexLevel"
       ],
       "leanNotes": [
-        "The manuscript follows the cellular surface-embedding definition in LZ25, Definition 2.1; its vertex-disc and edge-strip neighborhood describes the retained embedding data. FlagMap is the three-involution combinatorial carrier for edge, vertex, face and strip incidence. traceFiniteOrientedRibbon equips an actual Wick trace map with its face boundary directions, and traceVertexLevel gives its colors in Fin (K + 1). These are definition-level combinatorial counterparts, not a Lean definition or theorem classifying arbitrary surface embeddings or proving their equivalence to cellular maps. The carrying surface is not assumed connected or orientable. Component boundary circuits are retained separately, and no global surface orientation is asserted."
+        "The manuscript uses the graph embedded in a surface definition in LZ25, Definition 2.1. FlagMap is the three-involution combinatorial representation of vertex, edge and face incidence and edge gluing data, including twists. traceFiniteOrientedRibbon records the original face boundary directions, and traceVertexLevel gives the vertex colors in Fin (K + 1). These are definition-level combinatorial counterparts; the listed declarations do not classify arbitrary surface embeddings or prove a topological equivalence. The surface may be disconnected or nonorientable. Distinct face sides and corner visits remain distinct even when they lie on the same face or vertex."
       ],
       "annotationSource": "tex",
       "proofIds": [],
@@ -211,12 +211,12 @@
             "colored-ribbon-graph-definition"
           ],
           "role": "definition",
-          "note": "The manuscript follows the cellular surface-embedding definition in LZ25, Definition 2.1; its vertex-disc and edge-strip neighborhood describes the retained embedding data. FlagMap is the three-involution combinatorial carrier for edge, vertex, face and strip incidence. traceFiniteOrientedRibbon equips an actual Wick trace map with its face boundary directions, and traceVertexLevel gives its colors in Fin (K + 1). These are definition-level combinatorial counterparts, not a Lean definition or theorem classifying arbitrary surface embeddings or proving their equivalence to cellular maps. The carrying surface is not assumed connected or orientable. Component boundary circuits are retained separately, and no global surface orientation is asserted.",
+          "note": "The manuscript uses the graph embedded in a surface definition in LZ25, Definition 2.1. FlagMap is the three-involution combinatorial representation of vertex, edge and face incidence and edge gluing data, including twists. traceFiniteOrientedRibbon records the original face boundary directions, and traceVertexLevel gives the vertex colors in Fin (K + 1). These are definition-level combinatorial counterparts; the listed declarations do not classify arbitrary surface embeddings or prove a topological equivalence. The surface may be disconnected or nonorientable. Distinct face sides and corner visits remain distinct even when they lie on the same face or vertex.",
           "statementLabels": [
             "colored-ribbon-graph-definition"
           ],
           "statementNotes": {
-            "colored-ribbon-graph-definition": "The manuscript follows the cellular surface-embedding definition in LZ25, Definition 2.1; its vertex-disc and edge-strip neighborhood describes the retained embedding data. FlagMap is the three-involution combinatorial carrier for edge, vertex, face and strip incidence. traceFiniteOrientedRibbon equips an actual Wick trace map with its face boundary directions, and traceVertexLevel gives its colors in Fin (K + 1). These are definition-level combinatorial counterparts, not a Lean definition or theorem classifying arbitrary surface embeddings or proving their equivalence to cellular maps. The carrying surface is not assumed connected or orientable. Component boundary circuits are retained separately, and no global surface orientation is asserted."
+            "colored-ribbon-graph-definition": "The manuscript uses the graph embedded in a surface definition in LZ25, Definition 2.1. FlagMap is the three-involution combinatorial representation of vertex, edge and face incidence and edge gluing data, including twists. traceFiniteOrientedRibbon records the original face boundary directions, and traceVertexLevel gives the vertex colors in Fin (K + 1). These are definition-level combinatorial counterparts; the listed declarations do not classify arbitrary surface embeddings or prove a topological equivalence. The surface may be disconnected or nonorientable. Distinct face sides and corner visits remain distinct even when they lie on the same face or vertex."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -245,12 +245,12 @@
             "colored-ribbon-graph-definition"
           ],
           "role": "definition",
-          "note": "The manuscript follows the cellular surface-embedding definition in LZ25, Definition 2.1; its vertex-disc and edge-strip neighborhood describes the retained embedding data. FlagMap is the three-involution combinatorial carrier for edge, vertex, face and strip incidence. traceFiniteOrientedRibbon equips an actual Wick trace map with its face boundary directions, and traceVertexLevel gives its colors in Fin (K + 1). These are definition-level combinatorial counterparts, not a Lean definition or theorem classifying arbitrary surface embeddings or proving their equivalence to cellular maps. The carrying surface is not assumed connected or orientable. Component boundary circuits are retained separately, and no global surface orientation is asserted.",
+          "note": "The manuscript uses the graph embedded in a surface definition in LZ25, Definition 2.1. FlagMap is the three-involution combinatorial representation of vertex, edge and face incidence and edge gluing data, including twists. traceFiniteOrientedRibbon records the original face boundary directions, and traceVertexLevel gives the vertex colors in Fin (K + 1). These are definition-level combinatorial counterparts; the listed declarations do not classify arbitrary surface embeddings or prove a topological equivalence. The surface may be disconnected or nonorientable. Distinct face sides and corner visits remain distinct even when they lie on the same face or vertex.",
           "statementLabels": [
             "colored-ribbon-graph-definition"
           ],
           "statementNotes": {
-            "colored-ribbon-graph-definition": "The manuscript follows the cellular surface-embedding definition in LZ25, Definition 2.1; its vertex-disc and edge-strip neighborhood describes the retained embedding data. FlagMap is the three-involution combinatorial carrier for edge, vertex, face and strip incidence. traceFiniteOrientedRibbon equips an actual Wick trace map with its face boundary directions, and traceVertexLevel gives its colors in Fin (K + 1). These are definition-level combinatorial counterparts, not a Lean definition or theorem classifying arbitrary surface embeddings or proving their equivalence to cellular maps. The carrying surface is not assumed connected or orientable. Component boundary circuits are retained separately, and no global surface orientation is asserted."
+            "colored-ribbon-graph-definition": "The manuscript uses the graph embedded in a surface definition in LZ25, Definition 2.1. FlagMap is the three-involution combinatorial representation of vertex, edge and face incidence and edge gluing data, including twists. traceFiniteOrientedRibbon records the original face boundary directions, and traceVertexLevel gives the vertex colors in Fin (K + 1). These are definition-level combinatorial counterparts; the listed declarations do not classify arbitrary surface embeddings or prove a topological equivalence. The surface may be disconnected or nonorientable. Distinct face sides and corner visits remain distinct even when they lie on the same face or vertex."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -279,12 +279,12 @@
             "colored-ribbon-graph-definition"
           ],
           "role": "definition",
-          "note": "The manuscript follows the cellular surface-embedding definition in LZ25, Definition 2.1; its vertex-disc and edge-strip neighborhood describes the retained embedding data. FlagMap is the three-involution combinatorial carrier for edge, vertex, face and strip incidence. traceFiniteOrientedRibbon equips an actual Wick trace map with its face boundary directions, and traceVertexLevel gives its colors in Fin (K + 1). These are definition-level combinatorial counterparts, not a Lean definition or theorem classifying arbitrary surface embeddings or proving their equivalence to cellular maps. The carrying surface is not assumed connected or orientable. Component boundary circuits are retained separately, and no global surface orientation is asserted.",
+          "note": "The manuscript uses the graph embedded in a surface definition in LZ25, Definition 2.1. FlagMap is the three-involution combinatorial representation of vertex, edge and face incidence and edge gluing data, including twists. traceFiniteOrientedRibbon records the original face boundary directions, and traceVertexLevel gives the vertex colors in Fin (K + 1). These are definition-level combinatorial counterparts; the listed declarations do not classify arbitrary surface embeddings or prove a topological equivalence. The surface may be disconnected or nonorientable. Distinct face sides and corner visits remain distinct even when they lie on the same face or vertex.",
           "statementLabels": [
             "colored-ribbon-graph-definition"
           ],
           "statementNotes": {
-            "colored-ribbon-graph-definition": "The manuscript follows the cellular surface-embedding definition in LZ25, Definition 2.1; its vertex-disc and edge-strip neighborhood describes the retained embedding data. FlagMap is the three-involution combinatorial carrier for edge, vertex, face and strip incidence. traceFiniteOrientedRibbon equips an actual Wick trace map with its face boundary directions, and traceVertexLevel gives its colors in Fin (K + 1). These are definition-level combinatorial counterparts, not a Lean definition or theorem classifying arbitrary surface embeddings or proving their equivalence to cellular maps. The carrying surface is not assumed connected or orientable. Component boundary circuits are retained separately, and no global surface orientation is asserted."
+            "colored-ribbon-graph-definition": "The manuscript uses the graph embedded in a surface definition in LZ25, Definition 2.1. FlagMap is the three-involution combinatorial representation of vertex, edge and face incidence and edge gluing data, including twists. traceFiniteOrientedRibbon records the original face boundary directions, and traceVertexLevel gives the vertex colors in Fin (K + 1). These are definition-level combinatorial counterparts; the listed declarations do not classify arbitrary surface embeddings or prove a topological equivalence. The surface may be disconnected or nonorientable. Distinct face sides and corner visits remain distinct even when they lie on the same face or vertex."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -735,8 +735,8 @@
     {
       "id": "pruning-suppression-definition",
       "kind": "definition",
-      "title": "Pruning and degree-two suppression",
-      "titleHtml": "Pruning and degree-two suppression",
+      "title": "Okounkov contraction",
+      "titleHtml": "Okounkov contraction",
       "number": "2.4",
       "labels": [
         "pruning-suppression-definition"
@@ -757,7 +757,7 @@
         "GinibreProducts.Ribbon.RibbonPruningTransport.assignedReducedSide"
       ],
       "leanNotes": [
-        "TraceCorePruning and extract retain a common actual leaf history, the surviving two-core incidence, and its face/corner transport under the explicit nonempty-core hypothesis. LocalSuppressionData and suppress implement a local degree-two suppression in the full flag map; RibbonSuppressionTransport and assignedReducedSide compose the side assignment with pruning. These are construction and transport counterparts. This entry does not claim that these definition declarations alone prove independence of all pruning orders, or cover discarding the final isolated vertex of an exceptional tree."
+        "TraceCorePruning and extract record a sequence of degree-one removals, the remaining graph and the resulting face and corner assignments, under the explicit assumption that the remaining graph is nonempty. LocalSuppressionData and suppress contract a degree-two vertex in the full flag map. RibbonSuppressionTransport and assignedReducedSide carry the side assignment through tree removal and degree-two contraction. These are construction and transport counterparts. The definition declarations alone do not prove independence of every removal order or handle discarding the last isolated vertex of an exceptional tree."
       ],
       "annotationSource": "tex",
       "proofIds": [],
@@ -779,12 +779,12 @@
             "pruning-suppression-definition"
           ],
           "role": "definition",
-          "note": "TraceCorePruning and extract retain a common actual leaf history, the surviving two-core incidence, and its face/corner transport under the explicit nonempty-core hypothesis. LocalSuppressionData and suppress implement a local degree-two suppression in the full flag map; RibbonSuppressionTransport and assignedReducedSide compose the side assignment with pruning. These are construction and transport counterparts. This entry does not claim that these definition declarations alone prove independence of all pruning orders, or cover discarding the final isolated vertex of an exceptional tree.",
+          "note": "TraceCorePruning and extract record a sequence of degree-one removals, the remaining graph and the resulting face and corner assignments, under the explicit assumption that the remaining graph is nonempty. LocalSuppressionData and suppress contract a degree-two vertex in the full flag map. RibbonSuppressionTransport and assignedReducedSide carry the side assignment through tree removal and degree-two contraction. These are construction and transport counterparts. The definition declarations alone do not prove independence of every removal order or handle discarding the last isolated vertex of an exceptional tree.",
           "statementLabels": [
             "pruning-suppression-definition"
           ],
           "statementNotes": {
-            "pruning-suppression-definition": "TraceCorePruning and extract retain a common actual leaf history, the surviving two-core incidence, and its face/corner transport under the explicit nonempty-core hypothesis. LocalSuppressionData and suppress implement a local degree-two suppression in the full flag map; RibbonSuppressionTransport and assignedReducedSide compose the side assignment with pruning. These are construction and transport counterparts. This entry does not claim that these definition declarations alone prove independence of all pruning orders, or cover discarding the final isolated vertex of an exceptional tree."
+            "pruning-suppression-definition": "TraceCorePruning and extract record a sequence of degree-one removals, the remaining graph and the resulting face and corner assignments, under the explicit assumption that the remaining graph is nonempty. LocalSuppressionData and suppress contract a degree-two vertex in the full flag map. RibbonSuppressionTransport and assignedReducedSide carry the side assignment through tree removal and degree-two contraction. These are construction and transport counterparts. The definition declarations alone do not prove independence of every removal order or handle discarding the last isolated vertex of an exceptional tree."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -813,12 +813,12 @@
             "pruning-suppression-definition"
           ],
           "role": "definition",
-          "note": "TraceCorePruning and extract retain a common actual leaf history, the surviving two-core incidence, and its face/corner transport under the explicit nonempty-core hypothesis. LocalSuppressionData and suppress implement a local degree-two suppression in the full flag map; RibbonSuppressionTransport and assignedReducedSide compose the side assignment with pruning. These are construction and transport counterparts. This entry does not claim that these definition declarations alone prove independence of all pruning orders, or cover discarding the final isolated vertex of an exceptional tree.",
+          "note": "TraceCorePruning and extract record a sequence of degree-one removals, the remaining graph and the resulting face and corner assignments, under the explicit assumption that the remaining graph is nonempty. LocalSuppressionData and suppress contract a degree-two vertex in the full flag map. RibbonSuppressionTransport and assignedReducedSide carry the side assignment through tree removal and degree-two contraction. These are construction and transport counterparts. The definition declarations alone do not prove independence of every removal order or handle discarding the last isolated vertex of an exceptional tree.",
           "statementLabels": [
             "pruning-suppression-definition"
           ],
           "statementNotes": {
-            "pruning-suppression-definition": "TraceCorePruning and extract retain a common actual leaf history, the surviving two-core incidence, and its face/corner transport under the explicit nonempty-core hypothesis. LocalSuppressionData and suppress implement a local degree-two suppression in the full flag map; RibbonSuppressionTransport and assignedReducedSide compose the side assignment with pruning. These are construction and transport counterparts. This entry does not claim that these definition declarations alone prove independence of all pruning orders, or cover discarding the final isolated vertex of an exceptional tree."
+            "pruning-suppression-definition": "TraceCorePruning and extract record a sequence of degree-one removals, the remaining graph and the resulting face and corner assignments, under the explicit assumption that the remaining graph is nonempty. LocalSuppressionData and suppress contract a degree-two vertex in the full flag map. RibbonSuppressionTransport and assignedReducedSide carry the side assignment through tree removal and degree-two contraction. These are construction and transport counterparts. The definition declarations alone do not prove independence of every removal order or handle discarding the last isolated vertex of an exceptional tree."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -847,12 +847,12 @@
             "pruning-suppression-definition"
           ],
           "role": "definition",
-          "note": "TraceCorePruning and extract retain a common actual leaf history, the surviving two-core incidence, and its face/corner transport under the explicit nonempty-core hypothesis. LocalSuppressionData and suppress implement a local degree-two suppression in the full flag map; RibbonSuppressionTransport and assignedReducedSide compose the side assignment with pruning. These are construction and transport counterparts. This entry does not claim that these definition declarations alone prove independence of all pruning orders, or cover discarding the final isolated vertex of an exceptional tree.",
+          "note": "TraceCorePruning and extract record a sequence of degree-one removals, the remaining graph and the resulting face and corner assignments, under the explicit assumption that the remaining graph is nonempty. LocalSuppressionData and suppress contract a degree-two vertex in the full flag map. RibbonSuppressionTransport and assignedReducedSide carry the side assignment through tree removal and degree-two contraction. These are construction and transport counterparts. The definition declarations alone do not prove independence of every removal order or handle discarding the last isolated vertex of an exceptional tree.",
           "statementLabels": [
             "pruning-suppression-definition"
           ],
           "statementNotes": {
-            "pruning-suppression-definition": "TraceCorePruning and extract retain a common actual leaf history, the surviving two-core incidence, and its face/corner transport under the explicit nonempty-core hypothesis. LocalSuppressionData and suppress implement a local degree-two suppression in the full flag map; RibbonSuppressionTransport and assignedReducedSide compose the side assignment with pruning. These are construction and transport counterparts. This entry does not claim that these definition declarations alone prove independence of all pruning orders, or cover discarding the final isolated vertex of an exceptional tree."
+            "pruning-suppression-definition": "TraceCorePruning and extract record a sequence of degree-one removals, the remaining graph and the resulting face and corner assignments, under the explicit assumption that the remaining graph is nonempty. LocalSuppressionData and suppress contract a degree-two vertex in the full flag map. RibbonSuppressionTransport and assignedReducedSide carry the side assignment through tree removal and degree-two contraction. These are construction and transport counterparts. The definition declarations alone do not prove independence of every removal order or handle discarding the last isolated vertex of an exceptional tree."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -881,12 +881,12 @@
             "pruning-suppression-definition"
           ],
           "role": "definition",
-          "note": "TraceCorePruning and extract retain a common actual leaf history, the surviving two-core incidence, and its face/corner transport under the explicit nonempty-core hypothesis. LocalSuppressionData and suppress implement a local degree-two suppression in the full flag map; RibbonSuppressionTransport and assignedReducedSide compose the side assignment with pruning. These are construction and transport counterparts. This entry does not claim that these definition declarations alone prove independence of all pruning orders, or cover discarding the final isolated vertex of an exceptional tree.",
+          "note": "TraceCorePruning and extract record a sequence of degree-one removals, the remaining graph and the resulting face and corner assignments, under the explicit assumption that the remaining graph is nonempty. LocalSuppressionData and suppress contract a degree-two vertex in the full flag map. RibbonSuppressionTransport and assignedReducedSide carry the side assignment through tree removal and degree-two contraction. These are construction and transport counterparts. The definition declarations alone do not prove independence of every removal order or handle discarding the last isolated vertex of an exceptional tree.",
           "statementLabels": [
             "pruning-suppression-definition"
           ],
           "statementNotes": {
-            "pruning-suppression-definition": "TraceCorePruning and extract retain a common actual leaf history, the surviving two-core incidence, and its face/corner transport under the explicit nonempty-core hypothesis. LocalSuppressionData and suppress implement a local degree-two suppression in the full flag map; RibbonSuppressionTransport and assignedReducedSide compose the side assignment with pruning. These are construction and transport counterparts. This entry does not claim that these definition declarations alone prove independence of all pruning orders, or cover discarding the final isolated vertex of an exceptional tree."
+            "pruning-suppression-definition": "TraceCorePruning and extract record a sequence of degree-one removals, the remaining graph and the resulting face and corner assignments, under the explicit assumption that the remaining graph is nonempty. LocalSuppressionData and suppress contract a degree-two vertex in the full flag map. RibbonSuppressionTransport and assignedReducedSide carry the side assignment through tree removal and degree-two contraction. These are construction and transport counterparts. The definition declarations alone do not prove independence of every removal order or handle discarding the last isolated vertex of an exceptional tree."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -915,12 +915,12 @@
             "pruning-suppression-definition"
           ],
           "role": "definition",
-          "note": "TraceCorePruning and extract retain a common actual leaf history, the surviving two-core incidence, and its face/corner transport under the explicit nonempty-core hypothesis. LocalSuppressionData and suppress implement a local degree-two suppression in the full flag map; RibbonSuppressionTransport and assignedReducedSide compose the side assignment with pruning. These are construction and transport counterparts. This entry does not claim that these definition declarations alone prove independence of all pruning orders, or cover discarding the final isolated vertex of an exceptional tree.",
+          "note": "TraceCorePruning and extract record a sequence of degree-one removals, the remaining graph and the resulting face and corner assignments, under the explicit assumption that the remaining graph is nonempty. LocalSuppressionData and suppress contract a degree-two vertex in the full flag map. RibbonSuppressionTransport and assignedReducedSide carry the side assignment through tree removal and degree-two contraction. These are construction and transport counterparts. The definition declarations alone do not prove independence of every removal order or handle discarding the last isolated vertex of an exceptional tree.",
           "statementLabels": [
             "pruning-suppression-definition"
           ],
           "statementNotes": {
-            "pruning-suppression-definition": "TraceCorePruning and extract retain a common actual leaf history, the surviving two-core incidence, and its face/corner transport under the explicit nonempty-core hypothesis. LocalSuppressionData and suppress implement a local degree-two suppression in the full flag map; RibbonSuppressionTransport and assignedReducedSide compose the side assignment with pruning. These are construction and transport counterparts. This entry does not claim that these definition declarations alone prove independence of all pruning orders, or cover discarding the final isolated vertex of an exceptional tree."
+            "pruning-suppression-definition": "TraceCorePruning and extract record a sequence of degree-one removals, the remaining graph and the resulting face and corner assignments, under the explicit assumption that the remaining graph is nonempty. LocalSuppressionData and suppress contract a degree-two vertex in the full flag map. RibbonSuppressionTransport and assignedReducedSide carry the side assignment through tree removal and degree-two contraction. These are construction and transport counterparts. The definition declarations alone do not prove independence of every removal order or handle discarding the last isolated vertex of an exceptional tree."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -949,12 +949,12 @@
             "pruning-suppression-definition"
           ],
           "role": "definition",
-          "note": "TraceCorePruning and extract retain a common actual leaf history, the surviving two-core incidence, and its face/corner transport under the explicit nonempty-core hypothesis. LocalSuppressionData and suppress implement a local degree-two suppression in the full flag map; RibbonSuppressionTransport and assignedReducedSide compose the side assignment with pruning. These are construction and transport counterparts. This entry does not claim that these definition declarations alone prove independence of all pruning orders, or cover discarding the final isolated vertex of an exceptional tree.",
+          "note": "TraceCorePruning and extract record a sequence of degree-one removals, the remaining graph and the resulting face and corner assignments, under the explicit assumption that the remaining graph is nonempty. LocalSuppressionData and suppress contract a degree-two vertex in the full flag map. RibbonSuppressionTransport and assignedReducedSide carry the side assignment through tree removal and degree-two contraction. These are construction and transport counterparts. The definition declarations alone do not prove independence of every removal order or handle discarding the last isolated vertex of an exceptional tree.",
           "statementLabels": [
             "pruning-suppression-definition"
           ],
           "statementNotes": {
-            "pruning-suppression-definition": "TraceCorePruning and extract retain a common actual leaf history, the surviving two-core incidence, and its face/corner transport under the explicit nonempty-core hypothesis. LocalSuppressionData and suppress implement a local degree-two suppression in the full flag map; RibbonSuppressionTransport and assignedReducedSide compose the side assignment with pruning. These are construction and transport counterparts. This entry does not claim that these definition declarations alone prove independence of all pruning orders, or cover discarding the final isolated vertex of an exceptional tree."
+            "pruning-suppression-definition": "TraceCorePruning and extract record a sequence of degree-one removals, the remaining graph and the resulting face and corner assignments, under the explicit assumption that the remaining graph is nonempty. LocalSuppressionData and suppress contract a degree-two vertex in the full flag map. RibbonSuppressionTransport and assignedReducedSide carry the side assignment through tree removal and degree-two contraction. These are construction and transport counterparts. The definition declarations alone do not prove independence of every removal order or handle discarding the last isolated vertex of an exceptional tree."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -981,7 +981,7 @@
       "sectionId": "full-diagram-section",
       "source": {
         "line": 1114,
-        "endLine": 1123
+        "endLine": 1119
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -993,7 +993,7 @@
         "GinibreProducts.Ribbon.TraceReducedCore.exists_standardMarkedClass"
       ],
       "leanNotes": [
-        "Revised existing definition: target the reduced graph and its marked isomorphism class, not a fibre cardinality. MarkedMap has the edge and vertex size parameters, connectedness, minimum degree three, and one indexed oriented mark on each face; Classes is its actual flag-isomorphism quotient. TraceReducedCore retains the original common pruning/suppression data and defect equality, markedSide transports each original peak mark, and exists_standardMarkedClass supplies a corresponding marked representative. The last declaration is a component connecting the construction to the class definition. The fibre definition has moved to marked-reduction-fibre-definition."
+        "This definition concerns the reduced graph and its marked isomorphism class. MarkedMap records vertex and edge counts (the manuscript cardinalities |V| and |E|), connectedness, minimum degree three, and one indexed oriented mark on each face; Classes is its flag-isomorphism quotient. TraceReducedCore records tree removal, degree-two contraction and preservation of the defect. markedSide carries the original marked corner to its assigned side, and exists_standardMarkedClass supplies a corresponding marked representative. The latter is a construction component, rather than a definition of the graph function. The graph function is defined separately at marked-reduction-fibre-definition."
       ],
       "annotationSource": "tex",
       "proofIds": [],
@@ -1020,7 +1020,7 @@
             "reduced-diagram-definition"
           ],
           "statementNotes": {
-            "reduced-diagram-definition": "Revised existing definition: target the reduced graph and its marked isomorphism class, not a fibre cardinality. MarkedMap has the edge and vertex size parameters, connectedness, minimum degree three, and one indexed oriented mark on each face; Classes is its actual flag-isomorphism quotient. TraceReducedCore retains the original common pruning/suppression data and defect equality, markedSide transports each original peak mark, and exists_standardMarkedClass supplies a corresponding marked representative. The last declaration is a component connecting the construction to the class definition. The fibre definition has moved to marked-reduction-fibre-definition."
+            "reduced-diagram-definition": "This definition concerns the reduced graph and its marked isomorphism class. MarkedMap records vertex and edge counts (the manuscript cardinalities |V| and |E|), connectedness, minimum degree three, and one indexed oriented mark on each face; Classes is its flag-isomorphism quotient. TraceReducedCore records tree removal, degree-two contraction and preservation of the defect. markedSide carries the original marked corner to its assigned side, and exists_standardMarkedClass supplies a corresponding marked representative. The latter is a construction component, rather than a definition of the graph function. The graph function is defined separately at marked-reduction-fibre-definition."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -1054,7 +1054,7 @@
             "reduced-diagram-definition"
           ],
           "statementNotes": {
-            "reduced-diagram-definition": "Revised existing definition: target the reduced graph and its marked isomorphism class, not a fibre cardinality. MarkedMap has the edge and vertex size parameters, connectedness, minimum degree three, and one indexed oriented mark on each face; Classes is its actual flag-isomorphism quotient. TraceReducedCore retains the original common pruning/suppression data and defect equality, markedSide transports each original peak mark, and exists_standardMarkedClass supplies a corresponding marked representative. The last declaration is a component connecting the construction to the class definition. The fibre definition has moved to marked-reduction-fibre-definition."
+            "reduced-diagram-definition": "This definition concerns the reduced graph and its marked isomorphism class. MarkedMap records vertex and edge counts (the manuscript cardinalities |V| and |E|), connectedness, minimum degree three, and one indexed oriented mark on each face; Classes is its flag-isomorphism quotient. TraceReducedCore records tree removal, degree-two contraction and preservation of the defect. markedSide carries the original marked corner to its assigned side, and exists_standardMarkedClass supplies a corresponding marked representative. The latter is a construction component, rather than a definition of the graph function. The graph function is defined separately at marked-reduction-fibre-definition."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -1088,7 +1088,7 @@
             "reduced-diagram-definition"
           ],
           "statementNotes": {
-            "reduced-diagram-definition": "Revised existing definition: target the reduced graph and its marked isomorphism class, not a fibre cardinality. MarkedMap has the edge and vertex size parameters, connectedness, minimum degree three, and one indexed oriented mark on each face; Classes is its actual flag-isomorphism quotient. TraceReducedCore retains the original common pruning/suppression data and defect equality, markedSide transports each original peak mark, and exists_standardMarkedClass supplies a corresponding marked representative. The last declaration is a component connecting the construction to the class definition. The fibre definition has moved to marked-reduction-fibre-definition."
+            "reduced-diagram-definition": "This definition concerns the reduced graph and its marked isomorphism class. MarkedMap records vertex and edge counts (the manuscript cardinalities |V| and |E|), connectedness, minimum degree three, and one indexed oriented mark on each face; Classes is its flag-isomorphism quotient. TraceReducedCore records tree removal, degree-two contraction and preservation of the defect. markedSide carries the original marked corner to its assigned side, and exists_standardMarkedClass supplies a corresponding marked representative. The latter is a construction component, rather than a definition of the graph function. The graph function is defined separately at marked-reduction-fibre-definition."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -1122,7 +1122,7 @@
             "reduced-diagram-definition"
           ],
           "statementNotes": {
-            "reduced-diagram-definition": "Revised existing definition: target the reduced graph and its marked isomorphism class, not a fibre cardinality. MarkedMap has the edge and vertex size parameters, connectedness, minimum degree three, and one indexed oriented mark on each face; Classes is its actual flag-isomorphism quotient. TraceReducedCore retains the original common pruning/suppression data and defect equality, markedSide transports each original peak mark, and exists_standardMarkedClass supplies a corresponding marked representative. The last declaration is a component connecting the construction to the class definition. The fibre definition has moved to marked-reduction-fibre-definition."
+            "reduced-diagram-definition": "This definition concerns the reduced graph and its marked isomorphism class. MarkedMap records vertex and edge counts (the manuscript cardinalities |V| and |E|), connectedness, minimum degree three, and one indexed oriented mark on each face; Classes is its flag-isomorphism quotient. TraceReducedCore records tree removal, degree-two contraction and preservation of the defect. markedSide carries the original marked corner to its assigned side, and exists_standardMarkedClass supplies a corresponding marked representative. The latter is a construction component, rather than a definition of the graph function. The graph function is defined separately at marked-reduction-fibre-definition."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -1150,12 +1150,12 @@
             "reduced-diagram-definition"
           ],
           "role": "component",
-          "note": "Revised existing definition: target the reduced graph and its marked isomorphism class, not a fibre cardinality. MarkedMap has the edge and vertex size parameters, connectedness, minimum degree three, and one indexed oriented mark on each face; Classes is its actual flag-isomorphism quotient. TraceReducedCore retains the original common pruning/suppression data and defect equality, markedSide transports each original peak mark, and exists_standardMarkedClass supplies a corresponding marked representative. The last declaration is a component connecting the construction to the class definition. The fibre definition has moved to marked-reduction-fibre-definition.",
+          "note": "This definition concerns the reduced graph and its marked isomorphism class. MarkedMap records vertex and edge counts (the manuscript cardinalities |V| and |E|), connectedness, minimum degree three, and one indexed oriented mark on each face; Classes is its flag-isomorphism quotient. TraceReducedCore records tree removal, degree-two contraction and preservation of the defect. markedSide carries the original marked corner to its assigned side, and exists_standardMarkedClass supplies a corresponding marked representative. The latter is a construction component, rather than a definition of the graph function. The graph function is defined separately at marked-reduction-fibre-definition.",
           "statementLabels": [
             "reduced-diagram-definition"
           ],
           "statementNotes": {
-            "reduced-diagram-definition": "Revised existing definition: target the reduced graph and its marked isomorphism class, not a fibre cardinality. MarkedMap has the edge and vertex size parameters, connectedness, minimum degree three, and one indexed oriented mark on each face; Classes is its actual flag-isomorphism quotient. TraceReducedCore retains the original common pruning/suppression data and defect equality, markedSide transports each original peak mark, and exists_standardMarkedClass supplies a corresponding marked representative. The last declaration is a component connecting the construction to the class definition. The fibre definition has moved to marked-reduction-fibre-definition."
+            "reduced-diagram-definition": "This definition concerns the reduced graph and its marked isomorphism class. MarkedMap records vertex and edge counts (the manuscript cardinalities |V| and |E|), connectedness, minimum degree three, and one indexed oriented mark on each face; Classes is its flag-isomorphism quotient. TraceReducedCore records tree removal, degree-two contraction and preservation of the defect. markedSide carries the original marked corner to its assigned side, and exists_standardMarkedClass supplies a corresponding marked representative. The latter is a construction component, rather than a definition of the graph function. The graph function is defined separately at marked-reduction-fibre-definition."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -1181,8 +1181,8 @@
       ],
       "sectionId": "full-diagram-section",
       "source": {
-        "line": 1159,
-        "endLine": 1171
+        "line": 1155,
+        "endLine": 1167
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -1198,7 +1198,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-102"
+        "paper-proof-099"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -1372,8 +1372,8 @@
       ],
       "sectionId": "full-diagram-section",
       "source": {
-        "line": 1189,
-        "endLine": 1192
+        "line": 1185,
+        "endLine": 1188
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -1539,8 +1539,8 @@
       ],
       "sectionId": "full-diagram-section",
       "source": {
-        "line": 1201,
-        "endLine": 1232
+        "line": 1197,
+        "endLine": 1228
       },
       "uses": [
         "marked-reduction-fibre-definition",
@@ -1558,11 +1558,11 @@
         "GinibreProducts.Ribbon.TraceCorePruning.cycleTraceFace_card"
       ],
       "leanNotes": [
-        "The first theorem splits the exact normalized cumulant into defect -1, defect 0, and positive defects, with dimension weights N, 1, and N^(-h). The second partitions each positive-defect Wick count into actual marked reduced class fibres and directly supports grouped-defect-decomposition. The weight lemmas and tree face theorem support the explicit exceptional terms. degreeTwoCycleFace_card gives one or two boundary faces according to the actual cycle holonomy, while cycleTraceFace_card retains the original trace face count through pruning. Combining these components gives the counting and normalization content of the new proposition; no single listed theorem is represented as a word-for-word formalization of its full geometric statement about disc, annulus, Mobius band, sphere, and projective plane. No new Lean build or full proof certification was performed."
+        "The first theorem splits the exact normalized cumulant into defects -1, 0 and positive defects, with dimension weights N, 1 and N^(-h). The second partitions each positive-defect Wick count into marked reduced class fibres and supports grouped-defect-decomposition. The weight lemmas and tree face theorem supply the exceptional terms. degreeTwoCycleFace_card gives one or two faces according to the edge gluing data around the cycle; cycleTraceFace_card preserves the original trace face count through tree removal. Together these give the counting and normalization content of the proposition. No single listed theorem is a word-for-word formalization of its whole topological classification. No new Lean build or full proof certification was performed in this exposition revision."
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-117"
+        "paper-proof-114"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -1586,7 +1586,7 @@
             "marked-reduced-cumulant-expansion"
           ],
           "statementNotes": {
-            "marked-reduced-cumulant-expansion": "The first theorem splits the exact normalized cumulant into defect -1, defect 0, and positive defects, with dimension weights N, 1, and N^(-h). The second partitions each positive-defect Wick count into actual marked reduced class fibres and directly supports grouped-defect-decomposition. The weight lemmas and tree face theorem support the explicit exceptional terms. degreeTwoCycleFace_card gives one or two boundary faces according to the actual cycle holonomy, while cycleTraceFace_card retains the original trace face count through pruning. Combining these components gives the counting and normalization content of the new proposition; no single listed theorem is represented as a word-for-word formalization of its full geometric statement about disc, annulus, Mobius band, sphere, and projective plane. No new Lean build or full proof certification was performed."
+            "marked-reduced-cumulant-expansion": "The first theorem splits the exact normalized cumulant into defects -1, 0 and positive defects, with dimension weights N, 1 and N^(-h). The second partitions each positive-defect Wick count into marked reduced class fibres and supports grouped-defect-decomposition. The weight lemmas and tree face theorem supply the exceptional terms. degreeTwoCycleFace_card gives one or two faces according to the edge gluing data around the cycle; cycleTraceFace_card preserves the original trace face count through tree removal. Together these give the counting and normalization content of the proposition. No single listed theorem is a word-for-word formalization of its whole topological classification. No new Lean build or full proof certification was performed in this exposition revision."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -1619,7 +1619,7 @@
             "marked-reduced-cumulant-expansion"
           ],
           "statementNotes": {
-            "marked-reduced-cumulant-expansion": "The first theorem splits the exact normalized cumulant into defect -1, defect 0, and positive defects, with dimension weights N, 1, and N^(-h). The second partitions each positive-defect Wick count into actual marked reduced class fibres and directly supports grouped-defect-decomposition. The weight lemmas and tree face theorem support the explicit exceptional terms. degreeTwoCycleFace_card gives one or two boundary faces according to the actual cycle holonomy, while cycleTraceFace_card retains the original trace face count through pruning. Combining these components gives the counting and normalization content of the new proposition; no single listed theorem is represented as a word-for-word formalization of its full geometric statement about disc, annulus, Mobius band, sphere, and projective plane. No new Lean build or full proof certification was performed."
+            "marked-reduced-cumulant-expansion": "The first theorem splits the exact normalized cumulant into defects -1, 0 and positive defects, with dimension weights N, 1 and N^(-h). The second partitions each positive-defect Wick count into marked reduced class fibres and supports grouped-defect-decomposition. The weight lemmas and tree face theorem supply the exceptional terms. degreeTwoCycleFace_card gives one or two faces according to the edge gluing data around the cycle; cycleTraceFace_card preserves the original trace face count through tree removal. Together these give the counting and normalization content of the proposition. No single listed theorem is a word-for-word formalization of its whole topological classification. No new Lean build or full proof certification was performed in this exposition revision."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -1647,12 +1647,12 @@
             "marked-reduced-cumulant-expansion"
           ],
           "role": "component",
-          "note": "The first theorem splits the exact normalized cumulant into defect -1, defect 0, and positive defects, with dimension weights N, 1, and N^(-h). The second partitions each positive-defect Wick count into actual marked reduced class fibres and directly supports grouped-defect-decomposition. The weight lemmas and tree face theorem support the explicit exceptional terms. degreeTwoCycleFace_card gives one or two boundary faces according to the actual cycle holonomy, while cycleTraceFace_card retains the original trace face count through pruning. Combining these components gives the counting and normalization content of the new proposition; no single listed theorem is represented as a word-for-word formalization of its full geometric statement about disc, annulus, Mobius band, sphere, and projective plane. No new Lean build or full proof certification was performed.",
+          "note": "The first theorem splits the exact normalized cumulant into defects -1, 0 and positive defects, with dimension weights N, 1 and N^(-h). The second partitions each positive-defect Wick count into marked reduced class fibres and supports grouped-defect-decomposition. The weight lemmas and tree face theorem supply the exceptional terms. degreeTwoCycleFace_card gives one or two faces according to the edge gluing data around the cycle; cycleTraceFace_card preserves the original trace face count through tree removal. Together these give the counting and normalization content of the proposition. No single listed theorem is a word-for-word formalization of its whole topological classification. No new Lean build or full proof certification was performed in this exposition revision.",
           "statementLabels": [
             "marked-reduced-cumulant-expansion"
           ],
           "statementNotes": {
-            "marked-reduced-cumulant-expansion": "The first theorem splits the exact normalized cumulant into defect -1, defect 0, and positive defects, with dimension weights N, 1, and N^(-h). The second partitions each positive-defect Wick count into actual marked reduced class fibres and directly supports grouped-defect-decomposition. The weight lemmas and tree face theorem support the explicit exceptional terms. degreeTwoCycleFace_card gives one or two boundary faces according to the actual cycle holonomy, while cycleTraceFace_card retains the original trace face count through pruning. Combining these components gives the counting and normalization content of the new proposition; no single listed theorem is represented as a word-for-word formalization of its full geometric statement about disc, annulus, Mobius band, sphere, and projective plane. No new Lean build or full proof certification was performed."
+            "marked-reduced-cumulant-expansion": "The first theorem splits the exact normalized cumulant into defects -1, 0 and positive defects, with dimension weights N, 1 and N^(-h). The second partitions each positive-defect Wick count into marked reduced class fibres and supports grouped-defect-decomposition. The weight lemmas and tree face theorem supply the exceptional terms. degreeTwoCycleFace_card gives one or two faces according to the edge gluing data around the cycle; cycleTraceFace_card preserves the original trace face count through tree removal. Together these give the counting and normalization content of the proposition. No single listed theorem is a word-for-word formalization of its whole topological classification. No new Lean build or full proof certification was performed in this exposition revision."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -1680,12 +1680,12 @@
             "marked-reduced-cumulant-expansion"
           ],
           "role": "component",
-          "note": "The first theorem splits the exact normalized cumulant into defect -1, defect 0, and positive defects, with dimension weights N, 1, and N^(-h). The second partitions each positive-defect Wick count into actual marked reduced class fibres and directly supports grouped-defect-decomposition. The weight lemmas and tree face theorem support the explicit exceptional terms. degreeTwoCycleFace_card gives one or two boundary faces according to the actual cycle holonomy, while cycleTraceFace_card retains the original trace face count through pruning. Combining these components gives the counting and normalization content of the new proposition; no single listed theorem is represented as a word-for-word formalization of its full geometric statement about disc, annulus, Mobius band, sphere, and projective plane. No new Lean build or full proof certification was performed.",
+          "note": "The first theorem splits the exact normalized cumulant into defects -1, 0 and positive defects, with dimension weights N, 1 and N^(-h). The second partitions each positive-defect Wick count into marked reduced class fibres and supports grouped-defect-decomposition. The weight lemmas and tree face theorem supply the exceptional terms. degreeTwoCycleFace_card gives one or two faces according to the edge gluing data around the cycle; cycleTraceFace_card preserves the original trace face count through tree removal. Together these give the counting and normalization content of the proposition. No single listed theorem is a word-for-word formalization of its whole topological classification. No new Lean build or full proof certification was performed in this exposition revision.",
           "statementLabels": [
             "marked-reduced-cumulant-expansion"
           ],
           "statementNotes": {
-            "marked-reduced-cumulant-expansion": "The first theorem splits the exact normalized cumulant into defect -1, defect 0, and positive defects, with dimension weights N, 1, and N^(-h). The second partitions each positive-defect Wick count into actual marked reduced class fibres and directly supports grouped-defect-decomposition. The weight lemmas and tree face theorem support the explicit exceptional terms. degreeTwoCycleFace_card gives one or two boundary faces according to the actual cycle holonomy, while cycleTraceFace_card retains the original trace face count through pruning. Combining these components gives the counting and normalization content of the new proposition; no single listed theorem is represented as a word-for-word formalization of its full geometric statement about disc, annulus, Mobius band, sphere, and projective plane. No new Lean build or full proof certification was performed."
+            "marked-reduced-cumulant-expansion": "The first theorem splits the exact normalized cumulant into defects -1, 0 and positive defects, with dimension weights N, 1 and N^(-h). The second partitions each positive-defect Wick count into marked reduced class fibres and supports grouped-defect-decomposition. The weight lemmas and tree face theorem supply the exceptional terms. degreeTwoCycleFace_card gives one or two faces according to the edge gluing data around the cycle; cycleTraceFace_card preserves the original trace face count through tree removal. Together these give the counting and normalization content of the proposition. No single listed theorem is a word-for-word formalization of its whole topological classification. No new Lean build or full proof certification was performed in this exposition revision."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -1713,12 +1713,12 @@
             "marked-reduced-cumulant-expansion"
           ],
           "role": "component",
-          "note": "The first theorem splits the exact normalized cumulant into defect -1, defect 0, and positive defects, with dimension weights N, 1, and N^(-h). The second partitions each positive-defect Wick count into actual marked reduced class fibres and directly supports grouped-defect-decomposition. The weight lemmas and tree face theorem support the explicit exceptional terms. degreeTwoCycleFace_card gives one or two boundary faces according to the actual cycle holonomy, while cycleTraceFace_card retains the original trace face count through pruning. Combining these components gives the counting and normalization content of the new proposition; no single listed theorem is represented as a word-for-word formalization of its full geometric statement about disc, annulus, Mobius band, sphere, and projective plane. No new Lean build or full proof certification was performed.",
+          "note": "The first theorem splits the exact normalized cumulant into defects -1, 0 and positive defects, with dimension weights N, 1 and N^(-h). The second partitions each positive-defect Wick count into marked reduced class fibres and supports grouped-defect-decomposition. The weight lemmas and tree face theorem supply the exceptional terms. degreeTwoCycleFace_card gives one or two faces according to the edge gluing data around the cycle; cycleTraceFace_card preserves the original trace face count through tree removal. Together these give the counting and normalization content of the proposition. No single listed theorem is a word-for-word formalization of its whole topological classification. No new Lean build or full proof certification was performed in this exposition revision.",
           "statementLabels": [
             "marked-reduced-cumulant-expansion"
           ],
           "statementNotes": {
-            "marked-reduced-cumulant-expansion": "The first theorem splits the exact normalized cumulant into defect -1, defect 0, and positive defects, with dimension weights N, 1, and N^(-h). The second partitions each positive-defect Wick count into actual marked reduced class fibres and directly supports grouped-defect-decomposition. The weight lemmas and tree face theorem support the explicit exceptional terms. degreeTwoCycleFace_card gives one or two boundary faces according to the actual cycle holonomy, while cycleTraceFace_card retains the original trace face count through pruning. Combining these components gives the counting and normalization content of the new proposition; no single listed theorem is represented as a word-for-word formalization of its full geometric statement about disc, annulus, Mobius band, sphere, and projective plane. No new Lean build or full proof certification was performed."
+            "marked-reduced-cumulant-expansion": "The first theorem splits the exact normalized cumulant into defects -1, 0 and positive defects, with dimension weights N, 1 and N^(-h). The second partitions each positive-defect Wick count into marked reduced class fibres and supports grouped-defect-decomposition. The weight lemmas and tree face theorem supply the exceptional terms. degreeTwoCycleFace_card gives one or two faces according to the edge gluing data around the cycle; cycleTraceFace_card preserves the original trace face count through tree removal. Together these give the counting and normalization content of the proposition. No single listed theorem is a word-for-word formalization of its whole topological classification. No new Lean build or full proof certification was performed in this exposition revision."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -1746,12 +1746,12 @@
             "marked-reduced-cumulant-expansion"
           ],
           "role": "component",
-          "note": "The first theorem splits the exact normalized cumulant into defect -1, defect 0, and positive defects, with dimension weights N, 1, and N^(-h). The second partitions each positive-defect Wick count into actual marked reduced class fibres and directly supports grouped-defect-decomposition. The weight lemmas and tree face theorem support the explicit exceptional terms. degreeTwoCycleFace_card gives one or two boundary faces according to the actual cycle holonomy, while cycleTraceFace_card retains the original trace face count through pruning. Combining these components gives the counting and normalization content of the new proposition; no single listed theorem is represented as a word-for-word formalization of its full geometric statement about disc, annulus, Mobius band, sphere, and projective plane. No new Lean build or full proof certification was performed.",
+          "note": "The first theorem splits the exact normalized cumulant into defects -1, 0 and positive defects, with dimension weights N, 1 and N^(-h). The second partitions each positive-defect Wick count into marked reduced class fibres and supports grouped-defect-decomposition. The weight lemmas and tree face theorem supply the exceptional terms. degreeTwoCycleFace_card gives one or two faces according to the edge gluing data around the cycle; cycleTraceFace_card preserves the original trace face count through tree removal. Together these give the counting and normalization content of the proposition. No single listed theorem is a word-for-word formalization of its whole topological classification. No new Lean build or full proof certification was performed in this exposition revision.",
           "statementLabels": [
             "marked-reduced-cumulant-expansion"
           ],
           "statementNotes": {
-            "marked-reduced-cumulant-expansion": "The first theorem splits the exact normalized cumulant into defect -1, defect 0, and positive defects, with dimension weights N, 1, and N^(-h). The second partitions each positive-defect Wick count into actual marked reduced class fibres and directly supports grouped-defect-decomposition. The weight lemmas and tree face theorem support the explicit exceptional terms. degreeTwoCycleFace_card gives one or two boundary faces according to the actual cycle holonomy, while cycleTraceFace_card retains the original trace face count through pruning. Combining these components gives the counting and normalization content of the new proposition; no single listed theorem is represented as a word-for-word formalization of its full geometric statement about disc, annulus, Mobius band, sphere, and projective plane. No new Lean build or full proof certification was performed."
+            "marked-reduced-cumulant-expansion": "The first theorem splits the exact normalized cumulant into defects -1, 0 and positive defects, with dimension weights N, 1 and N^(-h). The second partitions each positive-defect Wick count into marked reduced class fibres and supports grouped-defect-decomposition. The weight lemmas and tree face theorem supply the exceptional terms. degreeTwoCycleFace_card gives one or two faces according to the edge gluing data around the cycle; cycleTraceFace_card preserves the original trace face count through tree removal. Together these give the counting and normalization content of the proposition. No single listed theorem is a word-for-word formalization of its whole topological classification. No new Lean build or full proof certification was performed in this exposition revision."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -1779,12 +1779,12 @@
             "marked-reduced-cumulant-expansion"
           ],
           "role": "component",
-          "note": "The first theorem splits the exact normalized cumulant into defect -1, defect 0, and positive defects, with dimension weights N, 1, and N^(-h). The second partitions each positive-defect Wick count into actual marked reduced class fibres and directly supports grouped-defect-decomposition. The weight lemmas and tree face theorem support the explicit exceptional terms. degreeTwoCycleFace_card gives one or two boundary faces according to the actual cycle holonomy, while cycleTraceFace_card retains the original trace face count through pruning. Combining these components gives the counting and normalization content of the new proposition; no single listed theorem is represented as a word-for-word formalization of its full geometric statement about disc, annulus, Mobius band, sphere, and projective plane. No new Lean build or full proof certification was performed.",
+          "note": "The first theorem splits the exact normalized cumulant into defects -1, 0 and positive defects, with dimension weights N, 1 and N^(-h). The second partitions each positive-defect Wick count into marked reduced class fibres and supports grouped-defect-decomposition. The weight lemmas and tree face theorem supply the exceptional terms. degreeTwoCycleFace_card gives one or two faces according to the edge gluing data around the cycle; cycleTraceFace_card preserves the original trace face count through tree removal. Together these give the counting and normalization content of the proposition. No single listed theorem is a word-for-word formalization of its whole topological classification. No new Lean build or full proof certification was performed in this exposition revision.",
           "statementLabels": [
             "marked-reduced-cumulant-expansion"
           ],
           "statementNotes": {
-            "marked-reduced-cumulant-expansion": "The first theorem splits the exact normalized cumulant into defect -1, defect 0, and positive defects, with dimension weights N, 1, and N^(-h). The second partitions each positive-defect Wick count into actual marked reduced class fibres and directly supports grouped-defect-decomposition. The weight lemmas and tree face theorem support the explicit exceptional terms. degreeTwoCycleFace_card gives one or two boundary faces according to the actual cycle holonomy, while cycleTraceFace_card retains the original trace face count through pruning. Combining these components gives the counting and normalization content of the new proposition; no single listed theorem is represented as a word-for-word formalization of its full geometric statement about disc, annulus, Mobius band, sphere, and projective plane. No new Lean build or full proof certification was performed."
+            "marked-reduced-cumulant-expansion": "The first theorem splits the exact normalized cumulant into defects -1, 0 and positive defects, with dimension weights N, 1 and N^(-h). The second partitions each positive-defect Wick count into marked reduced class fibres and supports grouped-defect-decomposition. The weight lemmas and tree face theorem supply the exceptional terms. degreeTwoCycleFace_card gives one or two faces according to the edge gluing data around the cycle; cycleTraceFace_card preserves the original trace face count through tree removal. Together these give the counting and normalization content of the proposition. No single listed theorem is a word-for-word formalization of its whole topological classification. No new Lean build or full proof certification was performed in this exposition revision."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -1810,8 +1810,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1283,
-        "endLine": 1303
+        "line": 1279,
+        "endLine": 1299
       },
       "uses": [
         "fig:fuss-catalan"
@@ -1829,7 +1829,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-137"
+        "paper-proof-134"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -2012,8 +2012,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1319,
-        "endLine": 1322
+        "line": 1315,
+        "endLine": 1318
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -2177,8 +2177,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1333,
-        "endLine": 1351
+        "line": 1329,
+        "endLine": 1347
       },
       "uses": [
         "fig:corner-factors",
@@ -2196,7 +2196,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-148"
+        "paper-proof-145"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -2345,8 +2345,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1371,
-        "endLine": 1383
+        "line": 1367,
+        "endLine": 1379
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -2360,7 +2360,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-156"
+        "paper-proof-153"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -2479,8 +2479,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1398,
-        "endLine": 1406
+        "line": 1394,
+        "endLine": 1402
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -2611,8 +2611,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1416,
-        "endLine": 1428
+        "line": 1412,
+        "endLine": 1424
       },
       "uses": [
         "fixed-chain-piece-weight"
@@ -2627,7 +2627,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-169"
+        "paper-proof-166"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -2710,8 +2710,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1443,
-        "endLine": 1456
+        "line": 1439,
+        "endLine": 1452
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -2841,8 +2841,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1464,
-        "endLine": 1478
+        "line": 1460,
+        "endLine": 1474
       },
       "uses": [
         "chain-matrix-definition"
@@ -2859,7 +2859,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-184"
+        "paper-proof-181"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -3010,8 +3010,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1509,
-        "endLine": 1517
+        "line": 1505,
+        "endLine": 1513
       },
       "uses": [
         "fig:chain-decoration"
@@ -3023,7 +3023,7 @@
         "GinibreProducts.Decorations.LiteralEndColors"
       ],
       "leanNotes": [
-        "The data split into a positive-length direct word or two positive end records with reserved nonempty middle. The strip, face and side identifications belong to the fixed ribbon presentation rather than a separate scalar edge datum in the listed Lean code."
+        "The data specify either a nonempty direct chain or two nonempty end chains with a reserved nonempty middle. Edge gluing data, face boundaries and the two distinct sides belong to the fixed embedded graph, rather than an extra scalar edge datum in the listed Lean code."
       ],
       "annotationSource": "tex",
       "proofIds": [],
@@ -3050,7 +3050,7 @@
             "edge-decoration-definition"
           ],
           "statementNotes": {
-            "edge-decoration-definition": "The data split into a positive-length direct word or two positive end records with reserved nonempty middle. The strip, face and side identifications belong to the fixed ribbon presentation rather than a separate scalar edge datum in the listed Lean code."
+            "edge-decoration-definition": "The data specify either a nonempty direct chain or two nonempty end chains with a reserved nonempty middle. Edge gluing data, face boundaries and the two distinct sides belong to the fixed embedded graph, rather than an extra scalar edge datum in the listed Lean code."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -3084,7 +3084,7 @@
             "edge-decoration-definition"
           ],
           "statementNotes": {
-            "edge-decoration-definition": "The data split into a positive-length direct word or two positive end records with reserved nonempty middle. The strip, face and side identifications belong to the fixed ribbon presentation rather than a separate scalar edge datum in the listed Lean code."
+            "edge-decoration-definition": "The data specify either a nonempty direct chain or two nonempty end chains with a reserved nonempty middle. Edge gluing data, face boundaries and the two distinct sides belong to the fixed embedded graph, rather than an extra scalar edge datum in the listed Lean code."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -3118,7 +3118,7 @@
             "edge-decoration-definition"
           ],
           "statementNotes": {
-            "edge-decoration-definition": "The data split into a positive-length direct word or two positive end records with reserved nonempty middle. The strip, face and side identifications belong to the fixed ribbon presentation rather than a separate scalar edge datum in the listed Lean code."
+            "edge-decoration-definition": "The data specify either a nonempty direct chain or two nonempty end chains with a reserved nonempty middle. Edge gluing data, face boundaries and the two distinct sides belong to the fixed embedded graph, rather than an extra scalar edge datum in the listed Lean code."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -3144,8 +3144,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1551,
-        "endLine": 1568
+        "line": 1547,
+        "endLine": 1564
       },
       "uses": [
         "fixed-chain-piece-weight"
@@ -3162,7 +3162,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-210"
+        "paper-proof-207"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -3317,8 +3317,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1588,
-        "endLine": 1597
+        "line": 1584,
+        "endLine": 1593
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -3328,7 +3328,7 @@
         "GinibreProducts.Decorations.MixedGraphEdgeData"
       ],
       "leanNotes": [
-        "Expanded prose definition; formal graph decoration packages common vertex colors, outward signs and compatible per-edge data. The fixed ribbon presentation carries cyclic orders and strip/face information."
+        "The formal graph decoration records common vertex colors, outward signs and compatible data on each edge. The fixed embedded graph retains the cyclic orders, edge gluing data including twists, and the incidence of each side with its face. The two sides remain distinct even when they have the same face."
       ],
       "annotationSource": "tex",
       "proofIds": [],
@@ -3355,7 +3355,7 @@
             "compatible-decoration-definition"
           ],
           "statementNotes": {
-            "compatible-decoration-definition": "Expanded prose definition; formal graph decoration packages common vertex colors, outward signs and compatible per-edge data. The fixed ribbon presentation carries cyclic orders and strip/face information."
+            "compatible-decoration-definition": "The formal graph decoration records common vertex colors, outward signs and compatible data on each edge. The fixed embedded graph retains the cyclic orders, edge gluing data including twists, and the incidence of each side with its face. The two sides remain distinct even when they have the same face."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -3421,7 +3421,7 @@
             "compatible-decoration-definition"
           ],
           "statementNotes": {
-            "compatible-decoration-definition": "Expanded prose definition; formal graph decoration packages common vertex colors, outward signs and compatible per-edge data. The fixed ribbon presentation carries cyclic orders and strip/face information."
+            "compatible-decoration-definition": "The formal graph decoration records common vertex colors, outward signs and compatible data on each edge. The fixed embedded graph retains the cyclic orders, edge gluing data including twists, and the incidence of each side with its face. The two sides remain distinct even when they have the same face."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -3447,8 +3447,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1607,
-        "endLine": 1620
+        "line": 1603,
+        "endLine": 1616
       },
       "uses": [
         "corner-tree-table",
@@ -3466,7 +3466,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-226"
+        "paper-proof-223"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -3584,8 +3584,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 1645,
-        "endLine": 1662
+        "line": 1641,
+        "endLine": 1658
       },
       "uses": [
         "marked-reduction-fibre-definition",
@@ -3612,7 +3612,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-237"
+        "paper-proof-234"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -3862,8 +3862,8 @@
       ],
       "sectionId": "uniform-analysis-section",
       "source": {
-        "line": 1700,
-        "endLine": 1736
+        "line": 1696,
+        "endLine": 1732
       },
       "uses": [
         "chain-kernel-analysis",
@@ -3888,7 +3888,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-327"
+        "paper-proof-324"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -4150,8 +4150,8 @@
       ],
       "sectionId": "uniform-analysis-section",
       "source": {
-        "line": 1765,
-        "endLine": 1787
+        "line": 1761,
+        "endLine": 1783
       },
       "uses": [
         "block-preimage-series",
@@ -4168,7 +4168,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-280"
+        "paper-proof-277"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -4284,8 +4284,8 @@
       ],
       "sectionId": "uniform-analysis-section",
       "source": {
-        "line": 1844,
-        "endLine": 1876
+        "line": 1840,
+        "endLine": 1872
       },
       "uses": [
         "chain-matrix-entry"
@@ -4311,7 +4311,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-314"
+        "paper-proof-311"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -4740,8 +4740,8 @@
       ],
       "sectionId": "uniform-analysis-section",
       "source": {
-        "line": 1966,
-        "endLine": 2012
+        "line": 1962,
+        "endLine": 2008
       },
       "uses": [
         "end-chain-encoding-preimages",
@@ -4768,7 +4768,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-362"
+        "paper-proof-359"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -5039,8 +5039,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 2085,
-        "endLine": 2108
+        "line": 2081,
+        "endLine": 2104
       },
       "uses": [
         "singular-endpoint-mass",
@@ -5063,7 +5063,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-390"
+        "paper-proof-387"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -5082,7 +5082,7 @@
             "decoration-sum-bound"
           ],
           "role": "component",
-          "note": "Actual decoration coefficient sum bounded with the E-V color exponent.",
+          "note": "Actual decoration coefficient sum bounded with the |E|-|V| color exponent; the source uses scalar edge and vertex counts.",
           "statementLabels": [
             "decoration-sum-bound"
           ],
@@ -5237,8 +5237,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 2197,
-        "endLine": 2214
+        "line": 2193,
+        "endLine": 2210
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -5364,8 +5364,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 2224,
-        "endLine": 2234
+        "line": 2220,
+        "endLine": 2230
       },
       "uses": [
         "side-convolution-bound",
@@ -5382,7 +5382,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-435"
+        "paper-proof-432"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -5494,8 +5494,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 2272,
-        "endLine": 2280
+        "line": 2268,
+        "endLine": 2276
       },
       "uses": [
         "grouped-defect-decomposition",
@@ -5519,7 +5519,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-455"
+        "paper-proof-452"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -5634,8 +5634,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 2363,
-        "endLine": 2375
+        "line": 2359,
+        "endLine": 2371
       },
       "uses": [
         "side-convolution-bound",
@@ -5647,11 +5647,11 @@
         "GinibreProducts.Limits.literalMarkedGraphSector_le_oneGraph"
       ],
       "leanNotes": [
-        "This is the actual one-graph inequality, rather than its later vanishing consequence. The literal coefficient envelope and face convolution produce the displayed E-dependent constant and k-dependent denominator."
+        "This is the actual one-graph inequality, rather than its later vanishing consequence. The literal coefficient envelope and face convolution produce the displayed edge-count-dependent constant and k-dependent denominator."
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-488"
+        "paper-proof-485"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -5675,7 +5675,7 @@
             "one-pattern-bound"
           ],
           "statementNotes": {
-            "one-pattern-bound": "This is the actual one-graph inequality, rather than its later vanishing consequence. The literal coefficient envelope and face convolution produce the displayed E-dependent constant and k-dependent denominator."
+            "one-pattern-bound": "This is the actual one-graph inequality, rather than its later vanishing consequence. The literal coefficient envelope and face convolution produce the displayed edge-count-dependent constant and k-dependent denominator."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -5701,8 +5701,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 2438,
-        "endLine": 2471
+        "line": 2434,
+        "endLine": 2467
       },
       "uses": [
         "grouped-defect-decomposition",
@@ -5723,7 +5723,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-528"
+        "paper-proof-525"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -5869,8 +5869,8 @@
       ],
       "sectionId": "wishart-section",
       "source": {
-        "line": 2596,
-        "endLine": 2624
+        "line": 2592,
+        "endLine": 2620
       },
       "uses": [
         "tree-pruning-preimages",
@@ -5892,7 +5892,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-592"
+        "paper-proof-589"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -6131,8 +6131,8 @@
       ],
       "sectionId": "wishart-section",
       "source": {
-        "line": 2684,
-        "endLine": 2705
+        "line": 2680,
+        "endLine": 2701
       },
       "uses": [
         "matrix-determinant",
@@ -6150,7 +6150,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-633"
+        "paper-proof-630"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -6294,8 +6294,8 @@
       ],
       "sectionId": "uniform-coefficients-appendix",
       "source": {
-        "line": 2792,
-        "endLine": 2822
+        "line": 2788,
+        "endLine": 2818
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -6310,7 +6310,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-685"
+        "paper-proof-682"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -6459,8 +6459,8 @@
       ],
       "sectionId": "face-convolution-appendix",
       "source": {
-        "line": 2849,
-        "endLine": 2865
+        "line": 2845,
+        "endLine": 2861
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -6473,7 +6473,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-701"
+        "paper-proof-698"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [

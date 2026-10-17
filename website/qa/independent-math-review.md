@@ -1,75 +1,48 @@
-# Independent Section 4 mathematical interface audit
+# Independent audit of set and cardinality notation
 
-Date: 2026-10-17. Reviewer: independent_chain_audit.
+Reviewed prose candidate: `revised.tex`, SHA-256 `9b8e64758de99d2e548f2fec9f43364c299b6a87a82948bea4871c4e4736ead6`.
 
-Reviewed candidate: `section4/revised.tex`.
+Baseline: `audit-baseline-2809.tex`, SHA-256 `2809065584db462ea7ac92ad5f38e9925d9645cebc55c1a0968d58c37b17cb8f`.
 
-- Whole-file SHA-256: `c9b80707f7607b45204f0e0c86997167be548f76612ec6a89ddc2dd92ce57540`.
-- Section 4 UTF-8/LF text SHA-256: `959da4d70c7c0fbeab7799089423ded94696883149f2dd89cef535cf2cc1f914`.
-- Baseline: `baseline-plain.tex` in this review directory.
-- Integrated final manuscript SHA-256: `2fda48c9ad0a85409071e09146fb014f8037ec65c1c38d034a9554b41f80f47d` (`final-plain.tex`). Its Section 4 is textually identical to the audited candidate's Section 4.
+Final integrated source: `../final-plain.tex`, SHA-256 `832fdd621234e62c96bfda46269e153e35a624c8de86e96cb84cc24cec56239d`.
 
-## Result and scope
+## Scope and verdict
 
-The revised Section 4 preserves the three matrix-coefficient estimates and the three decorated-edge estimates of the baseline. The matrix estimates have been moved to Proposition 4.1 and expressed in the original lower colors. The complete-edge statements now follow in a lemma. I found no unresolved mathematical defect in this reorganization after the local index typo described below was repaired.
+This review covers the full-body conversion from scalar graph-size aliases `E,V` to the cardinalities `|E|,|V|`, the shorter reduced-graph definition, and the associated count-proof notation. No unresolved mathematical issue was found within this scope. This is not a new proof audit of the whole main theorem, a Lean build or a visual certification.
 
-This is a scoped mathematical audit of the reorganized coefficient argument and its immediate Section 3 and Section 5 interfaces, supplemented by the terminology compatibility check below. It is not a full proof audit of the main theorem or a Lean build certification. No LaTeX compilation result is used as mathematical evidence here.
+The new definition makes `E,V` the edge and vertex sets of the fixed reduced graph. It uses their cardinalities in every numerical role. Later `\deg_S(v)` occurrences are preserved, as requested in the latest author clarification; only the introductory notation sentence was removed. The half-edge definition already defines degree.
 
-## Dependency and domain check
+## Concrete mathematical checks
 
-The dependency order is non-circular:
+- The reduced-graph degree sum remains `sum(deg−2)=2|E|−2|V|=2h`; hence `1≤|V|≤2h`, `h+1≤|E|≤3h`, and `3h−|E|=sum(deg−3)`. Trivalence remains equivalent to `|E|=3h` and yields `|V|=2h`.
+- Euler's formula uses `|V|−|E|+s`. The defect definition is now stated next to the topological index as `h=|E|−|V|`. Tree and single-cycle indices are unchanged.
+- The side-count lattice has `2|E|` coordinates. The constrained graph integral has `2|E|−s` free coordinates. Multiplying their scaling, the `s` marks and the `|E|` kernels of degree `−3/2` gives exponent `|E|/2`, matching both the Riemann-sum normalization and the subsequent leading coefficient.
+- All local-color factors now use `((K+1)^2/2)^{|V|}`, `(K+1)^{|V|}`, and numerical edge factors `C_s^{|E|}` or `C^{|E|}`. The color exponent reduces to `2|E|−|V|−d`, and removal of the `|E|−d` block factors leaves `h=|E|−|V|`.
+- The regular-edge subset size is `k=|E|−|J|`. The nonleading graph estimate is `a_N^{−(3h−|E|+|J|)/2}`. Its vanishing criterion, the all-singular exponent `|E|/2`, and the trivalent cancellation are unchanged mathematically.
+- The fixed-graph upper bound uses `C_s^{|E|}(p+|E|)^{k/2}` and the proof uses the same numerical `p+|E|` bound. There are `2^{|E|}` subsets `J`.
+- A proof-local integer `q` indexes varying edge counts in the global map bound. It is not a set-valued summation variable. The number of vertices is `q−h`, the degree compositions have `q−h` parts summing to `2q`, and the factorial quotient is `(2q)!/(q!(q−h)!)`. Its factorization as `binom(2q,q) q!/(q−h)!` yields the same bound `4^q q^h`. The tail proof sums over `h+1≤q≤3h`.
+- The shortened definition no longer repeats inherited face data, but the contraction explicitly keeps its surface embedding, twists, face labels and directions. The isomorphism, decoration and reconstruction rules still preserve those data and the original corner-to-side mark assignment. Their multiplicities and symmetry argument are unchanged.
 
-1. Section 3 defines the block matrix, joining matrix, formal geometric series, edge decorations and the identity `G = L M R` for the block-sequence case.
-2. Section 4.1 computes the matrix and proves its coefficientwise positive split.
-3. Appendix A supplies the normalized Fuss-series coefficient and tail estimates and the scalar divided-difference coefficient asymptotic.
-4. Section 4.2 convolves the finite positive multiplier with that scalar sequence and proves Proposition 4.1.
-5. Section 4.3 includes the finite end-chain factors, handles direct chains separately, and proves the complete-edge estimates.
-6. The final split and Section 5 use the complete-edge estimates, rather than applying a middle-block estimate to an entire decorated edge.
+## Issues found and repaired before the freeze
 
-The bounds retain all nonnegative integer side lengths, including zero. The relative asymptotic retains the necessary condition that both side lengths tend to infinity, uniformly over K and the allowed colors. A direct chain is not assigned an artificial matrix factor: its singular part is zero. Neither the middle block sequence nor the complete edge includes retained-vertex corners; those occur once in the graph product. Terminal lower turns remain assigned to the end chains.
+1. The new count statement allowed every positive integer edge count, but its factorial proof initially used `(q−h)!` without excluding empty classes. The final proof first notes that the count is zero outside `h+1≤q≤3h`, so every factorial and composition in the proof has its proper domain.
+2. The shortened definition initially removed the only explicit instruction to forget colors and internal chain data. The final contraction definition restores that short clause. Thus `S` remains the uncolored reduced graph over which all color decorations are summed; the change does not accidentally retain colors as part of its isomorphism class.
 
-## Recomputed constants
+Both were local definition/proof-domain issues introduced during shortening. Neither remains unresolved in the frozen candidate.
 
-Set `a = K-i`, `b = K-j`, with `0 <= i,j < K`. From `rho_K tau_K^K = 1/(K+1)`:
+## Mechanical comparison and independent count check
 
-\[
-\rho_K^2ab\tau_K^{a+b}
-=\frac{(K-i)(K-j)\tau_K^{-i-j}}{(K+1)^2},
-\]
+`audit_cardinality_changes.py` and `independent-cardinality-checks.json` record the exact reviewed hashes. They verify:
 
-and
+- all 137 ordered labels are unchanged;
+- the main theorem environment and the full Section 4 body are unchanged;
+- all seven expectation-macro occurrences remain unchanged;
+- all six later degree-notation formulas agree after the intended cardinality conversion;
+- the only remaining bare `E,V` in the body are their set declarations;
+- the baseline has 965 parsed body math spans and the candidate 963, with their normalized changes retained in the receipt for inspection.
 
-\[
-\rho_K^2\min(a,b)\tau_K^{a+b-1}
-=\frac{\min(K-i,K-j)\tau_K^{-i-j-1}}{(K+1)^2}.
-\]
+The changed definitions, moved `h` declaration and local `q` formulas were checked mathematically rather than inferred from string replacement. A separate reviewer checked the global count/dimension interface in `math-count-review.md`, including exact correspondence of 110 mathematical spans in the fixed-limit/fixed-bound region. Its finite factorial checks are supplementary evidence, not a proof of an unbounded statement.
 
-Thus dividing the first mass by `K+1` gives the stated singular upper-bound constant; multiplying it by the scalar asymptotic factor `sqrt(K)/(sqrt(2 pi)(K+1)^(3/2))` gives the stated leading constant. The regular estimate retains its additional `tau_K^(-1)` and product denominator. No factor of rho, tau or K has been lost in the reindexing.
+## Final integrated binding
 
-The critical normalization in the complete-edge lemma divides only by the positive finite values of L and R. The regular estimate uses the finite critical value of the regular part. The text does not divide by the generally divergent full-chain or full-edge critical value.
-
-## Uniform convolution check
-
-The singular finite multiplier is `uv f g Theta_(a-1) Theta_(b-1)`. Its critical mass is exactly `rho_K^2 ab tau_K^(a+b)`. Every normalized summand is a product of critical-normalized powers of F with powers at most `2K`, and a fixed shift. Appendix A therefore gives the required product coefficient bound and uniformly summable tails.
-
-The scalar divided difference has coefficient `b_(K,x+y)` when `x >= 0, y >= 1`, and zero when `y = 0`. Its leading asymptotic depends on the sum of the residual lengths. The proof separately controls the part of the finite-factor convolution below half the total and the complement, with the latter bounded by a relative error tending to zero as the smaller side tends to infinity. The proof does not replace exact singular coefficients by a function only of the total side length.
-
-The two end chains together have shifts at most two and F powers at most `4K` per side. After inclusion in the singular finite multiplier these become shifts at most three and powers at most `6K`. These fixed multiples remain within Appendix A's uniform range. Hence the same normalized convolution proof yields the stated edge bound and asymptotic uniformly over decorations. A direct chain has at most two upper turns and four monotone runs, giving a sufficient `d <= 7K`; its normalized series has the stated product bound. The constant series of a one-edge direct chain satisfies the bound, including the zero-degree coefficient.
-
-## Repaired finding
-
-An early candidate renamed the normalized coefficients from `t_ij` to `t_pq` but left `[u^i v^q]` in their defining numerator. This was a local mathematical indexing error: the written quantities would not sum to one. I reported it to the author agent, who repaired it to `[u^p v^q]`. The final bound hash above contains the corrected expression. No repair to the intended theorem strength was required.
-
-## Supplementary exact checks
-
-`independent_chain_checks.py` constructs the block matrix directly from the Section 3 combinatorial formula, sums `B (D B)^(L-1)` to the truncation limit, and independently constructs the positive singular and regular parts. Exact integer arithmetic verified all 4,459 coefficients in every matrix entry for `K=1,...,6`, with each side degree from zero through six. This also checks the asymmetric scalar kernel support and the K=1 case.
-
-Exact rational arithmetic verified 8,610 constant conversions for `K=1,...,20` and every pair of original lower colors. All Section 4 references resolve, and the candidate has no duplicate labels. The output is recorded in `independent-chain-checks.json` with the candidate hash. These finite calculations supplement the symbolic audit; they do not prove uniform asymptotics.
-
-## Short readability assessment
-
-The revised opening states the full-edge identity before the matrix proposition and explains which factors are fixed and which are summed. The first result uses the original colors instead of asking the reader to remember a reversed index convention. Reversed indices and Theta occur only after the main statement, in the explicit computation. The later complete-edge lemma and the direct-chain case make the downstream use clear. This organization implements the user's proposed distinction without dropping the estimates needed in Section 5.
-
-## Integrated terminology compatibility check
-
-I independently read [LZ25v2, Section 2.1](https://arxiv.org/html/2508.17838v2#S2.SS1), including Definitions 2.1–2.3. Its embedding description supports the revised basic ribbon-graph definition. Its marks are graph vertices, and its reduction preserves marked degree-two vertices. The integrated manuscript explicitly keeps corner visits and marked sides and suppresses all degree-two vertices, so it does not import that different marking convention into the existing reconstruction count. The tree deletion and chain suppression retain the same induced strip attachments, including twists. The change from thickening data to a cellular embedding therefore preserves the colors, face boundaries and local corner data used by the audited Section 4 interface. No contraction or coefficient formula was changed by these terminology paragraphs.
+I independently compared the final integrated source at SHA `832fdd621234e62c96bfda46269e153e35a624c8de86e96cb84cc24cec56239d` with the reviewed candidate at SHA `9b8e64758de99d2e548f2fec9f43364c299b6a87a82948bea4871c4e4736ead6`. After line-ending normalization, their document bodies are identical. All ordered labels are identical. The mathematical verdict here therefore applies to the final integrated body. The native-figure prefix changes are covered separately by the figure audit.

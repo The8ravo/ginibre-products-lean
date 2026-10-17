@@ -1,38 +1,50 @@
 # Independent fresh-reader review
 
-Reviewed file: `final-plain.tex`
+Scope: the revised ribbon-graph, side, corner, marking, and contraction language in Section 2; downstream terminology in Sections 3–6; and direct inspection of the three changed figure previews. This is a scoped readability and definition audit, not a complete proof audit or compilation certificate.
 
-SHA-256: `2fda48c9ad0a85409071e09146fb014f8037ec65c1c38d034a9554b41f80f47d`
+Reviewed text candidate: `text/revised.tex`, SHA-256 `9bef003e930b28b8fbfff7ac93986d5a6f37bf5f420a081864915c258dff5ceb`.
 
-Scope: a fresh expert reading of Section 2 definitions and reductions; the local objects needed from Section 3; Section 4's opening, main proposition, proof organization, and decorated-edge consequence; affected uses in Section 5. This is a scoped terminology and readability review. It does not certify full mathematical proof closure, the Lean proof boundary, compilation, or graphical layout.
+Final integrated source reviewed: `final-plain.tex`, SHA-256 `832fdd621234e62c96bfda46269e153e35a624c8de86e96cb84cc24cec56239d`.
 
-## Findings
+## Result
 
-No unresolved blocking issue was found within this scope. The final version addresses the user's requested order: the displayed identity for the full edge comes first, Proposition 4.1 estimates the chain matrix, and the later lemma includes the fixed end chains. The proposition no longer asks readers to understand the end-chain normalization before seeing what the matrix itself contributes.
+The revised language is substantially easier to follow. It introduces the ribbon graph as an embedded finite graph with disc faces, then defines half-edges, sides, boundary circuits, and corners through familiar graph and face language. It no longer asks readers to learn vertex discs, edge strips, a ribbon neighborhood, or a pruned core before understanding the counting argument. No new technical alias replaces those objects.
 
-The opening explicitly restricts `G = L M R` to an edge containing a block sequence. It states that direct chains have no matrix factor, and identifies the excluded retained-vertex corners. This is necessary: the displayed identity should not be read as a universal formula for every edge decoration. Both qualifications are visible before the proposition.
+The simplification preserves the information used later: separate occurrences of the two edge sides, repeated visits to a vertex, cyclic orders, twists, labels and directions of faces, and the precise movement of marked boundary visits. The contraction description makes the two operations visible and separates trees and graphs with one cycle before replacing degree-two chains. The latter description also covers loops and parallel edges.
 
-The proposition uses only the existing chain matrix, its original color indices, the two coefficient indices, and the critical parameters. Reversed indices, the finite sum `Theta`, and the divided difference are introduced in the calculation that needs them. The forward reference specifying the positive split is acceptable: the proposition asserts existence and estimates, while the following subsection constructs it. The proof order is visible after the statement.
+One local terminology residue was found in the candidate: Section 3.2 started with “Read the colors along a suppressed chain.” The final integrated version now says “Read the colors along a degree-two chain”, consistent with the preceding definition. This corrects wording without changing the block definition. Stable internal labels and the later statement that matrix arguments are suppressed do not introduce reader-facing graph terminology. A fresh scan of the integrated fallback confirms that its visible labels now say vertex, edge, remove trees, contract chains, and gluing data. The final reduced-graph caption uses Euler's formula directly, consistent with its embedded-graph presentation.
 
-One minor sentence fragment in the proof was found during reading: the phrase introducing the displayed constant identities lacked a predicate. The frozen version uses “The constants satisfy”, which resolves it without changing mathematics. No remaining repair is requested from this review.
+No other meaning or readability failure was identified in this scope.
 
-## Exact source comparison
+## Source fidelity
 
-Primary source checked directly: Liu–Zou, arXiv:2508.17838v2, [Section 2.1, Definitions 2.1–2.3](https://arxiv.org/html/2508.17838v2#S2.SS1).
+The exact shared source is Liu–Zou, [arXiv:2508.17838v2, Section 2.1, Definitions 2.1–2.3](https://arxiv.org/html/2508.17838v2#S2.SS1), read directly in this review session's preceding source comparison. Its embedding-based definition supports the manuscript's closed-surface specialization and permits nonorientability. The contraction terminology also matches its tree-collapse and degree-two-removal operations. The manuscript explicitly retains its different mark convention: the source marks vertices, whereas this count remembers corner visits and assigns them to sides. Consequently all degree-two vertices can be removed here. The revised text does not silently identify those conventions.
 
-The source defines ribbon graphs through embeddings in compact surfaces with disc faces and permits nonorientability. The manuscript adopts the closed-surface specialization appropriate to complete Wick pairings. Its vertex discs and edge strips explain the embedding locally without replacing that definition.
+## Direct figure inspection
 
-The source places marks at vertices and retains marked degree-two vertices in a diagram. The manuscript instead retains original corner visits and, after reduction, marked sides. It explicitly states this difference and explains why it suppresses all degree-two vertices. The source attribution therefore supports the common terminology and contraction operations without asserting identical marking conventions.
+The following current 150-dpi PNGs were opened and inspected directly:
 
-The added notions of colors, matrix arrows, sides, boundary circuits, and corners are defined locally before their later uses. They supply the extra data needed for this product model. The text does not suggest that the source already contains the new colored boundary data or transfer-matrix construction.
+- `figures/source/output/png/polygon-gluing.png`: labels now say vertex and edge. Their leaders point to the intended objects; colors, pairing letters, matrix arrows, star and displayed quotient still match the caption. No clipping or symbol collision was seen.
+- `figures/source/output/png/reduction.png`: the intermediate graph is labeled “After removing trees”, and the arrows say “remove trees” and “contract chains”. The three panels visibly carry the mark from the removed tree to its boundary visit and then a reduced side. The stated vertex and edge counts match the caption.
+- `figures/source/output/png/chain-decoration.png`: the fixed edge data now say gluing data, consistent with the prose. The two end chains, middle matrix entry and complete `G = L M R` formula remain separated and readable. The loop example still has two separate incidences at its supporting vertex.
 
-## Cross-section readability checks
+These three previews were directly inspected in the initial pass. The final cardinality revision was followed by another direct inspection of `reduction.png` and `marked-reduced.png`, as recorded below. The separate figure-production review covers all nine figures. This report does not claim a fresh all-nine visual inspection.
 
-- Section 2 separates an underlying embedded graph from its original corner marks and subsequent marked-side reduction. Loops have two half-edges, repeated boundary visits remain separate, and twists are retained by strip attachments.
-- The names “reduced ribbon graph” and “diagram” are explicitly made synonyms here; the change from the source's marked-vertex convention is explained immediately after the definition.
-- Section 3 defines lower and upper turns before using them to define blocks. It identifies ownership of the exterior lower turns, so the three factors in the opening of Section 4 have a recoverable meaning.
-- The critical-value paragraph distinguishes finite local factors from a chain-matrix entry that may diverge. The later decorated-edge estimate normalizes by the finite end factors rather than by the full chain entry.
-- Section 5 uses the decorated-edge lemma for full-edge estimates and the matching leading asymptotic for the fixed-graph limit. The matrix proposition remains the analytic input, and the local color factors retain their later role.
-- The text distinguishes total-side-length bounds and leading asymptotics from the product estimate for the remainder; it does not claim that exact coefficients depend only on the sum of the two indices.
+## Final short-definition and cardinality pass
 
-Status: scoped readability and definition-attribution pass complete, with no unresolved requested correction. Coefficient estimates and global proof closure require their separate mathematical reviews.
+The final Definition 2.5 is short and readable. It defines `E` and `V` as sets and uses `|E|` and `|V|` for their sizes. It introduces no extra display or abbreviation for those sizes. The earlier definition already supplies face labels and directions for trace gluings, and the immediately preceding contraction definition explicitly preserves them; the later isomorphism paragraph also identifies them among the retained data. Their removal from the longer repeated paragraph does not leave the marked reduction ambiguous.
+
+The essential instruction to forget colors and internal chain data is retained in the contraction definition. It is therefore clear that a reduced graph records the uncolored embedded graph, while the decorations restore the removed information. The mark still refers to a side of a specified face and remains a boundary visit rather than an unqualified supporting vertex.
+
+The invariant `h` is introduced in the Euler-characteristic discussion after the definition, where its role is immediately explained. Earlier figure captions now use `|E|-|V|` directly. The generic degree is already defined by half-edges, so retaining the usual `deg_S` notation where it is actually used does not require a separate introductory line in Definition 2.5. Section 3 no longer introduces a conflicting scalar `E`, and the beginning of Section 5 consistently speaks of `|V|` vertices and `h=|E|-|V|`.
+
+The two current PNGs with cardinality bars were opened directly. The labels remain legible and separated from the drawings. Their counts agree with the illustrated graphs: the reduction panels have `(|V|,|E|)=(18,19),(11,12),(2,3)`; the three reduced examples have `(2,3),(1,2),(2,3)`. The ordinary degree labels in the reduced examples remain readable. No new collision or clipping was seen.
+
+Directly inspected final PNG SHA-256 values:
+
+- `reduction.png`: `704b8bf22931acac3f7df9872ac1a69025dd5f817de5a711c84c949283fcdb03`.
+- `marked-reduced.png`: `e43afd47cd425ca26ccbfc3b59b4d5719c6bfd6d7b97f7c34a787123f99863d2`.
+
+## Completion status
+
+Scoped fresh reading complete on the final integrated source hash above. The one terminology correction was checked, and no unresolved requested repair remains. No additional definition, notation, or graph object is recommended. This does not upgrade the review to a whole-theorem proof or publication-layout audit.

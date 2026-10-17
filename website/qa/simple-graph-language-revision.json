@@ -1,0 +1,9 @@
+{
+  "status": "integrated",
+  "plainSha256": "832fdd621234e62c96bfda46269e153e35a624c8de86e96cb84cc24cec56239d",
+  "labels": 137,
+  "figures": 9,
+  "statements": 36,
+  "mainTheoremUnchanged": true,
+  "parentEdit": "suppressed chain -> degree-two chain; new native figure fallback"
+}

@@ -270,7 +270,7 @@
         "factorization-moment",
         "topological-index"
       ],
-      "note": "Ribbon/TraceGluing.lean:52–55 and Ribbon/TraceGraph.lean:26–38. traceFlagMap retains strip/ribbon data; traceGraph is only its incidence multigraph.",
+      "note": "Ribbon/TraceGluing.lean:52–55 and Ribbon/TraceGraph.lean:26–38. traceFlagMap retains the embedded graph's edge gluing data, including twists and face-side incidence; traceGraph is only its incidence multigraph.",
       "role": "definition",
       "match": []
     },
@@ -338,7 +338,7 @@
       "scopeLabels": [
         "reduced-diagram-definition"
       ],
-      "note": "Ribbon/TraceReducedCore.lean:22–34 packages pruning, degree-two suppression, connectivity, minimum degree and defect preservation. MarkedMap gives the finite standard carrier for a marked representative. This is a scoped reduced-graph S, not the unrelated SideIncidence argument also often named S.",
+      "note": "Ribbon/TraceReducedCore.lean:22–34 records tree removal, degree-two contraction, connectivity, minimum degree and preservation of the defect. MarkedMap is the finite carrier for a marked representative. This is the reduced graph S in this construction, not the unrelated SideIncidence parameter also named S.",
       "role": "definition",
       "match": []
     },
@@ -353,7 +353,7 @@
       "scopeLabels": [
         "reduced-diagram-definition"
       ],
-      "note": "Ribbon/TraceReducedCore.lean:90–99. markedSide transports the original peak corner through pruning/suppression; mark is the oriented start flag encoding that side.",
+      "note": "Ribbon/TraceReducedCore.lean:90–99. markedSide carries the original marked corner through tree removal and degree-two contraction; mark is the oriented start flag encoding its assigned side.",
       "role": "definition",
       "match": [
         "\\zeta_r"
@@ -410,7 +410,7 @@
       "scopeLabels": [
         "topological-index"
       ],
-      "note": "Ribbon/Multigraph.lean:120–121 and Ribbon/DegreeBounds.lean:29–30. Direct definitions are integer E−V. They are not standalone definitions of surface genus or crosscap number.",
+      "note": "Ribbon/Multigraph.lean:120–121 and Ribbon/DegreeBounds.lean:29–30. The direct definition is edgeCount minus the cardinality of Vertex, as an integer: the manuscript |E|-|V|. These are not standalone definitions of surface genus or crosscap number.",
       "role": "definition",
       "match": []
     },
@@ -442,7 +442,7 @@
         "one-face",
         "two-faces"
       ],
-      "note": "Section 6 uses only the local exceptional abbreviations C_{K,-1} and C_{K,0}: respectively, the actual original one-face tree count and the one- or two-face cycle-core count. connectedGraphDefectCount is their common formal cardinality carrier at defects -1 and 0, with the number of faces specified by the local arguments. Positive defects are written in the manuscript as sums of marked reduced graph functions; this symbol has no global C_{K,h} aliases.",
+      "note": "Section 6 uses only the local exceptional abbreviations C_{K,-1} and C_{K,0}: the original one-face tree count and the count of one- or two-face gluings whose remaining graph is a cycle. connectedGraphDefectCount is their common formal cardinality representation at defects -1 and 0, with the face count specified by its local arguments. Positive-defect counts are written as sums of marked reduced graph functions; this symbol has no global C_{K,h} alias.",
       "role": "definition",
       "match": []
     },
@@ -600,7 +600,7 @@
         "end-chain-encoding-preimages",
         "end-chain-factors"
       ],
-      "note": "Decorations/EndChainMass.lean:28–35 and MixedEdgeWeights.lean:23–29. Data encode decreasing versus increasing colors, with outward decreasing represented by true. Strip information is retained in the host map, not an extra copy inside EndChainData.",
+      "note": "Decorations/EndChainMass.lean:28–35 and MixedEdgeWeights.lean:23–29. Data specify decreasing or increasing colors, with an outward decreasing step represented by true. Edge gluing data remain in the fixed embedded graph, rather than an extra copy inside EndChainData.",
       "role": "definition",
       "match": [
         "\\delta_x,\\delta_y"
@@ -1231,7 +1231,7 @@
         "graph-integral-definition",
         "graph-integral"
       ],
-      "note": "The integral uses ordinary volume on (FreeSide d → ℝ), with card FreeSide + card Face = 2 card Edge (GraphIntegral.lean:173–207). Thus this is 2E−s dimensional omitted-coordinate measure, not induced Euclidean surface measure. The chart-swap result proves independence from the omitted coordinate; a one-side face has d f=0.",
+      "note": "The integral uses ordinary volume on (FreeSide d → ℝ), with card FreeSide + card Face = 2 card Edge (GraphIntegral.lean:173–207). Thus this is 2|E|−s dimensional omitted-coordinate measure, not induced Euclidean surface measure. The chart-swap result proves independence from the omitted coordinate; a one-side face has d f=0.",
       "role": "definition",
       "match": []
     },
@@ -1259,7 +1259,7 @@
     },
     {
       "id": "limits-graph-side-sum",
-      "tex": "\\sum_{m\\in\\Lambda_S(n)}\\left(\\prod_r m_{\\zeta_r}\\right)\\prod_e w_{m_e^u+m_e^v}",
+      "tex": "\\sum_{m\\in\\Lambda_S(n)}\\left(\\prod_r m_{\\zeta_r}\\right)\\prod_e(m_e^u+m_e^v+1)^{-3/2}",
       "title": "Marked graph side-length sum",
       "qualifiedNames": [
         "GinibreProducts.Estimates.graphSideSum"
@@ -1267,13 +1267,13 @@
       "scopeLabels": [
         "moving-fiber-riemann"
       ],
-      "note": "Exact finite sum at Estimates/SideSumDefinition.lean:18–22, over LiteralSideCounts. The marked count m⟨f,none⟩ is retained rather than replaced by n f in this definition.",
+      "note": "Exact finite sum at Estimates/SideSumDefinition.lean:18–22, over LiteralSideCounts. The marked count m⟨f,none⟩ is retained rather than replaced by n f in this definition. The displayed product spells out graphEdgeWeight rather than introducing a manuscript w_m alias.",
       "role": "definition",
       "match": []
     },
     {
       "id": "limits-normalized-graph-side-sum",
-      "tex": "a_N^{-E/2}\\sum_{m\\in\\Lambda_S(n)}\\left(\\prod_r m_{\\zeta_r}\\right)\\prod_e w_{m_e^u+m_e^v}",
+      "tex": "a_N^{-|E|/2}\\sum_{m\\in\\Lambda_S(n)}\\left(\\prod_r m_{\\zeta_r}\\right)\\prod_e(m_e^u+m_e^v+1)^{-3/2}",
       "title": "Normalized side-length sum",
       "qualifiedNames": [
         "GinibreProducts.Estimates.normalizedGraphSideSum",
@@ -1283,7 +1283,7 @@
       "scopeLabels": [
         "moving-fiber-riemann"
       ],
-      "note": "normalizedGraphSideSum takes an arbitrary real scale a; E is card Edge (SideSumDefinition.lean:24–26). For the paper substitute a=edgeScale N (K N). side_sum_limit is uniform over integer n with ε≤n/a≤M and eventually over real a→∞; the composition theorem supplies the moving N scale.",
+      "note": "normalizedGraphSideSum takes an arbitrary real scale a; the exponent uses card Edge=|E| (SideSumDefinition.lean:24–26). For the paper substitute a=edgeScale N (K N). side_sum_limit is uniform over integer n with ε≤n/a≤M and eventually over real a→∞; the composition theorem supplies the moving N scale. The graphEdgeWeight factors are displayed explicitly without a w_m alias.",
       "role": "definition",
       "match": []
     },
@@ -1404,7 +1404,7 @@
         "large-defect-tail",
         "all-graph-tail"
       ],
-      "note": "defectTerm uses h:ℤ and integer zpow for N (DefectTruncation.lean:30–32). The literal finite-class sector uses h:ℕ and real exponent −(h:ℝ), and includes the sum over E and actual map classes (ActualFixedGraphSector.lean:34–43). The bridge theorem converts exponents and substitutes an exact unweighted count equality. DefectTruncation.lean:30–32 defines lambda(K)^(-sum n) times the original count times N^(-h). This specializes to the N multiplier in the tree sector and no N multiplier in the cycle sector. The paper does not give this expression an extra symbol. For positive h, the revised manuscript writes the original Wick count as the sum over marked reduced fibres. The formal defect-count carrier and its exact class partition provide that identification; no global manuscript C_{K,h} is introduced.",
+      "note": "defectTerm uses h:ℤ and integer zpow for N (DefectTruncation.lean:30–32). The literal finite-class sector uses h:ℕ and real exponent −(h:ℝ), and includes the sum over the scalar edge-count parameter (q in the manuscript counting argument, equal to |E| for each fixed graph) and actual map classes (ActualFixedGraphSector.lean:34–43). The bridge theorem converts exponents and substitutes an exact unweighted count equality. DefectTruncation.lean:30–32 defines lambda(K)^(-sum n) times the original count times N^(-h). This specializes to the N multiplier in the tree sector and no N multiplier in the cycle sector. The paper does not give this expression an extra symbol. For positive h, the revised manuscript writes the original Wick count as the sum over marked reduced fibres. The formal defect-count carrier and its exact class partition provide that identification; no global manuscript C_{K,h} is introduced.",
       "role": "definition",
       "match": []
     },
@@ -1711,7 +1711,7 @@
     {
       "id": "cycle-lower-turn-number",
       "tex": "r",
-      "title": "Number of actual lower turns on the pruned cycle",
+      "title": "Number of lower turns on the remaining cycle",
       "qualifiedNames": [
         "GinibreProducts.Ribbon.TraceCorePruning.cycleLowerCount",
         "GinibreProducts.Ribbon.TraceCycleFiniteCuts.turns"
@@ -1719,7 +1719,7 @@
       "scopeLabels": [
         "exceptional-diagram-subsection"
       ],
-      "note": "TraceCycleBlocks.lean:37 counts lower vertices of the actual core; TraceCycleFiniteCuts.lean:28–29 extracts this count from the original matching. This local r is not the Laurent expansion index ell in Proposition 6.2. Scope the link to the exceptional-cycle construction, since r has unrelated uses elsewhere.",
+      "note": "TraceCycleBlocks.lean:37 counts lower vertices of the cycle remaining after tree removal; TraceCycleFiniteCuts.lean:28–29 extracts that count from the original matching. This local r is not the Laurent index ell in Proposition 6.2. The correspondence is restricted to the exceptional-cycle construction, since r has unrelated uses elsewhere.",
       "role": "definition",
       "match": []
     },
@@ -2198,7 +2198,7 @@
         "GinibreProducts.Ribbon.TraceReducedCore"
       ],
       "role": "component",
-      "note": "The direct definition and preservation are E−V. The project proves the combinatorial Euler inequality separately; these links do not by themselves assert the paper's topological surface classification or the formula h=s−χ as an independently named surface theorem."
+      "note": "The direct definition and preservation concern |E|-|V|, with the scalar source parameters equal to the two cardinalities. The project proves the combinatorial Euler inequality separately; these links do not by themselves assert the paper's topological surface classification or the formula h=s−χ as an independently named surface theorem."
     },
     {
       "label": "navigation-reduced-size-bounds",
@@ -2210,9 +2210,9 @@
         "GinibreProducts.Ribbon.ReducedDegreeData.edge_eq_three_defect_iff"
       ],
       "role": "component",
-      "note": "Minimum degree three and handshaking give the size bounds and degree-excess identity. The lower edge bound uses nonempty vertices. The trivalence criterion is a separate linked theorem.",
-      "targetId": "paper-display-100",
-      "targetTexSha256": "13c61d0a0c95810e2719f489a3ef34091e99ce4440bafc73993b9a99ba1fac82"
+      "note": "Minimum degree three and handshaking give the size bounds and degree-excess identity. The lower edge bound uses nonempty vertices. The trivalence criterion is a separate linked theorem. In the revised display, |E| and |V| are cardinalities. Only the three former scalar count occurrences were converted; the index set V(S) and degree deg_S(v) are unchanged. The source edgeCount and Fintype.card Vertex are precisely those two cardinalities.",
+      "targetId": "paper-display-097",
+      "targetTexSha256": "c9549a10a2e81116bf15366d684d213bd1b97219ec01c1dade615f86fae94a2a"
     },
     {
       "label": "normalized-surface-cumulant-expansion",
@@ -2224,7 +2224,7 @@
         "GinibreProducts.Ribbon.FlagMap.degreeTwoCycleFace_card"
       ],
       "role": "component",
-      "note": "The revised formula separates literal tree and cycle-core Wick sums, of weights N and 1, from the positive-defect marked reduced fibre sums of weight N^(-h). The exact normalized cumulant split and finite class-fibre partition supply these parts separately; the graph-weight identity supplies the dimension power. Tree support and cycle face-cardinality components support the exceptional face ranges. No global manuscript coefficient C_{K,h} is defined, and the listed algebraic/counting components are not a single formalization of the full geometric description."
+      "note": "The formula separates tree gluings, gluings whose remaining graph is a cycle, and positive-defect marked reduced graph functions, with weights N, 1 and N^(-h). The exact normalized cumulant split and finite class-fibre partition supply the counts, while the graph-weight identity supplies the dimension power. Tree and cycle face-cardinality theorems supply the exceptional face ranges. No global C_{K,h} is defined. These components are not one theorem formalizing the entire geometric description. For a connected graph, the revised condition of exactly one cycle describes the same exceptional h=0 case; this is not a condition that the original graph has no attached trees."
     },
     {
       "label": "grouped-defect-decomposition",
@@ -2303,7 +2303,7 @@
       ],
       "role": "component",
       "note": "The theorem sums independent intermediate colors and gives B(DB)^n at reversed endpoints, with n=L-1. Each displayed factor (F_K(u)F_K(v))^(i_j+1) is the corresponding diagonal entry of D_K. It supplies the summed matrix-product step, as a component of the displayed fixed-color product.",
-      "targetId": "paper-display-187",
+      "targetId": "paper-display-184",
       "targetTexSha256": "0f45661dfab0a270bef11a48af325a0e079848237cfdb81e31238d84b06d226b"
     },
     {
@@ -2541,7 +2541,7 @@
         "GinibreProducts.Decorations.graphLiteralEdgeKernel_eq_mixedGraphEdgeWeight"
       ],
       "role": "component",
-      "note": "Concrete finite literal-array coefficient envelope for K>0 and every retained vertex of degree at least three, with the factor (K+1)^(E-V) and the regular/singular edge product. The face-ownership version takes a face-preserving corner assignment explicitly; matching that array with the paper's H^J remains the reconstruction interface. This declaration is an inequality, not an exact coefficient identity. The coefficient already carries ρ_K^p. E=card P.Pair, V=card P.RotationOrbit, and h=E−V; min degree at least three justifies the natural difference. Its explicit constant (2*literalGraphCoefficientConstant)^E supplies a choice of paper C_s^E."
+      "note": "Concrete finite literal-array coefficient envelope for K>0 and every retained vertex of degree at least three, with factor (K+1)^(|E|-|V|) and the regular/singular edge product. The face-ownership version takes a face-preserving corner assignment explicitly; matching that array with the paper H^J is the reconstruction interface. This is an inequality, not an exact coefficient identity. The coefficient already carries rho_K^p. The source scalar edge and vertex parameters are respectively card P.Pair=|E| and card P.RotationOrbit=|V|, with h=|E|-|V|; minimum degree three justifies their natural-number difference. The explicit constant (2*literalGraphCoefficientConstant)^|E| supplies paper C_s^|E|."
     },
     {
       "label": "critical-level-sum",
@@ -2552,7 +2552,7 @@
         "GinibreProducts.Decorations.retainedGraphMass_trivalent"
       ],
       "role": "identity",
-      "note": "Exact finite leading mass sum ((K+1)^2/2)^V for the actual literal all-block data. The theorem requires K>0, three darts at every vertex, and the displayed cyclic-rotation conditions. The amplitude identity connects each per-edge critical multiplier to actual end weights/corners. This is a local decoration-mass identity, not by itself a Wick-class enumeration theorem. Exact all-block critical-mass identity for positive K and a trivalent actual vertex presentation, with the auxiliary rotation hypotheses supplied by reduced graphs. Wδ is represented as the product of multiplierAmplitude; cornerOwner is an equivalence assigning one retained corner to every side. The retained-mass equality records the representation conversion."
+      "note": "Exact finite leading mass sum ((K+1)^2/2)^|V| for the actual literal all-block data. The theorem requires K>0, three darts at every vertex, and the displayed cyclic-rotation conditions. The amplitude identity connects each per-edge critical multiplier to actual end weights/corners. This is a local decoration-mass identity, not by itself a Wick-class enumeration theorem. Exact all-block critical-mass identity for positive K and a trivalent actual vertex presentation, with the auxiliary rotation hypotheses supplied by reduced graphs. Wδ is represented as the product of multiplierAmplitude; cornerOwner is an equivalence assigning one retained corner to every side. The retained-mass equality records the representation conversion."
     },
     {
       "label": "side-convolution-estimate",
@@ -2572,7 +2572,7 @@
         "GinibreProducts.Decorations.summed_graphSignEnvelope_le_pow"
       ],
       "role": "component",
-      "note": "These are components of the paper's exponent accounting, not an exact theorem whose conclusion is the displayed expression V−d+Σv(a_v−b_v). The Lean global envelope absorbs direct-edge and block-entry factors first, obtaining an integer exponent −E+minusCount−adjacentMinusCount and then the summed (K+1)^(E−V) bound."
+      "note": "These are components of the paper's exponent accounting, not a single theorem with conclusion |V|-d+sum_v(a_v-b_v). The Lean global envelope first absorbs direct-edge and block-entry factors, giving the integer exponent -|E|+minusCount-adjacentMinusCount and then the summed (K+1)^(|E|-|V|) bound. The source scalar count parameters are the cardinalities of the manuscript edge and vertex sets."
     },
     {
       "label": "graph-integral",
@@ -2583,7 +2583,7 @@
         "GinibreProducts.Estimates.free_dimension_add_faces"
       ],
       "role": "definition",
-      "note": "Exact marked graph-integral definition on 2E−s independent real coordinates. ζ is encoded as none on each face, d f+1 is the full face side count, and SideIncidence pairs all side occurrences. The implementation assigns boundary value zero explicitly; finiteness and continuity are separate linked theorems in the surrounding lemma."
+      "note": "Exact marked graph-integral definition on 2|E|−s independent real coordinates. ζ is encoded as none on each face, d f+1 is the full face side count, and SideIncidence pairs all side occurrences. The implementation assigns boundary value zero explicitly; finiteness and continuity are separate linked theorems in the surrounding lemma."
     },
     {
       "label": "nonleading-graph-bound",
@@ -2630,7 +2630,7 @@
         "GinibreProducts.Tails.card_actualMapClasses_le"
       ],
       "role": "component",
-      "note": "Inequality for actual connected reduced signed flag-map classes: Nat.card(Classes E s V)≤(64*4^s)^E*E^(h+s), assuming s>0,E>0,V+h=E. Thus 64*4^s is one valid paper C_s. The source counts marked oriented faces through flags and allows multiple vertex presentations mapping to one actual class."
+      "note": "Inequality for actual connected reduced signed flag-map classes. The exact source parameterization is Classes E s V, with numerical E>0 and V+h=E; its edge-count parameter E is the manuscript counting index q, and its vertex-count parameter V is q-h. Thus the bound is (64*4^s)^q*q^(h+s), and 64*4^s is a valid paper C_s. The source counts marked oriented faces through flags and allows multiple vertex presentations to map to one actual class."
     },
     {
       "label": "moderate-defect-bound",

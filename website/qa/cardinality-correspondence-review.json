@@ -1,0 +1,92 @@
+{
+  "status": "passed",
+  "exactSourceTargetsAndSelectionsPreserved": true,
+  "degreeNotationPreserved": "\\deg_S(v)",
+  "genericEMatchesAdded": false,
+  "countSymbolEntriesInBaseline": [],
+  "formulaHashesRewritten": true,
+  "mapHashes": {
+    "lean_anchors.json": "16d424c6793476c531248467a410ecf2a1e7fca53cf78d32baf992cde6c797b2",
+    "navigation_links.json": "de985b5bcd5f862edab8aee70add9e6f049a22e9c91d1bd0649d902a63139937"
+  },
+  "sourceSha256": "832fdd621234e62c96bfda46269e153e35a624c8de86e96cb84cc24cec56239d",
+  "sourceFile": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-simple-graph-language-2026-10-17\\final-plain.tex",
+  "equivalenceReview": {
+    "scope": "Changed cardinality interface, fixed-graph limit and all-graph counting only",
+    "baseline_sha256": "2809065584db462ea7ac92ad5f38e9925d9645cebc55c1a0968d58c37b17cb8f",
+    "candidate_sha256": "9b8e64758de99d2e548f2fec9f43364c299b6a87a82948bea4871c4e4736ead6",
+    "fixed_limit_and_fixed_bound_math_blocks_compared": 110,
+    "normalized_differences": [],
+    "factorial_integer_pairs_tested": 272,
+    "later_degree_notation_preserved": true,
+    "counting_empty_class_guard_present": true,
+    "full_theorem_certified": false
+  },
+  "mathematicalExpectationEntriesUnchanged": true,
+  "unnumberedTargets": [
+    {
+      "label": "navigation-model-matrices",
+      "oldTargetId": "paper-display-006",
+      "targetId": "paper-display-006",
+      "oldTargetTexSha256": "fbde59a268aba525d577606648a0c9164d5357f65e908d278b62f2a7b4ac4d58",
+      "targetTexSha256": "fbde59a268aba525d577606648a0c9164d5357f65e908d278b62f2a7b4ac4d58",
+      "formulaHashUnchanged": true,
+      "typedCardinalityRewriteVerified": false
+    },
+    {
+      "label": "navigation-wishart-model",
+      "oldTargetId": "paper-display-012",
+      "targetId": "paper-display-012",
+      "oldTargetTexSha256": "1855345874800cc4831c69def530b8fb796891a6e207a848eb8ba4e2713fd9b9",
+      "targetTexSha256": "1855345874800cc4831c69def530b8fb796891a6e207a848eb8ba4e2713fd9b9",
+      "formulaHashUnchanged": true,
+      "typedCardinalityRewriteVerified": false
+    },
+    {
+      "label": "navigation-match-ratio",
+      "oldTargetId": "paper-display-015",
+      "targetId": "paper-display-015",
+      "oldTargetTexSha256": "ebf1b6e2c8d6b694d1a93dc744c4b84d37308dd7bd46ac64a1dc96e03212e74c",
+      "targetTexSha256": "ebf1b6e2c8d6b694d1a93dc744c4b84d37308dd7bd46ac64a1dc96e03212e74c",
+      "formulaHashUnchanged": true,
+      "typedCardinalityRewriteVerified": false
+    },
+    {
+      "label": "navigation-entry-covariance",
+      "oldTargetId": "paper-display-039",
+      "targetId": "paper-display-039",
+      "oldTargetTexSha256": "f2f655f9590c2e61ef7a25f8f4526b38b70e1da82bd6b5964e7da3e4947675b8",
+      "targetTexSha256": "f2f655f9590c2e61ef7a25f8f4526b38b70e1da82bd6b5964e7da3e4947675b8",
+      "formulaHashUnchanged": true,
+      "typedCardinalityRewriteVerified": false
+    },
+    {
+      "label": "navigation-joint-cumulant-definition",
+      "oldTargetId": "paper-display-055",
+      "targetId": "paper-display-055",
+      "oldTargetTexSha256": "260d920e1be8e5481be597bba02d6e095acbaa9d1a9585342f36f7428c08bb0b",
+      "targetTexSha256": "260d920e1be8e5481be597bba02d6e095acbaa9d1a9585342f36f7428c08bb0b",
+      "formulaHashUnchanged": true,
+      "typedCardinalityRewriteVerified": false
+    },
+    {
+      "label": "navigation-reduced-size-bounds",
+      "oldTargetId": "paper-display-100",
+      "targetId": "paper-display-097",
+      "oldTargetTexSha256": "13c61d0a0c95810e2719f489a3ef34091e99ce4440bafc73993b9a99ba1fac82",
+      "targetTexSha256": "c9549a10a2e81116bf15366d684d213bd1b97219ec01c1dade615f86fae94a2a",
+      "formulaHashUnchanged": false,
+      "typedCardinalityRewriteVerified": true
+    },
+    {
+      "label": "navigation-block-sequence-weight",
+      "oldTargetId": "paper-display-187",
+      "targetId": "paper-display-184",
+      "oldTargetTexSha256": "0f45661dfab0a270bef11a48af325a0e079848237cfdb81e31238d84b06d226b",
+      "targetTexSha256": "0f45661dfab0a270bef11a48af325a0e079848237cfdb81e31238d84b06d226b",
+      "formulaHashUnchanged": true,
+      "typedCardinalityRewriteVerified": false
+    }
+  ],
+  "formulaHashRewriteScope": "Exactly one reviewed typed cardinality spelling change in reduced-size bounds; six hashes unchanged"
+}

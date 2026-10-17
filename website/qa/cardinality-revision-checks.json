@@ -1,0 +1,389 @@
+{
+  "scope": "Independent review of set/cardinality conversion and shortened reduced-graph definition; not a full theorem proof audit",
+  "baseline_sha256": "2809065584db462ea7ac92ad5f38e9925d9645cebc55c1a0968d58c37b17cb8f",
+  "candidate_sha256": "9b8e64758de99d2e548f2fec9f43364c299b6a87a82948bea4871c4e4736ead6",
+  "ordered_labels_unchanged": 137,
+  "main_theorem_environment_unchanged": true,
+  "section_four_unchanged": true,
+  "expectation_macro_occurrences_unchanged": 7,
+  "later_degree_notation_unchanged_after_cardinality_conversion": 6,
+  "old_parsed_body_math_spans": 965,
+  "new_parsed_body_math_spans": 963,
+  "remaining_bare_E_V_contexts": [
+    {
+      "body_line": 209,
+      "text": "A \\emph{reduced ribbon graph}, or \\emph{diagram}, is a nonempty connected ribbon graph \\(S\\) of minimum degree at least three, with vertex set \\(V\\) and edge set \\(E\\). It is \\emph{trivalent} if every vertex has degree three."
+    }
+  ],
+  "manually_reviewed_normalized_math_differences": [
+    {
+      "operation": "replace",
+      "baseline_span_indices": [
+        176,
+        177
+      ],
+      "candidate_span_indices": [
+        176,
+        177
+      ],
+      "before": [
+        [
+          "inline",
+          "h=E-V=1"
+        ]
+      ],
+      "after": [
+        [
+          "inline",
+          "E-V=1"
+        ]
+      ]
+    },
+    {
+      "operation": "replace",
+      "baseline_span_indices": [
+        178,
+        183
+      ],
+      "candidate_span_indices": [
+        178,
+        180
+      ],
+      "before": [
+        [
+          "display",
+          "E=E,\\qquad V=V,\\qquad h=E-V,"
+        ],
+        [
+          "inline",
+          "\\deg_S(v)"
+        ],
+        [
+          "inline",
+          "v\\in V(S)"
+        ],
+        [
+          "inline",
+          "E(S),V(S)"
+        ],
+        [
+          "inline",
+          "E,V"
+        ]
+      ],
+      "after": [
+        [
+          "inline",
+          "V"
+        ],
+        [
+          "inline",
+          "E"
+        ]
+      ]
+    },
+    {
+      "operation": "replace",
+      "baseline_span_indices": [
+        184,
+        185
+      ],
+      "candidate_span_indices": [
+        181,
+        182
+      ],
+      "before": [
+        [
+          "inline",
+          "\\zeta=(\\zeta_1,\\ldots,\\zeta_s)"
+        ]
+      ],
+      "after": [
+        [
+          "inline",
+          "\\zeta_r"
+        ]
+      ]
+    },
+    {
+      "operation": "replace",
+      "baseline_span_indices": [
+        186,
+        187
+      ],
+      "candidate_span_indices": [
+        183,
+        184
+      ],
+      "before": [
+        [
+          "inline",
+          "r"
+        ]
+      ],
+      "after": [
+        [
+          "inline",
+          "\\zeta_r"
+        ]
+      ]
+    },
+    {
+      "operation": "replace",
+      "baseline_span_indices": [
+        189,
+        190
+      ],
+      "candidate_span_indices": [
+        186,
+        187
+      ],
+      "before": [
+        [
+          "inline",
+          "h=E-V=1"
+        ]
+      ],
+      "after": [
+        [
+          "inline",
+          "E-V=1"
+        ]
+      ]
+    },
+    {
+      "operation": "replace",
+      "baseline_span_indices": [
+        199,
+        200
+      ],
+      "candidate_span_indices": [
+        196,
+        199
+      ],
+      "before": [
+        [
+          "inline",
+          "h(\\Upsilon)=E-V=h"
+        ]
+      ],
+      "after": [
+        [
+          "inline",
+          "S"
+        ],
+        [
+          "inline",
+          "h:=E-V"
+        ],
+        [
+          "inline",
+          "h(\\Upsilon)=h"
+        ]
+      ]
+    },
+    {
+      "operation": "delete",
+      "baseline_span_indices": [
+        244,
+        245
+      ],
+      "candidate_span_indices": [
+        243,
+        243
+      ],
+      "before": [
+        [
+          "inline",
+          "E=E"
+        ]
+      ],
+      "after": []
+    },
+    {
+      "operation": "replace",
+      "baseline_span_indices": [
+        572,
+        574
+      ],
+      "candidate_span_indices": [
+        570,
+        571
+      ],
+      "before": [
+        [
+          "inline",
+          "E=E"
+        ],
+        [
+          "inline",
+          "V=V"
+        ]
+      ],
+      "after": [
+        [
+          "inline",
+          "S"
+        ]
+      ]
+    },
+    {
+      "operation": "insert",
+      "baseline_span_indices": [
+        750,
+        750
+      ],
+      "candidate_span_indices": [
+        747,
+        748
+      ],
+      "before": [],
+      "after": [
+        [
+          "inline",
+          "q\\geq1"
+        ]
+      ]
+    },
+    {
+      "operation": "replace",
+      "baseline_span_indices": [
+        752,
+        753
+      ],
+      "candidate_span_indices": [
+        750,
+        751
+      ],
+      "before": [
+        [
+          "inline",
+          "E"
+        ]
+      ],
+      "after": [
+        [
+          "inline",
+          "q"
+        ]
+      ]
+    },
+    {
+      "operation": "replace",
+      "baseline_span_indices": [
+        754,
+        763
+      ],
+      "candidate_span_indices": [
+        752,
+        761
+      ],
+      "before": [
+        [
+          "equation",
+          "\\#\\{[(S,\\zeta)]:E=E,\\ E-V=h\\} \\leq C_s^EE^{h+s}. \\label{real-map-count}"
+        ],
+        [
+          "inline",
+          "2E"
+        ],
+        [
+          "inline",
+          "V"
+        ],
+        [
+          "display",
+          "\\frac{(2E)!}{V!} \\sum_{\\substack{d_1+\\cdots+d_V=2E\\\\d_i\\geq3}} \\frac1{d_1\\cdots d_V} \\leq4^E\\frac{(2E)!}{V!}."
+        ],
+        [
+          "display",
+          "C_s^EE^s\\frac{((2E)!)^2}{E!V!}"
+        ],
+        [
+          "inline",
+          "(2E)!"
+        ],
+        [
+          "display",
+          "C_s^EE^s\\frac{(2E)!}{E!V!}."
+        ],
+        [
+          "inline",
+          "V=E-h"
+        ],
+        [
+          "display",
+          "\\frac{(2E)!}{E!V!} =\\binom{2E}{E}\\frac{E!}{V!} \\leq4^EE^h."
+        ]
+      ],
+      "after": [
+        [
+          "equation",
+          "\\#\\{[(S,\\zeta)]:E=q,\\ E-V=h\\} \\leq C_s^q q^{h+s}. \\label{real-map-count}"
+        ],
+        [
+          "inline",
+          "h+1\\leq q\\leq3h"
+        ],
+        [
+          "inline",
+          "2q"
+        ],
+        [
+          "inline",
+          "q-h"
+        ],
+        [
+          "display",
+          "\\frac{(2q)!}{(q-h)!} \\sum_{\\substack{d_1+\\cdots+d_{q-h}=2q\\\\d_i\\geq3}} \\frac1{d_1\\cdots d_{q-h}} \\leq4^q\\frac{(2q)!}{(q-h)!}."
+        ],
+        [
+          "display",
+          "C_s^q q^s\\frac{((2q)!)^2}{q!(q-h)!}"
+        ],
+        [
+          "inline",
+          "(2q)!"
+        ],
+        [
+          "display",
+          "C_s^q q^s\\frac{(2q)!}{q!(q-h)!}."
+        ],
+        [
+          "display",
+          "\\frac{(2q)!}{q!(q-h)!} =\\binom{2q}{q}\\frac{q!}{(q-h)!} \\leq4^q q^h."
+        ]
+      ]
+    },
+    {
+      "operation": "replace",
+      "baseline_span_indices": [
+        775,
+        776
+      ],
+      "candidate_span_indices": [
+        773,
+        774
+      ],
+      "before": [
+        [
+          "inline",
+          "h+1\\leq E\\leq3h"
+        ]
+      ],
+      "after": [
+        [
+          "inline",
+          "h+1\\leq q\\leq3h"
+        ]
+      ]
+    }
+  ],
+  "limits": "The normalization aids exact comparison in fixed-S passages. Definition simplification, movement of h, and the proof-local q count formulas were also checked mathematically rather than inferred from this script.",
+  "final_integrated_binding": {
+    "sha256": "832fdd621234e62c96bfda46269e153e35a624c8de86e96cb84cc24cec56239d",
+    "document_body_identical_to_reviewed_candidate": true,
+    "ordered_labels_identical_to_reviewed_candidate": true,
+    "preamble_changes": "Separate figure audit covers the changed cardinality labels in native TikZ figures; no body change"
+  }
+}

@@ -8,22 +8,22 @@
     "wick-gluing": {
       "src": "figures/wick-gluing.svg",
       "pdf": "figures/wick-gluing.pdf",
-      "alt": "Two vertically aligned plus and minus edge excerpts have matrix arrows in the same direction and opposite face arrows. A covariance of X_ij with transpose X_kl is glued by identifying i with l and j with k. Below, a single ribbon strip represents the common X_ij entry."
+      "alt": "Two vertically aligned plus and minus edge excerpts have matrix arrows in the same direction and opposite face arrows. A covariance of X_ij with transpose X_kl is glued by identifying i with l and j with k. Below, a single ribbon edge represents the common X_ij entry."
     },
     "polygon-gluing": {
       "src": "figures/polygon-gluing.svg",
       "pdf": "figures/polygon-gluing.pdf",
-      "alt": "An octagon at K equals two has four repeated edge letters A B B C C D D A. Gluing equal letters merges four color-one vertices into a central disc, with four rectangular edge strips ending at leaves of colors zero two zero two. The first color-two corner remains starred."
+      "alt": "An octagon at K equals two has four repeated edge letters A B B C C D D A. Gluing equal letters merges four color-one vertices into a central vertex, with four ribbon edges ending at leaves of colors zero two zero two. The first color-two corner remains starred."
     },
     "ribbon-corners": {
       "src": "figures/ribbon-corners.svg",
       "pdf": "figures/ribbon-corners.pdf",
-      "alt": "Local three-valent ribbon vertex with all three half-edges, all three corners, and the two oppositely traversed sides of one open strip. A separate seven-vertex colored Y-tree has three length-two arms from a central color-two vertex to color-zero leaves, and three highlighted corners at the central vertex."
+      "alt": "Local three-valent ribbon vertex with all three half-edges, all three corners, and the two oppositely traversed sides of one open edge. A separate seven-vertex colored Y-tree has three length-two arms from a central color-two vertex to color-zero leaves, and three highlighted corners at the central vertex."
     },
     "reduction": {
       "src": "figures/reduction.svg",
       "pdf": "figures/reduction.pdf",
-      "alt": "Three stages of a theta-shaped ribbon graph. First, each of its three chains has three internal vertices and there are two attached branching trees. Next, the attached trees are removed and a highlighted mark is moved to its core corner. Last, all nine degree-two vertices are suppressed to leave two vertices and three edges, with the corresponding marked side retained. The vertex and edge counts are eighteen and nineteen, eleven and twelve, then two and three."
+      "alt": "Three stages of a theta-shaped ribbon graph. First, each of its three chains has three internal vertices and there are two attached branching trees. Next, the attached trees are removed and a highlighted mark is moved to its corner on the remaining graph. Last, the chains through all nine degree-two vertices are contracted to leave two vertices and three edges, with the corresponding marked side retained. The vertex and edge counts are eighteen and nineteen, eleven and twelve, then two and three."
     },
     "marked-reduced": {
       "src": "figures/marked-reduced.svg",
@@ -43,7 +43,7 @@
     "chain-decoration": {
       "src": "figures/chain-decoration.svg",
       "pdf": "figures/chain-decoration.pdf",
-      "alt": "Three retained K=2 blocks 01210, 010, 01210 have two joining lower turns and weight (uv)^3(fg)^10. A thin leader links the actual middle color-one upper turn to an inset restoring one of its two independent corners. The inset shows two opposite boundary arrows along one blue hanging edge from color one to color two, making the boundary passage 01210 on that face side. One reduced edge is split into fixed left end delta_x, summed middle M_K, and fixed right end delta_y, with side variables u and v. A theta graph and a dumbbell graph with two loops have one delta boundary condition per edge, with labels outside the drawn strips."
+      "alt": "Three retained K=2 blocks 01210, 010, 01210 have two joining lower turns and weight (uv)^3(fg)^10. A thin leader links the actual middle color-one upper turn to an inset restoring one of its two independent corners. The inset shows two opposite boundary arrows along one blue hanging edge from color one to color two, making the boundary passage 01210 on that face side. One reduced edge is split into fixed left end delta_x, summed middle M_K, and fixed right end delta_y, with side variables u and v. A theta graph and a dumbbell graph with two loops have one delta boundary condition per edge, with labels outside the drawn edges."
     }
   }
 }

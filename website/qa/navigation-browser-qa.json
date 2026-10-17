@@ -1,20 +1,20 @@
 {
   "status": "passed",
-  "sourceSha256": "e38e09625bd3ed3ca01a929dac0274f3a3c02a759fbebf8e5d6bd63044852105",
+  "sourceSha256": "464297eeba78d5e40b086f9432ccf2c52aca29f2b6c0cdf67b2bce90ec096f48",
   "previewUrl": "http://127.0.0.1:33818/",
-  "scope": "Affected Section 2 definition and Section 4 opening/proposition rendering and source-link interaction, separate from proof and Lean build checks.",
+  "scope": "Current short definition and modified figure rendering, actual source-link interaction; separate from proof and Lean compilation.",
   "formulaErrors": 0,
+  "loadedVectorFigures": 9,
   "desktopViewportWidth": 1280,
   "desktopDocumentScrollWidth": 1265,
   "checks": [
-    "Definition 2.1 visibly uses the cellular-embedding definition and LZ25 citation.",
-    "Section 4 opening contains G=L M R with the direct-chain exception outside Proposition 4.1.",
-    "Proposition 4.1 visibly states chain-matrix singular, regular and asymptotic estimates in original color indices.",
-    "The complete decorated-edge consequence is Lemma 4.4.",
-    "The regular-coefficient component opens ChainCoefficientBounds.lean at line 299 with SHA256 a918a8e6c491bbd51952fb3e24705a8c6c1c88e49aaeb5e712b977f4b390301d.",
-    "No formula errors or whole-page desktop horizontal overflow."
+    "Definition 2.5 visibly has two short paragraphs with no cardinality display, degree introduction or repeated reduction paragraph.",
+    "All nine vector images loaded; changed vertex/edge, tree-removal, edge-gluing and cardinality labels match the current source.",
+    "Figure 5 has the correct three count pairs (18,19),(11,12),(2,3), written with cardinality bars.",
+    "The short definition opens ActualMapClass.MarkedMap at ActualMapClass.lean:28 with SHA256 a1be66ab340d8c4fb03a0e823ca7f22c4fbd445549b14099b695e69e05c3164b.",
+    "No formula errors or desktop whole-page horizontal overflow."
   ],
-  "verificationLimit": "This pass checks the edited sections; unchanged vector artwork retains its separate asset-specific review. No new mobile check claimed.",
-  "inlineSymbolLinks": 525,
+  "verificationLimit": "No new mobile browser check claimed; all-nine-figure PNG review is retained separately.",
+  "inlineSymbolLinks": 526,
   "equationButtons": 73
 }

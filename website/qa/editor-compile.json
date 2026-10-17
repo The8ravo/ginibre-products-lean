@@ -2,6 +2,6 @@
   "status": "success",
   "compiler": "Built-in current-document compiler",
   "source": "product RMT.tex",
-  "sourceSha256": "e38e09625bd3ed3ca01a929dac0274f3a3c02a759fbebf8e5d6bd63044852105",
-  "scope": "Current original source compiled successfully in its existing editor; no separate full article PDF exported."
+  "sourceSha256": "464297eeba78d5e40b086f9432ccf2c52aca29f2b6c0cdf67b2bce90ec096f48",
+  "scope": "Current original manuscript and matching external figures compiled successfully in its existing editor. No separate article PDF exported."
 }
