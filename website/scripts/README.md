@@ -227,8 +227,8 @@ trust, roles, source actions, the key, equation controls, and overlay history.
 The reader routes `#symbol-ID`, `#equation-LABEL`, and
 `#lean/decl/QUALIFIED_NAME` are shared by the website and TeX/PDF hyperlinks.
 The current manuscript is compiled in its existing document editor. The
-artifact-specific `qa/pdf-qa.json` remains a dated record for its own named PDF
-and source hash; it does not attest a different later source snapshot.
+artifact-specific `qa/pdf-qa.json` identifies the current PDF and the exact
+author baseline used to compile it, with figure hashes and visual checks.
 `math-validation.json` records the HTML and KaTeX hashes. This syntactic
 validation does not replace the frontend's separate browser/layout review.
 
@@ -242,4 +242,6 @@ and `figure_manifest.json`; alphabetic appendix counters follow LaTeX.
 
 `package_manuscript.py --source "../product RMT.tex"` prepares the current
 TeX and vector-figure ZIP, validating every member and the rendered-source hash.
-The PDF link labeled Earlier PDF retains its historical source-specific receipt.
+The current PDF is compiled from the same author baseline. The online TeX
+contains reversible Lean navigation annotations; stripping them recovers
+that baseline byte for byte.

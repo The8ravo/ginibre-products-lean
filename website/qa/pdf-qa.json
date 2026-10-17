@@ -1,1523 +1,885 @@
 {
-  "status": "PASS - no PDF rendering or unresolved-reference defect found in the reviewed scope",
-  "source_pdf": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\sites\\ginibre-products\\paper-build\\ginibre-products-annotated.pdf",
-  "pdf_sha256": "B95B9EC076F9A2F7217391B9E77F7120A5C87469B47958D4C24DD8DD552FFED2",
-  "source_tex": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\sites\\ginibre-products\\scripts\\annotated-product-RMT.tex",
-  "source_tex_sha256": "3A6BC9AD48CAC8F26EF4A6DCAAAFDA923CD4B0637443257A71F15FA2FA89614A",
-  "build_log": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\sites\\ginibre-products\\paper-build\\ginibre-products-annotated.log",
-  "pages": 27,
-  "metadata": {
-    "/Producer": "pdfTeX-1.40.25",
-    "/Author": "Dang-Zheng Liu and Guangyi Zou",
-    "/Title": "High trace moments of real Ginibre products",
-    "/Subject": "Uniform high-trace comparison with the real Wishart ensemble",
-    "/Creator": "LaTeX with hyperref",
-    "/Keywords": "",
-    "/CreationDate": "D:20261015185229-07'00'",
-    "/ModDate": "D:20261015185229-07'00'",
-    "/Trapped": "/False",
-    "/PTEX.Fullbanner": "This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) kpathsea version 6.3.5"
-  },
-  "page_details": [
+  "pdf": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\sites\\ginibre-products\\paper-build\\current-author\\product-RMT.pdf",
+  "sha256": "6b85faf2b35e5212b8d4c965af94e89c3b07e84d79958e013b43281ab0c8cfa0",
+  "pages": 33,
+  "undefinedReferencePages": [],
+  "replacementCharacterPages": [],
+  "pageBounds": [
     {
       "page": 1,
-      "chars": 2122,
-      "lines": 44,
-      "head": [
-        "High trace moments of real Ginibre products",
-        "Dang-Zheng Liu ∗ Guangyi Zou †",
-        "August 2026",
-        "Abstract",
-        "We compare high traces of a product ofK real Ginibre matrices of sizeN×N with those of"
+      "pageSize": [
+        612,
+        792
       ],
-      "tail": [
-        "∗School of Mathematical Sciences, University of Science and Technology of China",
-        "†Department of Mathematics, University of California, Irvine",
-        "1"
+      "textBounds": [
+        71.44,
+        112.84,
+        541.28,
+        753.05
       ],
-      "media_box": [
-        0.0,
-        0.0,
-        612.0,
-        792.0
-      ],
-      "rotation": 0,
-      "question_mark_pairs": 0,
-      "replacement_chars": 0,
-      "nul_chars": 0,
-      "private_use_chars": 0
+      "outsidePageCharacters": 0
     },
     {
       "page": 2,
-      "chars": 2709,
-      "lines": 52,
-      "head": [
-        "The matching Wishart power is⌊cKn⌋. Indeed,",
-        "⌊cKn⌋",
-        "α1N 2/3 = n",
-        "αKN 2/3 +O(N−2/3). (1.2)",
-        "Theorem 1.1(Comparison with a real Wishart matrix). LetK =KN =o(N). For every fixed"
+      "pageSize": [
+        612,
+        792
       ],
-      "tail": [
-        "and the sides containing the original marked points. The local generating functions in the next",
-        "section will count exactly the gluings in each group.",
-        "2"
+      "textBounds": [
+        71.44,
+        74.17,
+        542.12,
+        753.05
       ],
-      "media_box": [
-        0.0,
-        0.0,
-        612.0,
-        792.0
-      ],
-      "rotation": 0,
-      "question_mark_pairs": 0,
-      "replacement_chars": 0,
-      "nul_chars": 0,
-      "private_use_chars": 0
+      "outsidePageCharacters": 0
     },
     {
       "page": 3,
-      "chars": 3327,
-      "lines": 55,
-      "head": [
-        "2.1 From trace polygons to ribbon graphs",
-        "Represent TrQnr",
-        "N by an oriented polygon with2Knr boundary edges. Number thep factors QN",
-        "consecutively, face by face. The factor numberedt has boundary word",
-        "(t, 1, +),..., (t,K, +), (t,K,−),..., (t, 1,−). (2.1)"
+      "pageSize": [
+        612,
+        792
       ],
-      "tail": [
-        "r∈B",
-        "Zr.",
-        "3"
+      "textBounds": [
+        71.61,
+        89.22,
+        542.12,
+        753.05
       ],
-      "media_box": [
-        0.0,
-        0.0,
-        612.0,
-        792.0
-      ],
-      "rotation": 0,
-      "question_mark_pairs": 0,
-      "replacement_chars": 0,
-      "nul_chars": 0,
-      "private_use_chars": 0
+      "outsidePageCharacters": 0
     },
     {
       "page": 4,
-      "chars": 2951,
-      "lines": 65,
-      "head": [
-        "Proposition 2.1(Wick expansion). One has",
-        "E",
-        "s∏",
-        "r=1",
-        "TrQnr"
+      "pageSize": [
+        612,
+        792
       ],
-      "tail": [
-        "a nonorientable surface withc crosscaps, h =c +s−2.",
-        "During pruning and suppression, assign the original corners to reduced sides as follows:",
-        "4"
+      "textBounds": [
+        72.0,
+        101.05,
+        541.52,
+        753.05
       ],
-      "media_box": [
-        0.0,
-        0.0,
-        612.0,
-        792.0
-      ],
-      "rotation": 0,
-      "question_mark_pairs": 0,
-      "replacement_chars": 0,
-      "nul_chars": 0,
-      "private_use_chars": 0
+      "outsidePageCharacters": 0
     },
     {
       "page": 5,
-      "chars": 2695,
-      "lines": 44,
-      "head": [
-        "• An internal corner of a suppressed chain is assigned to the side on which it lies.",
-        "• A corner at a retained vertex is assigned to the side immediately following it in the face",
-        "orientation.",
-        "• All corners in a deleted tree are assigned to the side of the corner where it meets the pruned",
-        "graph."
+      "pageSize": [
+        612,
+        792
       ],
-      "tail": [
-        "CK,h(n) = #{Υ ∈Rconn",
-        "K (n) :|E(Υ)|−|V (Υ)|=h}.",
-        "5"
+      "textBounds": [
+        71.61,
+        74.78,
+        541.28,
+        753.05
       ],
-      "media_box": [
-        0.0,
-        0.0,
-        612.0,
-        792.0
-      ],
-      "rotation": 0,
-      "question_mark_pairs": 0,
-      "replacement_chars": 0,
-      "nul_chars": 0,
-      "private_use_chars": 0
+      "outsidePageCharacters": 0
     },
     {
       "page": 6,
-      "chars": 3314,
-      "lines": 56,
-      "head": [
-        "The connected expansion becomes",
-        "κ",
-        "(",
-        "TN,K(n1),...,TN,K(ns)",
-        ")"
+      "pageSize": [
+        612,
+        792
       ],
-      "tail": [
-        "K and FK, respectively. Hence",
-        "FK(z) = 1 +zFK(z)K+1, F K(0) = 1.",
-        "6"
+      "textBounds": [
+        71.16,
+        71.67,
+        541.55,
+        753.05
       ],
-      "media_box": [
-        0.0,
-        0.0,
-        612.0,
-        792.0
-      ],
-      "rotation": 0,
-      "question_mark_pairs": 0,
-      "replacement_chars": 0,
-      "nul_chars": 0,
-      "private_use_chars": 0
+      "outsidePageCharacters": 0
     },
     {
       "page": 7,
-      "chars": 2617,
-      "lines": 61,
-      "head": [
-        "This decomposition determines a unique formal power series. For a seriesA(z), write [zm]A(z) for",
-        "the coefficient ofzm; for a power series it is zero whenm< 0. Lagrange inversion gives",
-        "[zm]FK(z) = 1",
-        "Km + 1",
-        "("
+      "pageSize": [
+        612,
+        792
       ],
-      "tail": [
-        ")",
-        ". (3.5)",
-        "7"
+      "textBounds": [
+        71.61,
+        107.44,
+        542.14,
+        753.05
       ],
-      "media_box": [
-        0.0,
-        0.0,
-        612.0,
-        792.0
-      ],
-      "rotation": 0,
-      "question_mark_pairs": 0,
-      "replacement_chars": 0,
-      "nul_chars": 0,
-      "private_use_chars": 0
+      "outsidePageCharacters": 0
     },
     {
       "page": 8,
-      "chars": 3145,
-      "lines": 46,
-      "head": [
-        "These matrices separate two disjoint parts:BK counts a block interior, whileDK counts the lower",
-        "turn joining two interiors.",
-        "WriteDi for thei-th diagonal entry ofDK. In matrix products we suppress the arguments(u,v ).",
-        "ForL≥1 blocks with lower colorsi0,...,iL, the weight is",
-        "Bi0i1Di1Bi1i2···DiL−1BiL−1iL,"
+      "pageSize": [
+        612,
+        792
       ],
-      "tail": [
-        "+ c,c + 1,...,j,...,i uv(fg )K+j−c",
-        "(3.6)",
-        "8"
+      "textBounds": [
+        70.28,
+        75.21,
+        542.13,
+        753.05
       ],
-      "media_box": [
-        0.0,
-        0.0,
-        612.0,
-        792.0
-      ],
-      "rotation": 0,
-      "question_mark_pairs": 0,
-      "replacement_chars": 0,
-      "nul_chars": 0,
-      "private_use_chars": 0
+      "outsidePageCharacters": 0
     },
     {
       "page": 9,
-      "chars": 3178,
-      "lines": 69,
-      "head": [
-        "In both rows the initial retained vertex is omitted and the terminal lower turn is included. Reading",
-        "the right end outwards gives its factor by the same rule.",
-        "For a direct chain, lett and d count its internal upper turns and exposed corners per side. Its",
-        "corner-table product is(uv)t(fg )d; this is one when the chain is a single edge.",
-        "Using these exterior lower colors in the block-sequence case, define the full edge factor by"
+      "pageSize": [
+        612,
+        792
       ],
-      "tail": [
-        "σ; [zm]H denotes the",
-        "coefficient of this monomial inH.",
-        "9"
+      "textBounds": [
+        71.61,
+        71.23,
+        541.28,
+        753.05
       ],
-      "media_box": [
-        0.0,
-        0.0,
-        612.0,
-        792.0
-      ],
-      "rotation": 0,
-      "question_mark_pairs": 0,
-      "replacement_chars": 0,
-      "nul_chars": 0,
-      "private_use_chars": 3
+      "outsidePageCharacters": 0
     },
     {
       "page": 10,
-      "chars": 2870,
-      "lines": 56,
-      "head": [
-        "Proposition 3.2 (Reconstruction and marked-point choices). For every marked reduced graph",
-        "(S,ζ),",
-        "FK,S,ζ(n) =",
-        "∑",
-        "δ∈DecK(S)"
+      "pageSize": [
+        612,
+        792
       ],
-      "tail": [
-        "N ≤4a−3/2",
-        "N , (4.1)",
-        "10"
+      "textBounds": [
+        70.28,
+        74.17,
+        542.15,
+        753.05
       ],
-      "media_box": [
-        0.0,
-        0.0,
-        612.0,
-        792.0
-      ],
-      "rotation": 0,
-      "question_mark_pairs": 0,
-      "replacement_chars": 0,
-      "nul_chars": 0,
-      "private_use_chars": 0
+      "outsidePageCharacters": 0
     },
     {
       "page": 11,
-      "chars": 1602,
-      "lines": 62,
-      "head": [
-        "since",
-        "(",
-        "(K + 1)/N",
-        ")",
-        "a3/2"
+      "pageSize": [
+        612,
+        792
       ],
-      "tail": [
-        "",
-        ". (4.4)",
-        "11"
+      "textBounds": [
+        71.29,
+        82.8,
+        542.12,
+        753.05
       ],
-      "media_box": [
-        0.0,
-        0.0,
-        612.0,
-        792.0
-      ],
-      "rotation": 0,
-      "question_mark_pairs": 0,
-      "replacement_chars": 0,
-      "nul_chars": 0,
-      "private_use_chars": 16
+      "outsidePageCharacters": 0
     },
     {
       "page": 12,
-      "chars": 1775,
-      "lines": 53,
-      "head": [
-        "ForK = 1, this means the one-entry matrix(f +g−fg ). The determinants of the leading square",
-        "blocks of sizes0,...,K−1 are Θ 0,..., ΘK−1. The determinant of the lastℓrows and columns is",
-        "Θℓ−fg Θℓ−1. These identities follow by expanding along the last row.",
-        "Thus the determinant in (4.3) equals the determinant of (4.4), namelyΘK−fg ΘK−1. Also,",
-        "(f−g)(ΘK−fg ΘK−1) =fK+1(1−g) +gK+1(f−1) =fK+1gK+1(u−v),"
+      "pageSize": [
+        612,
+        792
       ],
-      "tail": [
-        "Each row and column sum of(dK,ab) is at most an absolute constant, and the sum of all entries is",
-        "at mostC(K + 1).",
-        "12"
+      "textBounds": [
+        70.72,
+        75.21,
+        542.14,
+        753.05
       ],
-      "media_box": [
-        0.0,
-        0.0,
-        612.0,
-        792.0
-      ],
-      "rotation": 0,
-      "question_mark_pairs": 0,
-      "replacement_chars": 0,
-      "nul_chars": 0,
-      "private_use_chars": 0
+      "outsidePageCharacters": 0
     },
     {
       "page": 13,
-      "chars": 1947,
-      "lines": 61,
-      "head": [
-        "Lean: GinibreProducts.bivariateFussChain_split",
-        "Lean: GinibreProducts.bivariateFussChain_nonnegative",
-        "Lean: GinibreProducts.chainMultiplier_critical",
-        "Lean: GinibreProducts.chainRegular_critical",
-        "Lean: GinibreProducts.chainEndpointMass_bounds"
+      "pageSize": [
+        612,
+        792
       ],
-      "tail": [
-        "Lean: GinibreProducts.rho_shifted_FussK_coefficient_bound_succWeight",
-        "Lean: GinibreProducts.normalizedBCoefficient_relative_error",
-        "13"
+      "textBounds": [
+        71.13,
+        74.17,
+        541.55,
+        753.05
       ],
-      "media_box": [
-        0.0,
-        0.0,
-        612.0,
-        792.0
-      ],
-      "rotation": 0,
-      "question_mark_pairs": 0,
-      "replacement_chars": 0,
-      "nul_chars": 0,
-      "private_use_chars": 0
+      "outsidePageCharacters": 0
     },
     {
       "page": 14,
-      "chars": 2142,
-      "lines": 57,
-      "head": [
-        "Proof. Forν= 0, the first two estimates follow fromF 0",
-        "K = 1. Forν≥1, Lagrange inversion gives",
-        "[zm]FK(z)ν= ν",
-        "(K + 1)m +ν",
-        "("
+      "pageSize": [
+        612,
+        792
       ],
-      "tail": [
-        "(i +j + 1)tij≤C√n.",
-        "The omitted probability is at mostC min{x,y}−1/2, including terms outsidei≤x, j≤y−1.",
-        "14"
+      "textBounds": [
+        72.0,
+        130.39,
+        540.22,
+        753.05
       ],
-      "media_box": [
-        0.0,
-        0.0,
-        612.0,
-        792.0
-      ],
-      "rotation": 0,
-      "question_mark_pairs": 0,
-      "replacement_chars": 0,
-      "nul_chars": 0,
-      "private_use_chars": 0
+      "outsidePageCharacters": 0
     },
     {
       "page": 15,
-      "chars": 2460,
-      "lines": 69,
-      "head": [
-        "On i +j >n/2, eitheri>n/ 4 or j >n/4. For the latter part,(4.12) and tij≤Cwiwj bound",
-        "the convolution by",
-        "CbKn−3/2",
-        "x∑",
-        "i=0"
+      "pageSize": [
+        612,
+        792
       ],
-      "tail": [
-        "e∈J",
-        "wmuewmve. (5.1)",
-        "15"
+      "textBounds": [
+        71.16,
+        73.32,
+        542.12,
+        753.05
       ],
-      "media_box": [
-        0.0,
-        0.0,
-        612.0,
-        792.0
-      ],
-      "rotation": 0,
-      "question_mark_pairs": 0,
-      "replacement_chars": 0,
-      "nul_chars": 0,
-      "private_use_chars": 0
+      "outsidePageCharacters": 0
     },
     {
       "page": 16,
-      "chars": 2897,
-      "lines": 57,
-      "head": [
-        "If every vertex ofS has degree three, then",
-        "∑",
-        "δ∈DecK(S)",
-        "every edge has a block sequence",
-        "Wδ="
+      "pageSize": [
+        612,
+        792
       ],
-      "tail": [
-        "v",
-        "(degS(v)−2) = 2E−V−d.",
-        "16"
+      "textBounds": [
+        70.72,
+        74.17,
+        541.28,
+        753.05
       ],
-      "media_box": [
-        0.0,
-        0.0,
-        612.0,
-        792.0
-      ],
-      "rotation": 0,
-      "question_mark_pairs": 0,
-      "replacement_chars": 0,
-      "nul_chars": 0,
-      "private_use_chars": 0
+      "outsidePageCharacters": 0
     },
     {
       "page": 17,
-      "chars": 2052,
-      "lines": 67,
-      "head": [
-        "There areE−d edges with a block sequence. Their factors(K + 1)−1 leave at most(K + 1)E−V =",
-        "(K +1)h. The matrix arrows and the identifications of the two sides contribute at mostCE. Crucially,",
-        "each side receives only one retained corner, regardless of the degree of its vertex. Together with the",
-        "two end chains and the finite multiplier of the chain kernel, its total tree-series exponent is at most",
-        "8(K + 1), and its monomial shift is bounded by an absolute constant. Lemma 4.3 therefore costs"
+      "pageSize": [
+        612,
+        792
       ],
-      "tail": [
-        "We will use the next bound twice: first with a fixed graph to discard regular edges, then with",
-        "growing graph size to control the tail.",
-        "17"
+      "textBounds": [
+        71.61,
+        74.17,
+        542.13,
+        753.05
       ],
-      "media_box": [
-        0.0,
-        0.0,
-        612.0,
-        792.0
-      ],
-      "rotation": 0,
-      "question_mark_pairs": 0,
-      "replacement_chars": 0,
-      "nul_chars": 0,
-      "private_use_chars": 0
+      "outsidePageCharacters": 0
     },
     {
       "page": 18,
-      "chars": 2201,
-      "lines": 77,
-      "head": [
-        "Lemma 5.2(A convolution estimate). Letn,ℓ1,ℓ2∈Z≥0, and putc =ℓ1/4. Then",
-        "n",
-        "∑",
-        "x1+···+xℓ1+ℓ2=n",
-        "xi≥0"
+      "pageSize": [
+        612,
+        792
       ],
-      "tail": [
-        "wmue +mve =IS,ζ(n/aN) +o(1).",
-        "The integral is finite and continuous on(0,∞)s.",
-        "18"
+      "textBounds": [
+        71.58,
+        75.21,
+        541.28,
+        753.05
       ],
-      "media_box": [
-        0.0,
-        0.0,
-        612.0,
-        792.0
-      ],
-      "rotation": 0,
-      "question_mark_pairs": 0,
-      "replacement_chars": 0,
-      "nul_chars": 0,
-      "private_use_chars": 0
+      "outsidePageCharacters": 0
     },
     {
       "page": 19,
-      "chars": 2364,
-      "lines": 61,
-      "head": [
-        "Lean: GinibreProducts.Estimates.side_sum_limit",
-        "Lean: GinibreProducts.Estimates.continuousOn_graphIntegral",
-        "Lean: GinibreProducts.Estimates.integrable_graphIntegrand",
-        "Proof. Let U denote the fixed compact set of face totals. There are2E−s free side variables,s",
-        "marked-point factors, andE edge factors of degree−3/2. Their total scaling is"
+      "pageSize": [
+        612,
+        792
       ],
-      "tail": [
-        "N ≤CS,Ua−(3h−E+|J|)/2",
-        "N . (5.6)",
-        "19"
+      "textBounds": [
+        71.44,
+        73.32,
+        541.28,
+        753.05
       ],
-      "media_box": [
-        0.0,
-        0.0,
-        612.0,
-        792.0
-      ],
-      "rotation": 0,
-      "question_mark_pairs": 0,
-      "replacement_chars": 0,
-      "nul_chars": 0,
-      "private_use_chars": 0
+      "outsidePageCharacters": 0
     },
     {
       "page": 20,
-      "chars": 2395,
-      "lines": 73,
-      "head": [
-        "This follows from Lemma 5.2; for a fixed graph its constants depend only onS. The second inequality",
-        "uses (4.1). Since 3h−E≥0 and aN→∞, this contribution vanishes unlessS is trivalent and",
-        "J = ∅.",
-        "It remains to evaluate that leading case. For one decorationδ, writeHsing",
-        "δ for its all-singular"
+      "pageSize": [
+        612,
+        792
       ],
-      "tail": [
-        "The fixed-graph argument does not yet justify summation overh. We now keep track of the",
-        "dependence on the number of edges in the convolution bound, then count the possible ribbon graphs.",
-        "20"
+      "textBounds": [
+        71.16,
+        74.78,
+        541.53,
+        753.05
       ],
-      "media_box": [
-        0.0,
-        0.0,
-        612.0,
-        792.0
-      ],
-      "rotation": 0,
-      "question_mark_pairs": 0,
-      "replacement_chars": 0,
-      "nul_chars": 0,
-      "private_use_chars": 0
+      "outsidePageCharacters": 0
     },
     {
       "page": 21,
-      "chars": 1784,
-      "lines": 74,
-      "head": [
-        "Proposition 5.6 (Bound for a fixed ribbon graph). Let S be a connected ribbon graph with",
-        "minimum degree at least three, marked sidesζ, E edges, andh =E−|V (S)|> 0. ForJ⊆E(S),",
-        "put k =E−|J|. Then",
-        "ρp",
-        "K"
+      "pageSize": [
+        612,
+        792
       ],
-      "tail": [
-        "s Es (2E)!",
-        "E!V !.",
-        "21"
+      "textBounds": [
+        71.16,
+        75.21,
+        541.28,
+        753.05
       ],
-      "media_box": [
-        0.0,
-        0.0,
-        612.0,
-        792.0
-      ],
-      "rotation": 0,
-      "question_mark_pairs": 0,
-      "replacement_chars": 0,
-      "nul_chars": 0,
-      "private_use_chars": 0
+      "outsidePageCharacters": 0
     },
     {
       "page": 22,
-      "chars": 2024,
-      "lines": 64,
-      "head": [
-        "Finally,V =E−h, so",
-        "(2E)!",
-        "E!V ! =",
-        "(",
-        "2E"
+      "pageSize": [
+        612,
+        792
       ],
-      "tail": [
-        "π",
-        "zd(η,π).",
-        "22"
+      "textBounds": [
+        70.28,
+        74.17,
+        542.15,
+        753.05
       ],
-      "media_box": [
-        0.0,
-        0.0,
-        612.0,
-        792.0
-      ],
-      "rotation": 0,
-      "question_mark_pairs": 0,
-      "replacement_chars": 0,
-      "nul_chars": 0,
-      "private_use_chars": 0
+      "outsidePageCharacters": 0
     },
     {
       "page": 23,
-      "chars": 1145,
-      "lines": 50,
-      "head": [
-        "RelabelingH shows that this polynomial does not depend onη. It satisfies",
-        "Pp(z) =",
-        "p−1∏",
-        "j=1",
-        "(1 + 2jz)."
+      "pageSize": [
+        612,
+        792
       ],
-      "tail": [
-        "h>6pMh →0, which proves (5.12). The right-hand side of (5.11) is summable in h.",
-        "Combining the two ranges proves (5.13).",
-        "23"
+      "textBounds": [
+        70.72,
+        75.21,
+        542.15,
+        753.05
       ],
-      "media_box": [
-        0.0,
-        0.0,
-        612.0,
-        792.0
-      ],
-      "rotation": 0,
-      "question_mark_pairs": 0,
-      "replacement_chars": 0,
-      "nul_chars": 0,
-      "private_use_chars": 0
+      "outsidePageCharacters": 0
     },
     {
       "page": 24,
-      "chars": 2827,
-      "lines": 60,
-      "head": [
-        "6 Completing the Wishart comparison",
-        "6.1 Tree and cycle contributions",
-        "Trees haveh =−1, and pruned cycles haveh = 0. Since every polygon edge is paired, the carrying",
-        "surface is closed. The exceptional connected cases are therefore exactly",
-        "pruned graph s χh =s−χ"
+      "pageSize": [
+        612,
+        792
       ],
-      "tail": [
-        "2 [tn−2](1 +t)(K+1)n−1",
-        "1−Kt . (6.4)",
-        "24"
+      "textBounds": [
+        70.28,
+        74.17,
+        542.12,
+        753.05
       ],
-      "media_box": [
-        0.0,
-        0.0,
-        612.0,
-        792.0
-      ],
-      "rotation": 0,
-      "question_mark_pairs": 0,
-      "replacement_chars": 0,
-      "nul_chars": 0,
-      "private_use_chars": 0
+      "outsidePageCharacters": 0
     },
     {
       "page": 25,
-      "chars": 1646,
-      "lines": 67,
-      "head": [
-        "The coefficient in(6.4) is zero whenn = 1. If K = KN = o(N), then, locally uniformly for",
-        "x =n/aN∈(0,∞),",
-        "Nλ−n",
-        "K CK,−1(n) = 1",
-        "2√πx3/2 +o(1), (6.5)"
+      "pageSize": [
+        612,
+        792
       ],
-      "tail": [
-        "K CK,0(n) = 1",
-        "2 P{YK,n≤n−2}.",
-        "25"
+      "textBounds": [
+        71.29,
+        74.17,
+        541.53,
+        753.05
       ],
-      "media_box": [
-        0.0,
-        0.0,
-        612.0,
-        792.0
-      ],
-      "rotation": 0,
-      "question_mark_pairs": 0,
-      "replacement_chars": 0,
-      "nul_chars": 0,
-      "private_use_chars": 0
+      "outsidePageCharacters": 0
     },
     {
       "page": 26,
-      "chars": 1339,
-      "lines": 81,
-      "head": [
-        "The mean isn−(K + 1)−1, and the variance is",
-        "((K + 1)n−1) K",
-        "(K + 1)2≍n",
-        "uniformly forK≥1. The uniform Berry–Esseen bound therefore gives",
-        "P{YK,n≤n−2}= 1"
+      "pageSize": [
+        612,
+        792
       ],
-      "tail": [
-        "The ratio of consecutive binomial coefficients gives",
-        "(Kn1 +ℓ+ 1)(n2 +ℓ+ 1)Aℓ+1 = (n1−ℓ)(Kn2−ℓ)Aℓ.",
-        "26"
+      "textBounds": [
+        70.71,
+        74.17,
+        541.52,
+        753.05
       ],
-      "media_box": [
-        0.0,
-        0.0,
-        612.0,
-        792.0
-      ],
-      "rotation": 0,
-      "question_mark_pairs": 0,
-      "replacement_chars": 0,
-      "nul_chars": 0,
-      "private_use_chars": 0
+      "outsidePageCharacters": 0
     },
     {
       "page": 27,
-      "chars": 1999,
-      "lines": 58,
-      "head": [
-        "Subtracting this from(Kn1 +ℓ)(n2 +ℓ)Aℓyields",
-        "(K + 1)(n1 +n2)ℓAℓ= (Kn1 +ℓ)(n2 +ℓ)Aℓ",
-        "−(Kn1 +ℓ+ 1)(n2 +ℓ+ 1)Aℓ+1.",
-        "Sum overℓ≥0. The last boundary term vanishes outside the binomial support, and the first is",
-        "Kn1n2A0. This gives the second line of (6.7)."
+      "pageSize": [
+        612,
+        792
       ],
-      "tail": [
-        "[LZ25] Dang-Zheng Liu and Guangyi Zou.Edge Universality for Inhomogeneous Random Matrices.",
-        "arXiv:2508.17838v2, 2025. https://arxiv.org/abs/2508.17838v2.",
-        "27"
+      "textBounds": [
+        70.28,
+        74.17,
+        542.14,
+        753.05
       ],
-      "media_box": [
-        0.0,
-        0.0,
-        612.0,
-        792.0
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 28,
+      "pageSize": [
+        612,
+        792
       ],
-      "rotation": 0,
-      "question_mark_pairs": 0,
-      "replacement_chars": 0,
-      "nul_chars": 0,
-      "private_use_chars": 0
+      "textBounds": [
+        71.44,
+        74.78,
+        542.12,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 29,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        71.61,
+        73.02,
+        541.84,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 30,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        71.61,
+        75.21,
+        541.28,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 31,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        71.61,
+        75.21,
+        542.15,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 32,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        71.61,
+        71.4,
+        542.12,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 33,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        72.0,
+        74.17,
+        542.12,
+        753.05
+      ],
+      "outsidePageCharacters": 0
     }
   ],
-  "annotation_pages": [
-    2,
-    4,
-    5,
-    9,
-    10,
-    11,
-    13,
-    14,
-    16,
-    18,
-    19,
-    21,
-    22,
-    25,
-    26
-  ],
-  "source_lean_reference_occurrences": 79,
-  "source_lean_reference_unique_names": 78,
-  "lean_reference_text_matches": [
+  "fonts": [
     {
-      "name": "GinibreProducts.mainTheorem",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
+      "font": "/PFEUDV+LMRoman17-Regular",
+      "subtype": "/Type1",
+      "embedded": true
     },
     {
-      "name": "GinibreProducts.mainSupremum",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
+      "font": "/UQMKZZ+LMRoman12-Regular",
+      "subtype": "/Type1",
+      "embedded": true
     },
     {
-      "name": "GinibreProducts.MainTheoremStatement",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
+      "font": "/YCYUUP+LMRoman8-Regular",
+      "subtype": "/Type1",
+      "embedded": true
     },
     {
-      "name": "GinibreProducts.TraceExpansion.mixedTraceMoment_eq_sum_matchings",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
+      "font": "/SIKSRA+LMRoman10-Bold",
+      "subtype": "/Type1",
+      "embedded": true
     },
     {
-      "name": "GinibreProducts.WickQuotient.mixedTraceMoment_eq_compatible_quotient_sum",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
+      "font": "/IAFBKH+LMRoman10-Regular",
+      "subtype": "/Type1",
+      "embedded": true
     },
     {
-      "name": "GinibreProducts.Ribbon.jointCumulant_eq_connected_graph_defect_sum",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
+      "font": "/JZLDMR+LMMathItalic10-Regular",
+      "subtype": "/Type1",
+      "embedded": true
     },
     {
-      "name": "GinibreProducts.Ribbon.traceGraph_dimensionWeight_eq_zpow",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
+      "font": "/HRBXWC+LMRoman7-Regular",
+      "subtype": "/Type1",
+      "embedded": true
     },
     {
-      "name": "GinibreProducts.Ribbon.ActualMapClass.MarkedMap",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
+      "font": "/LDESWR+LMMathItalic7-Regular",
+      "subtype": "/Type1",
+      "embedded": true
     },
     {
-      "name": "GinibreProducts.Ribbon.ActualMapClass.Classes",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
+      "font": "/VZYOKM+LMRoman12-Bold",
+      "subtype": "/Type1",
+      "embedded": true
     },
     {
-      "name": "GinibreProducts.Ribbon.TracePositiveClassFibre.Fibre",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
+      "font": "/TKYSBJ+LMMathItalic8-Regular",
+      "subtype": "/Type1",
+      "embedded": true
     },
     {
-      "name": "GinibreProducts.Ribbon.ReducedDegreeData.vertex_le_two_defect",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
+      "font": "/AKMRLE+LMMathSymbols10-Regular",
+      "subtype": "/Type1",
+      "embedded": true
     },
     {
-      "name": "GinibreProducts.Ribbon.ReducedDegreeData.edge_le_three_defect",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
+      "font": "/AQDTIO+LMMathSymbols8-Regular",
+      "subtype": "/Type1",
+      "embedded": true
     },
     {
-      "name": "GinibreProducts.Ribbon.ReducedDegreeData.three_defect_sub_edge_eq_sum",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
+      "font": "/TMKCKU+LMMathExtension10-Regular",
+      "subtype": "/Type1",
+      "embedded": true
     },
     {
-      "name": "GinibreProducts.Ribbon.ReducedDegreeData.defect_add_one_le_edge",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
+      "font": "/SXVBEL+LMRoman6-Regular",
+      "subtype": "/Type1",
+      "embedded": true
     },
     {
-      "name": "GinibreProducts.Ribbon.ReducedDegreeData.edge_eq_three_defect_iff",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
+      "font": "/FKMUUP+LMRoman9-Regular",
+      "subtype": "/Type1",
+      "embedded": true
     },
     {
-      "name": "GinibreProducts.Decorations.MixedGraphDecoration",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
+      "font": "/XTKVJG+LMRoman10-Italic",
+      "subtype": "/Type1",
+      "embedded": true
     },
     {
-      "name": "GinibreProducts.Decorations.FaceCompatibleCornerOwnership",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
+      "font": "/BBDURT+MSBM10",
+      "subtype": "/Type1",
+      "embedded": true
     },
     {
-      "name": "GinibreProducts.Limits.literalUnsplitGraphCount",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
+      "font": "/ULTHOM+LMMathItalic6-Regular",
+      "subtype": "/Type1",
+      "embedded": true
     },
     {
-      "name": "GinibreProducts.Ribbon.TracePositiveClassFibre.presentedMatchingEquiv",
-      "source_occurrences": 1,
-      "pdf_occurrences": 2
+      "font": "/JHALDY+rsfs10",
+      "subtype": "/Type1",
+      "embedded": true
     },
     {
-      "name": "GinibreProducts.Ribbon.TracePositiveClassFibre.presentedMatchingEquivPacketAt",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
+      "font": "/HLOQXV+EUFM10",
+      "subtype": "/Type1",
+      "embedded": true
     },
     {
-      "name": "GinibreProducts.Ribbon.PositiveTracePacket.natCard_packetAt_eq_literalUnsplitGraphCount",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
+      "font": "/BEHNSY+LMSans10-Regular",
+      "subtype": "/Type1",
+      "embedded": true
     },
     {
-      "name": "GinibreProducts.Limits.literalFullGraphSector_eq_lambda_normalized_count",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
+      "font": "/IVRITR+LMMathSymbols6-Regular",
+      "subtype": "/Type1",
+      "embedded": true
     },
     {
-      "name": "GinibreProducts.ActualPositiveCounts.positiveDefectCounts",
-      "source_occurrences": 2,
-      "pdf_occurrences": 2
+      "font": "/MRBKOW+LMRoman8-Italic",
+      "subtype": "/Type1",
+      "embedded": true
     },
     {
-      "name": "GinibreProducts.bivariateFussChain_entry",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.chainResolvent_det_difference",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.matrixFormalBlockChain_eq_mul_inverse",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.bivariateFussChain_split",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.bivariateFussChain_nonnegative",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.chainMultiplier_critical",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.chainRegular_critical",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.chainEndpointMass_bounds",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.chainRegularCriticalValue_bounds",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.chainRegularCriticalValue_row_bound",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.chainRegularCriticalValue_column_bound",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.chainRegularCriticalValue_total_bound",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.bivariateFussRegular_nonnegative",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.bivariateFussSingular_nonnegative",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.bivariateWeightedMass_bivariateFussRegular",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.fussCatalanBCoefficient_closed",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.uniform_fuss_power_estimates",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.rho_shifted_FussK_coefficient_bound_succWeight",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.normalizedBCoefficient_relative_error",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.bivariateFussRegular_uniform_coefficient_bound",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.Limits.literal_singular_edge_coefficient_bound",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.Limits.literal_singular_edge_coefficient_error",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.bivariateFussRegular_coefficient_bound_all",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.Decorations.LiteralBlockEdgeData.regularSeries_weightedCoefficient_bound",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.Decorations.literalFaceCoefficient_bound",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.Decorations.retainedGraphMass_trivalent",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.Decorations.localDecorationMass_trivalent",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.Decorations.leadingGraphMass_eq_retainedGraphMass",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.Decorations.leadingGraphMass_trivalent",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.side_convolution_estimate",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.nat_mul_mixedFaceConvolution_le",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.Estimates.graphIntegral",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.Estimates.simplexChartLinear_abs_det",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.Estimates.measurePreserving_simplexChartSwap",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.Estimates.side_sum_limit",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.Estimates.continuousOn_graphIntegral",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.Estimates.integrable_graphIntegrand",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.Limits.literalFullGraphSector_trivalent_limit",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.Limits.literalFullGraphSector_strict_deficit_limit",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.Limits.literalMarkedGraphSector_le_oneGraph",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.Limits.ActualFixedDefect.eventuallyModerateDominated_of_counts",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.Ribbon.connectedGraphDefectImage_high_tail_uniformly_small",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.Limits.ActualFixedDefect.uniformImageTails_of_counts",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.fussCatalanCoefficient_closed",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.Ribbon.connectedGraphDefectCount_tree_formula",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.oneFaceCycleTerm_uniform_on_window",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.ActualCycleCounts.oneFaceCycleCount",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.oneFaceTreeTerm_uniform_on_window",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.oneFaceCycleCoefficient_eq_generatingFunction",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.oneFaceCycleCoefficient_one",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.twoFaceCycleTerm_uniform_on_window",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.ActualCycleCounts.twoFaceCycleCount",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.twoFaceCycleCoefficient_eq_closedForm",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
-    },
-    {
-      "name": "GinibreProducts.twoFaceCycleClosedTerm_relative_error",
-      "source_occurrences": 1,
-      "pdf_occurrences": 1
+      "font": "/ZTTWRJ+LMMono10-Regular",
+      "subtype": "/Type1",
+      "embedded": true
     }
   ],
-  "missing_lean_reference_text": [],
-  "overview_dpi": 96,
-  "detail_dpi": 160,
-  "detail_pages_rendered": [
-    1,
-    2,
-    4,
-    5,
-    9,
-    10,
-    11,
-    13,
-    14,
-    16,
-    18,
-    19,
-    21,
-    22,
-    25,
-    26,
-    27
-  ],
-  "all_pages_overview_rendered": true,
-  "all_pages_extracted": true,
-  "page_number_footers_all_match": true,
-  "font_entries": 33,
-  "font_details": [
-    {
-      "name": "PFEUDV+LMRoman17-Regular",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "RIVUHY+LMRoman12-Regular",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "NRWMWK+LMRoman8-Regular",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "KKRVSE+LMRoman10-Bold",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "HCQZHD+LMRoman10-Regular",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "AQIHWB+LMMathItalic10-Regular",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "VSVJKG+LMMathSymbols10-Regular",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "HCQZHD+LMRoman10-Regular",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "FIDZXU+LMMathItalic7-Regular",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "BTYSFW+LMRoman7-Regular",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "VCUCKB+LMRoman12-Bold",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "WAPSFS+LMMathItalic8-Regular",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "NRWMWK+LMRoman8-Regular",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "AQDTIO+LMMathSymbols8-Regular",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "BBDURT+MSBM10",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "BBSIRF+LMMathExtension10-Regular",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "GWCTDJ+LMRoman6-Regular",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "UNIJVK+LMRoman9-Regular",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "IKGWBU+LMRoman10-Italic",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "RSHJRS+LMMathItalic6-Regular",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "GWCTDJ+LMRoman6-Regular",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "MBWDGH+LMSans9-Regular",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "UIVIHY+LMMono9-Regular",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "JHALDY+rsfs10",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "KKRVSE+LMRoman10-Bold",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "NRWMWK+LMRoman8-Regular",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "HCQZHD+LMRoman10-Regular",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "HLOQXV+EUFM10",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "BEHNSY+LMSans10-Regular",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "ONAHZY+LMMathSymbols6-Regular",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "MRBKOW+LMRoman8-Italic",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "GWCTDJ+LMRoman6-Regular",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    },
-    {
-      "name": "ZTTWRJ+LMMono10-Regular",
-      "embedded": true,
-      "subset": true,
-      "unicode_map": true
-    }
-  ],
-  "all_fonts_embedded": true,
-  "all_fonts_unicode_mapped": true,
-  "question_mark_pairs": 0,
-  "replacement_chars": 0,
-  "nul_chars": 0,
-  "poppler_question_mark_pairs": 0,
-  "poppler_replacement_chars": 0,
-  "poppler_nul_chars": 0,
-  "private_use_chars": 19,
-  "off_page_glyphs": 0,
-  "latex_diagnostics": [],
-  "internal_link_annotations": 98,
-  "named_destinations": 133,
-  "missing_internal_destinations": [],
-  "external_uri_targets": [
-    "https://arxiv.org/abs/2508.17838v2"
-  ],
-  "external_destinations_network_checked": false,
-  "pdf_info": "Title:           High trace moments of real Ginibre products\r\nSubject:         Uniform high-trace comparison with the real Wishart ensemble\r\nKeywords:        \r\nAuthor:          Dang-Zheng Liu and Guangyi Zou\r\nCreator:         LaTeX with hyperref\r\nProducer:        pdfTeX-1.40.25\r\nCreationDate:    Thu Oct 15 18:52:29 2026 ̫ƽ������ʱ\r\nModDate:         Thu Oct 15 18:52:29 2026 ̫ƽ������ʱ\r\nCustom Metadata: yes\r\nMetadata Stream: no\r\nTagged:          no\r\nUserProperties:  no\r\nSuspects:        no\r\nForm:            none\r\nJavaScript:      no\r\nPages:           27\r\nEncrypted:       no\r\nPage size:       612 x 792 pts (letter)\r\nPage rot:        0\r\nFile size:       576550 bytes\r\nOptimized:       no\r\nPDF version:     1.5\r\n",
-  "visual_findings": {
-    "all_page_overviews": "All 27 pages have consistent margins, heading and equation placement, readable page numbers, and no visible clipping or overlap.",
-    "all_annotation_pages": "All 79 annotation labels across 15 pages were inspected at 160 dpi. Dotted qualified names, underscores, and case distinctions are legible and fit inside the text area; no clipped annotation text or collision with proof text.",
-    "longest_names": "The 88-character regularSeries_weightedCoefficient_bound name and the 87-character natCard_packetAt_eq_literalUnsplitGraphCount name fit intact on pages 14 and 10, respectively.",
-    "annotation_heavy_pages": "Reconstruction references on page 10, the 13-reference kernel-split group on page 13, coefficient references on page 14, graph bounds on pages 19 and 22, and one-/two-face references on pages 25 and 26 are aligned and legible.",
-    "mathematics": "Fractions, sums/products, matrices, case braces, superscripts/subscripts, Greek and blackboard/calligraphic glyphs, equation numbers, blue references and proof-ending squares render clearly on detailed pages.",
-    "first_page": "Title, authors, affiliation markers, date, abstract, first section, equations and footnotes are aligned and readable.",
-    "last_page": "Final proof, References heading, reference entry and arXiv URL fit cleanly."
+  "missingNamedDestinations": [],
+  "namedDestinationCount": 172,
+  "links": {
+    "/GoTo": 165,
+    "/URI": 1
   },
-  "unresolved_issues": [],
-  "collected_utc": "2026-10-16T01:54:05.986618+00:00",
-  "contact_sheets": [
-    "contact-sheet-1.png",
-    "contact-sheet-2.png",
-    "contact-sheet-3.png",
-    "contact-sheet-4.png",
-    "contact-sheet-5.png"
-  ],
-  "renderer_log_messages": {},
-  "pdf_unchanged_during_qa": true,
-  "approved_pdf_sha256": "B95B9EC076F9A2F7217391B9E77F7120A5C87469B47958D4C24DD8DD552FFED2",
-  "approved_source_tex_sha256": "3A6BC9AD48CAC8F26EF4A6DCAAAFDA923CD4B0637443257A71F15FA2FA89614A",
-  "annotated_statement_groups": 19,
-  "page_size_points": [
-    612,
-    792
-  ],
-  "page_size": "US Letter",
-  "all_fonts_subsetted": true,
-  "detailed_pages_visually_inspected": [
-    1,
+  "figurePages": [
     2,
+    3,
     4,
     5,
+    6,
+    7,
+    8,
     9,
     10,
     11,
     13,
-    14,
+    14
+  ],
+  "section4or5Pages": [
     16,
-    18,
+    17,
     19,
+    20,
     21,
-    22,
-    25,
-    26,
-    27
+    23,
+    25
   ],
-  "contact_sheets_visually_inspected": [
-    "contact-sheet-1.png",
-    "contact-sheet-2.png",
-    "contact-sheet-3.png",
-    "contact-sheet-4.png",
-    "contact-sheet-5.png"
-  ],
-  "annotation_labels_visually_inspected": 79,
-  "annotation_bounds_points": {
-    "left_min": 71.99999999999977,
-    "right_max": 511.2096799999996
-  },
-  "private_use_text_extraction_pieces": {
-    "count": 19,
-    "pages": [
+  "visualReview": {
+    "status": "pass",
+    "allPagesReviewedAt90dpi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
       9,
-      11
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
     ],
-    "assessment": "Expected TeX extensible case-brace and matrix-parenthesis component glyphs; complete delimiters visually intact at 160 dpi."
+    "detailPagesAt1600px": [
+      3,
+      4,
+      5,
+      7,
+      9,
+      11,
+      14,
+      16,
+      17,
+      18,
+      20,
+      22,
+      24,
+      27,
+      32
+    ],
+    "figuresReviewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "findings": [],
+    "notes": [
+      "All 33 pages reviewed in 6 labeled contact sheets.",
+      "All 9 figures reviewed enlarged; math labels are typeset, edges and labels visible without collisions.",
+      "Section 4/5 and appendix dense equations reviewed enlarged; no cropping, overlapping equation numbers or missing glyphs found.",
+      "Section and figure pagination is coherent; page footers and first-page author footnotes are legible."
+    ],
+    "scope": "Read-only layout, typography, links, and artifact integrity review; not an independent proof audit."
   },
-  "scope_exclusions": [
-    "Mathematical proof correctness and Lean completion",
-    "PDF authoring/recompilation",
-    "TeX, Lean, frontend or hosting edits",
-    "External URI availability verification"
-  ],
-  "completed_utc": "2026-10-16T01:56:51.414577+00:00",
-  "exported_copies_verified": [
+  "pageFooters": [
     {
-      "path": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\sites\\ginibre-products\\dist\\downloads\\ginibre-products.pdf",
-      "sha256": "B95B9EC076F9A2F7217391B9E77F7120A5C87469B47958D4C24DD8DD552FFED2",
-      "byte_identical_to_reviewed_pdf": true
+      "page": 1,
+      "lastTextLine": "1",
+      "matchesExpectedPageNumber": true
     },
     {
-      "path": "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\product RMT.pdf",
-      "sha256": "B95B9EC076F9A2F7217391B9E77F7120A5C87469B47958D4C24DD8DD552FFED2",
-      "byte_identical_to_reviewed_pdf": true
+      "page": 2,
+      "lastTextLine": "2",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 3,
+      "lastTextLine": "3",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 4,
+      "lastTextLine": "4",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 5,
+      "lastTextLine": "5",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 6,
+      "lastTextLine": "6",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 7,
+      "lastTextLine": "7",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 8,
+      "lastTextLine": "8",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 9,
+      "lastTextLine": "9",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 10,
+      "lastTextLine": "10",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 11,
+      "lastTextLine": "11",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 12,
+      "lastTextLine": "12",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 13,
+      "lastTextLine": "13",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 14,
+      "lastTextLine": "14",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 15,
+      "lastTextLine": "15",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 16,
+      "lastTextLine": "16",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 17,
+      "lastTextLine": "17",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 18,
+      "lastTextLine": "18",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 19,
+      "lastTextLine": "19",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 20,
+      "lastTextLine": "20",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 21,
+      "lastTextLine": "21",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 22,
+      "lastTextLine": "22",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 23,
+      "lastTextLine": "23",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 24,
+      "lastTextLine": "24",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 25,
+      "lastTextLine": "25",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 26,
+      "lastTextLine": "26",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 27,
+      "lastTextLine": "27",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 28,
+      "lastTextLine": "28",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 29,
+      "lastTextLine": "29",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 30,
+      "lastTextLine": "30",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 31,
+      "lastTextLine": "31",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 32,
+      "lastTextLine": "32",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 33,
+      "lastTextLine": "33",
+      "matchesExpectedPageNumber": true
     }
   ],
-  "website_download_byte_identical": true
+  "sourceSha256": "5dc1def4db7e8668a9378b8f7eb9605cff541251898c1cd8827e54a3e6f83c0c",
+  "status": "passed",
+  "source_tex": "scripts/manuscript-baseline.tex",
+  "source_tex_sha256": "5dc1def4db7e8668a9378b8f7eb9605cff541251898c1cd8827e54a3e6f83c0c",
+  "download_pdf": "dist/downloads/ginibre-products.pdf",
+  "download_pdf_sha256": "6b85faf2b35e5212b8d4c965af94e89c3b07e84d79958e013b43281ab0c8cfa0",
+  "matching_annotated_tex_sha256": "2ebe321b3f533991de4fba141e6c7ccc1008f6dcb45b2178d98f0b43950a62cb",
+  "annotationsStripToExactPdfSource": true,
+  "compileLogSha256": "f713b17597d50ad9e4195409720a378dca4b17a7643dac49badccbaba4e7db29",
+  "compileWarnings": [],
+  "figureHashes": {
+    "chain-decoration.pdf": "93a5eba7d9031606f34f07b9d37a3dd2174959ad92d6d2d7e524a4eaf31999f7",
+    "corner-factors.pdf": "525ed99577b135e8dd31b9052da5b1e8e4aa0403d7c43ada4274cde5a122da97",
+    "fuss-catalan.pdf": "0d8833fbd9d1c42e22fa5d0cb541fb9b363e1173fc6dbb5b8caa79a9e8ba3569",
+    "marked-reduced.pdf": "eaa36d860fd9f67061597d7da2355df523bf8b61a4280a83e78a697cf1a7908d",
+    "polygon-gluing.pdf": "e0308e9c0c777a41026bd50ec7dd58a6403b37a2fecb15baa200882d7399c1f5",
+    "reduction.pdf": "167ebcd67906051a2758c6c3b6e39929cc3bb5290c43dd57fcba2984e132312b",
+    "ribbon-corners.pdf": "f12c73906a586ee89cfedbc53268246f435fffca85279fa07828b449bbc358a5",
+    "trace-word.pdf": "cb40399c98b7ef7419a2af5d6dba2d185bf3a8afd8030bdba4470085ab5f1ad5",
+    "wick-gluing.pdf": "c496b174cd7291bfbfab3ef953aea4a180d2a60f8e77bb4bf9e4a914dde41c7f"
+  },
+  "scope": "Current author PDF compilation and visual QA; mathematical proof verification is separate"
 }

@@ -1,24 +1,19 @@
-PDF export QA: PASS. No rendering defect or unresolved reference was found in the reviewed scope.
+# Current author PDF QA
 
-Reviewed the exact accepted 27-page annotated PDF, `paper-build/ginibre-products-annotated.pdf`, with SHA-256 `B95B9EC076F9A2F7217391B9E77F7120A5C87469B47958D4C24DD8DD552FFED2`. The approved annotation source SHA-256 is `3A6BC9AD48CAC8F26EF4A6DCAAAFDA923CD4B0637443257A71F15FA2FA89614A`. Both files remained unchanged during QA. Every listed exported copy is byte-identical to the reviewed PDF: `C:\Users\Guangyi Zou\Documents\Codex\2026-10-14\tr\sites\ginibre-products\dist\downloads\ginibre-products.pdf`; `C:\Users\Guangyi Zou\Desktop\product RMT\product RMT.pdf`.
+Result: PASS. Read-only review of the 33-page PDF compiled from the latest author-supplied TeX.
 
-All 27 pages were extracted with pypdf and Poppler and rendered at 96 dpi. All five contact sheets were visually inspected. Full 160 dpi pages 1, 2, 4, 5, 9, 10, 11, 13, 14, 16, 18, 19, 21, 22, 25, 26, 27 were inspected individually, covering every annotation page plus the first and last pages.
+- PDF SHA-256: `6b85faf2b35e5212b8d4c965af94e89c3b07e84d79958e013b43281ab0c8cfa0`.
+- Source SHA-256: `5dc1def4db7e8668a9378b8f7eb9605cff541251898c1cd8827e54a3e6f83c0c`.
+- All 33 pages rendered at 90 dpi and visually inspected in six labeled contact sheets.
+- All nine figures and pages 16–18, 20, 22, 24, 27, 32 inspected enlarged at a 1600-pixel page height.
+- No clipped text, overlapping labels, missing mathematical glyphs, equation-number collisions, or footer defects found.
+- No unresolved `??` references or replacement characters in extracted text.
+- All 24 distinct PDF fonts are embedded.
+- 172 named destinations; all 165 internal GoTo links resolve. One external URI link retained.
+- Text bounds stay within every page. All 33 page-number footers match the expected page number.
 
-| Check | Result |
-| --- | --- |
-| Page count, size and footers | 27 US Letter pages; footer numbers 1 through 27 match |
-| Lean reference text | All 79 occurrences (78 unique exact names) extracted; all 19 statement annotation groups present |
-| Annotation layout | All 79 labels visually checked; readable and inside the text area, including the longest 88-character name |
-| Embedded fonts | All 33 font entries embedded, subsetted and Unicode-mapped |
-| Unresolved references | No `??` markers in either extraction; all 98 internal link annotations resolve to existing named destinations |
-| Missing/clipped glyphs | No replacement/NUL characters or off-page glyph bounds |
-| Build log | No actual warnings, errors, missing-character diagnostics or overfull/underfull boxes |
-| Renderer | No rendering warnings or errors |
-| Dense mathematics | Cases, matrix parentheses, fractions, products/sums, scripts, equation numbers and blue references intact on detailed pages |
-| First and last pages | Title, author affiliations, abstract, footnotes, final proof and reference entry fit cleanly |
+The figures use mathematical type throughout and retain visible vertex/edge labels, boundary marks, and chain decorations. The dense matrix display on page 18 and edge asymptotic display on page 20 fit within the text block. Long proofs and appendix displays remain legible.
 
-The 19 private-use text-extraction characters on pages 9 and 11 are component glyphs of the large case braces and matrix parentheses. Their complete delimiters were visually checked at 160 dpi. All annotation names fit inside the current text area; the annotation macro also permits line breaks within long qualified names. The furthest annotation glyph is at x = 511.21 points on the 612-point-wide page.
+This is a layout and artifact QA, not a new mathematical proof audit. No source or PDF edits were made.
 
-No unresolved QA issues were found. This review covers rendering and export, and does not establish mathematical correctness or completion of the Lean formalization. External URI availability was not checked. No TeX, Lean, frontend, hosting or Desktop-original changes were made by the PDF QA agent.
-
-Evidence is saved in `paper-build/qa/annotated`: all 27 overview images, 17 detail images, five contact sheets, both text extractions, per-page text, metadata/font/link/bounds checks, render logs and `qa-manifest.json`.
+Evidence: `pdf-qa.json`, `pdf-text.txt`, `rendered/page-*.png`, `contact-1.png` through `contact-6.png`, and `detail-*.png` in this review directory.

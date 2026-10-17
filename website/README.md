@@ -60,12 +60,12 @@ composed results. `qa/annotation-preservation.json`, `qa/statement-coverage.json
 and `qa/pdf-qa.json` record the content, source and artifact-specific PDF checks.
 `qa/navigation-preservation.json` and `qa/navigation-coverage.json` bind the
 symbol/equation links to the current TeX and exact Lean source signatures.
-The editor's current-source compilation is recorded separately. The earlier
-PDF and its receipt remain explicitly historical; current downloads are the
-revised TeX and the TeX/figure source bundle. The source bundle includes the TikZ fallback file loaded by the supplied
-TeX; keep figures/source/embedded-figures.tex beside the manuscript. The
-website now follows the author-supplied TeX in manuscript-baseline.tex, with
-only reversible Lean navigation annotations added.
+The current PDF is compiled from the latest author-supplied baseline; the
+online manuscript and downloadable TeX add reversible Lean navigation to
+that same text. `qa/pdf-qa.json` records the current PDF, source and figure
+hashes, compilation and visual checks. The source bundle includes the TikZ
+fallback file loaded by the supplied TeX; keep
+figures/source/embedded-figures.tex beside the manuscript.
 
 Click an underlined symbol to read its formal correspondence and open the
 exact Lean definition. Each mapped display has a compact **Lean** control;

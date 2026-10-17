@@ -95,8 +95,9 @@ def package(source):
         "The external vector PDF figures are in figures/.\n"
         + fallback +
         "The website uses matching SVG artwork. Source code is in figures/source/.\n"
-        "The website's Earlier PDF link is a historical snapshot. This archive\n"
-        "contains the exact TeX source currently rendered by the online paper.\n"
+        "The website PDF is compiled from the matching author manuscript.\n"
+        "This archive contains the exact current online TeX, with reversible\n"
+        "Lean navigation annotations added to the author source.\n"
     ).encode("utf-8")
     downloads = SITE / "dist/downloads"
     downloads.mkdir(parents=True, exist_ok=True)

@@ -1,7 +1,7 @@
 {
   "status": "passed",
   "texSha256": "2ebe321b3f533991de4fba141e6c7ccc1008f6dcb45b2178d98f0b43950a62cb",
-  "archiveSha256": "0a64b695f847f527f9abb9cbee0f06ee4fff3cc699fc8703b64fd8534937db67",
+  "archiveSha256": "129b199e70fc86f9940239b57ddf8098ac743c442f4f825ed277230d665a96cc",
   "members": {
     "product RMT.tex": "2ebe321b3f533991de4fba141e6c7ccc1008f6dcb45b2178d98f0b43950a62cb",
     "figures/chain-decoration.pdf": "93a5eba7d9031606f34f07b9d37a3dd2174959ad92d6d2d7e524a4eaf31999f7",
@@ -36,7 +36,7 @@
     "figures/source/ribbon-corners.tikz": "85b1a08c6424c2bffef8c94304b36ab5bc5d2d73aaba8f96af03f2abb6328cdc",
     "figures/source/trace-word.tikz": "86a4ea2881ef2ae1dfec53deab5356fbefd10d72c4caffa22d7aaf930ebdc4da",
     "figures/source/wick-gluing.tikz": "8a93fa393bde6235f754a97734ade5de03068e7023e1f8f6d7fb044812203f1b",
-    "README.txt": "004acb5062d724ffc457233ab8ec154895714e90ee1a67bd3d24694a8e577986"
+    "README.txt": "9452bebb33b3971ec803beb645340e9727f4a48597416bbceb2fcbc6574d6e58"
   },
   "requiredTexInputs": [
     "figures/source/embedded-figures.tex"
