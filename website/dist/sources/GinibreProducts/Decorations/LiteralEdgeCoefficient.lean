@@ -447,16 +447,6 @@ theorem regularSeries_weightedCoefficient_inverse_bound (hK : 0 < K) (x y : ℕ)
           (sq_nonneg sideFiniteCoefficientConstant)) (sideWeight_nonneg x))
       (sideWeight_nonneg y))
 
-theorem multiplierSeries_weightedCoefficient_raw_bound (hK : 0 < K) (x y : ℕ) :
-    bivariateWeightedTerm (rho K) d.multiplierSeries (x, y) ≤
-      sideFiniteCoefficientConstant ^ 2 * d.rawCornerMass * sideWeight x * sideWeight y := by
-  exact (d.multiplierSeries_weightedCoefficient_bound hK x y).trans
-    (mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_right
-        (mul_le_mul_of_nonneg_left (d.multiplierAmplitude_le_rawCornerMass hK)
-          (sq_nonneg sideFiniteCoefficientConstant)) (sideWeight_nonneg x))
-      (sideWeight_nonneg y))
-
 end LiteralBlockEdgeData
 
 /-- A direct edge uses the same original finite colour word on both sides. -/

@@ -474,30 +474,6 @@ theorem bivariateWeightedSquareSum_tendsto (r : ℝ) (A : BivariateSeries ℝ)
       Filter.atTop (𝓝 (bivariateWeightedMass r A)) :=
   hA.hasSum.comp chainSquareTruncation_tendsto
 
-/-- The two displayed coefficient sums are evaluations, with joint
-summability established before using the iterated-sum equality. -/
-theorem tsum_bivariateFussRegular_critical {K : ℕ} (hK : 0 < K)
-    (a b : Fin K) :
-    (∑' x : ℕ, ∑' y : ℕ,
-      bivariateCoeff x y (bivariateFussRegular K a b) * rho K ^ (x + y)) =
-      regularMassMatrix K a b := by
-  calc
-    _ = bivariateWeightedMass (rho K) (bivariateFussRegular K a b) :=
-      (summable_bivariateFussRegular hK a b).tsum_prod.symm
-    _ = regularMassMatrix K a b :=
-      bivariateWeightedMass_bivariateFussRegular hK a b
-
-theorem tsum_bivariateFussMultiplier_critical {K : ℕ} (hK : 0 < K)
-    (a b : Fin K) :
-    (∑' x : ℕ, ∑' y : ℕ,
-      bivariateCoeff x y (bivariateFussMultiplier K a b) * rho K ^ (x + y)) =
-      multiplierMassMatrix K a b := by
-  calc
-    _ = bivariateWeightedMass (rho K) (bivariateFussMultiplier K a b) :=
-      (summable_bivariateFussMultiplier hK a b).tsum_prod.symm
-    _ = multiplierMassMatrix K a b :=
-      bivariateWeightedMass_bivariateFussMultiplier hK a b
-
 theorem bivariateFussRegular_critical_mass_bounds {K : ℕ} (hK : 0 < K)
     (a b : Fin K) :
     0 ≤ bivariateWeightedMass (rho K) (bivariateFussRegular K a b) ∧
@@ -546,26 +522,6 @@ theorem bivariateFussMultiplier_squareTail_tendsto {K : ℕ} (hK : 0 < K)
         ((Finset.range n).product (Finset.range n)))
       Filter.atTop (𝓝 0) :=
   bivariateWeightedSquareTail_tendsto _ _ (summable_bivariateFussMultiplier hK a b)
-
-theorem bivariateFussRegular_squareSum_tendsto {K : ℕ} (hK : 0 < K)
-    (a b : Fin K) :
-    Filter.Tendsto
-      (fun n : ℕ => ∑ p ∈ (Finset.range n).product (Finset.range n),
-        bivariateWeightedTerm (rho K) (bivariateFussRegular K a b) p)
-      Filter.atTop (𝓝 (regularMassMatrix K a b)) := by
-  simpa only [bivariateWeightedMass_bivariateFussRegular hK, regularMassMatrix] using
-    bivariateWeightedSquareSum_tendsto _ _ (summable_bivariateFussRegular hK a b)
-
-theorem bivariateFussMultiplier_squareSum_tendsto {K : ℕ} (hK : 0 < K)
-    (a b : Fin K) :
-    Filter.Tendsto
-      (fun n : ℕ => ∑ p ∈ (Finset.range n).product (Finset.range n),
-        bivariateWeightedTerm (rho K) (bivariateFussMultiplier K a b) p)
-      Filter.atTop (𝓝 (multiplierMassMatrix K a b)) := by
-  simpa only [bivariateWeightedMass_bivariateFussMultiplier hK,
-    multiplierMassMatrix, endpointMass] using
-    bivariateWeightedSquareSum_tendsto _ _ (summable_bivariateFussMultiplier hK a b)
-
 
 end
 

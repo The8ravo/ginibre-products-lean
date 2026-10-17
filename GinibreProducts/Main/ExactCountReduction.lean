@@ -129,12 +129,6 @@ theorem mainTheoremStatement_of_exact_counts
   intro K hK s hs ε M hε hεM
   exact wishartComparisonUniform_of_exact_counts hOne hTwo counts hK s hε hεM
 
-/-- The literal finite-supremum target follows from the same exact counts. -/
-theorem mainSupremumStatement_of_exact_counts
-    (counts : ∀ r : ℕ, 0 < r → PositiveDefectCounts r) : MainSupremumStatement :=
-  mainTheoremStatement_iff_mainSupremumStatement.mp
-    (mainTheoremStatement_of_exact_counts hOne hTwo counts)
-
 end CycleCounts
 end
 end GinibreProducts.ExactCountReduction

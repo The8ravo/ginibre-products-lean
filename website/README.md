@@ -67,6 +67,9 @@ hashes, compilation and visual checks. The source bundle includes the TikZ
 fallback file loaded by the supplied TeX; keep
 figures/source/embedded-figures.tex beside the manuscript.
 
+The manuscript uses `\Gamma` for a reduced ribbon graph and `\Upsilon`
+for its original ribbon graph; Figure 5 and the current PDF agree.
+
 Click an underlined symbol to read its formal correspondence and open the
 exact Lean definition. Each mapped display has a compact **Lean** control;
 the note distinguishes definitions, identities, and composed results. The

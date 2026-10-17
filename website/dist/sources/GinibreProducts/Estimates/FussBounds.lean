@@ -219,31 +219,6 @@ theorem summable_normalizedFussPowerCoefficient (c0 : ℝ) {K ν : ℕ}
     (fun m => normalizedFussPowerCoefficient_bound (m := m) c0 hK hν)
     (summable_sideWeight.mul_left (fussPowerBoundConstant c0))
 
-/-- Uniform tails, written with the index shifted past `M`. -/
-theorem normalizedFussPowerCoefficient_shift_tail_bound (c0 : ℝ) {K ν : ℕ}
-    (hK : 0 < K) (hν : (ν : ℝ) ≤ c0 * ((K : ℝ) + 1)) (M : ℕ) :
-    (∑' n : ℕ, normalizedFussPowerCoefficient K ν (M + 1 + n)) ≤
-      (2 * fussPowerBoundConstant c0) * ((M : ℝ) + 1) ^ (-(1 : ℝ) / 2) := by
-  have hsum : Summable (fun n : ℕ => sideWeight (M + 1 + n)) := by
-    simpa only [add_comm] using
-      (summable_nat_add_iff (M + 1)).mpr summable_sideWeight
-  have hq : Summable (fun n : ℕ => normalizedFussPowerCoefficient K ν (M + 1 + n)) :=
-    Summable.of_nonneg_of_le
-      (fun n => normalizedFussPowerCoefficient_nonneg hK ν _)
-      (fun n => normalizedFussPowerCoefficient_bound c0 hK hν)
-      (hsum.mul_left (fussPowerBoundConstant c0))
-  calc
-    _ ≤ ∑' n : ℕ, fussPowerBoundConstant c0 * sideWeight (M + 1 + n) :=
-      hq.tsum_le_tsum (fun n => normalizedFussPowerCoefficient_bound c0 hK hν)
-        (hsum.mul_left (fussPowerBoundConstant c0))
-    _ = fussPowerBoundConstant c0 * ∑' n : ℕ, sideWeight (M + 1 + n) :=
-      tsum_mul_left
-    _ ≤ fussPowerBoundConstant c0 *
-        (2 * ((M : ℝ) + 1) ^ (-(1 : ℝ) / 2)) :=
-      mul_le_mul_of_nonneg_left (sideWeight_shift_tsum_le M)
-        (fussPowerBoundConstant_pos c0).le
-    _ = _ := by ring
-
 /-- Literal uniform tail over the integers `m > M`. -/
 theorem normalizedFussPowerCoefficient_tail_bound (c0 : ℝ) {K ν : ℕ}
     (hK : 0 < K) (hν : (ν : ℝ) ≤ c0 * ((K : ℝ) + 1)) (M : ℕ) :

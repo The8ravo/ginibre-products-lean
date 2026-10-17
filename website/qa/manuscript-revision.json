@@ -1,10 +1,11 @@
 {
-  "status": "author-supplied-source",
+  "status": "author-requested-notation-revision",
   "previousAnnotatedSourceSha256": "464297eeba78d5e40b086f9432ccf2c52aca29f2b6c0cdf67b2bce90ec096f48",
-  "approvedBaselineSha256": "5dc1def4db7e8668a9378b8f7eb9605cff541251898c1cd8827e54a3e6f83c0c",
+  "approvedBaselineSha256": "55efb77a1562327078c2fad2a3ccd5e3cd84ac0da55973138e6cc72c0bae37ee",
   "baselinePath": "scripts/manuscript-baseline.tex",
   "attachmentId": "0f1f025b-5a28-43c4-8638-84e8cabd9f61",
   "historicalMainTheoremUnchanged": true,
   "figureCount": 9,
-  "scope": "Render the author-supplied TeX verbatim, adding reversible Lean navigation only. Keep existing matching vector figures. No changes to author prose or mathematical content. The separate open Desktop manuscript is not edited by this website-only update."
+  "scope": "Latest author-supplied TeX with the requested graph-symbol change only: reduced graph S becomes Gamma; the unreduced graph remains Upsilon. Figure 5 is updated to match. Reversible Lean navigation is generated separately. The open Desktop manuscript is synchronized in place.",
+  "previousBaselineSha256": "5dc1def4db7e8668a9378b8f7eb9605cff541251898c1cd8827e54a3e6f83c0c"
 }

@@ -1,0 +1,152 @@
+{
+  "status": "verified",
+  "removedDeclarations": 21,
+  "removedLines": 384,
+  "paperAnchorSignaturesPreserved": 447,
+  "changes": [
+    {
+      "file": "GinibreProducts\\Limits\\RegularEdgeVanishing.lean",
+      "removed": [
+        "fixed_graph_regular_sectors_uniformly_zero",
+        "fixed_graph_strict_deficit_uniformly_zero"
+      ],
+      "beforeLines": 89,
+      "afterLines": 41,
+      "beforeSha256": "7233344157de57b208f09b3725797953e50eb38bd8ec7ae11f13330896a48110",
+      "afterSha256": "4bd0ba51fc62514301506f481e77e579dfd4449ba83c29f53f49978cd5c5ee1d"
+    },
+    {
+      "file": "GinibreProducts\\Limits\\SingularProductAsymptotic.lean",
+      "removed": [
+        "singular_coefficient_product_bound",
+        "singular_coefficient_product_error",
+        "singular_coefficient_product_sideWeight_error"
+      ],
+      "beforeLines": 242,
+      "afterLines": 151,
+      "beforeSha256": "5827e18f5bad609cfbbf164b25d0af3f038905665f7b8d3eaedcfa02899bbfd0",
+      "afterSha256": "45e9931c7e51cded44e3e57251d1cd10a010e2c495b6146362b42bb06c3aa734"
+    },
+    {
+      "file": "GinibreProducts\\Main\\ProfileComparison.lean",
+      "removed": [
+        "supremum_tendsto_zero_of_common_profiles",
+        "mainSupremumStatement_of_common_profiles"
+      ],
+      "beforeLines": 234,
+      "afterLines": 211,
+      "beforeSha256": "d1d9b7a97d106b0d224fc82bfa02e0e1d2b35498ff76614deaea9bae7943c0aa",
+      "afterSha256": "a96e3066b6c5f7ac6dd10b35b0188f1189b1a82db9c507c2ead947266b4da870"
+    },
+    {
+      "file": "GinibreProducts\\Main\\DefectTruncation.lean",
+      "removed": [
+        "supremum_tendsto_zero_of_fixedDefects"
+      ],
+      "beforeLines": 443,
+      "afterLines": 422,
+      "beforeSha256": "e899f3ac930cdc83cfc42765417b16e1c1203f19914746f7a530a7ca32e4b104",
+      "afterSha256": "3c20e784a3f50585751a06cf435896e325ced9a5c1fbc452c56c4919fcc4147b"
+    },
+    {
+      "file": "GinibreProducts\\Estimates\\Convolution.lean",
+      "removed": [
+        "regular_tuple_sum_le_twenty_four_pow",
+        "regular_tuple_sum_eq_bounded_box"
+      ],
+      "beforeLines": 383,
+      "afterLines": 345,
+      "beforeSha256": "ee48512f04ff0d94d583700d061b923906c2d89b2ffe4faef672e56b6894559b",
+      "afterSha256": "7544de78bc46f31cb2c5faa4f4105a592283b2bf42e4408030a0633e7281e62f"
+    },
+    {
+      "file": "GinibreProducts\\Estimates\\FussBounds.lean",
+      "removed": [
+        "normalizedFussPowerCoefficient_shift_tail_bound"
+      ],
+      "beforeLines": 367,
+      "afterLines": 342,
+      "beforeSha256": "f26f8b9f28be0ea8b50eecc9f182f357ca7526e31ee1905f284cac5efe26649d",
+      "afterSha256": "c495e024ee1e706a49221279bdd072213010e9a59bbb7bc648767ec802360660"
+    },
+    {
+      "file": "GinibreProducts\\Estimates\\SingularBinomial.lean",
+      "removed": [
+        "nat_mul_singularFaceConvolution_shifted_factorial_bound"
+      ],
+      "beforeLines": 150,
+      "afterLines": 112,
+      "beforeSha256": "c3c3185bd53505ff681ae6e4e36a2561f49697c02d21e74e65e8e2d8145ae0ea",
+      "afterSha256": "c7ff91abc86b9a3349cec4b4959f2db6d2b43adeeafc59c0266dc7f94198a4bc"
+    },
+    {
+      "file": "GinibreProducts\\Series\\ChainCriticalMass.lean",
+      "removed": [
+        "tsum_bivariateFussRegular_critical",
+        "tsum_bivariateFussMultiplier_critical",
+        "bivariateFussRegular_squareSum_tendsto",
+        "bivariateFussMultiplier_squareSum_tendsto"
+      ],
+      "beforeLines": 572,
+      "afterLines": 528,
+      "beforeSha256": "04584dd9d92b259595d9e15f5e543364635e90dc729565818aa59033d76fb61a",
+      "afterSha256": "c03555fdedc93dce2e49fc8f6a4e090b7e7aac0d3adeea213b6f76e61afc0af7"
+    },
+    {
+      "file": "GinibreProducts\\Decorations\\LiteralEdgeCoefficient.lean",
+      "removed": [
+        "multiplierSeries_weightedCoefficient_raw_bound"
+      ],
+      "beforeLines": 556,
+      "afterLines": 546,
+      "beforeSha256": "02df4e3a2e871a90cc77a433f00fc0d6853120ed10a84e47a68e718e334392c8",
+      "afterSha256": "abbb0fa1df332e9074a711eae50e1250a4a92a9d4dff2d04ad51b55cc6334426"
+    },
+    {
+      "file": "GinibreProducts\\Limits\\ActualMapSideIncidence.lean",
+      "removed": [
+        "canonicalLiteralActualMapDefectSum",
+        "canonicalLiteralActualMap_moderate_le",
+        "canonicalLiteralActualMap_moderate_tail"
+      ],
+      "beforeLines": 137,
+      "afterLines": 96,
+      "beforeSha256": "bc5209ce8e81bf46b408994c48facc96fe2c6e7fd05b863f1383975e5f4a999a",
+      "afterSha256": "1c222cebe6b8f323ad89582bdc9b1ebec10ad0cb73d676ca61b48d5a70ae9a07"
+    },
+    {
+      "file": "GinibreProducts\\Main\\ExactCountReduction.lean",
+      "removed": [
+        "mainSupremumStatement_of_exact_counts"
+      ],
+      "beforeLines": 140,
+      "afterLines": 134,
+      "beforeSha256": "ae054c502ad1a7607b5cd2402e0bc5d06fc711bd16ab310020a61e29d85f5da5",
+      "afterSha256": "df1b1018a93082fba40f45132fe423534377157980b8bfbc21d534d7a4e00727"
+    },
+    {
+      "file": "GinibreProducts\\Main\\Theorem.lean",
+      "removed": [],
+      "beforeLines": 25,
+      "afterLines": 26,
+      "beforeSha256": "710433484d6c9c2f5f453133f8fa735497dfd0de343a139db92ae6b88b405d77",
+      "afterSha256": "50edb83da2b30c0239b6cb4bb374a21074cdee93bffcc661d9909d913b8ec6ab",
+      "reason": "Import the supremum equivalence only at the final closed main interface."
+    }
+  ],
+  "publicMainProofBodiesByteEquivalent": true,
+  "deletedDefinitions": 1,
+  "deletedTheorems": 20,
+  "freshModules": 531,
+  "reusedModules": 0,
+  "warnings": 0,
+  "closedTargets": 2,
+  "permittedAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "checkedUtc": "2026-10-17T10:34:07.0431813Z",
+  "certificateSha256": "f0f71e93f0477940d425455948ce1d37c6a9dd2b47acfb2caf368c6dfe650860",
+  "previousGitCommit": "200cc9b678a9541619b2b63c069a9c81ff41b17d"
+}

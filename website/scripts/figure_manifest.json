@@ -23,7 +23,7 @@
     "reduction": {
       "src": "figures/reduction.svg",
       "pdf": "figures/reduction.pdf",
-      "alt": "Three stages of a theta-shaped ribbon graph. First, each of its three chains has three internal vertices and there are two attached branching trees. Next, the attached trees are removed and a highlighted mark is moved to its corner on the remaining graph. Last, the chains through all nine degree-two vertices are contracted to leave two vertices and three edges, with the corresponding marked side retained. The vertex and edge counts are eighteen and nineteen, eleven and twelve, then two and three."
+      "alt": "Three stages of a theta-shaped ribbon graph. First, each of its three chains has three internal vertices and there are two attached branching trees. Next, the attached trees are removed and a highlighted mark is moved to its corner on the remaining graph. Last, the chains through all nine degree-two vertices are contracted to leave two vertices and three edges, with the corresponding marked side retained. The vertex and edge counts are eighteen and nineteen, eleven and twelve, then two and three. The original graph is labeled Upsilon, and the reduced graph is labeled Gamma."
     },
     "marked-reduced": {
       "src": "figures/marked-reduced.svg",

@@ -329,15 +329,15 @@ This assigns every original color-\(K\) corner, including each mark, to exactly 
 \begin{figure}[htbp]
 \centering
 \paperfigure{reduction}
-\caption{Okounkov contraction. (a) Three chains, each with three internal vertices, join two retained vertices; seven further vertices lie in trees. (b) Collapse the trees and carry \(\leansymbol{ribbon-reduced-marked-side}{\zeta_r}\) to its root corner. (c) Replace the chains by edges, assigning the mark to a side of the reduced theta graph \(S\). Throughout, \(|E|-|V|=1\), and the mark keeps its boundary visit.}
+\caption{Okounkov contraction. (a) Three chains, each with three internal vertices, join two retained vertices; seven further vertices lie in trees. (b) Collapse the trees and carry \(\leansymbol{ribbon-reduced-marked-side}{\zeta_r}\) to its root corner. (c) Replace the chains by edges, assigning the mark to a side of the reduced theta graph \(\Gamma\). Throughout, \(|E|-|V|=1\), and the mark keeps its boundary visit.}
 \label{fig:reduction}
 \end{figure}
 
 \begin{definition}[Reduced and marked reduced ribbon graphs]
 \label{reduced-diagram-definition}
-A \emph{reduced ribbon graph} is a nonempty connected ribbon graph \(S\) of minimum degree at least three, with vertex set \(V\) and edge set \(E\). It is \emph{trivalent} if every vertex has degree three.
+A \emph{reduced ribbon graph} is a nonempty connected ribbon graph \(\Gamma\) of minimum degree at least three, with vertex set \(V\) and edge set \(E\). It is \emph{trivalent} if every vertex has degree three.
 
-A \emph{marked reduced ribbon graph} is a pair \((S,\zeta)\), where \(\leansymbol{ribbon-reduced-marked-side}{\zeta_r}\) marks a point inside one side of face \(r\), up to movement within that side. We also write \(\leansymbol{ribbon-reduced-marked-side}{\zeta_r}\) for the side. The marked reduction uses the sides assigned by the preceding rule.
+A \emph{marked reduced ribbon graph} is a pair \((\Gamma,\zeta)\), where \(\leansymbol{ribbon-reduced-marked-side}{\zeta_r}\) marks a point inside one side of face \(r\), up to movement within that side. We also write \(\leansymbol{ribbon-reduced-marked-side}{\zeta_r}\) for the side. The marked reduction uses the sides assigned by the preceding rule.
 \end{definition}
 % BEGIN LEAN REFERENCES reduced-diagram-definition
 \leanref{GinibreProducts.Ribbon.ActualMapClass.MarkedMap}
@@ -368,7 +368,7 @@ For every \(\Upsilon\in\leansymbol{ribbon-connected-wick-gluings}{\mathscr R_K^{
 % END LEAN EQUATION LINKS
 
 
-Each degree-one contraction or internal-chain contraction removes one edge and one vertex without changing the surface. Thus, if a reduced graph \(S\) remains, \(h(\Upsilon)=h:=|E|-|V|\). Trees have \(h(\Upsilon)=-1\), and connected graphs with exactly one cycle have \(h(\Upsilon)=0\).
+Each degree-one contraction or internal-chain contraction removes one edge and one vertex without changing the surface. Thus, if a reduced graph \(\Gamma\) remains, \(h(\Upsilon)=h:=|E|-|V|\). Trees have \(h(\Upsilon)=-1\), and connected graphs with exactly one cycle have \(h(\Upsilon)=0\).
 
 For an orientable carrying surface of genus \(g\), \(h=2g+s-2\); for a nonorientable one with \(c\) crosscaps, \(h=c+s-2\). In particular, \(h(\Upsilon)\geq s-2\), since a connected closed surface has \(\chi\leq2\).
 
@@ -376,10 +376,10 @@ Isomorphisms of marked reduced graphs preserve incidence, embedding, twists, fac
 
 \begin{lemma}[Size of a reduced graph]
 \label{reduced-graph-lemma}
-For a reduced graph \(S\), its integer \(h=|E|-|V|\) is positive, and
+For a reduced graph \(\Gamma\), its integer \(h=|E|-|V|\) is positive, and
 \[
  1\leq |V|\leq2h,\qquad h+1\leq |E|\leq3h,\qquad
- 3h-|E|=\sum_{v\in V(S)}(\leansymbol{ribbon-degree}{\deg_S(v)}-3).
+ 3h-|E|=\sum_{v\in V(\Gamma)}(\leansymbol{ribbon-degree}{\deg_\Gamma(v)}-3).
 \]
 % BEGIN LEAN EQUATION LINKS paper-math-094
 \leanequation{navigation-reduced-size-bounds}
@@ -398,7 +398,7 @@ Thus \(|E|=3h\) exactly for trivalent reduced graphs.
 
 
 \begin{proof}
-The degree sum gives \(\sum_v(\leansymbol{ribbon-degree}{\deg_S(v)}-2)=2|E|-2|V|=2h\). Since \(|V|\geq1\) and every summand is at least one, \(h>0\) and \(|V|\leq2h\). The bounds on \(|E|\) follow from \(|E|=|V|+h\). Finally, \(\sum_v(\leansymbol{ribbon-degree}{\deg_S(v)}-3)=2|E|-3|V|=3h-|E|\); all its summands are nonnegative.
+The degree sum gives \(\sum_v(\leansymbol{ribbon-degree}{\deg_\Gamma(v)}-2)=2|E|-2|V|=2h\). Since \(|V|\geq1\) and every summand is at least one, \(h>0\) and \(|V|\leq2h\). The bounds on \(|E|\) follow from \(|E|=|V|+h\). Finally, \(\sum_v(\leansymbol{ribbon-degree}{\deg_\Gamma(v)}-3)=2|E|-3|V|=3h-|E|\); all its summands are nonnegative.
 \end{proof}
 
 \subsection{Grouping the connected expansion}
@@ -411,7 +411,7 @@ All ribbon graphs with the same reduction have the same matrix-size weight. We n
 \label{marked-reduction-fibre-definition}
 For an integer \(h\geq-1\), let \(\leansymbol{ribbon-defect-count}{\mathfrak F_{K,h}(n)}\) count the ribbon graphs in \(\leansymbol{ribbon-connected-wick-gluings}{\mathscr R_K^{\mathrm{conn}}(n)}\) with \(h(\Upsilon)=h\).
 
-For a marked reduced graph \((S,\zeta)\), let \(\leansymbol{ribbon-reconstruction-fibre}{\mathfrak F_{K,S,\zeta}(n)}\) count the ribbon graphs in \(\leansymbol{ribbon-connected-wick-gluings}{\mathscr R_K^{\mathrm{conn}}(n)}\) with marked reduction isomorphic to \((S,\zeta)\), including all compatible colors, chains, trees and original marks. The mark on face \(r\) must be assigned to \(\leansymbol{ribbon-reduced-marked-side}{\zeta_r}\). The count is zero when no such ribbon graph exists.
+For a marked reduced graph \((\Gamma,\zeta)\), let \(\leansymbol{ribbon-reconstruction-fibre}{\mathfrak F_{K,\Gamma,\zeta}(n)}\) count the ribbon graphs in \(\leansymbol{ribbon-connected-wick-gluings}{\mathscr R_K^{\mathrm{conn}}(n)}\) with marked reduction isomorphic to \((\Gamma,\zeta)\), including all compatible colors, chains, trees and original marks. The mark on face \(r\) must be assigned to \(\leansymbol{ribbon-reduced-marked-side}{\zeta_r}\). The count is zero when no such ribbon graph exists.
 \end{definition}
 % BEGIN LEAN REFERENCES marked-reduction-fibre-definition
 \leanref{GinibreProducts.Ribbon.TracePositiveClassFibre.Fibre}
@@ -435,7 +435,7 @@ One has
 \leanequation{normalized-surface-cumulant-expansion}
 % END LEAN EQUATION LINKS
 
-The terms \(h=-1\) and \(h=0\) count trees and ribbon graphs with exactly one cycle, respectively. Trees have one face; the single-cycle case has one face when a neighborhood of the cycle is a M\"obius band, and two when it is an annulus. For \(h>0\), group \(\leansymbol{ribbon-defect-count}{\mathfrak F_{K,h}(n)}\) by marked reduced graphs \((S,\zeta)\) with \(|E(S)|-|V(S)|=h\); each isomorphism class contributes \(\leansymbol{ribbon-reconstruction-fibre}{\mathfrak F_{K,S,\zeta}(n)}\). All sums have finite support.
+The terms \(h=-1\) and \(h=0\) count trees and ribbon graphs with exactly one cycle, respectively. Trees have one face; the single-cycle case has one face when a neighborhood of the cycle is a M\"obius band, and two when it is an annulus. For \(h>0\), group \(\leansymbol{ribbon-defect-count}{\mathfrak F_{K,h}(n)}\) by marked reduced graphs \((\Gamma,\zeta)\) with \(|E(\Gamma)|-|V(\Gamma)|=h\); each isomorphism class contributes \(\leansymbol{ribbon-reconstruction-fibre}{\mathfrak F_{K,\Gamma,\zeta}(n)}\). All sums have finite support.
 \end{proposition}
 % BEGIN LEAN REFERENCES marked-reduced-cumulant-expansion
 \leanref{GinibreProducts.Ribbon.jointCumulant_eq_grouped_graph_defect_sum}
@@ -459,7 +459,7 @@ The tree and cycle sums are computed in Section~\ref{exceptional-diagram-subsect
 \section{Reconstructing a ribbon graph from its reduction}
 \label{diagram-reduction-section}
 
-Fix \(K\geq1\) and a reduced graph \(S\). We derive an exact coefficient formula for \(\leansymbol{ribbon-reconstruction-fibre}{\mathfrak F_{K,S,\zeta}(n)}\) by restoring its trees, degree-two chains and face marks. The reconstruction proceeds from local pieces to the whole graph. Section~\ref{tree-pruning-preimages} counts the trees that can fill each corner. Section~\ref{block-compression-preimages} sums chain lengths through a matrix geometric series, and Section~\ref{end-chain-encoding-preimages} supplies the end pieces connecting these chains to retained vertices. Section~\ref{local-reconstruction-subsection} then joins the compatible pieces and chooses the original marked points.
+Fix \(K\geq1\) and a reduced graph \(\Gamma\). We derive an exact coefficient formula for \(\leansymbol{ribbon-reconstruction-fibre}{\mathfrak F_{K,\Gamma,\zeta}(n)}\) by restoring its trees, degree-two chains and face marks. The reconstruction proceeds from local pieces to the whole graph. Section~\ref{tree-pruning-preimages} counts the trees that can fill each corner. Section~\ref{block-compression-preimages} sums chain lengths through a matrix geometric series, and Section~\ref{end-chain-encoding-preimages} supplies the end pieces connecting these chains to retained vertices. Section~\ref{local-reconstruction-subsection} then joins the compatible pieces and chooses the original marked points.
 
 Use variables \(u,v\) for an edge's two sides in a fixed order, keeping them separate even on the same face. They count the color-\(K\) corners assigned by Section~\ref{pruning-diagram-subsection}, whose total on face \(r\) is \(n_r\).
 
@@ -798,13 +798,13 @@ The edge series count chain interiors but omit the corners at retained vertices.
 
 \begin{definition}[Compatible decorations]
 \label{compatible-decoration-definition}
-An \emph{\(S\)-decoration} is a choice \(\delta=(\leansymbol{local-edge-data}{\delta_e}:e\in E(S))\) of edge decorations such that:
+An \emph{\(\Gamma\)-decoration} is a choice \(\delta=(\leansymbol{local-edge-data}{\delta_e}:e\in E(\Gamma))\) of edge decorations such that:
 \begin{itemize}
 \item all half-edges at a retained vertex specify the same vertex color;
-\item their first steps, in the cyclic order of \(S\), specify the corner passages;
-\item the edge identifications agree with those of \(S\), including its labeled oriented boundary circuits.
+\item their first steps, in the cyclic order of \(\Gamma\), specify the corner passages;
+\item the edge identifications agree with those of \(\Gamma\), including its labeled oriented boundary circuits.
 \end{itemize}
-Treat the two half-edges of a loop separately. Write \(\leansymbol{local-decorations}{\operatorname{Dec}_K(S)}\) for the compatible decorations. They contain neither corner restorations nor original face marks.
+Treat the two half-edges of a loop separately. Write \(\leansymbol{local-decorations}{\operatorname{Dec}_K(\Gamma)}\) for the compatible decorations. They contain neither corner restorations nor original face marks.
 \end{definition}
 % BEGIN LEAN REFERENCES compatible-decoration-definition
 \leanref{GinibreProducts.Decorations.MixedGraphDecoration}
@@ -813,7 +813,7 @@ Treat the two half-edges of a loop separately. Write \(\leansymbol{local-decorat
 % END LEAN REFERENCES
 
 
-For a fixed representative of \(S\) and decoration \(\delta\), an \emph{unmarked restoration} consists of the full chains and all internal- and retained-vertex corner restorations. Give each side \(\sigma\) a variable \(z_\sigma\), denote the two at \(e\) by \(z_e^u,z_e^v\), and put \(\mathbf z=(z_\sigma)_\sigma\). Let \(\leansymbol{local-unmarked-reconstruction-series}{H_\delta(\mathbf z)}\) count these restorations by their assigned color-\(K\) corners.
+For a fixed representative of \(\Gamma\) and decoration \(\delta\), an \emph{unmarked restoration} consists of the full chains and all internal- and retained-vertex corner restorations. Give each side \(\sigma\) a variable \(z_\sigma\), denote the two at \(e\) by \(z_e^u,z_e^v\), and put \(\mathbf z=(z_\sigma)_\sigma\). Let \(\leansymbol{local-unmarked-reconstruction-series}{H_\delta(\mathbf z)}\) count these restorations by their assigned color-\(K\) corners.
 
 \begin{lemma}[The decorated-graph series]
 \label{decorated-graph-series-lemma}
@@ -821,7 +821,7 @@ Assign to each side \(\sigma\) the retained-vertex corner immediately preceding 
 \begin{equation}
  \leansymbol{local-unmarked-reconstruction-series}{H_\delta(\mathbf z)}
  =\prod_\sigma z_\sigma^{\leansymbol{local-upper-path-indicator}{t_\sigma}}\leansymbol{series-fuss-catalan}{F_K}(z_\sigma)^{\leansymbol{local-exposed-corner-count}{d_\sigma}}
-  \prod_{e\in E(S)}G_{\leansymbol{local-edge-data}{\delta_e}}(z_e^u,z_e^v).
+  \prod_{e\in E(\Gamma)}G_{\leansymbol{local-edge-data}{\delta_e}}(z_e^u,z_e^v).
  \label{unmarked-reconstruction-product}
 \end{equation}
 % BEGIN LEAN EQUATION LINKS paper-math-215
@@ -843,7 +843,7 @@ The first product counts the retained-vertex corners by Lemma~\ref{corner-factor
 
 For fixed face powers \(n\), let \(m_\sigma\) count the color-\(K\) corners assigned to side \(\sigma\), and write \(m=(m_\sigma)_\sigma\). The allowed side counts form the finite set
 \begin{equation}
- \leansymbol{local-side-count-lattice}{\Lambda_S(n)}=\left\{m\in\mathbb Z_{\geq0}^{2|E|}:
+ \leansymbol{local-side-count-lattice}{\Lambda_\Gamma(n)}=\left\{m\in\mathbb Z_{\geq0}^{2|E|}:
        \sum_{\sigma\text{ on face }r}m_\sigma=n_r
                  \quad(1\leq r\leq s)\right\}.
  \label{side-count-lattice}
@@ -858,11 +858,11 @@ Write \(m_e^u,m_e^v\) for the two counts at \(e\), and \(\mathbf z^m=\prod_\sigm
 \begin{proposition}[The reconstruction formula]
 \label{exact-reconstruction}
 \label{marked-side-pointing-identity}
-For every marked reduced graph \((S,\zeta)\) and \(n\in\mathbb Z_{>0}^s\), the graph function from Definition~\ref{marked-reduction-fibre-definition} is
+For every marked reduced graph \((\Gamma,\zeta)\) and \(n\in\mathbb Z_{>0}^s\), the graph function from Definition~\ref{marked-reduction-fibre-definition} is
 \begin{equation}
- \leansymbol{ribbon-reconstruction-fibre}{\mathfrak F_{K,S,\zeta}(n)}
- =\sum_{\delta\in\leansymbol{local-decorations}{\operatorname{Dec}_K(S)}}
-    \sum_{m\in\leansymbol{local-side-count-lattice}{\Lambda_S(n)}}
+ \leansymbol{ribbon-reconstruction-fibre}{\mathfrak F_{K,\Gamma,\zeta}(n)}
+ =\sum_{\delta\in\leansymbol{local-decorations}{\operatorname{Dec}_K(\Gamma)}}
+    \sum_{m\in\leansymbol{local-side-count-lattice}{\Lambda_\Gamma(n)}}
       \left(\prod_{r=1}^s \leansymbol{local-marked-side-count}{m_{\zeta_r}}\right)
       [\mathbf z^m]\leansymbol{local-unmarked-reconstruction-series}{H_\delta(\mathbf z)}.
  \label{exact-marked-coefficients}
@@ -885,13 +885,13 @@ For every marked reduced graph \((S,\zeta)\) and \(n\in\mathbb Z_{>0}^s\), the g
 
 
 \begin{proof}
-Work with a fixed representative of \((S,\zeta)\). For each edge, choose the block sequence and all corner restorations counted by \(G_{\leansymbol{local-edge-data}{\delta_e}}\), or the corner restorations of its recorded direct chain. Then restore the retained-vertex corners. The common colors, cyclic orders and edge identifications prescribe how these pieces join, with all twists preserved. By the corner construction, every restored boundary follows the periodic color word.
+Work with a fixed representative of \((\Gamma,\zeta)\). For each edge, choose the block sequence and all corner restorations counted by \(G_{\leansymbol{local-edge-data}{\delta_e}}\), or the corner restorations of its recorded direct chain. Then restore the retained-vertex corners. The common colors, cyclic orders and edge identifications prescribe how these pieces join, with all twists preserved. By the corner construction, every restored boundary follows the periodic color word.
 
 For each face \(r\), choose a color-\(K\) corner on side \(\leansymbol{ribbon-reduced-marked-side}{\zeta_r}\). The corner-to-side assignment in Section~\ref{pruning-diagram-subsection} covers corners in collapsed trees, in chain interiors and at retained vertices, each exactly once. Thus it gives precisely \(\prod_r \leansymbol{local-marked-side-count}{m_{\zeta_r}}\) choices. A zero factor means that no ribbon graph with the required face marks is obtained.
 
-The marked point and orientation of each face recover its original polygon labels by reading \eqref{one-Q-trace-word}. Conversely, applying the Okounkov contraction to a ribbon graph in \(\leansymbol{ribbon-connected-wick-gluings}{\mathscr R_K^{\mathrm{conn}}(n)}\) recovers \(S\), its decoration, all full chains and corner restorations, and the chosen marked points. The local cuts in Lemmas~\ref{corner-factor-lemma} and \ref{decorated-edge-series-lemma} recover the same data used to restore it. Since \((S,\zeta)\) has no nontrivial automorphism, passing to its isomorphism class neither identifies distinct choices nor duplicates a ribbon graph. This proves the required bijection.
+The marked point and orientation of each face recover its original polygon labels by reading \eqref{one-Q-trace-word}. Conversely, applying the Okounkov contraction to a ribbon graph in \(\leansymbol{ribbon-connected-wick-gluings}{\mathscr R_K^{\mathrm{conn}}(n)}\) recovers \(\Gamma\), its decoration, all full chains and corner restorations, and the chosen marked points. The local cuts in Lemmas~\ref{corner-factor-lemma} and \ref{decorated-edge-series-lemma} recover the same data used to restore it. Since \((\Gamma,\zeta)\) has no nontrivial automorphism, passing to its isomorphism class neither identifies distinct choices nor duplicates a ribbon graph. This proves the required bijection.
 
-For fixed \(K,n\), the decorations and \(\leansymbol{local-side-count-lattice}{\Lambda_S(n)}\) are finite, as are the block lengths in each coefficient by Lemma~\ref{chain-matrix-geometric-identity} and the tree choices by \eqref{Fuss-Catalan-coefficients}. Thus \eqref{exact-marked-coefficients} is a finite sum.
+For fixed \(K,n\), the decorations and \(\leansymbol{local-side-count-lattice}{\Lambda_\Gamma(n)}\) are finite, as are the block lengths in each coefficient by Lemma~\ref{chain-matrix-geometric-identity} and the tree choices by \eqref{Fuss-Catalan-coefficients}. Thus \eqref{exact-marked-coefficients} is a finite sum.
 \end{proof}
 \section{Estimates for the chain matrix}
 \label{uniform-analysis-section}
@@ -1284,12 +1284,12 @@ In the whole-graph product \(\leansymbol{local-unmarked-reconstruction-series}{H
 
 To use the local estimates in a whole graph, we collect terms according to the edges on which the leading kernel is absent. Each such edge has the stronger product bound; recording their positions will let us discard these terms after summing the side lengths.
 
-Apply Lemma~\ref{decorated-edge-coefficient-estimates} in each reconstruction product \(\leansymbol{local-unmarked-reconstruction-series}{H_\delta}\). For \(J\subseteq E(S)\), let \(\leansymbol{series-fixed-regular-series}{H_{K,S}^J}\) sum the terms using the singular part on every edge outside \(J\), and the regular part or a direct chain on every edge in \(J\). Keep all end-chain and corner factors. The coefficients are nonnegative, and \eqref{exact-marked-coefficients} becomes
+Apply Lemma~\ref{decorated-edge-coefficient-estimates} in each reconstruction product \(\leansymbol{local-unmarked-reconstruction-series}{H_\delta}\). For \(J\subseteq E(\Gamma)\), let \(\leansymbol{series-fixed-regular-series}{H_{K,\Gamma}^J}\) sum the terms using the singular part on every edge outside \(J\), and the regular part or a direct chain on every edge in \(J\). Keep all end-chain and corner factors. The coefficients are nonnegative, and \eqref{exact-marked-coefficients} becomes
 \begin{equation}
- \leansymbol{ribbon-reconstruction-fibre}{\mathfrak F_{K,S,\zeta}(n)}
- =\sum_{J\subseteq E(S)}\sum_{m\in\leansymbol{local-side-count-lattice}{\Lambda_S(n)}}
+ \leansymbol{ribbon-reconstruction-fibre}{\mathfrak F_{K,\Gamma,\zeta}(n)}
+ =\sum_{J\subseteq E(\Gamma)}\sum_{m\in\leansymbol{local-side-count-lattice}{\Lambda_\Gamma(n)}}
      \left(\prod_{r=1}^s \leansymbol{local-marked-side-count}{m_{\zeta_r}}\right)
-     [\mathbf z^m]\leansymbol{series-fixed-regular-series}{H_{K,S}^J}(\mathbf z).
+     [\mathbf z^m]\leansymbol{series-fixed-regular-series}{H_{K,\Gamma}^J}(\mathbf z).
  \label{split-marked-coefficients}
 \end{equation}
 % BEGIN LEAN EQUATION LINKS paper-math-370
@@ -1313,7 +1313,7 @@ Suppose every edge of \(\delta\) has a block sequence. For each edge with half-e
 \[
 \leansymbol{series-decoration-leading-weight}{W_\delta}=
  \prod_\sigma\leansymbol{series-critical-radius}{\rho_K}^{\leansymbol{local-upper-path-indicator}{t_\sigma}}\leansymbol{series-critical-tree-value}{\tau_K}^{\leansymbol{local-exposed-corner-count}{d_\sigma}}
- \prod_{e\in E(S)}
+ \prod_{e\in E(\Gamma)}
        \frac{(K-i_x)(K-i_y)\leansymbol{series-critical-tree-value}{\tau_K}^{-i_x-i_y}}{(K+1)^2}
        L_{\delta_x}(\leansymbol{series-critical-radius}{\rho_K},\leansymbol{series-critical-radius}{\rho_K})
        R_{\delta_y}(\leansymbol{series-critical-radius}{\rho_K},\leansymbol{series-critical-radius}{\rho_K}).
@@ -1322,9 +1322,9 @@ The singular coefficient supplies a further factor \(\sqrt{K/(2\pi(K+1)^3)}\) pe
 
 \begin{lemma}[Sum over compatible decorations]
 \label{decoration-sum-bound}
-Let \(S\) be a connected ribbon graph with minimum degree at least three, \(|E|\) edges, \(|V|\) vertices, and \(h=|E|-|V|>0\). Fix its labeled oriented faces and marked sides \(\zeta\). If every vertex of \(S\) has degree three, then
+Let \(\Gamma\) be a connected ribbon graph with minimum degree at least three, \(|E|\) edges, \(|V|\) vertices, and \(h=|E|-|V|>0\). Fix its labeled oriented faces and marked sides \(\zeta\). If every vertex of \(\Gamma\) has degree three, then
 \begin{equation}
-\sum_{\substack{\delta\in\leansymbol{local-decorations}{\operatorname{Dec}_K(S)}\\\text{every edge has a block sequence}}}\leansymbol{series-decoration-leading-weight}{W_\delta}
+\sum_{\substack{\delta\in\leansymbol{local-decorations}{\operatorname{Dec}_K(\Gamma)}\\\text{every edge has a block sequence}}}\leansymbol{series-decoration-leading-weight}{W_\delta}
 =\left(\frac{(K+1)^2}{2}\right)^{|V|}.
 \label{critical-level-sum}
 \end{equation}
@@ -1333,9 +1333,9 @@ Let \(S\) be a connected ribbon graph with minimum degree at least three, \(|E|\
 % END LEAN EQUATION LINKS
 
 
-For every \(J\subseteq E(S)\) and \(m\in\leansymbol{local-side-count-lattice}{\Lambda_S(n)}\),
+For every \(J\subseteq E(\Gamma)\) and \(m\in\leansymbol{local-side-count-lattice}{\Lambda_\Gamma(n)}\),
 \begin{align}
-&\leansymbol{series-critical-radius}{\rho_K}^p[\mathbf z^m]\leansymbol{series-fixed-regular-series}{H_{K,S}^J}(\mathbf z) \leq C_s^{|E|} (K+1)^h
+&\leansymbol{series-critical-radius}{\rho_K}^p[\mathbf z^m]\leansymbol{series-fixed-regular-series}{H_{K,\Gamma}^J}(\mathbf z) \leq C_s^{|E|} (K+1)^h
 \prod_{e\notin J}(m_e^u+m_e^v+1)^{-3/2}
 \prod_{e\in J}(m_e^u+1)^{-3/2}(m_e^v+1)^{-3/2}.
 \label{decoration-coefficient-bound}
@@ -1416,7 +1416,7 @@ The critical tree factors are bounded by an absolute constant per side, since th
 
 Let \(d\) be the number of direct-chain edges in the decoration. Including the \((K+1)^{|V|}\) choices of vertex colors, the power of \(K+1\), before the factor \((K+1)^{-1}\) from each chain-matrix entry, is at most
 \begin{equation}
-|V|-d+\sum_{v\in V(S)}(a_v-b_v).
+|V|-d+\sum_{v\in V(\Gamma)}(a_v-b_v).
 \label{decoration-color-exponent}
 \end{equation}
 % BEGIN LEAN EQUATION LINKS paper-math-415
@@ -1424,9 +1424,9 @@ Let \(d\) be the number of direct-chain edges in the decoration. Including the \
 % END LEAN EQUATION LINKS
 
 
-For a cyclic sequence of \(r\geq3\) signs, the number of minus signs minus the number of consecutive minus--minus pairs is at most \(r-2\). For a nonconstant sequence, this difference counts the runs of minus signs; the two constant sequences also satisfy the bound. Thus \(a_v-b_v\leq\leansymbol{ribbon-degree}{\deg_S(v)}-2\), and \eqref{decoration-color-exponent} is at most
+For a cyclic sequence of \(r\geq3\) signs, the number of minus signs minus the number of consecutive minus--minus pairs is at most \(r-2\). For a nonconstant sequence, this difference counts the runs of minus signs; the two constant sequences also satisfy the bound. Thus \(a_v-b_v\leq\leansymbol{ribbon-degree}{\deg_\Gamma(v)}-2\), and \eqref{decoration-color-exponent} is at most
 \[
-|V|-d+\sum_v(\leansymbol{ribbon-degree}{\deg_S(v)}-2)
+|V|-d+\sum_v(\leansymbol{ribbon-degree}{\deg_\Gamma(v)}-2)
 =2|E|-|V|-d.
 \]
 There are \(|E|-d\) edges with a block sequence. Their factors \((K+1)^{-1}\) leave at most \((K+1)^{|E|-|V|}=(K+1)^h\). The matrix arrows and the identifications of the two sides contribute at most \(C^{|E|}\). Each side receives only one retained corner, regardless of vertex degree. Together with the two end chains and the finite multiplier of the chain kernel, its total tree-series exponent is at most \(8(K+1)\), and its monomial shift is bounded by an absolute constant. Lemma~\ref{uniform-fuss-estimates} therefore gives a constant per side, uniformly in the vertex degrees. This proves \eqref{decoration-coefficient-bound}.
@@ -1438,13 +1438,13 @@ We now pass from integer side counts to rescaled side lengths, keeping the total
 
 \begin{definition}[Graph integral]
 \label{graph-integral-definition}
-Fix \((S,\zeta)\) and positive face totals \(x=(x_1,\ldots,x_s)\). Give each side \(\sigma\) a nonnegative length \(y_\sigma\), writing \(y_e^u,y_e^v\) for the two sides of edge \(e\), in the same order as \(m_e^u,m_e^v\). Impose \(\sum_{\sigma\text{ on face }r}y_\sigma=x_r\). Eliminate one coordinate per face using these constraints, and let \(dy\) be Lebesgue measure in the remaining \(2|E|-s\) coordinates. Define
+Fix \((\Gamma,\zeta)\) and positive face totals \(x=(x_1,\ldots,x_s)\). Give each side \(\sigma\) a nonnegative length \(y_\sigma\), writing \(y_e^u,y_e^v\) for the two sides of edge \(e\), in the same order as \(m_e^u,m_e^v\). Impose \(\sum_{\sigma\text{ on face }r}y_\sigma=x_r\). Eliminate one coordinate per face using these constraints, and let \(dy\) be Lebesgue measure in the remaining \(2|E|-s\) coordinates. Define
 \begin{equation}
-\leansymbol{limits-graph-integral}{I_{S,\zeta}(x)}
+\leansymbol{limits-graph-integral}{I_{\Gamma,\zeta}(x)}
  =\int_{\substack{y_\sigma\geq0\\
            \sum_{\sigma\text{ on face }r}y_\sigma=x_r\ (1\leq r\leq s)}}
        \left(\prod_{r=1}^s y_{\leansymbol{ribbon-reduced-marked-side}{\zeta_r}}\right)
-       \prod_{e\in E(S)}(y_e^u+y_e^v)^{-3/2}\,dy.
+       \prod_{e\in E(\Gamma)}(y_e^u+y_e^v)^{-3/2}\,dy.
  \label{graph-integral}
 \end{equation}
 % BEGIN LEAN EQUATION LINKS paper-math-425
@@ -1464,12 +1464,12 @@ Changing the omitted coordinates has absolute Jacobian one, so \(dy\) is well-de
 
 \begin{lemma}[The side-length sum]
 \label{moving-fiber-riemann}
-Let \(K=K_N=o(N)\) and fix \((S,\zeta)\). Uniformly for \(n/\leansymbol{model-edge-scale}{a_N}\) in a compact subset of \((0,\infty)^s\),
+Let \(K=K_N=o(N)\) and fix \((\Gamma,\zeta)\). Uniformly for \(n/\leansymbol{model-edge-scale}{a_N}\) in a compact subset of \((0,\infty)^s\),
 \[
-\leansymbol{model-edge-scale}{a_N}^{-|E|/2}\sum_{m\in\leansymbol{local-side-count-lattice}{\Lambda_S(n)}}
+\leansymbol{model-edge-scale}{a_N}^{-|E|/2}\sum_{m\in\leansymbol{local-side-count-lattice}{\Lambda_\Gamma(n)}}
        \left(\prod_{r=1}^s \leansymbol{local-marked-side-count}{m_{\zeta_r}}\right)
-       \prod_{e\in E(S)}(m_e^u+m_e^v+1)^{-3/2}
- =\leansymbol{limits-graph-integral}{I_{S,\zeta}}(n/\leansymbol{model-edge-scale}{a_N})+o(1).
+       \prod_{e\in E(\Gamma)}(m_e^u+m_e^v+1)^{-3/2}
+ =\leansymbol{limits-graph-integral}{I_{\Gamma,\zeta}}(n/\leansymbol{model-edge-scale}{a_N})+o(1).
 \]
 The integral is finite and continuous on \((0,\infty)^s\).
 \end{lemma}
@@ -1499,22 +1499,22 @@ Bound each marked-point factor by its face total and apply Lemma~\ref{side-convo
 and the remaining \(d-1\) side factors, whose total is of order \(\leansymbol{model-edge-scale}{a_N}\), have convolution bounded by \(C_Sa_N^{(d-1)/4-1}\). Multiplying by the face total for its marked point and by the bounds for the other faces gives
 \[
  \leansymbol{model-edge-scale}{a_N}^{-|E|/2}
- \sum_{\substack{m\in\leansymbol{local-side-count-lattice}{\Lambda_S(n)}\\
+ \sum_{\substack{m\in\leansymbol{local-side-count-lattice}{\Lambda_\Gamma(n)}\\
                  \min_\sigma m_\sigma\leq\eta \leansymbol{model-edge-scale}{a_N}}}
  \left(\prod_r \leansymbol{local-marked-side-count}{m_{\zeta_r}}\right)
  \prod_e (m_e^u+m_e^v+1)^{-3/2}
- \leq C_{S,U}(\eta+\leansymbol{model-edge-scale}{a_N}^{-1})^{1/4}.
+ \leq C_{\Gamma,U}(\eta+\leansymbol{model-edge-scale}{a_N}^{-1})^{1/4}.
 \]
-A one-side face cannot meet this boundary region. The analogous integral bound is \(C_{S,U}\eta^{1/4}\). Combining this with the interior Riemann sum proves the limit. The same dominating powers, with face totals in a compact subset of \((0,\infty)^s\), give continuity.
+A one-side face cannot meet this boundary region. The analogous integral bound is \(C_{\Gamma,U}\eta^{1/4}\). Combining this with the interior Riemann sum proves the limit. The same dominating powers, with face totals in a compact subset of \((0,\infty)^s\), give continuity.
 \end{proof}
 
 \begin{theorem}[Limit for a fixed ribbon graph]
 \label{fixed-diagram-limit}
-Fix a marked reduced graph \((S,\zeta)\), and put \(h=|E|-|V|>0\). Let \(K=K_N=o(N)\). Uniformly when \(x=n/\leansymbol{model-edge-scale}{a_N}\) stays in a compact subset of \((0,\infty)^s\),
+Fix a marked reduced graph \((\Gamma,\zeta)\), and put \(h=|E|-|V|>0\). Let \(K=K_N=o(N)\). Uniformly when \(x=n/\leansymbol{model-edge-scale}{a_N}\) stays in a compact subset of \((0,\infty)^s\),
 \[
-N^{-h}\leansymbol{model-lambda}{\lambda_K}^{-p}\leansymbol{ribbon-reconstruction-fibre}{\mathfrak F_{K,S,\zeta}(n)}
-=\mathbf1_{\{\leansymbol{ribbon-degree}{\deg_S(v)}=3\ \text{for all }v\}}
-\frac{\leansymbol{limits-graph-integral}{I_{S,\zeta}(x)}}{(8\pi^{3/2})^h}+o(1).
+N^{-h}\leansymbol{model-lambda}{\lambda_K}^{-p}\leansymbol{ribbon-reconstruction-fibre}{\mathfrak F_{K,\Gamma,\zeta}(n)}
+=\mathbf1_{\{\leansymbol{ribbon-degree}{\deg_\Gamma(v)}=3\ \text{for all }v\}}
+\frac{\leansymbol{limits-graph-integral}{I_{\Gamma,\zeta}(x)}}{(8\pi^{3/2})^h}+o(1).
 \]
 \end{theorem}
 % BEGIN LEAN REFERENCES fixed-diagram-limit
@@ -1537,10 +1537,10 @@ The definition of \(\leansymbol{model-edge-scale}{a_N}\) gives
 
 since \(\bigl((K+1)/N\bigr)\leansymbol{model-edge-scale}{a_N}^{3/2}=\sqrt2\bigl((K+1)/K\bigr)^{3/2}\) and \(1\leq (K+1)/K\leq2\).
 
-Let \(U\) be the fixed compact set of rescaled powers, and fix \(J\subseteq E(S)\). In \eqref{decoration-coefficient-bound}, bound each edge factor outside \(J\) by the product of its side powers with exponent \(-3/4\). The sides of edges in \(J\) have exponent \(-3/2\). Lemma~\ref{side-convolution-bound} then bounds the face sums, including the marked-point factors and \(N^{-h}\leansymbol{series-critical-radius}{\rho_K}^p\), by
+Let \(U\) be the fixed compact set of rescaled powers, and fix \(J\subseteq E(\Gamma)\). In \eqref{decoration-coefficient-bound}, bound each edge factor outside \(J\) by the product of its side powers with exponent \(-3/4\). The sides of edges in \(J\) have exponent \(-3/2\). Lemma~\ref{side-convolution-bound} then bounds the face sums, including the marked-point factors and \(N^{-h}\leansymbol{series-critical-radius}{\rho_K}^p\), by
 \begin{equation}
- C_{S,U}N^{-h}(K+1)^ha_N^{(|E|-|J|)/2}
- \leq C_{S,U}\leansymbol{model-edge-scale}{a_N}^{-(3h-|E|+|J|)/2}.
+ C_{\Gamma,U}N^{-h}(K+1)^ha_N^{(|E|-|J|)/2}
+ \leq C_{\Gamma,U}\leansymbol{model-edge-scale}{a_N}^{-(3h-|E|+|J|)/2}.
  \label{nonleading-graph-bound}
 \end{equation}
 % BEGIN LEAN EQUATION LINKS paper-math-458
@@ -1548,15 +1548,15 @@ Let \(U\) be the fixed compact set of rescaled powers, and fix \(J\subseteq E(S)
 % END LEAN EQUATION LINKS
 
 
-The second inequality uses \eqref{edge-scale-relation}. By Lemma~\ref{reduced-graph-lemma}, \(3h-|E|\geq0\), with equality exactly for trivalent \(S\). Since \(\leansymbol{model-edge-scale}{a_N}\to\infty\), only that case with \(J=\varnothing\) can survive.
+The second inequality uses \eqref{edge-scale-relation}. By Lemma~\ref{reduced-graph-lemma}, \(3h-|E|\geq0\), with equality exactly for trivalent \(\Gamma\). Since \(\leansymbol{model-edge-scale}{a_N}\to\infty\), only that case with \(J=\varnothing\) can survive.
 
-For trivalent \(S\), let \(\leansymbol{limits-singular-decoration-product}{H_\delta^{\mathrm{sing}}}\) be the product using the singular part on every edge. Divide each end-chain and corner factor by its critical value; the resulting coefficients have uniformly summable tails by Lemma~\ref{uniform-fuss-estimates}. The edge asymptotic \eqref{decorated-edge-leading-asymptotic} and Lemma~\ref{moving-fiber-riemann} give
+For trivalent \(\Gamma\), let \(\leansymbol{limits-singular-decoration-product}{H_\delta^{\mathrm{sing}}}\) be the product using the singular part on every edge. Divide each end-chain and corner factor by its critical value; the resulting coefficients have uniformly summable tails by Lemma~\ref{uniform-fuss-estimates}. The edge asymptotic \eqref{decorated-edge-leading-asymptotic} and Lemma~\ref{moving-fiber-riemann} give
 \[
- \leansymbol{series-critical-radius}{\rho_K}^p\sum_{m\in\leansymbol{local-side-count-lattice}{\Lambda_S(n)}}
+ \leansymbol{series-critical-radius}{\rho_K}^p\sum_{m\in\leansymbol{local-side-count-lattice}{\Lambda_\Gamma(n)}}
     \left(\prod_r \leansymbol{local-marked-side-count}{m_{\zeta_r}}\right)
     [\mathbf z^m]\leansymbol{limits-singular-decoration-product}{H_\delta^{\mathrm{sing}}}(\mathbf z)
  =\left(\frac{K \leansymbol{model-edge-scale}{a_N}}{2\pi(K+1)^3}\right)^{|E|/2}\leansymbol{series-decoration-leading-weight}{W_\delta}
-       \bigl(\leansymbol{limits-graph-integral}{I_{S,\zeta}(x)}+o(1)\bigr).
+       \bigl(\leansymbol{limits-graph-integral}{I_{\Gamma,\zeta}(x)}+o(1)\bigr).
 \]
 To justify the convolution, first restrict every side count to at least \(\eta \leansymbol{model-edge-scale}{a_N}\). The local asymptotics are uniform there, and the normalized factors have total mass one. The coefficient bounds and the boundary estimate in Lemma~\ref{moving-fiber-riemann} then allow \(\eta\downarrow0\). The displayed \(o(1)\) is uniform after the factor \(\bigl(K \leansymbol{model-edge-scale}{a_N}/(2\pi(K+1)^3)\bigr)^{|E|/2}\leansymbol{series-decoration-leading-weight}{W_\delta}\) is removed. It can therefore be summed with these weights even when the number of decorations grows with \(K\).
 
@@ -1574,7 +1574,7 @@ Sum \(\leansymbol{series-decoration-leading-weight}{W_\delta}\) using \eqref{cri
 Together with \(\leansymbol{model-edge-scale}{a_N}=\alpha_KN^{2/3}\), this proves the theorem.
 \end{proof}
 
-For fixed \(h,s\), Lemma~\ref{reduced-graph-lemma} bounds the reduced graphs by \(3h\) edges, so only finitely many marked isomorphism classes \(\leansymbol{ribbon-marked-reduced-class}{[(S,\zeta)]}\) occur. The underlying trivalent isomorphism classes are independent of \(K\): each can be realized by replacing every edge by sufficiently many copies of
+For fixed \(h,s\), Lemma~\ref{reduced-graph-lemma} bounds the reduced graphs by \(3h\) edges, so only finitely many marked isomorphism classes \(\leansymbol{ribbon-marked-reduced-class}{[(\Gamma,\zeta)]}\) occur. The underlying trivalent isomorphism classes are independent of \(K\): each can be realized by replacing every edge by sufficiently many copies of
 \[
  0,1,\ldots,K,\ldots,1,0
 \]
@@ -1582,8 +1582,8 @@ and placing a marked point at a color-\(K\) corner on each marked side. The edge
 \begin{equation}
  N^{-h}\leansymbol{model-lambda}{\lambda_K}^{-p}\leansymbol{ribbon-defect-count}{\mathfrak F_{K,h}(n)}
  =\frac1{(8\pi^{3/2})^h}
-   \sum_{\substack{\leansymbol{ribbon-marked-reduced-class}{[(S,\zeta)]}:\ S\text{ trivalent}\\|E(S)|-|V(S)|=h}}
-       \leansymbol{limits-graph-integral}{I_{S,\zeta}}(n/\leansymbol{model-edge-scale}{a_N})+o(1),
+   \sum_{\substack{\leansymbol{ribbon-marked-reduced-class}{[(\Gamma,\zeta)]}:\ \Gamma\text{ trivalent}\\|E(\Gamma)|-|V(\Gamma)|=h}}
+       \leansymbol{limits-graph-integral}{I_{\Gamma,\zeta}}(n/\leansymbol{model-edge-scale}{a_N})+o(1),
  \label{fixed-genus-limit-equation}
 \end{equation}
 % BEGIN LEAN EQUATION LINKS paper-math-473
@@ -1599,9 +1599,9 @@ The fixed-graph limit does not yet justify summing over \(h\). We need bounds th
 
 \begin{proposition}[Bound for a fixed ribbon graph]
 \label{one-pattern-bound}
-Let \(S\) be a connected ribbon graph with minimum degree at least three, marked sides \(\zeta\), \(|E|\) edges, and \(h=|E|-|V|>0\). For \(J\subseteq E(S)\), put \(k=|E|-|J|\). Then
+Let \(\Gamma\) be a connected ribbon graph with minimum degree at least three, marked sides \(\zeta\), \(|E|\) edges, and \(h=|E|-|V|>0\). For \(J\subseteq E(\Gamma)\), put \(k=|E|-|J|\). Then
 \begin{equation}
-\leansymbol{series-critical-radius}{\rho_K}^p\sum_{m\in\leansymbol{local-side-count-lattice}{\Lambda_S(n)}}\left(\prod_r \leansymbol{local-marked-side-count}{m_{\zeta_r}}\right)[\mathbf z^m]\leansymbol{series-fixed-regular-series}{H_{K,S}^J}(\mathbf z)
+\leansymbol{series-critical-radius}{\rho_K}^p\sum_{m\in\leansymbol{local-side-count-lattice}{\Lambda_\Gamma(n)}}\left(\prod_r \leansymbol{local-marked-side-count}{m_{\zeta_r}}\right)[\mathbf z^m]\leansymbol{series-fixed-regular-series}{H_{K,\Gamma}^J}(\mathbf z)
 \leq C_s^{|E|}(K+1)^h(p+|E|)^{k/2}(k+1)^{-k/2+s/2}.
 \label{one-diagram-bound}
 \end{equation}
@@ -1639,7 +1639,7 @@ Combining these bounds with \eqref{decoration-coefficient-bound} proves \eqref{o
 \noindent\textit{Counting the ribbon graphs.}
 For every integer \(q\geq1\), the number of isomorphism classes of connected ribbon graphs with \(s\) labeled oriented faces, marked sides \(\zeta\), minimum degree at least three, \(q\) edges, and \(|E|-|V|=h\) satisfies
 \begin{equation}
-\#\{\leansymbol{ribbon-marked-reduced-class}{[(S,\zeta)]}:|E(S)|=q,\ |E(S)|-|V(S)|=h\}
+\#\{\leansymbol{ribbon-marked-reduced-class}{[(\Gamma,\zeta)]}:|E(\Gamma)|=q,\ |E(\Gamma)|-|V(\Gamma)|=h\}
 \leq C_s^q q^{h+s}.
 \label{real-map-count}
 \end{equation}

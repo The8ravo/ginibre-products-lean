@@ -1,9 +1,9 @@
 {
   "status": "passed",
-  "scope": "Website integration of the author-supplied TeX; no Lean source or author prose edited",
-  "authorSourceSha256": "5dc1def4db7e8668a9378b8f7eb9605cff541251898c1cd8827e54a3e6f83c0c",
-  "renderedAnnotatedSourceSha256": "2ebe321b3f533991de4fba141e6c7ccc1008f6dcb45b2178d98f0b43950a62cb",
-  "paperSha256": "5dc14baa67dcc21ee08638525d8f252cf2b1c38124143aa9acabe6a73e5dca2b",
+  "scope": "Latest author-supplied TeX with the requested Gamma/Upsilon graph notation, synchronized in place and refreshed against the verified Lean cleanup; all other author prose unchanged",
+  "authorSourceSha256": "55efb77a1562327078c2fad2a3ccd5e3cd84ac0da55973138e6cc72c0bae37ee",
+  "renderedAnnotatedSourceSha256": "cf444c783201f106665376bd6740f98f5fc995368fb8d2edda834da7fd811908",
+  "paperSha256": "45f5b683beb03c2564ce5840b58a41abeb895bb9c0e464773b628e9ca26b5ee8",
   "authorSourceRecoveredByteExactly": true,
   "statements": 36,
   "figures": 9,
@@ -15,8 +15,9 @@
     "count": 879,
     "inlineCount": 719,
     "displayCount": 160,
+    "errors": [],
     "status": "passed",
-    "articleHtmlSha256": "1f88508c2835f9b49c993895c5016ce1dc2bd8f1f29650ec43e73a4560af94e9",
+    "articleHtmlSha256": "51ed8897a7d998dde213c82fa2ca29311ba456235753652e7f4b9c0bc724797a",
     "katexSha256": "a1747100e4a8324e2ffcde63547fc46b21bb247ec08d4ef89e874823221f5d67",
     "options": {
       "throwOnError": true,
@@ -34,7 +35,9 @@
     "sourceStatementAudit": "passed",
     "sourceNavigationAudit": "passed",
     "strictKaTeX": "879 formulas, 0 errors",
-    "browserPreview": "Author abstract, chapter headings, Figure 1 and new caption, and Section 4 verified; no browser formula errors"
+    "browserPreview": "No layout or interaction changes; current vector Figure 5 and manuscript PDF reviewed after the notation update"
   },
-  "desktopManuscriptEdited": false
+  "desktopManuscriptEdited": true,
+  "desktopStandaloneSourceSha256": "2ba4f8637ee61a311d39e8d977f9e62276a05eb84c8c2e21c5be507b76975642",
+  "leanCleanupCheckedUtc": "2026-10-17T10:34:07.0431813Z"
 }

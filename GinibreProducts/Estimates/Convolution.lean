@@ -21,7 +21,7 @@ open MeasureTheory intervalIntegral
 namespace GinibreProducts
 noncomputable section
 
-/-- The manuscript's summable kernel `w_m = (m+1)^(-3/2)`. -/
+/-- The summable kernel `(n+1)^(-3/2)` used in coefficient bounds. -/
 def sideWeight (n : ℕ) : ℝ := ((n : ℝ) + 1) ^ (-(3 : ℝ) / 2)
 
 lemma sideWeight_pos (n : ℕ) : 0 < sideWeight n := by
@@ -324,16 +324,6 @@ theorem regularFaceConvolution_eq_tuple_sum (k n : ℕ) :
       (tuple_sum_map_range
         (fun i => sideWeight i * regularFaceConvolution k (n - i)) (n + 1)).symm
 
-/-- A numerical bound for the unmarked constrained convolution coefficient. -/
-theorem regular_tuple_sum_le_twenty_four_pow (k n : ℕ) :
-    (∑ x ∈ Finset.Nat.antidiagonalTuple k n, ∏ i : Fin k, sideWeight (x i)) ≤
-      (24 : ℝ) ^ k * sideWeight n := by
-  rw [← regularFaceConvolution_eq_tuple_sum]
-  exact (regularFaceConvolution_le k n).trans
-    (mul_le_mul_of_nonneg_right
-      (pow_le_pow_left₀ sideConvolutionConstant_pos.le sideConvolutionConstant_le_twenty_four k)
-      (sideWeight_nonneg n))
-
 /-- The all-regular face bound written in the manuscript's constrained-sum
 form, with the same absolute constant for every number of factors. -/
 theorem nat_mul_regular_tuple_sum_le (k n : ℕ) :
@@ -350,34 +340,6 @@ theorem nat_mul_regular_tuple_sum_le_twenty_four_pow (k n : ℕ) :
         (24 : ℝ) ^ k := by
   exact (nat_mul_regular_tuple_sum_le k n).trans
     (pow_le_pow_left₀ sideConvolutionConstant_pos.le sideConvolutionConstant_le_twenty_four k)
-
-/-- An equivalent finite-box representation, useful for explicit lattice sums. -/
-theorem regular_tuple_sum_eq_bounded_box (k n : ℕ) :
-    (∑ x ∈ (Finset.univ : Finset (Fin k → Fin (n + 1))).filter
-        (fun x => ∑ i : Fin k, (x i).val = n),
-      ∏ i : Fin k, sideWeight (x i).val) =
-    ∑ x ∈ Finset.Nat.antidiagonalTuple k n,
-      ∏ i : Fin k, sideWeight (x i) := by
-  classical
-  refine Finset.sum_bij (fun x _ i => (x i).val) ?_ ?_ ?_ ?_
-  · intro x hx
-    exact Finset.Nat.mem_antidiagonalTuple.mpr (Finset.mem_filter.mp hx).2
-  · intro x hx y hy hxy
-    funext i
-    apply Fin.ext
-    exact congrFun hxy i
-  · intro y hy
-    have hsum : ∑ i : Fin k, y i = n := Finset.Nat.mem_antidiagonalTuple.mp hy
-    have hb : ∀ i : Fin k, y i < n + 1 := by
-      intro i
-      apply Nat.lt_succ_of_le
-      rw [← hsum]
-      exact Finset.single_le_sum
-        (fun j _ => Nat.zero_le (y j)) (Finset.mem_univ i)
-    refine ⟨(fun i => ⟨y i, hb i⟩), ?_, rfl⟩
-    simpa only [Finset.mem_filter, Finset.mem_univ, true_and] using hsum
-  · intro x hx
-    rfl
 
 end
 end GinibreProducts

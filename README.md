@@ -79,6 +79,15 @@ checkpoint snapshots are excluded from the clean installation.
 `lake build` builds the library and audit roots. `CheckProject.ps1 -ListOnly`
 lists the verified project's import order.
 
+## Lean simplification for the revised manuscript
+
+The 2026-10-17 cleanup removes 20 unreferenced theorem interfaces and one
+unused count definition, reducing the source by 384 lines. The active
+coefficient estimates, exact reconstruction and closed main proofs remain.
+The supremum conversion is imported at the final main interface.
+All 447 selected paper declarations retain their signatures. The current
+fresh certificate recompiles all 531 modules without warnings or reuse.
+
 ## Proof organization
 
 - `Model` and `Probability`: actual Gaussian model, integrability, Wick formula.

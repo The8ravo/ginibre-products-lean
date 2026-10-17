@@ -107,44 +107,6 @@ theorem singularFaceConvolution_shifted_factorial_bound
       rw [hexp]
       simp only [shiftedFractionalWeight, B, Nat.cast_add]
 
-/-- The marked-face version gains one power of the total face length. -/
-theorem nat_mul_singularFaceConvolution_shifted_factorial_bound
-    (q r n : ℕ) (hq : 1 ≤ q) (hr : r < 4) :
-    (n : ℝ) * singularFaceConvolution (4 * q + r) n ≤
-      (2 * (4 : ℝ) ^ (4 * q + r) / ((q - 1).factorial : ℝ)) *
-        (((n + q : ℕ) : ℝ) ^ ((q : ℝ) + (r : ℝ) / 4)) := by
-  let B : ℝ := ((n + q : ℕ) : ℝ)
-  let A : ℝ := 2 * (4 : ℝ) ^ (4 * q + r) / ((q - 1).factorial : ℝ)
-  let e : ℝ := (q : ℝ) - 1 + (r : ℝ) / 4
-  have hB : 0 < B := by
-    dsimp [B]
-    exact_mod_cast (by omega : 0 < n + q)
-  have hA : 0 ≤ A := by dsimp [A]; positivity
-  have hbase : (n : ℝ) ≤ B := by
-    dsimp [B]
-    exact_mod_cast (Nat.le_add_right n q)
-  have hraw := singularFaceConvolution_shifted_factorial_bound q r n hq hr
-  have hrawB : singularFaceConvolution (4 * q + r) n ≤ A * B ^ e := by
-    simpa only [A, B, e, shiftedFractionalWeight, Nat.cast_add] using hraw
-  calc
-    (n : ℝ) * singularFaceConvolution (4 * q + r) n ≤
-        (n : ℝ) * (A * B ^ e) :=
-      mul_le_mul_of_nonneg_left hrawB (Nat.cast_nonneg n)
-    _ ≤ B * (A * B ^ e) :=
-      mul_le_mul_of_nonneg_right hbase
-        (mul_nonneg hA (Real.rpow_nonneg hB.le e))
-    _ = A * B ^ (e + 1) := by
-      rw [Real.rpow_add hB e 1]
-      simp only [Real.rpow_one]
-      ring
-    _ = A * B ^ ((q : ℝ) + (r : ℝ) / 4) := by
-      congr 1
-      congr 1
-      dsimp [e]
-      ring
-    _ = (2 * (4 : ℝ) ^ (4 * q + r) / ((q - 1).factorial : ℝ)) *
-          (((n + q : ℕ) : ℝ) ^ ((q : ℝ) + (r : ℝ) / 4)) := rfl
-
 end
 
 end GinibreProducts

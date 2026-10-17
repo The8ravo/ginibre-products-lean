@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "originalAuthorSourceSha256": "5dc1def4db7e8668a9378b8f7eb9605cff541251898c1cd8827e54a3e6f83c0c",
+  "updatedAuthorSourceSha256": "55efb77a1562327078c2fad2a3ccd5e3cd84ac0da55973138e6cc72c0bae37ee",
+  "reducedGraphReplacements": 85,
+  "unreducedGraphOccurrences": 20,
+  "mainTheoremUnchanged": true,
+  "gammaFunctionPreserved": true,
+  "figure5Labels": {
+    "original": "\\Upsilon",
+    "reduced": "\\Gamma"
+  },
+  "desktopSourceSha256": "2ba4f8637ee61a311d39e8d977f9e62276a05eb84c8c2e21c5be507b76975642",
+  "desktopSourceEditedInPlace": true,
+  "standaloneFallbackExactlyMatches": true,
+  "figure5PdfSha256": "54d43caae38e34750f996a2607d08634f59e9b40e631800a97182d81b91b8602",
+  "figure5SvgSha256": "0e11d8016f863549b1ba3374ca89c55cd99a751c21555d7563ddc71272ff1ed5",
+  "desktopEditorCompile": "success",
+  "articlePdfSha256": "ba351407c900e1dfb6b44ae968304f015a83f141a101ee64e28aaec7bfcfbf29",
+  "articlePages": 33,
+  "visualReview": "passed",
+  "paperMainTheoremUnchanged": true,
+  "annotatedSourceSha256": "cf444c783201f106665376bd6740f98f5fc995368fb8d2edda834da7fd811908"
+}

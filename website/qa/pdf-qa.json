@@ -1,6 +1,7 @@
 {
+  "status": "passed",
   "pdf": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\sites\\ginibre-products\\paper-build\\current-author\\product-RMT.pdf",
-  "sha256": "6b85faf2b35e5212b8d4c965af94e89c3b07e84d79958e013b43281ab0c8cfa0",
+  "sha256": "ba351407c900e1dfb6b44ae968304f015a83f141a101ee64e28aaec7bfcfbf29",
   "pages": 33,
   "undefinedReferencePages": [],
   "replacementCharacterPages": [],
@@ -97,7 +98,7 @@
       ],
       "textBounds": [
         71.61,
-        107.44,
+        107.85,
         542.14,
         753.05
       ],
@@ -210,7 +211,7 @@
       "textBounds": [
         71.16,
         73.32,
-        542.12,
+        542.13,
         753.05
       ],
       "outsidePageCharacters": 0
@@ -480,7 +481,7 @@
       "embedded": true
     },
     {
-      "font": "/YCYUUP+LMRoman8-Regular",
+      "font": "/EWGSMN+LMRoman8-Regular",
       "subtype": "/Type1",
       "embedded": true
     },
@@ -495,7 +496,7 @@
       "embedded": true
     },
     {
-      "font": "/JZLDMR+LMMathItalic10-Regular",
+      "font": "/TGGYQD+LMMathItalic10-Regular",
       "subtype": "/Type1",
       "embedded": true
     },
@@ -535,12 +536,12 @@
       "embedded": true
     },
     {
-      "font": "/SXVBEL+LMRoman6-Regular",
+      "font": "/XPUJSS+LMRoman6-Regular",
       "subtype": "/Type1",
       "embedded": true
     },
     {
-      "font": "/FKMUUP+LMRoman9-Regular",
+      "font": "/WUQALW+LMRoman9-Regular",
       "subtype": "/Type1",
       "embedded": true
     },
@@ -555,7 +556,27 @@
       "embedded": true
     },
     {
-      "font": "/ULTHOM+LMMathItalic6-Regular",
+      "font": "/UWSHNT+LMMathItalic6-Regular",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/CSGONT+LMMathItalic9-Regular",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/BAJVVY+LMMathSymbols9-Regular",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/IVRITR+LMMathSymbols6-Regular",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/VXXPWX+LMRoman9-Bold",
       "subtype": "/Type1",
       "embedded": true
     },
@@ -570,12 +591,27 @@
       "embedded": true
     },
     {
+      "font": "/XHGJJW+LMMathItalic12-Regular",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
       "font": "/BEHNSY+LMSans10-Regular",
       "subtype": "/Type1",
       "embedded": true
     },
     {
-      "font": "/IVRITR+LMMathSymbols6-Regular",
+      "font": "/CIXFWA+LMMathSymbols7-Regular",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/ROWNBB+LMMathItalic5-Regular",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/SRPDDP+LMRoman5-Regular",
       "subtype": "/Type1",
       "embedded": true
     },
@@ -595,103 +631,6 @@
   "links": {
     "/GoTo": 165,
     "/URI": 1
-  },
-  "figurePages": [
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    13,
-    14
-  ],
-  "section4or5Pages": [
-    16,
-    17,
-    19,
-    20,
-    21,
-    23,
-    25
-  ],
-  "visualReview": {
-    "status": "pass",
-    "allPagesReviewedAt90dpi": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
-      14,
-      15,
-      16,
-      17,
-      18,
-      19,
-      20,
-      21,
-      22,
-      23,
-      24,
-      25,
-      26,
-      27,
-      28,
-      29,
-      30,
-      31,
-      32,
-      33
-    ],
-    "detailPagesAt1600px": [
-      3,
-      4,
-      5,
-      7,
-      9,
-      11,
-      14,
-      16,
-      17,
-      18,
-      20,
-      22,
-      24,
-      27,
-      32
-    ],
-    "figuresReviewed": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9
-    ],
-    "findings": [],
-    "notes": [
-      "All 33 pages reviewed in 6 labeled contact sheets.",
-      "All 9 figures reviewed enlarged; math labels are typeset, edges and labels visible without collisions.",
-      "Section 4/5 and appendix dense equations reviewed enlarged; no cropping, overlapping equation numbers or missing glyphs found.",
-      "Section and figure pagination is coherent; page footers and first-page author footnotes are legible."
-    ],
-    "scope": "Read-only layout, typography, links, and artifact integrity review; not an independent proof audit."
   },
   "pageFooters": [
     {
@@ -860,15 +799,15 @@
       "matchesExpectedPageNumber": true
     }
   ],
-  "sourceSha256": "5dc1def4db7e8668a9378b8f7eb9605cff541251898c1cd8827e54a3e6f83c0c",
-  "status": "passed",
+  "figure5Page": 7,
+  "sourceSha256": "55efb77a1562327078c2fad2a3ccd5e3cd84ac0da55973138e6cc72c0bae37ee",
   "source_tex": "scripts/manuscript-baseline.tex",
-  "source_tex_sha256": "5dc1def4db7e8668a9378b8f7eb9605cff541251898c1cd8827e54a3e6f83c0c",
+  "source_tex_sha256": "55efb77a1562327078c2fad2a3ccd5e3cd84ac0da55973138e6cc72c0bae37ee",
   "download_pdf": "dist/downloads/ginibre-products.pdf",
-  "download_pdf_sha256": "6b85faf2b35e5212b8d4c965af94e89c3b07e84d79958e013b43281ab0c8cfa0",
-  "matching_annotated_tex_sha256": "2ebe321b3f533991de4fba141e6c7ccc1008f6dcb45b2178d98f0b43950a62cb",
+  "download_pdf_sha256": "ba351407c900e1dfb6b44ae968304f015a83f141a101ee64e28aaec7bfcfbf29",
+  "matching_annotated_tex_sha256": "cf444c783201f106665376bd6740f98f5fc995368fb8d2edda834da7fd811908",
   "annotationsStripToExactPdfSource": true,
-  "compileLogSha256": "f713b17597d50ad9e4195409720a378dca4b17a7643dac49badccbaba4e7db29",
+  "compileLogSha256": "63097b0806bed91a2ff50e25d867452fe248dba41324bc674af9af64eb0c6017",
   "compileWarnings": [],
   "figureHashes": {
     "chain-decoration.pdf": "93a5eba7d9031606f34f07b9d37a3dd2174959ad92d6d2d7e524a4eaf31999f7",
@@ -876,10 +815,81 @@
     "fuss-catalan.pdf": "0d8833fbd9d1c42e22fa5d0cb541fb9b363e1173fc6dbb5b8caa79a9e8ba3569",
     "marked-reduced.pdf": "eaa36d860fd9f67061597d7da2355df523bf8b61a4280a83e78a697cf1a7908d",
     "polygon-gluing.pdf": "e0308e9c0c777a41026bd50ec7dd58a6403b37a2fecb15baa200882d7399c1f5",
-    "reduction.pdf": "167ebcd67906051a2758c6c3b6e39929cc3bb5290c43dd57fcba2984e132312b",
+    "reduction.pdf": "54d43caae38e34750f996a2607d08634f59e9b40e631800a97182d81b91b8602",
     "ribbon-corners.pdf": "f12c73906a586ee89cfedbc53268246f435fffca85279fa07828b449bbc358a5",
     "trace-word.pdf": "cb40399c98b7ef7419a2af5d6dba2d185bf3a8afd8030bdba4470085ab5f1ad5",
     "wick-gluing.pdf": "c496b174cd7291bfbfab3ef953aea4a180d2a60f8e77bb4bf9e4a914dde41c7f"
   },
-  "scope": "Current author PDF compilation and visual QA; mathematical proof verification is separate"
+  "contactSheets": [
+    "contact-1.jpg",
+    "contact-2.jpg",
+    "contact-3.jpg",
+    "contact-4.jpg",
+    "contact-5.jpg",
+    "contact-6.jpg"
+  ],
+  "detailPagesAt1600px": [
+    5,
+    6,
+    7,
+    11,
+    16,
+    20,
+    24,
+    32
+  ],
+  "scope": "Requested graph notation, PDF compilation and layout; unchanged main theorem and reversible navigation checked separately.",
+  "visualReview": {
+    "status": "passed",
+    "allPagesReviewedAt90dpi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ],
+    "detailPagesAt1600px": [
+      7,
+      16,
+      24
+    ],
+    "figure5AlsoReviewedAt150dpi": true,
+    "findings": [],
+    "notes": [
+      "All 33 current pages reviewed in six contact sheets.",
+      "Figure 5 shows Upsilon before reduction and Gamma after reduction; TeX labels are clear.",
+      "Current Figure 5 page and representative Section 4/5 formula pages reviewed enlarged; no clipping, overlap, missing glyphs or broken equation numbers.",
+      "Eight unchanged figure PDFs/SVGs were reused only after checking their source and output hashes."
+    ],
+    "scope": "Notation, layout and artifact integrity; Lean proof closure is checked separately."
+  },
+  "desktopEditorCompile": "success"
 }

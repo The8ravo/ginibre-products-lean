@@ -1,5 +1,4 @@
 import GinibreProducts.Main.FullTraceTransfer
-import GinibreProducts.Main.TargetEquivalence
 import GinibreProducts.Model.MatchedWindow
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.Topology.MetricSpace.Pseudo.Pi
@@ -192,19 +191,6 @@ theorem wishartComparisonUniform_of_common_profiles {K : ℕ → ℕ}
     exact ((hOneclose r hr hrs).trans (hprofile r hr hrs).symm).eventuallyBoundedOn
       (hprofileBound r hr hrs)
 
-/-- The literal finite supremum tends to zero under the same explicit profile
-convergence hypotheses. -/
-theorem supremum_tendsto_zero_of_common_profiles {K : ℕ → ℕ}
-    (hK : sublinearFactors K) (s : ℕ) {ε M : ℝ} (hε : 0 < ε) (hM : ε < M)
-    (P : ∀ r : ℕ, (Fin r → ℝ) → ℝ)
-    (hcontinuous : ∀ r : ℕ, 0 < r → r ≤ s → ContinuousOn (P r) (positiveTimes r))
-    (hlimitK : ∀ r : ℕ, 0 < r → r ≤ s → FullConnectedProfileLimit K r (P r))
-    (hlimitOne : ∀ r : ℕ, 0 < r → r ≤ s →
-      FullConnectedProfileLimit (fun _ => 1) r (P r)) :
-    Tendsto (fun N : ℕ => uniformErrorSup (s := s) N (K N) ε M) atTop (𝓝 0) := by
-  exact (wishartComparisonUniform_iff_supremum_of_sublinear hK s ε M).mp
-    (wishartComparisonUniform_of_common_profiles hK s hε hM P hcontinuous hlimitK hlimitOne)
-
 /-- To obtain the full target it suffices to construct common continuous
 profiles and prove their actual-cumulant convergence for every sublinear
 factor sequence.  Those graph, tail, and exceptional estimates remain inputs. -/
@@ -219,15 +205,6 @@ theorem mainTheoremStatement_of_common_profiles
     (fun r hr _ => hcontinuous r hr)
     (fun r hr _ => hlimit K hK r hr)
     (fun r hr _ => hlimit (fun _ => 1) sublinearFactors_one r hr)
-
-theorem mainSupremumStatement_of_common_profiles
-    (P : ∀ r : ℕ, (Fin r → ℝ) → ℝ)
-    (hcontinuous : ∀ r : ℕ, 0 < r → ContinuousOn (P r) (positiveTimes r))
-    (hlimit : ∀ K : ℕ → ℕ, sublinearFactors K →
-      ∀ r : ℕ, 0 < r → FullConnectedProfileLimit K r (P r)) :
-    MainSupremumStatement :=
-  mainTheoremStatement_iff_mainSupremumStatement.mp
-    (mainTheoremStatement_of_common_profiles P hcontinuous hlimit)
 
 end ProfileComparison
 end

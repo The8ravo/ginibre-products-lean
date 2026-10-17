@@ -1,14 +1,12 @@
-import GinibreProducts.Limits.WeightedErrors
 import GinibreProducts.Main.TrivalentScaling
 import GinibreProducts.Estimates.Convolution
 
 /-!
-# Uniform finite products of genuine singular chain coefficients
+# Scalar bounds for genuine singular chain coefficients
 
-The actual normalized coefficient has relative error at most `2/m`, uniformly
-in `K`.  On a graph interior where every edge total is at least `M`, the product
-therefore has the common relative modulus `(1+2/M)^E-1`.  This modulus has no
-terminal-color or decoration parameter.
+The normalized coefficient has relative error at most `2/m`, uniformly in
+`K`. These bounds compare it with the summable shifted kernel used by the
+actual graph sums. Finite products are handled in `LiteralSingularGraph`.
 -/
 
 set_option autoImplicit false
@@ -148,95 +146,6 @@ theorem normalizedBCoefficient_le_prefactor_sideWeight {K : ℕ}
       mul_nonneg (bCoefficientPrefactor_pos hK).le (sideWeight_nonneg m)
     have hMul := mul_le_mul_of_nonneg_right hEleven hWeight
     nlinarith
-
-/-- The boundary majorant for the genuine finite singular kernel product is
-relative to `b_K^E`, so it can later be multiplied by a decoration's own
-critical mass before taking the color sum. -/
-theorem singular_coefficient_product_bound {Edge : Type*} [Fintype Edge]
-    {K : ℕ} (hK : 0 < K) (m : Edge → ℕ) :
-    (∏ e, normalizedBCoefficient K (m e)) ≤
-      (12 : ℝ) ^ Fintype.card Edge * bCoefficientPrefactor K ^ Fintype.card Edge *
-        ∏ e, sideWeight (m e) := by
-  calc
-    _ ≤ ∏ e, 12 * bCoefficientPrefactor K * sideWeight (m e) := by
-      apply Finset.prod_le_prod
-      · intro e _
-        exact normalizedBCoefficient_nonneg_all hK (m e)
-      · intro e _
-        exact normalizedBCoefficient_le_prefactor_sideWeight hK (m e)
-    _ = _ := by
-      simp only [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ]
-
-/-- The scalar coefficient product has one uniform relative modulus on the
-full positive edge interior, for every factor count and every edge assignment. -/
-theorem singular_coefficient_product_error {Edge : Type*} [Fintype Edge]
-    {K M : ℕ} (hK : 0 < K) (hM : 0 < M) (m : Edge → ℕ)
-    (hm : ∀ e, M ≤ m e) :
-    |(∏ e, normalizedBCoefficient K (m e)) -
-      bCoefficientPrefactor K ^ Fintype.card Edge *
-        ∏ e, (m e : ℝ) ^ (-3 / 2 : ℝ)| ≤
-      ((1 + 2 / (M : ℝ)) ^ Fintype.card Edge - 1) *
-        (bCoefficientPrefactor K ^ Fintype.card Edge *
-          ∏ e, (m e : ℝ) ^ (-3 / 2 : ℝ)) := by
-  have hm0 (e : Edge) : 0 < m e := lt_of_lt_of_le hM (hm e)
-  have hBound (e : Edge) :
-      |normalizedBCoefficient K (m e) - bCoefficientLeading K (m e)| ≤
-        (2 / (M : ℝ)) * bCoefficientLeading K (m e) := by
-    have hRec : 1 / (m e : ℝ) ≤ 1 / (M : ℝ) :=
-      one_div_le_one_div_of_le (Nat.cast_pos.mpr hM) (by exact_mod_cast hm e)
-    have hTwo : 2 / (m e : ℝ) ≤ 2 / (M : ℝ) := by
-      simpa only [div_eq_mul_inv, one_mul] using
-        mul_le_mul_of_nonneg_left hRec (by norm_num : (0 : ℝ) ≤ 2)
-    exact (normalizedBCoefficient_absolute_error hK (hm0 e)).trans
-      (mul_le_mul_of_nonneg_right hTwo (bCoefficientLeading_pos hK (hm0 e)).le)
-  have hProduct := abs_prod_sub_prod_le_relative Finset.univ
-    (fun e => normalizedBCoefficient K (m e))
-    (fun e => bCoefficientLeading K (m e)) (by positivity : 0 ≤ 2 / (M : ℝ))
-    (fun e _ => normalizedBCoefficient_nonneg hK (hm0 e))
-    (fun e _ => (bCoefficientLeading_pos hK (hm0 e)).le)
-    (fun e _ => hBound e)
-  have hLeading : (∏ e, bCoefficientLeading K (m e)) =
-      bCoefficientPrefactor K ^ Fintype.card Edge *
-        ∏ e, (m e : ℝ) ^ (-3 / 2 : ℝ) := by
-    have hPoint (e : Edge) : bCoefficientLeading K (m e) =
-        bCoefficientPrefactor K * (m e : ℝ) ^ (-3 / 2 : ℝ) :=
-      bCoefficientLeading_eq_prefactor hK (hm0 e)
-    simp_rw [hPoint]
-    rw [Finset.prod_mul_distrib]
-    simp only [Finset.prod_const, Finset.card_univ]
-  simpa only [Finset.card_univ, hLeading] using hProduct
-
-/-- On the fixed-graph interior, the actual positive singular coefficient
-product and the literal safe lattice kernel have a decoration-independent
-relative modulus. -/
-theorem singular_coefficient_product_sideWeight_error {Edge : Type*} [Fintype Edge]
-    {K M : ℕ} (hK : 0 < K) (hM : 0 < M) (m : Edge → ℕ)
-    (hm : ∀ e, M ≤ m e) :
-    |(∏ e, normalizedBCoefficient K (m e)) -
-      bCoefficientPrefactor K ^ Fintype.card Edge * ∏ e, sideWeight (m e)| ≤
-      ((1 + 11 / (M : ℝ)) ^ Fintype.card Edge - 1) *
-        (bCoefficientPrefactor K ^ Fintype.card Edge * ∏ e, sideWeight (m e)) := by
-  have hm0 (e : Edge) : 0 < m e := lt_of_lt_of_le hM (hm e)
-  have hBound (e : Edge) :
-      |normalizedBCoefficient K (m e) - bCoefficientPrefactor K * sideWeight (m e)| ≤
-        (11 / (M : ℝ)) * (bCoefficientPrefactor K * sideWeight (m e)) := by
-    have hRec : 1 / (m e : ℝ) ≤ 1 / (M : ℝ) :=
-      one_div_le_one_div_of_le (Nat.cast_pos.mpr hM) (by exact_mod_cast hm e)
-    have hEleven : 11 / (m e : ℝ) ≤ 11 / (M : ℝ) := by
-      simpa only [div_eq_mul_inv, one_mul] using
-        mul_le_mul_of_nonneg_left hRec (by norm_num : (0 : ℝ) ≤ 11)
-    exact (normalizedBCoefficient_sideWeight_error hK (hm0 e)).trans
-      (mul_le_mul_of_nonneg_right hEleven
-        (mul_nonneg (bCoefficientPrefactor_pos hK).le (sideWeight_nonneg _)))
-  have hProduct := abs_prod_sub_prod_le_relative Finset.univ
-    (fun e => normalizedBCoefficient K (m e))
-    (fun e => bCoefficientPrefactor K * sideWeight (m e))
-    (by positivity : 0 ≤ 11 / (M : ℝ))
-    (fun e _ => normalizedBCoefficient_nonneg hK (hm0 e))
-    (fun e _ => mul_nonneg (bCoefficientPrefactor_pos hK).le (sideWeight_nonneg _))
-    (fun e _ => hBound e)
-  simpa only [Finset.card_univ, Finset.prod_mul_distrib,
-    Finset.prod_const] using hProduct
 
 end
 end GinibreProducts.Limits

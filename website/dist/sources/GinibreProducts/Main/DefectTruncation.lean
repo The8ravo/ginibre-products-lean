@@ -1,6 +1,5 @@
 import GinibreProducts.Ribbon.TraceWeightConnected
 import GinibreProducts.Main.FullTraceTransfer
-import GinibreProducts.Main.TargetEquivalence
 import GinibreProducts.Model.MatchedWindow
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Data.Int.Interval
@@ -418,26 +417,6 @@ theorem wishartComparisonUniform_of_fixedDefects
     exact fullConnected_matched_eventuallyBoundedOn_of_truncations hK hr hε
       (lowCutoff_matched_eventuallyBoundedOn_of_fixedDefects (hboundOne r hr hrs))
       (htailOne r hr hrs)
-
-theorem supremum_tendsto_zero_of_fixedDefects
-    {K : ℕ → ℕ} (hK : sublinearFactors K) (s : ℕ) {ε M : ℝ} (hε : 0 < ε)
-    (hclose : ∀ r : ℕ, 0 < r → r ≤ s → ∀ h : ℤ, -1 ≤ h →
-      UniformlyCloseOn atTop (tracePowerWindow K r ε M)
-        (fun N n => defectTerm N (K N) n h)
-        (fun N n => defectTerm N 1 (matchedPowers (K N) n) h))
-    (hboundK : ∀ r : ℕ, 0 < r → r ≤ s → ∀ h : ℤ, -1 ≤ h →
-      EventuallyBoundedOn atTop (tracePowerWindow K r ε M)
-        (fun N n => defectTerm N (K N) n h))
-    (hboundOne : ∀ r : ℕ, 0 < r → r ≤ s → ∀ h : ℤ, -1 ≤ h →
-      EventuallyBoundedOn atTop (tracePowerWindow K r ε M)
-        (fun N n => defectTerm N 1 (matchedPowers (K N) n) h))
-    (htailK : ∀ r : ℕ, 0 < r → r ≤ s → UniformImageTails K r ε M)
-    (htailOne : ∀ r : ℕ, 0 < r → r ≤ s →
-      UniformImageTails (fun _ => 1) r (ε / 2) (M + 1)) :
-    Tendsto (fun N : ℕ => uniformErrorSup (s := s) N (K N) ε M) atTop (nhds 0) :=
-  (wishartComparisonUniform_iff_supremum_of_sublinear hK s ε M).mp
-    (wishartComparisonUniform_of_fixedDefects hK s hε
-      hclose hboundK hboundOne htailK htailOne)
 
 end
 end GinibreProducts.DefectTruncation

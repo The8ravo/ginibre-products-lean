@@ -1,6 +1,6 @@
 {
   "status": "verified",
-  "checkedUtc": "2026-10-16T04:47:15.0328592Z",
+  "checkedUtc": "2026-10-17T10:34:07.0431813Z",
   "mainTheoremProved": true,
   "mainSupremumProved": true,
   "sourceClosureFreshlyBuilt": true,
@@ -8,9 +8,9 @@
   "auditedClosedTargets": 2,
   "modulesVerified": 531,
   "buildLog": "verification/main-closure-fresh-build.log",
-  "buildLogSha256": "6269520999775508CA99DC21181E2B4792EE41F9DECAA82C899C59DD5B28529C",
+  "buildLogSha256": "7056EA25113B712DF5447DDB5E66172B674B3DE0700A9DF9E86619D023838D13",
   "auditLog": "verification/main-completion-fresh-audit.log",
-  "auditLogSha256": "6AA7D14F64DD5B29517DCFC0EAF573640AEBF139F5A4C759166665BEC713E538",
+  "auditLogSha256": "10BCA24364268C8DA0EB379FDAFC23A919FCB9154538B670FAAFCD2031285FE3",
   "permittedAxioms": [
     "propext",
     "Classical.choice",
@@ -19,6 +19,48 @@
   "mathlibRevision": "520045ab14e26149ee970e2e617ca04b09bde5d6",
   "mathlibTrackedTreeClean": true,
   "artifacts": [
+    {
+      "module": "GinibreProducts.Model.Definitions",
+      "source": "GinibreProducts/Model/Definitions.lean",
+      "sourceSha256": "FFDCAEF83913BB6CA1F7A524A8E84E669B68B78233E3048A6A5E4651CF62A46F",
+      "object": ".lake/build/lib/lean/GinibreProducts/Model/Definitions.olean",
+      "objectSha256": "A1A79CB5CC05E7F4BBC892B69BBD3BC088755C508E44A9848D08520DDC9EBC8E"
+    },
+    {
+      "module": "GinibreProducts.Model.Scales",
+      "source": "GinibreProducts/Model/Scales.lean",
+      "sourceSha256": "2DF725707C7AC494DF35B19FBC1B9CDF4C62204C855D5DEC0142EB24240CAD5B",
+      "object": ".lake/build/lib/lean/GinibreProducts/Model/Scales.olean",
+      "objectSha256": "21DC63AAA45FD29A83AA7FB3F807FE934CA039C3F14A46E6F00184859FFE60FD"
+    },
+    {
+      "module": "GinibreProducts.Model.ScaleAsymptotics",
+      "source": "GinibreProducts/Model/ScaleAsymptotics.lean",
+      "sourceSha256": "8D5061DA695F582E19C90B279BA6870FF4AF1DCB818BAD36F65E16DDA114AA62",
+      "object": ".lake/build/lib/lean/GinibreProducts/Model/ScaleAsymptotics.olean",
+      "objectSha256": "807C14DA095A9AB09B6D6CE69A3FB1FE6404B6D7DD1304B549C9C5D1D73B652E"
+    },
+    {
+      "module": "GinibreProducts.Model.WindowAsymptotics",
+      "source": "GinibreProducts/Model/WindowAsymptotics.lean",
+      "sourceSha256": "3FC704B5BEB44FC87FC436492D4E7F295B2119E3209D2ADE1FFFDB8A5AD353C6",
+      "object": ".lake/build/lib/lean/GinibreProducts/Model/WindowAsymptotics.olean",
+      "objectSha256": "B4E9956D209E0426287698F4E900FA34937A51338953516230CC81A9937CA574"
+    },
+    {
+      "module": "GinibreProducts.Model.WindowSupremum",
+      "source": "GinibreProducts/Model/WindowSupremum.lean",
+      "sourceSha256": "A1A94D1B78E1B0EE490D9C4433B4E0ABBC0523C6EA62213AED5957382DEC3994",
+      "object": ".lake/build/lib/lean/GinibreProducts/Model/WindowSupremum.olean",
+      "objectSha256": "089BD15F5958D313716BBE9B22A0166F2D71B12697BEC11676DBBFCC8C679833"
+    },
+    {
+      "module": "GinibreProducts.Main.TargetEquivalence",
+      "source": "GinibreProducts/Main/TargetEquivalence.lean",
+      "sourceSha256": "5D39ED34559474171D2E2ECAE0EAC1F62AB3997E0F60D59E08CCE001D4EA227E",
+      "object": ".lake/build/lib/lean/GinibreProducts/Main/TargetEquivalence.olean",
+      "objectSha256": "943B6F1DB0179812BBAB947CAF181F2FE0C88532E2C828F9E3FE86532E358F93"
+    },
     {
       "module": "GinibreProducts.Ribbon.Flags",
       "source": "GinibreProducts/Ribbon/Flags.lean",
@@ -172,13 +214,6 @@
       "sourceSha256": "A54EB9E2EF5F5FE487A69B4AA73F59D3928B25B54A7825B6ECE4E88E7EDB2E32",
       "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/PruningCorners.olean",
       "objectSha256": "C4B1565C54531107B137AF1710561A1B3453022D12B56E4F3E505F7D33129DFF"
-    },
-    {
-      "module": "GinibreProducts.Model.Definitions",
-      "source": "GinibreProducts/Model/Definitions.lean",
-      "sourceSha256": "FFDCAEF83913BB6CA1F7A524A8E84E669B68B78233E3048A6A5E4651CF62A46F",
-      "object": ".lake/build/lib/lean/GinibreProducts/Model/Definitions.olean",
-      "objectSha256": "A1A79CB5CC05E7F4BBC892B69BBD3BC088755C508E44A9848D08520DDC9EBC8E"
     },
     {
       "module": "GinibreProducts.Probability.TraceExpansion",
@@ -743,9 +778,9 @@
     {
       "module": "GinibreProducts.Estimates.Convolution",
       "source": "GinibreProducts/Estimates/Convolution.lean",
-      "sourceSha256": "EE48512F04FF0D94D583700D061B923906C2D89B2FFE4FAEF672E56B6894559B",
+      "sourceSha256": "7544DE78BC46F31CB2C5FAA4F4105A592283B2BF42E4408030A0633E7281E62F",
       "object": ".lake/build/lib/lean/GinibreProducts/Estimates/Convolution.olean",
-      "objectSha256": "75F83AFEDE5AF1BA08173C82DD990A6BCEB546558BA99B4F8EE0210F7A90292B"
+      "objectSha256": "0EF8CA951677A148E770BAD24B3E6E782A6DBA5163D4D631F0BED24347E3E27C"
     },
     {
       "module": "GinibreProducts.Limits.GraphConvolution",
@@ -766,14 +801,14 @@
       "source": "GinibreProducts/Estimates/SingularConvolution.lean",
       "sourceSha256": "52BC7864B64066CCCA5B3F7621EC5579F51F8011D37905EA7172F61BA829395F",
       "object": ".lake/build/lib/lean/GinibreProducts/Estimates/SingularConvolution.olean",
-      "objectSha256": "0D9B2C605EE727970FC358DF16054B0A2D264C824E397502CAF9F9B5715748B8"
+      "objectSha256": "186F5DE29F5CFAE60472323FDA9BFC6F2889B3FBD66375022C5A93A714EAC48B"
     },
     {
       "module": "GinibreProducts.Estimates.KernelReordering",
       "source": "GinibreProducts/Estimates/KernelReordering.lean",
       "sourceSha256": "99D7ABE8E883A98DFA4636FD4729F64C9DD7D9A5819BD58B0788B780A1BCCD01",
       "object": ".lake/build/lib/lean/GinibreProducts/Estimates/KernelReordering.olean",
-      "objectSha256": "3DBAB0719CE77CC5F0A65ADFFB0980D803B1B0CB056AE622A07C59824F33D34F"
+      "objectSha256": "7A026E0B4FFCCE6BDD6A1B45029722527EC7FE07540C921C7F434E9E9C41811B"
     },
     {
       "module": "GinibreProducts.Limits.FaceConvolution",
@@ -792,9 +827,9 @@
     {
       "module": "GinibreProducts.Estimates.SingularBinomial",
       "source": "GinibreProducts/Estimates/SingularBinomial.lean",
-      "sourceSha256": "C3C3185BD53505FF681AE6E4E36A2561F49697C02D21E74E65E8E2D8145AE0EA",
+      "sourceSha256": "C7FF91ABC86B9A3349CEC4B4959F2DB6D2B43ADEEAFC59C0266DC7F94198A4BC",
       "object": ".lake/build/lib/lean/GinibreProducts/Estimates/SingularBinomial.olean",
-      "objectSha256": "B33D30E56D359EC75CADD088958282A278D51E7EF899FD5993CF3C392F91147D"
+      "objectSha256": "F63F0D0869365E21C319F45963EDBD253B4D860342C12FA79390839DA8994A1E"
     },
     {
       "module": "GinibreProducts.Estimates.QuarterSmall",
@@ -839,20 +874,6 @@
       "objectSha256": "C6EE1AF9A97EA5D67133E5956642AF95433736B0876A255644F33FAD3AE64E4C"
     },
     {
-      "module": "GinibreProducts.Model.Scales",
-      "source": "GinibreProducts/Model/Scales.lean",
-      "sourceSha256": "2DF725707C7AC494DF35B19FBC1B9CDF4C62204C855D5DEC0142EB24240CAD5B",
-      "object": ".lake/build/lib/lean/GinibreProducts/Model/Scales.olean",
-      "objectSha256": "21DC63AAA45FD29A83AA7FB3F807FE934CA039C3F14A46E6F00184859FFE60FD"
-    },
-    {
-      "module": "GinibreProducts.Model.ScaleAsymptotics",
-      "source": "GinibreProducts/Model/ScaleAsymptotics.lean",
-      "sourceSha256": "8D5061DA695F582E19C90B279BA6870FF4AF1DCB818BAD36F65E16DDA114AA62",
-      "object": ".lake/build/lib/lean/GinibreProducts/Model/ScaleAsymptotics.olean",
-      "objectSha256": "807C14DA095A9AB09B6D6CE69A3FB1FE6404B6D7DD1304B549C9C5D1D73B652E"
-    },
-    {
       "module": "GinibreProducts.Model.ScaleComparison",
       "source": "GinibreProducts/Model/ScaleComparison.lean",
       "sourceSha256": "1F2CA306069F1FACC4C763F3220F524CAD8BF746F90EB2BA46A41FFB8C818B22",
@@ -876,9 +897,9 @@
     {
       "module": "GinibreProducts.Limits.RegularEdgeVanishing",
       "source": "GinibreProducts/Limits/RegularEdgeVanishing.lean",
-      "sourceSha256": "7233344157DE57B208F09B3725797953E50EB38BD8EC7AE11F13330896A48110",
+      "sourceSha256": "4BD0BA51FC62514301506F481E77E579DFD4449BA83C29F53F49978CD5C5EE1D",
       "object": ".lake/build/lib/lean/GinibreProducts/Limits/RegularEdgeVanishing.olean",
-      "objectSha256": "25682D79A936F4AD407E58EA255FA7A0951CFE76236E0A1057810A0B788712DA"
+      "objectSha256": "BE58526EC0F5780A37DEFE8D4502CC483FF457D795CD5EEDA9E62FA87456E239"
     },
     {
       "module": "GinibreProducts.Limits.FixedGraphSectorBound",
@@ -946,9 +967,9 @@
     {
       "module": "GinibreProducts.Series.ChainCriticalMass",
       "source": "GinibreProducts/Series/ChainCriticalMass.lean",
-      "sourceSha256": "04584DD9D92B259595D9E15F5E543364635E90DC729565818AA59033D76FB61A",
+      "sourceSha256": "C03555FDEDC93DCE2E49FC8F6A4E090B7E7AAC0D3ADEEA213B6F76E61AFC0AF7",
       "object": ".lake/build/lib/lean/GinibreProducts/Series/ChainCriticalMass.olean",
-      "objectSha256": "DB49487D3223B2C13806DC2AB833FECBA56AC31D80DA0B7EF0FFE40D79650A5B"
+      "objectSha256": "EF66CB172772F6E99587FB90146B55A4EA0CB7C0A0A3E13B062A1515EBA2C000"
     },
     {
       "module": "GinibreProducts.Decorations.EndChainMass",
@@ -988,16 +1009,16 @@
     {
       "module": "GinibreProducts.Estimates.FussBounds",
       "source": "GinibreProducts/Estimates/FussBounds.lean",
-      "sourceSha256": "F26F8B9F28BE0EA8B50EECC9F182F357CA7526E31EE1905F284CAC5EFE26649D",
+      "sourceSha256": "C495E024EE1E706A49221279BDD072213010E9A59BBB7BC648767EC802360660",
       "object": ".lake/build/lib/lean/GinibreProducts/Estimates/FussBounds.olean",
-      "objectSha256": "3427973AACA22446E50B1A257D5A2495BAE8CD687F2B5634B3F61F19700377F0"
+      "objectSha256": "B5D85A8B4ED281F70E9AC25CF59A251A0D90F63408A3DC9068982701BCC7395C"
     },
     {
       "module": "GinibreProducts.Decorations.SideFiniteFactors",
       "source": "GinibreProducts/Decorations/SideFiniteFactors.lean",
       "sourceSha256": "F1458F3DE9DBF6F3CC1C089A01ABD03A01D37A04110A96B0C49DD214AA0F3346",
       "object": ".lake/build/lib/lean/GinibreProducts/Decorations/SideFiniteFactors.olean",
-      "objectSha256": "5D1E2663B7B4C523C1940A1BCB332471B1732E1E32FC883B32B690798374D7BF"
+      "objectSha256": "1D8BCF5256415DCCFAA3741F096357A858F61FB4D3B334EB5A6991D0C2F9FD2A"
     },
     {
       "module": "GinibreProducts.Decorations.CriticalTreeBounds",
@@ -1128,16 +1149,9 @@
     {
       "module": "GinibreProducts.Decorations.LiteralEdgeCoefficient",
       "source": "GinibreProducts/Decorations/LiteralEdgeCoefficient.lean",
-      "sourceSha256": "02DF4E3A2E871A90CC77A433F00FC0D6853120ED10A84E47A68E718E334392C8",
+      "sourceSha256": "ABBB0FA1DF332E9074A711EAE50E1250A4A92A9D4DFF2D04AD51B55CC6334426",
       "object": ".lake/build/lib/lean/GinibreProducts/Decorations/LiteralEdgeCoefficient.olean",
-      "objectSha256": "4D74F06A49FCDC72C3B8F7558CA932E6FB1FADD917B4166EBBE215DAE7CC3A3F"
-    },
-    {
-      "module": "GinibreProducts.Limits.WeightedErrors",
-      "source": "GinibreProducts/Limits/WeightedErrors.lean",
-      "sourceSha256": "E1EA742858CC6B44A9B487AE2F7078D1A1E8CDDF1EBAFBF2C399BB6D646AF4EE",
-      "object": ".lake/build/lib/lean/GinibreProducts/Limits/WeightedErrors.olean",
-      "objectSha256": "DD7187F58258F6E8A359EE418B2E9FB823F8AC5D1762B99E2B1980B3CEF20057"
+      "objectSha256": "F5A6F804929248FC4457FEC6A4522876181624668E6837FD9BE1A2B665DFD95D"
     },
     {
       "module": "GinibreProducts.Decorations.CubicMass",
@@ -1163,44 +1177,44 @@
     {
       "module": "GinibreProducts.Limits.SingularProductAsymptotic",
       "source": "GinibreProducts/Limits/SingularProductAsymptotic.lean",
-      "sourceSha256": "5827E18F5BAD609CFBBF164B25D0AF3F038905665F7B8D3EAEDCFA02899BBFD0",
+      "sourceSha256": "45E9931C7E51CDED44E3E57251D1CD10A010E2C495B6146362B42BB06C3AA734",
       "object": ".lake/build/lib/lean/GinibreProducts/Limits/SingularProductAsymptotic.olean",
-      "objectSha256": "CDC035858DCE4EC92ABA5452B726E6374ED992A3FB45B178D1F1EFA8E2ED8F62"
+      "objectSha256": "8F183D70AC2D777F7465FEBA214D4B646C2667608F36F55BE9562EE7D808113F"
     },
     {
       "module": "GinibreProducts.Decorations.BivariateCoefficientConvolution",
       "source": "GinibreProducts/Decorations/BivariateCoefficientConvolution.lean",
       "sourceSha256": "69D0954D4B23B8100F81A13B42D249D7D4CA8549381B9C255AD78280437808FA",
       "object": ".lake/build/lib/lean/GinibreProducts/Decorations/BivariateCoefficientConvolution.olean",
-      "objectSha256": "1221AB1116B6B5ADC326C0428A9AF2803E58FC72F1A19D8AF7C1AA1FCA570B3B"
+      "objectSha256": "41AAAF065346662FF0E8C7C18B6C4818C75409EEBD1A74109B666429A0C797F3"
     },
     {
       "module": "GinibreProducts.Decorations.LiteralSingularCoefficient",
       "source": "GinibreProducts/Decorations/LiteralSingularCoefficient.lean",
       "sourceSha256": "0F18E08DF85B4AB6F4580CC5DE75090BEA096BB0554C24D574A1191517343C45",
       "object": ".lake/build/lib/lean/GinibreProducts/Decorations/LiteralSingularCoefficient.olean",
-      "objectSha256": "70AB5F12E10323F437F521511AE115F26F23D7B7C98E036B0915C2384C1B36E1"
+      "objectSha256": "06335393580A0866887C4DE1B04F08D6CE9DA55D8175949DD5871A90D1C75B70"
     },
     {
       "module": "GinibreProducts.Decorations.GraphCoefficientEnvelope",
       "source": "GinibreProducts/Decorations/GraphCoefficientEnvelope.lean",
       "sourceSha256": "54EF904290BEBDCED12C5D04282079EB67EAF176CD3C0D3A66E94D5C59B5AA71",
       "object": ".lake/build/lib/lean/GinibreProducts/Decorations/GraphCoefficientEnvelope.olean",
-      "objectSha256": "FD0A0AA43C06B8F9938BEACA555FC4133F0A4011B8A5F5D26837C45816C8488D"
+      "objectSha256": "8E17340A8E1FDEDB46B8C39560EAAE17CD632F74A5F95B2186A76A2807019394"
     },
     {
       "module": "GinibreProducts.Decorations.GraphFaceCoefficientEnvelope",
       "source": "GinibreProducts/Decorations/GraphFaceCoefficientEnvelope.lean",
       "sourceSha256": "206DC249F303536F009765E55AAAA2C6FBDBC90995F4DF82BB211021E8E432B4",
       "object": ".lake/build/lib/lean/GinibreProducts/Decorations/GraphFaceCoefficientEnvelope.olean",
-      "objectSha256": "ED395E9F18BD113CE98BA112890DCC61A7499BE00B25B400F7A994D324B56A7C"
+      "objectSha256": "4DD01B46D6F19FAB100614E8995ABCA972DAE5901A8AA7A038E217B5970E4460"
     },
     {
       "module": "GinibreProducts.Limits.LiteralFixedGraphBound",
       "source": "GinibreProducts/Limits/LiteralFixedGraphBound.lean",
       "sourceSha256": "3718E4A84AB30D6B09A423BB253BD882D1C2994F30950562A8D06B09B303721A",
       "object": ".lake/build/lib/lean/GinibreProducts/Limits/LiteralFixedGraphBound.olean",
-      "objectSha256": "3A027D32A02A863F27A992EB09B9061351151AD6F3B9F6303DF9D6C134B7C05F"
+      "objectSha256": "E58F1BE82A74E9207C8FC492BDD4AB20ABE4B4DBCEF3D32B5A7087BF6238D33F"
     },
     {
       "module": "GinibreProducts.Limits.ModerateGraphSector",
@@ -1261,9 +1275,9 @@
     {
       "module": "GinibreProducts.Limits.ActualMapSideIncidence",
       "source": "GinibreProducts/Limits/ActualMapSideIncidence.lean",
-      "sourceSha256": "BC5209CE8E81BF46B408994C48FACC96FE2C6E7FD05B863F1383975E5F4A999A",
+      "sourceSha256": "1C222CEBE6B8F323AD89582BDC9B1EBEC10AD0CB73D676CA61B48D5A70AE9A07",
       "object": ".lake/build/lib/lean/GinibreProducts/Limits/ActualMapSideIncidence.olean",
-      "objectSha256": "523E5CCFFFD5F48F968339BA97D9EA63EECE4C4CFB495DAB1E4E52452497C18C"
+      "objectSha256": "26D9C6108A8A37C5B4CE62BC5F491BBA96A7B75D99C1EB6B14D60C9155F74A06"
     },
     {
       "module": "GinibreProducts.Exceptional.TreeAsymptotic",
@@ -1553,27 +1567,6 @@
       "objectSha256": "8A06EAED7B7AB253959B5B483062F76670E373067CE51246E887265E6CB17E16"
     },
     {
-      "module": "GinibreProducts.Model.WindowAsymptotics",
-      "source": "GinibreProducts/Model/WindowAsymptotics.lean",
-      "sourceSha256": "3FC704B5BEB44FC87FC436492D4E7F295B2119E3209D2ADE1FFFDB8A5AD353C6",
-      "object": ".lake/build/lib/lean/GinibreProducts/Model/WindowAsymptotics.olean",
-      "objectSha256": "B4E9956D209E0426287698F4E900FA34937A51338953516230CC81A9937CA574"
-    },
-    {
-      "module": "GinibreProducts.Model.WindowSupremum",
-      "source": "GinibreProducts/Model/WindowSupremum.lean",
-      "sourceSha256": "A1A94D1B78E1B0EE490D9C4433B4E0ABBC0523C6EA62213AED5957382DEC3994",
-      "object": ".lake/build/lib/lean/GinibreProducts/Model/WindowSupremum.olean",
-      "objectSha256": "089BD15F5958D313716BBE9B22A0166F2D71B12697BEC11676DBBFCC8C679833"
-    },
-    {
-      "module": "GinibreProducts.Main.TargetEquivalence",
-      "source": "GinibreProducts/Main/TargetEquivalence.lean",
-      "sourceSha256": "5D39ED34559474171D2E2ECAE0EAC1F62AB3997E0F60D59E08CCE001D4EA227E",
-      "object": ".lake/build/lib/lean/GinibreProducts/Main/TargetEquivalence.olean",
-      "objectSha256": "943B6F1DB0179812BBAB947CAF181F2FE0C88532E2C828F9E3FE86532E358F93"
-    },
-    {
       "module": "GinibreProducts.Model.MatchedWindow",
       "source": "GinibreProducts/Model/MatchedWindow.lean",
       "sourceSha256": "B1D029A5756D7319432A3EC3DB34D2C3B6D3E072ACF32AC261CF9D19BA291481",
@@ -1583,23 +1576,23 @@
     {
       "module": "GinibreProducts.Main.DefectTruncation",
       "source": "GinibreProducts/Main/DefectTruncation.lean",
-      "sourceSha256": "E899F3AC930CDC83CFC42765417B16E1C1203F19914746F7A530A7CA32E4B104",
+      "sourceSha256": "3C20E784A3F50585751A06CF435896E325CED9A5C1FBC452C56C4919FCC4147B",
       "object": ".lake/build/lib/lean/GinibreProducts/Main/DefectTruncation.olean",
-      "objectSha256": "AB3E00D80C79F5F5F1B589A9EE7EEC916D6805DA3B75D7D301ADF995E9E4AA5E"
+      "objectSha256": "25255F53B3202C92FD0408C9D600BADFF29527D2240716DD442A33C52598D329"
     },
     {
       "module": "GinibreProducts.Main.ProfileComparison",
       "source": "GinibreProducts/Main/ProfileComparison.lean",
-      "sourceSha256": "D1D9B7A97D106B0D224FC82BFA02E0E1D2B35498FF76614DEAEA9BAE7943C0AA",
+      "sourceSha256": "A96E3066B6C5F7AC6DD10B35B0188F1189B1A82DB9C507C2EAD947266B4DA870",
       "object": ".lake/build/lib/lean/GinibreProducts/Main/ProfileComparison.olean",
-      "objectSha256": "4FEEEF42C8E604D21D839036AD996859480B19A32FC9399229F2A8E14DA5F79A"
+      "objectSha256": "3F6DAF4FEC03B8DD1E03C23E71CDCE541F8BF11B39A56FBC8C7AFBEF7E7C17E2"
     },
     {
       "module": "GinibreProducts.Main.ActualTreeComparison",
       "source": "GinibreProducts/Main/ActualTreeComparison.lean",
       "sourceSha256": "F33167184B41D75B773D83EC01BDCFAE327E878FC4C59D4ABC0FB89944C0033F",
       "object": ".lake/build/lib/lean/GinibreProducts/Main/ActualTreeComparison.olean",
-      "objectSha256": "BDAC1DB9AF08385077E8380D45B63E3D12C501350F49C5D2AA91C5C90C58CCFF"
+      "objectSha256": "73E1C41FBA0B73EE2D4CB06CAF7ED74A224685ECB8F9B6624119B04C8AAE23AD"
     },
     {
       "module": "GinibreProducts.Series.CycleLog",
@@ -1711,7 +1704,7 @@
       "source": "GinibreProducts/Main/ActualCycleComparison.lean",
       "sourceSha256": "7463CD9585AFBCDBB6E28475FE61313593EA096B865A49F5B77571A9EFCB7EA3",
       "object": ".lake/build/lib/lean/GinibreProducts/Main/ActualCycleComparison.olean",
-      "objectSha256": "2DBFAB9DBCDE6A3F8F0CE551B3DF019C0BF0BC53B2F66713B2E36AE20DAC0B00"
+      "objectSha256": "172DB4F48F3044676783A40C9BE8942D78174CAA1C5D62620CE581233FEAA18E"
     },
     {
       "module": "GinibreProducts.Limits.LiteralFullGraphSector",
@@ -1725,7 +1718,14 @@
       "source": "GinibreProducts/Limits/PsiCoefficient.lean",
       "sourceSha256": "58CC588A5E6A511ABF3C6EB30A357AC41ECF8D8C12983AD2DF2CD4003F4DDBC8",
       "object": ".lake/build/lib/lean/GinibreProducts/Limits/PsiCoefficient.olean",
-      "objectSha256": "B42283C53FF3E6ECDFC94156582537AC41269C814016B540E8CA5B223F5D6C45"
+      "objectSha256": "B21FD15C2812CD1F5B56B2177467E2E104CEE0195833C09520CB792B0296D9F1"
+    },
+    {
+      "module": "GinibreProducts.Limits.WeightedErrors",
+      "source": "GinibreProducts/Limits/WeightedErrors.lean",
+      "sourceSha256": "E1EA742858CC6B44A9B487AE2F7078D1A1E8CDDF1EBAFBF2C399BB6D646AF4EE",
+      "object": ".lake/build/lib/lean/GinibreProducts/Limits/WeightedErrors.olean",
+      "objectSha256": "DD7187F58258F6E8A359EE418B2E9FB823F8AC5D1762B99E2B1980B3CEF20057"
     },
     {
       "module": "GinibreProducts.Limits.PositiveKernelConvolution",
@@ -1746,7 +1746,7 @@
       "source": "GinibreProducts/Estimates/ChainCoefficientBounds.lean",
       "sourceSha256": "A918A8E6C491BBD51952FB3E24705A8C6C1C88E49AAEB5E712B977F4B390301D",
       "object": ".lake/build/lib/lean/GinibreProducts/Estimates/ChainCoefficientBounds.olean",
-      "objectSha256": "C3826A3819B20BC50F83DE558699EEE7CDD80B50059A0D9B5F6B304632F8FB98"
+      "objectSha256": "2D9BB13EEF8D45D73E728A7FA75A081B8FE94FBCAF8F72F72A0FB49DCDFBD809"
     },
     {
       "module": "GinibreProducts.Estimates.BivariateConvolutionTail",
@@ -1767,7 +1767,7 @@
       "source": "GinibreProducts/Limits/LiteralSingularEdge.lean",
       "sourceSha256": "2E82314FAB09778C3395C741BB23BD587CA440A525F0CBE5C2FE84D1A84524BB",
       "object": ".lake/build/lib/lean/GinibreProducts/Limits/LiteralSingularEdge.olean",
-      "objectSha256": "3CA6AD85357B14215F8F1383E9DBB9EE00B18BD717B83C197309BA943961278B"
+      "objectSha256": "1A2D6D55EEAA6DD1AFBAE9AD8A1F3590F6838DC8B56293E8660B5A4937D2760C"
     },
     {
       "module": "GinibreProducts.Limits.RestrictedGraphConvolution",
@@ -1781,7 +1781,7 @@
       "source": "GinibreProducts/Estimates/FixedSingularFace.lean",
       "sourceSha256": "5DE9F632D0E5C4248FAA9200F77338DA6EF8728F65D8D515662E93A1E2774DD8",
       "object": ".lake/build/lib/lean/GinibreProducts/Estimates/FixedSingularFace.olean",
-      "objectSha256": "882B3B35605F5A2211515EDAB95530AA31CB4B1C794BC5ADCC8FBEEBF5DFF09D"
+      "objectSha256": "385ADCFA1ABF640B86471D47A78E918F4CD95152FFA21E79882BE7829B2AD236"
     },
     {
       "module": "GinibreProducts.Estimates.SideSumDefinition",
@@ -1809,7 +1809,7 @@
       "source": "GinibreProducts/Decorations/SignPushforward.lean",
       "sourceSha256": "812A1C90DDE853D852CEAE30A3F2CBB7AC2E2FA973955E41EB49427544CDD6D8",
       "object": ".lake/build/lib/lean/GinibreProducts/Decorations/SignPushforward.olean",
-      "objectSha256": "E08F2D7256624800521646F2FEA04C0C58CD329C79CDC71BE285201180A31567"
+      "objectSha256": "47844E87D0CE55F7CD7BF02F8A7FBB7A994B1932993D00949EF22F415935FF31"
     },
     {
       "module": "GinibreProducts.Decorations.ThreeCycleEquiv",
@@ -1837,7 +1837,7 @@
       "source": "GinibreProducts/Decorations/LeadingGraphMass.lean",
       "sourceSha256": "2CA4910C2AC6B1BE05E35D0A57A113431DDE3A5884748A7959E062FD4BC7DFB2",
       "object": ".lake/build/lib/lean/GinibreProducts/Decorations/LeadingGraphMass.olean",
-      "objectSha256": "F35560F6A99BFF70E2AF2CB5BD9AA4EC761D812D32CDC7363FE4543A4BAF0E90"
+      "objectSha256": "4E96B65F22384B6971ABD4447881B3AC28CCD6A05231F613F13E7E017385F18D"
     },
     {
       "module": "GinibreProducts.Limits.LiteralTrivalentGraph",
@@ -1851,7 +1851,7 @@
       "source": "GinibreProducts/Limits/LiteralErrorModulus.lean",
       "sourceSha256": "5CD1519690DB4414D9EA78E96CBA4481176416221B23CC1A3954A87E582248AD",
       "object": ".lake/build/lib/lean/GinibreProducts/Limits/LiteralErrorModulus.olean",
-      "objectSha256": "C8FBF7154FCEEF40966AD5277F1840E671425119EED7D33602E9F00FF74CD1DC"
+      "objectSha256": "92896441123EB4097795DAB3D2B19465179F6E356F53F6728F8F9187568388BC"
     },
     {
       "module": "GinibreProducts.Estimates.BoundaryRescaling",
@@ -2110,7 +2110,7 @@
       "source": "GinibreProducts/Limits/LiteralFixedGraphComparison.lean",
       "sourceSha256": "2DACF5860D2225BCF954AEB5D655DFA0523F88A85F7549CC9D01BB722F5DC196",
       "object": ".lake/build/lib/lean/GinibreProducts/Limits/LiteralFixedGraphComparison.olean",
-      "objectSha256": "C4DC6425A622BD76FC460C4511403C8B44D89B07A520B4F3D08B3D987D5B8F18"
+      "objectSha256": "99D4F12FDCEA838CD4B92844669E4B4368410F2EBCC97C0597BAF96D7F4F55C6"
     },
     {
       "module": "GinibreProducts.Limits.FiniteModeExpansion",
@@ -2124,7 +2124,7 @@
       "source": "GinibreProducts/Limits/GraphCriticalReweighting.lean",
       "sourceSha256": "16CB3AE7B6C55CFEF27B4C891C52868E00A2561065B2969666FD44463BF9C8A3",
       "object": ".lake/build/lib/lean/GinibreProducts/Limits/GraphCriticalReweighting.olean",
-      "objectSha256": "0E46D1823B562083098BAAC5A0CD12057F7773E550E9ED3E5284F79B98616D89"
+      "objectSha256": "AB86FC1CC87CBE14A884422CBB638960A55FFDDB2D7610EEFFBDE3EDB3A6A3D6"
     },
     {
       "module": "GinibreProducts.Limits.LiteralFullSeries",
@@ -2152,7 +2152,7 @@
       "source": "GinibreProducts/Limits/ActualFixedGraphComparison.lean",
       "sourceSha256": "07E1B70EA9660249D97511CDB158A3AB6C53646F8D9C4700D54BA273D76FA6EC",
       "object": ".lake/build/lib/lean/GinibreProducts/Limits/ActualFixedGraphComparison.olean",
-      "objectSha256": "BCB5FA6240DD84E62B8AE9C3866510130073B94F31C8BEF7859E0ADBD51F272B"
+      "objectSha256": "881250DD83B7BFFAB3C9A5C4D45B669E39A4BEC2F4EC85747F16AB6CB62045E2"
     },
     {
       "module": "GinibreProducts.Probability.LayerCornerKernel",
@@ -2257,21 +2257,21 @@
       "source": "GinibreProducts/Main/DefectTails.lean",
       "sourceSha256": "9C8B8993B12F8D8F01C1089EFB335AEC79960FED9F038739E6BB073EA990256A",
       "object": ".lake/build/lib/lean/GinibreProducts/Main/DefectTails.olean",
-      "objectSha256": "B95706AE4AC80ED4A845DC3EEE92469883F3501E9620C6E32E3B959B6F74F691"
+      "objectSha256": "18EB7AE35068E91E2706D544A7FC15A35241D7073B62F22710F26060453233F8"
     },
     {
       "module": "GinibreProducts.Limits.ActualFixedDefect",
       "source": "GinibreProducts/Limits/ActualFixedDefect.lean",
       "sourceSha256": "B5C41B9A159D50CD9CB6D9430A160290761557B1D146CCE90EB769E43EF590CC",
       "object": ".lake/build/lib/lean/GinibreProducts/Limits/ActualFixedDefect.olean",
-      "objectSha256": "B49A234A2CB36B14839131CB4E76A81DE4A51B07FDCCE2D32EE8350E5BA1C917"
+      "objectSha256": "8EBF1E7C948669B4D6FE01C58B7AED324284F4107041FAA6BBCEAD8855E8AA19"
     },
     {
       "module": "GinibreProducts.Main.ExactCountReduction",
       "source": "GinibreProducts/Main/ExactCountReduction.lean",
-      "sourceSha256": "AE054C502AD1A7607B5CD2402E0BC5D06FC711BD16AB310020A61E29D85F5DA5",
+      "sourceSha256": "DF1B1018A93082FBA40F45132FE423534377157980B8BFBC21D534D7A4E00727",
       "object": ".lake/build/lib/lean/GinibreProducts/Main/ExactCountReduction.olean",
-      "objectSha256": "55B8228404C73AF4A5D731225662EF2DB73467ADCE9E790CFC4D8B77A636778F"
+      "objectSha256": "F23D25DF1F3BC6A0176CDD904978A0185CDDFA57798905BD66BBA407945C1BD1"
     },
     {
       "module": "GinibreProducts.Limits.ActualClassCountSum",
@@ -3202,14 +3202,14 @@
       "source": "GinibreProducts/Decorations/LiteralMiddleChainSeries.lean",
       "sourceSha256": "5C157CF7B41E8DB61C0E36F80AFC80822DFCEB5F6B89255BC51AFA750222D7B5",
       "object": ".lake/build/lib/lean/GinibreProducts/Decorations/LiteralMiddleChainSeries.olean",
-      "objectSha256": "AF773432427EBD69C5FEADEADAE6CBBF170D16460C1E01708AF29E66468BED6E"
+      "objectSha256": "14CB76280BD205E59A995679BE2BA1ECD27C743E0AECDA795DE6D97A38C4DC12"
     },
     {
       "module": "GinibreProducts.Decorations.LiteralOpenChainCounting",
       "source": "GinibreProducts/Decorations/LiteralOpenChainCounting.lean",
       "sourceSha256": "FCB3E208EC8EA9AD5BDC611C6B0B3970D658E96A60AA2CE9DF6BBFC88EE46162",
       "object": ".lake/build/lib/lean/GinibreProducts/Decorations/LiteralOpenChainCounting.olean",
-      "objectSha256": "8AACB7752CF554305C6756D07F1EBB30C7C785EE971D1F9478A24066AB7FC60E"
+      "objectSha256": "3F0A0723196797BE4CB77D4B5E253C9C1594717A760FE1B5C63F24415AFEE1D6"
     },
     {
       "module": "GinibreProducts.Ribbon.PositiveTracePlanRows",
@@ -3678,7 +3678,7 @@
       "source": "GinibreProducts/Ribbon/CycleBlockContourCounting.lean",
       "sourceSha256": "79941960DF852FDE704612CC693AC18DCA7D97B0ECF723AEE7B0702A9E2FA2ED",
       "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/CycleBlockContourCounting.olean",
-      "objectSha256": "FE14A03F66521C75881B706EC92686BCE7B5DCB8D692ED5EED944B0E4D6D6372"
+      "objectSha256": "DAAC4E626FA7E4CE55F18FA3B346F065C5D5C59F3F2A79510606FD3D4E9506E1"
     },
     {
       "module": "GinibreProducts.Ribbon.CycleRootedBlockMarks",
@@ -3699,7 +3699,7 @@
       "source": "GinibreProducts/Ribbon/CycleRootedPacketCounting.lean",
       "sourceSha256": "939EBAEA4D4EC0906607AEC1BA062263AD3242FD24D2217880AB556964488BDD",
       "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/CycleRootedPacketCounting.olean",
-      "objectSha256": "056C9DFD1D74BC1CC10AE5976438FDDF97BAD2B6F0EFC2CAE978B4897F32CE00"
+      "objectSha256": "35937CA6BD6CF02007DDBCBF1801EC4FCAD033E981EBFE21D85D452DCB88419D"
     },
     {
       "module": "GinibreProducts.Exceptional.ActualCycleCounts",
@@ -3711,9 +3711,9 @@
     {
       "module": "GinibreProducts.Main.Theorem",
       "source": "GinibreProducts/Main/Theorem.lean",
-      "sourceSha256": "710433484D6C9C2F5F453133F8FA735497DFD0DE343A139DB92AE6B88B405D77",
+      "sourceSha256": "50EDB83DA2B30C0239B6CB4BB374A21074CDEE93BFFCC661D9909D913B8EC6AB",
       "object": ".lake/build/lib/lean/GinibreProducts/Main/Theorem.olean",
-      "objectSha256": "CA599E3029D52E1997D53995FCF41D78EB9BC72537E28013FE08548FC18A24A5"
+      "objectSha256": "4D5230E7E61018C7D3C96009F3D1D9AAAF667765F5D3B8FBA47D91C07023B68F"
     },
     {
       "module": "GinibreProducts",

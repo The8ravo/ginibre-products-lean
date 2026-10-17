@@ -92,46 +92,5 @@ theorem markedSideData_faceLabels {E s V : ℕ} (q : Classes E s V) :
   exact (presentation q).flagMap.markedFaceEquiv_mk_mark (markedPresentationMarks q)
     (markedPresentationMarks_distinct q) (markedPresentationMarks_exhaustive q) j
 
-/-- The actual finite class and regular-mode sum, now with every face,
-side, and retained-corner chart constructed from its raw marked class. -/
-def canonicalLiteralActualMapDefectSum (N K s h : ℕ) (n : Fin s → ℕ) : ℝ :=
-  literalActualMapDefectSum (N := N) (K := K) (s := s) (h := h)
-    (fun _ q => (markedSideData q).cornerOwner)
-    (fun _ q => (markedSideData q).d) n
-    (fun _ q => (markedSideData q).incidence)
-
-theorem canonicalLiteralActualMap_moderate_le {N K s h : ℕ}
-    (hN : 0 < N) (hK : 0 < K) (hs : 0 < s) (hh : 0 < h)
-    {M : ℝ} (hM : 0 < M) (n : Fin s → ℕ)
-    (hModerate : h ≤ 6 * ∑ f, n f)
-    (hn : ∀ f, (n f : ℝ) ≤ M * edgeScale N K) :
-    canonicalLiteralActualMapDefectSum N K s h n ≤
-      moderateMajorant
-        (actualModerateSectorConstant (1 / (6 * (s : ℝ) * M))
-          (literalSectorConstant s M) s) s h := by
-  have hc : 0 < 1 / (6 * (s : ℝ) * M) := by positivity
-  exact sum_literalActualMap_sectors_le hN hK s h hs hh _ M hc hM.le
-    (moderate_scale_comparison hs hM n hModerate hn) n hModerate hn
-    (fun _ q => (markedSideData q).cornerOwner)
-    (fun _ q => (markedSideData q).d)
-    (fun _ q => (markedSideData q).incidence)
-
-/-- One cutoff controls all the constructed actual-class arrays throughout
-the fixed upper perimeter window, before the matrix parameters and support. -/
-theorem canonicalLiteralActualMap_moderate_tail (s : ℕ) (hs : 0 < s)
-    {M : ℝ} (hM : 0 < M) {η : ℝ} (hη : 0 < η) :
-    ∃ H : ℕ, 1 ≤ H ∧ ∀ (N K : ℕ), 0 < N → 0 < K →
-      ∀ (n : Fin s → ℕ),
-      (∀ f, (n f : ℝ) ≤ M * edgeScale N K) → ∀ t : Finset ℕ,
-      (∑ h ∈ t.filter (fun h => H ≤ h ∧ h ≤ 6 * ∑ f, n f),
-        canonicalLiteralActualMapDefectSum N K s h n) < η := by
-  obtain ⟨H, hH, htail⟩ := literalActualMap_moderate_tail s hs hM hη
-  refine ⟨H, hH, ?_⟩
-  intro N K hN hK n hn t
-  exact htail N K hN hK n hn
-    (fun _ _ q => (markedSideData q).cornerOwner)
-    (fun _ _ q => (markedSideData q).d)
-    (fun _ _ q => (markedSideData q).incidence) t
-
 end
 end GinibreProducts.Limits.ActualModerateGraphSum

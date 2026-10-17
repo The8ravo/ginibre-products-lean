@@ -329,7 +329,7 @@
     },
     {
       "id": "ribbon-reduced-graph",
-      "tex": "S",
+      "tex": "\\Gamma",
       "title": "Reduced ribbon graph",
       "qualifiedNames": [
         "GinibreProducts.Ribbon.TraceReducedCore",
@@ -338,7 +338,7 @@
       "scopeLabels": [
         "reduced-diagram-definition"
       ],
-      "note": "Ribbon/TraceReducedCore.lean:22–34 records tree removal, degree-two contraction, connectivity, minimum degree and preservation of the defect. MarkedMap is the finite carrier for a marked representative. This is the reduced graph S in this construction, not the unrelated SideIncidence parameter also named S.",
+      "note": "Ribbon/TraceReducedCore.lean:22–34 records tree removal, degree-two contraction, connectivity, minimum degree and preservation of the defect. MarkedMap is the finite carrier for a marked representative. This is the reduced graph Gamma in this construction, not the unrelated SideIncidence parameter also named S.",
       "role": "definition",
       "match": []
     },
@@ -361,7 +361,7 @@
     },
     {
       "id": "ribbon-marked-reduced-class",
-      "tex": "[(S,\\zeta)]",
+      "tex": "[(\\Gamma,\\zeta)]",
       "title": "Marked reduced ribbon-map isomorphism class",
       "qualifiedNames": [
         "GinibreProducts.Ribbon.ActualMapClass.MarkedMap",
@@ -375,12 +375,12 @@
       "note": "Ribbon/ActualMapClass.lean:28–38,86–88,115–122. The quotient preserves indexed marked flags; those flags also encode side orientation.",
       "role": "definition",
       "match": [
-        "[(S,\\zeta)]"
+        "[(\\Gamma,\\zeta)]"
       ]
     },
     {
       "id": "ribbon-reconstruction-fibre",
-      "tex": "\\mathfrak F_{K,S,\\zeta}(n)",
+      "tex": "\\mathfrak F_{K,\\Gamma,\\zeta}(n)",
       "title": "Count for a marked reduced ribbon graph",
       "qualifiedNames": [
         "GinibreProducts.Ribbon.TracePositiveClassFibre.Fibre",
@@ -392,11 +392,11 @@
         "marked-reduction-fibre-definition",
         "exact-marked-coefficients"
       ],
-      "note": "The paper writes this marked reduced ribbon graph count as mathfrak F_{K,S,zeta}(n). The literal original carrier is Fibre, whose Nat.card is the count; literalUnsplitGraphCount is the equivalent unweighted coefficient sum. Fibre is indexed by a positive-defect class and carries positivity hypotheses. The raw analytic representative is literalUnsplitGraphCount (LiteralFullSeries.lean:216–221), with actual P, cornerOwner, face sizes d and side incidence. Its identification with the original matching fiber uses the packet cardinality and class-fiber equivalence, rather than definitional equality. literalFullGraphSector is λ_K^(−p) times this count, not the raw count itself.",
+      "note": "The paper writes this marked reduced ribbon graph count as mathfrak F_{K,Gamma,zeta}(n). The literal original carrier is Fibre, whose Nat.card is the count; literalUnsplitGraphCount is the equivalent unweighted coefficient sum. Fibre is indexed by a positive-defect class and carries positivity hypotheses. The raw analytic representative is literalUnsplitGraphCount (LiteralFullSeries.lean:216–221), with actual P, cornerOwner, face sizes d and side incidence. Its identification with the original matching fiber uses the packet cardinality and class-fiber equivalence, rather than definitional equality. literalFullGraphSector is λ_K^(−p) times this count, not the raw count itself.",
       "role": "definition",
       "match": [
-        "\\mathfrak F_{K,S,\\zeta}(n)",
-        "\\mathfrak F_{K,S,\\zeta}"
+        "\\mathfrak F_{K,\\Gamma,\\zeta}(n)",
+        "\\mathfrak F_{K,\\Gamma,\\zeta}"
       ]
     },
     {
@@ -416,7 +416,7 @@
     },
     {
       "id": "ribbon-degree",
-      "tex": "\\deg_S(v)",
+      "tex": "\\deg_\\Gamma(v)",
       "title": "Incidence degree in the reduced graph",
       "qualifiedNames": [
         "GinibreProducts.Ribbon.FiniteMultigraph.degree"
@@ -427,7 +427,7 @@
       "note": "Ribbon/Multigraph.lean:80–81. Counts darts at v; loops have two incidences.",
       "role": "definition",
       "match": [
-        "\\deg_S(v)"
+        "\\deg_\\Gamma(v)"
       ]
     },
     {
@@ -666,7 +666,7 @@
     },
     {
       "id": "local-decorations",
-      "tex": "\\operatorname{Dec}_K(S)",
+      "tex": "\\operatorname{Dec}_K(\\Gamma)",
       "title": "Compatible finite graph decorations",
       "qualifiedNames": [
         "GinibreProducts.Decorations.MixedGraphDecoration",
@@ -678,7 +678,7 @@
       "note": "MixedGraphDecoration is relative to a fixed per-edge direct/block mode, and literalUnsplitGraphCount additionally sums all modes. It shares one color per vertex, outward signs per dart, and compatible edge records; face-compatible corner ownership is separate host data.",
       "role": "definition",
       "match": [
-        "\\operatorname{Dec}_K(S)"
+        "\\operatorname{Dec}_K(\\Gamma)"
       ]
     },
     {
@@ -736,7 +736,7 @@
     },
     {
       "id": "local-side-count-lattice",
-      "tex": "\\Lambda_S(n)",
+      "tex": "\\Lambda_\\Gamma(n)",
       "title": "Literal nonnegative side-count fiber",
       "qualifiedNames": [
         "GinibreProducts.Estimates.LiteralSideCounts",
@@ -750,7 +750,7 @@
       "note": "Estimates/FaceLattice.lean:71–77. A face has one marked side none and d_f other sides some i; d_f is the number of free sides, so total face sides are d_f+1. SideIncidence identifies these with Edge×Bool. Definition in Estimates/FaceLattice.lean:73–77. Lean indexes sides by Σ f, Option (Fin (d f)); d f is the number of sides on face f minus one, not the paper's full side count. none is the marked omitted side. LiteralSideCounts imposes the exact natural face totals; sideCountFiberEquiv converts to the finite independent-coordinate carrier.",
       "role": "definition",
       "match": [
-        "\\Lambda_S(n)"
+        "\\Lambda_\\Gamma(n)"
       ]
     },
     {
@@ -1127,7 +1127,7 @@
     },
     {
       "id": "series-fixed-regular-series",
-      "tex": "H_{K,S}^J",
+      "tex": "H_{K,\\Gamma}^J",
       "title": "Fixed regular-edge coefficient array",
       "qualifiedNames": [
         "GinibreProducts.Decorations.literalFixedRegularCoefficient",
@@ -1143,7 +1143,7 @@
       "note": "The original Lean implementation represents rho-normalized coefficients for the fixed set J through finite mode/decoration sums, not a standalone multivariate generating-series definition named H. true regular mode means membership in J; direct chains are permitted only there. Treat these as the typed coefficient counterpart of the paper notation.",
       "role": "component",
       "match": [
-        "H_{K,S}^J"
+        "H_{K,\\Gamma}^J"
       ]
     },
     {
@@ -1239,7 +1239,7 @@
     },
     {
       "id": "limits-graph-integral",
-      "tex": "I_{S,\\zeta}(x)",
+      "tex": "I_{\\Gamma,\\zeta}(x)",
       "title": "Marked graph integral",
       "qualifiedNames": [
         "GinibreProducts.Estimates.graphIntegral",
@@ -1255,13 +1255,13 @@
       "note": "Exact definition at Estimates/GraphIntegral.lean:191–207: product of marked omitted side lengths times the product of edge-sum powers −3/2, integrated on faceSimplex. The graph is represented by SideIncidence d, and ζ is encoded by none on each face. graphIntegrand is explicitly zero on nonpositive side fibers; integrability for positive x is a separate theorem, not a consequence of totalized integration.",
       "role": "definition",
       "match": [
-        "I_{S,\\zeta}(x)",
-        "I_{S,\\zeta}"
+        "I_{\\Gamma,\\zeta}(x)",
+        "I_{\\Gamma,\\zeta}"
       ]
     },
     {
       "id": "limits-graph-side-sum",
-      "tex": "\\sum_{m\\in\\Lambda_S(n)}\\left(\\prod_r m_{\\zeta_r}\\right)\\prod_e(m_e^u+m_e^v+1)^{-3/2}",
+      "tex": "\\sum_{m\\in\\Lambda_\\Gamma(n)}\\left(\\prod_r m_{\\zeta_r}\\right)\\prod_e(m_e^u+m_e^v+1)^{-3/2}",
       "title": "Marked graph side-length sum",
       "qualifiedNames": [
         "GinibreProducts.Estimates.graphSideSum"
@@ -1275,7 +1275,7 @@
     },
     {
       "id": "limits-normalized-graph-side-sum",
-      "tex": "a_N^{-|E|/2}\\sum_{m\\in\\Lambda_S(n)}\\left(\\prod_r m_{\\zeta_r}\\right)\\prod_e(m_e^u+m_e^v+1)^{-3/2}",
+      "tex": "a_N^{-|E|/2}\\sum_{m\\in\\Lambda_\\Gamma(n)}\\left(\\prod_r m_{\\zeta_r}\\right)\\prod_e(m_e^u+m_e^v+1)^{-3/2}",
       "title": "Normalized side-length sum",
       "qualifiedNames": [
         "GinibreProducts.Estimates.normalizedGraphSideSum",
@@ -1326,7 +1326,7 @@
     },
     {
       "id": "limits-fixed-regular-coefficient",
-      "tex": "\\rho_K^p[\\mathbf z^m]H_{K,S}^J(\\mathbf z)",
+      "tex": "\\rho_K^p[\\mathbf z^m]H_{K,\\Gamma}^J(\\mathbf z)",
       "title": "Normalized coefficient with fixed regular-edge set",
       "qualifiedNames": [
         "GinibreProducts.Decorations.literalFaceCoefficient",
@@ -1344,7 +1344,7 @@
     },
     {
       "id": "limits-marked-regular-sector",
-      "tex": "\\rho_K^p\\sum_{m\\in\\Lambda_S(n)}\\left(\\prod_r m_{\\zeta_r}\\right)[\\mathbf z^m]H_{K,S}^J(\\mathbf z)",
+      "tex": "\\rho_K^p\\sum_{m\\in\\Lambda_\\Gamma(n)}\\left(\\prod_r m_{\\zeta_r}\\right)[\\mathbf z^m]H_{K,\\Gamma}^J(\\mathbf z)",
       "title": "Marked coefficient sector for J",
       "qualifiedNames": [
         "GinibreProducts.Limits.literalMarkedGraphSector",
@@ -1361,7 +1361,7 @@
     },
     {
       "id": "limits-full-normalized-graph-sector",
-      "tex": "\\lambda_K^{-p}\\mathfrak F_{K,S,\\zeta}(n)",
+      "tex": "\\lambda_K^{-p}\\mathfrak F_{K,\\Gamma,\\zeta}(n)",
       "title": "Complete normalized graph sector",
       "qualifiedNames": [
         "GinibreProducts.Limits.literalFullGraphSector",
@@ -1378,7 +1378,7 @@
     },
     {
       "id": "limits-trivalent-profile",
-      "tex": "\\frac{I_{S,\\zeta}(x)}{(8\\pi^{3/2})^h}",
+      "tex": "\\frac{I_{\\Gamma,\\zeta}(x)}{(8\\pi^{3/2})^h}",
       "title": "Profile of one trivalent graph",
       "qualifiedNames": [
         "GinibreProducts.Limits.literalTrivalentGraphProfile"
@@ -2212,9 +2212,9 @@
         "GinibreProducts.Ribbon.ReducedDegreeData.edge_eq_three_defect_iff"
       ],
       "role": "component",
-      "note": "Minimum degree three and handshaking give the size bounds and degree-excess identity. The lower edge bound uses nonempty vertices. The trivalence criterion is a separate linked theorem. In the revised display, |E| and |V| are cardinalities. Only the three former scalar count occurrences were converted; the index set V(S) and degree deg_S(v) are unchanged. The source edgeCount and Fintype.card Vertex are precisely those two cardinalities.",
+      "note": "Minimum degree three and handshaking give the size bounds and degree-excess identity. The lower edge bound uses nonempty vertices. The trivalence criterion is a separate linked theorem. The manuscript uses Gamma for the reduced graph and |E|, |V| for cardinalities. The source edgeCount and Fintype.card Vertex are precisely those two cardinalities.",
       "targetId": "paper-display-095",
-      "targetTexSha256": "c9549a10a2e81116bf15366d684d213bd1b97219ec01c1dade615f86fae94a2a"
+      "targetTexSha256": "5428c63ffcfedb6b484bd485e603a437ec3299ba90cfabc7d2e4cd5f9ee8234d"
     },
     {
       "label": "normalized-surface-cumulant-expansion",
@@ -2585,7 +2585,7 @@
         "GinibreProducts.Limits.exists_uniform_literal_regular_sector_bound"
       ],
       "role": "component",
-      "note": "These inequalities give the stated fixed-graph estimate and the scaling conversion a=edgeScale N K. The factor 4^h and all fixed-graph/J constants are absorbed into C_{S,U}. The common-J theorem chooses one constant before N,K,n,J. This is not an exact scaling identity."
+      "note": "These inequalities give the stated fixed-graph estimate and the scaling conversion a=edgeScale N K. The factor 4^h and all fixed-graph/J constants are absorbed into C_{Gamma,U}. The common-J theorem chooses one constant before N,K,n,J. This is not an exact scaling identity."
     },
     {
       "label": "trivalent-cancellation",
