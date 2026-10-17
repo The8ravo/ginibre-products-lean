@@ -299,17 +299,6 @@ theorem leadingGraphMass_eq_retainedGraphMass (K : ℕ) :
     leadingGraphMass P cornerOwner K = retainedGraphMass P K := by
   rw [leadingGraphMass_eq_color_sign_sum, retainedGraphMass_eq_leadingColorSign_sum]
 
-theorem leadingGraphMass_cornerOwner_independent
-    (otherOwner : P.Pair × Bool ≃ Dart) (K : ℕ) :
-    leadingGraphMass P cornerOwner K = leadingGraphMass P otherOwner K := by
-  rw [leadingGraphMass_eq_retainedGraphMass, leadingGraphMass_eq_retainedGraphMass]
-omit [Fintype P.flagMap.Corner] in
-
-theorem leadingGraphMass_nonneg {K : ℕ} (hK : 0 < K) :
-    0 ≤ leadingGraphMass P cornerOwner K := by
-  exact Finset.sum_nonneg fun δ _ => Finset.prod_nonneg fun e _ =>
-    (graphLiteralBlock P cornerOwner δ.1 δ.2.1 e (δ.2.2 e)).multiplierAmplitude_nonneg hK
-
 /-- The exact trivalent leading constant follows from the proved literal
 retained-vertex masses, rather than from a supplied vertex mass. -/
 theorem leadingGraphMass_trivalent {K : ℕ} (hK : 0 < K)

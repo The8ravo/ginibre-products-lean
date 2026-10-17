@@ -5,7 +5,43 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from build_proof_data import certificate_matches, publish_verification_downloads
+from build_proof_data import build, certificate_matches, publish_verification_downloads
+from generate_paper import lean_declarations
+import json
+
+
+class SourceIndexTests(unittest.TestCase):
+    def test_comments_and_punctuated_names_keep_exact_declarations(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "GinibreProducts").mkdir()
+            (root / "Audit.lean").write_text("import GinibreProducts\n", encoding="utf-8")
+            (root / "GinibreProducts.lean").write_text("import GinibreProducts.Main\n", encoding="utf-8")
+            text = """namespace GinibreProducts
+/- A source-index trap, with a nested comment /- nested -/.
+class marks. This is prose, not a declaration.
+namespace Incorrect
+-/
+theorem mainTheorem : True := True.intro
+theorem mainSupremum : True := True.intro
+theorem traceLetters_getElem?_block : True := True.intro
+def value! : Nat := 1
+end GinibreProducts
+"""
+            source = root / "GinibreProducts/Main.lean"
+            source.write_text(text, encoding="utf-8")
+            output = root / "generated"
+            build(root, output)
+            data = json.loads((output / "proof-data.json").read_text(encoding="utf-8"))
+            declarations = next(m for m in data["modules"] if m["name"] == "GinibreProducts.Main")["declarations"]
+            self.assertEqual([d["name"] for d in declarations], [
+                "GinibreProducts.mainTheorem", "GinibreProducts.mainSupremum",
+                "GinibreProducts.traceLetters_getElem?_block", "GinibreProducts.value!"])
+            self.assertEqual([d["line"] for d in declarations], [6, 7, 8, 9])
+            self.assertEqual(data["stats"]["declarations"], 4)
+            selected = lean_declarations(source)
+            self.assertEqual(selected["traceLetters_getElem?_block"]["qualifiedName"], "GinibreProducts.traceLetters_getElem?_block")
+            self.assertEqual(selected["value!"]["qualifiedName"], "GinibreProducts.value!")
 
 
 class CertificateTests(unittest.TestCase):

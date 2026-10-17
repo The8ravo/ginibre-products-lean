@@ -1,0 +1,246 @@
+{
+  "status": "verified",
+  "previousCommit": "ee937ec187a9c8f5fb967ad5d07d11c5290fb714",
+  "removedDeclarations": 26,
+  "removedTheorems": 25,
+  "removedDefinitions": 1,
+  "removedLines": 216,
+  "retainedPaperSignatures": 446,
+  "retiredRedundantAnchor": "GinibreProducts.Ribbon.TracePositiveClassFibre.natCard_presentedMatching_eq_packetAt",
+  "mainProofSourceUnchanged": true,
+  "kernelDeletionSetClosed": true,
+  "changes": [
+    {
+      "file": "GinibreProducts\\Series\\ChainCriticalMass.lean",
+      "removed": [
+        "regularMassMatrix_total_le_succ",
+        "summable_bivariateWeightedTail",
+        "bivariateWeightedTail_nonneg",
+        "bivariateWeightedTail_le_mass",
+        "bivariateWeightedSquareSum_tendsto",
+        "bivariateFussRegular_critical_mass_bounds",
+        "bivariateFussMultiplier_critical_mass_bounds",
+        "bivariateFussRegular_critical_row_bound",
+        "bivariateFussRegular_critical_column_bound",
+        "bivariateFussRegular_critical_total_bound",
+        "bivariateFussRegular_squareTail_tendsto",
+        "bivariateFussMultiplier_squareTail_tendsto",
+        "bivariateWeightedMass_eq_sum_add_tail",
+        "bivariateWeightedSquareTail_tendsto",
+        "bivariateWeightedTail_tendsto",
+        "chainSquareTruncation_tendsto",
+        "bivariateWeightedTail"
+      ],
+      "beforeLines": 528,
+      "afterLines": 405,
+      "beforeSha256": "c03555fdedc93dce2e49fc8f6a4e090b7e7aac0d3adeea213b6f76e61afc0af7",
+      "afterSha256": "51c0149236a0405caa63053ea9c17661f90e3d5cb5228375c30d1a4d5d4fb1a7"
+    },
+    {
+      "file": "GinibreProducts\\Estimates\\ChainCoefficientBounds.lean",
+      "removed": [
+        "separatedFussSummand_weighted_coefficient_nonneg",
+        "bivariateFussRegular_uniform_tail_bound",
+        "bivariateFussMultiplier_uniform_tail_bound"
+      ],
+      "beforeLines": 380,
+      "afterLines": 340,
+      "beforeSha256": "a918a8e6c491bbd51952fb3e24705a8c6c1c88e49aaeb5e712b977f4b390301d",
+      "afterSha256": "9fcf02cd3dc0a25eedf859e9aecdc3ad3183855f24dd70d7288d8ab98312b2dc"
+    },
+    {
+      "file": "GinibreProducts\\Decorations\\LeadingGraphMass.lean",
+      "removed": [
+        "leadingGraphMass_cornerOwner_independent",
+        "leadingGraphMass_nonneg"
+      ],
+      "beforeLines": 325,
+      "afterLines": 314,
+      "beforeSha256": "2ca4910c2ac6b1be05e35d0a57a113431dde3a5884748a7959e062fd4bc7dfb2",
+      "afterSha256": "9616abe45ea0aef3ab9378f229444bc96e4581b7cc53f4f59327a144522c9526"
+    },
+    {
+      "file": "GinibreProducts\\Exceptional\\CycleUniform.lean",
+      "removed": [
+        "twoFaceCycleTerm_window_error"
+      ],
+      "beforeLines": 132,
+      "afterLines": 118,
+      "beforeSha256": "340996ce2cc64fd347f6479461acc98aded897bb5e711a6dbf339ec9d3a3aff9",
+      "afterSha256": "cbda23c516d873badc6e661e474b4313efb2d37d029dcaec4d606844a038d639"
+    },
+    {
+      "file": "GinibreProducts\\Main\\TrivalentScaling.lean",
+      "removed": [
+        "bCoefficientPrefactor_eq_leading_one"
+      ],
+      "beforeLines": 166,
+      "afterLines": 161,
+      "beforeSha256": "07d9d58289b211f8d43f8f9f48acf4996cde0251d84894b3f862a391e89b673a",
+      "afterSha256": "6a5cb5e1cb54e878d982d630987e5a6e7193c17ae25800711bb9005f91e32750"
+    },
+    {
+      "file": "GinibreProducts\\Limits\\GraphCriticalReweighting.lean",
+      "removed": [
+        "marked_bivariateWeightedTerm_sum_eq_lambda_normalized"
+      ],
+      "beforeLines": 97,
+      "afterLines": 79,
+      "beforeSha256": "16cb3ae7b6c55cfef27b4c891c52868e00a2561065b2969666fd44463bf9c8a3",
+      "afterSha256": "8df335b5ce39c695c804ae9fea248e669528b152f9b5b2b5322bef6b0079e0bc"
+    },
+    {
+      "file": "GinibreProducts\\Ribbon\\TracePositivePacketEquiv.lean",
+      "removed": [
+        "natCard_presentedMatching_eq_packetAt"
+      ],
+      "beforeLines": 173,
+      "afterLines": 168,
+      "beforeSha256": "864bec609ea2404c9bc8cdb80410312d379b2bab456e85db3cf1ffbd32e01fee",
+      "afterSha256": "cec2e72486bd77574d2b25e3997bab8f45ca69b3b62455d92d7c718198e394b9"
+    },
+    {
+      "file": "GinibreProducts\\Series\\ChainMatrix.lean",
+      "removed": [],
+      "beforeLines": 803,
+      "afterLines": 803,
+      "beforeSha256": "9fb1113a8ed9e5fb7bb13e4a1f13a711845b3151770ae1d374edcf5d3c4e2b58",
+      "afterSha256": "830475c3f85d2a2dd7dca413f67884edb3b13fe98d6696bde91305c751640514",
+      "commentCorrectionOnly": true
+    }
+  ],
+  "verificationTools": [
+    {
+      "path": "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\verification\\VerifyAxiomAudit.ps1",
+      "beforeSha256": "ed223e6346b6de6c40b208c40351e65697ebd0afe82d8383818d6a5823690ade",
+      "afterSha256": "9895d0c91cc8bc30f6e7e2aefd301c968b1ce8a82ff3587e8da842a5469b276d"
+    },
+    {
+      "path": "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\verification\\BuildLean.py",
+      "beforeSha256": "f2d0bc180c87862468c57685a78527248fe594d4deca2c4a7bd96fed789fa977",
+      "afterSha256": "515aceed061e799c857e23e1aeaf909efb5fbf1f60468c3862a8928d04736471"
+    },
+    {
+      "path": "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\CheckProject.ps1",
+      "beforeSha256": "6e4398c97e12ceab4ea7c0f40b2bf5b525f3520c4d71b631cc07685af16a0a90",
+      "afterSha256": "28bad7f4e07af1eefa0c07157190960d158e6b00925ef89b5ff0c5528a0a6cb5"
+    },
+    {
+      "path": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\sites\\ginibre-products\\scripts\\build_proof_data.py",
+      "beforeSha256": "eb8e24df305f82f4efb8b9bbe049591d7c17e9404231f5b407f4777bf80433cd",
+      "afterSha256": "050a52c7d7e0aaa45e27aa9cde5face2594279d33c9462d96e4a7ede4da10400"
+    }
+  ],
+  "freshModules": 531,
+  "reusedModules": 0,
+  "warnings": 0,
+  "auditedClosedTargets": 2,
+  "checkedUtc": "2026-10-17T11:18:34.5256480Z",
+  "permittedAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "retainedPaperKernelTypesVerified": 446,
+  "allSurvivingKernelTypesUnchanged": 15949,
+  "kernelTypeChanges": [],
+  "certificateSha256": "3c5dcaa2fc6c574c66d081dc9cfe0535a9b6791e10824aa63fdc2e3cca252de5",
+  "verificationRegressionChecks": 120,
+  "verificationRegressionsPassed": 120,
+  "auditDate": "2026-10-17",
+  "conclusion": "No confirmed mathematical statement mismatch in the main theorem or key lemmas within the recorded source audit.",
+  "numberedStatementsReviewed": 36,
+  "independentReviewRoles": 5,
+  "currentAuthorSourceSha256": "9416aa6f9bb41779995387cbb509af28d0de6a834f3500054714bb2bb86828e9",
+  "currentAnnotatedSourceSha256": "3ea466581d4d8314c22a822463e434f96c443302ef8fab4363b05ef1d4c44523",
+  "currentStandaloneSourceSha256": "64af0bd4a511b985b77128f875afba1dd2ba04c80bda13191cf9fc99a0d3dac6",
+  "currentPdfSha256": "c9812c962508cb572fc1c351492a66c7848a7cd95d8270a5375dbb93f2c96748",
+  "currentPdfPages": 33,
+  "cumulativeRemovedTheorems": 45,
+  "cumulativeRemovedDefinitions": 2,
+  "cumulativeRemovedLeanLines": 600,
+  "paperStatementChanges": 0,
+  "scopeLimitations": [
+    "The stronger Berry--Esseen O(n^(-1/2)) rate inside the one-face-cycle paper proof is not a literal formal theorem; the uniform o(1) required by its proposition is proved.",
+    "Finite flags represent cellular ribbon incidence and twists; arbitrary topological realization/classification is not certified by this audit.",
+    "Several paper identities are supplied by explicitly documented composed bridges and finite-product regrouping, rather than a single identical signature."
+  ],
+  "repairs": [
+    "Reversed-index explanatory comment corrected without changing a formula.",
+    "Residual C_S in TeX changed to C_Gamma; PDF and website refreshed.",
+    "Nine stale graph names and one obsolete proposition number corrected in mapping notes.",
+    "Source index strips nested comments and retains question/exclamation marks in legal Lean names.",
+    "Axiom names compared ordinally; three dependency readers fail closed on unsupported headers."
+  ],
+  "verificationRegressions": {
+    "passed": 120,
+    "total": 120
+  },
+  "schedulerRegressions": {
+    "passed": 27,
+    "total": 27,
+    "productionSchedulerUnchanged": true,
+    "scope": "Exact-byte production test and scheduler copies run in an isolated writable directory. One preceding fake-worker test failure was not reproduced on an unchanged full-suite rerun; no dispatch behavior was changed."
+  },
+  "sourceIndexRegressions": {
+    "passed": 10,
+    "total": 10
+  },
+  "siteChecks": {
+    "status": "passed",
+    "checkedUtc": "2026-10-17T11:19:57.927087+00:00",
+    "checks": [
+      {
+        "name": "proof-data",
+        "exitCode": 0
+      },
+      {
+        "name": "paper",
+        "exitCode": 0
+      },
+      {
+        "name": "math",
+        "exitCode": 0
+      },
+      {
+        "name": "parser",
+        "exitCode": 0
+      },
+      {
+        "name": "navigation",
+        "exitCode": 0
+      },
+      {
+        "name": "packaging",
+        "exitCode": 0
+      },
+      {
+        "name": "frontend-render",
+        "exitCode": 0
+      },
+      {
+        "name": "frontend-navigation",
+        "exitCode": 0
+      },
+      {
+        "name": "statement-coverage",
+        "exitCode": 0
+      },
+      {
+        "name": "navigation-coverage",
+        "exitCode": 0
+      }
+    ],
+    "allNonprivateIndexedDeclarationsExistInKernel": true,
+    "indexedDeclarations": 8727,
+    "selectedPaperDeclarations": 446,
+    "certificateCheckedUtc": "2026-10-17T11:18:34.5256480Z"
+  },
+  "finiteChecks": {
+    "mainContractCases": 21,
+    "combinatorialCases": 18,
+    "connectedPairings": 10773,
+    "scope": "Finite consistency checks, not an all-parameter proof."
+  },
+  "evidenceUpdatedUtc": "2026-10-17T11:20:09.583181+00:00"
+}

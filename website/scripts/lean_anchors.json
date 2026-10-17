@@ -342,7 +342,7 @@
       "fixed-diagram-limit"
     ],
     "statementNotes": {
-      "fixed-diagram-limit": "The trivalent limit and strict-deficit vanishing are separate theorems for the actual literal coefficient array. Proposition 3.2 supplies its identification with original reconstructed gluings; the formal hypotheses retain the graph degrees, rotations and face incidence."
+      "fixed-diagram-limit": "The trivalent limit and strict-deficit vanishing are separate theorems for the actual literal coefficient array. The reconstruction formula (exact-reconstruction) identifies it with original reconstructed gluings; the formal hypotheses retain the graph degrees, rotations and face incidence."
     }
   },
   {
@@ -533,7 +533,7 @@
       "marked-reduction-fibre-definition"
     ],
     "statementNotes": {
-      "marked-reduction-fibre-definition": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,S,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
+      "marked-reduction-fibre-definition": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,Gamma,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
     }
   },
   {
@@ -1574,9 +1574,9 @@
       "marked-reduction-fibre-definition"
     ],
     "role": "definition",
-    "note": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,S,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim.",
+    "note": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,Gamma,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim.",
     "statementNotes": {
-      "marked-reduction-fibre-definition": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,S,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
+      "marked-reduction-fibre-definition": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,Gamma,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
     }
   },
   {
@@ -4408,12 +4408,12 @@
       "marked-reduction-fibre-definition"
     ],
     "role": "definition",
-    "note": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,S,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim.",
+    "note": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,Gamma,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim.",
     "statementLabels": [
       "marked-reduction-fibre-definition"
     ],
     "statementNotes": {
-      "marked-reduction-fibre-definition": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,S,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
+      "marked-reduction-fibre-definition": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,Gamma,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
     }
   },
   {
@@ -4423,12 +4423,12 @@
       "marked-reduction-fibre-definition"
     ],
     "role": "definition",
-    "note": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,S,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim.",
+    "note": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,Gamma,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim.",
     "statementLabels": [
       "marked-reduction-fibre-definition"
     ],
     "statementNotes": {
-      "marked-reduction-fibre-definition": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,S,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
+      "marked-reduction-fibre-definition": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,Gamma,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
     }
   },
   {
@@ -4438,12 +4438,12 @@
       "marked-reduction-fibre-definition"
     ],
     "role": "definition",
-    "note": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,S,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim.",
+    "note": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,Gamma,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim.",
     "statementLabels": [
       "marked-reduction-fibre-definition"
     ],
     "statementNotes": {
-      "marked-reduction-fibre-definition": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,S,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
+      "marked-reduction-fibre-definition": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,Gamma,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
     }
   },
   {
@@ -4844,21 +4844,6 @@
     ],
     "role": "component",
     "note": "Original matching fibre has the same cardinality as the fixed-representative presented matching carrier.",
-    "statementLabels": [
-      "exact-reconstruction"
-    ],
-    "statementNotes": {
-      "exact-reconstruction": "The existing proposition is retained and made explicitly raw. Full correspondence combines the original fibre-to-presentation equivalence, packet equivalence, and exact unweighted packet count. Use literalUnsplitGraphCount, not a normalized graph-sector identity, as the count endpoint."
-    }
-  },
-  {
-    "file": "GinibreProducts/Ribbon/TracePositivePacketEquiv.lean",
-    "name": "natCard_presentedMatching_eq_packetAt",
-    "labels": [
-      "exact-reconstruction"
-    ],
-    "role": "component",
-    "note": "Literal decode/encode equivalence with the positive trace packet.",
     "statementLabels": [
       "exact-reconstruction"
     ],

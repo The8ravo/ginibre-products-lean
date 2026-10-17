@@ -65,11 +65,6 @@ lemma bCoefficientLeading_eq_prefactor {K m : ℕ} (hK : 0 < K) (hm : 0 < m) :
     field_simp [hk.ne', hmR.ne', hk1.ne', Real.pi_ne_zero]
   rw [hleadSq, hrightSq]
 
-lemma bCoefficientPrefactor_eq_leading_one {K : ℕ} (hK : 0 < K) :
-    bCoefficientPrefactor K = bCoefficientLeading K 1 := by
-  rw [bCoefficientLeading_eq_prefactor hK (by decide : 0 < (1 : ℕ))]
-  simp
-
 /-- Cancellation for one unit of positive defect. -/
 lemma trivalent_cancellation_one {K : ℕ} (hK : 0 < K) :
     bCoefficientPrefactor K ^ 3 * (((K : ℝ) + 1) ^ 2 / 2) ^ 2 *

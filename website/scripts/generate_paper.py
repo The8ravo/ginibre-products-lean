@@ -836,7 +836,7 @@ def lean_declarations(path: Path) -> dict[str, dict]:
             if stack:
                 stack.pop()
             continue
-        match = re.match(r"(?:(?:private|protected|noncomputable|unsafe|partial)\s+)*(theorem|lemma|def|abbrev|structure|inductive|class|opaque)\s+([\w.']+)", text)
+        match = re.match(r"(?:(?:private|protected|noncomputable|unsafe|partial)\s+)*(theorem|lemma|def|abbrev|structure|inductive|class|opaque)\s+([\w.'?!]+)", text)
         if not match or text.startswith("private "):
             continue
         kind, name = match.groups()

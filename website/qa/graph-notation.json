@@ -20,5 +20,7 @@
   "articlePages": 33,
   "visualReview": "passed",
   "paperMainTheoremUnchanged": true,
-  "annotatedSourceSha256": "cf444c783201f106665376bd6740f98f5fc995368fb8d2edda834da7fd811908"
+  "annotatedSourceSha256": "cf444c783201f106665376bd6740f98f5fc995368fb8d2edda834da7fd811908",
+  "historicalSnapshot": true,
+  "currentEvidence": "repeat-statement-audit.json"
 }

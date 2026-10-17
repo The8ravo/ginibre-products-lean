@@ -1,0 +1,27 @@
+{
+  "status": "frozen-reviewed-proposals",
+  "frozenUtc": "2026-10-17T10:54:49.485807+00:00",
+  "checks": 120,
+  "passed": 120,
+  "productionWrites": 0,
+  "originalSnapshotsPreserved": true,
+  "filesSha256": {
+    "proposed\\verification\\VerifyAxiomAudit.ps1": "9895d0c91cc8bc30f6e7e2aefd301c968b1ce8a82ff3587e8da842a5469b276d",
+    "proposed\\verification\\BuildLean.py": "515aceed061e799c857e23e1aeaf909efb5fbf1f60468c3862a8928d04736471",
+    "proposed\\CheckProject.ps1": "28bad7f4e07af1eefa0c07157190960d158e6b00925ef89b5ff0c5528a0a6cb5",
+    "proposed\\website\\scripts\\build_proof_data.py": "050a52c7d7e0aaa45e27aa9cde5face2594279d33c9462d96e4a7ede4da10400",
+    "run_regressions.py": "711021e05a58d6c2990cf38c31ee79e5e96068bb149b72f005a784254179fd5e",
+    "header_parser.py": "ff50e8657c09fe61cfcbc2bdbc8267aa315881c43cb6d5e107fb2e0604d1bd37",
+    "header_parser.ps1": "b576c5cafdcc245fbc362a39af30a0f1f2282ab95e1a3c9acbbb3e171c338850",
+    "regression-results.json": "ce3217b00cf5dd05b0aaaa778afe639a1202c8c474a251fb08ad72366813d40b"
+  },
+  "currentModuleImpact": {
+    "allSources": 531,
+    "closureModules": 531,
+    "changedDependencyLists": 0,
+    "changedClosureMembers": 0,
+    "unchangedOrder": true,
+    "allThreeReadersAgree": true,
+    "sourceClosureSha256": "b83176dfb2033ab8480fef5afc364486fcf22f6fc4d6721fd5e1424e4d0a0f4f"
+  }
+}

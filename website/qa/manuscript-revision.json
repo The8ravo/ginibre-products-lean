@@ -1,11 +1,11 @@
 {
   "status": "author-requested-notation-revision",
   "previousAnnotatedSourceSha256": "464297eeba78d5e40b086f9432ccf2c52aca29f2b6c0cdf67b2bce90ec096f48",
-  "approvedBaselineSha256": "55efb77a1562327078c2fad2a3ccd5e3cd84ac0da55973138e6cc72c0bae37ee",
+  "approvedBaselineSha256": "9416aa6f9bb41779995387cbb509af28d0de6a834f3500054714bb2bb86828e9",
   "baselinePath": "scripts/manuscript-baseline.tex",
   "attachmentId": "0f1f025b-5a28-43c4-8638-84e8cabd9f61",
   "historicalMainTheoremUnchanged": true,
   "figureCount": 9,
-  "scope": "Latest author-supplied TeX with the requested graph-symbol change only: reduced graph S becomes Gamma; the unreduced graph remains Upsilon. Figure 5 is updated to match. Reversible Lean navigation is generated separately. The open Desktop manuscript is synchronized in place.",
-  "previousBaselineSha256": "5dc1def4db7e8668a9378b8f7eb9605cff541251898c1cd8827e54a3e6f83c0c"
+  "scope": "Author-requested repeated statement audit: repair the residual C_S graph subscript to C_Gamma; all mathematical statements and the main theorem remain unchanged. The Desktop standalone source is synchronized in place.",
+  "previousBaselineSha256": "55efb77a1562327078c2fad2a3ccd5e3cd84ac0da55973138e6cc72c0bae37ee"
 }

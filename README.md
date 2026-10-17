@@ -79,14 +79,27 @@ checkpoint snapshots are excluded from the clean installation.
 `lake build` builds the library and audit roots. `CheckProject.ps1 -ListOnly`
 lists the verified project's import order.
 
-## Lean simplification for the revised manuscript
+## Lean simplification and statement audit
 
-The 2026-10-17 cleanup removes 20 unreferenced theorem interfaces and one
-unused count definition, reducing the source by 384 lines. The active
-coefficient estimates, exact reconstruction and closed main proofs remain.
-The supremum conversion is imported at the final main interface.
-All 447 selected paper declarations retain their signatures. The current
-fresh certificate recompiles all 531 modules without warnings or reuse.
+The two 2026-10-17 cleanup passes remove 45 unused theorem interfaces and two
+unused definitions, for a net reduction of 600 Lean lines. The latest pass
+removes an obsolete square-tail API and rewrite-only wrappers. The exact
+critical masses, quantitative coefficient tails, reconstruction equivalences
+and closed main proof remain. One redundant cardinality alias is retired;
+the underlying equivalence stays linked from the paper.
+
+All 446 remaining paper declarations retain their elaborated types. The
+latest fresh certificate recompiles all 531 modules without warnings or
+checkpoint reuse. The axiom checker now compares names ordinally, and the
+dependency readers explicitly reject unsupported import headers instead of
+silently omitting them. The supported project header format is one unindented
+single-module import per line, allowing blank lines and nested comments.
+
+The 36 numbered manuscript statements were checked against the actual Lean
+definitions and proof interfaces. Some paper formulas are supplied by composed
+bridges; the stronger Berry--Esseen rate within the one-face proof is outside
+the formal scope, while the required uniform limit is proved. Audit details
+are in `website/qa/repeat-statement-audit.md`.
 
 ## Proof organization
 

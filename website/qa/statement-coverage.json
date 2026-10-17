@@ -4,23 +4,23 @@
   "scope": "All numbered manuscript correspondences checked against exact source declarations, lines, signatures and hashes; formal compilation evidence is separate",
   "manuscript": {
     "fileName": "annotated-product-RMT.tex",
-    "sha256": "cf444c783201f106665376bd6740f98f5fc995368fb8d2edda834da7fd811908",
-    "lineCount": 2138,
-    "byteSize": 132209,
-    "originalSha256": "55efb77a1562327078c2fad2a3ccd5e3cd84ac0da55973138e6cc72c0bae37ee",
-    "recoveredOriginalSha256": "55efb77a1562327078c2fad2a3ccd5e3cd84ac0da55973138e6cc72c0bae37ee",
+    "sha256": "3ea466581d4d8314c22a822463e434f96c443302ef8fab4363b05ef1d4c44523",
+    "lineCount": 2137,
+    "byteSize": 132152,
+    "originalSha256": "9416aa6f9bb41779995387cbb509af28d0de6a834f3500054714bb2bb86828e9",
+    "recoveredOriginalSha256": "9416aa6f9bb41779995387cbb509af28d0de6a834f3500054714bb2bb86828e9",
     "originalRecoveredByteExactly": true,
     "mathematicalContentChanged": false,
     "baselineScope": "Approved illustrated revision; unchanged by the navigation annotation step",
     "historicalMainTheoremUnchanged": true
   },
-  "paperSha256": "45f5b683beb03c2564ce5840b58a41abeb895bb9c0e464773b628e9ca26b5ee8",
-  "proofDataSha256": "7e605167240a22200ccd8064a3eea908086e1b6a8e3071448fa886d0de834317",
+  "paperSha256": "071de1affa78af4b45eeb0fd3e678b91a5ded8786f73353534fe04a7facdb152",
+  "proofDataSha256": "8bf05205d34a4cd1622da3c150706480ac5c902316cd58f28f943ad1b53a34f2",
   "statementCount": 36,
   "mappedStatementCount": 36,
   "unmappedStatements": [],
-  "explicitReferenceCount": 160,
-  "selectedAnchorCount": 447,
+  "explicitReferenceCount": 159,
+  "selectedAnchorCount": 446,
   "retainedModuleCount": 531,
   "sourceFileCount": 147,
   "lineAndHashChecks": "passed",
@@ -1385,7 +1385,7 @@
         "GinibreProducts.Ribbon.TracePositiveClassFibre.classIndex"
       ],
       "leanNotes": [
-        "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,S,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
+        "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,Gamma,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
       ],
       "annotationSource": "tex",
       "proofIds": [],
@@ -1412,7 +1412,7 @@
             "marked-reduction-fibre-definition"
           ],
           "statementNotes": {
-            "marked-reduction-fibre-definition": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,S,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
+            "marked-reduction-fibre-definition": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,Gamma,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -1441,12 +1441,12 @@
             "marked-reduction-fibre-definition"
           ],
           "role": "definition",
-          "note": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,S,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim.",
+          "note": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,Gamma,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim.",
           "statementLabels": [
             "marked-reduction-fibre-definition"
           ],
           "statementNotes": {
-            "marked-reduction-fibre-definition": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,S,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
+            "marked-reduction-fibre-definition": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,Gamma,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -1475,12 +1475,12 @@
             "marked-reduction-fibre-definition"
           ],
           "role": "definition",
-          "note": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,S,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim.",
+          "note": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,Gamma,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim.",
           "statementLabels": [
             "marked-reduction-fibre-definition"
           ],
           "statementNotes": {
-            "marked-reduction-fibre-definition": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,S,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
+            "marked-reduction-fibre-definition": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,Gamma,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -1509,12 +1509,12 @@
             "marked-reduction-fibre-definition"
           ],
           "role": "definition",
-          "note": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,S,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim.",
+          "note": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,Gamma,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim.",
           "statementLabels": [
             "marked-reduction-fibre-definition"
           ],
           "statementNotes": {
-            "marked-reduction-fibre-definition": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,S,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
+            "marked-reduction-fibre-definition": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,Gamma,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -1543,12 +1543,12 @@
             "marked-reduction-fibre-definition"
           ],
           "role": "definition",
-          "note": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,S,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim.",
+          "note": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,Gamma,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim.",
           "statementLabels": [
             "marked-reduction-fibre-definition"
           ],
           "statementNotes": {
-            "marked-reduction-fibre-definition": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,S,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
+            "marked-reduction-fibre-definition": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,Gamma,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -2840,7 +2840,7 @@
           "definitionSource": "def matrixFormalBlockChain (B D : Matrix ι ι (PowerSeries A)) :\n    Matrix ι ι (PowerSeries A) :=\n  matrixPowerSeriesEquiv\n    (formalBlockChain (matrixPowerSeriesEquiv.symm B) (matrixPowerSeriesEquiv.symm D))",
           "id": "GinibreProducts.matrixFormalBlockChain",
           "file": "GinibreProducts/Series/ChainMatrix.lean",
-          "sourceSha256": "9fb1113a8ed9e5fb7bb13e4a1f13a711845b3151770ae1d374edcf5d3c4e2b58",
+          "sourceSha256": "830475c3f85d2a2dd7dca413f67884edb3b13fe98d6696bde91305c751640514",
           "manuscriptLabels": [
             "chain-matrix-definition"
           ],
@@ -2942,7 +2942,7 @@
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.matrixFormalBlockChain_eq_mul_inverse",
           "file": "GinibreProducts/Series/ChainMatrix.lean",
-          "sourceSha256": "9fb1113a8ed9e5fb7bb13e4a1f13a711845b3151770ae1d374edcf5d3c4e2b58",
+          "sourceSha256": "830475c3f85d2a2dd7dca413f67884edb3b13fe98d6696bde91305c751640514",
           "manuscriptLabels": [
             "chain-matrix-inverse",
             "chain-matrix-geometric-identity"
@@ -3672,8 +3672,7 @@
         "GinibreProducts.Ribbon.TracePositiveClassFibre.presentedMatchingEquivPacketAt",
         "GinibreProducts.Ribbon.PositiveTracePacket.natCard_packetAt_eq_literalUnsplitGraphCount",
         "GinibreProducts.ActualPositiveCounts.positiveDefectCounts",
-        "GinibreProducts.Ribbon.TracePositiveClassFibre.card_fibre_eq_card_presented",
-        "GinibreProducts.Ribbon.TracePositiveClassFibre.natCard_presentedMatching_eq_packetAt"
+        "GinibreProducts.Ribbon.TracePositiveClassFibre.card_fibre_eq_card_presented"
       ],
       "leanNotes": [
         "The existing proposition is retained and made explicitly raw. Full correspondence combines the original fibre-to-presentation equivalence, packet equivalence, and exact unweighted packet count. Use literalUnsplitGraphCount, not a normalized graph-sector identity, as the count endpoint.",
@@ -3762,7 +3761,7 @@
           "definitionSource": "def presentedMatchingEquivPacketAt :\n    PresentedMatching hs hK hn hh q ≃ PositiveTracePacket.PacketAt hs q.2 K n where\n  toFun A := A.packetAt\n  invFun P := presentedFromPacketAt hs hK hn hh q P\n  left_inv := presentedFromPacketAt_packetAt hs hK hn hh q\n  right_inv := packetAt_presentedFromPacketAt hs hK hn hh q",
           "id": "GinibreProducts.Ribbon.TracePositiveClassFibre.presentedMatchingEquivPacketAt",
           "file": "GinibreProducts/Ribbon/TracePositivePacketEquiv.lean",
-          "sourceSha256": "864bec609ea2404c9bc8cdb80410312d379b2bab456e85db3cf1ffbd32e01fee",
+          "sourceSha256": "cec2e72486bd77574d2b25e3997bab8f45ca69b3b62455d92d7c718198e394b9",
           "manuscriptLabels": [
             "exact-reconstruction"
           ],
@@ -3884,39 +3883,6 @@
             "retainedModuleMembership": "passed",
             "sourceGraphSha256": "passed"
           }
-        },
-        {
-          "name": "natCard_presentedMatching_eq_packetAt",
-          "qualifiedName": "GinibreProducts.Ribbon.TracePositiveClassFibre.natCard_presentedMatching_eq_packetAt",
-          "kind": "theorem",
-          "line": 167,
-          "signature": "theorem natCard_presentedMatching_eq_packetAt :\n    Nat.card (PresentedMatching hs hK hn hh q) =\n      Nat.card (PositiveTracePacket.PacketAt hs q.2 K n)",
-          "sourceEndLine": 169,
-          "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
-          "id": "GinibreProducts.Ribbon.TracePositiveClassFibre.natCard_presentedMatching_eq_packetAt",
-          "file": "GinibreProducts/Ribbon/TracePositivePacketEquiv.lean",
-          "sourceSha256": "864bec609ea2404c9bc8cdb80410312d379b2bab456e85db3cf1ffbd32e01fee",
-          "manuscriptLabels": [
-            "exact-reconstruction"
-          ],
-          "role": "component",
-          "note": "Literal decode/encode equivalence with the positive trace packet.",
-          "statementLabels": [
-            "exact-reconstruction"
-          ],
-          "statementNotes": {
-            "exact-reconstruction": "The existing proposition is retained and made explicitly raw. Full correspondence combines the original fibre-to-presentation equivalence, packet equivalence, and exact unweighted packet count. Use literalUnsplitGraphCount, not a normalized graph-sector identity, as the count endpoint."
-          },
-          "retainedModule": true,
-          "verification": "source-index-only",
-          "checks": {
-            "declarationNameAndNamespace": "passed",
-            "line": "passed",
-            "sourceSignature": "passed",
-            "sourceSha256": "passed",
-            "retainedModuleMembership": "passed",
-            "sourceGraphSha256": "passed"
-          }
         }
       ]
     },
@@ -3931,8 +3897,8 @@
       ],
       "sectionId": "uniform-analysis-section",
       "source": {
-        "line": 910,
-        "endLine": 948
+        "line": 909,
+        "endLine": 947
       },
       "uses": [
         "chain-kernel-analysis",
@@ -3965,13 +3931,13 @@
           "name": "bivariateFussRegular_coefficient_bound_all",
           "qualifiedName": "GinibreProducts.bivariateFussRegular_coefficient_bound_all",
           "kind": "theorem",
-          "line": 299,
+          "line": 289,
           "signature": "theorem bivariateFussRegular_coefficient_bound_all {K : ℕ} (hK : 0 < K)\n    (a b : Fin K) (p : ℕ × ℕ) :\n    bivariateWeightedTerm (rho K) (bivariateFussRegular K a b) p ≤\n      chainCoefficientEnvelopeConstant * regularMassMatrix K a b *\n        (sideWeight p.1 * sideWeight p.2)",
-          "sourceEndLine": 303,
+          "sourceEndLine": 293,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.bivariateFussRegular_coefficient_bound_all",
           "file": "GinibreProducts/Estimates/ChainCoefficientBounds.lean",
-          "sourceSha256": "a918a8e6c491bbd51952fb3e24705a8c6c1c88e49aaeb5e712b977f4b390301d",
+          "sourceSha256": "9fcf02cd3dc0a25eedf859e9aecdc3ad3183855f24dd70d7288d8ab98312b2dc",
           "manuscriptLabels": [
             "chain-coefficient-bounds",
             "decorated-edge-coefficient-estimates"
@@ -4007,7 +3973,7 @@
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier",
           "file": "GinibreProducts/Series/ChainCriticalMass.lean",
-          "sourceSha256": "c03555fdedc93dce2e49fc8f6a4e090b7e7aac0d3adeea213b6f76e61afc0af7",
+          "sourceSha256": "51c0149236a0405caa63053ea9c17661f90e3d5cb5228375c30d1a4d5d4fb1a7",
           "manuscriptLabels": [
             "positive-kernel-split",
             "chain-coefficient-bounds"
@@ -4072,13 +4038,13 @@
           "name": "bivariateFussMultiplier_coefficient_bound_all",
           "qualifiedName": "GinibreProducts.bivariateFussMultiplier_coefficient_bound_all",
           "kind": "theorem",
-          "line": 317,
+          "line": 307,
           "signature": "theorem bivariateFussMultiplier_coefficient_bound_all {K : ℕ} (hK : 0 < K)\n    (a b : Fin K) (p : ℕ × ℕ) :\n    bivariateWeightedTerm (rho K) (bivariateFussMultiplier K a b) p ≤\n      chainCoefficientEnvelopeConstant * multiplierMassMatrix K a b *\n        (sideWeight p.1 * sideWeight p.2)",
-          "sourceEndLine": 321,
+          "sourceEndLine": 311,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.bivariateFussMultiplier_coefficient_bound_all",
           "file": "GinibreProducts/Estimates/ChainCoefficientBounds.lean",
-          "sourceSha256": "a918a8e6c491bbd51952fb3e24705a8c6c1c88e49aaeb5e712b977f4b390301d",
+          "sourceSha256": "9fcf02cd3dc0a25eedf859e9aecdc3ad3183855f24dd70d7288d8ab98312b2dc",
           "manuscriptLabels": [
             "chain-coefficient-bounds"
           ],
@@ -4219,8 +4185,8 @@
       ],
       "sectionId": "uniform-analysis-section",
       "source": {
-        "line": 978,
-        "endLine": 1002
+        "line": 977,
+        "endLine": 1001
       },
       "uses": [
         "block-preimage-series",
@@ -4284,7 +4250,7 @@
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.chainResolvent_det_difference",
           "file": "GinibreProducts/Series/ChainMatrix.lean",
-          "sourceSha256": "9fb1113a8ed9e5fb7bb13e4a1f13a711845b3151770ae1d374edcf5d3c4e2b58",
+          "sourceSha256": "830475c3f85d2a2dd7dca413f67884edb3b13fe98d6696bde91305c751640514",
           "manuscriptLabels": [
             "chain-matrix-inverse"
           ],
@@ -4315,7 +4281,7 @@
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.matrixFormalBlockChain_eq_mul_inverse",
           "file": "GinibreProducts/Series/ChainMatrix.lean",
-          "sourceSha256": "9fb1113a8ed9e5fb7bb13e4a1f13a711845b3151770ae1d374edcf5d3c4e2b58",
+          "sourceSha256": "830475c3f85d2a2dd7dca413f67884edb3b13fe98d6696bde91305c751640514",
           "manuscriptLabels": [
             "chain-matrix-inverse",
             "chain-matrix-geometric-identity"
@@ -4353,8 +4319,8 @@
       ],
       "sectionId": "uniform-analysis-section",
       "source": {
-        "line": 1067,
-        "endLine": 1101
+        "line": 1066,
+        "endLine": 1100
       },
       "uses": [
         "chain-matrix-entry"
@@ -4740,7 +4706,7 @@
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.bivariateWeightedMass_bivariateFussRegular",
           "file": "GinibreProducts/Series/ChainCriticalMass.lean",
-          "sourceSha256": "c03555fdedc93dce2e49fc8f6a4e090b7e7aac0d3adeea213b6f76e61afc0af7",
+          "sourceSha256": "51c0149236a0405caa63053ea9c17661f90e3d5cb5228375c30d1a4d5d4fb1a7",
           "manuscriptLabels": [
             "positive-kernel-split"
           ],
@@ -4771,7 +4737,7 @@
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier",
           "file": "GinibreProducts/Series/ChainCriticalMass.lean",
-          "sourceSha256": "c03555fdedc93dce2e49fc8f6a4e090b7e7aac0d3adeea213b6f76e61afc0af7",
+          "sourceSha256": "51c0149236a0405caa63053ea9c17661f90e3d5cb5228375c30d1a4d5d4fb1a7",
           "manuscriptLabels": [
             "positive-kernel-split",
             "chain-coefficient-bounds"
@@ -4809,8 +4775,8 @@
       ],
       "sectionId": "uniform-analysis-section",
       "source": {
-        "line": 1199,
-        "endLine": 1248
+        "line": 1198,
+        "endLine": 1247
       },
       "uses": [
         "positive-kernel-split",
@@ -4918,13 +4884,13 @@
           "name": "bivariateFussRegular_coefficient_bound_all",
           "qualifiedName": "GinibreProducts.bivariateFussRegular_coefficient_bound_all",
           "kind": "theorem",
-          "line": 299,
+          "line": 289,
           "signature": "theorem bivariateFussRegular_coefficient_bound_all {K : ℕ} (hK : 0 < K)\n    (a b : Fin K) (p : ℕ × ℕ) :\n    bivariateWeightedTerm (rho K) (bivariateFussRegular K a b) p ≤\n      chainCoefficientEnvelopeConstant * regularMassMatrix K a b *\n        (sideWeight p.1 * sideWeight p.2)",
-          "sourceEndLine": 303,
+          "sourceEndLine": 293,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.bivariateFussRegular_coefficient_bound_all",
           "file": "GinibreProducts/Estimates/ChainCoefficientBounds.lean",
-          "sourceSha256": "a918a8e6c491bbd51952fb3e24705a8c6c1c88e49aaeb5e712b977f4b390301d",
+          "sourceSha256": "9fcf02cd3dc0a25eedf859e9aecdc3ad3183855f24dd70d7288d8ab98312b2dc",
           "manuscriptLabels": [
             "chain-coefficient-bounds",
             "decorated-edge-coefficient-estimates"
@@ -5107,8 +5073,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 1323,
-        "endLine": 1348
+        "line": 1322,
+        "endLine": 1347
       },
       "uses": [
         "singular-endpoint-mass",
@@ -5240,7 +5206,7 @@
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Decorations.leadingGraphMass_eq_retainedGraphMass",
           "file": "GinibreProducts/Decorations/LeadingGraphMass.lean",
-          "sourceSha256": "2ca4910c2ac6b1be05e35d0a57a113431dde3a5884748a7959e062fd4bc7dfb2",
+          "sourceSha256": "9616abe45ea0aef3ab9378f229444bc96e4581b7cc53f4f59327a144522c9526",
           "manuscriptLabels": [
             "decoration-sum-bound"
           ],
@@ -5265,13 +5231,13 @@
           "name": "leadingGraphMass_trivalent",
           "qualifiedName": "GinibreProducts.Decorations.leadingGraphMass_trivalent",
           "kind": "theorem",
-          "line": 315,
+          "line": 304,
           "signature": "theorem leadingGraphMass_trivalent {K : ℕ} (hK : 0 < K)\n    (hcard : ∀ v : P.RotationOrbit, Fintype.card (P.DartsAt v) = 3)\n    (hrot : ∀ d : Dart, P.rotation d ≠ d ∧ P.rotation (P.rotation d) ≠ d) :\n    leadingGraphMass P cornerOwner K =\n      (((K : ℝ) + 1) ^ 2 / 2) ^ Fintype.card P.RotationOrbit",
-          "sourceEndLine": 319,
+          "sourceEndLine": 308,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Decorations.leadingGraphMass_trivalent",
           "file": "GinibreProducts/Decorations/LeadingGraphMass.lean",
-          "sourceSha256": "2ca4910c2ac6b1be05e35d0a57a113431dde3a5884748a7959e062fd4bc7dfb2",
+          "sourceSha256": "9616abe45ea0aef3ab9378f229444bc96e4581b7cc53f4f59327a144522c9526",
           "manuscriptLabels": [
             "decoration-sum-bound"
           ],
@@ -5305,8 +5271,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 1439,
-        "endLine": 1455
+        "line": 1438,
+        "endLine": 1454
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -5432,8 +5398,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 1465,
-        "endLine": 1475
+        "line": 1464,
+        "endLine": 1474
       },
       "uses": [
         "side-convolution-bound",
@@ -5562,8 +5528,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 1511,
-        "endLine": 1519
+        "line": 1510,
+        "endLine": 1518
       },
       "uses": [
         "decoration-coefficient-bound",
@@ -5581,7 +5547,7 @@
         "GinibreProducts.Limits.literalFullGraphSector_eq_lambda_normalized_count"
       ],
       "leanNotes": [
-        "The trivalent limit and strict-deficit vanishing are separate theorems for the actual literal coefficient array. Proposition 3.2 supplies its identification with original reconstructed gluings; the formal hypotheses retain the graph degrees, rotations and face incidence.",
+        "The trivalent limit and strict-deficit vanishing are separate theorems for the actual literal coefficient array. The reconstruction formula (exact-reconstruction) identifies it with original reconstructed gluings; the formal hypotheses retain the graph degrees, rotations and face incidence.",
         "This component identifies the spectral normalization of the exact raw marked graph count. The raw reconstruction proposition uses literalUnsplitGraphCount; this separate bridge is used when taking the normalized fixed-graph limit."
       ],
       "annotationSource": "tex",
@@ -5610,7 +5576,7 @@
             "fixed-diagram-limit"
           ],
           "statementNotes": {
-            "fixed-diagram-limit": "The trivalent limit and strict-deficit vanishing are separate theorems for the actual literal coefficient array. Proposition 3.2 supplies its identification with original reconstructed gluings; the formal hypotheses retain the graph degrees, rotations and face incidence."
+            "fixed-diagram-limit": "The trivalent limit and strict-deficit vanishing are separate theorems for the actual literal coefficient array. The reconstruction formula (exact-reconstruction) identifies it with original reconstructed gluings; the formal hypotheses retain the graph degrees, rotations and face incidence."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -5701,8 +5667,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 1600,
-        "endLine": 1613
+        "line": 1599,
+        "endLine": 1612
       },
       "uses": [
         "side-convolution-bound",
@@ -5768,8 +5734,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 1674,
-        "endLine": 1710
+        "line": 1673,
+        "endLine": 1709
       },
       "uses": [
         "one-diagram-bound",
@@ -5935,8 +5901,8 @@
       ],
       "sectionId": "wishart-section",
       "source": {
-        "line": 1835,
-        "endLine": 1865
+        "line": 1834,
+        "endLine": 1864
       },
       "uses": [
         "Fuss-Catalan-coefficients",
@@ -6039,7 +6005,7 @@
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.oneFaceCycleTerm_uniform_on_window",
           "file": "GinibreProducts/Exceptional/CycleUniform.lean",
-          "sourceSha256": "340996ce2cc64fd347f6479461acc98aded897bb5e711a6dbf339ec9d3a3aff9",
+          "sourceSha256": "cbda23c516d873badc6e661e474b4313efb2d37d029dcaec4d606844a038d639",
           "manuscriptLabels": [
             "one-face-cycle-limit",
             "one-face"
@@ -6198,8 +6164,8 @@
       ],
       "sectionId": "wishart-section",
       "source": {
-        "line": 1919,
-        "endLine": 1943
+        "line": 1918,
+        "endLine": 1942
       },
       "uses": [
         "matrix-determinant",
@@ -6225,13 +6191,13 @@
           "name": "twoFaceCycleTerm_uniform_on_window",
           "qualifiedName": "GinibreProducts.twoFaceCycleTerm_uniform_on_window",
           "kind": "theorem",
-          "line": 107,
+          "line": 93,
           "signature": "theorem twoFaceCycleTerm_uniform_on_window {K : ℕ → ℕ}\n    (hK : sublinearFactors K) {ε M : ℝ} (hε : 0 < ε) :\n    ∀ η : ℝ, 0 < η → ∀ᶠ N : ℕ in atTop,\n      ∀ n : Fin 2 → ℕ, powerWindow N (K N) ε M n →\n        |twoFaceCycleTerm (K N) (n 0) (n 1) -\n          twoFaceCycleCriticalProfile ((n 0 : ℝ) / edgeScale N (K N))\n            ((n 1 : ℝ) / edgeScale N (K N))| < η",
-          "sourceEndLine": 113,
+          "sourceEndLine": 99,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.twoFaceCycleTerm_uniform_on_window",
           "file": "GinibreProducts/Exceptional/CycleUniform.lean",
-          "sourceSha256": "340996ce2cc64fd347f6479461acc98aded897bb5e711a6dbf339ec9d3a3aff9",
+          "sourceSha256": "cbda23c516d873badc6e661e474b4313efb2d37d029dcaec4d606844a038d639",
           "manuscriptLabels": [
             "two-faces",
             "two-faces-asymptotic"
@@ -6361,8 +6327,8 @@
       ],
       "sectionId": "uniform-coefficients-appendix",
       "source": {
-        "line": 2036,
-        "endLine": 2068
+        "line": 2035,
+        "endLine": 2067
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -6526,8 +6492,8 @@
       ],
       "sectionId": "face-convolution-appendix",
       "source": {
-        "line": 2095,
-        "endLine": 2111
+        "line": 2094,
+        "endLine": 2110
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",

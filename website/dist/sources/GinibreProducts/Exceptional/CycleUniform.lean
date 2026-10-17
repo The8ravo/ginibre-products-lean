@@ -73,20 +73,6 @@ theorem oneFaceCycleTerm_uniform_on_window {K : ℕ → ℕ}
     N hN n hn hl _hu
   exact hN n hn hl
 
-/-- The literal finite two-face coefficient has the same factor-uniform
-pointwise error as its proved closed form. -/
-theorem twoFaceCycleTerm_window_error {N K n₁ n₂ : ℕ} {ε : ℝ}
-    (hN : 0 < N) (hK : 0 < K) (hn₁ : 0 < n₁) (hn₂ : 0 < n₂)
-    (hε : 0 < ε)
-    (hl₁ : ε ≤ (n₁ : ℝ) / edgeScale N K)
-    (hl₂ : ε ≤ (n₂ : ℝ) / edgeScale N K) :
-    |twoFaceCycleTerm K n₁ n₂ -
-        twoFaceCycleCriticalProfile ((n₁ : ℝ) / edgeScale N K)
-          ((n₂ : ℝ) / edgeScale N K)| ≤
-      (1 / (Real.pi * ε)) / edgeScale N K := by
-  rw [twoFaceCycleTerm_eq_closed hK hn₁ hn₂]
-  exact twoFaceCycleClosedTerm_window_error hN hK hn₁ hn₂ hε hl₁ hl₂
-
 /-- The two-face moving-window limit for the literal finite coefficient. -/
 theorem twoFaceCycleTerm_uniform_critical {K : ℕ → ℕ}
     (hK : sublinearFactors K) {ε : ℝ} (hε : 0 < ε) :

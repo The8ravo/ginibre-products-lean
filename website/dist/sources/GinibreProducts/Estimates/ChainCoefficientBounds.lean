@@ -45,16 +45,6 @@ theorem separatedFussSummand_weighted_coefficient_exact {K : ℕ}
     normalizedFussPowerCoefficient, pow_add, pow_succ]
   field_simp [hα, hβ]
 
-theorem separatedFussSummand_weighted_coefficient_nonneg {K : ℕ}
-    (hK : 0 < K) (α β x y : ℕ) :
-    0 ≤ bivariateWeightedTerm (rho K) (separatedFussSummand K α β) (x + 1, y + 1) := by
-  rw [separatedFussSummand_weighted_coefficient_exact hK]
-  exact mul_nonneg
-    (mul_nonneg
-      (mul_nonneg (sq_nonneg _) (pow_nonneg (tau_pos hK).le _))
-      (normalizedFussPowerCoefficient_nonneg hK α x))
-    (normalizedFussPowerCoefficient_nonneg hK β y)
-
 /-- The exponent ratio is at most two for each separated finite chain factor. -/
 theorem separatedFussSummand_weighted_coefficient_bound {K : ℕ}
     (hK : 0 < K) (α β x y : ℕ)
@@ -343,36 +333,6 @@ theorem bivariateFussRegular_uniform_coefficient_bound {K : ℕ} (hK : 0 < K)
   simpa only [div_eq_mul_inv, one_mul] using
     mul_le_mul_of_nonneg_right hscale
       (mul_nonneg (sideWeight_nonneg p.1) (sideWeight_nonneg p.2))
-
-theorem bivariateFussRegular_uniform_tail_bound {K : ℕ} (hK : 0 < K)
-    (a b : Fin K) (M : ℕ) :
-    (∑' p : ℕ × ℕ, if M < p.1 ∨ M < p.2 then
-      bivariateWeightedTerm (rho K) (bivariateFussRegular K a b) p else 0) ≤
-      (12 * chainCoefficientEnvelopeConstant) * regularMassMatrix K a b *
-        ((M : ℝ) + 1) ^ (-(1 : ℝ) / 2) := by
-  have hc : 0 ≤ chainCoefficientEnvelopeConstant * regularMassMatrix K a b :=
-    mul_nonneg chainCoefficientEnvelopeConstant_pos.le (regularMassMatrix_bounds hK a b).1
-  have hA (p : ℕ × ℕ) : 0 ≤
-      bivariateWeightedTerm (rho K) (bivariateFussRegular K a b) p :=
-    mul_nonneg (bivariateFussRegular_nonnegative K a b p.1 p.2)
-      (pow_nonneg (rho_pos hK).le _)
-  simpa only [mul_assoc] using sideProductCoefficientTail_bound _ _ hc hA
-    (bivariateFussRegular_coefficient_bound_all hK a b) M
-
-theorem bivariateFussMultiplier_uniform_tail_bound {K : ℕ} (hK : 0 < K)
-    (a b : Fin K) (M : ℕ) :
-    (∑' p : ℕ × ℕ, if M < p.1 ∨ M < p.2 then
-      bivariateWeightedTerm (rho K) (bivariateFussMultiplier K a b) p else 0) ≤
-      (12 * chainCoefficientEnvelopeConstant) * multiplierMassMatrix K a b *
-        ((M : ℝ) + 1) ^ (-(1 : ℝ) / 2) := by
-  have hc : 0 ≤ chainCoefficientEnvelopeConstant * multiplierMassMatrix K a b :=
-    mul_nonneg chainCoefficientEnvelopeConstant_pos.le (multiplierMassMatrix_bounds hK a b).1
-  have hA (p : ℕ × ℕ) : 0 ≤
-      bivariateWeightedTerm (rho K) (bivariateFussMultiplier K a b) p :=
-    mul_nonneg (bivariateFussMultiplier_nonnegative K a b p.1 p.2)
-      (pow_nonneg (rho_pos hK).le _)
-  simpa only [mul_assoc] using sideProductCoefficientTail_bound _ _ hc hA
-    (bivariateFussMultiplier_coefficient_bound_all hK a b) M
 
 end
 

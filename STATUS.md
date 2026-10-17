@@ -1,27 +1,24 @@
 # Verified project and private paper
 
-The current proof closure passed a complete fresh check at
-2026-10-17T10:34:07.0431813Z: 531 modules, zero reused modules and zero
-warnings. `GinibreProducts.mainTheorem` and `GinibreProducts.mainSupremum`
-are closed proofs using only `propext`, `Classical.choice` and `Quot.sound`.
-The exact source, object and tool hashes are recorded in
-`verification/main-completion-verified.json`.
+Fresh proof closure checked at 2026-10-17T11:18:34.5256480Z: 531 modules,
+zero reused modules and zero warnings. Both original main targets are closed,
+using only `propext`, `Classical.choice` and `Quot.sound`.
 
-The revised manuscript has 36 numbered statements, nine figures and a
-33-page PDF. Its author source is `website/scripts/manuscript-baseline.tex`;
-the online reader and downloadable TeX add reversible Lean navigation.
-All 447 selected paper declarations remain available after the cleanup.
-The manuscript uses Gamma for the reduced graph and Upsilon for its original
-ribbon graph; Figure 5 and the PDF use the same notation.
+The repeated audit checked the 36 numbered manuscript statements and found
+no mathematical mismatch in the main theorem or the key lemma contracts.
+It corrected a reversed-index comment, one residual graph subscript and
+outdated correspondence notes. Source-index comment/punctuation errors and
+two verification-boundary defects are repaired.
 
-The cleanup removes 20 unused theorem interfaces and one unused definition,
-for a net reduction of 384 lines. The active reconstruction and analytic
-proof chain is retained. Verification commands are in `README.md`.
+This pass removes 25 unused theorem interfaces and one definition, for
+216 Lean lines; both recent passes total 600 lines. All 446 retained paper
+interfaces have unchanged elaborated types. The manuscript PDF has 33 pages.
+The paper proof's stronger Berry--Esseen rate has no literal Lean counterpart;
+the weaker uniform convergence needed for the proposition is formally proved.
+
+Current evidence: `verification/main-completion-verified.json` and
+`website/qa/repeat-statement-audit.md`.
 
 Private website: https://ginibre-products-paper.zouguangyi2001.chatgpt.site
 
 Private GitHub: https://github.com/The8ravo/ginibre-products-lean
-
-The `website` directory mirrors the published source and its current proof
-index. Historical source is recoverable through Git; earlier local work is
-kept outside the root proof closure under `development`.

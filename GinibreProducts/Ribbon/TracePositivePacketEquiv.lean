@@ -164,10 +164,5 @@ def presentedMatchingEquivPacketAt :
   left_inv := presentedFromPacketAt_packetAt hs hK hn hh q
   right_inv := packetAt_presentedFromPacketAt hs hK hn hh q
 
-theorem natCard_presentedMatching_eq_packetAt :
-    Nat.card (PresentedMatching hs hK hn hh q) =
-      Nat.card (PositiveTracePacket.PacketAt hs q.2 K n) :=
-  Nat.card_congr (presentedMatchingEquivPacketAt hs hK hn hh q)
-
 end
 end GinibreProducts.Ribbon.TracePositiveClassFibre

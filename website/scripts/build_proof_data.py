@@ -7,9 +7,72 @@ import json
 import re
 import shutil
 from pathlib import Path
+from generate_paper import strip_lean_comments
 
-IMPORT = re.compile(r"^import\s+([A-Za-z0-9_.]+)\s*$")
-DECL = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?P<mods>(?:(?:private|protected|noncomputable|unsafe|partial)\s+)*)(?P<kind>theorem|lemma|def|abbrev|structure|class|inductive|instance)\s+(?P<name>[\w'.]+)")
+IMPORT = re.compile(r"import[ \t]+([A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*)[ \t]*")
+HEADER_END = re.compile(
+    r"(?:namespace|section|open|set_option|universe|variable|def|abbrev|theorem|lemma|"
+    r"example|instance|structure|class|inductive|opaque|axiom|attribute)(?=[ \t]|$)|"
+    r"(?:noncomputable|private|protected)[ \t]+"
+    r"(?:section|def|abbrev|theorem|lemma|instance|opaque)(?=[ \t]|$)|#"
+)
+
+
+def canonical_imports(path: Path) -> list[str]:
+    """Read canonical imports; reject unsupported syntax while in the header.
+
+    Nested block comments are erased to spaces, with line boundaries retained.
+    Modifiers, prelude/module headers, multiline module lists, quoted names,
+    indentation before import, and inline comments that split tokens are outside
+    the supported format. Lean checks the ordinary body after this guard ends.
+    """
+    dependencies: list[str] = []
+    depth = 0
+    for line_number, raw_line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(keepends=True), 1):
+        # Python and .NET disagree on non-CR/LF physical line separators.
+        if any(separator in raw_line for separator in "\v\f\x1c\x1d\x1e\x85\u2028\u2029"):
+            raise ValueError(f"Unsupported Lean header line separator: {path}:{line_number}")
+        line = raw_line.rstrip("\r\n")
+        visible: list[str] = []
+        cursor = 0
+        while cursor < len(line):
+            pair = line[cursor:cursor + 2]
+            if depth:
+                if pair == "/-":
+                    depth += 1
+                    visible.extend("  ")
+                    cursor += 2
+                elif pair == "-/":
+                    depth -= 1
+                    visible.extend("  ")
+                    cursor += 2
+                else:
+                    visible.append(" ")
+                    cursor += 1
+            elif pair == "/-":
+                depth = 1
+                visible.extend("  ")
+                cursor += 2
+            elif pair == "--":
+                break
+            else:
+                visible.append(line[cursor])
+                cursor += 1
+        code = "".join(visible)
+        if not code.strip():
+            continue
+        match = IMPORT.fullmatch(code)
+        if match:
+            dependencies.append(match.group(1))
+            continue
+        if HEADER_END.match(code.lstrip()):
+            return dependencies
+        raise ValueError(f"Unsupported Lean header syntax: {path}:{line_number}: {line}")
+    if depth:
+        raise ValueError(f"Unterminated Lean header comment: {path}")
+    return dependencies
+
+DECL = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?P<mods>(?:(?:private|protected|noncomputable|unsafe|partial)\s+)*)(?P<kind>theorem|lemma|def|abbrev|structure|class|inductive|instance)\s+(?P<name>[\w'.?!]+)")
 
 
 def certificate_matches(project: Path, receipt: dict, modules: list[dict]) -> bool:
@@ -73,8 +136,12 @@ def build(project: Path, output: Path) -> dict:
                  for folder in (project / "GinibreProducts", project / "Audit")
                  for p in folder.rglob("*.lean")}
     available.update({p.stem: p for p in project.glob("*.lean")})
-    imports = {name: [m.group(1) for line in path.read_text(encoding="utf-8-sig").splitlines()
-                      if (m := IMPORT.match(line))] for name, path in available.items()}
+    imports = {name: canonical_imports(path) for name, path in available.items()}
+    for dependencies in imports.values():
+        for dep in dependencies:
+            if (dep in ("GinibreProducts", "Audit") or
+                    dep.startswith(("GinibreProducts.", "Audit."))) and dep not in available:
+                raise ValueError(f"Missing local source for {dep}")
     ordered, visiting, done = [], set(), set()
 
     def visit(name: str) -> None:
@@ -97,7 +164,7 @@ def build(project: Path, output: Path) -> dict:
         relative = path.relative_to(project).as_posix()
         source = path.read_text(encoding="utf-8-sig")
         lines, stack, declarations = source.splitlines(), [], []
-        for i, line in enumerate(lines):
+        for i, line in enumerate(strip_lean_comments(source).splitlines()):
             stripped = line.strip()
             namespace = re.fullmatch(r"namespace\s+([\w.]+)", stripped)
             if namespace:

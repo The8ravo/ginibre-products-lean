@@ -15,6 +15,7 @@ dist/figures/* -text
 scripts/manuscript-baseline.tex -text
 scripts/figure_sources/* -text
 qa/*.md -text
+qa/repeat-audit/** -text
 README.md -text
 scripts/README.md -text
 *.zip binary

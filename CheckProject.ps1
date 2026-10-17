@@ -5,7 +5,7 @@ $projectUtf8 = [System.Text.UTF8Encoding]::new($false)
 [Console]::OutputEncoding = $projectUtf8
 $OutputEncoding = $projectUtf8
 $projectDir = $PSScriptRoot
-$moduleSources = @{}
+$moduleSources = [Collections.Generic.Dictionary[string,string]]::new([StringComparer]::Ordinal)
 Get-ChildItem -LiteralPath $projectDir -File -Filter '*.lean' | ForEach-Object {
   $moduleSources[$_.BaseName] = $_.FullName
 }
@@ -17,17 +17,57 @@ foreach ($sourceFolder in @('GinibreProducts', 'Audit')) {
       $moduleSources[$moduleName] = $_.FullName
     }
 }
-$visitState = @{}
+# Keep this restricted policy in step with canonical_imports in BuildLean.py.
+# Comments/blank lines and column-zero single-module imports are supported.
+# Unsupported headers fail closed; this is intentionally not a Lean grammar.
+function Get-CanonicalLeanImports([string]$SourcePath) {
+  $depth = 0
+  $lineNumber = 0
+  foreach ($line in [IO.File]::ReadAllLines($SourcePath, [Text.Encoding]::UTF8)) {
+    $lineNumber++
+    # Python and .NET disagree on non-CR/LF physical line separators.
+    if ($line -cmatch '[\x0B\x0C\x1C-\x1E\x85\u2028\u2029]') {
+      throw "Unsupported Lean header line separator: ${SourcePath}:${lineNumber}"
+    }
+    $visible = [Text.StringBuilder]::new()
+    $cursor = 0
+    while ($cursor -lt $line.Length) {
+      $pair = if ($cursor + 1 -lt $line.Length) { $line.Substring($cursor, 2) } else { '' }
+      if ($depth -gt 0) {
+        if ($pair -ceq '/-') { $depth++; [void]$visible.Append('  '); $cursor += 2 }
+        elseif ($pair -ceq '-/') { $depth--; [void]$visible.Append('  '); $cursor += 2 }
+        else { [void]$visible.Append(' '); $cursor++ }
+      } elseif ($pair -ceq '/-') {
+        $depth = 1; [void]$visible.Append('  '); $cursor += 2
+      } elseif ($pair -ceq '--') { break }
+      else { [void]$visible.Append($line[$cursor]); $cursor++ }
+    }
+    $code = $visible.ToString()
+    if (-not $code.Trim()) { continue }
+    if ($code -cmatch '^import[ \t]+([A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*)[ \t]*$') {
+      $Matches[1]
+      continue
+    }
+    if ($code.TrimStart() -cmatch '^(?:(?:namespace|section|open|set_option|universe|variable|def|abbrev|theorem|lemma|example|instance|structure|class|inductive|opaque|axiom|attribute)(?=[ \t]|$)|(?:noncomputable|private|protected)[ \t]+(?:section|def|abbrev|theorem|lemma|instance|opaque)(?=[ \t]|$)|#)') {
+      return
+    }
+    throw "Unsupported Lean header syntax: ${SourcePath}:${lineNumber}: $line"
+  }
+  if ($depth -gt 0) { throw "Unterminated Lean header comment: $SourcePath" }
+}
+
+$visitState = [Collections.Generic.Dictionary[string,int]]::new([StringComparer]::Ordinal)
 $orderedModules = [System.Collections.Generic.List[string]]::new()
 function Visit-Module([string]$moduleName) {
   if ($visitState[$moduleName] -eq 2) { return }
   if ($visitState[$moduleName] -eq 1) { throw "Import cycle at $moduleName" }
   $visitState[$moduleName] = 1
-  foreach ($sourceLine in Get-Content -LiteralPath $moduleSources[$moduleName]) {
-    if ($sourceLine -match '^import\s+([A-Za-z0-9_.]+)\s*$') {
-      $importedModule = $Matches[1]
-      if ($moduleSources.ContainsKey($importedModule)) { Visit-Module $importedModule }
+  foreach ($importedModule in @(Get-CanonicalLeanImports $moduleSources[$moduleName])) {
+    if ($importedModule -cmatch '^(GinibreProducts|Audit)(\.|$)' -and
+        -not $moduleSources.ContainsKey($importedModule)) {
+      throw "Missing local source for $importedModule"
     }
+    if ($moduleSources.ContainsKey($importedModule)) { Visit-Module $importedModule }
   }
   $visitState[$moduleName] = 2
   $orderedModules.Add($moduleName)

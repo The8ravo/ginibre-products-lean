@@ -75,23 +75,5 @@ theorem marked_bivariateWeightedTerm_sum_eq_total (d n : Face → ℕ)
   intro m _
   ring
 
-omit [DecidableEq Edge] in
-
-/-- At the actual critical radius the common reweighting is exactly the
-normalization in the Gaussian trace defect term. -/
-theorem marked_bivariateWeightedTerm_sum_eq_lambda_normalized (K : ℕ)
-    (d n : Face → ℕ) (S : SideIncidence (Edge := Edge) d)
-    (A : Edge → BivariateSeries ℝ) :
-    (∑ m : LiteralSideCounts d n,
-      (∏ f, (m.val ⟨f, none⟩ : ℝ)) *
-        ∏ e, bivariateWeightedTerm (rho K) (A e)
-          (m.val (S.sides (e, false)), m.val (S.sides (e, true)))) =
-    (lambda K)⁻¹ ^ (∑ f, n f) *
-      ∑ m : LiteralSideCounts d n,
-        (∏ f, (m.val ⟨f, none⟩ : ℝ)) *
-          ∏ e, bivariateCoeff (m.val (S.sides (e, false)))
-            (m.val (S.sides (e, true))) (A e) := by
-  exact marked_bivariateWeightedTerm_sum_eq_total d n S (rho K) A
-
 end
 end GinibreProducts.Limits

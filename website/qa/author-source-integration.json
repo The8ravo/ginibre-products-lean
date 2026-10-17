@@ -1,15 +1,15 @@
 {
   "status": "passed",
-  "scope": "Latest author-supplied TeX with the requested Gamma/Upsilon graph notation, synchronized in place and refreshed against the verified Lean cleanup; all other author prose unchanged",
-  "authorSourceSha256": "55efb77a1562327078c2fad2a3ccd5e3cd84ac0da55973138e6cc72c0bae37ee",
-  "renderedAnnotatedSourceSha256": "cf444c783201f106665376bd6740f98f5fc995368fb8d2edda834da7fd811908",
-  "paperSha256": "45f5b683beb03c2564ce5840b58a41abeb895bb9c0e464773b628e9ca26b5ee8",
+  "scope": "Current author TeX, one residual Gamma subscript correction, and the repeated statement audit; mathematical statements unchanged.",
+  "authorSourceSha256": "9416aa6f9bb41779995387cbb509af28d0de6a834f3500054714bb2bb86828e9",
+  "renderedAnnotatedSourceSha256": "3ea466581d4d8314c22a822463e434f96c443302ef8fab4363b05ef1d4c44523",
+  "paperSha256": "071de1affa78af4b45eeb0fd3e678b91a5ded8786f73353534fe04a7facdb152",
   "authorSourceRecoveredByteExactly": true,
   "statements": 36,
   "figures": 9,
   "references": 162,
   "equationLinks": 72,
-  "inlineSymbolLinks": 482,
+  "inlineSymbolLinks": 483,
   "mathValidation": {
     "version": "0.19.0",
     "count": 879,
@@ -17,7 +17,7 @@
     "displayCount": 160,
     "errors": [],
     "status": "passed",
-    "articleHtmlSha256": "51ed8897a7d998dde213c82fa2ca29311ba456235753652e7f4b9c0bc724797a",
+    "articleHtmlSha256": "7588786a3f9a68c9aaa8fc2318e9782aa5eb6f26bcbd459c17ef2507e046d831",
     "katexSha256": "a1747100e4a8324e2ffcde63547fc46b21bb247ec08d4ef89e874823221f5d67",
     "options": {
       "throwOnError": true,
@@ -35,9 +35,12 @@
     "sourceStatementAudit": "passed",
     "sourceNavigationAudit": "passed",
     "strictKaTeX": "879 formulas, 0 errors",
-    "browserPreview": "No layout or interaction changes; current vector Figure 5 and manuscript PDF reviewed after the notation update"
+    "browserPreview": "No layout or interaction changes in this pass; 32 PDF pages pixel-identical to the previously reviewed version and the only changed page freshly visually reviewed."
   },
   "desktopManuscriptEdited": true,
-  "desktopStandaloneSourceSha256": "2ba4f8637ee61a311d39e8d977f9e62276a05eb84c8c2e21c5be507b76975642",
-  "leanCleanupCheckedUtc": "2026-10-17T10:34:07.0431813Z"
+  "desktopStandaloneSourceSha256": "64af0bd4a511b985b77128f875afba1dd2ba04c80bda13191cf9fc99a0d3dac6",
+  "leanCleanupCheckedUtc": "2026-10-17T11:18:34.5256480Z",
+  "selectedLeanDeclarations": 446,
+  "explicitLeanReferences": 159,
+  "auditReport": "repeat-statement-audit.md"
 }

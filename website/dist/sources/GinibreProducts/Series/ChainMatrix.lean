@@ -7,8 +7,8 @@ import Mathlib.RingTheory.PowerSeries.Inverse
 # The tridiagonal chain operator
 
 This file treats the polynomial tridiagonal operator in the chain-matrix
-calculation. Indices are zero-based: index `a` corresponds to lower color
-`a+1` in the manuscript. The Green numerator is polynomial and requires no
+calculation. Index `a` is zero-based and corresponds to the reversed
+one-based index `a+1`; its actual lower color is `K-a-1`. The Green numerator is polynomial and requires no
 inverse of `f-g`, `f`, or `g`.
 -/
 

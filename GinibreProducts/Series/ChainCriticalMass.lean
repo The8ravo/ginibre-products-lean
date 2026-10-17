@@ -12,7 +12,7 @@ The regular and singular multiplier series remain in two independent formal
 variables. Their joint weighted coefficient sums converge at the critical
 radius. Finite separable expansions compute these actual sums from the
 critical Fuss--Catalan evaluation. Positive masses satisfy the finite matrix
-bounds, and the summable coefficient tails vanish under square truncation.
+bounds used in the coefficient estimates.
 -/
 
 set_option autoImplicit false
@@ -399,129 +399,6 @@ theorem regularMassMatrix_total_bounds {K : ℕ} (hK : 0 < K) :
   · simpa only [regularMassMatrix] using
       chainRegularCriticalValue_total_bound (rho K) (tau K) K
         (one_le_tau hK) (rho_mul_tau_pow_K hK)
-
-theorem regularMassMatrix_total_le_succ {K : ℕ} (hK : 0 < K) :
-    (∑ a : Fin K, ∑ b : Fin K, regularMassMatrix K a b) ≤ (K : ℝ) + 1 :=
-  (regularMassMatrix_total_bounds hK).2.trans
-    (le_add_of_nonneg_right zero_le_one)
-
-
-
-/-- Square truncations cover every pair of nonnegative exponents. -/
-theorem chainSquareTruncation_tendsto :
-    Filter.Tendsto
-      (fun n : ℕ => (Finset.range n).product (Finset.range n))
-      Filter.atTop Filter.atTop := by
-  have hp : Filter.Tendsto
-      (fun n : ℕ => (Finset.range n, Finset.range n))
-      Filter.atTop Filter.atTop := by
-    rw [← Filter.prod_atTop_atTop_eq]
-    exact Filter.tendsto_finset_range.prodMk Filter.tendsto_finset_range
-  exact Filter.tendsto_finsetProd_atTop.comp hp
-
-/-- Mass outside a finite set of exponent pairs. -/
-def bivariateWeightedTail (r : ℝ) (A : BivariateSeries ℝ)
-    (s : Finset (ℕ × ℕ)) : ℝ :=
-  ∑' p : {p : ℕ × ℕ // p ∉ s}, bivariateWeightedTerm r A p.val
-
-theorem summable_bivariateWeightedTail (r : ℝ) (A : BivariateSeries ℝ)
-    (hA : Summable (bivariateWeightedTerm r A)) (s : Finset (ℕ × ℕ)) :
-    Summable (fun p : {p : ℕ × ℕ // p ∉ s} => bivariateWeightedTerm r A p.val) :=
-  hA.subtype _
-
-theorem bivariateWeightedTail_nonneg {r : ℝ} (hr : 0 ≤ r)
-    {A : BivariateSeries ℝ} (hA : BivariateCoeffNonnegative A)
-    (s : Finset (ℕ × ℕ)) : 0 ≤ bivariateWeightedTail r A s := by
-  apply tsum_nonneg
-  intro p
-  exact mul_nonneg (hA _ _) (pow_nonneg hr _)
-
-theorem bivariateWeightedMass_eq_sum_add_tail (r : ℝ)
-    (A : BivariateSeries ℝ) (hA : Summable (bivariateWeightedTerm r A))
-    (s : Finset (ℕ × ℕ)) :
-    bivariateWeightedMass r A =
-      (∑ p ∈ s, bivariateWeightedTerm r A p) + bivariateWeightedTail r A s := by
-  exact (hA.sum_add_tsum_subtype_compl s).symm
-
-theorem bivariateWeightedTail_le_mass {r : ℝ} (hr : 0 ≤ r)
-    {A : BivariateSeries ℝ} (hA : BivariateCoeffNonnegative A)
-    (hs : Summable (bivariateWeightedTerm r A)) (s : Finset (ℕ × ℕ)) :
-    bivariateWeightedTail r A s ≤ bivariateWeightedMass r A := by
-  rw [bivariateWeightedMass_eq_sum_add_tail r A hs s]
-  exact le_add_of_nonneg_left (Finset.sum_nonneg fun p _ =>
-    mul_nonneg (hA _ _) (pow_nonneg hr _))
-
-/-- Infinite tails vanish for the genuine joint coefficient sum. -/
-theorem bivariateWeightedTail_tendsto (r : ℝ) (A : BivariateSeries ℝ)
-    (_hA : Summable (bivariateWeightedTerm r A)) :
-    Filter.Tendsto (bivariateWeightedTail r A) Filter.atTop (𝓝 0) :=
-  tendsto_tsum_compl_atTop_zero (bivariateWeightedTerm r A)
-
-theorem bivariateWeightedSquareTail_tendsto (r : ℝ) (A : BivariateSeries ℝ)
-    (hA : Summable (bivariateWeightedTerm r A)) :
-    Filter.Tendsto
-      (fun n : ℕ => bivariateWeightedTail r A
-        ((Finset.range n).product (Finset.range n)))
-      Filter.atTop (𝓝 0) :=
-  (bivariateWeightedTail_tendsto r A hA).comp chainSquareTruncation_tendsto
-
-/-- Square partial sums converge to the joint weighted mass when summable. -/
-theorem bivariateWeightedSquareSum_tendsto (r : ℝ) (A : BivariateSeries ℝ)
-    (hA : Summable (bivariateWeightedTerm r A)) :
-    Filter.Tendsto
-      (fun n : ℕ => ∑ p ∈ (Finset.range n).product (Finset.range n),
-        bivariateWeightedTerm r A p)
-      Filter.atTop (𝓝 (bivariateWeightedMass r A)) :=
-  hA.hasSum.comp chainSquareTruncation_tendsto
-
-theorem bivariateFussRegular_critical_mass_bounds {K : ℕ} (hK : 0 < K)
-    (a b : Fin K) :
-    0 ≤ bivariateWeightedMass (rho K) (bivariateFussRegular K a b) ∧
-      bivariateWeightedMass (rho K) (bivariateFussRegular K a b) ≤
-        1 / ((K : ℝ) + 1) := by
-  rw [bivariateWeightedMass_bivariateFussRegular hK]
-  exact regularMassMatrix_bounds hK a b
-
-theorem bivariateFussMultiplier_critical_mass_bounds {K : ℕ} (hK : 0 < K)
-    (a b : Fin K) :
-    0 ≤ bivariateWeightedMass (rho K) (bivariateFussMultiplier K a b) ∧
-      bivariateWeightedMass (rho K) (bivariateFussMultiplier K a b) ≤ 1 := by
-  rw [bivariateWeightedMass_bivariateFussMultiplier hK]
-  exact multiplierMassMatrix_bounds hK a b
-
-theorem bivariateFussRegular_critical_row_bound {K : ℕ} (hK : 0 < K)
-    (a : Fin K) :
-    (∑ b : Fin K, bivariateWeightedMass (rho K) (bivariateFussRegular K a b)) ≤ 1 := by
-  simp_rw [bivariateWeightedMass_bivariateFussRegular hK]
-  exact regularMassMatrix_row_bound hK a
-
-theorem bivariateFussRegular_critical_column_bound {K : ℕ} (hK : 0 < K)
-    (b : Fin K) :
-    (∑ a : Fin K, bivariateWeightedMass (rho K) (bivariateFussRegular K a b)) ≤ 1 := by
-  simp_rw [bivariateWeightedMass_bivariateFussRegular hK]
-  exact regularMassMatrix_column_bound hK b
-
-theorem bivariateFussRegular_critical_total_bound {K : ℕ} (hK : 0 < K) :
-    (∑ a : Fin K, ∑ b : Fin K,
-      bivariateWeightedMass (rho K) (bivariateFussRegular K a b)) ≤ (K : ℝ) := by
-  simp_rw [bivariateWeightedMass_bivariateFussRegular hK]
-  exact (regularMassMatrix_total_bounds hK).2
-
-theorem bivariateFussRegular_squareTail_tendsto {K : ℕ} (hK : 0 < K)
-    (a b : Fin K) :
-    Filter.Tendsto
-      (fun n : ℕ => bivariateWeightedTail (rho K) (bivariateFussRegular K a b)
-        ((Finset.range n).product (Finset.range n)))
-      Filter.atTop (𝓝 0) :=
-  bivariateWeightedSquareTail_tendsto _ _ (summable_bivariateFussRegular hK a b)
-
-theorem bivariateFussMultiplier_squareTail_tendsto {K : ℕ} (hK : 0 < K)
-    (a b : Fin K) :
-    Filter.Tendsto
-      (fun n : ℕ => bivariateWeightedTail (rho K) (bivariateFussMultiplier K a b)
-        ((Finset.range n).product (Finset.range n)))
-      Filter.atTop (𝓝 0) :=
-  bivariateWeightedSquareTail_tendsto _ _ (summable_bivariateFussMultiplier hK a b)
 
 end
 

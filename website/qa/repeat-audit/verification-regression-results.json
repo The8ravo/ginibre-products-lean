@@ -1,0 +1,1092 @@
+{
+  "checkedUtc": "2026-10-17T10:56:13.997839+00:00",
+  "checks": 120,
+  "passed": 120,
+  "failures": [],
+  "productionWrites": 0,
+  "closureCompilerRuns": 0,
+  "tinyIsolatedLeanRuns": 1,
+  "productionMatchesOriginalReaderSnapshot": false,
+  "leanExecutableSha256": "c3f02a2b739078d1237af9feefd27ec85b943b56870234b42bc0111d6699d54d",
+  "powershellExecutableSha256": "362a356ce7f0940ec74f73a8fc2c990a2cc24a38a11c90bbd8eca947110ad139",
+  "frozenProductionInputs": {
+    "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\verification\\VerifyAxiomAudit.ps1": "9895d0c91cc8bc30f6e7e2aefd301c968b1ce8a82ff3587e8da842a5469b276d",
+    "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\verification\\BuildLean.py": "515aceed061e799c857e23e1aeaf909efb5fbf1f60468c3862a8928d04736471",
+    "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\CheckProject.ps1": "28bad7f4e07af1eefa0c07157190960d158e6b00925ef89b5ff0c5528a0a6cb5",
+    "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\verification\\main-completion-verified.json": "f0f71e93f0477940d425455948ce1d37c6a9dd2b47acfb2caf368c6dfe650860",
+    "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\verification\\parallel-checkpoint.json": "118dbd2491dea9e505b5e119d5f8f4349ad8dba82b44ae6aed27b25a817c9b46"
+  },
+  "currentModuleImpact": {
+    "allSources": 531,
+    "closureModules": 531,
+    "changedDependencyLists": 0,
+    "changedClosureMembers": 0,
+    "unchangedOrder": true,
+    "allThreeReadersAgree": true,
+    "sourceClosureSha256": "b83176dfb2033ab8480fef5afc364486fcf22f6fc4d6721fd5e1424e4d0a0f4f"
+  },
+  "results": [
+    {
+      "suite": "axiom-verifier",
+      "case": "authentic-standard-axioms",
+      "checker": "proposed",
+      "exitCode": 0,
+      "expectedAccepts": true,
+      "actualAccepts": true,
+      "passed": true,
+      "sourceSha256": "e08924e48ab8e8fb7b6e8739c606a5f65f989f1a34111a6a49f2b3f8e1ded54a",
+      "logSha256": "10bca24364268c8da0eb379fdafc23a919fcb9154538b670faafcd2031285fe3"
+    },
+    {
+      "suite": "axiom-verifier",
+      "case": "authentic-standard-axioms",
+      "checker": "current",
+      "exitCode": 0,
+      "expectedAccepts": true,
+      "actualAccepts": true,
+      "passed": true,
+      "sourceSha256": "e08924e48ab8e8fb7b6e8739c606a5f65f989f1a34111a6a49f2b3f8e1ded54a",
+      "logSha256": "10bca24364268c8da0eb379fdafc23a919fcb9154538b670faafcd2031285fe3"
+    },
+    {
+      "suite": "axiom-verifier",
+      "case": "authentic-wrong-case-axioms",
+      "checker": "proposed",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true,
+      "sourceSha256": "322147ed41ac2df48a64c5c50b213a1817da2c3fae6ddcb900658b2a1f34b6ba",
+      "logSha256": "1997d49333e6d0ac2bd82617c283c30879c8d9c5186f2f98fe8089d379af661b"
+    },
+    {
+      "suite": "axiom-verifier",
+      "case": "authentic-wrong-case-axioms",
+      "checker": "current",
+      "exitCode": 0,
+      "expectedAccepts": true,
+      "actualAccepts": true,
+      "passed": true,
+      "sourceSha256": "322147ed41ac2df48a64c5c50b213a1817da2c3fae6ddcb900658b2a1f34b6ba",
+      "logSha256": "1997d49333e6d0ac2bd82617c283c30879c8d9c5186f2f98fe8089d379af661b"
+    },
+    {
+      "suite": "axiom-verifier",
+      "case": "wrong-case-targets",
+      "checker": "proposed",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true,
+      "sourceSha256": "6113ff968847bf684af611c440454c8e93100b1b9eb63dd6175e4c98e3ebf3d7",
+      "logSha256": "a6794f559b42cd46a38b9d376689474ca8e5595a1610e996518d3045c87ac6ab"
+    },
+    {
+      "suite": "axiom-verifier",
+      "case": "wrong-case-targets",
+      "checker": "current",
+      "exitCode": 0,
+      "expectedAccepts": true,
+      "actualAccepts": true,
+      "passed": true,
+      "sourceSha256": "6113ff968847bf684af611c440454c8e93100b1b9eb63dd6175e4c98e3ebf3d7",
+      "logSha256": "a6794f559b42cd46a38b9d376689474ca8e5595a1610e996518d3045c87ac6ab"
+    },
+    {
+      "suite": "axiom-verifier",
+      "case": "standard-plus-axiom-free",
+      "checker": "proposed",
+      "exitCode": 0,
+      "expectedAccepts": true,
+      "actualAccepts": true,
+      "passed": true,
+      "sourceSha256": "6113ff968847bf684af611c440454c8e93100b1b9eb63dd6175e4c98e3ebf3d7",
+      "logSha256": "c85ec08e58b0f1765da973dab1293f102fa44223143a028440530c72146d0e3f"
+    },
+    {
+      "suite": "axiom-verifier",
+      "case": "mixed-case-axiom-dedup-0",
+      "checker": "proposed",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true,
+      "sourceSha256": "6113ff968847bf684af611c440454c8e93100b1b9eb63dd6175e4c98e3ebf3d7",
+      "logSha256": "09becde608b99bfce87001ed5bbcf44a1c8976926854705186267f173e27856f"
+    },
+    {
+      "suite": "axiom-verifier",
+      "case": "mixed-case-axiom-dedup-1",
+      "checker": "proposed",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true,
+      "sourceSha256": "6113ff968847bf684af611c440454c8e93100b1b9eb63dd6175e4c98e3ebf3d7",
+      "logSha256": "188ad5a6661f80aa18b9301a65356dc9f03f26edadaeb33c5d8e71cb81cad150"
+    },
+    {
+      "suite": "axiom-verifier",
+      "case": "mixed-case-axiom-dedup-2",
+      "checker": "proposed",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true,
+      "sourceSha256": "6113ff968847bf684af611c440454c8e93100b1b9eb63dd6175e4c98e3ebf3d7",
+      "logSha256": "4367ff61e92ca7163d6b88351eba167b87e61454d9235641fdb4fea3f0b5bd2f"
+    },
+    {
+      "suite": "axiom-verifier",
+      "case": "mixed-case-axiom-dedup-3",
+      "checker": "proposed",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true,
+      "sourceSha256": "6113ff968847bf684af611c440454c8e93100b1b9eb63dd6175e4c98e3ebf3d7",
+      "logSha256": "733f6cbdcb8abc4a6931e945cc366dde3a2493acd95131479cbe121ae5739fc6"
+    },
+    {
+      "suite": "axiom-verifier",
+      "case": "mixed-case-axiom-dedup-4",
+      "checker": "proposed",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true,
+      "sourceSha256": "6113ff968847bf684af611c440454c8e93100b1b9eb63dd6175e4c98e3ebf3d7",
+      "logSha256": "94465f1e07f634ec0d6dfb316bbd2a48e288f15a81585b2378ea81429a35e42d"
+    },
+    {
+      "suite": "axiom-verifier",
+      "case": "mixed-case-axiom-dedup-5",
+      "checker": "proposed",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true,
+      "sourceSha256": "6113ff968847bf684af611c440454c8e93100b1b9eb63dd6175e4c98e3ebf3d7",
+      "logSha256": "f61d0af8153b9f544e2495238c703c7d149fe44d2ba9c226b97a4f7487879833"
+    },
+    {
+      "suite": "axiom-verifier",
+      "case": "distinct-mixed-case-targets",
+      "checker": "proposed",
+      "exitCode": 0,
+      "expectedAccepts": true,
+      "actualAccepts": true,
+      "passed": true,
+      "sourceSha256": "b58a7723269a0dc56e4f46d344d65806da530dc8cd06f4fdb1b93f7c6cf662ec",
+      "logSha256": "6b25323b969c5b1054523a233734858cb62af60a4e083aa3fc9fe4bfcb27f11a"
+    },
+    {
+      "suite": "axiom-verifier",
+      "case": "distinct-mixed-case-targets",
+      "checker": "current",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true,
+      "sourceSha256": "b58a7723269a0dc56e4f46d344d65806da530dc8cd06f4fdb1b93f7c6cf662ec",
+      "logSha256": "6b25323b969c5b1054523a233734858cb62af60a4e083aa3fc9fe4bfcb27f11a"
+    },
+    {
+      "suite": "axiom-verifier",
+      "case": "distinct-zero-width-targets",
+      "checker": "proposed",
+      "exitCode": 0,
+      "expectedAccepts": true,
+      "actualAccepts": true,
+      "passed": true,
+      "sourceSha256": "63fed4714489ed9ffab1fbf0e8ff29d40fb8091270bc1a332fe83f1d69475a21",
+      "logSha256": "b49588d7f2a6d7ea94e6daf04475d03299c6c7985d05982b7a0d4e74495c5d9b"
+    },
+    {
+      "suite": "axiom-verifier",
+      "case": "duplicate-exact-output",
+      "checker": "proposed",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true,
+      "sourceSha256": "b58a7723269a0dc56e4f46d344d65806da530dc8cd06f4fdb1b93f7c6cf662ec",
+      "logSha256": "67c570175868ac06d2243d3750727450e0ea040c404d96ae5636a3fd4ac4fcb0"
+    },
+    {
+      "suite": "axiom-verifier",
+      "case": "duplicate-mixed-case-unexpected-output",
+      "checker": "proposed",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true,
+      "sourceSha256": "6113ff968847bf684af611c440454c8e93100b1b9eb63dd6175e4c98e3ebf3d7",
+      "logSha256": "96e0bbe736f508de49f98ea4160b73e4e92683f676ab587252f1bf50abde8b4c"
+    },
+    {
+      "suite": "axiom-verifier",
+      "case": "duplicate-exact-source",
+      "checker": "proposed",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true,
+      "sourceSha256": "ca0f91dc86c60f2be083569a58e090ea9837047fdf1f43a0adf531f5ecc09546",
+      "logSha256": "67c570175868ac06d2243d3750727450e0ea040c404d96ae5636a3fd4ac4fcb0"
+    },
+    {
+      "suite": "axiom-verifier",
+      "case": "wrong-command-case",
+      "checker": "proposed",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true,
+      "sourceSha256": "d873f9e578fb0769a7d0141180896c19b6e01d184c78df05d7f5a5aa58fa66ff",
+      "logSha256": "c85ec08e58b0f1765da973dab1293f102fa44223143a028440530c72146d0e3f"
+    },
+    {
+      "suite": "axiom-verifier",
+      "case": "wrong-command-case",
+      "checker": "current",
+      "exitCode": 0,
+      "expectedAccepts": true,
+      "actualAccepts": true,
+      "passed": true,
+      "sourceSha256": "d873f9e578fb0769a7d0141180896c19b6e01d184c78df05d7f5a5aa58fa66ff",
+      "logSha256": "c85ec08e58b0f1765da973dab1293f102fa44223143a028440530c72146d0e3f"
+    },
+    {
+      "suite": "axiom-verifier",
+      "case": "path-warning",
+      "checker": "proposed",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true,
+      "sourceSha256": "6113ff968847bf684af611c440454c8e93100b1b9eb63dd6175e4c98e3ebf3d7",
+      "logSha256": "3c102788fb137347b75ebee9e244f00b39d3175a4a66b771c792fd1f838ce1ed"
+    },
+    {
+      "suite": "axiom-verifier",
+      "case": "path-error",
+      "checker": "proposed",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true,
+      "sourceSha256": "6113ff968847bf684af611c440454c8e93100b1b9eb63dd6175e4c98e3ebf3d7",
+      "logSha256": "2570e01ab088adca4e241ba03ba4d4fb1b029b40daebf94d8dcde7e90e84fc66"
+    },
+    {
+      "suite": "axiom-verifier",
+      "case": "pathless-warning",
+      "checker": "proposed",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true,
+      "sourceSha256": "6113ff968847bf684af611c440454c8e93100b1b9eb63dd6175e4c98e3ebf3d7",
+      "logSha256": "90924689436ca60f267e5e8096ff13dc425064846b3772cb530ac2911f691f02"
+    },
+    {
+      "suite": "axiom-verifier",
+      "case": "pathless-error",
+      "checker": "proposed",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true,
+      "sourceSha256": "6113ff968847bf684af611c440454c8e93100b1b9eb63dd6175e4c98e3ebf3d7",
+      "logSha256": "400ab03ca0b88f73ca8bbacd444b5c8bc62ab9ec3c7b9f76945bc1a6ee71efc8"
+    },
+    {
+      "suite": "axiom-verifier",
+      "case": "uppercase-diagnostic",
+      "checker": "proposed",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true,
+      "sourceSha256": "6113ff968847bf684af611c440454c8e93100b1b9eb63dd6175e4c98e3ebf3d7",
+      "logSha256": "f761978eafea3a013236020c1480b8c4fd53b500804113b165699cda380444e8"
+    },
+    {
+      "suite": "axiom-verifier",
+      "case": "missing-result",
+      "checker": "proposed",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true,
+      "sourceSha256": "6113ff968847bf684af611c440454c8e93100b1b9eb63dd6175e4c98e3ebf3d7",
+      "logSha256": "b541a6432348ba032d8ca242a6fcec234b464fd298602313f8d65fefa7f4c810"
+    },
+    {
+      "suite": "axiom-verifier",
+      "case": "extra-result",
+      "checker": "proposed",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true,
+      "sourceSha256": "6113ff968847bf684af611c440454c8e93100b1b9eb63dd6175e4c98e3ebf3d7",
+      "logSha256": "c997dbf6291f1244243d014222d93139ff1929b937c4ed9455c71c63f17b7a18"
+    },
+    {
+      "suite": "header-guard",
+      "case": "canonical",
+      "reader": "python",
+      "expectedAccepts": true,
+      "actualAccepts": true,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "canonical",
+      "reader": "site",
+      "expectedAccepts": true,
+      "actualAccepts": true,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "canonical",
+      "reader": "powershell",
+      "exitCode": 0,
+      "expectedAccepts": true,
+      "actualAccepts": true,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "bom",
+      "reader": "python",
+      "expectedAccepts": true,
+      "actualAccepts": true,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "bom",
+      "reader": "site",
+      "expectedAccepts": true,
+      "actualAccepts": true,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "bom",
+      "reader": "powershell",
+      "exitCode": 0,
+      "expectedAccepts": true,
+      "actualAccepts": true,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "nested-comment",
+      "reader": "python",
+      "expectedAccepts": true,
+      "actualAccepts": true,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "nested-comment",
+      "reader": "site",
+      "expectedAccepts": true,
+      "actualAccepts": true,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "nested-comment",
+      "reader": "powershell",
+      "exitCode": 0,
+      "expectedAccepts": true,
+      "actualAccepts": true,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "trailing-line-comment",
+      "reader": "python",
+      "expectedAccepts": true,
+      "actualAccepts": true,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "trailing-line-comment",
+      "reader": "site",
+      "expectedAccepts": true,
+      "actualAccepts": true,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "trailing-line-comment",
+      "reader": "powershell",
+      "exitCode": 0,
+      "expectedAccepts": true,
+      "actualAccepts": true,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "trailing-block-comment",
+      "reader": "python",
+      "expectedAccepts": true,
+      "actualAccepts": true,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "trailing-block-comment",
+      "reader": "site",
+      "expectedAccepts": true,
+      "actualAccepts": true,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "trailing-block-comment",
+      "reader": "powershell",
+      "exitCode": 0,
+      "expectedAccepts": true,
+      "actualAccepts": true,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "commented-import",
+      "reader": "python",
+      "expectedAccepts": true,
+      "actualAccepts": true,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "commented-import",
+      "reader": "site",
+      "expectedAccepts": true,
+      "actualAccepts": true,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "commented-import",
+      "reader": "powershell",
+      "exitCode": 0,
+      "expectedAccepts": true,
+      "actualAccepts": true,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "indented",
+      "reader": "python",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "indented",
+      "reader": "site",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "indented",
+      "reader": "powershell",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "tab-indented",
+      "reader": "python",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "tab-indented",
+      "reader": "site",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "tab-indented",
+      "reader": "powershell",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "multiple-same-line",
+      "reader": "python",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "multiple-same-line",
+      "reader": "site",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "multiple-same-line",
+      "reader": "powershell",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "multiline-keyword",
+      "reader": "python",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "multiline-keyword",
+      "reader": "site",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "multiline-keyword",
+      "reader": "powershell",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "multiline-module-list",
+      "reader": "python",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "multiline-module-list",
+      "reader": "site",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "multiline-module-list",
+      "reader": "powershell",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "body-keyword-prefix-apostrophe",
+      "reader": "python",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "body-keyword-prefix-apostrophe",
+      "reader": "site",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "body-keyword-prefix-apostrophe",
+      "reader": "powershell",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "body-keyword-prefix-dot",
+      "reader": "python",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "body-keyword-prefix-dot",
+      "reader": "site",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "body-keyword-prefix-dot",
+      "reader": "powershell",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "body-keyword-prefix-unicode",
+      "reader": "python",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "body-keyword-prefix-unicode",
+      "reader": "site",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "body-keyword-prefix-unicode",
+      "reader": "powershell",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "unicode-line-separator",
+      "reader": "python",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "unicode-line-separator",
+      "reader": "site",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "unicode-line-separator",
+      "reader": "powershell",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "unicode-comment-line-separator",
+      "reader": "python",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "unicode-comment-line-separator",
+      "reader": "site",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "unicode-comment-line-separator",
+      "reader": "powershell",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "control-line-separator",
+      "reader": "python",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "control-line-separator",
+      "reader": "site",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "control-line-separator",
+      "reader": "powershell",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "public-import",
+      "reader": "python",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "public-import",
+      "reader": "site",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "public-import",
+      "reader": "powershell",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "meta-import",
+      "reader": "python",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "meta-import",
+      "reader": "site",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "meta-import",
+      "reader": "powershell",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "private-import",
+      "reader": "python",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "private-import",
+      "reader": "site",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "private-import",
+      "reader": "powershell",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "multiline-modifier",
+      "reader": "python",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "multiline-modifier",
+      "reader": "site",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "multiline-modifier",
+      "reader": "powershell",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "module-header",
+      "reader": "python",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "module-header",
+      "reader": "site",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "module-header",
+      "reader": "powershell",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "prelude-header",
+      "reader": "python",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "prelude-header",
+      "reader": "site",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "prelude-header",
+      "reader": "powershell",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "quoted-module",
+      "reader": "python",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "quoted-module",
+      "reader": "site",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "quoted-module",
+      "reader": "powershell",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "split-token-comment",
+      "reader": "python",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "split-token-comment",
+      "reader": "site",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "split-token-comment",
+      "reader": "powershell",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "leading-block-comment",
+      "reader": "python",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "leading-block-comment",
+      "reader": "site",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "leading-block-comment",
+      "reader": "powershell",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "unclosed-header-comment",
+      "reader": "python",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "unclosed-header-comment",
+      "reader": "site",
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "header-guard",
+      "case": "unclosed-header-comment",
+      "reader": "powershell",
+      "exitCode": 1,
+      "expectedAccepts": false,
+      "actualAccepts": false,
+      "passed": true
+    },
+    {
+      "suite": "production-replay",
+      "case": "silently-omitted-indented-dependency",
+      "currentPythonOrder": [
+        "GinibreProducts.Root",
+        "Audit"
+      ],
+      "currentPowerShellOrder": [
+        "GinibreProducts.Root",
+        "Audit"
+      ],
+      "omittedExistingModule": "GinibreProducts.Dep",
+      "passed": true
+    },
+    {
+      "suite": "missing-local-source",
+      "case": "missing-child",
+      "reader": "python",
+      "passed": true
+    },
+    {
+      "suite": "missing-local-source",
+      "case": "missing-child",
+      "reader": "site",
+      "passed": true
+    },
+    {
+      "suite": "missing-local-source",
+      "case": "missing-child",
+      "reader": "powershell",
+      "passed": true
+    },
+    {
+      "suite": "missing-local-source",
+      "case": "missing-root",
+      "reader": "python",
+      "passed": true
+    },
+    {
+      "suite": "missing-local-source",
+      "case": "missing-root",
+      "reader": "site",
+      "passed": true
+    },
+    {
+      "suite": "missing-local-source",
+      "case": "missing-root",
+      "reader": "powershell",
+      "passed": true
+    },
+    {
+      "suite": "missing-local-source",
+      "case": "wrong-child-case",
+      "reader": "python",
+      "passed": true
+    },
+    {
+      "suite": "missing-local-source",
+      "case": "wrong-child-case",
+      "reader": "site",
+      "passed": true
+    },
+    {
+      "suite": "missing-local-source",
+      "case": "wrong-child-case",
+      "reader": "powershell",
+      "passed": true
+    },
+    {
+      "suite": "current-module-impact",
+      "allSources": 531,
+      "closureModules": 531,
+      "changedDependencyLists": 0,
+      "changedClosureMembers": 0,
+      "unchangedOrder": true,
+      "allThreeReadersAgree": true,
+      "sourceClosureSha256": "b83176dfb2033ab8480fef5afc364486fcf22f6fc4d6721fd5e1424e4d0a0f4f",
+      "passed": true
+    }
+  ]
+}

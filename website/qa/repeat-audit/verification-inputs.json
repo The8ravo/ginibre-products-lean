@@ -1,0 +1,22 @@
+[
+  {
+    "path": "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\verification\\VerifyAxiomAudit.ps1",
+    "sha256": "ed223e6346b6de6c40b208c40351e65697ebd0afe82d8383818d6a5823690ade",
+    "proposal": "proposed\\verification\\VerifyAxiomAudit.ps1"
+  },
+  {
+    "path": "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\verification\\BuildLean.py",
+    "sha256": "f2d0bc180c87862468c57685a78527248fe594d4deca2c4a7bd96fed789fa977",
+    "proposal": "proposed\\verification\\BuildLean.py"
+  },
+  {
+    "path": "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\CheckProject.ps1",
+    "sha256": "6e4398c97e12ceab4ea7c0f40b2bf5b525f3520c4d71b631cc07685af16a0a90",
+    "proposal": "proposed\\CheckProject.ps1"
+  },
+  {
+    "path": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\sites\\ginibre-products\\scripts\\build_proof_data.py",
+    "sha256": "eb8e24df305f82f4efb8b9bbe049591d7c17e9404231f5b407f4777bf80433cd",
+    "proposal": "proposed\\website\\scripts\\build_proof_data.py"
+  }
+]

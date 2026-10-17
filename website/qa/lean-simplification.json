@@ -148,5 +148,7 @@
   ],
   "checkedUtc": "2026-10-17T10:34:07.0431813Z",
   "certificateSha256": "f0f71e93f0477940d425455948ce1d37c6a9dd2b47acfb2caf368c6dfe650860",
-  "previousGitCommit": "200cc9b678a9541619b2b63c069a9c81ff41b17d"
+  "previousGitCommit": "200cc9b678a9541619b2b63c069a9c81ff41b17d",
+  "historicalSnapshot": true,
+  "currentEvidence": "repeat-statement-audit.json"
 }

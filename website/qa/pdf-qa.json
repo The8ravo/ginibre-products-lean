@@ -1,7 +1,7 @@
 {
   "status": "passed",
   "pdf": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\sites\\ginibre-products\\paper-build\\current-author\\product-RMT.pdf",
-  "sha256": "ba351407c900e1dfb6b44ae968304f015a83f141a101ee64e28aaec7bfcfbf29",
+  "sha256": "c9812c962508cb572fc1c351492a66c7848a7cd95d8270a5375dbb93f2c96748",
   "pages": 33,
   "undefinedReferencePages": [],
   "replacementCharacterPages": [],
@@ -516,7 +516,7 @@
       "embedded": true
     },
     {
-      "font": "/TKYSBJ+LMMathItalic8-Regular",
+      "font": "/PDWSPA+LMMathItalic8-Regular",
       "subtype": "/Type1",
       "embedded": true
     },
@@ -800,14 +800,14 @@
     }
   ],
   "figure5Page": 7,
-  "sourceSha256": "55efb77a1562327078c2fad2a3ccd5e3cd84ac0da55973138e6cc72c0bae37ee",
+  "sourceSha256": "9416aa6f9bb41779995387cbb509af28d0de6a834f3500054714bb2bb86828e9",
   "source_tex": "scripts/manuscript-baseline.tex",
-  "source_tex_sha256": "55efb77a1562327078c2fad2a3ccd5e3cd84ac0da55973138e6cc72c0bae37ee",
+  "source_tex_sha256": "9416aa6f9bb41779995387cbb509af28d0de6a834f3500054714bb2bb86828e9",
   "download_pdf": "dist/downloads/ginibre-products.pdf",
-  "download_pdf_sha256": "ba351407c900e1dfb6b44ae968304f015a83f141a101ee64e28aaec7bfcfbf29",
-  "matching_annotated_tex_sha256": "cf444c783201f106665376bd6740f98f5fc995368fb8d2edda834da7fd811908",
+  "download_pdf_sha256": "c9812c962508cb572fc1c351492a66c7848a7cd95d8270a5375dbb93f2c96748",
+  "matching_annotated_tex_sha256": "3ea466581d4d8314c22a822463e434f96c443302ef8fab4363b05ef1d4c44523",
   "annotationsStripToExactPdfSource": true,
-  "compileLogSha256": "63097b0806bed91a2ff50e25d867452fe248dba41324bc674af9af64eb0c6017",
+  "compileLogSha256": "6c987ca0ee85378d1cb90f7b73379b37e08c5842d362268c926436a555572e3b",
   "compileWarnings": [],
   "figureHashes": {
     "chain-decoration.pdf": "93a5eba7d9031606f34f07b9d37a3dd2174959ad92d6d2d7e524a4eaf31999f7",
@@ -838,10 +838,15 @@
     24,
     32
   ],
-  "scope": "Requested graph notation, PDF compilation and layout; unchanged main theorem and reversible navigation checked separately.",
+  "scope": "Repeated statement audit: one residual graph subscript repaired; all mathematical statements unchanged. PDF compiled twice, text/fonts/links checked. Changed page reviewed enlarged; the remaining 32 pages are pixel-identical to the previously reviewed publication.",
+  "desktopEditorCompile": "success",
   "visualReview": {
     "status": "passed",
-    "allPagesReviewedAt90dpi": [
+    "detailPagesAt1600px": [
+      24
+    ],
+    "pixelComparisonDpi": 90,
+    "unchangedPages": [
       1,
       2,
       3,
@@ -865,7 +870,6 @@
       21,
       22,
       23,
-      24,
       25,
       26,
       27,
@@ -876,20 +880,7 @@
       32,
       33
     ],
-    "detailPagesAt1600px": [
-      7,
-      16,
-      24
-    ],
-    "figure5AlsoReviewedAt150dpi": true,
-    "findings": [],
-    "notes": [
-      "All 33 current pages reviewed in six contact sheets.",
-      "Figure 5 shows Upsilon before reduction and Gamma after reduction; TeX labels are clear.",
-      "Current Figure 5 page and representative Section 4/5 formula pages reviewed enlarged; no clipping, overlap, missing glyphs or broken equation numbers.",
-      "Eight unchanged figure PDFs/SVGs were reused only after checking their source and output hashes."
-    ],
-    "scope": "Notation, layout and artifact integrity; Lean proof closure is checked separately."
-  },
-  "desktopEditorCompile": "success"
+    "previousReviewedPdfSha256": "ba351407c900e1dfb6b44ae968304f015a83f141a101ee64e28aaec7bfcfbf29",
+    "findings": []
+  }
 }

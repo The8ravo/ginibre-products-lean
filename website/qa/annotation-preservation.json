@@ -1,13 +1,13 @@
 {
   "status": "passed",
-  "originalSha256": "55efb77a1562327078c2fad2a3ccd5e3cd84ac0da55973138e6cc72c0bae37ee",
-  "annotatedSha256": "4f5859bf945e39fffb2b2dda2587ec475486aa3b4b7b0ff8fbd520352144e7a4",
-  "recoveredOriginalSha256": "55efb77a1562327078c2fad2a3ccd5e3cd84ac0da55973138e6cc72c0bae37ee",
+  "originalSha256": "9416aa6f9bb41779995387cbb509af28d0de6a834f3500054714bb2bb86828e9",
+  "annotatedSha256": "43a035ae00173d7494389ccc8c467d09c71317cb7322ff395cd0c700f832cfaa",
+  "recoveredOriginalSha256": "9416aa6f9bb41779995387cbb509af28d0de6a834f3500054714bb2bb86828e9",
   "originalRecoveredExactly": true,
   "byteExactRecovery": true,
   "mathematicalContentChanged": false,
   "statementCount": 36,
-  "annotationCount": 160,
+  "annotationCount": 159,
   "statements": [
     {
       "id": "main-theorem",
@@ -231,8 +231,7 @@
         "GinibreProducts.Ribbon.TracePositiveClassFibre.presentedMatchingEquivPacketAt",
         "GinibreProducts.Ribbon.PositiveTracePacket.natCard_packetAt_eq_literalUnsplitGraphCount",
         "GinibreProducts.ActualPositiveCounts.positiveDefectCounts",
-        "GinibreProducts.Ribbon.TracePositiveClassFibre.card_fibre_eq_card_presented",
-        "GinibreProducts.Ribbon.TracePositiveClassFibre.natCard_presentedMatching_eq_packetAt"
+        "GinibreProducts.Ribbon.TracePositiveClassFibre.card_fibre_eq_card_presented"
       ]
     },
     {
