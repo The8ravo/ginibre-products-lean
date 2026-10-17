@@ -1,0 +1,22 @@
+[
+  {
+    "file": "Estimates\\FiniteFussMultiplier.lean",
+    "sha256": "4A01A40A173B7239CC8A72677E31835FC90E12807E05AE0F0F75C35B648E0C55",
+    "matchesSaved": true
+  },
+  {
+    "file": "Limits\\FiniteMultiplierConvolution.lean",
+    "sha256": "3DFE7AF4DEFBA2631EA071A56E9CFEE0F351E6A651983B262689CF9722DB4CE1",
+    "matchesSaved": true
+  },
+  {
+    "file": "Decorations\\LiteralFiniteMultiplier.lean",
+    "sha256": "B345A87F185149DD8D59B31DDCAB4C6C53B21EE9981C4AB8E57EE00022E47578",
+    "matchesSaved": true
+  },
+  {
+    "file": "Limits\\LiteralSingularEdge.lean",
+    "sha256": "1F20B4F9D753F5CA19792DEE589187B3E21A4072DF1CE9CCFE8D2DD42735791D",
+    "matchesSaved": true
+  }
+]

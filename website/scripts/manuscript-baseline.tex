@@ -619,9 +619,7 @@ For fixed \(K,n\), the decorations and \(\Lambda_\Gamma(n)\) are finite, as are 
 \section{Estimates for the chain matrix}
 \label{uniform-analysis-section}
 
-The exact reconstruction reduces the counting problem to coefficient estimates. After critical normalization, the fixed end-chain and corner factors have summable coefficients. The chain matrix is different: it sums arbitrarily long block sequences and supplies the leading dependence on the two side lengths. We isolate this part with a nonnegative split and obtain estimates uniform in the colors and the number of matrix factors.
-
-We first estimate the chain matrix in \eqref{decorated-edge-preimage-series}, then include the fixed end chains. Direct chains are treated separately. The resulting bounds will distinguish the terms that survive at the high-trace scale from those that vanish.
+The chain matrix sums arbitrarily long block sequences and supplies the leading dependence on the two side lengths. We separate this contribution from a nonnegative remainder with stronger decay. After stating the estimates, we compute the matrix and its split, then prove one convolution estimate that also includes the end-chain and corner factors.
 
 Write
 \[
@@ -636,29 +634,29 @@ The chain matrix has a split
 \[
  \mathsf M_K=\mathsf M_K^{\mathrm{sing}}+\mathsf M_K^{\mathrm{reg}}
 \]
-into matrices of series with nonnegative coefficients. Uniformly for \(K\geq1\), \(0\leq i,j<K\), and integers \(m_u,m_v\geq0\),
+into matrices of series with nonnegative coefficients. Uniformly for \(K\geq1\), \(0\leq i,j<K\), and integers \(p,q\geq0\),
 \begin{align}
-\rho_K^{m_u+m_v}[u^{m_u}v^{m_v}](\mathsf M_K^{\mathrm{sing}})_{ij}(u,v)
+\rho_K^{p+q}[u^p v^q](\mathsf M_K^{\mathrm{sing}})_{ij}(u,v)
 &\leq\frac{C(K-i)(K-j)\tau_K^{-i-j}}
-{(K+1)^3(m_u+m_v+1)^{3/2}},
+{(K+1)^3(p+q+1)^{3/2}},
 \label{singular-entry-bound}\\
-\rho_K^{m_u+m_v}[u^{m_u}v^{m_v}](\mathsf M_K^{\mathrm{reg}})_{ij}(u,v)
+\rho_K^{p+q}[u^p v^q](\mathsf M_K^{\mathrm{reg}})_{ij}(u,v)
 &\leq\frac{C\min\{K-i,K-j\}\tau_K^{-i-j-1}}
-{(K+1)^2(m_u+1)^{3/2}(m_v+1)^{3/2}}.
+{(K+1)^2(p+1)^{3/2}(q+1)^{3/2}}.
 \label{regular-entry-bound}
 \end{align}
 
-As \(\min\{m_u,m_v\}\to\infty\),
+As \(\min\{p,q\}\to\infty\),
 \begin{equation}
 \begin{split}
-&\rho_K^{m_u+m_v}[u^{m_u}v^{m_v}](\mathsf M_K^{\mathrm{sing}})_{ij}(u,v)\\
+&\rho_K^{p+q}[u^p v^q](\mathsf M_K^{\mathrm{sing}})_{ij}(u,v)\\
 &\quad=\frac{(K-i)(K-j)\tau_K^{-i-j}}{(K+1)^2}
-\frac{\sqrt K}{\sqrt{2\pi}\,(K+1)^{3/2}(m_u+m_v)^{3/2}}(1+o(1)),
+\frac{\sqrt K}{\sqrt{2\pi}\,(K+1)^{3/2}(p+q)^{3/2}}(1+o(1)),
 \end{split}
 \label{singular-entry-asymptotic}
 \end{equation}
 
-uniformly in \(i,j,K\). The split is specified in Section~\ref{chain-kernel-analysis}.
+uniformly in \(i,j,K\). The split is defined in Section~\ref{chain-kernel-analysis} and the estimates are proved in Section~\ref{chain-coefficient-proof}.
 \end{proposition}
 
 The singular estimate depends on the sum of the two side counts, whereas the regular estimate decays separately in each count. This stronger decay will make regular edges negligible in the fixed-graph limit. We retain the color factors for the exact sum in Section~\ref{local-color-sum-subsection}.
@@ -679,8 +677,9 @@ Use the same reversed indices for \(\widehat M^{\mathrm{sing}}\) and \(\widehat 
 \]
 The finite sum defines it also at \(f=g\).
 
-\begin{proposition}[The chain matrix]
+\begin{proposition}[The chain matrix and its positive split]
 \label{chain-matrix-inverse}
+\label{positive-kernel-split}
 For \(1\leq a,b\leq K\),
 \begin{equation}
 \widehat M_{ab}(u,v)=uv\Theta_{m-1}(f,g)\frac{uf^r-vg^r}{u-v}.
@@ -695,6 +694,36 @@ Moreover,
 \end{equation}
 
 The quotients at \(u=v\) are understood by continuity.
+
+Define the regular and singular parts by
+\begin{align*}
+\widehat M^{\mathrm{reg}}_{ab}(u,v)&=uvf^r\Theta_{m-1}(f,g),\\
+\widehat M^{\mathrm{sing}}_{ab}(u,v)&=uvfg\Theta_{a-1}(f,g)\Theta_{b-1}(f,g)
+ v\frac{uf^K-vg^K}{u-v}.
+\end{align*}
+
+These series have nonnegative coefficients and satisfy
+\begin{equation}
+ \widehat M_{ab}=\widehat M^{\mathrm{reg}}_{ab}
+                         +\widehat M^{\mathrm{sing}}_{ab}.
+ \label{positive-kernel-decomposition}
+\end{equation}
+
+The multiplier \(uvfg\Theta_{a-1}(f,g)\Theta_{b-1}(f,g)\) and the regular part have critical values
+\begin{align}
+\left.uvfg\Theta_{a-1}(f,g)\Theta_{b-1}(f,g)\right|_{u=v=\rho_K}
+&=\rho_K^2ab\tau_K^{a+b},
+\label{singular-endpoint-mass}\\
+\widehat M^{\mathrm{reg}}_{ab}(\rho_K,\rho_K)
+&=\rho_K^2m\tau_K^{a+b-1}.
+\label{regular-entry-mass}
+\end{align}
+
+In particular,
+\[
+0\leq\rho_Ka\tau_K^a\leq \frac{a}{K+1}\leq1,\qquad
+0\leq\widehat M^{\mathrm{reg}}_{ab}(\rho_K,\rho_K)\leq\frac{1}{K+1}.
+\]
 \end{proposition}
 
 \begin{proof}
@@ -740,118 +769,153 @@ where the last equality uses \(uf^{K+1}=f-1\) and \(vg^{K+1}=g-1\). This proves 
 \frac{\Theta_{K-r}-fg\Theta_{K-r-1}}{\Theta_K-fg\Theta_{K-1}}.
 \]
 Using the same two identities simplifies this expression to \eqref{chain-matrix-entry}.
-\end{proof}
 
-Define the regular and singular parts by
-\begin{align*}
-\widehat M^{\mathrm{reg}}_{ab}(u,v)&=uvf^r\Theta_{m-1}(f,g),\\
-\widehat M^{\mathrm{sing}}_{ab}(u,v)&=uvfg\Theta_{a-1}(f,g)\Theta_{b-1}(f,g)
- v\frac{uf^K-vg^K}{u-v}.
-\end{align*}
-The divided difference is a formal power series, with nonnegative coefficients because \(zF_K(z)^K\) has nonnegative coefficients.
-
-\begin{lemma}[Nonnegative split]
-\label{positive-kernel-split}
-For \(1\leq a,b\leq K\), these nonnegative series satisfy
-\begin{equation}
- \widehat M_{ab}=\widehat M^{\mathrm{reg}}_{ab}
-                         +\widehat M^{\mathrm{sing}}_{ab}.
- \label{positive-kernel-decomposition}
-\end{equation}
-
-The multiplier \(uvfg\Theta_{a-1}(f,g)\Theta_{b-1}(f,g)\) and the regular part have critical values
-\begin{align}
-\left.uvfg\Theta_{a-1}(f,g)\Theta_{b-1}(f,g)\right|_{u=v=\rho_K}
-&=\rho_K^2ab\tau_K^{a+b},
-\label{singular-endpoint-mass}\\
-\widehat M^{\mathrm{reg}}_{ab}(\rho_K,\rho_K)
-&=\rho_K^2m\tau_K^{a+b-1}.
-\label{regular-entry-mass}
-\end{align}
-
-In particular,
-\[
-0\leq\rho_Ka\tau_K^a\leq \frac{a}{K+1}\leq1,\qquad
-0\leq\widehat M^{\mathrm{reg}}_{ab}(\rho_K,\rho_K)\leq\frac{1}{K+1}.
-\]
-
-\end{lemma}
-
-\begin{proof}
 In \eqref{chain-matrix-entry}, write \(uf^r-vg^r=f^r(u-v)+v(f^r-g^r)\) and use
 \[
 f^r-g^r=(f-g)\Theta_{r-1}(f,g),\qquad
 \frac{v(f-g)}{u-v}=fgv\frac{uf^K-vg^K}{u-v}.
 \]
-This proves the decomposition and coefficient positivity. At \(u=v=\rho_K\), use \(\Theta_j(\tau_K,\tau_K)=(j+1)\tau_K^j\) to obtain \eqref{singular-endpoint-mass} and \eqref{regular-entry-mass}. The bounds follow from \(\rho_K\tau_K^K=\frac{1}{K+1}\) and \(1\leq a,b\leq K\).
+This proves the decomposition. Positivity follows from the nonnegative coefficients of \(zF_K(z)^K\). The asymmetric split is allowed because the two edge sides have a fixed order. At \(u=v=\rho_K\), use \(\Theta_j(\tau_K,\tau_K)=(j+1)\tau_K^j\) to obtain \eqref{singular-endpoint-mass} and \eqref{regular-entry-mass}. The bounds follow from \(\rho_K\tau_K^K=\frac{1}{K+1}\) and \(1\leq a,b\leq K\).
 \end{proof}
 
-\subsection{Proof of the coefficient estimates}
+\subsection{Scalar coefficients and convolution}
 \label{chain-coefficient-proof}
 
-We use the uniform estimates for powers of \(F_K\) from Lemma~\ref{uniform-fuss-estimates} in Appendix~\ref{uniform-coefficients-appendix}. They control the finite multipliers, including the end-chain and corner factors, because their tree-series exponents grow at most proportionally to the number of matrix factors. The remaining divided difference has coefficients depending on the total of the two indices. To express them, define
+The divided difference has coefficients depending only on the sum of the two indices. Write
 \[
  zF_K(z)^K=1-F_K(z)^{-1}
  =\sum_{m\geq1}b_{K,m}z^m,\qquad b_{K,0}=0.
 \]
-For integers \(x,y\geq0\), the divided difference in the singular part satisfies
+We first record the scalar estimates used in the convolution below.
+
+\begin{lemma}[Uniform coefficients]
+\label{uniform-fuss-estimates}
+For each fixed \(c_0<\infty\), there is \(C=C(c_0)\) such that, for \(K\geq1\), \(\nu,m,M\in\mathbb Z_{\geq0}\), and \(\nu\leq c_0(K+1)\),
+\begin{align}
+\tau_K^{-\nu}\rho_K^m[z^m]F_K(z)^\nu&\leq C(m+1)^{-3/2},
+\label{uniform-F-power}\\
+\sum_{m>M}\tau_K^{-\nu}\rho_K^m[z^m]F_K(z)^\nu&\leq C(M+1)^{-1/2}.
+\label{uniform-F-tail}
+\end{align}
+
+Moreover, for \(m\geq1\),
+\begin{align}
+b_{K,m}&=\frac{K}{(K+1)((K+1)m-1)}\binom{(K+1)m}{m},
+\label{B-coefficient}\\
+\rho_K^mb_{K,m}&\leq\frac{C}{K+1}(m+1)^{-3/2},
+\label{B-upper-bound}\\
+\rho_K^mb_{K,m}&=\frac{\sqrt K}{\sqrt{2\pi}\,(K+1)^{3/2}m^{3/2}}\bigl(1+O(m^{-1})\bigr).
+\label{B-asymptotic}
+\end{align}
+
+The last error is uniform in \(K\).
+\end{lemma}
+
+\begin{proof}
+For \(\nu=0\), the first two estimates follow from \(F_K^0=1\). For \(\nu\geq1\), Lagrange inversion gives
+\[
+[z^m]F_K(z)^\nu=\frac{\nu}{(K+1)m+\nu}\binom{(K+1)m+\nu}{m}.
+\]
+If \(X\) is binomial with parameters \((K+1)m+\nu\) and \(\frac{1}{K+1}\), then
+\[
+\tau_K^{-\nu}\rho_K^m[z^m]F_K(z)^\nu
+=\frac{\nu}{(K+1)m+\nu}\mathbb P(X=m).
+\]
+For \(m\geq1\), Stirling's bounds give \(\mathbb P(X=m)\leq C(m+1)^{-1/2}\), while \(\nu/((K+1)m+\nu)\leq C/(m+1)\). This proves \eqref{uniform-F-power}; summing proves \eqref{uniform-F-tail}. Finally, \(b_{K,m}=[z^{m-1}]F_K(z)^K\). Apply the same formula and Stirling's bounds to obtain \eqref{B-coefficient}--\eqref{B-asymptotic}.
+\end{proof}
+
+The definition of \(b_{K,m}\) gives, for integers \(p,q\geq0\),
 \begin{equation}
-[u^xv^y]\left(v\frac{uF_K(u)^K-vF_K(v)^K}{u-v}\right)
-=\mathbf1_{\{y\geq1\}}b_{K,x+y}.
+[u^p v^q]\left(v\frac{uF_K(u)^K-vF_K(v)^K}{u-v}\right)
+=\mathbf1_{\{q\geq1\}}b_{K,p+q}.
 \label{critical-coefficient}
 \end{equation}
+The following estimate applies to its finite multiplier, with or without the end-chain and corner factors.
 
-\begin{proof}[Proof of Proposition~\ref{chain-coefficient-bounds}]
-We work in the reversed indices, with \(a=K-i\) and \(b=K-j\). The constants satisfy
+\begin{lemma}[Convolution with the divided difference]
+\label{chain-multiplier-convolution}
+Fix a constant \(0\leq c_0<\infty\) and an integer \(s_0\geq0\). Let \(A(u,v)\) be a nonzero finite nonnegative linear combination of terms
 \[
- \begin{aligned}
- \rho_K^2ab\tau_K^{a+b}
- &=\frac{(K-i)(K-j)\tau_K^{-i-j}}{(K+1)^2},\\
- \rho_K^2\min\{a,b\}\tau_K^{a+b-1}
- &=\frac{\min\{K-i,K-j\}\tau_K^{-i-j-1}}{(K+1)^2}.
-\end{aligned}
+ u^{\alpha}v^{\beta}F_K(u)^\mu F_K(v)^\nu,
+ \qquad 0\leq \alpha,\beta\leq s_0,\qquad
+ 0\leq\mu,\nu\leq c_0(K+1).
 \]
-Let \(x,y\) be the coefficient indices. Normalize the factor preceding the divided difference by setting
+Here \(\alpha,\beta,\mu,\nu\) are nonnegative integers. The coefficients and the number of terms may depend on \(K\). Its normalized coefficients
 \[
-t_{pq}=\frac{\rho_K^{p+q}[u^pv^q]
- \bigl(uvfg\Theta_{a-1}(f,g)\Theta_{b-1}(f,g)\bigr)}{\rho_K^2ab\tau_K^{a+b}}.
+ t_{rs}=\frac{\rho_K^{r+s}[u^r v^s]A(u,v)}{A(\rho_K,\rho_K)}
 \]
-These coefficients are nonnegative and sum to one by \eqref{singular-endpoint-mass}. The factor is a sum of monomials times \(F_K(u)^\mu F_K(v)^\nu\), with \(0\leq\mu,\nu\leq2K\). Lemma~\ref{uniform-fuss-estimates} gives
+are nonnegative, sum to one, and satisfy
 \[
- t_{pq}\leq C(p+1)^{-3/2}(q+1)^{-3/2}.
+ t_{rs}\leq C(r+1)^{-3/2}(s+1)^{-3/2}.
 \]
-The regular part, divided by its critical value, has the same bound, proving \eqref{regular-entry-bound}. For the singular part, convolve \(t_{pq}\) with \eqref{critical-coefficient} and use \eqref{B-upper-bound}. The inequality
+Moreover, for integers \(p,q\geq0\),
 \[
- \sum_{q=0}^m(q+1)^{-3/2}(m-q+1)^{-3/2}
+ \frac{\rho_K^{p+q}}{A(\rho_K,\rho_K)}
+ [u^p v^q]\left(A(u,v)\,v
+       \frac{uF_K(u)^K-vF_K(v)^K}{u-v}\right)
+ \leq\frac{C}{(K+1)(p+q+1)^{3/2}}.
+\]
+As \(\min\{p,q\}\to\infty\), the expression on the left is
+\[
+ \frac{\sqrt K}
+ {\sqrt{2\pi}(K+1)^{3/2}(p+q)^{3/2}}(1+o(1)).
+\]
+The constant and error are uniform in \(K\) and \(A\), with \(c_0,s_0\) fixed.
+\end{lemma}
+
+\begin{proof}
+For one term of \(A\), Lemma~\ref{uniform-fuss-estimates} gives the product bound, allowing the bounded shifts \(\alpha,\beta\). For the sum, normalization by \(A(\rho_K,\rho_K)\) gives a convex combination of these normalized coefficient arrays. This proves the first assertions without any dependence on the number of terms.
+
+Put \(n=p+q\). By \eqref{critical-coefficient}, the expression to estimate is
+\[
+ \sum_{r=0}^p\sum_{s=0}^{q-1}
+ t_{rs}\rho_K^{n-r-s}b_{K,n-r-s},
+\]
+with an empty sum when \(q=0\). The elementary inequality
+\[
+ \sum_{j=0}^m(j+1)^{-3/2}(m-j+1)^{-3/2}
  \leq C(m+1)^{-3/2}
 \]
-first bounds \(\sum_{p+q=m}t_{pq}\) and then its convolution with \(\rho_K^{x+y-m}b_{K,x+y-m}\). This gives \eqref{singular-entry-bound}.
+first gives \(\sum_{r+s=m}t_{rs}\leq C(m+1)^{-3/2}\). Applying it again with \eqref{B-upper-bound} proves the asserted upper bound.
 
-For the asymptotic formula, put \(n=x+y\). On \(p+q\leq n/2\), \eqref{B-asymptotic} gives
+For the asymptotic, first restrict to \(r+s\leq n/2\). Uniformly there, \eqref{B-asymptotic} gives
 \[
- \rho_K^{n-p-q}b_{K,n-p-q}
- =\frac{\sqrt K}{\sqrt{2\pi}\,(K+1)^{3/2}n^{3/2}}
-   \left(1+O\left(\frac{p+q+1}{n}\right)\right).
+ \rho_K^{n-r-s}b_{K,n-r-s}
+ =\frac{\sqrt K}{\sqrt{2\pi}(K+1)^{3/2}n^{3/2}}
+ \left(1+O\left(\frac{r+s+1}{n}\right)\right).
 \]
-The bound \(t_{pq}\leq C(p+1)^{-3/2}(q+1)^{-3/2}\) gives
+The product bound implies
 \[
-\sum_{p+q\leq n/2}(p+q+1)t_{pq}\leq C\sqrt n.
+ \sum_{r+s\leq n/2}(r+s+1)t_{rs}\leq C\sqrt n.
 \]
-The omitted probability is at most \(C\min\{x,y\}^{-1/2}\), including terms outside \(p\leq x\), \(q\leq y-1\).
+It also shows that the mass omitted by this restriction and by \(r\leq p,\ s\leq q-1\) is at most
+\(C((p+1)^{-1/2}+(q+1)^{-1/2})\). Thus the restricted sum has the claimed leading term.
 
-On \(p+q>n/2\), either \(p>n/4\) or \(q>n/4\). For \(q>n/4\), \eqref{B-upper-bound} and the product bound on \(t_{pq}\) give
+It remains to check that terms with \(r+s>n/2\) do not contribute at that scale; summability alone would not suffice near \(r+s=n\). Here either \(r>n/4\) or \(s>n/4\). For \(s>n/4\), use the product bound and \eqref{B-upper-bound}, noting that \((K+1)^{-1}\leq\sqrt{2K}/(K+1)^{3/2}\), to bound the contribution by
 \begin{align*}
-&\frac{C\sqrt K}{\sqrt{2\pi}\,(K+1)^{3/2}n^{3/2}}
- \sum_{p=0}^x(p+1)^{-3/2}\sum_{l\geq x-p+1}(l+1)^{-3/2}\\
-&\qquad\leq\frac{C\sqrt K}{\sqrt{2\pi}\,(K+1)^{3/2}n^{3/2}(x+1)^{1/2}}.
+ &\frac{C\sqrt K}{(K+1)^{3/2}n^{3/2}}
+ \sum_{r=0}^p(r+1)^{-3/2}
+       \sum_{\ell\geq p-r+1}(\ell+1)^{-3/2}\\
+ &\qquad\leq
+ \frac{C\sqrt K}{(K+1)^{3/2}n^{3/2}(p+1)^{1/2}}.
 \end{align*}
-The part with \(p>n/4\) has the same bound with \(y\) in place of \(x\). Together these estimates prove the uniform asymptotic \eqref{singular-entry-asymptotic}.
+In the first line, \(\ell=n-r-s\); the second follows by summing its tail and splitting the remaining sum at \(r=p/2\). The part with \(r>n/4\) is bounded in the same way, with \(q\) in place of \(p\). Both are negligible uniformly as \(\min\{p,q\}\to\infty\).
+\end{proof}
 
+\begin{proof}[Proof of Proposition~\ref{chain-coefficient-bounds}]
+Set \(a=K-i\), \(b=K-j\). Both the singular multiplier \(uvfg\Theta_{a-1}\Theta_{b-1}\) and the regular part \(uvf^r\Theta_{m-1}\) have shifts one and tree-series exponents at most \(2K\) in each variable. Their critical values are
+\[
+ \rho_K^2ab\tau_K^{a+b}
+ =\frac{(K-i)(K-j)\tau_K^{-i-j}}{(K+1)^2},\qquad
+ \rho_K^2m\tau_K^{a+b-1}
+ =\frac{\min\{K-i,K-j\}\tau_K^{-i-j-1}}{(K+1)^2}.
+\]
+Apply Lemma~\ref{chain-multiplier-convolution} to the split in Proposition~\ref{positive-kernel-split}: its convolution bound and asymptotic give \eqref{singular-entry-bound} and \eqref{singular-entry-asymptotic}, and its normalized product bound gives \eqref{regular-entry-bound}.
 \end{proof}
 
 \subsection{Including the end chains}
 
-Multiplying by an end-chain factor convolves the matrix coefficients with a sequence that, after critical normalization and division by its critical value, has total mass one. This preserves the leading asymptotic up to the end-chain critical value. The regular part and direct chains retain the smaller product bound. Use the end-chain notation from Section~\ref{end-chain-encoding-preimages}.
+We now include the end chains from Section~\ref{end-chain-encoding-preimages}. Their critical values multiply the leading constant; the regular part and direct chains retain the product bound.
 
 \begin{lemma}[Coefficients of a decorated edge]
 \label{decorated-edge-coefficient-estimates}
@@ -860,32 +924,25 @@ For every edge decoration \(\delta_e\), there is a decomposition
  G_{\delta_e}=G_{\delta_e}^{\mathrm{sing}}
                   +G_{\delta_e}^{\mathrm{reg}}
 \]
-into series with nonnegative coefficients. For an edge with a block sequence and integers \(m_u,m_v\geq0\),
+into series with nonnegative coefficients. For an edge with a block sequence and integers \(p,q\geq0\), the critically normalized coefficients of
+\(G_{\delta_e}^{\mathrm{sing}}/[L_{\delta_x}(\rho_K,\rho_K)R_{\delta_y}(\rho_K,\rho_K)]\)
+satisfy \eqref{singular-entry-bound} with \(i=i_x\), \(j=i_y\).
+As \(\min\{p,q\}\to\infty\),
 \begin{equation}
- \frac{\rho_K^{m_u+m_v}[u^{m_u}v^{m_v}]G_{\delta_e}^{\mathrm{sing}}(u,v)}
- {L_{\delta_x}(\rho_K,\rho_K)R_{\delta_y}(\rho_K,\rho_K)}
- \leq
- \frac{C(K-i_x)(K-i_y)\tau_K^{-i_x-i_y}}
- {(K+1)^3(m_u+m_v+1)^{3/2}}.
- \label{decorated-edge-leading-bound}
-\end{equation}
-
-As \(\min\{m_u,m_v\}\to\infty\),
-\begin{equation}
- \frac{\rho_K^{m_u+m_v}[u^{m_u}v^{m_v}]G_{\delta_e}^{\mathrm{sing}}(u,v)}
+ \frac{\rho_K^{p+q}[u^p v^q]G_{\delta_e}^{\mathrm{sing}}(u,v)}
  {L_{\delta_x}(\rho_K,\rho_K)R_{\delta_y}(\rho_K,\rho_K)}
  =\frac{(K-i_x)(K-i_y)\tau_K^{-i_x-i_y}}{(K+1)^2}
-   \frac{\sqrt K}{\sqrt{2\pi}(K+1)^{3/2}(m_u+m_v)^{3/2}}
+   \frac{\sqrt K}{\sqrt{2\pi}(K+1)^{3/2}(p+q)^{3/2}}
    (1+o(1)).
  \label{decorated-edge-leading-asymptotic}
 \end{equation}
 
 For every decoration, the remainder has a finite critical value and satisfies
 \begin{equation}
- \rho_K^{m_u+m_v}[u^{m_u}v^{m_v}]G_{\delta_e}^{\mathrm{reg}}(u,v)
+ \rho_K^{p+q}[u^p v^q]G_{\delta_e}^{\mathrm{reg}}(u,v)
  \leq
  \frac{C G_{\delta_e}^{\mathrm{reg}}(\rho_K,\rho_K)}
- {(m_u+1)^{3/2}(m_v+1)^{3/2}}.
+ {(p+1)^{3/2}(q+1)^{3/2}}.
  \label{decorated-edge-remainder-bound}
 \end{equation}
 
@@ -893,7 +950,7 @@ For a direct chain, set \(G_{\delta_e}^{\mathrm{sing}}=0\) and \(G_{\delta_e}^{\
 \end{lemma}
 
 \begin{proof}
-For an edge with a block sequence, apply Lemma~\ref{positive-kernel-split} in \eqref{decorated-edge-preimage-series}:
+For an edge with a block sequence, apply Proposition~\ref{positive-kernel-split} in \eqref{decorated-edge-preimage-series}:
 \begin{equation}
  G_{\delta_e}^{\mathrm{sing}}
  =L_{\delta_x}(\mathsf M_K^{\mathrm{sing}})_{i_xi_y}R_{\delta_y},
@@ -903,19 +960,16 @@ For an edge with a block sequence, apply Lemma~\ref{positive-kernel-split} in \e
  \label{decorated-edge-positive-split}
 \end{equation}
 
-The two end-chain factors together have shifts at most two in each variable and tree-series exponents at most \(4K\), by \eqref{end-chain-factors}. Including them in the convolution proof of Proposition~\ref{chain-coefficient-bounds} raises the exponents to at most \(6K\) and the shifts to at most three. After division by the critical value, Lemma~\ref{uniform-fuss-estimates} still gives the same product bound and summable tails. Thus \eqref{singular-entry-bound} and \eqref{singular-entry-asymptotic}, with \(i=i_x,j=i_y\), give \eqref{decorated-edge-leading-bound} and \eqref{decorated-edge-leading-asymptotic}. The regular part has the same normalized product bound, proving \eqref{decorated-edge-remainder-bound}.
+Set \(a=K-i_x\) and \(b=K-i_y\). By \eqref{end-chain-factors}, the two end chains together have shifts at most two in each variable and tree-series exponents at most \(4K\). Multiplying them into \(uvfg\Theta_{a-1}\Theta_{b-1}\) gives shifts at most three and exponents at most \(6K\). Apply Lemma~\ref{chain-multiplier-convolution} to this enlarged multiplier. Its critical value is the product of \(L_{\delta_x}(\rho_K,\rho_K)\), \(R_{\delta_y}(\rho_K,\rho_K)\), and the value in \eqref{singular-endpoint-mass}. This proves the singular coefficient bound and \eqref{decorated-edge-leading-asymptotic}. Applying the lemma's normalized product bound to \(L_{\delta_x}\widehat M^{\mathrm{reg}}_{ab}R_{\delta_y}\) proves \eqref{decorated-edge-remainder-bound}.
 
-A direct chain has at most one internal lower turn, so it has at most two upper turns and at most four monotone runs. There are at most \(4K\) monotone vertices and three turns, each of which exposes at most \(K\) corners. Thus its series is \((uv)^t(F_K(u)F_K(v))^d\), with \(t\leq2\) and \(d\leq7K\). Apply Lemma~\ref{uniform-fuss-estimates} in each variable, allowing the bounded shifts, to prove \eqref{decorated-edge-remainder-bound} with \(G_{\delta_e}^{\mathrm{reg}}=G_{\delta_e}\).
+A direct chain has at most one internal lower turn, so it has at most two upper turns and at most four monotone runs. There are at most \(4K\) monotone vertices and three turns, each of which exposes at most \(K\) corners. Thus its series is \((uv)^t(F_K(u)F_K(v))^d\), with \(t\leq2\) and \(d\leq7K\). The normalized product bound in Lemma~\ref{chain-multiplier-convolution} proves \eqref{decorated-edge-remainder-bound} with \(G_{\delta_e}^{\mathrm{reg}}=G_{\delta_e}\).
 \end{proof}
 
-In the whole-graph product \(H_\delta\), the retained-vertex corner factors have the same exponent and shift bounds. The convolution argument therefore includes them, with their critical values multiplying the leading constant. Face marks are supplied by \eqref{exact-marked-coefficients}.
+In the whole-graph product \(H_\delta\), each side receives exactly one retained-vertex corner factor. Its tree-series exponent is \(O(K)\) and its monomial shift is bounded, by \eqref{corner-tree-table}. Including these factors in the corresponding edge multipliers still falls under Lemma~\ref{chain-multiplier-convolution}, with an absolute choice of \(c_0,s_0\), independently of the vertex degrees. Their critical values multiply the leading constants. The face marks are then supplied by \eqref{exact-marked-coefficients}.
 
-\subsection{Separating the leading edge terms}
+\paragraph{Separating the leading edge terms.}
 \label{edge-split-subsection}
-
-To use the local estimates in a whole graph, we collect terms according to the edges on which the leading kernel is absent. Each such edge has the stronger product bound; recording their positions will let us discard these terms after summing the side lengths.
-
-Apply Lemma~\ref{decorated-edge-coefficient-estimates} in each reconstruction product \(H_\delta\). For \(J\subseteq E(\Gamma)\), let \(H_{K,\Gamma}^J\) sum the terms using the singular part on every edge outside \(J\), and the regular part or a direct chain on every edge in \(J\). Keep all end-chain and corner factors. The coefficients are nonnegative, and \eqref{exact-marked-coefficients} becomes
+Apply Lemma~\ref{decorated-edge-coefficient-estimates} in each reconstruction product \(H_\delta\), recording the edges on which the singular term is absent. For \(J\subseteq E(\Gamma)\), let \(H_{K,\Gamma}^J\) sum the terms using the singular part on every edge outside \(J\), and the regular part or a direct chain on every edge in \(J\). Keep all end-chain and corner factors. The coefficients are nonnegative, and \eqref{exact-marked-coefficients} becomes
 \begin{equation}
  \mathfrak F_{K,\Gamma,\zeta}(n)
  =\sum_{J\subseteq E(\Gamma)}\sum_{m\in\Lambda_\Gamma(n)}
@@ -1007,7 +1061,7 @@ The independent vertex sums give \eqref{critical-level-sum}. Only the cyclic ord
 
 \smallskip
 \noindent\textit{The general color bound.}
-After dividing out the end-chain critical values, Lemmas~\ref{decorated-edge-coefficient-estimates} and \ref{positive-kernel-split} bound the singular term by \(C(K+1)^{-1}(m_e^u+m_e^v+1)^{-3/2}\), and the regular term by \(C(K+1)^{-1}(m_e^u+1)^{-3/2}(m_e^v+1)^{-3/2}\). A direct chain, divided by its critical value, has the latter product bound without \((K+1)^{-1}\). The normalized end-chain and corner coefficients have the same product bound. It remains to sum their critical values.
+After dividing out the end-chain critical values, Lemma~\ref{decorated-edge-coefficient-estimates} and Proposition~\ref{positive-kernel-split} bound the singular term by \(C(K+1)^{-1}(m_e^u+m_e^v+1)^{-3/2}\), and the regular term by \(C(K+1)^{-1}(m_e^u+1)^{-3/2}(m_e^v+1)^{-3/2}\). A direct chain, divided by its critical value, has the latter product bound without \((K+1)^{-1}\). The normalized end-chain and corner coefficients have the same product bound. It remains to sum their critical values.
 
 At a vertex \(v\), let \(a_v\) count the half-edges whose first step away from \(v\) decreases, and let \(b_v\) count the cyclically consecutive pairs of such half-edges. Count the two half-edges of a loop separately. Each pair counted by \(b_v\) gives an upper-turn corner, and hence a factor \(\rho_K\).
 
@@ -1059,6 +1113,61 @@ I_{\Gamma,\zeta}(x)
 
 Changing the omitted coordinates has absolute Jacobian one, so \(dy\) is well-defined and agrees with the side-count lattice \eqref{side-count-lattice}.
 
+The following elementary estimate controls the sums over the sides of one face. Its dependence on the number of sides will also be used when summing over all graphs.
+
+\begin{lemma}[A convolution estimate]
+\label{side-convolution-bound}
+\label{face-convolution-appendix}
+Let \(n,\ell_1,\ell_2\in\mathbb Z_{\geq0}\), and put \(c=\ell_1/4\). Then
+\begin{align}
+&n\sum_{\substack{x_1+\cdots+x_{\ell_1+\ell_2}=n\\x_i\geq0}}
+\prod_{i\leq\ell_1}(x_i+1)^{-3/4}
+\prod_{i>\ell_1}(x_i+1)^{-3/2} \notag\\
+&\qquad\leq C^{\ell_1+\ell_2}\sqrt{c+1}
+\left[e\left(1+\frac n{c+1}\right)\right]^c.
+\label{side-convolution-estimate}
+\end{align}
+Here \(C\) is an absolute constant.
+\end{lemma}
+
+\begin{proof}
+For \(t>0\), the binomial series gives
+\[
+[z^m](1-z)^{-t}
+=\prod_{j=1}^m\frac{j-1+t}{j},
+\]
+with the empty product equal to one. For
+\(t\in\{1/4,1/2,3/4\}\), these products are bounded above and below by absolute constant multiples of \((m+1)^{t-1}\).
+Indeed, taking logarithms and using
+\(\log(1-(1-t)/j)=-(1-t)/j+O(j^{-2})\) for \(j\geq2\)
+proves this assertion. Consequently, the convolution of the
+\(\ell_1>0\) factors of exponent \(3/4\) is bounded by
+\(C^{\ell_1}[z^n](1-z)^{-c}\).
+
+Convolution with \((m+1)^{-3/2}\) increases this bound by at most an absolute constant. For \(c\geq1\), this follows because the coefficients of \((1-z)^{-c}\) are nondecreasing and \(\sum_{m\geq0}(m+1)^{-3/2}<\infty\). For \(c\in\{1/4,1/2,3/4\}\), split the convolution at \(m=n/2\): the part with \(m\leq n/2\) is at most \(C(n+1)^{c-1}\), and the other part is at most
+\[
+C(n+1)^{-3/2}\sum_{j\leq n/2}(j+1)^{c-1}
+\leq C(n+1)^{c-3/2}
+\leq C(n+1)^{c-1}.
+\]
+Thus the full side convolution is bounded by
+\(C^{\ell_1+\ell_2}[z^n](1-z)^{-c}\).
+
+For \(n\geq1\), the product formula and the monotonicity of
+\(x\mapsto\log(1+c/x)\) give
+\begin{align*}
+n[z^n](1-z)^{-c}
+&=c\prod_{j=1}^{n-1}\left(1+\frac cj\right)\\
+&\leq c\exp\left(\int_0^{n-1}\log(1+c/x)\,dx\right)
+\leq c\left[e\left(1+\frac nc\right)\right]^c\\
+&\leq ec\left[e\left(1+\frac n{c+1}\right)\right]^c.
+\end{align*}
+The last step uses \((1+1/c)^c\leq e\).
+Since \(c=\ell_1/4\), the factor \(ec\) is absorbed by enlarging the absolute constant in \(C^{\ell_1}\sqrt{c+1}\).
+If \(\ell_1=0<\ell_2\), splitting at \(n/2\) shows that the convolution of two sequences \((m+1)^{-3/2}\) is bounded by \(C(n+1)^{-3/2}\); iteration gives the bound \(C^{\ell_2}(n+1)^{-3/2}\), and \(n(n+1)^{-3/2}\leq1\) finishes the proof.
+The cases \(n=0\) or \(\ell_1+\ell_2=0\) are immediate.
+\end{proof}
+
 \begin{lemma}[The side-length sum]
 \label{moving-fiber-riemann}
 Let \(K=K_N=o(N)\) and fix \((\Gamma,\zeta)\). Uniformly for \(n/a_N\) in a compact subset of \((0,\infty)^s\),
@@ -1082,7 +1191,7 @@ It remains to control the boundary. Use
 \[
  (a+b+1)^{-3/2}\leq(a+1)^{-3/4}(b+1)^{-3/4}.
 \]
-Bound each marked-point factor by its face total and apply Lemma~\ref{side-convolution-bound} in Appendix~\ref{face-convolution-appendix} separately on each face. For the boundary estimate, fix a side with \(m\leq\eta a_N\). If its face has \(d\geq2\) sides, then
+Bound each marked-point factor by its face total and apply Lemma~\ref{side-convolution-bound} separately on each face. For the boundary estimate, fix a side with \(m\leq\eta a_N\). If its face has \(d\geq2\) sides, then
 \[
  \sum_{m\leq\eta a_N}(m+1)^{-3/4}
        \leq C(\eta a_N+1)^{1/4},
@@ -1182,7 +1291,7 @@ For each edge outside \(J\), use
 \[
 (x+y+1)^{-3/2}\leq(x+1)^{-3/4}(y+1)^{-3/4}.
 \]
-Apply Lemma~\ref{side-convolution-bound} in Appendix~\ref{face-convolution-appendix} on each face. The factor for choosing the marked point on face \(j\) is at most \(n_j\). Let \(c_j\) be one quarter of the number of sides on face \(j\) belonging to edges outside \(J\), so \(\sum_jc_j=k/2\).
+Apply Lemma~\ref{side-convolution-bound} on each face. The factor for choosing the marked point on face \(j\) is at most \(n_j\). Let \(c_j\) be one quarter of the number of sides on face \(j\) belonging to edges outside \(J\), so \(\sum_jc_j=k/2\).
 Since \(n_j+c_j+1\leq p+|E|\), the product of the face bounds is at most
 \[
 C_s^{|E|}(p+|E|)^{k/2}\prod_{j=1}^s(c_j+1)^{-c_j+1/2}.
@@ -1514,80 +1623,6 @@ For a fixed cutoff \(H\geq1\), the sum of differences over \(-1\leq h<H\) tends 
 uniformly on the stated range. The same bounds show that these cumulants are uniformly bounded.
 
 Apply \eqref{cumulant-comparison} to each block in the moment--cumulant identity \eqref{cumulant-convention}. Uniform boundedness makes the corresponding products differ by \(o(1)\), and the finite partition sum gives \eqref{main-limit}.
-\end{proof}
-
-\appendix
-
-\section{Uniform coefficients for the tree series}
-\label{uniform-coefficients-appendix}
-
-These scalar estimates control the chain coefficients and the finite tree factors in the decoration sum. The notation agrees with Section~\ref{uniform-analysis-section}.
-
-\begin{lemma}[Uniform coefficients]
-\label{uniform-fuss-estimates}
-For each fixed \(c_0<\infty\), there is \(C=C(c_0)\) such that, for \(K\geq1\), \(\nu,m,M\in\mathbb Z_{\geq0}\), and \(\nu\leq c_0(K+1)\),
-\begin{align}
-\tau_K^{-\nu}\rho_K^m[z^m]F_K(z)^\nu&\leq C(m+1)^{-3/2},
-\label{uniform-F-power}\\
-\sum_{m>M}\tau_K^{-\nu}\rho_K^m[z^m]F_K(z)^\nu&\leq C(M+1)^{-1/2}.
-\label{uniform-F-tail}
-\end{align}
-
-Moreover, for \(m\geq1\),
-\begin{align}
-b_{K,m}&=\frac{K}{(K+1)((K+1)m-1)}\binom{(K+1)m}{m},
-\label{B-coefficient}\\
-\rho_K^mb_{K,m}&\leq\frac{C}{K+1}(m+1)^{-3/2},
-\label{B-upper-bound}\\
-\rho_K^mb_{K,m}&=\frac{\sqrt K}{\sqrt{2\pi}\,(K+1)^{3/2}m^{3/2}}\bigl(1+O(m^{-1})\bigr).
-\label{B-asymptotic}
-\end{align}
-
-The last error is uniform in \(K\).
-\end{lemma}
-
-\begin{proof}
-For \(\nu=0\), the first two estimates follow from \(F_K^0=1\). For \(\nu\geq1\), Lagrange inversion gives
-\[
-[z^m]F_K(z)^\nu=\frac{\nu}{(K+1)m+\nu}\binom{(K+1)m+\nu}{m}.
-\]
-If \(X\) is binomial with parameters \((K+1)m+\nu\) and \(\frac{1}{K+1}\), then
-\[
-\tau_K^{-\nu}\rho_K^m[z^m]F_K(z)^\nu
-=\frac{\nu}{(K+1)m+\nu}\mathbb P(X=m).
-\]
-For \(m\geq1\), Stirling's bounds give \(\mathbb P(X=m)\leq C(m+1)^{-1/2}\), while \(\nu/((K+1)m+\nu)\leq C/(m+1)\). This proves \eqref{uniform-F-power}; summing proves \eqref{uniform-F-tail}. Finally, \(b_{K,m}=[z^{m-1}]F_K(z)^K\). Apply the same formula and Stirling's bounds to obtain \eqref{B-coefficient}--\eqref{B-asymptotic}.
-\end{proof}
-
-\section{A face convolution estimate}
-\label{face-convolution-appendix}
-
-The following estimate controls the side-count sums on each face. Keeping the dependence on the number of sides explicit lets us use it both for the fixed-graph limit and for the bound over all graphs.
-
-\begin{lemma}[A convolution estimate]
-\label{side-convolution-bound}
-Let \(n,\ell_1,\ell_2\in\mathbb Z_{\geq0}\), and put \(c=\ell_1/4\). Then
-\begin{align}
-&n\sum_{\substack{x_1+\cdots+x_{\ell_1+\ell_2}=n\\x_i\geq0}}
-\prod_{i\leq\ell_1}(x_i+1)^{-3/4}
-\prod_{i>\ell_1}(x_i+1)^{-3/2} \notag\\
-&\qquad\leq C^{\ell_1+\ell_2}\sqrt{c+1}
-\left[e\left(1+\frac n{c+1}\right)\right]^c.
-\label{side-convolution-estimate}
-\end{align}
-
-\end{lemma}
-
-\begin{proof}
-The convolution of the factors with exponent \(3/2\) is bounded by
-\[
-C^{\ell_2}(n+1)^{-3/2}.
-\]
-For \(\ell_1>0\), compare each factor with the coefficients of \((1-z)^{-1/4}\). With \(\Gamma\) denoting the gamma function, their convolution is bounded by
-\[
-C^{\ell_1}\frac{\Gamma(n+c)}{\Gamma(c)\Gamma(n+1)}.
-\]
-Convolving with one factor of exponent \(3/2\) preserves this bound up to an absolute constant. For \(c\geq1\), this follows because the displayed coefficients increase with \(n\). For \(c=1/4,1/2,3/4\), split the convolution at \(n/2\) and use the powers \((n+1)^{c-1}\) and \((n+1)^{-3/2}\). Repeating this step handles all \(\ell_2\) factors. Multiplication by \(n\) and Stirling's formula give \eqref{side-convolution-estimate}. If \(\ell_1=0\), use \(n(n+1)^{-3/2}\leq1\).
 \end{proof}
 
 \begin{thebibliography}{LZ25}

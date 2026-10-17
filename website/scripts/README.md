@@ -198,14 +198,14 @@ the separately defined generating coefficient are kept distinct.
 The TeX uses `\leansymbol{ID}{original math}` inside formulas and
 `\leanequation{LABEL}` after mapped displays. Its removable macro and equation
 annotation blocks leave the mathematical manuscript byte-identical to the
-approved illustrated baseline after stripping. The generated metadata records the current clickable symbol occurrences;
+approved author baseline after stripping. The generated metadata records the current clickable symbol occurrences;
 the key also includes glossary-only objects and composed expressions. Whole composite estimates are not automatically linked over the
 top of their constituent named symbols.
 
 To refresh annotations from the existing reviewed `match` spellings:
 
 ```powershell
-python scripts/annotate_navigation.py --source "../product RMT.tex" --original "../development/manuscript-original-before-lean-annotations/product RMT.tex"
+python scripts/annotate_navigation.py --source scripts/annotated-product-RMT.tex --original scripts/manuscript-baseline.tex
 ```
 
 This is an intentional in-place annotation command. It first checks the
@@ -220,7 +220,7 @@ Regenerate the paper, validate its formulas, then run both correspondence
 audits and the navigation tests. `audit_navigation_coverage.py` checks the exact
 current map, all annotation targets, source hashes and signatures, and the
 formula hashes of unnumbered displays. `qa/navigation-coverage.json` is source
-and document evidence; the separate 531-module Lean certificate retains its
+and document evidence; the separate fresh Lean closure certificate retains its
 own scope. `frontend-tests/test-navigation.cjs` exercises lookup, fragment
 trust, roles, source actions, the key, equation controls, and overlay history.
 
@@ -238,9 +238,10 @@ The author-requested revision is recorded in `qa/manuscript-revision.json`;
 `manuscript-baseline.tex` is its approved unannotated source. All annotation
 audits compare that revision, while an independent historical hash protects
 the original main theorem. Figures use `\paperfigure{slug}`, local SVG assets
-and `figure_manifest.json`; alphabetic appendix counters follow LaTeX.
+and `figure_manifest.json`. The parser supports unnumbered paragraph headings
+and alphabetic appendix counters; the current author source has no appendices.
 
-`package_manuscript.py --source "../product RMT.tex"` prepares the current
+`package_manuscript.py --source scripts/annotated-product-RMT.tex` prepares the current
 TeX and vector-figure ZIP, validating every member and the rendered-source hash.
 The current PDF is compiled from the same author baseline. The online TeX
 contains reversible Lean navigation annotations; stripping them recovers

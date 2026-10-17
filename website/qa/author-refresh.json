@@ -1,0 +1,97 @@
+{
+  "status": "passed",
+  "checkedUtc": "2026-10-17T19:17:46.946594+00:00",
+  "authorAttachment": "7217842b-a6fd-4756-b92c-bd19d681d09a",
+  "exactAuthorStandaloneSha256": "77f3660f80577e1177095fa8fb7cbd0e915d4ffdf70c6ee650b96e751884f794",
+  "canonicalBaselineSha256": "4e36fb7b5cea9b34be91a47c855148f5f6418c7097fc6544c99b560b3289f2a6",
+  "annotatedTeXSha256": "23727e2a4da63a05516a4faeabd74d76df26c25c5dab5d9c76e1d9d34cc82b3d",
+  "pdfSha256": "d4ba64ab9b72fa3883b77c4b7d97e0816d64e8defc4de02603b9618535c3960c",
+  "pdfPages": 34,
+  "mainTheoremTextUnchanged": true,
+  "figureAssetsUnchanged": true,
+  "numberedStatements": 36,
+  "selectedLeanDeclarations": 454,
+  "explicitLeanReferences": 167,
+  "equationLinks": 71,
+  "inlineSymbolLinks": 498,
+  "leanCleanup": {
+    "theoremsRemoved": 4,
+    "definitionsRemoved": 1,
+    "obsoleteInterfaceLinesRemoved": 97
+  },
+  "leanAlignment": {
+    "generalFiniteMultiplierProved": true,
+    "arbitraryFixedBounds": true,
+    "thresholdBeforeFactorCountAndMultiplier": true,
+    "exactRawLeadingTerm": true,
+    "actualLiteralEdgeProofUsesGeneralTheorem": true,
+    "oldLiteralConclusionsPreserved": true
+  },
+  "modulesVerified": 534,
+  "mainCertificateCheckedUtc": "2026-10-17T19:16:51.4350875Z",
+  "convolutionAuditSelectedTargets": 7,
+  "convolutionAuditSourceSha256": "8fbc9747b50d7751057107acc1d3d62c82c5168e498177452d1d546d9ecdac4a",
+  "convolutionAuditLogSha256": "65fb02e93aa45a70f9b59cac2b70935a74f5d07ff9bfd0b812d2fa0ba2937674",
+  "convolutionAuditValidationSha256": "2e4d66d91279d4db18f95fdf601e10b6f23ae3520200ae85580194ce72a63574",
+  "sourceClosureFreshlyBuilt": true,
+  "sourceChecks": {
+    "status": "passed",
+    "checkedUtc": "2026-10-17T19:17:08.409936+00:00",
+    "checks": [
+      {
+        "name": "proof-index",
+        "exitCode": 0
+      },
+      {
+        "name": "paper",
+        "exitCode": 0
+      },
+      {
+        "name": "source-package",
+        "exitCode": 0
+      },
+      {
+        "name": "math",
+        "exitCode": 0
+      },
+      {
+        "name": "parser",
+        "exitCode": 0
+      },
+      {
+        "name": "navigation",
+        "exitCode": 0
+      },
+      {
+        "name": "packaging",
+        "exitCode": 0
+      },
+      {
+        "name": "frontend-render",
+        "exitCode": 0
+      },
+      {
+        "name": "frontend-navigation",
+        "exitCode": 0
+      },
+      {
+        "name": "statement-coverage",
+        "exitCode": 0
+      },
+      {
+        "name": "navigation-coverage",
+        "exitCode": 0
+      }
+    ],
+    "modulesVerified": 534,
+    "leanCertificateCheckedUtc": "2026-10-17T19:16:51.4350875Z",
+    "selectedPaperDeclarations": 454,
+    "numberedStatements": 36,
+    "figures": 9,
+    "inlineSymbolLinks": 498,
+    "explicitLeanReferences": 167,
+    "equationLinks": 71
+  },
+  "mathematicalReview": "author-refresh-new-convolution-contract-audit.md",
+  "remainingScopeNote": "The stronger Berry–Esseen rate in the unchanged one-face proof remains outside the literal Lean scope; the required uniform convergence is proved."
+}

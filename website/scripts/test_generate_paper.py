@@ -107,6 +107,31 @@ class ReproducibilityTests(unittest.TestCase):
 
 
 class ParserTests(unittest.TestCase):
+    def test_paragraph_target_does_not_attach_to_the_previous_equation(self):
+        p = PaperParser(small_paper(r"""
+\section{Main}\subsection{Part}\label{part}
+\begin{equation}x=y\label{before}\end{equation}
+\paragraph{Details and bounds.}\label{details}More text.
+\begin{lemma}\label{after}Result.\end{lemma}
+\begin{equation}y=z\label{after-eq}\end{equation}
+"""))
+        root = p.parse()
+        target = p.bindings['details']
+        self.assertEqual(target['kind'], 'heading')
+        self.assertEqual(target['level'], 4)
+        self.assertIsNone(target['number'])
+        self.assertEqual(p.label_map['details']['kind'], 'paragraph')
+        self.assertEqual(p.uid_map[target['_parentUid']]['id'], 'part')
+        self.assertNotEqual(target['id'], p.label_map['before']['id'])
+        self.assertEqual(p.label_map['before']['number'], '1.1')
+        self.assertEqual(p.label_map['after-eq']['number'], '1.2')
+        self.assertEqual(p.label_map['after']['number'], '1.1')
+        rendered = ''.join(p.render(n) for n in root)
+        self.assertIn('paper-paragraph-heading', rendered)
+        self.assertIn('Details and bounds.</h5>', rendered)
+        self.assertNotIn(r'\paragraph', rendered)
+        self.assertFalse(p.diagnostics)
+
     def test_explicit_lean_references_keep_order_and_statement_ownership(self):
         p = PaperParser(small_paper(r"""
 \section{A}
@@ -381,7 +406,10 @@ class ActualManuscriptTests(unittest.TestCase):
         self.assertEqual(self.paper["labels"]["main-theorem"]["number"], "1.1")
         self.assertEqual(self.paper["labels"]["main-limit"]["number"], "1.3")
         appendix_sections = [section for section in self.paper["sections"] if section.get("appendix")]
-        self.assertEqual([section["number"] for section in appendix_sections], ["A", "B"])
+        baseline_appendices = [node for node in self.baseline.nodes
+                               if node["kind"] == "heading" and node["level"] == 1 and node["appendix"]]
+        self.assertEqual([section["number"] for section in appendix_sections],
+                         [node["number"] for node in baseline_appendices])
         for statement in self.paper["statements"]:
             parsed = next(n for n in self.parser.nodes if n["kind"] == "statement" and n["id"] == statement["id"])
             self.assertEqual(statement["sectionId"], self.paper["sections"][parsed["sectionIndex"] - 1]["id"])

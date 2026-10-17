@@ -33,7 +33,10 @@ With this directory saved as `website` inside the Lean project, run:
 
 ```powershell
 python scripts/build_proof_data.py --project .. --output dist
-python scripts/generate_paper.py --source "../product RMT.tex" --lean-root ..
+python scripts/annotate_manuscript.py --source scripts/manuscript-baseline.tex --lean-root .. --output scripts/annotated-product-RMT.tex
+python scripts/annotate_navigation.py --source scripts/annotated-product-RMT.tex --original scripts/manuscript-baseline.tex
+python scripts/generate_paper.py --source scripts/annotated-product-RMT.tex --lean-root ..
+python scripts/package_manuscript.py --source scripts/annotated-product-RMT.tex
 python scripts/test_generate_paper.py
 python scripts/validate_math.py
 python scripts/test_proof_data.py
@@ -49,9 +52,12 @@ constructs, missing labels, and unresolved references. The math validator
 checks every formula with the bundled KaTeX library. See `scripts/README.md`
 for its schema and command options.
 
-The illustrated revision adds nine original diagrams with TeX-rendered mathematics, shorter definitions,
-and proved reconstruction identities, puts the chain estimate first, and moves
-two technical lemmas to Appendices A and B. Its main theorem is unchanged.
+The latest author version retains the nine diagrams and puts the chain estimate
+first. Section 4 combines the matrix formula with its positive split, then gives
+the scalar estimates and a general finite-multiplier convolution lemma. The face
+convolution estimate is now in Section 5; there are no appendices. The main
+theorem is unchanged. The corresponding Lean proof now uses the general
+finite-multiplier theorem in the actual decorated-edge calculation.
 The TeX annotations preserve the approved revised baseline byte for byte;
 `qa/manuscript-revision.json` identifies that baseline and the superseded source.
 Their source audit checks exact declaration names, signatures, current lines and file hashes.

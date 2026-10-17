@@ -9,6 +9,7 @@ dist/downloads/*.log -text
 scripts/annotated-product-RMT.tex -text
 scripts/*.json -text
 qa/*.json -text
+qa/*.log -text
 qa/pdf-qa.md -text
 dist/*.json -text
 dist/figures/* -text

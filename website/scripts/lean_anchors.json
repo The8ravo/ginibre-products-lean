@@ -240,8 +240,7 @@
     ],
     "role": "component",
     "note": "Uniform product bound for the regular chain coefficients.",
-    "statementLabels": [],
-    "statementNotes": {}
+    "statementLabels": []
   },
   {
     "file": "GinibreProducts/Limits/LiteralSingularEdge.lean",
@@ -251,7 +250,7 @@
       "chain-coefficient-bounds"
     ],
     "role": "component",
-    "note": "Singular sum-length bound including the actual finite multiplier.",
+    "note": "Actual literal singular-edge bound obtained through the general finite-multiplier API and the LiteralFiniteMultiplier representation, boundedness and exact-mass bridge. LiteralBlockEdgeData includes the two end records and one retained corner on each side; this is not a bare-matrix or end-only G_delta wrapper. The original exact decoration mass and singular prefactor remain in the conclusion.",
     "statementLabels": []
   },
   {
@@ -685,7 +684,7 @@
       "chain-matrix-inverse"
     ],
     "statementNotes": {
-      "chain-matrix-inverse": "The entry formula is a coefficientwise divided difference, so its diagonal value is defined formally. Fin K indices are zero based: the paper indices a,b correspond to a.val+1,b.val+1. The determinant is proved as a cross-multiplied identity under the displayed tree-equation/nonzero hypotheses, not by dividing by f-g on the diagonal."
+      "chain-matrix-inverse": "COMPOSED correspondence for the merged chain-matrix and positive-split proposition. The entry formula is a coefficientwise divided difference, so its diagonal value is defined formally. Fin K indices are zero based: the paper indices a,b correspond to a.val+1,b.val+1. The determinant is proved as a cross-multiplied identity under the displayed tree-equation/nonzero hypotheses, not by dividing by f-g on the diagonal."
     }
   },
   {
@@ -862,7 +861,7 @@
       "chain-coefficient-bounds"
     ],
     "role": "component",
-    "note": "Uniform relative-error control for an actual decorated singular edge.",
+    "note": "Actual literal-edge relative error obtained from the general finite-multiplier error theorem through the corner-inclusive LiteralFiniteMultiplier bridge. The original exact decoration mass and zero-mass conclusion are retained; this is not an exact end-only G_delta wrapper.",
     "statementLabels": []
   },
   {
@@ -1075,7 +1074,7 @@
     ],
     "statementNotes": {
       "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire lemma for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices a=K-i_x,b=K-i_y, corresponding to Lean Fin K values a-1,b-1. Only the end factors and finite singular multiplier have finite critical masses; this does not assert a finite critical value for full block-chain G_delta or a uniform relative approximation of full G_delta by its singular part. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers.",
-      "chain-coefficient-bounds": "COMPOSED correspondence for the bare chain matrix: no single exported declaration states this entire proposition. The positive split and exact-mass regular bound are proved separately; the singular bound and uniform asymptotic compose the finite multiplier coefficient/mass estimates with the generic singular convolution bound and error theorem. The manuscript uses lower colors 0<=i,j<K; set a=K-i,b=K-j for the one-based distance indices in the formulas, corresponding to Lean Fin K values a-1,b-1. In particular rho_K^2*tau_K^(2K)=1/(K+1)^2 converts the mass factors to the displayed original-color factors. Source coefficient degrees x,y are the manuscript m_u,m_v. The literal-edge theorems with mandatory end and retained-corner prefixes are not literal wrappers for this bare matrix statement."
+      "chain-coefficient-bounds": "COMPOSED correspondence for the bare chain matrix: no single exported declaration states this entire proposition. The positive split and exact-mass regular bound are proved separately; the singular bound and uniform asymptotic compose the finite multiplier coefficient/mass estimates with the generic singular convolution bound and error theorem. The manuscript uses lower colors 0<=i,j<K; set a=K-i,b=K-j for the one-based distance indices in the formulas, corresponding to Lean Fin K values a-1,b-1. In particular rho_K^2*tau_K^(2K)=1/(K+1)^2 converts the mass factors to the displayed original-color factors. Source coefficient degrees x,y are the manuscript p,q. The literal-edge theorems with mandatory end and retained-corner prefixes are not literal wrappers for this bare matrix statement."
     }
   },
   {
@@ -1210,7 +1209,7 @@
       "chain-coefficient-bounds"
     ],
     "statementNotes": {
-      "chain-coefficient-bounds": "COMPOSED correspondence for the bare chain matrix: no single exported declaration states this entire proposition. The positive split and exact-mass regular bound are proved separately; the singular bound and uniform asymptotic compose the finite multiplier coefficient/mass estimates with the generic singular convolution bound and error theorem. The manuscript uses lower colors 0<=i,j<K; set a=K-i,b=K-j for the one-based distance indices in the formulas, corresponding to Lean Fin K values a-1,b-1. In particular rho_K^2*tau_K^(2K)=1/(K+1)^2 converts the mass factors to the displayed original-color factors. Source coefficient degrees x,y are the manuscript m_u,m_v. The literal-edge theorems with mandatory end and retained-corner prefixes are not literal wrappers for this bare matrix statement."
+      "chain-coefficient-bounds": "COMPOSED correspondence for the bare chain matrix: no single exported declaration states this entire proposition. The positive split and exact-mass regular bound are proved separately; the singular bound and uniform asymptotic compose the finite multiplier coefficient/mass estimates with the generic singular convolution bound and error theorem. The manuscript uses lower colors 0<=i,j<K; set a=K-i,b=K-j for the one-based distance indices in the formulas, corresponding to Lean Fin K values a-1,b-1. In particular rho_K^2*tau_K^(2K)=1/(K+1)^2 converts the mass factors to the displayed original-color factors. Source coefficient degrees x,y are the manuscript p,q. The literal-edge theorems with mandatory end and retained-corner prefixes are not literal wrappers for this bare matrix statement."
     }
   },
   {
@@ -3800,7 +3799,7 @@
     "navigationOnly": true,
     "statementNotes": {
       "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire lemma for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices a=K-i_x,b=K-i_y, corresponding to Lean Fin K values a-1,b-1. Only the end factors and finite singular multiplier have finite critical masses; this does not assert a finite critical value for full block-chain G_delta or a uniform relative approximation of full G_delta by its singular part. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers.",
-      "chain-coefficient-bounds": "COMPOSED correspondence for the bare chain matrix: no single exported declaration states this entire proposition. The positive split and exact-mass regular bound are proved separately; the singular bound and uniform asymptotic compose the finite multiplier coefficient/mass estimates with the generic singular convolution bound and error theorem. The manuscript uses lower colors 0<=i,j<K; set a=K-i,b=K-j for the one-based distance indices in the formulas, corresponding to Lean Fin K values a-1,b-1. In particular rho_K^2*tau_K^(2K)=1/(K+1)^2 converts the mass factors to the displayed original-color factors. Source coefficient degrees x,y are the manuscript m_u,m_v. The literal-edge theorems with mandatory end and retained-corner prefixes are not literal wrappers for this bare matrix statement."
+      "chain-coefficient-bounds": "COMPOSED correspondence for the bare chain matrix: no single exported declaration states this entire proposition. The positive split and exact-mass regular bound are proved separately; the singular bound and uniform asymptotic compose the finite multiplier coefficient/mass estimates with the generic singular convolution bound and error theorem. The manuscript uses lower colors 0<=i,j<K; set a=K-i,b=K-j for the one-based distance indices in the formulas, corresponding to Lean Fin K values a-1,b-1. In particular rho_K^2*tau_K^(2K)=1/(K+1)^2 converts the mass factors to the displayed original-color factors. Source coefficient degrees x,y are the manuscript p,q. The literal-edge theorems with mandatory end and retained-corner prefixes are not literal wrappers for this bare matrix statement."
     }
   },
   {
@@ -3816,7 +3815,7 @@
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
     "navigationOnly": true,
     "statementNotes": {
-      "chain-coefficient-bounds": "COMPOSED correspondence for the bare chain matrix: no single exported declaration states this entire proposition. The positive split and exact-mass regular bound are proved separately; the singular bound and uniform asymptotic compose the finite multiplier coefficient/mass estimates with the generic singular convolution bound and error theorem. The manuscript uses lower colors 0<=i,j<K; set a=K-i,b=K-j for the one-based distance indices in the formulas, corresponding to Lean Fin K values a-1,b-1. In particular rho_K^2*tau_K^(2K)=1/(K+1)^2 converts the mass factors to the displayed original-color factors. Source coefficient degrees x,y are the manuscript m_u,m_v. The literal-edge theorems with mandatory end and retained-corner prefixes are not literal wrappers for this bare matrix statement."
+      "chain-coefficient-bounds": "COMPOSED correspondence for the bare chain matrix: no single exported declaration states this entire proposition. The positive split and exact-mass regular bound are proved separately; the singular bound and uniform asymptotic compose the finite multiplier coefficient/mass estimates with the generic singular convolution bound and error theorem. The manuscript uses lower colors 0<=i,j<K; set a=K-i,b=K-j for the one-based distance indices in the formulas, corresponding to Lean Fin K values a-1,b-1. In particular rho_K^2*tau_K^(2K)=1/(K+1)^2 converts the mass factors to the displayed original-color factors. Source coefficient degrees x,y are the manuscript p,q. The literal-edge theorems with mandatory end and retained-corner prefixes are not literal wrappers for this bare matrix statement."
     }
   },
   {
@@ -3835,7 +3834,7 @@
     "navigationOnly": true,
     "statementNotes": {
       "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire lemma for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices a=K-i_x,b=K-i_y, corresponding to Lean Fin K values a-1,b-1. Only the end factors and finite singular multiplier have finite critical masses; this does not assert a finite critical value for full block-chain G_delta or a uniform relative approximation of full G_delta by its singular part. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers.",
-      "chain-coefficient-bounds": "COMPOSED correspondence for the bare chain matrix: no single exported declaration states this entire proposition. The positive split and exact-mass regular bound are proved separately; the singular bound and uniform asymptotic compose the finite multiplier coefficient/mass estimates with the generic singular convolution bound and error theorem. The manuscript uses lower colors 0<=i,j<K; set a=K-i,b=K-j for the one-based distance indices in the formulas, corresponding to Lean Fin K values a-1,b-1. In particular rho_K^2*tau_K^(2K)=1/(K+1)^2 converts the mass factors to the displayed original-color factors. Source coefficient degrees x,y are the manuscript m_u,m_v. The literal-edge theorems with mandatory end and retained-corner prefixes are not literal wrappers for this bare matrix statement."
+      "chain-coefficient-bounds": "COMPOSED correspondence for the bare chain matrix: no single exported declaration states this entire proposition. The positive split and exact-mass regular bound are proved separately; the singular bound and uniform asymptotic compose the finite multiplier coefficient/mass estimates with the generic singular convolution bound and error theorem. The manuscript uses lower colors 0<=i,j<K; set a=K-i,b=K-j for the one-based distance indices in the formulas, corresponding to Lean Fin K values a-1,b-1. In particular rho_K^2*tau_K^(2K)=1/(K+1)^2 converts the mass factors to the displayed original-color factors. Source coefficient degrees x,y are the manuscript p,q. The literal-edge theorems with mandatory end and retained-corner prefixes are not literal wrappers for this bare matrix statement."
     }
   },
   {
@@ -3854,7 +3853,7 @@
     "navigationOnly": true,
     "statementNotes": {
       "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire lemma for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices a=K-i_x,b=K-i_y, corresponding to Lean Fin K values a-1,b-1. Only the end factors and finite singular multiplier have finite critical masses; this does not assert a finite critical value for full block-chain G_delta or a uniform relative approximation of full G_delta by its singular part. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers.",
-      "chain-coefficient-bounds": "COMPOSED correspondence for the bare chain matrix: no single exported declaration states this entire proposition. The positive split and exact-mass regular bound are proved separately; the singular bound and uniform asymptotic compose the finite multiplier coefficient/mass estimates with the generic singular convolution bound and error theorem. The manuscript uses lower colors 0<=i,j<K; set a=K-i,b=K-j for the one-based distance indices in the formulas, corresponding to Lean Fin K values a-1,b-1. In particular rho_K^2*tau_K^(2K)=1/(K+1)^2 converts the mass factors to the displayed original-color factors. Source coefficient degrees x,y are the manuscript m_u,m_v. The literal-edge theorems with mandatory end and retained-corner prefixes are not literal wrappers for this bare matrix statement."
+      "chain-coefficient-bounds": "COMPOSED correspondence for the bare chain matrix: no single exported declaration states this entire proposition. The positive split and exact-mass regular bound are proved separately; the singular bound and uniform asymptotic compose the finite multiplier coefficient/mass estimates with the generic singular convolution bound and error theorem. The manuscript uses lower colors 0<=i,j<K; set a=K-i,b=K-j for the one-based distance indices in the formulas, corresponding to Lean Fin K values a-1,b-1. In particular rho_K^2*tau_K^(2K)=1/(K+1)^2 converts the mass factors to the displayed original-color factors. Source coefficient degrees x,y are the manuscript p,q. The literal-edge theorems with mandatory end and retained-corner prefixes are not literal wrappers for this bare matrix statement."
     }
   },
   {
@@ -3870,7 +3869,7 @@
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
     "navigationOnly": true,
     "statementNotes": {
-      "chain-coefficient-bounds": "COMPOSED correspondence for the bare chain matrix: no single exported declaration states this entire proposition. The positive split and exact-mass regular bound are proved separately; the singular bound and uniform asymptotic compose the finite multiplier coefficient/mass estimates with the generic singular convolution bound and error theorem. The manuscript uses lower colors 0<=i,j<K; set a=K-i,b=K-j for the one-based distance indices in the formulas, corresponding to Lean Fin K values a-1,b-1. In particular rho_K^2*tau_K^(2K)=1/(K+1)^2 converts the mass factors to the displayed original-color factors. Source coefficient degrees x,y are the manuscript m_u,m_v. The literal-edge theorems with mandatory end and retained-corner prefixes are not literal wrappers for this bare matrix statement."
+      "chain-coefficient-bounds": "COMPOSED correspondence for the bare chain matrix: no single exported declaration states this entire proposition. The positive split and exact-mass regular bound are proved separately; the singular bound and uniform asymptotic compose the finite multiplier coefficient/mass estimates with the generic singular convolution bound and error theorem. The manuscript uses lower colors 0<=i,j<K; set a=K-i,b=K-j for the one-based distance indices in the formulas, corresponding to Lean Fin K values a-1,b-1. In particular rho_K^2*tau_K^(2K)=1/(K+1)^2 converts the mass factors to the displayed original-color factors. Source coefficient degrees x,y are the manuscript p,q. The literal-edge theorems with mandatory end and retained-corner prefixes are not literal wrappers for this bare matrix statement."
     }
   },
   {
@@ -4530,7 +4529,6 @@
     "role": "definition",
     "note": "Actual phased periodic contour carrier, with a separate trivial size-zero carrier. The manuscript now introduces this tree class and series in unnumbered prose; this is a source correspondence, not a numbered-definition proof badge.",
     "statementLabels": [],
-    "statementNotes": {},
     "navigationOnly": true
   },
   {
@@ -4542,7 +4540,6 @@
     "role": "definition",
     "note": "Natural-coefficient series defined from actual finite contour counts at phase zero. The manuscript now introduces this tree class and series in unnumbered prose; this is a source correspondence, not a numbered-definition proof badge.",
     "statementLabels": [],
-    "statementNotes": {},
     "navigationOnly": true
   },
   {
@@ -4849,6 +4846,126 @@
     ],
     "statementNotes": {
       "exact-reconstruction": "The existing proposition is retained and made explicitly raw. Full correspondence combines the original fibre-to-presentation equivalence, packet equivalence, and exact unweighted packet count. Use literalUnsplitGraphCount, not a normalized graph-sector identity, as the count endpoint."
+    }
+  },
+  {
+    "file": "GinibreProducts/Estimates/FiniteFussMultiplier.lean",
+    "name": "series_eq_monomials",
+    "labels": [
+      "chain-multiplier-convolution"
+    ],
+    "role": "proof",
+    "note": "Exact representation of the actual general multiplier by the paper finite nonnegative monomial sum.",
+    "statementLabels": [
+      "chain-multiplier-convolution"
+    ],
+    "statementNotes": {
+      "chain-multiplier-convolution": "DIRECT formal correspondence for the general finite multiplier lemma, across the separate conclusion theorems. FiniteFussMultiplier has an arbitrary finite index type, nonnegative real weights, and natural shifts and exponents; Bounded c0 s0 is exactly the paper's two shift bounds and two exponent-ratio bounds. series_eq_monomials identifies its actual series with the displayed finite linear combination. total_mass identifies the convergent coefficient mass with its finite critical evaluation, and a nonzero series has strictly positive critical mass. The normalized-array theorems use the paper's nonzero-series assumption directly and prove nonnegativity, total mass one, and the product envelope. normalized_singular_coefficient_bound proves the all-index convolution bound. normalized_singular_convolution_uniform chooses its threshold before positive K, the finite type, all data and weights, and all degree pairs; only c0,s0 and the relative-error tolerance are fixed first. Its leading term bCoefficientLeading K (p+q) is exactly sqrt(K)/(sqrt(2*pi)*(K+1)^(3/2)*(p+q)^(3/2)). The explicit constants depend only on c0,s0 and may be enlarged to one common constant. Source degrees x,y are paper p,q. This is the full arbitrary-c0/s0 finite nonnegative multiplier class, without a bound on the number or weights of its terms."
+    }
+  },
+  {
+    "file": "GinibreProducts/Estimates/FiniteFussMultiplier.lean",
+    "name": "total_mass",
+    "labels": [
+      "chain-multiplier-convolution"
+    ],
+    "role": "proof",
+    "note": "Actual convergent critical coefficient mass equals the finite critical evaluation for every general multiplier.",
+    "statementLabels": [
+      "chain-multiplier-convolution"
+    ],
+    "statementNotes": {
+      "chain-multiplier-convolution": "DIRECT formal correspondence for the general finite multiplier lemma, across the separate conclusion theorems. FiniteFussMultiplier has an arbitrary finite index type, nonnegative real weights, and natural shifts and exponents; Bounded c0 s0 is exactly the paper's two shift bounds and two exponent-ratio bounds. series_eq_monomials identifies its actual series with the displayed finite linear combination. total_mass identifies the convergent coefficient mass with its finite critical evaluation, and a nonzero series has strictly positive critical mass. The normalized-array theorems use the paper's nonzero-series assumption directly and prove nonnegativity, total mass one, and the product envelope. normalized_singular_coefficient_bound proves the all-index convolution bound. normalized_singular_convolution_uniform chooses its threshold before positive K, the finite type, all data and weights, and all degree pairs; only c0,s0 and the relative-error tolerance are fixed first. Its leading term bCoefficientLeading K (p+q) is exactly sqrt(K)/(sqrt(2*pi)*(K+1)^(3/2)*(p+q)^(3/2)). The explicit constants depend only on c0,s0 and may be enlarged to one common constant. Source degrees x,y are paper p,q. This is the full arbitrary-c0/s0 finite nonnegative multiplier class, without a bound on the number or weights of its terms."
+    }
+  },
+  {
+    "file": "GinibreProducts/Estimates/FiniteFussMultiplier.lean",
+    "name": "criticalMass_pos_of_series_ne_zero",
+    "labels": [
+      "chain-multiplier-convolution"
+    ],
+    "role": "proof",
+    "note": "The paper nonzero-series assumption implies strictly positive critical mass.",
+    "statementLabels": [
+      "chain-multiplier-convolution"
+    ],
+    "statementNotes": {
+      "chain-multiplier-convolution": "DIRECT formal correspondence for the general finite multiplier lemma, across the separate conclusion theorems. FiniteFussMultiplier has an arbitrary finite index type, nonnegative real weights, and natural shifts and exponents; Bounded c0 s0 is exactly the paper's two shift bounds and two exponent-ratio bounds. series_eq_monomials identifies its actual series with the displayed finite linear combination. total_mass identifies the convergent coefficient mass with its finite critical evaluation, and a nonzero series has strictly positive critical mass. The normalized-array theorems use the paper's nonzero-series assumption directly and prove nonnegativity, total mass one, and the product envelope. normalized_singular_coefficient_bound proves the all-index convolution bound. normalized_singular_convolution_uniform chooses its threshold before positive K, the finite type, all data and weights, and all degree pairs; only c0,s0 and the relative-error tolerance are fixed first. Its leading term bCoefficientLeading K (p+q) is exactly sqrt(K)/(sqrt(2*pi)*(K+1)^(3/2)*(p+q)^(3/2)). The explicit constants depend only on c0,s0 and may be enlarged to one common constant. Source degrees x,y are paper p,q. This is the full arbitrary-c0/s0 finite nonnegative multiplier class, without a bound on the number or weights of its terms."
+    }
+  },
+  {
+    "file": "GinibreProducts/Estimates/FiniteFussMultiplier.lean",
+    "name": "normalized_nonneg",
+    "labels": [
+      "chain-multiplier-convolution"
+    ],
+    "role": "proof",
+    "note": "Nonnegativity of every normalized general-multiplier coefficient.",
+    "statementLabels": [
+      "chain-multiplier-convolution"
+    ],
+    "statementNotes": {
+      "chain-multiplier-convolution": "DIRECT formal correspondence for the general finite multiplier lemma, across the separate conclusion theorems. FiniteFussMultiplier has an arbitrary finite index type, nonnegative real weights, and natural shifts and exponents; Bounded c0 s0 is exactly the paper's two shift bounds and two exponent-ratio bounds. series_eq_monomials identifies its actual series with the displayed finite linear combination. total_mass identifies the convergent coefficient mass with its finite critical evaluation, and a nonzero series has strictly positive critical mass. The normalized-array theorems use the paper's nonzero-series assumption directly and prove nonnegativity, total mass one, and the product envelope. normalized_singular_coefficient_bound proves the all-index convolution bound. normalized_singular_convolution_uniform chooses its threshold before positive K, the finite type, all data and weights, and all degree pairs; only c0,s0 and the relative-error tolerance are fixed first. Its leading term bCoefficientLeading K (p+q) is exactly sqrt(K)/(sqrt(2*pi)*(K+1)^(3/2)*(p+q)^(3/2)). The explicit constants depend only on c0,s0 and may be enlarged to one common constant. Source degrees x,y are paper p,q. This is the full arbitrary-c0/s0 finite nonnegative multiplier class, without a bound on the number or weights of its terms."
+    }
+  },
+  {
+    "file": "GinibreProducts/Estimates/FiniteFussMultiplier.lean",
+    "name": "normalized_total_mass_of_series_ne_zero",
+    "labels": [
+      "chain-multiplier-convolution"
+    ],
+    "role": "proof",
+    "note": "Total normalized mass is one under exactly the paper nonzero-series assumption.",
+    "statementLabels": [
+      "chain-multiplier-convolution"
+    ],
+    "statementNotes": {
+      "chain-multiplier-convolution": "DIRECT formal correspondence for the general finite multiplier lemma, across the separate conclusion theorems. FiniteFussMultiplier has an arbitrary finite index type, nonnegative real weights, and natural shifts and exponents; Bounded c0 s0 is exactly the paper's two shift bounds and two exponent-ratio bounds. series_eq_monomials identifies its actual series with the displayed finite linear combination. total_mass identifies the convergent coefficient mass with its finite critical evaluation, and a nonzero series has strictly positive critical mass. The normalized-array theorems use the paper's nonzero-series assumption directly and prove nonnegativity, total mass one, and the product envelope. normalized_singular_coefficient_bound proves the all-index convolution bound. normalized_singular_convolution_uniform chooses its threshold before positive K, the finite type, all data and weights, and all degree pairs; only c0,s0 and the relative-error tolerance are fixed first. Its leading term bCoefficientLeading K (p+q) is exactly sqrt(K)/(sqrt(2*pi)*(K+1)^(3/2)*(p+q)^(3/2)). The explicit constants depend only on c0,s0 and may be enlarged to one common constant. Source degrees x,y are paper p,q. This is the full arbitrary-c0/s0 finite nonnegative multiplier class, without a bound on the number or weights of its terms."
+    }
+  },
+  {
+    "file": "GinibreProducts/Estimates/FiniteFussMultiplier.lean",
+    "name": "normalized_bound_of_series_ne_zero",
+    "labels": [
+      "chain-multiplier-convolution"
+    ],
+    "role": "proof",
+    "note": "Uniform product envelope for arbitrary fixed shift and exponent-ratio bounds, using the paper nonzero-series assumption.",
+    "statementLabels": [
+      "chain-multiplier-convolution"
+    ],
+    "statementNotes": {
+      "chain-multiplier-convolution": "DIRECT formal correspondence for the general finite multiplier lemma, across the separate conclusion theorems. FiniteFussMultiplier has an arbitrary finite index type, nonnegative real weights, and natural shifts and exponents; Bounded c0 s0 is exactly the paper's two shift bounds and two exponent-ratio bounds. series_eq_monomials identifies its actual series with the displayed finite linear combination. total_mass identifies the convergent coefficient mass with its finite critical evaluation, and a nonzero series has strictly positive critical mass. The normalized-array theorems use the paper's nonzero-series assumption directly and prove nonnegativity, total mass one, and the product envelope. normalized_singular_coefficient_bound proves the all-index convolution bound. normalized_singular_convolution_uniform chooses its threshold before positive K, the finite type, all data and weights, and all degree pairs; only c0,s0 and the relative-error tolerance are fixed first. Its leading term bCoefficientLeading K (p+q) is exactly sqrt(K)/(sqrt(2*pi)*(K+1)^(3/2)*(p+q)^(3/2)). The explicit constants depend only on c0,s0 and may be enlarged to one common constant. Source degrees x,y are paper p,q. This is the full arbitrary-c0/s0 finite nonnegative multiplier class, without a bound on the number or weights of its terms."
+    }
+  },
+  {
+    "file": "GinibreProducts/Limits/FiniteMultiplierConvolution.lean",
+    "name": "normalized_singular_coefficient_bound",
+    "labels": [
+      "chain-multiplier-convolution"
+    ],
+    "role": "proof",
+    "note": "All-index normalized singular convolution bound for the full arbitrary finite multiplier class.",
+    "statementLabels": [
+      "chain-multiplier-convolution"
+    ],
+    "statementNotes": {
+      "chain-multiplier-convolution": "DIRECT formal correspondence for the general finite multiplier lemma, across the separate conclusion theorems. FiniteFussMultiplier has an arbitrary finite index type, nonnegative real weights, and natural shifts and exponents; Bounded c0 s0 is exactly the paper's two shift bounds and two exponent-ratio bounds. series_eq_monomials identifies its actual series with the displayed finite linear combination. total_mass identifies the convergent coefficient mass with its finite critical evaluation, and a nonzero series has strictly positive critical mass. The normalized-array theorems use the paper's nonzero-series assumption directly and prove nonnegativity, total mass one, and the product envelope. normalized_singular_coefficient_bound proves the all-index convolution bound. normalized_singular_convolution_uniform chooses its threshold before positive K, the finite type, all data and weights, and all degree pairs; only c0,s0 and the relative-error tolerance are fixed first. Its leading term bCoefficientLeading K (p+q) is exactly sqrt(K)/(sqrt(2*pi)*(K+1)^(3/2)*(p+q)^(3/2)). The explicit constants depend only on c0,s0 and may be enlarged to one common constant. Source degrees x,y are paper p,q. This is the full arbitrary-c0/s0 finite nonnegative multiplier class, without a bound on the number or weights of its terms."
+    }
+  },
+  {
+    "file": "GinibreProducts/Limits/FiniteMultiplierConvolution.lean",
+    "name": "normalized_singular_convolution_uniform",
+    "labels": [
+      "chain-multiplier-convolution"
+    ],
+    "role": "proof",
+    "note": "Uniform raw-leading relative asymptotic, with a common threshold chosen before K and every allowed nonzero finite multiplier.",
+    "statementLabels": [
+      "chain-multiplier-convolution"
+    ],
+    "statementNotes": {
+      "chain-multiplier-convolution": "DIRECT formal correspondence for the general finite multiplier lemma, across the separate conclusion theorems. FiniteFussMultiplier has an arbitrary finite index type, nonnegative real weights, and natural shifts and exponents; Bounded c0 s0 is exactly the paper's two shift bounds and two exponent-ratio bounds. series_eq_monomials identifies its actual series with the displayed finite linear combination. total_mass identifies the convergent coefficient mass with its finite critical evaluation, and a nonzero series has strictly positive critical mass. The normalized-array theorems use the paper's nonzero-series assumption directly and prove nonnegativity, total mass one, and the product envelope. normalized_singular_coefficient_bound proves the all-index convolution bound. normalized_singular_convolution_uniform chooses its threshold before positive K, the finite type, all data and weights, and all degree pairs; only c0,s0 and the relative-error tolerance are fixed first. Its leading term bCoefficientLeading K (p+q) is exactly sqrt(K)/(sqrt(2*pi)*(K+1)^(3/2)*(p+q)^(3/2)). The explicit constants depend only on c0,s0 and may be enlarged to one common constant. Source degrees x,y are paper p,q. This is the full arbitrary-c0/s0 finite nonnegative multiplier class, without a bound on the number or weights of its terms."
     }
   }
 ]

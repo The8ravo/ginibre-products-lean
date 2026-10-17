@@ -450,6 +450,20 @@ class PaperParser:
                 i = cmd_end
                 paragraph_start = i
                 continue
+            if cmd in {"paragraph", "paragraph*"}:
+                flush(i)
+                title, stop, _ = group_at(self.text, cmd_end)
+                parent = next((self.latest_headings[level] for level in (3, 2, 1)
+                               if level in self.latest_headings), {})
+                # Article's default secnumdepth leaves paragraph headings unnumbered.
+                # Give their web labels an explicit target instead of the prior equation.
+                node = self.node("heading", i, stop, title=title, level=4, number=None,
+                                 starred=True, appendix=self.appendix, _parentUid=parent.get("_uid"))
+                nodes.append(node)
+                self.latest_headings[4] = self.current_target = node
+                i = stop
+                paragraph_start = i
+                continue
             if cmd in {"section", "section*", "subsection", "subsection*", "subsubsection", "subsubsection*"}:
                 flush(i)
                 title, stop, _ = group_at(self.text, cmd_end)
@@ -472,8 +486,9 @@ class PaperParser:
                                  _parentUid=self.latest_headings.get(level - 1, {}).get("_uid"))
                 nodes.append(node)
                 self.latest_headings[level] = node
-                for deeper in range(level + 1, 4):
-                    self.latest_headings.pop(deeper, None)
+                for deeper in list(self.latest_headings):
+                    if deeper > level:
+                        self.latest_headings.pop(deeper)
                 if not starred:
                     self.current_target = node
                 i = stop
@@ -579,7 +594,7 @@ class PaperParser:
         for label, node in self.bindings.items():
             kind = node.get("statementKind", node["kind"])
             if kind == "heading":
-                kind = {1: "section", 2: "subsection", 3: "subsubsection"}[node["level"]]
+                kind = {1: "section", 2: "subsection", 3: "subsubsection", 4: "paragraph"}[node["level"]]
             number = node.get("number")
             display = f"{kind.capitalize()} {number}" if kind in STATEMENTS | {"figure"} else (f"({number})" if kind == "equation" else str(number or node.get("title", label)))
             self.label_map[label] = {"id": node["id"], "kind": kind, "number": number,
@@ -715,7 +730,8 @@ class PaperParser:
         if kind == "heading":
             tag = "h" + str(min(node["level"] + 1, 6))
             prefix = (node["number"] + ". ") if node["number"] else ""
-            return f'<{tag} id="{ident}" class="paper-heading" data-level="{node["level"]}">' + aliases + html.escape(prefix) + self.inline(node["title"], node["_start"]) + f"</{tag}>"
+            css = "paper-heading paper-paragraph-heading" if node["level"] == 4 else "paper-heading"
+            return f'<{tag} id="{ident}" class="{css}" data-level="{node["level"]}">' + aliases + html.escape(prefix) + self.inline(node["title"], node["_start"]) + f"</{tag}>"
         if kind == "math":
             rows = []
             for row in node["rows"]:

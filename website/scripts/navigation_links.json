@@ -1017,12 +1017,14 @@
       "role": "definition",
       "match": [
         "b_{K,m}",
-        "b_{K,x+y}"
+        "b_{K,x+y}",
+        "b_{K,p+q}",
+        "b_{K,n-r-s}"
       ]
     },
     {
       "id": "series-bivariate-coefficient",
-      "tex": "[u^xv^y]",
+      "tex": "[u^p v^q]",
       "title": "Coefficient in the two independent formal variables",
       "qualifiedNames": [
         "GinibreProducts.bivariateCoeff"
@@ -1032,13 +1034,16 @@
         "singular-entry-bound",
         "regular-entry-bound",
         "singular-entry-asymptotic",
-        "chain-coefficient-bounds"
+        "chain-coefficient-bounds",
+        "chain-multiplier-convolution"
       ],
-      "note": "bivariateCoeff x y A means coeff y (coeff x A) in PowerSeries (PowerSeries R): x is the outer u degree and y is the inner v degree. Restrict this link to the bivariate extraction operator; the multivariate [mathbf z^m] notation has a different interface. The manuscript's m_u,m_v spellings use exactly those same outer and inner degrees.",
+      "note": "bivariateCoeff x y A means coeff y (coeff x A) in PowerSeries (PowerSeries R): x is the outer u degree and y is the inner v degree. Restrict this link to the bivariate extraction operator; the multivariate [mathbf z^m] notation has a different interface. The manuscript degrees p,q, and r,s in the normalized multiplier array, use exactly those same outer and inner degrees.",
       "role": "definition",
       "match": [
         "[u^xv^y]",
-        "[u^{m_u}v^{m_v}]"
+        "[u^{m_u}v^{m_v}]",
+        "[u^p v^q]",
+        "[u^r v^s]"
       ]
     },
     {
@@ -2492,7 +2497,7 @@
         "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier"
       ],
       "role": "component",
-      "note": "The original public API proves the bare estimate by applying the generic convolution bound to bivariateFussMultiplier with amplitude chainCoefficientEnvelopeConstant*rho_K^2*a*b*tau_K^(a+b), in paper one-based indices. There is no exported wrapper with the exact bare manuscript statement. LiteralSingularEdge includes mandatory actual end/corner prefixes and is not an empty-prefix specialization; no isolated audit wrapper is linked. The revised displayed formula uses original lower colors i,j: set a=K-i,b=K-j (Lean Fin values a-1,b-1). The identity rho_K^2*tau_K^(2K)=1/(K+1)^2 gives the displayed powers and prefactors. Its degree names m_u,m_v correspond to source x,y."
+      "note": "The original public API proves the bare estimate by applying the generic convolution bound to bivariateFussMultiplier with amplitude chainCoefficientEnvelopeConstant*rho_K^2*a*b*tau_K^(a+b), in paper one-based indices. There is no exported wrapper with the exact bare manuscript statement. LiteralSingularEdge includes mandatory actual end/corner prefixes and is not an empty-prefix specialization; no isolated audit wrapper is linked. The revised displayed formula uses original lower colors i,j: set a=K-i,b=K-j (Lean Fin values a-1,b-1). The identity rho_K^2*tau_K^(2K)=1/(K+1)^2 gives the displayed powers and prefactors. Its degree names p,q correspond to source x,y. The decorated-edge lemma reuses this bound after division by the two end-chain critical values and substitution i=i_x,j=i_y; its former separate displayed bound has been removed by the author."
     },
     {
       "label": "regular-entry-bound",
@@ -2501,7 +2506,7 @@
         "GinibreProducts.Decorations.LiteralBlockEdgeData.regularSeries_weightedCoefficient_bound"
       ],
       "role": "component",
-      "note": "The first theorem directly proves the bare all-index bound with exact regularMassMatrix = rho_K^2*min(a,b)*tau_K^(a+b-1) in paper one-based indices. The second supplies an extension with actual finite ends and one retained corner on each side. It is a component, not an exact end-only G_delta theorem. The revised displayed formula uses original lower colors i,j: set a=K-i,b=K-j (Lean Fin values a-1,b-1). The identity rho_K^2*tau_K^(2K)=1/(K+1)^2 gives the displayed powers and prefactors. Its degree names m_u,m_v correspond to source x,y."
+      "note": "The first theorem directly proves the bare all-index bound with exact regularMassMatrix = rho_K^2*min(a,b)*tau_K^(a+b-1) in paper one-based indices. The second supplies an extension with actual finite ends and one retained corner on each side. It is a component, not an exact end-only G_delta theorem. The revised displayed formula uses original lower colors i,j: set a=K-i,b=K-j (Lean Fin values a-1,b-1). The identity rho_K^2*tau_K^(2K)=1/(K+1)^2 gives the displayed powers and prefactors. Its degree names p,q correspond to source x,y."
     },
     {
       "label": "singular-entry-asymptotic",
@@ -2513,7 +2518,7 @@
         "GinibreProducts.Limits.raw_singularWeight_error"
       ],
       "role": "component",
-      "note": "Specialize the generic q/W/C error theorem to weighted coefficients of the explicit finite multiplier uv*f*g*Theta_(a-1)*Theta_(b-1), with W=rho_K^2*a*b*tau_K^(a+b) and C=chainCoefficientEnvelopeConstant. Taking L=2(M+1)^2 and x,y>=L+M gives a common error tending to zero independently of K,a,b. raw_singularWeight_error converts the shifted weight to the positive raw power. These are composed components, not a packaged bare limit theorem. The revised displayed formula uses original lower colors i,j: set a=K-i,b=K-j (Lean Fin values a-1,b-1). The identity rho_K^2*tau_K^(2K)=1/(K+1)^2 gives the displayed powers and prefactors. Its degree names m_u,m_v correspond to source x,y."
+      "note": "Specialize the generic q/W/C error theorem to weighted coefficients of the explicit finite multiplier uv*f*g*Theta_(a-1)*Theta_(b-1), with W=rho_K^2*a*b*tau_K^(a+b) and C=chainCoefficientEnvelopeConstant. Taking L=2(M+1)^2 and x,y>=L+M gives a common error tending to zero independently of K,a,b. raw_singularWeight_error converts the shifted weight to the positive raw power. These are composed components, not a packaged bare limit theorem. The revised displayed formula uses original lower colors i,j: set a=K-i,b=K-j (Lean Fin values a-1,b-1). The identity rho_K^2*tau_K^(2K)=1/(K+1)^2 gives the displayed powers and prefactors. Its degree names p,q correspond to source x,y."
     },
     {
       "label": "split-marked-coefficients",
@@ -2764,17 +2769,6 @@
       ],
       "role": "component",
       "note": "The source proves this cumulant comparison through composition: actual cumulants equal connected sums, finite-cutoff comparison plus actual tails compares those sums, and fixedDefect_matched_bounds_of_counts supplies sectors. The last two are supplier components; fixedDefect_matched_bounds_of_counts still takes the one/two-face exact count hypotheses, filled by ActualCycleCounts.oneFaceCycleCount/twoFaceCycleCount, and positiveDefectCounts fills the positive-defect count structure. There is no separately exported closed declaration with exactly this standalone cumulant-limit statement. Do not present the conditional assembly lemma as an unconditional original-count theorem."
-    },
-    {
-      "label": "decorated-edge-leading-bound",
-      "qualifiedNames": [
-        "GinibreProducts.Decorations.bivariateWeightedTerm_mul_fussPsi_bound",
-        "GinibreProducts.uniform_fuss_power_estimates",
-        "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier",
-        "GinibreProducts.Decorations.bCoefficientPrefactor_le_inverse_colorCount"
-      ],
-      "role": "component",
-      "note": "COMPOSED end-only singular coefficient bound. The finite end factors are normalized by their positive critical product, and the explicit endpoint mass rho_K^2*(K-i_x)*(K-i_y)*tau_K^(2K-i_x-i_y) equals the displayed (K-i_x)*(K-i_y)*tau_K^(-i_x-i_y)/(K+1)^2. Generic Fuss-prefix/convolution bounds and the scalar prefactor bound supply the estimate. G_delta excludes retained-vertex corners; no specialized literal-edge wrapper is claimed."
     },
     {
       "label": "decorated-edge-leading-asymptotic",

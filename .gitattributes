@@ -18,3 +18,5 @@ README.md -text
 verification/theorem-statement-fidelity-audit.md -text
 verification/main-completion-axiom-validation.log -text
 figures/** -text
+verification/convolution-axiom-audit.log -text
+verification/convolution-axiom-validation.log -text

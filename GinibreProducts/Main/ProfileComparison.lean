@@ -6,13 +6,11 @@ import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.UniformSpace.HeineCantor
 
 /-!
-# Conditional comparison from common continuous cumulant profiles
+# Uniform transport and bounds for continuous profiles
 
-This module assembles actual Gaussian trace cumulants from a common limiting
-profile.  The analytic profile convergence is an explicit hypothesis, rather
-than a theorem proved here.  Compactness supplies the bounds needed for
-moment--cumulant inversion; the proved uniform floor estimate identifies the
-profile at matched powers.
+Compactness bounds continuous profiles on positive coordinate boxes. The
+proved uniform floor estimate compares their values at matched powers.
+These tools support the actual tree, cycle, and trivalent graph limits.
 -/
 
 set_option autoImplicit false
@@ -138,73 +136,6 @@ theorem profile_matched_uniformlyCloseOn {K : ℕ → ℕ}
   have htarget := normalizedPowers_mem_timeBox (hwindow n hn)
   simpa only [Real.dist_eq, Real.norm_eq_abs] using
     hcontrol _ hsource _ htarget (hdist n)
-
-/-- Uniform convergence of full actual connected trace sums to `P` on every
-fixed positive coordinate box.  This is the analytic input, not a disguised
-moment-comparison conclusion. -/
-def FullConnectedProfileLimit (K : ℕ → ℕ) (r : ℕ)
-    (P : (Fin r → ℝ) → ℝ) : Prop :=
-  ∀ a b : ℝ, 0 < a → a < b →
-    UniformAssembly.UniformlyCloseOn atTop (tracePowerWindow K r a b)
-      (fun N n => Cumulants.traceConnectedSum N (K N) n Finset.univ)
-      (fun N n => P (normalizedPowers N (K N) n))
-
-/-- A common continuous full-cumulant profile for each cardinality up to `s`
-implies the original comparison of actual Gaussian mixed trace moments. -/
-theorem wishartComparisonUniform_of_common_profiles {K : ℕ → ℕ}
-    (hK : sublinearFactors K) (s : ℕ) {ε M : ℝ} (hε : 0 < ε) (hM : ε < M)
-    (P : ∀ r : ℕ, (Fin r → ℝ) → ℝ)
-    (hcontinuous : ∀ r : ℕ, 0 < r → r ≤ s → ContinuousOn (P r) (positiveTimes r))
-    (hlimitK : ∀ r : ℕ, 0 < r → r ≤ s → FullConnectedProfileLimit K r (P r))
-    (hlimitOne : ∀ r : ℕ, 0 < r → r ≤ s →
-      FullConnectedProfileLimit (fun _ => 1) r (P r)) :
-    WishartComparisonUniform K s ε M := by
-  have hbox : ε / 2 < M + 1 := by linarith
-  have hcont : ∀ r : ℕ, 0 < r → r ≤ s →
-      ContinuousOn (P r) (timeBox r (ε / 2) (M + 1)) :=
-    fun r hr hrs => (hcontinuous r hr hrs).mono
-      (timeBox_subset_positiveTimes (half_pos hε))
-  have hKclose := fun r hr hrs => hlimitK r hr hrs ε M hε hM
-  have hOneclose : ∀ r : ℕ, 0 < r → r ≤ s →
-      UniformAssembly.UniformlyCloseOn atTop (tracePowerWindow K r ε M)
-        (fun N n => Cumulants.traceConnectedSum N 1
-          (matchedPowers (K N) n) Finset.univ)
-        (fun N n => P r (normalizedPowers N 1 (matchedPowers (K N) n))) := by
-    intro r hr hrs η hη
-    filter_upwards [hlimitOne r hr hrs (ε / 2) (M + 1) (half_pos hε) hbox η hη,
-      matchedPowers_eventually_powerWindow hK hε] with N hN hwindow
-    intro n hn
-    exact hN _ (hwindow n hn)
-  have hprofile := fun r hr hrs => profile_matched_uniformlyCloseOn hK hε (hcont r hr hrs)
-  have hprofileBound : ∀ r : ℕ, 0 < r → r ≤ s →
-      UniformAssembly.EventuallyBoundedOn atTop (tracePowerWindow K r ε M)
-        (fun N n => P r (normalizedPowers N (K N) n)) := by
-    intro r hr hrs
-    apply profile_eventuallyBoundedOn
-    exact (hcontinuous r hr hrs).mono (timeBox_subset_positiveTimes hε)
-  apply wishartComparisonUniform_of_fullConnectedSums K s ε M
-  · intro r hr hrs
-    exact ((hKclose r hr hrs).trans (hprofile r hr hrs)).trans (hOneclose r hr hrs).symm
-  · intro r hr hrs
-    exact (hKclose r hr hrs).eventuallyBoundedOn (hprofileBound r hr hrs)
-  · intro r hr hrs
-    exact ((hOneclose r hr hrs).trans (hprofile r hr hrs).symm).eventuallyBoundedOn
-      (hprofileBound r hr hrs)
-
-/-- To obtain the full target it suffices to construct common continuous
-profiles and prove their actual-cumulant convergence for every sublinear
-factor sequence.  Those graph, tail, and exceptional estimates remain inputs. -/
-theorem mainTheoremStatement_of_common_profiles
-    (P : ∀ r : ℕ, (Fin r → ℝ) → ℝ)
-    (hcontinuous : ∀ r : ℕ, 0 < r → ContinuousOn (P r) (positiveTimes r))
-    (hlimit : ∀ K : ℕ → ℕ, sublinearFactors K →
-      ∀ r : ℕ, 0 < r → FullConnectedProfileLimit K r (P r)) :
-    MainTheoremStatement := by
-  intro K hK s _ ε M hε hM
-  exact wishartComparisonUniform_of_common_profiles hK s hε hM P
-    (fun r hr _ => hcontinuous r hr)
-    (fun r hr _ => hlimit K hK r hr)
-    (fun r hr _ => hlimit (fun _ => 1) sublinearFactors_one r hr)
 
 end ProfileComparison
 end

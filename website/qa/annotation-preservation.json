@@ -1,13 +1,13 @@
 {
   "status": "passed",
-  "originalSha256": "621b5716f7e38314780109fec67dce7649cc48f6d49c362742e6a12fcf98d7f4",
-  "annotatedSha256": "a6231b86498db650402e475ad8729b10b7eebda01a940e9b77b0504a1217b17b",
-  "recoveredOriginalSha256": "621b5716f7e38314780109fec67dce7649cc48f6d49c362742e6a12fcf98d7f4",
+  "originalSha256": "4e36fb7b5cea9b34be91a47c855148f5f6418c7097fc6544c99b560b3289f2a6",
+  "annotatedSha256": "eda5d29b7f5129a9fa75bef6468aea087d071c70c6ab370f1c24d18fa190f48e",
+  "recoveredOriginalSha256": "4e36fb7b5cea9b34be91a47c855148f5f6418c7097fc6544c99b560b3289f2a6",
   "originalRecoveredExactly": true,
   "byteExactRecovery": true,
   "mathematicalContentChanged": false,
   "statementCount": 36,
-  "annotationCount": 159,
+  "annotationCount": 167,
   "statements": [
     {
       "id": "main-theorem",
@@ -253,13 +253,7 @@
       "references": [
         "GinibreProducts.bivariateFussChain_entry",
         "GinibreProducts.chainResolvent_det_difference",
-        "GinibreProducts.matrixFormalBlockChain_eq_mul_inverse"
-      ]
-    },
-    {
-      "id": "positive-kernel-split",
-      "number": "4.3",
-      "references": [
+        "GinibreProducts.matrixFormalBlockChain_eq_mul_inverse",
         "GinibreProducts.bivariateFussChain_split",
         "GinibreProducts.bivariateFussChain_nonnegative",
         "GinibreProducts.chainMultiplier_critical",
@@ -276,8 +270,32 @@
       ]
     },
     {
-      "id": "decorated-edge-coefficient-estimates",
+      "id": "uniform-fuss-estimates",
+      "number": "4.3",
+      "references": [
+        "GinibreProducts.fussCatalanBCoefficient_closed",
+        "GinibreProducts.uniform_fuss_power_estimates",
+        "GinibreProducts.rho_shifted_FussK_coefficient_bound_succWeight",
+        "GinibreProducts.normalizedBCoefficient_relative_error"
+      ]
+    },
+    {
+      "id": "chain-multiplier-convolution",
       "number": "4.4",
+      "references": [
+        "GinibreProducts.Estimates.FiniteFussMultiplier.series_eq_monomials",
+        "GinibreProducts.Estimates.FiniteFussMultiplier.total_mass",
+        "GinibreProducts.Estimates.FiniteFussMultiplier.criticalMass_pos_of_series_ne_zero",
+        "GinibreProducts.Estimates.FiniteFussMultiplier.normalized_nonneg",
+        "GinibreProducts.Estimates.FiniteFussMultiplier.normalized_total_mass_of_series_ne_zero",
+        "GinibreProducts.Estimates.FiniteFussMultiplier.normalized_bound_of_series_ne_zero",
+        "GinibreProducts.Estimates.FiniteFussMultiplier.normalized_singular_coefficient_bound",
+        "GinibreProducts.Estimates.FiniteFussMultiplier.normalized_singular_convolution_uniform"
+      ]
+    },
+    {
+      "id": "decorated-edge-coefficient-estimates",
+      "number": "4.5",
       "references": [
         "GinibreProducts.uniform_fuss_power_estimates",
         "GinibreProducts.bivariateFussChain_split",
@@ -309,8 +327,16 @@
       ]
     },
     {
-      "id": "moving-fiber-riemann",
+      "id": "side-convolution-bound",
       "number": "5.3",
+      "references": [
+        "GinibreProducts.side_convolution_estimate",
+        "GinibreProducts.nat_mul_mixedFaceConvolution_le"
+      ]
+    },
+    {
+      "id": "moving-fiber-riemann",
+      "number": "5.4",
       "references": [
         "GinibreProducts.Estimates.side_sum_limit",
         "GinibreProducts.Estimates.continuousOn_graphIntegral",
@@ -319,7 +345,7 @@
     },
     {
       "id": "fixed-diagram-limit",
-      "number": "5.4",
+      "number": "5.5",
       "references": [
         "GinibreProducts.Limits.literalFullGraphSector_trivalent_limit",
         "GinibreProducts.Limits.literalFullGraphSector_strict_deficit_limit",
@@ -328,14 +354,14 @@
     },
     {
       "id": "one-pattern-bound",
-      "number": "5.5",
+      "number": "5.6",
       "references": [
         "GinibreProducts.Limits.literalMarkedGraphSector_le_oneGraph"
       ]
     },
     {
       "id": "all-graph-bound",
-      "number": "5.6",
+      "number": "5.7",
       "references": [
         "GinibreProducts.ActualPositiveCounts.positiveDefectCounts",
         "GinibreProducts.Limits.ActualFixedDefect.eventuallyModerateDominated_of_counts",
@@ -364,24 +390,6 @@
         "GinibreProducts.ActualCycleCounts.twoFaceCycleCount",
         "GinibreProducts.twoFaceCycleCoefficient_eq_closedForm",
         "GinibreProducts.twoFaceCycleClosedTerm_relative_error"
-      ]
-    },
-    {
-      "id": "uniform-fuss-estimates",
-      "number": "A.1",
-      "references": [
-        "GinibreProducts.fussCatalanBCoefficient_closed",
-        "GinibreProducts.uniform_fuss_power_estimates",
-        "GinibreProducts.rho_shifted_FussK_coefficient_bound_succWeight",
-        "GinibreProducts.normalizedBCoefficient_relative_error"
-      ]
-    },
-    {
-      "id": "side-convolution-bound",
-      "number": "B.1",
-      "references": [
-        "GinibreProducts.side_convolution_estimate",
-        "GinibreProducts.nat_mul_mixedFaceConvolution_le"
       ]
     }
   ]

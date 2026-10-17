@@ -17,7 +17,11 @@ const sourceStatementCount = [...sourceBody.matchAll(/\\begin\s*\{(?:theorem|pro
 const sourceFigureCount = [...sourceBody.matchAll(/\\begin\s*\{figure\*?\}/g)].length;
 assert.equal(paper.statements.length, sourceStatementCount, 'Every approved numbered statement is present');
 assert.equal(paper.sections.length, [...sourceBody.matchAll(/\\section\*?\s*\{/g)].length, 'Every approved section is present');
-assert.deepEqual(paper.sections.filter((section) => section.appendix).map((section) => section.number), ['A', 'B'], 'Appendices use alphabetic section numbers');
+const appendixBody = sourceBody.split('\\appendix')[1] || '';
+const sourceAppendixCount = [...appendixBody.matchAll(/\\section\*?\s*\{/g)].length;
+assert.deepEqual(paper.sections.filter((section) => section.appendix).map((section) => section.number),
+  Array.from({ length: sourceAppendixCount }, (_, index) => String.fromCharCode(65 + index)),
+  'Appendix numbering follows the current author source');
 const manuscript = (paper.abstractHtml || '') + paper.sections.map((section) => section.html).join('\n');
 const htmlIds = [...manuscript.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
 const modulesByPath = new Map(proof.modules.map((module) => [module.path, module]));

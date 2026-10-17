@@ -60,3 +60,6 @@ __pycache__/
 !/verification/checkpoint-write-migration.json
 !/verification/checkpoint-write-independent-review.json
 !website/dist/downloads/verification-build.log
+!verification/ConvolutionAlignment.lean
+!verification/convolution-axiom-audit.log
+!verification/convolution-axiom-validation.log

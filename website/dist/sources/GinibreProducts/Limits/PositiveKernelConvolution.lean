@@ -93,17 +93,5 @@ theorem abs_tsum_sub_mass_mul_le_of_tail (w F : Q → ℝ) (I δ B T : ℝ)
   exact (abs_tsum_sub_mass_mul_le w F I δ B good hw hw0 hδ hB hLocal hGlobal).trans
     (add_le_add le_rfl (mul_le_mul_of_nonneg_left hTail hB))
 
-/-- Unit-mass form used after normalizing actual local critical values. -/
-theorem abs_tsum_sub_le_of_probability_tail (w F : Q → ℝ) (I δ B T : ℝ)
-    (good : Q → Prop) (hw : Summable w) (hw0 : ∀ q, 0 ≤ w q)
-    (hMass : ∑' q, w q = 1) (hδ : 0 ≤ δ) (hB : 0 ≤ B)
-    (hLocal : ∀ q, good q → |F q - I| ≤ δ)
-    (hGlobal : ∀ q, ¬good q → |F q - I| ≤ B)
-    (hTail : (∑' q, if good q then 0 else w q) ≤ T) :
-    |(∑' q, w q * F q) - I| ≤ δ + B * T := by
-  simpa only [hMass, one_mul, mul_one] using
-    abs_tsum_sub_mass_mul_le_of_tail w F I δ B T good hw hw0 hδ hB
-      hLocal hGlobal hTail
-
 end
 end GinibreProducts.Limits

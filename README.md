@@ -79,27 +79,31 @@ checkpoint snapshots are excluded from the clean installation.
 `lake build` builds the library and audit roots. `CheckProject.ps1 -ListOnly`
 lists the verified project's import order.
 
-## Lean simplification and statement audit
+## Lean alignment, simplification and statement audit
 
-The two 2026-10-17 cleanup passes remove 45 unused theorem interfaces and two
-unused definitions, for a net reduction of 600 Lean lines. The latest pass
-removes an obsolete square-tail API and rewrite-only wrappers. The exact
-critical masses, quantitative coefficient tails, reconstruction equivalences
-and closed main proof remain. One redundant cardinality alias is retired;
-the underlying equivalence stays linked from the paper.
+The latest author source reorganizes Section 4 around a general finite-multiplier
+convolution lemma. `Estimates/FiniteFussMultiplier.lean` proves its actual finite
+series, exact critical mass and normalized product envelope for arbitrary fixed
+shift/exponent bounds. `Limits/FiniteMultiplierConvolution.lean` proves its
+normalized bound and raw leading asymptotic uniformly over K, finite index types,
+weights and term counts. `Decorations/LiteralFiniteMultiplier.lean` identifies
+the actual literal multiplier, so `Limits/LiteralSingularEdge.lean` now uses
+this general proof while keeping its original conclusions and constants.
 
-All 446 remaining paper declarations retain their elaborated types. The
-latest fresh certificate recompiles all 531 modules without warnings or
-checkpoint reuse. The axiom checker now compares names ordinally, and the
-dependency readers explicitly reject unsupported import headers instead of
-silently omitting them. The supported project header format is one unindented
-single-module import per line, allowing blank lines and nested comments.
+The current cleanup removes four unused theorem interfaces and one definition
+(97 lines), in addition to the earlier 600-line cleanup. No essential
+reconstruction equivalence, critical mass, coefficient tail or main conclusion
+is removed. All surviving previous kernel declaration types are unchanged.
+The latest fresh certificate recompiles all 534 modules without warnings
+or checkpoint reuse. The seven selected new/rewritten convolution targets have
+their own standard-axiom audit.
 
-The 36 numbered manuscript statements were checked against the actual Lean
-definitions and proof interfaces. Some paper formulas are supplied by composed
-bridges; the stronger Berry--Esseen rate within the one-face proof is outside
-the formal scope, while the required uniform limit is proved. Audit details
-are in `website/qa/repeat-statement-audit.md`.
+The 36 numbered manuscript statements and the new general lemma were checked
+against their actual Lean contracts. Some other formulas still use composed
+bridges. The stronger Berry--Esseen rate in the unchanged one-face proof remains
+outside the literal formal scope; the required uniform limit is proved.
+Current evidence is in `website/qa/author-refresh.md`. Earlier reports describe
+their own revision dates and source hashes.
 
 ## Proof organization
 

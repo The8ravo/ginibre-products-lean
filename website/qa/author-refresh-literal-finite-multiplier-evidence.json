@@ -1,0 +1,31 @@
+{
+  "status": "Targeted bridge compilation passed",
+  "source": "GinibreProducts/Decorations/LiteralFiniteMultiplier.lean",
+  "sourceSha256": "b345a87f185149dd8d59b31ddcab4c6c53b21ee9981c4ab8e57ee00022e47578",
+  "object": ".lake/build/lib/lean/GinibreProducts/Decorations/LiteralFiniteMultiplier.olean",
+  "objectSha256": "caca744a7828ca2d5bcd42d28454f3089e43ac9adb42759378b1b4439a3c3620",
+  "compilerExitCode": 0,
+  "diagnosticCount": 0,
+  "warningCount": 0,
+  "log": "literal-finite-multiplier-check-1.log",
+  "logSha256": "2b2301b2b8b661a83715c7b860876a55cf70d8929ac05f7f8f3a3a0a1c966d7f",
+  "declarations": [
+    "GinibreProducts.Decorations.LiteralBlockEdgeData.finiteMultiplier",
+    "GinibreProducts.Decorations.LiteralBlockEdgeData.finiteMultiplier_termSeries",
+    "GinibreProducts.Decorations.LiteralBlockEdgeData.finiteMultiplier_series",
+    "GinibreProducts.Decorations.LiteralBlockEdgeData.finiteMultiplier_bounded",
+    "GinibreProducts.Decorations.LiteralBlockEdgeData.finiteMultiplier_criticalMass"
+  ],
+  "bounds": {
+    "c0": 8,
+    "s0": 4,
+    "weights": 1
+  },
+  "premises": "Exact series and bounds have no extra hypotheses. Critical-mass identity assumes K > 0 and allows zero mass.",
+  "sourceEditsThisAgent": [
+    "GinibreProducts/Decorations/LiteralFiniteMultiplier.lean"
+  ],
+  "existingLeanFilesChangedThisPart": [],
+  "integration": "Author-math integration agent rewrote both actual LiteralSingularEdge proof bodies to call the new general finite-multiplier theorem through this representation; its targeted compilation and the global closure check are separate.",
+  "recordedUtc": "2026-10-17T18:34:08.831083+00:00"
+}

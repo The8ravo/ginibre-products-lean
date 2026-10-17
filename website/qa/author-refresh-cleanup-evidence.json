@@ -1,0 +1,101 @@
+{
+  "status": "installed; compilation delegated to parent fresh 531-module closure",
+  "scope": "Exactly five declarations in exactly three Lean files",
+  "dependencyConstantCount": 15949,
+  "dependencyGraphSha256": "14cce71024d026c7e54c033f69e65a07455d1488cca05dfd6e6df2a8bf19eae4",
+  "sourceIndexModulesFresh": 531,
+  "protectedSignatureCount": 446,
+  "mainTheoremFileSha256": "50edb83da2b30c0239b6cb4bb374a21074cdee93bffcc661d9909d913b8ec6ab",
+  "incomingActualTypeOrProofConstants": {
+    "GinibreProducts.Limits.abs_tsum_sub_le_of_probability_tail": [],
+    "GinibreProducts.ProfileComparison.FullConnectedProfileLimit": [
+      "GinibreProducts.ProfileComparison.mainTheoremStatement_of_common_profiles",
+      "GinibreProducts.ProfileComparison.wishartComparisonUniform_of_common_profiles"
+    ],
+    "GinibreProducts.ProfileComparison.mainTheoremStatement_of_common_profiles": [],
+    "GinibreProducts.ProfileComparison.wishartComparisonUniform_of_common_profiles": [
+      "GinibreProducts.ProfileComparison.mainTheoremStatement_of_common_profiles"
+    ],
+    "GinibreProducts.UniformAssembly.uniformlyCloseOn_of_finite_expansions": []
+  },
+  "declarations": [
+    {
+      "name": "GinibreProducts.Limits.abs_tsum_sub_le_of_probability_tail",
+      "line": 97,
+      "kind": "theorem",
+      "signature": "theorem abs_tsum_sub_le_of_probability_tail (w F : Q \u2192 \u211d) (I \u03b4 B T : \u211d)\n    (good : Q \u2192 Prop) (hw : Summable w) (hw0 : \u2200 q, 0 \u2264 w q)\n    (hMass : \u2211' q, w q = 1) (h\u03b4 : 0 \u2264 \u03b4) (hB : 0 \u2264 B)\n    (hLocal : \u2200 q, good q \u2192 |F q - I| \u2264 \u03b4)\n    (hGlobal : \u2200 q, \u00acgood q \u2192 |F q - I| \u2264 B)\n    (hTail : (\u2211' q, if good q then 0 else w q) \u2264 T) :\n    |(\u2211' q, w q * F q) - I| \u2264 \u03b4 + B * T",
+      "private": false,
+      "path": "GinibreProducts/Limits/PositiveKernelConvolution.lean"
+    },
+    {
+      "name": "GinibreProducts.ProfileComparison.FullConnectedProfileLimit",
+      "line": 145,
+      "kind": "def",
+      "signature": "def FullConnectedProfileLimit (K : \u2115 \u2192 \u2115) (r : \u2115)\n    (P : (Fin r \u2192 \u211d) \u2192 \u211d) : Prop",
+      "private": false,
+      "path": "GinibreProducts/Main/ProfileComparison.lean"
+    },
+    {
+      "name": "GinibreProducts.ProfileComparison.mainTheoremStatement_of_common_profiles",
+      "line": 197,
+      "kind": "theorem",
+      "signature": "theorem mainTheoremStatement_of_common_profiles\n    (P : \u2200 r : \u2115, (Fin r \u2192 \u211d) \u2192 \u211d)\n    (hcontinuous : \u2200 r : \u2115, 0 < r \u2192 ContinuousOn (P r) (positiveTimes r))\n    (hlimit : \u2200 K : \u2115 \u2192 \u2115, sublinearFactors K \u2192\n      \u2200 r : \u2115, 0 < r \u2192 FullConnectedProfileLimit K r (P r)) :\n    MainTheoremStatement",
+      "private": false,
+      "path": "GinibreProducts/Main/ProfileComparison.lean"
+    },
+    {
+      "name": "GinibreProducts.ProfileComparison.wishartComparisonUniform_of_common_profiles",
+      "line": 154,
+      "kind": "theorem",
+      "signature": "theorem wishartComparisonUniform_of_common_profiles {K : \u2115 \u2192 \u2115}\n    (hK : sublinearFactors K) (s : \u2115) {\u03b5 M : \u211d} (h\u03b5 : 0 < \u03b5) (hM : \u03b5 < M)\n    (P : \u2200 r : \u2115, (Fin r \u2192 \u211d) \u2192 \u211d)\n    (hcontinuous : \u2200 r : \u2115, 0 < r \u2192 r \u2264 s \u2192 ContinuousOn (P r) (positiveTimes r))\n    (hlimitK : \u2200 r : \u2115, 0 < r \u2192 r \u2264 s \u2192 FullConnectedProfileLimit K r (P r))\n    (hlimitOne : \u2200 r : \u2115, 0 < r \u2192 r \u2264 s \u2192\n      FullConnectedProfileLimit (fun _ => 1) r (P r)) :\n    WishartComparisonUniform K s \u03b5 M",
+      "private": false,
+      "path": "GinibreProducts/Main/ProfileComparison.lean"
+    },
+    {
+      "name": "GinibreProducts.UniformAssembly.uniformlyCloseOn_of_finite_expansions",
+      "line": 114,
+      "kind": "theorem",
+      "signature": "theorem uniformlyCloseOn_of_finite_expansions {D : Type*}\n    (support : \u2115 \u2192 Finset D) (a b : D \u2192 I \u2192 X \u2192 E)\n    (hdiagram : \u2200 k, \u2200 i \u2208 support k, UniformlyCloseOn L W (a i) (b i))\n    (htails : \u2200 \u03b5 : \u211d, 0 < \u03b5 \u2192 \u2203 k : \u2115,\n      \u2200\u1da0 n in L, \u2200 x \u2208 W n,\n        \u2016f n x - \u2211 i \u2208 support k, a i n x\u2016 < \u03b5 \u2227\n        \u2016g n x - \u2211 i \u2208 support k, b i n x\u2016 < \u03b5) :\n    UniformlyCloseOn L W f g",
+      "private": false,
+      "path": "GinibreProducts/Main/UniformAssembly.lean"
+    }
+  ],
+  "files": [
+    {
+      "file": "GinibreProducts/Main/ProfileComparison.lean",
+      "beforeSha256": "a96e3066b6c5f7ac6dd10b35b0188f1189b1a82db9c507c2ead947266b4da870",
+      "afterSha256": "536189f18d6bca0936538bfc27352bebaeb21ebd3356237e4f5208812977b5d0",
+      "beforeLines": 211,
+      "afterLines": 142,
+      "removedNames": [
+        "FullConnectedProfileLimit",
+        "wishartComparisonUniform_of_common_profiles",
+        "mainTheoremStatement_of_common_profiles"
+      ]
+    },
+    {
+      "file": "GinibreProducts/Main/UniformAssembly.lean",
+      "beforeSha256": "4c50bdffd79b15a3ddcd41fa4b268e7cbac714ce0a806d72132d43689d66b1ee",
+      "afterSha256": "734442c39a76f8f0e2ebfb07c4d4c67d07376d6ae8eaee6cddedaf0743f2a1f2",
+      "beforeLines": 214,
+      "afterLines": 198,
+      "removedNames": [
+        "uniformlyCloseOn_of_finite_expansions"
+      ]
+    },
+    {
+      "file": "GinibreProducts/Limits/PositiveKernelConvolution.lean",
+      "beforeSha256": "0776cc6460b428e32e14ea820481b7ae9e4f0140bfb54d6743cbcce1feb51aae",
+      "afterSha256": "2f0446cc8d665198d1b82233f06b930d1e741ce1c304dca0f8aea08fb8370b6c",
+      "beforeLines": 109,
+      "afterLines": 97,
+      "removedNames": [
+        "abs_tsum_sub_le_of_probability_tail"
+      ]
+    }
+  ],
+  "linesRemovedNet": 97,
+  "attributes": "No adjacent declaration attributes or active named attribute/export/notation registrations",
+  "documentation": "No candidate names in active paper/navigation configs, annotation scripts, README, STATUS, formalization plan or blueprint. Only production definitions/internal uses and historical verification fixture copies found.",
+  "verificationTooling": "Unchanged; no edits permitted by this script"
+}

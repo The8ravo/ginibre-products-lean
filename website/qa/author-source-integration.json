@@ -1,23 +1,23 @@
 {
   "status": "passed",
-  "scope": "Requested figure and notation revision, including the additional Figure6(c) alignment; all numbered mathematical statements unchanged.",
-  "authorSourceSha256": "621b5716f7e38314780109fec67dce7649cc48f6d49c362742e6a12fcf98d7f4",
-  "renderedAnnotatedSourceSha256": "03486927ef8ee20bae881be0abbb66fe4d23dc39c4a8369fccb5b55010bde6cb",
-  "paperSha256": "fe37cf786a9849f7207a35af5966e5da7be7d1cfb99145a7d0fd09355836252d",
+  "scope": "Latest author source, PDF, aligned general Lean convolution proof, cleanup, and navigation.",
+  "authorSourceSha256": "4e36fb7b5cea9b34be91a47c855148f5f6418c7097fc6544c99b560b3289f2a6",
+  "renderedAnnotatedSourceSha256": "23727e2a4da63a05516a4faeabd74d76df26c25c5dab5d9c76e1d9d34cc82b3d",
+  "paperSha256": "8822e46d704a32109e1b6cf7064b112e71c1fb915546f135aa35aa0a8b2f60b1",
   "authorSourceRecoveredByteExactly": true,
   "statements": 36,
   "figures": 9,
-  "references": 162,
-  "equationLinks": 72,
-  "inlineSymbolLinks": 485,
+  "references": 157,
+  "equationLinks": 71,
+  "inlineSymbolLinks": 498,
   "mathValidation": {
     "version": "0.19.0",
-    "count": 883,
-    "inlineCount": 723,
-    "displayCount": 160,
+    "count": 929,
+    "inlineCount": 763,
+    "displayCount": 166,
     "errors": [],
     "status": "passed",
-    "articleHtmlSha256": "95bbf955984e126154a39bc6f6cfdaab717c596dcc05ad3ca02d82f2854fb7f1",
+    "articleHtmlSha256": "509a3108b245d7853724cb57d1621a42dd21caf63d20a4975d7ac7389620cd03",
     "katexSha256": "a1747100e4a8324e2ffcde63547fc46b21bb247ec08d4ef89e874823221f5d67",
     "options": {
       "throwOnError": true,
@@ -27,20 +27,67 @@
     "scope": "Formula parsing using the local KaTeX library; browser layout is separate"
   },
   "checks": {
-    "parserTests": 31,
-    "navigationTests": 6,
-    "packagingTests": 6,
-    "frontendRender": "passed",
-    "frontendNavigation": "passed",
-    "sourceStatementAudit": "passed",
-    "sourceNavigationAudit": "passed",
-    "strictKaTeX": "883 formulas, 0 errors",
-    "browserPreview": "Partial extra browser check; final vector/PDF visual review and frontend tests passed. See figure-notation-revision.json for scope."
+    "status": "passed",
+    "checkedUtc": "2026-10-17T19:17:08.409936+00:00",
+    "checks": [
+      {
+        "name": "proof-index",
+        "exitCode": 0
+      },
+      {
+        "name": "paper",
+        "exitCode": 0
+      },
+      {
+        "name": "source-package",
+        "exitCode": 0
+      },
+      {
+        "name": "math",
+        "exitCode": 0
+      },
+      {
+        "name": "parser",
+        "exitCode": 0
+      },
+      {
+        "name": "navigation",
+        "exitCode": 0
+      },
+      {
+        "name": "packaging",
+        "exitCode": 0
+      },
+      {
+        "name": "frontend-render",
+        "exitCode": 0
+      },
+      {
+        "name": "frontend-navigation",
+        "exitCode": 0
+      },
+      {
+        "name": "statement-coverage",
+        "exitCode": 0
+      },
+      {
+        "name": "navigation-coverage",
+        "exitCode": 0
+      }
+    ],
+    "modulesVerified": 534,
+    "leanCertificateCheckedUtc": "2026-10-17T19:16:51.4350875Z",
+    "selectedPaperDeclarations": 454,
+    "numberedStatements": 36,
+    "figures": 9,
+    "inlineSymbolLinks": 498,
+    "explicitLeanReferences": 167,
+    "equationLinks": 71
   },
   "desktopManuscriptEdited": true,
-  "desktopStandaloneSourceSha256": "57d1fffd4d7d4a2b887b228e9f9a8f872ce810b8d15a153bcac45ac9220942b5",
-  "leanCleanupCheckedUtc": "2026-10-17T11:18:34.5256480Z",
-  "selectedLeanDeclarations": 446,
-  "explicitLeanReferences": 159,
-  "auditReport": "figure-notation-revision.md"
+  "desktopStandaloneSourceSha256": "77f3660f80577e1177095fa8fb7cbd0e915d4ffdf70c6ee650b96e751884f794",
+  "leanCleanupCheckedUtc": "2026-10-17T19:16:51.4350875Z",
+  "selectedLeanDeclarations": 454,
+  "explicitLeanReferences": 167,
+  "auditReport": "author-refresh.md"
 }

@@ -108,22 +108,6 @@ theorem uniformlyCloseOn_of_separate_truncations
   filter_upwards [hKF _ (le_max_left _ _), hKG _ (le_max_right _ _)] with n hn hn'
   exact fun x hx => ⟨hn x hx, hn' x hx⟩
 
-/-- The finite-diagram version: compare each retained diagram and bound the
-two expansion remainders uniformly. The number of retained diagrams may grow
-with the cutoff, but for each cutoff it is finite. -/
-theorem uniformlyCloseOn_of_finite_expansions {D : Type*}
-    (support : ℕ → Finset D) (a b : D → I → X → E)
-    (hdiagram : ∀ k, ∀ i ∈ support k, UniformlyCloseOn L W (a i) (b i))
-    (htails : ∀ ε : ℝ, 0 < ε → ∃ k : ℕ,
-      ∀ᶠ n in L, ∀ x ∈ W n,
-        ‖f n x - ∑ i ∈ support k, a i n x‖ < ε ∧
-        ‖g n x - ∑ i ∈ support k, b i n x‖ < ε) :
-    UniformlyCloseOn L W f g := by
-  exact uniformlyCloseOn_of_truncations
-    (fun k n x => ∑ i ∈ support k, a i n x)
-    (fun k n x => ∑ i ∈ support k, b i n x)
-    (fun k => uniformlyCloseOn_finset_sum (support k) a b (hdiagram k)) htails
-
 end Additive
 
 section Multiplicative

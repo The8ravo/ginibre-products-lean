@@ -1,0 +1,17 @@
+[
+  {
+    "name": "literalSingularCoefficientConstant_nonneg",
+    "foundBoth": true,
+    "typeUnchanged": true
+  },
+  {
+    "name": "literal_singular_edge_coefficient_bound",
+    "foundBoth": true,
+    "typeUnchanged": true
+  },
+  {
+    "name": "literal_singular_edge_coefficient_error",
+    "foundBoth": true,
+    "typeUnchanged": true
+  }
+]

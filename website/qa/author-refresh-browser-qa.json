@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "url": "http://127.0.0.1:8771/",
+  "browser": "Codex in-app browser",
+  "newStatement": "Lemma 4.4 (Convolution with the divided difference)",
+  "directProofLinks": 8,
+  "openedNewUniformTheorem": true,
+  "sourceFile": "GinibreProducts/Limits/FiniteMultiplierConvolution.lean",
+  "sourceLine": 242,
+  "visibleUniformTheorem": true,
+  "paragraphAnchor": "edge-split-subsection",
+  "paragraphRenderedAs": "H5",
+  "paragraphNavigationAndLayout": "passed",
+  "mathErrors": 0,
+  "pdfUrl": "downloads/ginibre-products.pdf?v=d4ba64ab9b72",
+  "screenshotViewsReviewed": [
+    "new lemma",
+    "uniform theorem source",
+    "paragraph and section5 transition"
+  ],
+  "verificationBadge": "Build verified",
+  "finalProofLinks": 8
+}

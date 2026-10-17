@@ -47,6 +47,7 @@ button svg, .header-link svg, .field-search svg, .global-search-field svg { widt
 .toc-link .toc-number { min-width: 12px; color: #9aa1ac; font-variant-numeric: tabular-nums; }
 .toc-link.level-2 { padding-left: 21px; font-size: 11px; }
 .toc-link.level-2 .toc-number { min-width: 23px; }
+.toc-link.level-4 { padding-left: 21px; font-size: 11px; }
 .toc-link:hover { background: #f0f3f7; color: var(--blue); }
 .toc-link.is-active { color: var(--blue); background: #edf1f7; border-left-color: var(--blue); }
 .toc-link.is-active .toc-number { color: var(--blue); }
@@ -95,6 +96,7 @@ button svg, .header-link svg, .field-search svg, .global-search-field svg { widt
 .paper-article h3 { color: #2f435f; font: 22px/1.4 var(--serif); font-weight: 400; margin: 37px 0 16px; scroll-margin-top: 95px; }
 .paper-article h4 { font-size: 18px; margin: 28px 0 12px; color: #35455a; }
 .paper-article h5, .paper-article h6 { font-size: 17px; margin: 22px 0 12px; }
+.paper-article .paper-paragraph-heading { padding: 0; border: 0; font: 600 17px/1.5 var(--serif); scroll-margin-top: 95px; }
 .paper-article ul, .paper-article ol { margin: 15px 0; padding-left: 29px; }
 .paper-article li { padding-left: 3px; margin: 7px 0; }
 .paper-article a { color: #355d8a; }

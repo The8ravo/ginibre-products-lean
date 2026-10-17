@@ -1,0 +1,9 @@
+import GinibreProducts.Limits.LiteralSingularEdge
+
+#print axioms GinibreProducts.Estimates.FiniteFussMultiplier.criticalMass_pos_iff_series_ne_zero
+#print axioms GinibreProducts.Estimates.FiniteFussMultiplier.normalized_total_mass_of_series_ne_zero
+#print axioms GinibreProducts.Estimates.FiniteFussMultiplier.normalized_bound_of_series_ne_zero
+#print axioms GinibreProducts.Estimates.FiniteFussMultiplier.normalized_singular_coefficient_bound
+#print axioms GinibreProducts.Estimates.FiniteFussMultiplier.normalized_singular_convolution_uniform
+#print axioms GinibreProducts.Limits.literal_singular_edge_coefficient_bound
+#print axioms GinibreProducts.Limits.literal_singular_edge_coefficient_error
