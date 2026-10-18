@@ -1,8 +1,8 @@
 {
   "status": "passed",
-  "pdf": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\sites\\ginibre-products\\paper-build\\current-author\\product-RMT.pdf",
-  "sha256": "d4ba64ab9b72fa3883b77c4b7d97e0816d64e8defc4de02603b9618535c3960c",
-  "pages": 34,
+  "pdf": "dist/downloads/ginibre-products.pdf",
+  "sha256": "8ec0f742f439ec93248038e52dd22fbeb20cfc8797cc5e861ccbf0cd3631795f",
+  "pages": 33,
   "undefinedReferencePages": [],
   "replacementCharacterPages": [],
   "pageBounds": [
@@ -70,7 +70,7 @@
       ],
       "textBounds": [
         71.61,
-        74.78,
+        74.17,
         541.28,
         753.05
       ],
@@ -83,9 +83,9 @@
         792
       ],
       "textBounds": [
-        71.16,
-        71.67,
-        541.55,
+        71.61,
+        74.17,
+        541.52,
         753.05
       ],
       "outsidePageCharacters": 0
@@ -97,9 +97,9 @@
         792
       ],
       "textBounds": [
-        71.61,
+        72.0,
         107.85,
-        542.14,
+        541.52,
         753.05
       ],
       "outsidePageCharacters": 0
@@ -113,7 +113,7 @@
       "textBounds": [
         70.28,
         75.21,
-        542.13,
+        541.51,
         753.05
       ],
       "outsidePageCharacters": 0
@@ -125,9 +125,9 @@
         792
       ],
       "textBounds": [
-        71.61,
-        71.23,
-        541.28,
+        70.72,
+        74.17,
+        542.12,
         753.05
       ],
       "outsidePageCharacters": 0
@@ -140,7 +140,7 @@
       ],
       "textBounds": [
         70.28,
-        74.17,
+        94.07,
         542.15,
         753.05
       ],
@@ -153,9 +153,9 @@
         792
       ],
       "textBounds": [
-        71.29,
-        82.8,
-        542.12,
+        71.13,
+        75.21,
+        541.28,
         753.05
       ],
       "outsidePageCharacters": 0
@@ -167,8 +167,8 @@
         792
       ],
       "textBounds": [
-        70.72,
-        75.21,
+        71.16,
+        74.17,
         542.14,
         753.05
       ],
@@ -181,9 +181,9 @@
         792
       ],
       "textBounds": [
-        71.13,
-        74.17,
-        541.55,
+        71.29,
+        73.32,
+        542.14,
         753.05
       ],
       "outsidePageCharacters": 0
@@ -195,9 +195,9 @@
         792
       ],
       "textBounds": [
-        72.0,
+        70.72,
         123.92,
-        540.22,
+        541.52,
         753.05
       ],
       "outsidePageCharacters": 0
@@ -211,7 +211,7 @@
       "textBounds": [
         71.16,
         73.32,
-        542.13,
+        542.12,
         753.05
       ],
       "outsidePageCharacters": 0
@@ -225,7 +225,7 @@
       "textBounds": [
         70.72,
         74.17,
-        541.68,
+        541.55,
         753.05
       ],
       "outsidePageCharacters": 0
@@ -238,8 +238,8 @@
       ],
       "textBounds": [
         71.61,
-        75.21,
-        541.28,
+        74.17,
+        541.68,
         753.05
       ],
       "outsidePageCharacters": 0
@@ -379,7 +379,7 @@
       "textBounds": [
         71.29,
         72.01,
-        541.53,
+        542.12,
         753.05
       ],
       "outsidePageCharacters": 0
@@ -393,7 +393,7 @@
       "textBounds": [
         70.71,
         74.17,
-        542.12,
+        541.52,
         753.05
       ],
       "outsidePageCharacters": 0
@@ -406,7 +406,7 @@
       ],
       "textBounds": [
         70.28,
-        74.17,
+        72.58,
         542.14,
         753.05
       ],
@@ -420,7 +420,7 @@
       ],
       "textBounds": [
         71.44,
-        74.78,
+        74.17,
         542.12,
         753.05
       ],
@@ -434,7 +434,7 @@
       ],
       "textBounds": [
         71.61,
-        73.02,
+        74.78,
         541.84,
         753.05
       ],
@@ -448,7 +448,7 @@
       ],
       "textBounds": [
         71.61,
-        75.21,
+        72.58,
         541.28,
         753.05
       ],
@@ -467,20 +467,6 @@
         753.05
       ],
       "outsidePageCharacters": 0
-    },
-    {
-      "page": 34,
-      "pageSize": [
-        612,
-        792
-      ],
-      "textBounds": [
-        72.0,
-        71.4,
-        542.12,
-        753.05
-      ],
-      "outsidePageCharacters": 0
     }
   ],
   "fonts": [
@@ -495,12 +481,12 @@
       "embedded": true
     },
     {
-      "font": "/EWGSMN+LMRoman8-Regular",
+      "font": "/KNMDPC+LMRoman8-Regular",
       "subtype": "/Type1",
       "embedded": true
     },
     {
-      "font": "/GXVZLT+LMRoman10-Bold",
+      "font": "/EELBVX+LMRoman10-Bold",
       "subtype": "/Type1",
       "embedded": true
     },
@@ -510,7 +496,7 @@
       "embedded": true
     },
     {
-      "font": "/OMHDST+LMMathItalic10-Regular",
+      "font": "/LETWKQ+LMMathItalic10-Regular",
       "subtype": "/Type1",
       "embedded": true
     },
@@ -525,12 +511,12 @@
       "embedded": true
     },
     {
-      "font": "/ZDMUEA+LMRoman12-Bold",
+      "font": "/JLOGRF+LMRoman12-Bold",
       "subtype": "/Type1",
       "embedded": true
     },
     {
-      "font": "/DLNBFW+LMMathItalic8-Regular",
+      "font": "/ZLBSBC+LMMathItalic8-Regular",
       "subtype": "/Type1",
       "embedded": true
     },
@@ -555,7 +541,7 @@
       "embedded": true
     },
     {
-      "font": "/XDZJEK+LMRoman9-Regular",
+      "font": "/WUEWIJ+LMRoman9-Regular",
       "subtype": "/Type1",
       "embedded": true
     },
@@ -570,7 +556,7 @@
       "embedded": true
     },
     {
-      "font": "/WWXSYV+LMMathItalic6-Regular",
+      "font": "/JZQCFY+LMMathItalic6-Regular",
       "subtype": "/Type1",
       "embedded": true
     },
@@ -605,12 +591,12 @@
       "embedded": true
     },
     {
-      "font": "/BEHNSY+LMSans10-Regular",
+      "font": "/CIXFWA+LMMathSymbols7-Regular",
       "subtype": "/Type1",
       "embedded": true
     },
     {
-      "font": "/CIXFWA+LMMathSymbols7-Regular",
+      "font": "/BEHNSY+LMSans10-Regular",
       "subtype": "/Type1",
       "embedded": true
     },
@@ -643,7 +629,7 @@
   "missingNamedDestinations": [],
   "namedDestinationCount": 170,
   "links": {
-    "/GoTo": 160,
+    "/GoTo": 163,
     "/URI": 1
   },
   "pageFooters": [
@@ -811,11 +797,6 @@
       "page": 33,
       "lastTextLine": "33",
       "matchesExpectedPageNumber": true
-    },
-    {
-      "page": 34,
-      "lastTextLine": "34",
-      "matchesExpectedPageNumber": true
     }
   ],
   "figure5Page": 7,
@@ -826,29 +807,29 @@
     "4": 5,
     "5": 7,
     "6": 7,
-    "7": 9,
+    "7": 10,
     "8": 11,
     "9": 14
   },
-  "sourceSha256": "4e36fb7b5cea9b34be91a47c855148f5f6418c7097fc6544c99b560b3289f2a6",
+  "sourceSha256": "f005eb12584e5888b8d99071e4de7faa2b6c647db68438e24b81cd0944108a43",
   "source_tex": "scripts/manuscript-baseline.tex",
-  "source_tex_sha256": "4e36fb7b5cea9b34be91a47c855148f5f6418c7097fc6544c99b560b3289f2a6",
+  "source_tex_sha256": "f005eb12584e5888b8d99071e4de7faa2b6c647db68438e24b81cd0944108a43",
   "download_pdf": "dist/downloads/ginibre-products.pdf",
-  "download_pdf_sha256": "d4ba64ab9b72fa3883b77c4b7d97e0816d64e8defc4de02603b9618535c3960c",
-  "matching_annotated_tex_sha256": "23727e2a4da63a05516a4faeabd74d76df26c25c5dab5d9c76e1d9d34cc82b3d",
+  "download_pdf_sha256": "8ec0f742f439ec93248038e52dd22fbeb20cfc8797cc5e861ccbf0cd3631795f",
+  "matching_annotated_tex_sha256": "d376f483a17c1afa66a398655aca3f27548ce330295658ddba3352e86ba5754a",
   "annotationsStripToExactPdfSource": true,
-  "compileLogSha256": "ae4f9c2ac0477a93be45179c413c0e647b2fc166524f7bd898dc35c1c8f39677",
+  "compileLogSha256": "680ddf89ca958f4d2d48646e94d0b651d1bd22d2682d1e5763fa3d960037a7f7",
   "compileWarnings": [],
   "figureHashes": {
     "chain-decoration.pdf": "2f5c53cfff7986530d819c838fae315d47f56d41032c16b85e1cfd98a3f29bd1",
     "corner-factors.pdf": "525ed99577b135e8dd31b9052da5b1e8e4aa0403d7c43ada4274cde5a122da97",
     "fuss-catalan.pdf": "4962b2207aaac752898de472dc5f443d250e0ba1ff5913472585b45e845e72cb",
-    "marked-reduced.pdf": "8e2d163bfd723b502d99b54f51bcd78cc5e44a6c91a9d100155cb763f29c7380",
+    "marked-reduced.pdf": "b91637bc0457a9316508de14ae159795bd5e303d98588822e32e51d0e824f818",
     "polygon-gluing.pdf": "e0308e9c0c777a41026bd50ec7dd58a6403b37a2fecb15baa200882d7399c1f5",
-    "reduction.pdf": "6b280e994c9c3186d24ba4c1cca59d1bf96cef453519617177a3c0f35e7160e0",
+    "reduction.pdf": "a358ae8ba75896bbd9e3be268d68da646742f19fe9a701549a6349d0c44f17f6",
     "ribbon-corners.pdf": "f12c73906a586ee89cfedbc53268246f435fffca85279fa07828b449bbc358a5",
     "trace-word.pdf": "cb40399c98b7ef7419a2af5d6dba2d185bf3a8afd8030bdba4470085ab5f1ad5",
-    "wick-gluing.pdf": "e51ce95ab89911891a433a7e94291dbe701e7e1722a69c8d541cc17decb238a5"
+    "wick-gluing.pdf": "778855002f0330178d748509f45bd979fe53dc4659b99fa2dcd19bdf6e6a0f7d"
   },
   "contactSheets": [
     "contact-1.jpg",
@@ -861,37 +842,21 @@
   "detailPagesAt1600px": [
     4,
     7,
-    9,
+    10,
     14
   ],
-  "scope": "Latest author manuscript: reorganized Sections 4 and 5; all figures unchanged; full PDF compilation and layout checks.",
-  "desktopEditorCompile": "success",
+  "scope": "Actual marked degree-two vertices; exact grouped fully contracted functions; Figures 2, 5 and 6.",
   "visualReview": {
     "status": "passed",
-    "allPagesReviewed": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
+    "allPagesInContactSheets": 33,
+    "independentFullPages": [
       7,
       8,
       9,
       10,
-      11,
-      12,
-      13,
       14,
       15,
-      16,
-      17,
-      18,
-      19,
-      20,
-      21,
       22,
-      23,
       24,
       25,
       26,
@@ -901,23 +866,10 @@
       30,
       31,
       32,
-      33,
-      34
+      33
     ],
-    "contactSheetsReviewed": 6,
-    "independentDetailedPages": [
-      16,
-      17,
-      18,
-      19,
-      20,
-      21,
-      22,
-      23,
-      24,
-      25
-    ],
-    "independentReport": "author-pdf-review.md",
-    "findings": []
-  }
+    "report": "marked-vertex-review/marked-pdf-review.md",
+    "wideDisplayClearancePt": 22.8
+  },
+  "desktopCompiler": "success"
 }

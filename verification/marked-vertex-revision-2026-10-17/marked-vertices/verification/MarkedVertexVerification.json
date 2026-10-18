@@ -1,0 +1,82 @@
+{
+  "createdUtc": "2026-10-18T06:42:11.2416389Z",
+  "result": "All five frozen production sources pass final kernel checks without diagnostics.",
+  "sourceManifestPath": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\verification\\MarkedVertexSources.json",
+  "sourceManifestSha256": "F60BC9810561C6C53FD75EE0A40C7180F8E48E9EAD3520FAEBB1F5F566B6F96F",
+  "finalKernelChecks": [
+    {
+      "module": "GinibreProducts.Ribbon.MarkedVertexDegreeBounds",
+      "sourceSha256": "B684BF62353347E3D5607CA64A4B5188EB7FD7A788E361F15B3C1FFCE8EDEDE0",
+      "check": "passed",
+      "diagnostics": 0,
+      "logPath": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\verification\\MarkedVertexDegreeBounds-final.log",
+      "logSha256": "EB75FB38444C6A5F3E60C20D821A4C774A49843E43BA5F5A703DBD116868D9F6"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.ActualMarkedVertexMap",
+      "sourceSha256": "5D49D0A194A4D76B29769EBE83699FBD7F203A895D6D4864BA3E1ECBCED8BCF4",
+      "check": "passed",
+      "diagnostics": 0,
+      "logPath": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\verification\\ActualMarkedVertexMap-final.log",
+      "logSha256": "99D7237E9D76FF28DE827D40B05F1E6F886C7BFCDB9598CBED76321AEC32380B"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.ActualMarkedVertexRange",
+      "sourceSha256": "BCDA5CBC6F6559ACB04686B9CEF29A017DE3EDDCDBC7C5E580CD49C6E9DF2D77",
+      "check": "passed",
+      "diagnostics": 0,
+      "logPath": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\verification\\ActualMarkedVertexRange-final.log",
+      "logSha256": "329EC79606906AF09ED450C509519E9041B817679CBA34950479D21E264D2114"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.MarkedVertexStandardization",
+      "sourceSha256": "23614680B6CA7549A8B6A8C1E78F9B5C754794EF3C7F228EDF0D440E680E5819",
+      "check": "passed",
+      "diagnostics": 0,
+      "logPath": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\verification\\MarkedVertexStandardization-final.log",
+      "logSha256": "ED3014733FFBD2C9B204C8DC5108D164E68F4B1119D06E9834BA20A713B13744"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.MarkedVertexClassInvariants",
+      "sourceSha256": "0B68888D9F23D08B966529394A9DD283312D2CEBEBC1C1E654B1533C956387FD",
+      "check": "passed",
+      "diagnostics": 0,
+      "logPath": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\verification\\MarkedVertexClassInvariants-final.log",
+      "logSha256": "C830EA9CE884518CB43B6DD7A11D2808D7050E769C059EAA2E85630209FBBBB4"
+    }
+  ],
+  "axiomAudit": {
+    "exactSelectedCount": 22,
+    "strictValidation": "passed",
+    "allowedAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "customAxioms": [],
+    "files": [
+      {
+        "path": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\lean\\MarkedVertexAxioms.lean",
+        "sha256": "4A847D105C3D98E8B0AE7C15A93A98B57268F34B56AF45163B03648D16889EAC"
+      },
+      {
+        "path": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\verification\\MarkedVertexAxioms-final.log",
+        "sha256": "18F3CABB79EDEB8525F8FC18672FDBBC12D88AE028FBEECCD105070D9413DB67"
+      },
+      {
+        "path": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\verification\\MarkedVertexAxioms-validation.log",
+        "sha256": "96F0C3179B74EB7A573448017320937CA9E7F397CC5E175C3BC332A40D1CC294"
+      },
+      {
+        "path": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\verification\\VerifyAxiomAudit.ps1",
+        "sha256": "9895D0C91CC8BC30F6E7E2AEFD301C968B1CE8A82FF3587E8DA842A5469B276D"
+      },
+      {
+        "path": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\CheckLean.ps1",
+        "sha256": "8A2920623F3B133D282A822B2E74E8E8B4A5C55711789CBAECDB22E620368316"
+      }
+    ]
+  },
+  "scope": "Degree-two-retaining degree data; actual marked flag-map model and quotient; intrinsic finite ranges; actual-map standardization; degree-two count invariant under isomorphism.",
+  "externalBridgeObligations": "Actual Wick extraction and invariance, contraction to the auxiliary model, and exact weighted finite fibres belong to separate bridge modules."
+}

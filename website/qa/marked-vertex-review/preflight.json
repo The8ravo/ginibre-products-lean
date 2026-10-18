@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "checkedUtc": "2026-10-18T06:58:07.734511+00:00",
+  "checks": [
+    {
+      "name": "math",
+      "exitCode": 0,
+      "tail": "nt\": 918,\n  \"inlineCount\": 751,\n  \"displayCount\": 167,\n  \"errors\": [],\n  \"status\": \"passed\",\n  \"articleHtmlSha256\": \"08fd9e7b597724c5dc57755065c679aba493b74a57c1bd2472e5e9f26bf79862\",\n  \"katexSha256\": \"a1747100e4a8324e2ffcde63547fc46b21bb247ec08d4ef89e874823221f5d67\",\n  \"options\": {\n    \"throwOnError\": true,\n    \"strict\": \"error\",\n    \"trust\": \"Only href commands to exact reviewed #symbol-ID fragments\"\n  },\n  \"scope\": \"Formula parsing using the local KaTeX library; browser layout is separate\"\n}\n"
+    },
+    {
+      "name": "parser",
+      "exitCode": 0,
+      "tail": "op_paper (__main__.ReproducibilityTests.test_incomplete_clone_does_not_read_an_unrelated_desktop_paper) ... ok\ntest_path_node_precedes_an_installed_bundle (__main__.ReproducibilityTests.test_path_node_precedes_an_installed_bundle) ... ok\ntest_repository_inputs_take_precedence_over_stage_and_desktop (__main__.ReproducibilityTests.test_repository_inputs_take_precedence_over_stage_and_desktop) ... ok\n\n----------------------------------------------------------------------\nRan 32 tests in 6.532s\n\nOK\n"
+    },
+    {
+      "name": "navigation",
+      "exitCode": 0,
+      "tail": ".. ok\ntest_nested_math_groups_survive_byte_exactly (__main__.AnnotationTests.test_nested_math_groups_survive_byte_exactly) ... ok\ntest_all_navigation_targets_are_real_source_anchors (__main__.PublishedNavigationTests.test_all_navigation_targets_are_real_source_anchors) ... ok\ntest_every_symbol_href_has_a_reviewed_id (__main__.PublishedNavigationTests.test_every_symbol_href_has_a_reviewed_id) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.020s\n\nOK\n"
+    },
+    {
+      "name": "packaging",
+      "exitCode": 0,
+      "tail": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.122s\n\nOK\n"
+    },
+    {
+      "name": "frontend-render",
+      "exitCode": 0,
+      "tail": "PASS: 36/36 actual manuscript anchors, 9/9 registered illustrations, 189 exact source links with published locations/hashes, roles/notes/source actions, four certificate gates, and deep-link TOC navigation.\n"
+    },
+    {
+      "name": "frontend-navigation",
+      "exitCode": 0,
+      "tail": "PASS: exact navigation lookup, safe KaTeX hrefs, component/definition roles, all declaration buttons, searchable index, equation controls, PDF routes and scroll/history; 119 actual symbols, 71 actual equations, 538 source targets checked.\n"
+    },
+    {
+      "name": "statement-coverage",
+      "exitCode": 0,
+      "tail": "{\n  \"status\": \"passed\",\n  \"statementCount\": 36,\n  \"mappedStatementCount\": 36,\n  \"explicitReferenceCount\": 189,\n  \"selectedAnchorCount\": 495,\n  \"retainedModuleCount\": 546,\n  \"sourceFileCount\": 157,\n  \"lineAndHashChecks\": \"passed\"\n}\n"
+    },
+    {
+      "name": "navigation-coverage",
+      "exitCode": 0,
+      "tail": " revision; unchanged by the annotation step\",\n  \"historicalMainTheoremUnchanged\": true,\n  \"symbolCount\": 119,\n  \"symbolsWithInlineLinks\": 62,\n  \"glossaryOnlySymbols\": 57,\n  \"inlineSymbolLinkCount\": 496,\n  \"equationCount\": 71,\n  \"numberedEquationCount\": 64,\n  \"unlabeledDisplayCount\": 7,\n  \"equationRoles\": {\n    \"definition\": 8,\n    \"identity\": 22,\n    \"proof\": 1,\n    \"component\": 40\n  },\n  \"checkedUniqueDeclarations\": 377,\n  \"checkedSourceFiles\": 124,\n  \"targetHashesAndSignaturesChecked\": true\n}\n"
+    },
+    {
+      "name": "proof-index-tests",
+      "exitCode": 0,
+      "tail": " (__main__.SourceIndexTests.test_comments_and_punctuated_names_keep_exact_declarations) ... ok\ntest_pending_without_downloads_is_idempotent (__main__.VerificationDownloadTests.test_pending_without_downloads_is_idempotent) ... ok\ntest_verified_to_pending_removes_only_stale_generated_downloads (__main__.VerificationDownloadTests.test_verified_to_pending_removes_only_stale_generated_downloads) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.235s\n\nOK\n"
+    }
+  ]
+}

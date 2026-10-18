@@ -1,0 +1,50 @@
+{
+  "createdUtc": "2026-10-18T06:49:02.9808640Z",
+  "scope": "Independent retained marked-vertex Lean-to-paper statement audit",
+  "files": [
+    {
+      "path": "new-baseline.tex",
+      "sha256": "F005EB12584E5888B8D99071E4DE7FAA2B6C647DB68438E24B81CD0944108A43"
+    },
+    {
+      "path": "lean/GinibreProducts/Ribbon/MarkedVertexDegreeBounds.lean",
+      "sha256": "B684BF62353347E3D5607CA64A4B5188EB7FD7A788E361F15B3C1FFCE8EDEDE0"
+    },
+    {
+      "path": "lean/GinibreProducts/Ribbon/ActualMarkedVertexMap.lean",
+      "sha256": "5D49D0A194A4D76B29769EBE83699FBD7F203A895D6D4864BA3E1ECBCED8BCF4"
+    },
+    {
+      "path": "lean/GinibreProducts/Ribbon/ActualMarkedVertexRange.lean",
+      "sha256": "BCDA5CBC6F6559ACB04686B9CEF29A017DE3EDDCDBC7C5E580CD49C6E9DF2D77"
+    },
+    {
+      "path": "lean/GinibreProducts/Ribbon/MarkedVertexStandardization.lean",
+      "sha256": "23614680B6CA7549A8B6A8C1E78F9B5C754794EF3C7F228EDF0D440E680E5819"
+    },
+    {
+      "path": "lean/GinibreProducts/Ribbon/MarkedVertexClassInvariants.lean",
+      "sha256": "0B68888D9F23D08B966529394A9DD283312D2CEBEBC1C1E654B1533C956387FD"
+    },
+    {
+      "path": "lean/GinibreProducts/Ribbon/MarkedFlagSuppression.lean",
+      "sha256": "1F5BC0E835A7EFE7EB576D3A590A9830C6B3B2EB633E217E40CD5459A94901C9"
+    },
+    {
+      "path": "lean/GinibreProducts/Ribbon/TraceRetainedMarkedCore.lean",
+      "sha256": "F7E6A98B50782D28ADCE1E81903E5224D6C72EF8060063CAB931BA111A7CB83B"
+    },
+    {
+      "path": "lean/GinibreProducts/Ribbon/MarkedClassProjection.lean",
+      "sha256": "A42B24176D1708872EC871179AF10CDC263BE61F9D156FB7BA23CEFC605B2BD7"
+    },
+    {
+      "path": "lean/GinibreProducts/Ribbon/MarkedReductionPushforward.lean",
+      "sha256": "86593D3885C5F033D8049F8F2ABEEE4F2FF45CCA0016DFC77EE0C5499F2C122D"
+    },
+    {
+      "path": "lean/GinibreProducts/Main/ActualPositiveCounts.lean",
+      "sha256": "9305B96E5B4B42F861DB9CC8B491D2A2C38F95EBC20C1C72DC6215997976B3B9"
+    }
+  ]
+}

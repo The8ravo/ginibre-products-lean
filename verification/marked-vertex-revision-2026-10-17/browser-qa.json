@@ -1,0 +1,11 @@
+{
+  "status": "live-browser-unverified",
+  "reason": "The in-app browser webview failed to attach and the Chrome session creation timed out/reset. Fresh inventory showed no preview tabs were created.",
+  "localPreviewHttpStatus": 200,
+  "frontendRenderingTests": "passed",
+  "frontendNavigationTests": "passed",
+  "mathFormulaCount": 918,
+  "katexErrors": 0,
+  "pdfVisualReview": "passed: 33 pages",
+  "productionVerification": "Native private deployment verification pending."
+}

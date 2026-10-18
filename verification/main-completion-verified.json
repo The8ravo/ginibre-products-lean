@@ -1,16 +1,16 @@
 {
   "status": "verified",
-  "checkedUtc": "2026-10-17T19:16:51.4350875Z",
+  "checkedUtc": "2026-10-18T07:16:41.3830222Z",
   "mainTheoremProved": true,
   "mainSupremumProved": true,
   "sourceClosureFreshlyBuilt": true,
   "compilerExitCode": 0,
   "auditedClosedTargets": 2,
-  "modulesVerified": 534,
+  "modulesVerified": 546,
   "buildLog": "verification/main-closure-fresh-build.log",
-  "buildLogSha256": "7BC87D97633B373D4A436274AC0B964DA5DCC941F010E135275218DD4F905668",
+  "buildLogSha256": "C345D7B286D55FA690B15605BB2A8CE34A6B647E76CD0B03D5E25CBC83BA43F4",
   "auditLog": "verification/main-completion-fresh-audit.log",
-  "auditLogSha256": "648B41D78349C49623210E0B9EA8C4C39948A70D52360D41E0A6A7C66CB1C6F1",
+  "auditLogSha256": "0B8D40D849F7A090A2B4006D56EEA45EE654CBBC6805ED4ED9DB2BE2A782EB88",
   "permittedAxioms": [
     "propext",
     "Classical.choice",
@@ -3296,11 +3296,67 @@
       "objectSha256": "71A50B82B9D4AF20D94FD86E617181CB1C2C6A807164FCF8032B6E306EAA35DF"
     },
     {
+      "module": "GinibreProducts.Ribbon.MarkedFlagSuppression",
+      "source": "GinibreProducts/Ribbon/MarkedFlagSuppression.lean",
+      "sourceSha256": "1F5BC0E835A7EFE7EB576D3A590A9830C6B3B2EB633E217E40CD5459A94901C9",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/MarkedFlagSuppression.olean",
+      "objectSha256": "50E46AD16DC0E3F9A64A614A9BF5F458C5626D0F9DC2757A69785C28A93311A6"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.MarkedVertexDegreeBounds",
+      "source": "GinibreProducts/Ribbon/MarkedVertexDegreeBounds.lean",
+      "sourceSha256": "B684BF62353347E3D5607CA64A4B5188EB7FD7A788E361F15B3C1FFCE8EDEDE0",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/MarkedVertexDegreeBounds.olean",
+      "objectSha256": "9DFAA04D32F469B3769FC4E6064945F93587E3B70AE5A9A4CA600A016D86295A"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.ActualMarkedVertexMap",
+      "source": "GinibreProducts/Ribbon/ActualMarkedVertexMap.lean",
+      "sourceSha256": "5D49D0A194A4D76B29769EBE83699FBD7F203A895D6D4864BA3E1ECBCED8BCF4",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/ActualMarkedVertexMap.olean",
+      "objectSha256": "88FDF11721AB4FCCD2A804DC15140B295F0FCBB84F3B24C95966287E83E023F8"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.MarkedVertexStandardization",
+      "source": "GinibreProducts/Ribbon/MarkedVertexStandardization.lean",
+      "sourceSha256": "23614680B6CA7549A8B6A8C1E78F9B5C754794EF3C7F228EDF0D440E680E5819",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/MarkedVertexStandardization.olean",
+      "objectSha256": "F8FEAEBAEBB366FD9916CD06E5B109E076B8935454CF1527D4A6C3751CD912FE"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceRetainedMarkedCore",
+      "source": "GinibreProducts/Ribbon/TraceRetainedMarkedCore.lean",
+      "sourceSha256": "F7E6A98B50782D28ADCE1E81903E5224D6C72EF8060063CAB931BA111A7CB83B",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/TraceRetainedMarkedCore.olean",
+      "objectSha256": "592DCD6E34A33E3B5EE5449CD4795B4BA398589E298B92A7910BB0EF4F5646A9"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.ActualMarkedVertexRange",
+      "source": "GinibreProducts/Ribbon/ActualMarkedVertexRange.lean",
+      "sourceSha256": "BCDA5CBC6F6559ACB04686B9CEF29A017DE3EDDCDBC7C5E580CD49C6E9DF2D77",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/ActualMarkedVertexRange.olean",
+      "objectSha256": "5CEE2147EF83CED905A9A9C034085C5C6E414A307E93A00DDAA27351CAE437CE"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.MarkedClassProjection",
+      "source": "GinibreProducts/Ribbon/MarkedClassProjection.lean",
+      "sourceSha256": "A42B24176D1708872EC871179AF10CDC263BE61F9D156FB7BA23CEFC605B2BD7",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/MarkedClassProjection.olean",
+      "objectSha256": "A89F0158F4C131E42B41A4DC6012C6E0269220AAD2323D24526488FAC149F5E2"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.MarkedReductionPushforward",
+      "source": "GinibreProducts/Ribbon/MarkedReductionPushforward.lean",
+      "sourceSha256": "86593D3885C5F033D8049F8F2ABEEE4F2FF45CCA0016DFC77EE0C5499F2C122D",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/MarkedReductionPushforward.olean",
+      "objectSha256": "D0A77F1D6530840BBEC4B9400FB35FB349FD7745751CD2054D54A974217B86AB"
+    },
+    {
       "module": "GinibreProducts.Main.ActualPositiveCounts",
       "source": "GinibreProducts/Main/ActualPositiveCounts.lean",
-      "sourceSha256": "5C52F2B622D6264DF4AA872EC6FD7E91A201DE6CE4753AA5F2E05301F156E28C",
+      "sourceSha256": "9305B96E5B4B42F861DB9CC8B491D2A2C38F95EBC20C1C72DC6215997976B3B9",
       "object": ".lake/build/lib/lean/GinibreProducts/Main/ActualPositiveCounts.olean",
-      "objectSha256": "F1A24E3D8F203CFE81D67B23E243F4E695390B6CBB1EF9C475A49959D8105B5B"
+      "objectSha256": "23BCB93792E6940216DBD0979358DC6255B94FFB0E4CAECD6A9DA941E80ABEC0"
     },
     {
       "module": "GinibreProducts.Ribbon.CycleWalk",
@@ -3751,11 +3807,39 @@
       "objectSha256": "496569D7A0563EE1BA5E75DD56A616239A8E1541B7CEEAD67D3F6B25651159CE"
     },
     {
+      "module": "GinibreProducts.Ribbon.MarkedVertexClassInvariants",
+      "source": "GinibreProducts/Ribbon/MarkedVertexClassInvariants.lean",
+      "sourceSha256": "0B68888D9F23D08B966529394A9DD283312D2CEBEBC1C1E654B1533C956387FD",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/MarkedVertexClassInvariants.olean",
+      "objectSha256": "5C2DDC70095CC2E5F881B06E566F54C794294BB1F1ECF7F785522FCF979854F9"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.MarkedSuppressionNaturality",
+      "source": "GinibreProducts/Ribbon/MarkedSuppressionNaturality.lean",
+      "sourceSha256": "389E1C6B92133DA4BBC4EC671747040FAC7B5A66358407C92E5ADBB67D2B2EEF",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/MarkedSuppressionNaturality.olean",
+      "objectSha256": "704AD5F1FBE526E5D1D455732FD5428B7F5612EEF6AF4E542332F39A002F9019"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceRetainedMarkedNaturality",
+      "source": "GinibreProducts/Ribbon/TraceRetainedMarkedNaturality.lean",
+      "sourceSha256": "45F6D369F3D8A4C32E835D372E4525D919FE7FF0352B91E8ED635F0B08B43B46",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/TraceRetainedMarkedNaturality.olean",
+      "objectSha256": "FCCFD06B3C7EB88935AE18F9D26622A8E4E7E738071E6AC3B468329E06D636EF"
+    },
+    {
+      "module": "Audit.MarkedVertices",
+      "source": "Audit/MarkedVertices.lean",
+      "sourceSha256": "7DA59390A8B00911C40A71884BE4037AA088DF1907CBF2320D1B27013EB2D1F9",
+      "object": ".lake/build/lib/lean/Audit/MarkedVertices.olean",
+      "objectSha256": "BD8CC7B115CFFADB0FADFAB3D0020E613377451EE2A311D1286C64BB86CB5794"
+    },
+    {
       "module": "Audit",
       "source": "Audit.lean",
-      "sourceSha256": "48CE681105E2138776264F0A5C441FBB345B12F560B0013C6765F210CF63C5B3",
+      "sourceSha256": "26FFA252A8065CEB87DC9DDD98F34F285FB2D31BA5C38AE13B84B46F23C148A3",
       "object": ".lake/build/lib/lean/Audit.olean",
-      "objectSha256": "6746E79D3A780AC14D2DFD5E86BDB5C1E87512893BD2F6C50C9E66E1BD622523"
+      "objectSha256": "5CA46BC5235B46E4D31172D5254B8DF6FD0F69136076ED7E6E4BCBE690EE7AB9"
     }
   ],
   "tools": [

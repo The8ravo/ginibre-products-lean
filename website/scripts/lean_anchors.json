@@ -139,40 +139,34 @@
     "file": "GinibreProducts/Ribbon/DegreeBounds.lean",
     "name": "vertex_le_two_defect",
     "labels": [
-      "reduced-graph-lemma"
+      "fully-contracted-diagram-definition"
     ],
     "role": "component",
-    "note": "Upper vertex bound from the minimum-degree condition.",
-    "statementLabels": [
-      "reduced-graph-lemma"
-    ],
-    "statementNotes": {
-      "reduced-graph-lemma": "The degree inequalities, defect identity, and equality criterion are separate consequences of handshaking. Nonempty-vertex hypotheses appear explicitly in the lower edge bound."
-    }
+    "note": "Minimum-degree-three size component for auxiliary S only. This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
+    "statementLabels": [],
+    "statementNotes": {}
   },
   {
     "file": "GinibreProducts/Ribbon/DegreeBounds.lean",
     "name": "edge_le_three_defect",
     "labels": [
-      "reduced-graph-lemma"
+      "fully-contracted-diagram-definition"
     ],
     "role": "component",
-    "note": "Upper edge bound.",
-    "statementLabels": [
-      "reduced-graph-lemma"
-    ]
+    "note": "Minimum-degree-three size component for auxiliary S only. This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
+    "statementLabels": [],
+    "statementNotes": {}
   },
   {
     "file": "GinibreProducts/Ribbon/DegreeBounds.lean",
     "name": "three_defect_sub_edge_eq_sum",
     "labels": [
-      "reduced-graph-lemma"
+      "fully-contracted-diagram-definition"
     ],
     "role": "component",
-    "note": "Exact sum of degree excesses.",
-    "statementLabels": [
-      "reduced-graph-lemma"
-    ]
+    "note": "Minimum-degree-three size component for auxiliary S only. This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
+    "statementLabels": [],
+    "statementNotes": {}
   },
   {
     "file": "GinibreProducts/Series/FussCatalan.lean",
@@ -341,7 +335,7 @@
       "fixed-diagram-limit"
     ],
     "statementNotes": {
-      "fixed-diagram-limit": "The trivalent limit and strict-deficit vanishing are separate theorems for the actual literal coefficient array. The reconstruction formula (exact-reconstruction) identifies it with original reconstructed gluings; the formal hypotheses retain the graph degrees, rotations and face incidence."
+      "fixed-diagram-limit": "The trivalent and strict-deficit limits apply to the grouped widehat F for fully contracted S. They are not individual retained-Gamma limits. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class."
     }
   },
   {
@@ -494,70 +488,56 @@
     "file": "GinibreProducts/Ribbon/ActualMapClass.lean",
     "name": "MarkedMap",
     "labels": [
-      "reduced-diagram-definition"
+      "fully-contracted-diagram-definition"
     ],
     "role": "definition",
-    "note": "Connected reduced flag map with indexed oriented marks, minimum degree, and all faces marked.",
-    "statementLabels": [
-      "reduced-diagram-definition"
-    ],
-    "statementNotes": {
-      "reduced-diagram-definition": "This definition concerns the reduced graph and its marked isomorphism class. MarkedMap records vertex and edge counts (the manuscript cardinalities |V| and |E|), connectedness, minimum degree three, and one indexed oriented mark on each face; Classes is its flag-isomorphism quotient. TraceReducedCore records tree removal, degree-two contraction and preservation of the defect. markedSide carries the original marked corner to its assigned side, and exists_standardMarkedClass supplies a corresponding marked representative. The latter is a construction component, rather than a definition of the graph function. The graph function is defined separately at marked-reduction-fibre-definition."
-    }
+    "note": "This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
+    "statementLabels": [],
+    "statementNotes": {}
   },
   {
     "file": "GinibreProducts/Ribbon/ActualMapClass.lean",
     "name": "Classes",
     "labels": [
-      "reduced-diagram-definition"
+      "fully-contracted-diagram-definition"
     ],
     "role": "definition",
-    "note": "Quotient by actual flag isomorphisms preserving every indexed mark.",
-    "statementLabels": [
-      "reduced-diagram-definition"
-    ],
-    "statementNotes": {
-      "reduced-diagram-definition": "This definition concerns the reduced graph and its marked isomorphism class. MarkedMap records vertex and edge counts (the manuscript cardinalities |V| and |E|), connectedness, minimum degree three, and one indexed oriented mark on each face; Classes is its flag-isomorphism quotient. TraceReducedCore records tree removal, degree-two contraction and preservation of the defect. markedSide carries the original marked corner to its assigned side, and exists_standardMarkedClass supplies a corresponding marked representative. The latter is a construction component, rather than a definition of the graph function. The graph function is defined separately at marked-reduction-fibre-definition."
-    }
+    "note": "This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
+    "statementLabels": [],
+    "statementNotes": {}
   },
   {
     "file": "GinibreProducts/Ribbon/TracePositiveClassFibre.lean",
     "name": "Fibre",
     "labels": [
-      "marked-reduction-fibre-definition"
+      "fully-contracted-diagram-function"
     ],
     "role": "definition",
-    "note": "Original connected compatible Wick matchings with the specified marked reduced class.",
-    "statementLabels": [
-      "marked-reduction-fibre-definition"
-    ],
-    "statementNotes": {
-      "marked-reduction-fibre-definition": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,Gamma,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
-    }
+    "note": "Fibre is the exact original matching fibre at the fully contracted class (S,widehat zeta). TraceRetainedClassFibre.fullySuppressedFibreEquiv is an equivalence to the disjoint union of genuine retained-map fibres under projectRetainedMapIndex. Both maps keep the exact original matching and satisfy both inverse identities. card_fullySuppressedFibre_eq_sum_retainedFibres gives the per-S cardinal identity, and sum_fullySuppressedFibre_eq_sum_retainedFibres preserves every original-matching weight. There is no extra multiplicity factor. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class.",
+    "statementLabels": [],
+    "statementNotes": {}
   },
   {
     "file": "GinibreProducts/Ribbon/DegreeBounds.lean",
     "name": "defect_add_one_le_edge",
     "labels": [
-      "reduced-graph-lemma"
+      "fully-contracted-diagram-definition"
     ],
     "role": "component",
-    "note": "Lower edge bound for a nonempty reduced graph.",
-    "statementLabels": [
-      "reduced-graph-lemma"
-    ]
+    "note": "Minimum-degree-three size component for auxiliary S only. This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
+    "statementLabels": [],
+    "statementNotes": {}
   },
   {
     "file": "GinibreProducts/Ribbon/DegreeBounds.lean",
     "name": "edge_eq_three_defect_iff",
     "labels": [
-      "reduced-graph-lemma"
+      "fully-contracted-diagram-definition"
     ],
     "role": "component",
-    "note": "Equality is equivalent to every vertex having degree three.",
-    "statementLabels": [
-      "reduced-graph-lemma"
-    ]
+    "note": "Minimum-degree-three size component for auxiliary S only. This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
+    "statementLabels": [],
+    "statementNotes": {}
   },
   {
     "file": "GinibreProducts/Decorations/MixedGraphWeights.lean",
@@ -598,7 +578,7 @@
       "exact-reconstruction"
     ],
     "statementNotes": {
-      "exact-reconstruction": "The existing proposition is retained and made explicitly raw. Full correspondence combines the original fibre-to-presentation equivalence, packet equivalence, and exact unweighted packet count. Use literalUnsplitGraphCount, not a normalized graph-sector identity, as the count endpoint."
+      "exact-reconstruction": "The exact coefficient/packet theorem is for the fully contracted (S,widehat zeta) matching fibre, identified in the manuscript with grouped widehat F. It does not state this formula for a single retained marked Gamma. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class."
     }
   },
   {
@@ -625,7 +605,7 @@
       "exact-reconstruction"
     ],
     "statementNotes": {
-      "exact-reconstruction": "The reconstruction is composed of the actual original-matching/packet equivalence and the packet coefficient-cardinality theorem. The literal unsplit count supplies the side lattice and marking factors; its normalization is a separate proved identity."
+      "exact-reconstruction": "The exact coefficient/packet theorem is for the fully contracted (S,widehat zeta) matching fibre, identified in the manuscript with grouped widehat F. It does not state this formula for a single retained marked Gamma. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class."
     }
   },
   {
@@ -640,7 +620,7 @@
       "exact-reconstruction"
     ],
     "statementNotes": {
-      "exact-reconstruction": "The existing proposition is retained and made explicitly raw. Full correspondence combines the original fibre-to-presentation equivalence, packet equivalence, and exact unweighted packet count. Use literalUnsplitGraphCount, not a normalized graph-sector identity, as the count endpoint."
+      "exact-reconstruction": "The exact coefficient/packet theorem is for the fully contracted (S,widehat zeta) matching fibre, identified in the manuscript with grouped widehat F. It does not state this formula for a single retained marked Gamma. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class."
     }
   },
   {
@@ -655,7 +635,7 @@
       "fixed-diagram-limit"
     ],
     "statementNotes": {
-      "fixed-diagram-limit": "This component identifies the spectral normalization of the exact raw marked graph count. The raw reconstruction proposition uses literalUnsplitGraphCount; this separate bridge is used when taking the normalized fixed-graph limit."
+      "fixed-diagram-limit": "The trivalent and strict-deficit limits apply to the grouped widehat F for fully contracted S. They are not individual retained-Gamma limits. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class."
     }
   },
   {
@@ -666,7 +646,7 @@
       "all-graph-bound"
     ],
     "role": "component",
-    "note": "Unconditional supplier of that exact original positive-defect count identity.",
+    "note": "The concrete count supplier now first partitions original matchings into genuine retained-Gamma class fibres, then uses the exact global retained/fully-suppressed equality and the existing packet-cardinality identity. Its analytic target and normalization remain unchanged.",
     "statementLabels": [
       "exact-reconstruction",
       "all-graph-bound"
@@ -1492,31 +1472,23 @@
     "file": "GinibreProducts/Ribbon/TraceReducedCore.lean",
     "name": "TraceReducedCore",
     "labels": [
-      "reduced-diagram-definition"
+      "fully-contracted-diagram-definition"
     ],
-    "statementLabels": [
-      "reduced-diagram-definition"
-    ],
+    "statementLabels": [],
     "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "statementNotes": {
-      "reduced-diagram-definition": "This definition concerns the reduced graph and its marked isomorphism class. MarkedMap records vertex and edge counts (the manuscript cardinalities |V| and |E|), connectedness, minimum degree three, and one indexed oriented mark on each face; Classes is its flag-isomorphism quotient. TraceReducedCore records tree removal, degree-two contraction and preservation of the defect. markedSide carries the original marked corner to its assigned side, and exists_standardMarkedClass supplies a corresponding marked representative. The latter is a construction component, rather than a definition of the graph function. The graph function is defined separately at marked-reduction-fibre-definition."
-    }
+    "note": "This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
+    "statementNotes": {}
   },
   {
     "file": "GinibreProducts/Ribbon/TraceReducedCore.lean",
     "name": "markedSide",
     "labels": [
-      "reduced-diagram-definition"
+      "fully-contracted-diagram-definition"
     ],
-    "statementLabels": [
-      "reduced-diagram-definition"
-    ],
+    "statementLabels": [],
     "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "statementNotes": {
-      "reduced-diagram-definition": "This definition concerns the reduced graph and its marked isomorphism class. MarkedMap records vertex and edge counts (the manuscript cardinalities |V| and |E|), connectedness, minimum degree three, and one indexed oriented mark on each face; Classes is its flag-isomorphism quotient. TraceReducedCore records tree removal, degree-two contraction and preservation of the defect. markedSide carries the original marked corner to its assigned side, and exists_standardMarkedClass supplies a corresponding marked representative. The latter is a construction component, rather than a definition of the graph function. The graph function is defined separately at marked-reduction-fibre-definition."
-    }
+    "note": "This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
+    "statementNotes": {}
   },
   {
     "file": "GinibreProducts/Ribbon/TraceReducedCore.lean",
@@ -1567,15 +1539,16 @@
     "file": "GinibreProducts/Ribbon/TraceWeight.lean",
     "name": "connectedGraphDefectCount",
     "labels": [
-      "marked-reduction-fibre-definition"
+      "marked-reduced-cumulant-expansion",
+      "normalized-surface-cumulant-expansion"
     ],
     "statementLabels": [
-      "marked-reduction-fibre-definition"
+      "marked-reduced-cumulant-expansion"
     ],
-    "role": "definition",
-    "note": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,Gamma,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim.",
+    "role": "component",
+    "note": "COMPOSED identity. The existing cumulant theorem splits the original tree/cycle cardinalities and positive defects. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres partitions each positive defect into genuine retained marked-map classes. Its fibres retain the entire original matching and actual corner marks. TraceRetainedMarkedCore preserves E-V, giving the written matrix-size weight. The matching support is finite. No single listed declaration literally states the entire tree/cycle/class-sum display.",
     "statementNotes": {
-      "marked-reduction-fibre-definition": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,Gamma,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
+      "marked-reduced-cumulant-expansion": "COMPOSED identity. The existing cumulant theorem splits the original tree/cycle cardinalities and positive defects. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres partitions each positive defect into genuine retained marked-map classes. Its fibres retain the entire original matching and actual corner marks. TraceRetainedMarkedCore preserves E-V, giving the written matrix-size weight. The matching support is finite. No single listed declaration literally states the entire tree/cycle/class-sum display."
     }
   },
   {
@@ -3361,9 +3334,9 @@
       "marked-reduced-cumulant-expansion"
     ],
     "role": "component",
-    "note": "The exact displayed cumulant identity is jointCumulant_eq_grouped_graph_defect_sum, with connectedGraphDefectCount denoted by mathfrak F_{K,h}(n). Its finite integer-defect image is equivalent to h>=-1 because connected defects are bounded below and counts outside the image vanish. The tree/cycle split, graph-weight identities and face theorems provide the exceptional h=-1 and h=0 interpretation. connectedGraphDefectCount_eq_sum_classFibres gives the positive-defect grouping by marked reduced classes. These declarations are separate components of the displayed identity and following geometric classification.",
+    "note": "COMPOSED identity. The existing cumulant theorem splits the original tree/cycle cardinalities and positive defects. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres partitions each positive defect into genuine retained marked-map classes. Its fibres retain the entire original matching and actual corner marks. TraceRetainedMarkedCore preserves E-V, giving the written matrix-size weight. The matching support is finite. No single listed declaration literally states the entire tree/cycle/class-sum display.",
     "statementNotes": {
-      "marked-reduced-cumulant-expansion": "The exact displayed cumulant identity is jointCumulant_eq_grouped_graph_defect_sum, with connectedGraphDefectCount denoted by mathfrak F_{K,h}(n). Its finite integer-defect image is equivalent to h>=-1 because connected defects are bounded below and counts outside the image vanish. The tree/cycle split, graph-weight identities and face theorems provide the exceptional h=-1 and h=0 interpretation. connectedGraphDefectCount_eq_sum_classFibres gives the positive-defect grouping by marked reduced classes. These declarations are separate components of the displayed identity and following geometric classification."
+      "marked-reduced-cumulant-expansion": "COMPOSED identity. The existing cumulant theorem splits the original tree/cycle cardinalities and positive defects. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres partitions each positive defect into genuine retained marked-map classes. Its fibres retain the entire original matching and actual corner marks. TraceRetainedMarkedCore preserves E-V, giving the written matrix-size weight. The matching support is finite. No single listed declaration literally states the entire tree/cycle/class-sum display."
     }
   },
   {
@@ -3387,7 +3360,7 @@
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
     "statementNotes": {
-      "marked-reduced-cumulant-expansion": "The exact displayed cumulant identity is jointCumulant_eq_grouped_graph_defect_sum, with connectedGraphDefectCount denoted by mathfrak F_{K,h}(n). Its finite integer-defect image is equivalent to h>=-1 because connected defects are bounded below and counts outside the image vanish. The tree/cycle split, graph-weight identities and face theorems provide the exceptional h=-1 and h=0 interpretation. connectedGraphDefectCount_eq_sum_classFibres gives the positive-defect grouping by marked reduced classes. These declarations are separate components of the displayed identity and following geometric classification."
+      "marked-reduced-cumulant-expansion": "COMPOSED identity. The existing cumulant theorem splits the original tree/cycle cardinalities and positive defects. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres partitions each positive defect into genuine retained marked-map classes. Its fibres retain the entire original matching and actual corner marks. TraceRetainedMarkedCore preserves E-V, giving the written matrix-size weight. The matching support is finite. No single listed declaration literally states the entire tree/cycle/class-sum display."
     }
   },
   {
@@ -3402,7 +3375,7 @@
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
     "statementNotes": {
-      "marked-reduced-cumulant-expansion": "The exact displayed cumulant identity is jointCumulant_eq_grouped_graph_defect_sum, with connectedGraphDefectCount denoted by mathfrak F_{K,h}(n). Its finite integer-defect image is equivalent to h>=-1 because connected defects are bounded below and counts outside the image vanish. The tree/cycle split, graph-weight identities and face theorems provide the exceptional h=-1 and h=0 interpretation. connectedGraphDefectCount_eq_sum_classFibres gives the positive-defect grouping by marked reduced classes. These declarations are separate components of the displayed identity and following geometric classification."
+      "marked-reduced-cumulant-expansion": "COMPOSED identity. The existing cumulant theorem splits the original tree/cycle cardinalities and positive defects. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres partitions each positive defect into genuine retained marked-map classes. Its fibres retain the entire original matching and actual corner marks. TraceRetainedMarkedCore preserves E-V, giving the written matrix-size weight. The matching support is finite. No single listed declaration literally states the entire tree/cycle/class-sum display."
     }
   },
   {
@@ -3486,7 +3459,7 @@
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
     "statementNotes": {
-      "corner-factor-lemma": "The actual partial-contour counting theorem establishes the coefficients of the three cases. The polynomial specializations supply the displayed table, including the upper forced mark. The figure is not part of formal coverage."
+      "corner-factor-lemma": "The actual partial-contour counting theorem establishes the coefficients of the three cases. The polynomial specializations supply the displayed table, including the color-K mark at an upper turn. The figure is not part of formal coverage."
     }
   },
   {
@@ -3501,7 +3474,7 @@
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
     "statementNotes": {
-      "corner-factor-lemma": "The actual partial-contour counting theorem establishes the coefficients of the three cases. The polynomial specializations supply the displayed table, including the upper forced mark. The figure is not part of formal coverage."
+      "corner-factor-lemma": "The actual partial-contour counting theorem establishes the coefficients of the three cases. The polynomial specializations supply the displayed table, including the color-K mark at an upper turn. The figure is not part of formal coverage."
     }
   },
   {
@@ -3516,7 +3489,7 @@
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
     "statementNotes": {
-      "corner-factor-lemma": "The actual partial-contour counting theorem establishes the coefficients of the three cases. The polynomial specializations supply the displayed table, including the upper forced mark. The figure is not part of formal coverage."
+      "corner-factor-lemma": "The actual partial-contour counting theorem establishes the coefficients of the three cases. The polynomial specializations supply the displayed table, including the color-K mark at an upper turn. The figure is not part of formal coverage."
     }
   },
   {
@@ -4302,12 +4275,12 @@
       "pruning-suppression-definition"
     ],
     "role": "definition",
-    "note": "TraceCorePruning and extract record a sequence of degree-one removals, the remaining graph and the resulting face and corner assignments, under the explicit assumption that the remaining graph is nonempty. LocalSuppressionData and suppress contract a degree-two vertex in the full flag map. RibbonSuppressionTransport and assignedReducedSide carry the side assignment through tree removal and degree-two contraction. These are construction and transport counterparts. The definition declarations alone do not prove independence of every removal order or handle discarding the last isolated vertex of an exceptional tree.",
+    "note": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
     "statementLabels": [
       "pruning-suppression-definition"
     ],
     "statementNotes": {
-      "pruning-suppression-definition": "TraceCorePruning and extract record a sequence of degree-one removals, the remaining graph and the resulting face and corner assignments, under the explicit assumption that the remaining graph is nonempty. LocalSuppressionData and suppress contract a degree-two vertex in the full flag map. RibbonSuppressionTransport and assignedReducedSide carry the side assignment through tree removal and degree-two contraction. These are construction and transport counterparts. The definition declarations alone do not prove independence of every removal order or handle discarding the last isolated vertex of an exceptional tree."
+      "pruning-suppression-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts."
     }
   },
   {
@@ -4317,12 +4290,12 @@
       "pruning-suppression-definition"
     ],
     "role": "definition",
-    "note": "TraceCorePruning and extract record a sequence of degree-one removals, the remaining graph and the resulting face and corner assignments, under the explicit assumption that the remaining graph is nonempty. LocalSuppressionData and suppress contract a degree-two vertex in the full flag map. RibbonSuppressionTransport and assignedReducedSide carry the side assignment through tree removal and degree-two contraction. These are construction and transport counterparts. The definition declarations alone do not prove independence of every removal order or handle discarding the last isolated vertex of an exceptional tree.",
+    "note": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
     "statementLabels": [
       "pruning-suppression-definition"
     ],
     "statementNotes": {
-      "pruning-suppression-definition": "TraceCorePruning and extract record a sequence of degree-one removals, the remaining graph and the resulting face and corner assignments, under the explicit assumption that the remaining graph is nonempty. LocalSuppressionData and suppress contract a degree-two vertex in the full flag map. RibbonSuppressionTransport and assignedReducedSide carry the side assignment through tree removal and degree-two contraction. These are construction and transport counterparts. The definition declarations alone do not prove independence of every removal order or handle discarding the last isolated vertex of an exceptional tree."
+      "pruning-suppression-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts."
     }
   },
   {
@@ -4332,12 +4305,12 @@
       "pruning-suppression-definition"
     ],
     "role": "definition",
-    "note": "TraceCorePruning and extract record a sequence of degree-one removals, the remaining graph and the resulting face and corner assignments, under the explicit assumption that the remaining graph is nonempty. LocalSuppressionData and suppress contract a degree-two vertex in the full flag map. RibbonSuppressionTransport and assignedReducedSide carry the side assignment through tree removal and degree-two contraction. These are construction and transport counterparts. The definition declarations alone do not prove independence of every removal order or handle discarding the last isolated vertex of an exceptional tree.",
+    "note": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
     "statementLabels": [
       "pruning-suppression-definition"
     ],
     "statementNotes": {
-      "pruning-suppression-definition": "TraceCorePruning and extract record a sequence of degree-one removals, the remaining graph and the resulting face and corner assignments, under the explicit assumption that the remaining graph is nonempty. LocalSuppressionData and suppress contract a degree-two vertex in the full flag map. RibbonSuppressionTransport and assignedReducedSide carry the side assignment through tree removal and degree-two contraction. These are construction and transport counterparts. The definition declarations alone do not prove independence of every removal order or handle discarding the last isolated vertex of an exceptional tree."
+      "pruning-suppression-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts."
     }
   },
   {
@@ -4347,103 +4320,79 @@
       "pruning-suppression-definition"
     ],
     "role": "definition",
-    "note": "TraceCorePruning and extract record a sequence of degree-one removals, the remaining graph and the resulting face and corner assignments, under the explicit assumption that the remaining graph is nonempty. LocalSuppressionData and suppress contract a degree-two vertex in the full flag map. RibbonSuppressionTransport and assignedReducedSide carry the side assignment through tree removal and degree-two contraction. These are construction and transport counterparts. The definition declarations alone do not prove independence of every removal order or handle discarding the last isolated vertex of an exceptional tree.",
+    "note": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
     "statementLabels": [
       "pruning-suppression-definition"
     ],
     "statementNotes": {
-      "pruning-suppression-definition": "TraceCorePruning and extract record a sequence of degree-one removals, the remaining graph and the resulting face and corner assignments, under the explicit assumption that the remaining graph is nonempty. LocalSuppressionData and suppress contract a degree-two vertex in the full flag map. RibbonSuppressionTransport and assignedReducedSide carry the side assignment through tree removal and degree-two contraction. These are construction and transport counterparts. The definition declarations alone do not prove independence of every removal order or handle discarding the last isolated vertex of an exceptional tree."
+      "pruning-suppression-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts."
     }
   },
   {
     "file": "GinibreProducts/Ribbon/SuppressionTransport.lean",
     "name": "RibbonSuppressionTransport",
     "labels": [
-      "pruning-suppression-definition"
+      "fully-contracted-diagram-definition"
     ],
     "role": "definition",
-    "note": "TraceCorePruning and extract record a sequence of degree-one removals, the remaining graph and the resulting face and corner assignments, under the explicit assumption that the remaining graph is nonempty. LocalSuppressionData and suppress contract a degree-two vertex in the full flag map. RibbonSuppressionTransport and assignedReducedSide carry the side assignment through tree removal and degree-two contraction. These are construction and transport counterparts. The definition declarations alone do not prove independence of every removal order or handle discarding the last isolated vertex of an exceptional tree.",
-    "statementLabels": [
-      "pruning-suppression-definition"
-    ],
-    "statementNotes": {
-      "pruning-suppression-definition": "TraceCorePruning and extract record a sequence of degree-one removals, the remaining graph and the resulting face and corner assignments, under the explicit assumption that the remaining graph is nonempty. LocalSuppressionData and suppress contract a degree-two vertex in the full flag map. RibbonSuppressionTransport and assignedReducedSide carry the side assignment through tree removal and degree-two contraction. These are construction and transport counterparts. The definition declarations alone do not prove independence of every removal order or handle discarding the last isolated vertex of an exceptional tree."
-    }
+    "note": "This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
+    "statementLabels": [],
+    "statementNotes": {}
   },
   {
     "file": "GinibreProducts/Ribbon/SuppressionTransport.lean",
     "name": "assignedReducedSide",
     "labels": [
-      "pruning-suppression-definition"
+      "fully-contracted-diagram-definition"
     ],
     "role": "definition",
-    "note": "TraceCorePruning and extract record a sequence of degree-one removals, the remaining graph and the resulting face and corner assignments, under the explicit assumption that the remaining graph is nonempty. LocalSuppressionData and suppress contract a degree-two vertex in the full flag map. RibbonSuppressionTransport and assignedReducedSide carry the side assignment through tree removal and degree-two contraction. These are construction and transport counterparts. The definition declarations alone do not prove independence of every removal order or handle discarding the last isolated vertex of an exceptional tree.",
-    "statementLabels": [
-      "pruning-suppression-definition"
-    ],
-    "statementNotes": {
-      "pruning-suppression-definition": "TraceCorePruning and extract record a sequence of degree-one removals, the remaining graph and the resulting face and corner assignments, under the explicit assumption that the remaining graph is nonempty. LocalSuppressionData and suppress contract a degree-two vertex in the full flag map. RibbonSuppressionTransport and assignedReducedSide carry the side assignment through tree removal and degree-two contraction. These are construction and transport counterparts. The definition declarations alone do not prove independence of every removal order or handle discarding the last isolated vertex of an exceptional tree."
-    }
+    "note": "This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
+    "statementLabels": [],
+    "statementNotes": {}
   },
   {
     "file": "GinibreProducts/Ribbon/TraceReducedCore.lean",
     "name": "exists_standardMarkedClass",
     "labels": [
-      "reduced-diagram-definition"
+      "fully-contracted-diagram-definition"
     ],
     "role": "component",
-    "note": "This definition concerns the reduced graph and its marked isomorphism class. MarkedMap records vertex and edge counts (the manuscript cardinalities |V| and |E|), connectedness, minimum degree three, and one indexed oriented mark on each face; Classes is its flag-isomorphism quotient. TraceReducedCore records tree removal, degree-two contraction and preservation of the defect. markedSide carries the original marked corner to its assigned side, and exists_standardMarkedClass supplies a corresponding marked representative. The latter is a construction component, rather than a definition of the graph function. The graph function is defined separately at marked-reduction-fibre-definition.",
-    "statementLabels": [
-      "reduced-diagram-definition"
-    ],
-    "statementNotes": {
-      "reduced-diagram-definition": "This definition concerns the reduced graph and its marked isomorphism class. MarkedMap records vertex and edge counts (the manuscript cardinalities |V| and |E|), connectedness, minimum degree three, and one indexed oriented mark on each face; Classes is its flag-isomorphism quotient. TraceReducedCore records tree removal, degree-two contraction and preservation of the defect. markedSide carries the original marked corner to its assigned side, and exists_standardMarkedClass supplies a corresponding marked representative. The latter is a construction component, rather than a definition of the graph function. The graph function is defined separately at marked-reduction-fibre-definition."
-    }
+    "note": "This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
+    "statementLabels": [],
+    "statementNotes": {}
   },
   {
     "file": "GinibreProducts/Ribbon/TracePositiveClassFibre.lean",
     "name": "Matching",
     "labels": [
-      "marked-reduction-fibre-definition"
+      "fully-contracted-diagram-function"
     ],
     "role": "definition",
-    "note": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,Gamma,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim.",
-    "statementLabels": [
-      "marked-reduction-fibre-definition"
-    ],
-    "statementNotes": {
-      "marked-reduction-fibre-definition": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,Gamma,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
-    }
+    "note": "Fibre is the exact original matching fibre at the fully contracted class (S,widehat zeta). TraceRetainedClassFibre.fullySuppressedFibreEquiv is an equivalence to the disjoint union of genuine retained-map fibres under projectRetainedMapIndex. Both maps keep the exact original matching and satisfy both inverse identities. card_fullySuppressedFibre_eq_sum_retainedFibres gives the per-S cardinal identity, and sum_fullySuppressedFibre_eq_sum_retainedFibres preserves every original-matching weight. There is no extra multiplicity factor. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class.",
+    "statementLabels": [],
+    "statementNotes": {}
   },
   {
     "file": "GinibreProducts/Ribbon/TracePositiveClassFibre.lean",
     "name": "ClassIndex",
     "labels": [
-      "marked-reduction-fibre-definition"
+      "fully-contracted-diagram-function"
     ],
     "role": "definition",
-    "note": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,Gamma,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim.",
-    "statementLabels": [
-      "marked-reduction-fibre-definition"
-    ],
-    "statementNotes": {
-      "marked-reduction-fibre-definition": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,Gamma,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
-    }
+    "note": "Fibre is the exact original matching fibre at the fully contracted class (S,widehat zeta). TraceRetainedClassFibre.fullySuppressedFibreEquiv is an equivalence to the disjoint union of genuine retained-map fibres under projectRetainedMapIndex. Both maps keep the exact original matching and satisfy both inverse identities. card_fullySuppressedFibre_eq_sum_retainedFibres gives the per-S cardinal identity, and sum_fullySuppressedFibre_eq_sum_retainedFibres preserves every original-matching weight. There is no extra multiplicity factor. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class.",
+    "statementLabels": [],
+    "statementNotes": {}
   },
   {
     "file": "GinibreProducts/Ribbon/TracePositiveClassFibre.lean",
     "name": "classIndex",
     "labels": [
-      "marked-reduction-fibre-definition"
+      "fully-contracted-diagram-function"
     ],
     "role": "definition",
-    "note": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,Gamma,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim.",
-    "statementLabels": [
-      "marked-reduction-fibre-definition"
-    ],
-    "statementNotes": {
-      "marked-reduction-fibre-definition": "connectedGraphDefectCount defines the author's mathfrak F_{K,h}(n) for integer h as the finite number of original compatible connected Wick matchings of that defect. For the marked count mathfrak F_{K,Gamma,zeta}(n), Fibre is the subtype at a fixed positive defect whose actual marked reduced class is the specified ClassIndex; its Nat.card is the count. ClassIndex retains edge count and marked isomorphism class; classIndex transports the original marked corners. The positive-defect construction requires positive s,K,n_j,h and is a counting definition, not an asymptotic claim."
-    }
+    "note": "Fibre is the exact original matching fibre at the fully contracted class (S,widehat zeta). TraceRetainedClassFibre.fullySuppressedFibreEquiv is an equivalence to the disjoint union of genuine retained-map fibres under projectRetainedMapIndex. Both maps keep the exact original matching and satisfy both inverse identities. card_fullySuppressedFibre_eq_sum_retainedFibres gives the per-S cardinal identity, and sum_fullySuppressedFibre_eq_sum_retainedFibres preserves every original-matching weight. There is no extra multiplicity factor. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class.",
+    "statementLabels": [],
+    "statementNotes": {}
   },
   {
     "file": "GinibreProducts/Ribbon/TraceWeight.lean",
@@ -4452,12 +4401,12 @@
       "marked-reduced-cumulant-expansion"
     ],
     "role": "component",
-    "note": "The exact displayed cumulant identity is jointCumulant_eq_grouped_graph_defect_sum, with connectedGraphDefectCount denoted by mathfrak F_{K,h}(n). Its finite integer-defect image is equivalent to h>=-1 because connected defects are bounded below and counts outside the image vanish. The tree/cycle split, graph-weight identities and face theorems provide the exceptional h=-1 and h=0 interpretation. connectedGraphDefectCount_eq_sum_classFibres gives the positive-defect grouping by marked reduced classes. These declarations are separate components of the displayed identity and following geometric classification.",
+    "note": "COMPOSED identity. The existing cumulant theorem splits the original tree/cycle cardinalities and positive defects. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres partitions each positive defect into genuine retained marked-map classes. Its fibres retain the entire original matching and actual corner marks. TraceRetainedMarkedCore preserves E-V, giving the written matrix-size weight. The matching support is finite. No single listed declaration literally states the entire tree/cycle/class-sum display.",
     "statementLabels": [
       "marked-reduced-cumulant-expansion"
     ],
     "statementNotes": {
-      "marked-reduced-cumulant-expansion": "The exact displayed cumulant identity is jointCumulant_eq_grouped_graph_defect_sum, with connectedGraphDefectCount denoted by mathfrak F_{K,h}(n). Its finite integer-defect image is equivalent to h>=-1 because connected defects are bounded below and counts outside the image vanish. The tree/cycle split, graph-weight identities and face theorems provide the exceptional h=-1 and h=0 interpretation. connectedGraphDefectCount_eq_sum_classFibres gives the positive-defect grouping by marked reduced classes. These declarations are separate components of the displayed identity and following geometric classification."
+      "marked-reduced-cumulant-expansion": "COMPOSED identity. The existing cumulant theorem splits the original tree/cycle cardinalities and positive defects. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres partitions each positive defect into genuine retained marked-map classes. Its fibres retain the entire original matching and actual corner marks. TraceRetainedMarkedCore preserves E-V, giving the written matrix-size weight. The matching support is finite. No single listed declaration literally states the entire tree/cycle/class-sum display."
     }
   },
   {
@@ -4467,12 +4416,12 @@
       "marked-reduced-cumulant-expansion"
     ],
     "role": "component",
-    "note": "The exact displayed cumulant identity is jointCumulant_eq_grouped_graph_defect_sum, with connectedGraphDefectCount denoted by mathfrak F_{K,h}(n). Its finite integer-defect image is equivalent to h>=-1 because connected defects are bounded below and counts outside the image vanish. The tree/cycle split, graph-weight identities and face theorems provide the exceptional h=-1 and h=0 interpretation. connectedGraphDefectCount_eq_sum_classFibres gives the positive-defect grouping by marked reduced classes. These declarations are separate components of the displayed identity and following geometric classification.",
+    "note": "COMPOSED identity. The existing cumulant theorem splits the original tree/cycle cardinalities and positive defects. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres partitions each positive defect into genuine retained marked-map classes. Its fibres retain the entire original matching and actual corner marks. TraceRetainedMarkedCore preserves E-V, giving the written matrix-size weight. The matching support is finite. No single listed declaration literally states the entire tree/cycle/class-sum display.",
     "statementLabels": [
       "marked-reduced-cumulant-expansion"
     ],
     "statementNotes": {
-      "marked-reduced-cumulant-expansion": "The exact displayed cumulant identity is jointCumulant_eq_grouped_graph_defect_sum, with connectedGraphDefectCount denoted by mathfrak F_{K,h}(n). Its finite integer-defect image is equivalent to h>=-1 because connected defects are bounded below and counts outside the image vanish. The tree/cycle split, graph-weight identities and face theorems provide the exceptional h=-1 and h=0 interpretation. connectedGraphDefectCount_eq_sum_classFibres gives the positive-defect grouping by marked reduced classes. These declarations are separate components of the displayed identity and following geometric classification."
+      "marked-reduced-cumulant-expansion": "COMPOSED identity. The existing cumulant theorem splits the original tree/cycle cardinalities and positive defects. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres partitions each positive defect into genuine retained marked-map classes. Its fibres retain the entire original matching and actual corner marks. TraceRetainedMarkedCore preserves E-V, giving the written matrix-size weight. The matching support is finite. No single listed declaration literally states the entire tree/cycle/class-sum display."
     }
   },
   {
@@ -4482,12 +4431,12 @@
       "marked-reduced-cumulant-expansion"
     ],
     "role": "component",
-    "note": "The exact displayed cumulant identity is jointCumulant_eq_grouped_graph_defect_sum, with connectedGraphDefectCount denoted by mathfrak F_{K,h}(n). Its finite integer-defect image is equivalent to h>=-1 because connected defects are bounded below and counts outside the image vanish. The tree/cycle split, graph-weight identities and face theorems provide the exceptional h=-1 and h=0 interpretation. connectedGraphDefectCount_eq_sum_classFibres gives the positive-defect grouping by marked reduced classes. These declarations are separate components of the displayed identity and following geometric classification.",
+    "note": "COMPOSED identity. The existing cumulant theorem splits the original tree/cycle cardinalities and positive defects. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres partitions each positive defect into genuine retained marked-map classes. Its fibres retain the entire original matching and actual corner marks. TraceRetainedMarkedCore preserves E-V, giving the written matrix-size weight. The matching support is finite. No single listed declaration literally states the entire tree/cycle/class-sum display.",
     "statementLabels": [
       "marked-reduced-cumulant-expansion"
     ],
     "statementNotes": {
-      "marked-reduced-cumulant-expansion": "The exact displayed cumulant identity is jointCumulant_eq_grouped_graph_defect_sum, with connectedGraphDefectCount denoted by mathfrak F_{K,h}(n). Its finite integer-defect image is equivalent to h>=-1 because connected defects are bounded below and counts outside the image vanish. The tree/cycle split, graph-weight identities and face theorems provide the exceptional h=-1 and h=0 interpretation. connectedGraphDefectCount_eq_sum_classFibres gives the positive-defect grouping by marked reduced classes. These declarations are separate components of the displayed identity and following geometric classification."
+      "marked-reduced-cumulant-expansion": "COMPOSED identity. The existing cumulant theorem splits the original tree/cycle cardinalities and positive defects. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres partitions each positive defect into genuine retained marked-map classes. Its fibres retain the entire original matching and actual corner marks. TraceRetainedMarkedCore preserves E-V, giving the written matrix-size weight. The matching support is finite. No single listed declaration literally states the entire tree/cycle/class-sum display."
     }
   },
   {
@@ -4497,12 +4446,12 @@
       "marked-reduced-cumulant-expansion"
     ],
     "role": "component",
-    "note": "The exact displayed cumulant identity is jointCumulant_eq_grouped_graph_defect_sum, with connectedGraphDefectCount denoted by mathfrak F_{K,h}(n). Its finite integer-defect image is equivalent to h>=-1 because connected defects are bounded below and counts outside the image vanish. The tree/cycle split, graph-weight identities and face theorems provide the exceptional h=-1 and h=0 interpretation. connectedGraphDefectCount_eq_sum_classFibres gives the positive-defect grouping by marked reduced classes. These declarations are separate components of the displayed identity and following geometric classification.",
+    "note": "COMPOSED identity. The existing cumulant theorem splits the original tree/cycle cardinalities and positive defects. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres partitions each positive defect into genuine retained marked-map classes. Its fibres retain the entire original matching and actual corner marks. TraceRetainedMarkedCore preserves E-V, giving the written matrix-size weight. The matching support is finite. No single listed declaration literally states the entire tree/cycle/class-sum display.",
     "statementLabels": [
       "marked-reduced-cumulant-expansion"
     ],
     "statementNotes": {
-      "marked-reduced-cumulant-expansion": "The exact displayed cumulant identity is jointCumulant_eq_grouped_graph_defect_sum, with connectedGraphDefectCount denoted by mathfrak F_{K,h}(n). Its finite integer-defect image is equivalent to h>=-1 because connected defects are bounded below and counts outside the image vanish. The tree/cycle split, graph-weight identities and face theorems provide the exceptional h=-1 and h=0 interpretation. connectedGraphDefectCount_eq_sum_classFibres gives the positive-defect grouping by marked reduced classes. These declarations are separate components of the displayed identity and following geometric classification."
+      "marked-reduced-cumulant-expansion": "COMPOSED identity. The existing cumulant theorem splits the original tree/cycle cardinalities and positive defects. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres partitions each positive defect into genuine retained marked-map classes. Its fibres retain the entire original matching and actual corner marks. TraceRetainedMarkedCore preserves E-V, giving the written matrix-size weight. The matching support is finite. No single listed declaration literally states the entire tree/cycle/class-sum display."
     }
   },
   {
@@ -4512,12 +4461,12 @@
       "marked-reduced-cumulant-expansion"
     ],
     "role": "component",
-    "note": "The exact displayed cumulant identity is jointCumulant_eq_grouped_graph_defect_sum, with connectedGraphDefectCount denoted by mathfrak F_{K,h}(n). Its finite integer-defect image is equivalent to h>=-1 because connected defects are bounded below and counts outside the image vanish. The tree/cycle split, graph-weight identities and face theorems provide the exceptional h=-1 and h=0 interpretation. connectedGraphDefectCount_eq_sum_classFibres gives the positive-defect grouping by marked reduced classes. These declarations are separate components of the displayed identity and following geometric classification.",
+    "note": "COMPOSED identity. The existing cumulant theorem splits the original tree/cycle cardinalities and positive defects. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres partitions each positive defect into genuine retained marked-map classes. Its fibres retain the entire original matching and actual corner marks. TraceRetainedMarkedCore preserves E-V, giving the written matrix-size weight. The matching support is finite. No single listed declaration literally states the entire tree/cycle/class-sum display.",
     "statementLabels": [
       "marked-reduced-cumulant-expansion"
     ],
     "statementNotes": {
-      "marked-reduced-cumulant-expansion": "The exact displayed cumulant identity is jointCumulant_eq_grouped_graph_defect_sum, with connectedGraphDefectCount denoted by mathfrak F_{K,h}(n). Its finite integer-defect image is equivalent to h>=-1 because connected defects are bounded below and counts outside the image vanish. The tree/cycle split, graph-weight identities and face theorems provide the exceptional h=-1 and h=0 interpretation. connectedGraphDefectCount_eq_sum_classFibres gives the positive-defect grouping by marked reduced classes. These declarations are separate components of the displayed identity and following geometric classification."
+      "marked-reduced-cumulant-expansion": "COMPOSED identity. The existing cumulant theorem splits the original tree/cycle cardinalities and positive defects. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres partitions each positive defect into genuine retained marked-map classes. Its fibres retain the entire original matching and actual corner marks. TraceRetainedMarkedCore preserves E-V, giving the written matrix-size weight. The matching support is finite. No single listed declaration literally states the entire tree/cycle/class-sum display."
     }
   },
   {
@@ -4674,7 +4623,7 @@
       "corner-factor-lemma"
     ],
     "statementNotes": {
-      "corner-factor-lemma": "The actual partial-contour counting theorem establishes the coefficients of the three cases. The polynomial specializations supply the displayed table, including the upper forced mark. The figure is not part of formal coverage."
+      "corner-factor-lemma": "The actual partial-contour counting theorem establishes the coefficients of the three cases. The polynomial specializations supply the displayed table, including the color-K mark at an upper turn. The figure is not part of formal coverage."
     }
   },
   {
@@ -4845,7 +4794,7 @@
       "exact-reconstruction"
     ],
     "statementNotes": {
-      "exact-reconstruction": "The existing proposition is retained and made explicitly raw. Full correspondence combines the original fibre-to-presentation equivalence, packet equivalence, and exact unweighted packet count. Use literalUnsplitGraphCount, not a normalized graph-sector identity, as the count endpoint."
+      "exact-reconstruction": "The exact coefficient/packet theorem is for the fully contracted (S,widehat zeta) matching fibre, identified in the manuscript with grouped widehat F. It does not state this formula for a single retained marked Gamma. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class."
     }
   },
   {
@@ -4966,6 +4915,606 @@
     ],
     "statementNotes": {
       "chain-multiplier-convolution": "DIRECT formal correspondence for the general finite multiplier lemma, across the separate conclusion theorems. FiniteFussMultiplier has an arbitrary finite index type, nonnegative real weights, and natural shifts and exponents; Bounded c0 s0 is exactly the paper's two shift bounds and two exponent-ratio bounds. series_eq_monomials identifies its actual series with the displayed finite linear combination. total_mass identifies the convergent coefficient mass with its finite critical evaluation, and a nonzero series has strictly positive critical mass. The normalized-array theorems use the paper's nonzero-series assumption directly and prove nonnegativity, total mass one, and the product envelope. normalized_singular_coefficient_bound proves the all-index convolution bound. normalized_singular_convolution_uniform chooses its threshold before positive K, the finite type, all data and weights, and all degree pairs; only c0,s0 and the relative-error tolerance are fixed first. Its leading term bCoefficientLeading K (p+q) is exactly sqrt(K)/(sqrt(2*pi)*(K+1)^(3/2)*(p+q)^(3/2)). The explicit constants depend only on c0,s0 and may be enlarged to one common constant. Source degrees x,y are paper p,q. This is the full arbitrary-c0/s0 finite nonnegative multiplier class, without a bound on the number or weights of its terms."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/ActualMarkedVertexMap.lean",
+    "name": "RetainedMarkedMap",
+    "labels": [
+      "reduced-diagram-definition"
+    ],
+    "role": "definition",
+    "note": "RetainedMarkedMap is the actual finite flag-map model for (Gamma,zeta): minimum degree two, every degree-two vertex supporting a face mark, and every face carrying its indexed oriented corner flag. marks retains the corner occurrence; markVertex records its supporting vertex. Several marks may have one supporting vertex. RetainedClasses is the quotient preserving the actual flag map and all indexed marks. These objects include the marked degree-two vertices in both E and V. This type/quotient also permits the all-degree-two sector; the manuscript's noncycle restriction is the positive-defect condition supplied separately. TraceRetainedMarkedCore constructs this actual marked graph from an original matching; its canonical comparison theorem identifies arbitrary pruning/suppression choices and arbitrary standard charts in the genuine retained-class quotient.",
+    "statementLabels": [
+      "reduced-diagram-definition"
+    ],
+    "statementNotes": {
+      "reduced-diagram-definition": "RetainedMarkedMap is the actual finite flag-map model for (Gamma,zeta): minimum degree two, every degree-two vertex supporting a face mark, and every face carrying its indexed oriented corner flag. marks retains the corner occurrence; markVertex records its supporting vertex. Several marks may have one supporting vertex. RetainedClasses is the quotient preserving the actual flag map and all indexed marks. These objects include the marked degree-two vertices in both E and V. This type/quotient also permits the all-degree-two sector; the manuscript's noncycle restriction is the positive-defect condition supplied separately. TraceRetainedMarkedCore constructs this actual marked graph from an original matching; its canonical comparison theorem identifies arbitrary pruning/suppression choices and arbitrary standard charts in the genuine retained-class quotient."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/ActualMarkedVertexMap.lean",
+    "name": "RetainedClasses",
+    "labels": [
+      "reduced-diagram-definition"
+    ],
+    "role": "definition",
+    "note": "RetainedMarkedMap is the actual finite flag-map model for (Gamma,zeta): minimum degree two, every degree-two vertex supporting a face mark, and every face carrying its indexed oriented corner flag. marks retains the corner occurrence; markVertex records its supporting vertex. Several marks may have one supporting vertex. RetainedClasses is the quotient preserving the actual flag map and all indexed marks. These objects include the marked degree-two vertices in both E and V. This type/quotient also permits the all-degree-two sector; the manuscript's noncycle restriction is the positive-defect condition supplied separately. TraceRetainedMarkedCore constructs this actual marked graph from an original matching; its canonical comparison theorem identifies arbitrary pruning/suppression choices and arbitrary standard charts in the genuine retained-class quotient.",
+    "statementLabels": [
+      "reduced-diagram-definition"
+    ],
+    "statementNotes": {
+      "reduced-diagram-definition": "RetainedMarkedMap is the actual finite flag-map model for (Gamma,zeta): minimum degree two, every degree-two vertex supporting a face mark, and every face carrying its indexed oriented corner flag. marks retains the corner occurrence; markVertex records its supporting vertex. Several marks may have one supporting vertex. RetainedClasses is the quotient preserving the actual flag map and all indexed marks. These objects include the marked degree-two vertices in both E and V. This type/quotient also permits the all-degree-two sector; the manuscript's noncycle restriction is the positive-defect condition supplied separately. TraceRetainedMarkedCore constructs this actual marked graph from an original matching; its canonical comparison theorem identifies arbitrary pruning/suppression choices and arbitrary standard charts in the genuine retained-class quotient."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/ActualMarkedVertexMap.lean",
+    "name": "markVertex",
+    "labels": [
+      "reduced-diagram-definition"
+    ],
+    "role": "definition",
+    "note": "RetainedMarkedMap is the actual finite flag-map model for (Gamma,zeta): minimum degree two, every degree-two vertex supporting a face mark, and every face carrying its indexed oriented corner flag. marks retains the corner occurrence; markVertex records its supporting vertex. Several marks may have one supporting vertex. RetainedClasses is the quotient preserving the actual flag map and all indexed marks. These objects include the marked degree-two vertices in both E and V. This type/quotient also permits the all-degree-two sector; the manuscript's noncycle restriction is the positive-defect condition supplied separately. TraceRetainedMarkedCore constructs this actual marked graph from an original matching; its canonical comparison theorem identifies arbitrary pruning/suppression choices and arbitrary standard charts in the genuine retained-class quotient.",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Ribbon/ActualMarkedVertexMap.lean",
+    "name": "bivalentCount",
+    "labels": [
+      "reduced-graph-lemma"
+    ],
+    "role": "component",
+    "note": "The actual retained-map degree theorems prove b<=s, the upper bounds V<=2h+b and E<=3h+b, the deficit identity, and the higher-vertex trivalence criterion. The positive-defect theorem assumes that not every vertex has degree two, matching the manuscript's excluded cycle sector. The displayed lower bounds follow from existence of a higher vertex and E-V=h. The old minimum-degree-three DegreeBounds theorems apply to auxiliary S.",
+    "statementLabels": [
+      "reduced-graph-lemma"
+    ],
+    "statementNotes": {
+      "reduced-graph-lemma": "The actual retained-map degree theorems prove b<=s, the upper bounds V<=2h+b and E<=3h+b, the deficit identity, and the higher-vertex trivalence criterion. The positive-defect theorem assumes that not every vertex has degree two, matching the manuscript's excluded cycle sector. The displayed lower bounds follow from existence of a higher vertex and E-V=h. The old minimum-degree-three DegreeBounds theorems apply to auxiliary S."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/ActualMarkedVertexMap.lean",
+    "name": "bivalentCount_le_marks",
+    "labels": [
+      "reduced-graph-lemma"
+    ],
+    "role": "component",
+    "note": "The actual retained-map degree theorems prove b<=s, the upper bounds V<=2h+b and E<=3h+b, the deficit identity, and the higher-vertex trivalence criterion. The positive-defect theorem assumes that not every vertex has degree two, matching the manuscript's excluded cycle sector. The displayed lower bounds follow from existence of a higher vertex and E-V=h. The old minimum-degree-three DegreeBounds theorems apply to auxiliary S.",
+    "statementLabels": [
+      "reduced-graph-lemma"
+    ],
+    "statementNotes": {
+      "reduced-graph-lemma": "The actual retained-map degree theorems prove b<=s, the upper bounds V<=2h+b and E<=3h+b, the deficit identity, and the higher-vertex trivalence criterion. The positive-defect theorem assumes that not every vertex has degree two, matching the manuscript's excluded cycle sector. The displayed lower bounds follow from existence of a higher vertex and E-V=h. The old minimum-degree-three DegreeBounds theorems apply to auxiliary S."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/ActualMarkedVertexMap.lean",
+    "name": "defect_pos_of_not_all_degree_two",
+    "labels": [
+      "reduced-graph-lemma"
+    ],
+    "role": "component",
+    "note": "The actual retained-map degree theorems prove b<=s, the upper bounds V<=2h+b and E<=3h+b, the deficit identity, and the higher-vertex trivalence criterion. The positive-defect theorem assumes that not every vertex has degree two, matching the manuscript's excluded cycle sector. The displayed lower bounds follow from existence of a higher vertex and E-V=h. The old minimum-degree-three DegreeBounds theorems apply to auxiliary S.",
+    "statementLabels": [
+      "reduced-graph-lemma"
+    ],
+    "statementNotes": {
+      "reduced-graph-lemma": "The actual retained-map degree theorems prove b<=s, the upper bounds V<=2h+b and E<=3h+b, the deficit identity, and the higher-vertex trivalence criterion. The positive-defect theorem assumes that not every vertex has degree two, matching the manuscript's excluded cycle sector. The displayed lower bounds follow from existence of a higher vertex and E-V=h. The old minimum-degree-three DegreeBounds theorems apply to auxiliary S."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/ActualMarkedVertexMap.lean",
+    "name": "edge_le_three_defect_add_bivalent",
+    "labels": [
+      "reduced-graph-lemma"
+    ],
+    "role": "component",
+    "note": "The actual retained-map degree theorems prove b<=s, the upper bounds V<=2h+b and E<=3h+b, the deficit identity, and the higher-vertex trivalence criterion. The positive-defect theorem assumes that not every vertex has degree two, matching the manuscript's excluded cycle sector. The displayed lower bounds follow from existence of a higher vertex and E-V=h. The old minimum-degree-three DegreeBounds theorems apply to auxiliary S.",
+    "statementLabels": [
+      "reduced-graph-lemma"
+    ],
+    "statementNotes": {
+      "reduced-graph-lemma": "The actual retained-map degree theorems prove b<=s, the upper bounds V<=2h+b and E<=3h+b, the deficit identity, and the higher-vertex trivalence criterion. The positive-defect theorem assumes that not every vertex has degree two, matching the manuscript's excluded cycle sector. The displayed lower bounds follow from existence of a higher vertex and E-V=h. The old minimum-degree-three DegreeBounds theorems apply to auxiliary S."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/ActualMarkedVertexMap.lean",
+    "name": "vertex_le_two_defect_add_bivalent",
+    "labels": [
+      "reduced-graph-lemma"
+    ],
+    "role": "component",
+    "note": "The actual retained-map degree theorems prove b<=s, the upper bounds V<=2h+b and E<=3h+b, the deficit identity, and the higher-vertex trivalence criterion. The positive-defect theorem assumes that not every vertex has degree two, matching the manuscript's excluded cycle sector. The displayed lower bounds follow from existence of a higher vertex and E-V=h. The old minimum-degree-three DegreeBounds theorems apply to auxiliary S.",
+    "statementLabels": [
+      "reduced-graph-lemma"
+    ],
+    "statementNotes": {
+      "reduced-graph-lemma": "The actual retained-map degree theorems prove b<=s, the upper bounds V<=2h+b and E<=3h+b, the deficit identity, and the higher-vertex trivalence criterion. The positive-defect theorem assumes that not every vertex has degree two, matching the manuscript's excluded cycle sector. The displayed lower bounds follow from existence of a higher vertex and E-V=h. The old minimum-degree-three DegreeBounds theorems apply to auxiliary S."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/ActualMarkedVertexMap.lean",
+    "name": "deficit_identity",
+    "labels": [
+      "reduced-graph-lemma"
+    ],
+    "role": "component",
+    "note": "The actual retained-map degree theorems prove b<=s, the upper bounds V<=2h+b and E<=3h+b, the deficit identity, and the higher-vertex trivalence criterion. The positive-defect theorem assumes that not every vertex has degree two, matching the manuscript's excluded cycle sector. The displayed lower bounds follow from existence of a higher vertex and E-V=h. The old minimum-degree-three DegreeBounds theorems apply to auxiliary S.",
+    "statementLabels": [
+      "reduced-graph-lemma"
+    ],
+    "statementNotes": {
+      "reduced-graph-lemma": "The actual retained-map degree theorems prove b<=s, the upper bounds V<=2h+b and E<=3h+b, the deficit identity, and the higher-vertex trivalence criterion. The positive-defect theorem assumes that not every vertex has degree two, matching the manuscript's excluded cycle sector. The displayed lower bounds follow from existence of a higher vertex and E-V=h. The old minimum-degree-three DegreeBounds theorems apply to auxiliary S."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/ActualMarkedVertexMap.lean",
+    "name": "trivalent_higher_iff_edge_eq",
+    "labels": [
+      "reduced-graph-lemma"
+    ],
+    "role": "component",
+    "note": "The actual retained-map degree theorems prove b<=s, the upper bounds V<=2h+b and E<=3h+b, the deficit identity, and the higher-vertex trivalence criterion. The positive-defect theorem assumes that not every vertex has degree two, matching the manuscript's excluded cycle sector. The displayed lower bounds follow from existence of a higher vertex and E-V=h. The old minimum-degree-three DegreeBounds theorems apply to auxiliary S.",
+    "statementLabels": [
+      "reduced-graph-lemma"
+    ],
+    "statementNotes": {
+      "reduced-graph-lemma": "The actual retained-map degree theorems prove b<=s, the upper bounds V<=2h+b and E<=3h+b, the deficit identity, and the higher-vertex trivalence criterion. The positive-defect theorem assumes that not every vertex has degree two, matching the manuscript's excluded cycle sector. The displayed lower bounds follow from existence of a higher vertex and E-V=h. The old minimum-degree-three DegreeBounds theorems apply to auxiliary S."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/ActualMarkedVertexRange.lean",
+    "name": "RetainedMapIndex",
+    "labels": [
+      "reduced-graph-lemma"
+    ],
+    "role": "component",
+    "note": "The actual retained-map degree theorems prove b<=s, the upper bounds V<=2h+b and E<=3h+b, the deficit identity, and the higher-vertex trivalence criterion. The positive-defect theorem assumes that not every vertex has degree two, matching the manuscript's excluded cycle sector. The displayed lower bounds follow from existence of a higher vertex and E-V=h. The old minimum-degree-three DegreeBounds theorems apply to auxiliary S.",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Ribbon/ActualMarkedVertexRange.lean",
+    "name": "edge_range_with_bivalent",
+    "labels": [
+      "reduced-graph-lemma"
+    ],
+    "role": "component",
+    "note": "The actual retained-map degree theorems prove b<=s, the upper bounds V<=2h+b and E<=3h+b, the deficit identity, and the higher-vertex trivalence criterion. The positive-defect theorem assumes that not every vertex has degree two, matching the manuscript's excluded cycle sector. The displayed lower bounds follow from existence of a higher vertex and E-V=h. The old minimum-degree-three DegreeBounds theorems apply to auxiliary S.",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Ribbon/ActualMarkedVertexRange.lean",
+    "name": "vertex_bound_with_bivalent",
+    "labels": [
+      "reduced-graph-lemma"
+    ],
+    "role": "component",
+    "note": "The actual retained-map degree theorems prove b<=s, the upper bounds V<=2h+b and E<=3h+b, the deficit identity, and the higher-vertex trivalence criterion. The positive-defect theorem assumes that not every vertex has degree two, matching the manuscript's excluded cycle sector. The displayed lower bounds follow from existence of a higher vertex and E-V=h. The old minimum-degree-three DegreeBounds theorems apply to auxiliary S.",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceRetainedMarkedCore.lean",
+    "name": "TraceRetainedMarkedCore",
+    "labels": [
+      "pruning-suppression-definition",
+      "reduced-diagram-definition"
+    ],
+    "role": "definition",
+    "note": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
+    "statementLabels": [
+      "pruning-suppression-definition"
+    ],
+    "statementNotes": {
+      "pruning-suppression-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceRetainedMarkedCore.lean",
+    "name": "extract",
+    "labels": [
+      "pruning-suppression-definition",
+      "reduced-diagram-definition"
+    ],
+    "role": "component",
+    "note": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
+    "statementLabels": [
+      "pruning-suppression-definition"
+    ],
+    "statementNotes": {
+      "pruning-suppression-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceRetainedMarkedCore.lean",
+    "name": "markedCorner_origin",
+    "labels": [
+      "pruning-suppression-definition",
+      "reduced-diagram-definition"
+    ],
+    "role": "component",
+    "note": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
+    "statementLabels": [
+      "pruning-suppression-definition"
+    ],
+    "statementNotes": {
+      "pruning-suppression-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceRetainedMarkedCore.lean",
+    "name": "exists_standardRetainedMarkedClass",
+    "labels": [
+      "pruning-suppression-definition",
+      "reduced-diagram-definition"
+    ],
+    "role": "component",
+    "note": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
+    "statementLabels": [
+      "pruning-suppression-definition"
+    ],
+    "statementNotes": {
+      "pruning-suppression-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceRetainedMarkedCore.lean",
+    "name": "exists_further_fullSuppression",
+    "labels": [
+      "fully-contracted-diagram-definition"
+    ],
+    "role": "component",
+    "note": "This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Ribbon/MarkedFlagSuppression.lean",
+    "name": "MarkedFlagSuppressionReduction",
+    "labels": [
+      "pruning-suppression-definition"
+    ],
+    "role": "component",
+    "note": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
+    "statementLabels": [
+      "pruning-suppression-definition"
+    ],
+    "statementNotes": {
+      "pruning-suppression-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/MarkedFlagSuppression.lean",
+    "name": "markedCorner_survives",
+    "labels": [
+      "pruning-suppression-definition"
+    ],
+    "role": "component",
+    "note": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
+    "statementLabels": [
+      "pruning-suppression-definition"
+    ],
+    "statementNotes": {
+      "pruning-suppression-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/MarkedFlagSuppression.lean",
+    "name": "exists_markPreserving_suppression",
+    "labels": [
+      "pruning-suppression-definition"
+    ],
+    "role": "component",
+    "note": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
+    "statementLabels": [
+      "pruning-suppression-definition"
+    ],
+    "statementNotes": {
+      "pruning-suppression-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceRetainedMarkedCore.lean",
+    "name": "corePeakCorner",
+    "labels": [
+      "pruning-suppression-definition"
+    ],
+    "role": "definition",
+    "note": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Ribbon/MarkedReductionPushforward.lean",
+    "name": "reduction",
+    "labels": [
+      "marked-reduction-fibre-definition"
+    ],
+    "role": "component",
+    "note": "TraceRetainedClassFibre.reduction applies actual tree pruning and suppresses only unmarked degree-two vertices. standardMap and standardMap_chart preserve the actual retained graph and its indexed corner marks. classIndex takes its genuine RetainedClasses quotient, with edge count included in RetainedMapIndex. Fibre is the subtype of the complete original compatible connected matching whose classIndex equals this class; Nat.card is the diagram function. This construction assumes positive s,K,n_j,h. It defines actual-class preimages. TraceRetainedMarkedCore.exists_markedComparison preserves original surviving flags and every indexed mark for arbitrary pruning and partial suppression orders; retained_standardCharts_class_eq proves equality of the resulting genuine retained classes.",
+    "statementLabels": [
+      "marked-reduction-fibre-definition"
+    ],
+    "statementNotes": {
+      "marked-reduction-fibre-definition": "TraceRetainedClassFibre.reduction applies actual tree pruning and suppresses only unmarked degree-two vertices. standardMap and standardMap_chart preserve the actual retained graph and its indexed corner marks. classIndex takes its genuine RetainedClasses quotient, with edge count included in RetainedMapIndex. Fibre is the subtype of the complete original compatible connected matching whose classIndex equals this class; Nat.card is the diagram function. This construction assumes positive s,K,n_j,h. It defines actual-class preimages. TraceRetainedMarkedCore.exists_markedComparison preserves original surviving flags and every indexed mark for arbitrary pruning and partial suppression orders; retained_standardCharts_class_eq proves equality of the resulting genuine retained classes."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/MarkedReductionPushforward.lean",
+    "name": "standardMap",
+    "labels": [
+      "marked-reduction-fibre-definition"
+    ],
+    "role": "component",
+    "note": "TraceRetainedClassFibre.reduction applies actual tree pruning and suppresses only unmarked degree-two vertices. standardMap and standardMap_chart preserve the actual retained graph and its indexed corner marks. classIndex takes its genuine RetainedClasses quotient, with edge count included in RetainedMapIndex. Fibre is the subtype of the complete original compatible connected matching whose classIndex equals this class; Nat.card is the diagram function. This construction assumes positive s,K,n_j,h. It defines actual-class preimages. TraceRetainedMarkedCore.exists_markedComparison preserves original surviving flags and every indexed mark for arbitrary pruning and partial suppression orders; retained_standardCharts_class_eq proves equality of the resulting genuine retained classes.",
+    "statementLabels": [
+      "marked-reduction-fibre-definition"
+    ],
+    "statementNotes": {
+      "marked-reduction-fibre-definition": "TraceRetainedClassFibre.reduction applies actual tree pruning and suppresses only unmarked degree-two vertices. standardMap and standardMap_chart preserve the actual retained graph and its indexed corner marks. classIndex takes its genuine RetainedClasses quotient, with edge count included in RetainedMapIndex. Fibre is the subtype of the complete original compatible connected matching whose classIndex equals this class; Nat.card is the diagram function. This construction assumes positive s,K,n_j,h. It defines actual-class preimages. TraceRetainedMarkedCore.exists_markedComparison preserves original surviving flags and every indexed mark for arbitrary pruning and partial suppression orders; retained_standardCharts_class_eq proves equality of the resulting genuine retained classes."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/MarkedReductionPushforward.lean",
+    "name": "standardMap_chart",
+    "labels": [
+      "marked-reduction-fibre-definition"
+    ],
+    "role": "component",
+    "note": "TraceRetainedClassFibre.reduction applies actual tree pruning and suppresses only unmarked degree-two vertices. standardMap and standardMap_chart preserve the actual retained graph and its indexed corner marks. classIndex takes its genuine RetainedClasses quotient, with edge count included in RetainedMapIndex. Fibre is the subtype of the complete original compatible connected matching whose classIndex equals this class; Nat.card is the diagram function. This construction assumes positive s,K,n_j,h. It defines actual-class preimages. TraceRetainedMarkedCore.exists_markedComparison preserves original surviving flags and every indexed mark for arbitrary pruning and partial suppression orders; retained_standardCharts_class_eq proves equality of the resulting genuine retained classes.",
+    "statementLabels": [
+      "marked-reduction-fibre-definition"
+    ],
+    "statementNotes": {
+      "marked-reduction-fibre-definition": "TraceRetainedClassFibre.reduction applies actual tree pruning and suppresses only unmarked degree-two vertices. standardMap and standardMap_chart preserve the actual retained graph and its indexed corner marks. classIndex takes its genuine RetainedClasses quotient, with edge count included in RetainedMapIndex. Fibre is the subtype of the complete original compatible connected matching whose classIndex equals this class; Nat.card is the diagram function. This construction assumes positive s,K,n_j,h. It defines actual-class preimages. TraceRetainedMarkedCore.exists_markedComparison preserves original surviving flags and every indexed mark for arbitrary pruning and partial suppression orders; retained_standardCharts_class_eq proves equality of the resulting genuine retained classes."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/MarkedReductionPushforward.lean",
+    "name": "classIndex",
+    "labels": [
+      "marked-reduction-fibre-definition"
+    ],
+    "role": "definition",
+    "note": "TraceRetainedClassFibre.reduction applies actual tree pruning and suppresses only unmarked degree-two vertices. standardMap and standardMap_chart preserve the actual retained graph and its indexed corner marks. classIndex takes its genuine RetainedClasses quotient, with edge count included in RetainedMapIndex. Fibre is the subtype of the complete original compatible connected matching whose classIndex equals this class; Nat.card is the diagram function. This construction assumes positive s,K,n_j,h. It defines actual-class preimages. TraceRetainedMarkedCore.exists_markedComparison preserves original surviving flags and every indexed mark for arbitrary pruning and partial suppression orders; retained_standardCharts_class_eq proves equality of the resulting genuine retained classes.",
+    "statementLabels": [
+      "marked-reduction-fibre-definition"
+    ],
+    "statementNotes": {
+      "marked-reduction-fibre-definition": "TraceRetainedClassFibre.reduction applies actual tree pruning and suppresses only unmarked degree-two vertices. standardMap and standardMap_chart preserve the actual retained graph and its indexed corner marks. classIndex takes its genuine RetainedClasses quotient, with edge count included in RetainedMapIndex. Fibre is the subtype of the complete original compatible connected matching whose classIndex equals this class; Nat.card is the diagram function. This construction assumes positive s,K,n_j,h. It defines actual-class preimages. TraceRetainedMarkedCore.exists_markedComparison preserves original surviving flags and every indexed mark for arbitrary pruning and partial suppression orders; retained_standardCharts_class_eq proves equality of the resulting genuine retained classes."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/MarkedReductionPushforward.lean",
+    "name": "Fibre",
+    "labels": [
+      "marked-reduction-fibre-definition"
+    ],
+    "role": "definition",
+    "note": "TraceRetainedClassFibre.reduction applies actual tree pruning and suppresses only unmarked degree-two vertices. standardMap and standardMap_chart preserve the actual retained graph and its indexed corner marks. classIndex takes its genuine RetainedClasses quotient, with edge count included in RetainedMapIndex. Fibre is the subtype of the complete original compatible connected matching whose classIndex equals this class; Nat.card is the diagram function. This construction assumes positive s,K,n_j,h. It defines actual-class preimages. TraceRetainedMarkedCore.exists_markedComparison preserves original surviving flags and every indexed mark for arbitrary pruning and partial suppression orders; retained_standardCharts_class_eq proves equality of the resulting genuine retained classes.",
+    "statementLabels": [
+      "marked-reduction-fibre-definition"
+    ],
+    "statementNotes": {
+      "marked-reduction-fibre-definition": "TraceRetainedClassFibre.reduction applies actual tree pruning and suppresses only unmarked degree-two vertices. standardMap and standardMap_chart preserve the actual retained graph and its indexed corner marks. classIndex takes its genuine RetainedClasses quotient, with edge count included in RetainedMapIndex. Fibre is the subtype of the complete original compatible connected matching whose classIndex equals this class; Nat.card is the diagram function. This construction assumes positive s,K,n_j,h. It defines actual-class preimages. TraceRetainedMarkedCore.exists_markedComparison preserves original surviving flags and every indexed mark for arbitrary pruning and partial suppression orders; retained_standardCharts_class_eq proves equality of the resulting genuine retained classes."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/MarkedReductionPushforward.lean",
+    "name": "connectedGraphDefectCount_eq_sum_classFibres",
+    "labels": [
+      "marked-reduced-cumulant-expansion",
+      "all-graph-bound"
+    ],
+    "role": "component",
+    "note": "TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres identifies the original positive-defect count with the actual retained-Gamma fibre sum. sum_retainedFibres_eq_sum_fullySuppressedFibres identifies its total with the fully contracted-S total by two exact partitions of the same original matching carrier. Thus these aggregate bounds do not require a fibrewise secondary projection.",
+    "statementLabels": [
+      "marked-reduced-cumulant-expansion",
+      "all-graph-bound"
+    ],
+    "statementNotes": {
+      "marked-reduced-cumulant-expansion": "TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres identifies the original positive-defect count with the actual retained-Gamma fibre sum. sum_retainedFibres_eq_sum_fullySuppressedFibres identifies its total with the fully contracted-S total by two exact partitions of the same original matching carrier. Thus these aggregate bounds do not require a fibrewise secondary projection.",
+      "all-graph-bound": "TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres identifies the original positive-defect count with the actual retained-Gamma fibre sum. sum_retainedFibres_eq_sum_fullySuppressedFibres identifies its total with the fully contracted-S total by two exact partitions of the same original matching carrier. Thus these aggregate bounds do not require a fibrewise secondary projection."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/MarkedReductionPushforward.lean",
+    "name": "sum_retainedFibres_eq_sum_fullySuppressedFibres",
+    "labels": [
+      "marked-reduced-cumulant-expansion",
+      "all-graph-bound"
+    ],
+    "role": "component",
+    "note": "TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres identifies the original positive-defect count with the actual retained-Gamma fibre sum. sum_retainedFibres_eq_sum_fullySuppressedFibres identifies its total with the fully contracted-S total by two exact partitions of the same original matching carrier. Thus these aggregate bounds do not require a fibrewise secondary projection.",
+    "statementLabels": [
+      "marked-reduced-cumulant-expansion",
+      "all-graph-bound"
+    ],
+    "statementNotes": {
+      "marked-reduced-cumulant-expansion": "TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres identifies the original positive-defect count with the actual retained-Gamma fibre sum. sum_retainedFibres_eq_sum_fullySuppressedFibres identifies its total with the fully contracted-S total by two exact partitions of the same original matching carrier. Thus these aggregate bounds do not require a fibrewise secondary projection.",
+      "all-graph-bound": "TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres identifies the original positive-defect count with the actual retained-Gamma fibre sum. sum_retainedFibres_eq_sum_fullySuppressedFibres identifies its total with the fully contracted-S total by two exact partitions of the same original matching carrier. Thus these aggregate bounds do not require a fibrewise secondary projection."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/MarkedReductionPushforward.lean",
+    "name": "fullySuppressedFibreEquiv",
+    "labels": [
+      "fully-contracted-diagram-function"
+    ],
+    "role": "component",
+    "note": "Fibre is the exact original matching fibre at the fully contracted class (S,widehat zeta). TraceRetainedClassFibre.fullySuppressedFibreEquiv is an equivalence to the disjoint union of genuine retained-map fibres under projectRetainedMapIndex. Both maps keep the exact original matching and satisfy both inverse identities. card_fullySuppressedFibre_eq_sum_retainedFibres gives the per-S cardinal identity, and sum_fullySuppressedFibre_eq_sum_retainedFibres preserves every original-matching weight. There is no extra multiplicity factor. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class.",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Ribbon/MarkedReductionPushforward.lean",
+    "name": "card_fullySuppressedFibre_eq_sum_retainedFibres",
+    "labels": [
+      "fully-contracted-diagram-function"
+    ],
+    "role": "component",
+    "note": "Fibre is the exact original matching fibre at the fully contracted class (S,widehat zeta). TraceRetainedClassFibre.fullySuppressedFibreEquiv is an equivalence to the disjoint union of genuine retained-map fibres under projectRetainedMapIndex. Both maps keep the exact original matching and satisfy both inverse identities. card_fullySuppressedFibre_eq_sum_retainedFibres gives the per-S cardinal identity, and sum_fullySuppressedFibre_eq_sum_retainedFibres preserves every original-matching weight. There is no extra multiplicity factor. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class.",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Ribbon/MarkedReductionPushforward.lean",
+    "name": "sum_fullySuppressedFibre_eq_sum_retainedFibres",
+    "labels": [
+      "fully-contracted-diagram-function"
+    ],
+    "role": "component",
+    "note": "Fibre is the exact original matching fibre at the fully contracted class (S,widehat zeta). TraceRetainedClassFibre.fullySuppressedFibreEquiv is an equivalence to the disjoint union of genuine retained-map fibres under projectRetainedMapIndex. Both maps keep the exact original matching and satisfy both inverse identities. card_fullySuppressedFibre_eq_sum_retainedFibres gives the per-S cardinal identity, and sum_fullySuppressedFibre_eq_sum_retainedFibres preserves every original-matching weight. There is no extra multiplicity factor. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class.",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Ribbon/MarkedReductionPushforward.lean",
+    "name": "project_classIndex",
+    "labels": [
+      "fully-contracted-diagram-function"
+    ],
+    "role": "component",
+    "note": "Fibre is the exact original matching fibre at the fully contracted class (S,widehat zeta). TraceRetainedClassFibre.fullySuppressedFibreEquiv is an equivalence to the disjoint union of genuine retained-map fibres under projectRetainedMapIndex. Both maps keep the exact original matching and satisfy both inverse identities. card_fullySuppressedFibre_eq_sum_retainedFibres gives the per-S cardinal identity, and sum_fullySuppressedFibre_eq_sum_retainedFibres preserves every original-matching weight. There is no extra multiplicity factor. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class.",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Ribbon/MarkedClassProjection.lean",
+    "name": "projectRetainedClasses",
+    "labels": [
+      "fully-contracted-diagram-definition",
+      "fully-contracted-diagram-function"
+    ],
+    "role": "component",
+    "note": "This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Ribbon/MarkedClassProjection.lean",
+    "name": "projectRetainedMapIndex",
+    "labels": [
+      "fully-contracted-diagram-definition",
+      "fully-contracted-diagram-function"
+    ],
+    "role": "component",
+    "note": "This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Ribbon/MarkedClassProjection.lean",
+    "name": "oldIndex_eq_of_fullSuppression",
+    "labels": [
+      "fully-contracted-diagram-definition",
+      "fully-contracted-diagram-function"
+    ],
+    "role": "component",
+    "note": "This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Ribbon/MarkedSuppressionNaturality.lean",
+    "name": "order_independent",
+    "labels": [
+      "pruning-suppression-definition",
+      "reduced-diagram-definition"
+    ],
+    "role": "component",
+    "note": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
+    "statementLabels": [
+      "pruning-suppression-definition",
+      "reduced-diagram-definition"
+    ],
+    "statementNotes": {
+      "pruning-suppression-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
+      "reduced-diagram-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/MarkedSuppressionNaturality.lean",
+    "name": "standardClass_eq",
+    "labels": [
+      "pruning-suppression-definition",
+      "reduced-diagram-definition"
+    ],
+    "role": "component",
+    "note": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
+    "statementLabels": [
+      "pruning-suppression-definition",
+      "reduced-diagram-definition"
+    ],
+    "statementNotes": {
+      "pruning-suppression-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
+      "reduced-diagram-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceRetainedMarkedNaturality.lean",
+    "name": "exists_markedComparison",
+    "labels": [
+      "pruning-suppression-definition",
+      "reduced-diagram-definition",
+      "marked-reduction-fibre-definition"
+    ],
+    "role": "component",
+    "note": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
+    "statementLabels": [
+      "pruning-suppression-definition",
+      "reduced-diagram-definition",
+      "marked-reduction-fibre-definition"
+    ],
+    "statementNotes": {
+      "pruning-suppression-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
+      "reduced-diagram-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
+      "marked-reduction-fibre-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceRetainedMarkedNaturality.lean",
+    "name": "edgeCount_eq",
+    "labels": [
+      "pruning-suppression-definition",
+      "reduced-diagram-definition",
+      "marked-reduction-fibre-definition"
+    ],
+    "role": "component",
+    "note": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
+    "statementLabels": [
+      "pruning-suppression-definition",
+      "reduced-diagram-definition",
+      "marked-reduction-fibre-definition"
+    ],
+    "statementNotes": {
+      "pruning-suppression-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
+      "reduced-diagram-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
+      "marked-reduction-fibre-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceRetainedMarkedNaturality.lean",
+    "name": "retained_standardCharts_class_eq",
+    "labels": [
+      "pruning-suppression-definition",
+      "reduced-diagram-definition",
+      "marked-reduction-fibre-definition"
+    ],
+    "role": "component",
+    "note": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
+    "statementLabels": [
+      "pruning-suppression-definition",
+      "reduced-diagram-definition",
+      "marked-reduction-fibre-definition"
+    ],
+    "statementNotes": {
+      "pruning-suppression-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
+      "reduced-diagram-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
+      "marked-reduction-fibre-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts."
     }
   }
 ]

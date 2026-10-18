@@ -1,13 +1,16 @@
 {
-  "status": "author-requested-notation-revision",
+  "status": "author-requested-retained-marked-vertex-revision",
   "previousAnnotatedSourceSha256": "464297eeba78d5e40b086f9432ccf2c52aca29f2b6c0cdf67b2bce90ec096f48",
-  "approvedBaselineSha256": "4e36fb7b5cea9b34be91a47c855148f5f6418c7097fc6544c99b560b3289f2a6",
+  "approvedBaselineSha256": "f005eb12584e5888b8d99071e4de7faa2b6c647db68438e24b81cd0944108a43",
   "baselinePath": "scripts/manuscript-baseline.tex",
-  "attachmentId": "7217842b-a6fd-4756-b92c-bd19d681d09a",
   "historicalMainTheoremUnchanged": true,
   "figureCount": 9,
-  "scope": "Latest author source: reorganized Section 4, new multiplier-convolution lemma, combined chain-matrix/split proposition, and scalar/face estimates moved from appendices into the text; main theorem and all figures unchanged.",
-  "previousBaselineSha256": "621b5716f7e38314780109fec67dce7649cc48f6d49c362742e6a12fcf98d7f4",
+  "scope": "Editorial comments 1–22, followed by explicit choice to retain actual marked degree-two vertices; corrected bounds, canonical reduction, grouped full contraction, Figures2/5/6, and real Lean count proof alignment.",
+  "previousBaselineSha256": "4e36fb7b5cea9b34be91a47c855148f5f6418c7097fc6544c99b560b3289f2a6",
   "currentMainTheoremSha256": "7a4ba02f0b3dd7a753f3f0a30c8fa8d68d5bdd251870d15aa3bf3c18c67adf72",
-  "attachmentStandaloneSha256": "77f3660f80577e1177095fa8fb7cbd0e915d4ffdf70c6ee650b96e751884f794"
+  "currentStandaloneSourceSha256": "62e8a0c4488eea7eabfbeb5c0dcea4809d3a4da9c36a31f9c4505996f497e635",
+  "historicalAttachmentId": "7217842b-a6fd-4756-b92c-bd19d681d09a",
+  "historicalAttachmentStandaloneSha256": "77f3660f80577e1177095fa8fb7cbd0e915d4ffdf70c6ee650b96e751884f794",
+  "currentAnnotatedSourceSha256": "d376f483a17c1afa66a398655aca3f27548ce330295658ddba3352e86ba5754a",
+  "sourceIdentityNote": "The current author-requested revision supersedes the historical pasted attachment; only annotations are stripped for exact canonical recovery."
 }

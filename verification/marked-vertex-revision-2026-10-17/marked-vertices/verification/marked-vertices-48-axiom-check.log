@@ -1,0 +1,4 @@
+Selected declarations checked: 48
+Axioms found: Classical.choice, propext, Quot.sound
+Axiom-free declarations: 0
+Result: all 48 exact selected declarations use only the permitted standard axioms.

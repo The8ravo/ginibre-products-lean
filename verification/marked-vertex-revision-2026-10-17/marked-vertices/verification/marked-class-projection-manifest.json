@@ -1,0 +1,72 @@
+{
+  "status": "passed-and-frozen",
+  "generatedAtUtc": "2026-10-18T06:45:50.6165985Z",
+  "reviewRoot": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices",
+  "compiler": {
+    "version": "4.32.1",
+    "platform": "x86_64-w64-windows-gnu",
+    "commit": "f054605aea4b840552cca2e725580bffd1e1b704"
+  },
+  "productionSourceSha256": "A42B24176D1708872EC871179AF10CDC263BE61F9D156FB7BA23CEFC605B2BD7",
+  "checks": {
+    "compileExitCode": 0,
+    "compileOutput": "empty",
+    "warningsAsErrorsExitCode": 0,
+    "warningsAsErrorsOutput": "empty",
+    "axiomAuditExitCode": 0,
+    "axiomAuditTargetCount": 7,
+    "axioms": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "addedSorryOrAxiomDeclarations": false
+  },
+  "apiChange": "Only the unused positivity binder in MarkedCompleteSuppression.edge_range changed from hh to _hh; positional arguments and logical statements are unchanged.",
+  "targets": [
+    "GinibreProducts.Ribbon.RibbonSuppressionTransport.exists_completeComparison",
+    "GinibreProducts.Ribbon.MarkedCompleteSuppression.index_eq_of_comparison",
+    "GinibreProducts.Ribbon.MarkedCompleteSuppression.index_eq_standardChart",
+    "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.oldIndex_eq_of_isomorphic",
+    "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.oldIndex_eq_of_fullSuppression",
+    "GinibreProducts.Ribbon.ActualMapClass.projectRetainedClasses",
+    "GinibreProducts.Ribbon.ActualMapClass.projectRetainedMapIndex"
+  ],
+  "artifacts": [
+    {
+      "path": "lean/GinibreProducts/Ribbon/MarkedClassProjection.lean",
+      "bytes": 21367,
+      "sha256": "A42B24176D1708872EC871179AF10CDC263BE61F9D156FB7BA23CEFC605B2BD7"
+    },
+    {
+      "path": "build/GinibreProducts/Ribbon/MarkedClassProjection.olean",
+      "bytes": 537784,
+      "sha256": "A89F0158F4C131E42B41A4DC6012C6E0269220AAD2323D24526488FAC149F5E2"
+    },
+    {
+      "path": "lean/MarkedClassProjectionAudit.lean",
+      "bytes": 663,
+      "sha256": "D9733056EFCE14ABD405CFB7388260010E820E5C0316F4A7F5C7DEEDA2171ED8"
+    },
+    {
+      "path": "build/MarkedClassProjectionAudit.olean",
+      "bytes": 1560,
+      "sha256": "0F3A4EEFF9852BC7DED0ED13A361E037766E5AC2C1A348E380F005C8EB8AD28A"
+    },
+    {
+      "path": "verification/marked-class-projection-compile.log",
+      "bytes": 219,
+      "sha256": "64965E5A73D8D4BB86E214489599C55300FD6D64E2D5CD84F1A894BF930216CB"
+    },
+    {
+      "path": "verification/marked-class-projection-warning-as-error.log",
+      "bytes": 338,
+      "sha256": "9179B94CF815E0B90ED23EAF54B5F5F1F8EB2C165E913F88D64940254525DA65"
+    },
+    {
+      "path": "verification/marked-class-projection-axioms.log",
+      "bytes": 974,
+      "sha256": "EC01A2BB6CF73B7F2B7785B7AE35EE69D146A1409FDD26F208B98DF90D14DAA2"
+    }
+  ]
+}

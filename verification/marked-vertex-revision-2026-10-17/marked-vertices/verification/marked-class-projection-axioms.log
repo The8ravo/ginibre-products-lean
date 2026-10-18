@@ -1,0 +1,21 @@
+'GinibreProducts.Ribbon.RibbonSuppressionTransport.exists_completeComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.MarkedCompleteSuppression.index_eq_of_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.MarkedCompleteSuppression.index_eq_standardChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.oldIndex_eq_of_isomorphic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.oldIndex_eq_of_fullSuppression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.projectRetainedClasses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.projectRetainedMapIndex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

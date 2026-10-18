@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "sourceSha256": "f005eb12584e5888b8d99071e4de7faa2b6c647db68438e24b81cd0944108a43",
+  "leanSourceRoot": "C:\\Users\\Guangyi Zou\\Desktop\\product RMT",
+  "sourceIndexUsesStagedOverrides": false,
+  "anchorCount": 495,
+  "symbolCount": 119,
+  "equationCount": 71,
+  "inlineSymbolLinkCount": 496,
+  "statementCount": 36,
+  "byteExactManuscriptRecovery": true,
+  "canonicalRetainedClassUniquenessFormalized": true,
+  "fibrewiseRetainedClassProjectionFormalized": true,
+  "scope": "Canonical source-index and annotation-preservation audit; full project closure is run separately by root",
+  "files": [
+    {
+      "path": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\mapping\\lean_anchors.json",
+      "sha256": "2231271ba5303d075caea122da916dfa21207fd341b8d5d11104f62ad09f3825"
+    },
+    {
+      "path": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\mapping\\navigation_links.json",
+      "sha256": "5fd4f7bf1f7be52feefe2fbb4154211833b15ad567ab3aeb1a8d305646008f66"
+    },
+    {
+      "path": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\mapping\\annotated-proposed.tex",
+      "sha256": "d376f483a17c1afa66a398655aca3f27548ce330295658ddba3352e86ba5754a"
+    }
+  ],
+  "definitionsHaveNoProofRoleAnchors": true
+}

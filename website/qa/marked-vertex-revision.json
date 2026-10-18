@@ -1,0 +1,208 @@
+{
+  "status": "passed-with-live-browser-unverified",
+  "checkedUtc": "2026-10-18T07:17:56.546651+00:00",
+  "canonicalSourceSha256": "f005eb12584e5888b8d99071e4de7faa2b6c647db68438e24b81cd0944108a43",
+  "annotatedSourceSha256": "d376f483a17c1afa66a398655aca3f27548ce330295658ddba3352e86ba5754a",
+  "desktopStandaloneSourceSha256": "62e8a0c4488eea7eabfbeb5c0dcea4809d3a4da9c36a31f9c4505996f497e635",
+  "downloadAnnotatedTexSha256": "d376f483a17c1afa66a398655aca3f27548ce330295658ddba3352e86ba5754a",
+  "pdfSha256": "8ec0f742f439ec93248038e52dd22fbeb20cfc8797cc5e861ccbf0cd3631795f",
+  "pdfPages": 33,
+  "mainTheoremTexSha256": "7a4ba02f0b3dd7a753f3f0a30c8fa8d68d5bdd251870d15aa3bf3c18c67adf72",
+  "mainTheoremLeanSourceSha256": "50edb83da2b30c0239b6cb4bb374a21074cdee93bffcc661d9909d913b8ec6ab",
+  "mainTheoremUnchanged": true,
+  "scope": "Editorial comments 1-22 and the explicit decision to keep actual marked bivalent vertices.",
+  "mathematicalConvention": {
+    "Gamma": "Actual marked reduced graph; marked degree-two vertices count in its vertex and edge sets.",
+    "S": "Auxiliary graph obtained by suppressing every degree-two vertex; marks transfer to sides.",
+    "countIdentity": "The fully contracted function is the exact finite sum of actual Gamma fibres projecting to it.",
+    "bounds": [
+      "b <= s",
+      "1 <= |V|-b <= 2h",
+      "h+1 <= |E|-b <= 3h"
+    ],
+    "analyticScope": "Sections 3-5 use the grouped S function, not an individual retained-Gamma fibre limit.",
+    "canonicity": "Actual retained marked class is independent of pruning, suppression order and standard chart."
+  },
+  "leanVerification": {
+    "status": "verified",
+    "modulesVerified": 546,
+    "reused": 0,
+    "warnings": 0,
+    "checkedUtc": "2026-10-18T07:16:41.3830222Z",
+    "certificateSha256": "584dc707f5e062767e8ab94a0bf314a745b6f7c8085231594f55dd2f9de92e7d",
+    "checkpointRunId": "d3fcf5e4-d806-4cc1-adcb-11b67c69cbe8",
+    "auditedClosedMainTargets": 2,
+    "permittedAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "markedVertexAudit": {
+    "status": "passed",
+    "selectedTargets": 48,
+    "permittedAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "auditSourceSha256": "7da59390a8b00911c40a71884be4037aa088df1907cbf2320d1b27013eb2d1f9",
+    "auditLogSha256": "02b8adbe066abb5b80ec8b6c0a7b7709cd166e92037cdfce7debce1db8d57101",
+    "validationLogSha256": "617cb57b64de466370337c12ddf4f1b07445965d3f03c1e4f378fd4283c84e3d",
+    "receiptSha256": "5ee8eaf2eb600c92a43483f52566c0f07b9a16819abf020eefd14c68498db1a2"
+  },
+  "siteChecks": {
+    "status": "passed",
+    "checkedUtc": "2026-10-18T07:16:57.064048+00:00",
+    "checks": [
+      {
+        "name": "proof-index",
+        "exitCode": 0
+      },
+      {
+        "name": "paper",
+        "exitCode": 0
+      },
+      {
+        "name": "source-package",
+        "exitCode": 0
+      },
+      {
+        "name": "math",
+        "exitCode": 0
+      },
+      {
+        "name": "parser",
+        "exitCode": 0
+      },
+      {
+        "name": "navigation",
+        "exitCode": 0
+      },
+      {
+        "name": "packaging",
+        "exitCode": 0
+      },
+      {
+        "name": "frontend-render",
+        "exitCode": 0
+      },
+      {
+        "name": "frontend-navigation",
+        "exitCode": 0
+      },
+      {
+        "name": "statement-coverage",
+        "exitCode": 0
+      },
+      {
+        "name": "navigation-coverage",
+        "exitCode": 0
+      }
+    ],
+    "modulesVerified": 546,
+    "leanCertificateCheckedUtc": "2026-10-18T07:16:41.3830222Z",
+    "selectedPaperDeclarations": 495,
+    "numberedStatements": 36,
+    "figures": 9,
+    "inlineSymbolLinks": 496,
+    "explicitLeanReferences": 189,
+    "equationLinks": 71
+  },
+  "browserQa": {
+    "status": "live-browser-unverified",
+    "reason": "The in-app browser webview failed to attach and the Chrome session creation timed out/reset. Fresh inventory showed no preview tabs were created.",
+    "localPreviewHttpStatus": 200,
+    "frontendRenderingTests": "passed",
+    "frontendNavigationTests": "passed",
+    "mathFormulaCount": 918,
+    "katexErrors": 0,
+    "pdfVisualReview": "passed: 33 pages",
+    "productionVerification": "Native private deployment verification pending."
+  },
+  "changedFigureNumbers": [
+    2,
+    5,
+    6
+  ],
+  "figureCount": 9,
+  "annotationRemovalRecoversCanonicalSource": true,
+  "navigation": {
+    "anchorsSha256": "2231271ba5303d075caea122da916dfa21207fd341b8d5d11104f62ad09f3825",
+    "mapSha256": "5fd4f7bf1f7be52feefe2fbb4154211833b15ad567ab3aeb1a8d305646008f66",
+    "statements": 36,
+    "figures": 9,
+    "leanAnchors": 495,
+    "symbols": 119,
+    "equationLinks": 71,
+    "symbolOccurrences": 496,
+    "explicitLeanReferences": 189
+  },
+  "curatedEvidence": [
+    {
+      "path": "marked-vertex-review/marked-manuscript-math-review.md",
+      "sha256": "457567de92aa0e63fada6803958d31665aae9ceebdddcc7b187b1aaed5171881"
+    },
+    {
+      "path": "marked-vertex-review/marked-lean-statement-review.md",
+      "sha256": "12dfcb0f49385c64050a9c38498e754177dbb9e47d57765d8447f4967c72b04a"
+    },
+    {
+      "path": "marked-vertex-review/marked-lean-canonicity-addendum.md",
+      "sha256": "4f0f96985b3af5d9e56b40ae296aaf6df9ff595c545093c6798ada45cf42b4cc"
+    },
+    {
+      "path": "marked-vertex-review/marked-pdf-review.md",
+      "sha256": "66b78f0ec948b52c423a71655479ea5f21fb894b14f19927263a3880e3abbf4e"
+    },
+    {
+      "path": "marked-vertex-review/bridge-plan.md",
+      "sha256": "d69d7854dbd7307a7e4a4f018d34a78c9588a3e0d176da5193d9564cba91f86e"
+    },
+    {
+      "path": "marked-vertex-review/reconstruction-audit.md",
+      "sha256": "444e06ce2ce51b94ee6738c72aa2b54419ab6f48322592c2a71b5543dd7fbd5b"
+    },
+    {
+      "path": "marked-vertex-review/mapping-manifest.json",
+      "sha256": "8a474387e5f746f279c4fdea0f6d4eb3f50a1a589ea721635d44625aa966f2f3"
+    },
+    {
+      "path": "marked-vertex-review/mapping-scope-audit.json",
+      "sha256": "745fe2814989c9ec36acbaa283bc6bbee07e16ac6b782750f46c18d40c0d17e5"
+    },
+    {
+      "path": "marked-vertex-review/annotation-replay-audit.json",
+      "sha256": "8e7e665e997a14048ea21e28eb802a46cabc33ced55fcac2e7550ef4be1ee0fb"
+    },
+    {
+      "path": "marked-vertex-review/installed-lean.json",
+      "sha256": "88eb49cf2ef93f65fc60b0490f0e4a7878b8139dd843e713ef089b2cba3e81d0"
+    },
+    {
+      "path": "marked-vertex-review/preflight.json",
+      "sha256": "9299919add37d75ec73fc038c9337da34296f4e857aa3debf879076ca4a6f104"
+    },
+    {
+      "path": "marked-vertex-review/final-site-checks.json",
+      "sha256": "dab118d8ef294496fdd9c3fb50ed0bb44db2fcf8a6d921d0acf8a066b9b4ba59"
+    },
+    {
+      "path": "marked-vertex-review/marked-vertices-48-axiom-check.json",
+      "sha256": "5ee8eaf2eb600c92a43483f52566c0f07b9a16819abf020eefd14c68498db1a2"
+    },
+    {
+      "path": "marked-vertex-review/marked-vertices-48-axiom-check.log",
+      "sha256": "617cb57b64de466370337c12ddf4f1b07445965d3f03c1e4f378fd4283c84e3d"
+    },
+    {
+      "path": "marked-vertex-review/marked-vertices-48-axiom-output.log",
+      "sha256": "02b8adbe066abb5b80ec8b6c0a7b7709cd166e92037cdfce7debce1db8d57101"
+    },
+    {
+      "path": "marked-vertex-review/marked-main-kernel-paths.json",
+      "sha256": "494c3184d2859ccc5e79c7c982d145ebf714a4ad9f670af284817e51e2718d3a"
+    }
+  ],
+  "auditScopeNote": "Copied independent review reports preserve their own stated snapshots and scopes; they are not rewritten as a new audit of every analytic lemma. The final source/hash identity is recorded separately above. The mathematical review's optional Figure 6 caption suggestion was subsequently applied."
+}

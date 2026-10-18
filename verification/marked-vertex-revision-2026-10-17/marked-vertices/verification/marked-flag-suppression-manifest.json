@@ -1,0 +1,79 @@
+{
+  "checked_utc": "2026-10-18T06:52:23.9757721Z",
+  "lean_version": "4.32.1",
+  "mathlib_revision": "520045ab14e26149ee970e2e617ca04b09bde5d6",
+  "source_root": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices",
+  "checker": "CheckLean.ps1",
+  "production_sources_frozen": true,
+  "construction_scope": "Connected positive-defect Wick maps; trees and cycle sectors remain separate.",
+  "properties": [
+    "Only unmarked degree-two vertices are suppressed",
+    "Literal indexed marked-corner flags survive",
+    "Termination by actual flag cardinality",
+    "Actual faces, connectivity, minimum degree two and defect preserved",
+    "Actual Wick-source retained map standardization by marked FlagIso",
+    "Further full suppression matches old moved-mark convention",
+    "Partial order independence by marked FlagIso",
+    "Arbitrary pruning and partial suppression order independence",
+    "Arbitrary standard chart retained quotient class equality"
+  ],
+  "files": [
+    {
+      "module": "GinibreProducts.Ribbon.MarkedFlagSuppression",
+      "source": "lean/GinibreProducts/Ribbon/MarkedFlagSuppression.lean",
+      "source_sha256": "1f5bc0e835a7efe7eb576d3a590a9830c6b3b2eb633e217e40cd5459a94901c9",
+      "olean": "build/GinibreProducts/Ribbon/MarkedFlagSuppression.olean",
+      "olean_sha256": "50e46ad16dc0e3f9a64a614a9bf5f458c5626d0f9dc2757a69785c28a93311a6",
+      "compile_exit_code": 0,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceRetainedMarkedCore",
+      "source": "lean/GinibreProducts/Ribbon/TraceRetainedMarkedCore.lean",
+      "source_sha256": "f7e6a98b50782d28adce1e81903e5224d6c72ef8060063cab931ba111a7cb83b",
+      "olean": "build/GinibreProducts/Ribbon/TraceRetainedMarkedCore.olean",
+      "olean_sha256": "592dcd6e34a33e3b5ee5449cd4795b4ba398589e298b92a7910bb0ef4f5646a9",
+      "compile_exit_code": 0,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "module": "GinibreProducts.Ribbon.MarkedSuppressionNaturality",
+      "source": "lean/GinibreProducts/Ribbon/MarkedSuppressionNaturality.lean",
+      "source_sha256": "389e1c6b92133da4bbc4ec671747040fac7b5a66358407c92e5adbb67d2b2eef",
+      "olean": "build/GinibreProducts/Ribbon/MarkedSuppressionNaturality.olean",
+      "olean_sha256": "704ad5f1fbe526e5d1d455732fd5428b7f5612eef6af4e542332f39a002f9019",
+      "compile_exit_code": 0,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "module": "GinibreProducts.Ribbon.TraceRetainedMarkedNaturality",
+      "source": "lean/GinibreProducts/Ribbon/TraceRetainedMarkedNaturality.lean",
+      "source_sha256": "45f6d369f3d8a4c32e835d372e4525d919fe7ff0352b91e8ed635f0b08b43b46",
+      "olean": "build/GinibreProducts/Ribbon/TraceRetainedMarkedNaturality.olean",
+      "olean_sha256": "fccfd06b3c7eb88935ae18f9d26622a8e4e7e738071e6ac3b468329e06d636ef",
+      "compile_exit_code": 0,
+      "errors": 0,
+      "warnings": 0
+    }
+  ],
+  "axiom_audit": {
+    "source": "lean/Audit/MarkedFlagSuppressionAxioms.lean",
+    "source_sha256": "5476ac4c8f9a452cf4456617337b947a4cb788251e933126d11edb06667a4396",
+    "log": "verification/marked-flag-suppression-axioms.log",
+    "log_sha256": "f4e13020602317b6effdd8113d0522da741d32ea4c944e73b5a2436c0daf39d4",
+    "declarations": 14,
+    "compile_exit_code": 0,
+    "errors": 0,
+    "warnings": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "custom_axioms": [],
+    "sorryAx": false
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "status": "passed",
+  "scope": "Correspondence/source-index audit, not a new proof or Lean-build certificate",
+  "sourceSha256": "f005eb12584e5888b8d99071e4de7faa2b6c647db68438e24b81cd0944108a43",
+  "leanSourceRoot": "C:\\Users\\Guangyi Zou\\Desktop\\product RMT",
+  "sourceIndexUsesStagedOverrides": false,
+  "anchorCount": 495,
+  "symbolCount": 119,
+  "equationCount": 71,
+  "newActualDefinitionSources": [
+    "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap",
+    "GinibreProducts.Ribbon.ActualMapClass.RetainedClasses"
+  ],
+  "syntheticTargets": [
+    {
+      "label": "navigation-model-matrices",
+      "oldTargetId": "paper-display-007",
+      "newTargetId": "paper-display-007",
+      "oldSha256": "fbde59a268aba525d577606648a0c9164d5357f65e908d278b62f2a7b4ac4d58",
+      "newSha256": "fbde59a268aba525d577606648a0c9164d5357f65e908d278b62f2a7b4ac4d58",
+      "method": "Exact historical formula preserved"
+    },
+    {
+      "label": "navigation-wishart-model",
+      "oldTargetId": "paper-display-013",
+      "newTargetId": "paper-display-013",
+      "oldSha256": "1855345874800cc4831c69def530b8fb796891a6e207a848eb8ba4e2713fd9b9",
+      "newSha256": "1855345874800cc4831c69def530b8fb796891a6e207a848eb8ba4e2713fd9b9",
+      "method": "Exact historical formula preserved"
+    },
+    {
+      "label": "navigation-match-ratio",
+      "oldTargetId": "paper-display-016",
+      "newTargetId": "paper-display-016",
+      "oldSha256": "07cd73583e50eeff2c64317b50b0ac90ba65c6261270affa4d02b4c40861ffaf",
+      "newSha256": "07cd73583e50eeff2c64317b50b0ac90ba65c6261270affa4d02b4c40861ffaf",
+      "method": "Exact historical formula preserved"
+    },
+    {
+      "label": "navigation-entry-covariance",
+      "oldTargetId": "paper-display-037",
+      "newTargetId": "paper-display-037",
+      "oldSha256": "f2f655f9590c2e61ef7a25f8f4526b38b70e1da82bd6b5964e7da3e4947675b8",
+      "newSha256": "f2f655f9590c2e61ef7a25f8f4526b38b70e1da82bd6b5964e7da3e4947675b8",
+      "method": "Exact historical formula preserved"
+    },
+    {
+      "label": "navigation-joint-cumulant-definition",
+      "oldTargetId": "paper-display-053",
+      "newTargetId": "paper-display-053",
+      "oldSha256": "260d920e1be8e5481be597bba02d6e095acbaa9d1a9585342f36f7428c08bb0b",
+      "newSha256": "260d920e1be8e5481be597bba02d6e095acbaa9d1a9585342f36f7428c08bb0b",
+      "method": "Exact historical formula preserved"
+    },
+    {
+      "label": "navigation-reduced-size-bounds",
+      "oldTargetId": "paper-display-093",
+      "newTargetId": "paper-display-087",
+      "oldSha256": "5428c63ffcfedb6b484bd485e603a437ec3299ba90cfabc7d2e4cd5f9ee8234d",
+      "newSha256": "923fc2bbb391308417dd80e02c749a13486c0f2af9e53417cec37185b6dd16ca",
+      "method": "Explicitly changed b-adjusted actual-Gamma formula; new degree theorem scope audited"
+    },
+    {
+      "label": "navigation-block-sequence-weight",
+      "oldTargetId": "paper-display-176",
+      "newTargetId": "paper-display-179",
+      "oldSha256": "0f45661dfab0a270bef11a48af325a0e079848237cfdb81e31238d84b06d226b",
+      "newSha256": "0f45661dfab0a270bef11a48af325a0e079848237cfdb81e31238d84b06d226b",
+      "method": "Exact historical formula preserved"
+    }
+  ],
+  "exactOldSyntheticFormulaCount": 6,
+  "changedSyntheticFormulaCount": 1,
+  "renamedLabelledFormulaCount": 11,
+  "renamedLabelledFormulas": [
+    {
+      "label": "unmarked-reconstruction-product",
+      "oldFormula": "H_\\delta(\\mathbf z)\n =\\prod_\\sigma z_\\sigma^{t_\\sigma}F_K(z_\\sigma)^{d_\\sigma}\n  \\prod_{e\\in E(\\Gamma)}G_{\\delta_e}(z_e^u,z_e^v).",
+      "newFormula": "H_\\delta(\\mathbf z)\n =\\prod_\\sigma z_\\sigma^{t_\\sigma}F_K(z_\\sigma)^{d_\\sigma}\n  \\prod_{e\\in E(S)}G_{\\delta_e}(z_e^u,z_e^v).",
+      "method": "Exact Gamma-to-S, zeta-to-widehat-zeta, and F-to-grouped-widehat-F substitution"
+    },
+    {
+      "label": "side-count-lattice",
+      "oldFormula": "\\Lambda_\\Gamma(n)=\\left\\{m\\in\\mathbb Z_{\\geq0}^{2|E|}:\n       \\sum_{\\sigma\\text{ on face }r}m_\\sigma=n_r\n                 \\quad(1\\leq r\\leq s)\\right\\}.",
+      "newFormula": "\\Lambda_S(n)=\\left\\{m\\in\\mathbb Z_{\\geq0}^{2|E|}:\n       \\sum_{\\sigma\\text{ on face }r}m_\\sigma=n_r\n                 \\quad(1\\leq r\\leq s)\\right\\}.",
+      "method": "Exact Gamma-to-S, zeta-to-widehat-zeta, and F-to-grouped-widehat-F substitution"
+    },
+    {
+      "label": "exact-marked-coefficients",
+      "oldFormula": "\\mathfrak F_{K,\\Gamma,\\zeta}(n)\n =\\sum_{\\delta\\in\\operatorname{Dec}_K(\\Gamma)}\n    \\sum_{m\\in\\Lambda_\\Gamma(n)}\n      \\left(\\prod_{r=1}^s m_{\\zeta_r}\\right)\n      [\\mathbf z^m]H_\\delta(\\mathbf z).",
+      "newFormula": "\\widehat{\\mathfrak F}_{K,S,\\widehat{\\zeta}}(n)\n =\\sum_{\\delta\\in\\operatorname{Dec}_K(S)}\n    \\sum_{m\\in\\Lambda_S(n)}\n      \\left(\\prod_{r=1}^s m_{\\widehat{\\zeta}_r}\\right)\n      [\\mathbf z^m]H_\\delta(\\mathbf z).",
+      "method": "Exact Gamma-to-S, zeta-to-widehat-zeta, and F-to-grouped-widehat-F substitution"
+    },
+    {
+      "label": "split-marked-coefficients",
+      "oldFormula": "\\mathfrak F_{K,\\Gamma,\\zeta}(n)\n =\\sum_{J\\subseteq E(\\Gamma)}\\sum_{m\\in\\Lambda_\\Gamma(n)}\n     \\left(\\prod_{r=1}^s m_{\\zeta_r}\\right)\n     [\\mathbf z^m]H_{K,\\Gamma}^J(\\mathbf z).",
+      "newFormula": "\\widehat{\\mathfrak F}_{K,S,\\widehat{\\zeta}}(n)\n =\\sum_{J\\subseteq E(S)}\\sum_{m\\in\\Lambda_S(n)}\n     \\left(\\prod_{r=1}^s m_{\\widehat{\\zeta}_r}\\right)\n     [\\mathbf z^m]H_{K,S}^J(\\mathbf z).",
+      "method": "Exact Gamma-to-S, zeta-to-widehat-zeta, and F-to-grouped-widehat-F substitution"
+    },
+    {
+      "label": "decoration-coefficient-bound",
+      "oldFormula": "&\\rho_K^p[\\mathbf z^m]H_{K,\\Gamma}^J(\\mathbf z) \\leq C_s^{|E|} (K+1)^h\n\\prod_{e\\notin J}(m_e^u+m_e^v+1)^{-3/2}\n\\prod_{e\\in J}(m_e^u+1)^{-3/2}(m_e^v+1)^{-3/2}.",
+      "newFormula": "&\\rho_K^p[\\mathbf z^m]H_{K,S}^J(\\mathbf z) \\leq C_s^{|E|} (K+1)^h\n\\prod_{e\\notin J}(m_e^u+m_e^v+1)^{-3/2}\n\\prod_{e\\in J}(m_e^u+1)^{-3/2}(m_e^v+1)^{-3/2}.",
+      "method": "Exact Gamma-to-S, zeta-to-widehat-zeta, and F-to-grouped-widehat-F substitution"
+    },
+    {
+      "label": "critical-level-sum",
+      "oldFormula": "\\sum_{\\substack{\\delta\\in\\operatorname{Dec}_K(\\Gamma)\\\\\\text{every edge has a block sequence}}}W_\\delta\n=\\left(\\frac{(K+1)^2}{2}\\right)^{|V|}.",
+      "newFormula": "\\sum_{\\substack{\\delta\\in\\operatorname{Dec}_K(S)\\\\\\text{every edge has a block sequence}}}W_\\delta\n=\\left(\\frac{(K+1)^2}{2}\\right)^{|V|}.",
+      "method": "Exact Gamma-to-S, zeta-to-widehat-zeta, and F-to-grouped-widehat-F substitution"
+    },
+    {
+      "label": "decoration-color-exponent",
+      "oldFormula": "|V|-d+\\sum_{v\\in V(\\Gamma)}(a_v-b_v).",
+      "newFormula": "|V|-d+\\sum_{v\\in V(S)}(a_v-b_v).",
+      "method": "Exact Gamma-to-S, zeta-to-widehat-zeta, and F-to-grouped-widehat-F substitution"
+    },
+    {
+      "label": "graph-integral",
+      "oldFormula": "I_{\\Gamma,\\zeta}(x)\n =\\int_{\\substack{y_\\sigma\\geq0\\\\\n           \\sum_{\\sigma\\text{ on face }r}y_\\sigma=x_r\\ (1\\leq r\\leq s)}}\n       \\left(\\prod_{r=1}^s y_{\\zeta_r}\\right)\n       \\prod_{e\\in E(\\Gamma)}(y_e^u+y_e^v)^{-3/2}\\,dy.",
+      "newFormula": "I_{S,\\widehat{\\zeta}}(x)\n =\\int_{\\substack{y_\\sigma\\geq0\\\\\n           \\sum_{\\sigma\\text{ on face }r}y_\\sigma=x_r\\ (1\\leq r\\leq s)}}\n       \\left(\\prod_{r=1}^s y_{\\widehat{\\zeta}_r}\\right)\n       \\prod_{e\\in E(S)}(y_e^u+y_e^v)^{-3/2}\\,dy.",
+      "method": "Exact Gamma-to-S, zeta-to-widehat-zeta, and F-to-grouped-widehat-F substitution"
+    },
+    {
+      "label": "nonleading-graph-bound",
+      "oldFormula": "C_{\\Gamma,U}N^{-h}(K+1)^ha_N^{(|E|-|J|)/2}\n \\leq C_{\\Gamma,U}a_N^{-(3h-|E|+|J|)/2}.",
+      "newFormula": "C_{S,U}N^{-h}(K+1)^ha_N^{(|E|-|J|)/2}\n \\leq C_{S,U}a_N^{-(3h-|E|+|J|)/2}.",
+      "method": "Exact Gamma-to-S, zeta-to-widehat-zeta, and F-to-grouped-widehat-F substitution"
+    },
+    {
+      "label": "one-diagram-bound",
+      "oldFormula": "\\rho_K^p\\sum_{m\\in\\Lambda_\\Gamma(n)}\\left(\\prod_r m_{\\zeta_r}\\right)[\\mathbf z^m]H_{K,\\Gamma}^J(\\mathbf z)\n\\leq C_s^{|E|}(K+1)^h(p+|E|)^{k/2}(k+1)^{-k/2+s/2}.",
+      "newFormula": "\\rho_K^p\\sum_{m\\in\\Lambda_S(n)}\\left(\\prod_r m_{\\widehat{\\zeta}_r}\\right)[\\mathbf z^m]H_{K,S}^J(\\mathbf z)\n\\leq C_s^{|E|}(K+1)^h(p+|E|)^{k/2}(k+1)^{-k/2+s/2}.",
+      "method": "Exact Gamma-to-S, zeta-to-widehat-zeta, and F-to-grouped-widehat-F substitution"
+    },
+    {
+      "label": "real-map-count",
+      "oldFormula": "\\#\\{[(\\Gamma,\\zeta)]:|E(\\Gamma)|=q,\\ |E(\\Gamma)|-|V(\\Gamma)|=h\\}\n\\leq C_s^q q^{h+s}.",
+      "newFormula": "\\#\\{[(S,\\widehat{\\zeta})]:|E(S)|=q,\\ |E(S)|-|V(S)|=h\\}\n\\leq C_s^q q^{h+s}.",
+      "method": "Exact Gamma-to-S, zeta-to-widehat-zeta, and F-to-grouped-widehat-F substitution"
+    }
+  ],
+  "allNamesAndTargetsResolve": true,
+  "allStatementsHaveScopedComponents": true,
+  "definitionsHaveNoProofRoleAnchors": true,
+  "actualRetainedClassFibreDefined": true,
+  "actualGammaAggregatePartitionFormalized": true,
+  "fibrewiseRetainedClassProjectionFormalized": true,
+  "formalBoundary": "The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class.",
+  "canonicalRetainedClassUniquenessFormalized": true,
+  "noLiveSiteOrDesktopEdits": true
+}

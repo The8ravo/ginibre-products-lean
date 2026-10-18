@@ -1,0 +1,15 @@
+Toolchain: leanprover/lean4:v4.32.1
+Mode: check only
+Source: C:\Users\Guangyi Zou\Documents\Codex\2026-10-14\tr\reviews\ginibre-minor-revision-2026-10-17\marked-vertices\lean\Audit\MarkedCanonicityStatementAudit.lean
+Source SHA256: C8415225E621DFA21E57576D42DB988F4FB5B4E6949827C36A7A5C544CDBA7EE
+Checked UTC: 2026-10-18T06:52:06.2376994Z
+'GinibreProducts.Ribbon.MarkedFlagSuppressionReduction.order_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedMarkedCore.exists_markedComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedMarkedCore.retained_standardCharts_class_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Exit code: 0

@@ -1,0 +1,23 @@
+Checker slot: 3/12; checker PID: 60048
+Checking Lean source: verification/ConvolutionAlignment.lean
+'GinibreProducts.Estimates.FiniteFussMultiplier.criticalMass_pos_iff_series_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Estimates.FiniteFussMultiplier.normalized_total_mass_of_series_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Estimates.FiniteFussMultiplier.normalized_bound_of_series_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Estimates.FiniteFussMultiplier.normalized_singular_coefficient_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Estimates.FiniteFussMultiplier.normalized_singular_convolution_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Limits.literal_singular_edge_coefficient_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Limits.literal_singular_edge_coefficient_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,875 @@
+{
+  "status": "passed",
+  "pdf": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\sites\\ginibre-products\\paper-build\\current-minor\\product-RMT.pdf",
+  "sha256": "8ec0f742f439ec93248038e52dd22fbeb20cfc8797cc5e861ccbf0cd3631795f",
+  "pages": 33,
+  "undefinedReferencePages": [],
+  "replacementCharacterPages": [],
+  "pageBounds": [
+    {
+      "page": 1,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        71.44,
+        112.84,
+        541.28,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 2,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        71.44,
+        74.17,
+        542.12,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 3,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        71.61,
+        89.22,
+        542.12,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 4,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        70.72,
+        95.1,
+        541.52,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 5,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        71.61,
+        74.17,
+        541.28,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 6,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        71.61,
+        74.17,
+        541.52,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 7,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        72.0,
+        107.85,
+        541.52,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 8,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        70.28,
+        75.21,
+        541.51,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 9,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        70.72,
+        74.17,
+        542.12,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 10,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        70.28,
+        94.07,
+        542.15,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 11,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        71.13,
+        75.21,
+        541.28,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 12,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        71.16,
+        74.17,
+        542.14,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 13,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        71.29,
+        73.32,
+        542.14,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 14,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        70.72,
+        123.92,
+        541.52,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 15,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        71.16,
+        73.32,
+        542.12,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 16,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        70.72,
+        74.17,
+        541.55,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 17,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        71.61,
+        74.17,
+        541.68,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 18,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        71.45,
+        74.17,
+        542.13,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 19,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        71.44,
+        73.32,
+        542.12,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 20,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        70.28,
+        74.17,
+        542.12,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 21,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        71.13,
+        74.17,
+        542.13,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 22,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        71.16,
+        74.78,
+        541.52,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 23,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        70.28,
+        74.17,
+        542.15,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 24,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        70.72,
+        74.78,
+        542.15,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 25,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        70.28,
+        74.17,
+        541.52,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 26,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        70.72,
+        74.17,
+        542.12,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 27,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        71.29,
+        72.01,
+        542.12,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 28,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        70.71,
+        74.17,
+        541.52,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 29,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        70.28,
+        72.58,
+        542.14,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 30,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        71.44,
+        74.17,
+        542.12,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 31,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        71.61,
+        74.78,
+        541.84,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 32,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        71.61,
+        72.58,
+        541.28,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    },
+    {
+      "page": 33,
+      "pageSize": [
+        612,
+        792
+      ],
+      "textBounds": [
+        71.61,
+        75.21,
+        542.15,
+        753.05
+      ],
+      "outsidePageCharacters": 0
+    }
+  ],
+  "fonts": [
+    {
+      "font": "/PFEUDV+LMRoman17-Regular",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/EADQQK+LMRoman12-Regular",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/KNMDPC+LMRoman8-Regular",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/EELBVX+LMRoman10-Bold",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/IAFBKH+LMRoman10-Regular",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/LETWKQ+LMMathItalic10-Regular",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/HRBXWC+LMRoman7-Regular",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/LDESWR+LMMathItalic7-Regular",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/JLOGRF+LMRoman12-Bold",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/ZLBSBC+LMMathItalic8-Regular",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/HSAEZT+LMMathSymbols10-Regular",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/AQDTIO+LMMathSymbols8-Regular",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/TMKCKU+LMMathExtension10-Regular",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/XPUJSS+LMRoman6-Regular",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/WUEWIJ+LMRoman9-Regular",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/XTKVJG+LMRoman10-Italic",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/BBDURT+MSBM10",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/JZQCFY+LMMathItalic6-Regular",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/IOLKDH+LMMathItalic9-Regular",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/BAJVVY+LMMathSymbols9-Regular",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/IVRITR+LMMathSymbols6-Regular",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/VXXPWX+LMRoman9-Bold",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/JHALDY+rsfs10",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/HLOQXV+EUFM10",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/CIXFWA+LMMathSymbols7-Regular",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/BEHNSY+LMSans10-Regular",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/VMJEWW+LMSans9-Regular",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/ROWNBB+LMMathItalic5-Regular",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/SRPDDP+LMRoman5-Regular",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/MRBKOW+LMRoman8-Italic",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "font": "/ZTTWRJ+LMMono10-Regular",
+      "subtype": "/Type1",
+      "embedded": true
+    }
+  ],
+  "missingNamedDestinations": [],
+  "namedDestinationCount": 170,
+  "links": {
+    "/GoTo": 163,
+    "/URI": 1
+  },
+  "pageFooters": [
+    {
+      "page": 1,
+      "lastTextLine": "1",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 2,
+      "lastTextLine": "2",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 3,
+      "lastTextLine": "3",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 4,
+      "lastTextLine": "4",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 5,
+      "lastTextLine": "5",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 6,
+      "lastTextLine": "6",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 7,
+      "lastTextLine": "7",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 8,
+      "lastTextLine": "8",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 9,
+      "lastTextLine": "9",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 10,
+      "lastTextLine": "10",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 11,
+      "lastTextLine": "11",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 12,
+      "lastTextLine": "12",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 13,
+      "lastTextLine": "13",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 14,
+      "lastTextLine": "14",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 15,
+      "lastTextLine": "15",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 16,
+      "lastTextLine": "16",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 17,
+      "lastTextLine": "17",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 18,
+      "lastTextLine": "18",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 19,
+      "lastTextLine": "19",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 20,
+      "lastTextLine": "20",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 21,
+      "lastTextLine": "21",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 22,
+      "lastTextLine": "22",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 23,
+      "lastTextLine": "23",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 24,
+      "lastTextLine": "24",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 25,
+      "lastTextLine": "25",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 26,
+      "lastTextLine": "26",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 27,
+      "lastTextLine": "27",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 28,
+      "lastTextLine": "28",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 29,
+      "lastTextLine": "29",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 30,
+      "lastTextLine": "30",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 31,
+      "lastTextLine": "31",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 32,
+      "lastTextLine": "32",
+      "matchesExpectedPageNumber": true
+    },
+    {
+      "page": 33,
+      "lastTextLine": "33",
+      "matchesExpectedPageNumber": true
+    }
+  ],
+  "figure5Page": 7,
+  "figurePages": {
+    "1": 3,
+    "2": 4,
+    "3": 4,
+    "4": 5,
+    "5": 7,
+    "6": 7,
+    "7": 10,
+    "8": 11,
+    "9": 14
+  },
+  "sourceSha256": "f005eb12584e5888b8d99071e4de7faa2b6c647db68438e24b81cd0944108a43",
+  "source_tex": "scripts/manuscript-baseline.tex",
+  "source_tex_sha256": "f005eb12584e5888b8d99071e4de7faa2b6c647db68438e24b81cd0944108a43",
+  "download_pdf": "dist/downloads/ginibre-products.pdf",
+  "download_pdf_sha256": "8ec0f742f439ec93248038e52dd22fbeb20cfc8797cc5e861ccbf0cd3631795f",
+  "matching_annotated_tex_sha256": "23727e2a4da63a05516a4faeabd74d76df26c25c5dab5d9c76e1d9d34cc82b3d",
+  "annotationsStripToExactPdfSource": "pending-updated-annotations",
+  "compileLogSha256": "680ddf89ca958f4d2d48646e94d0b651d1bd22d2682d1e5763fa3d960037a7f7",
+  "compileWarnings": [],
+  "figureHashes": {
+    "chain-decoration.pdf": "2f5c53cfff7986530d819c838fae315d47f56d41032c16b85e1cfd98a3f29bd1",
+    "corner-factors.pdf": "525ed99577b135e8dd31b9052da5b1e8e4aa0403d7c43ada4274cde5a122da97",
+    "fuss-catalan.pdf": "4962b2207aaac752898de472dc5f443d250e0ba1ff5913472585b45e845e72cb",
+    "marked-reduced.pdf": "b91637bc0457a9316508de14ae159795bd5e303d98588822e32e51d0e824f818",
+    "polygon-gluing.pdf": "e0308e9c0c777a41026bd50ec7dd58a6403b37a2fecb15baa200882d7399c1f5",
+    "reduction.pdf": "a358ae8ba75896bbd9e3be268d68da646742f19fe9a701549a6349d0c44f17f6",
+    "ribbon-corners.pdf": "f12c73906a586ee89cfedbc53268246f435fffca85279fa07828b449bbc358a5",
+    "trace-word.pdf": "cb40399c98b7ef7419a2af5d6dba2d185bf3a8afd8030bdba4470085ab5f1ad5",
+    "wick-gluing.pdf": "778855002f0330178d748509f45bd979fe53dc4659b99fa2dcd19bdf6e6a0f7d"
+  },
+  "contactSheets": [
+    "contact-1.jpg",
+    "contact-2.jpg",
+    "contact-3.jpg",
+    "contact-4.jpg",
+    "contact-5.jpg",
+    "contact-6.jpg"
+  ],
+  "detailPagesAt1600px": [
+    4,
+    7,
+    10,
+    14
+  ],
+  "scope": "Retained marked degree-two vertices, corrected degree bounds, exact grouped fully contracted functions, Figure 2 endpoint colors, and Figures 5\u20136 marked corners.",
+  "visualReview": {
+    "status": "passed",
+    "allPagesInContactSheets": 33,
+    "independentFullPages": [
+      7,
+      8,
+      9,
+      10,
+      14,
+      15,
+      22,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ],
+    "report": "marked-vertices/marked-pdf-review.md",
+    "wideDisplayClearancePt": 22.8
+  },
+  "desktopCompiler": "success"
+}

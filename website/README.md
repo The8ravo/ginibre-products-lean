@@ -52,29 +52,31 @@ constructs, missing labels, and unresolved references. The math validator
 checks every formula with the bundled KaTeX library. See `scripts/README.md`
 for its schema and command options.
 
-The latest author version retains the nine diagrams and puts the chain estimate
-first. Section 4 combines the matrix formula with its positive split, then gives
-the scalar estimates and a general finite-multiplier convolution lemma. The face
-convolution estimate is now in Section 5; there are no appendices. The main
-theorem is unchanged. The corresponding Lean proof now uses the general
-finite-multiplier theorem in the actual decorated-edge calculation.
-The TeX annotations preserve the approved revised baseline byte for byte;
-`qa/manuscript-revision.json` identifies that baseline and the superseded source.
-Their source audit checks exact declaration names, signatures, current lines and file hashes.
-The website distinguishes definitions, specifications, direct proofs and
-composed results. `qa/annotation-preservation.json`, `qa/statement-coverage.json`
-and `qa/pdf-qa.json` record the content, source and artifact-specific PDF checks.
-`qa/navigation-preservation.json` and `qa/navigation-coverage.json` bind the
-symbol/equation links to the current TeX and exact Lean source signatures.
-The current PDF is compiled from the latest author-supplied baseline; the
-online manuscript and downloadable TeX add reversible Lean navigation to
-that same text. `qa/pdf-qa.json` records the current PDF, source and figure
-hashes, compilation and visual checks. The source bundle includes the TikZ
-fallback file loaded by the supplied TeX; keep
-figures/source/embedded-figures.tex beside the manuscript.
+The current manuscript retains marked bivalent vertices in the reduced ribbon
+graph `Γ`, including them in its vertex and edge counts. Figures 2, 5 and 6
+have been updated. For the chain estimates, fully contracting those vertices
+gives an auxiliary graph `S`; an exact regrouping of the original Wick
+gluings connects its counts to the marked `Γ` counts. The Lean proof now
+constructs both reductions, proves independence of the reduction choices,
+and uses this regrouping in the positive-defect argument. The main theorem's
+statement is unchanged. The general finite-multiplier convolution proof from
+the previous revision remains in use.
 
-The manuscript uses `\Gamma` for a reduced ribbon graph and `\Upsilon`
-for its original ribbon graph; Figure 5 and the current PDF agree.
+The PDF has 33 pages and is compiled from the same approved baseline as the
+online manuscript. The annotated TeX adds reversible Lean navigation to that
+text. `qa/manuscript-revision.json` identifies the baseline;
+`qa/marked-vertex-revision.json` records the current mathematical and proof
+checks. The source audit checks declaration names, signatures, current lines
+and file hashes. The reader distinguishes definitions, specifications, direct
+proofs and composed results. `qa/annotation-preservation.json`,
+`qa/statement-coverage.json`, `qa/navigation-preservation.json` and
+`qa/navigation-coverage.json` bind the displayed statements and navigation to
+the current source. `qa/pdf-qa.json` records the PDF, source and figure hashes,
+compilation and visual checks. The source bundle includes its TikZ fallback;
+keep `figures/source/embedded-figures.tex` beside the manuscript.
+
+The manuscript uses `\Gamma` for the reduced ribbon graph and `\Upsilon`
+for the original ribbon graph; the figures and PDF agree.
 
 Click an underlined symbol to read its formal correspondence and open the
 exact Lean definition. Each mapped display has a compact **Lean** control;

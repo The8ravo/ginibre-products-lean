@@ -1,0 +1,48 @@
+{
+  "createdUtc": "2026-10-18T07:07:47.1529336Z",
+  "status": "ready-not-run-against-project",
+  "actualProjectInspectionRun": false,
+  "mustWaitForSuccessfulFreshBuild": true,
+  "projectSourcesAndLibrariesReadOnly": true,
+  "runnerPowerShellParse": "passed",
+  "helperSelfTestExitCode": 0,
+  "syntheticFullInspectorSelfTestExitCode": 0,
+  "syntheticRequiredPaths": 20,
+  "syntheticUnusedSupportingPaths": 0,
+  "plannedRoots": [
+    "GinibreProducts.mainTheorem",
+    "GinibreProducts.mainSupremum"
+  ],
+  "plannedRequiredTargetsPerRoot": 10,
+  "plannedActualReport": "../verification/marked-main-kernel-paths.json",
+  "files": [
+    {
+      "path": "KernelDependencyPaths.lean",
+      "sha256": "D0D1FE455A6E8530A5B46AD01EE9D412B966FDB5A8EA9D9F861E901767647B58"
+    },
+    {
+      "path": "KernelDependencyPathsSelfTest.lean",
+      "sha256": "C176752977C7E79760E9A0F779ADC1A99E7619FD65FED7E825692C77C46B549B"
+    },
+    {
+      "path": "InspectMarkedKernelPaths.lean",
+      "sha256": "D45338AB2721CC59EFF8232A52AB68822BF1A02BEA886A87CD3D32B0059CB0FE"
+    },
+    {
+      "path": "RunMarkedKernelPaths.ps1",
+      "sha256": "1473551214C1F020B5520049CA07FD77E9ECCD5B3327625C8F9E1B820264B0B2"
+    },
+    {
+      "path": "RUN-INSTRUCTIONS.md",
+      "sha256": "FA6D72C6328D782F927A6F568C1695EF50E7A051774FBB46FFC8C7761C2A92D3"
+    },
+    {
+      "path": "helper-self-test.log",
+      "sha256": "21804EC1D171CA4A6909BDBA76E99328B1F9A2F4830CB71ADD5C47B0BDF7E0D1"
+    },
+    {
+      "path": "synthetic-inspector-self-test.log",
+      "sha256": "44EBAA39814D244CD14692F06EE707006AEEECF6B147B477DF4E4D3B41B66F45"
+    }
+  ]
+}

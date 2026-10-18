@@ -20,3 +20,5 @@ verification/main-completion-axiom-validation.log -text
 figures/** -text
 verification/convolution-axiom-audit.log -text
 verification/convolution-axiom-validation.log -text
+verification/marked-vertex-revision-2026-10-17/** -text
+*.lean -text

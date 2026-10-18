@@ -13,10 +13,12 @@ qa/*.log -text
 qa/pdf-qa.md -text
 dist/*.json -text
 dist/figures/* -text
+dist/sources/** -text
 scripts/manuscript-baseline.tex -text
 scripts/figure_sources/* -text
 qa/*.md -text
 qa/repeat-audit/** -text
+qa/marked-vertex-review/** -text
 README.md -text
 scripts/README.md -text
 *.zip binary

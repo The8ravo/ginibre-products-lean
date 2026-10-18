@@ -46,11 +46,10 @@
 \draw[gpInk,line width=.8pt,->] (6.10,2.11)--(8.60,2.11);
 \draw[gpInk,line width=.8pt,->] (8.60,1.43)--(6.10,1.43);
 \draw[gpBlue,line width=1.4pt,->] (6.82,1.77)--(7.88,1.77);
-\node[circle,draw=gpInk,fill=white,inner sep=2.1pt] at (5.55,1.77) {$i$};
-\node[circle,draw=gpInk,fill=white,inner sep=2.1pt] at (9.15,1.77) {$j$};
+\node[circle,draw=gpInk,fill=white,minimum size=23pt,inner sep=1pt] at (5.55,1.77) {$a-1$};
+\node[circle,draw=gpInk,fill=white,minimum size=23pt,inner sep=1pt] at (9.15,1.77) {$a$};
 \node at (5.55,.95) {$i=l$};
 \node at (9.15,.95) {$j=k$};
-\node at (7.35,.2) {$\mathbb{E}\!\left[(X_a)_{ij}(X_a)_{ij}\right]$};
 
 % Equal signs: the raw row and column indices are k and l.
 \node at (12.55,5.98) {$\mathbb{E}\!\left[(X_a)_{ij}(X_a)_{kl}\right]$};

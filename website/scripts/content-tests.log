@@ -1,0 +1,27 @@
+test_all_display_formula_tex_and_inline_formula_delimiters_survive (__main__.ActualManuscriptTests.test_all_display_formula_tex_and_inline_formula_delimiters_survive) ... ok
+test_all_manuscript_sections_statements_proofs_labels_and_references (__main__.ActualManuscriptTests.test_all_manuscript_sections_statements_proofs_labels_and_references) ... ok
+test_annotations_preserve_original_manuscript_bytes (__main__.ActualManuscriptTests.test_annotations_preserve_original_manuscript_bytes) ... ok
+test_every_content_node_is_present_once_with_unique_real_anchors (__main__.ActualManuscriptTests.test_every_content_node_is_present_once_with_unique_real_anchors) ... ok
+test_every_numbered_statement_has_reviewed_explicit_correspondence (__main__.ActualManuscriptTests.test_every_numbered_statement_has_reviewed_explicit_correspondence) ... ok
+test_exact_shared_numbering (__main__.ActualManuscriptTests.test_exact_shared_numbering) ... ok
+test_final_main_proof_and_bibliography_are_retained (__main__.ActualManuscriptTests.test_final_main_proof_and_bibliography_are_retained) ... ok
+test_original_hash_and_every_lean_source_location (__main__.ActualManuscriptTests.test_original_hash_and_every_lean_source_location) ... ok
+test_local_let_in_result_type_does_not_truncate_signature (__main__.LeanSourceIndexTests.test_local_let_in_result_type_does_not_truncate_signature) ... ok
+test_namespace_and_same_line_attributes_are_indexed_without_comment_decoys (__main__.LeanSourceIndexTests.test_namespace_and_same_line_attributes_are_indexed_without_comment_decoys) ... ok
+test_comments_do_not_remove_escaped_percent_or_change_lines (__main__.ParserTests.test_comments_do_not_remove_escaped_percent_or_change_lines) ... ok
+test_explicit_lean_references_keep_order_and_statement_ownership (__main__.ParserTests.test_explicit_lean_references_keep_order_and_statement_ownership) ... ok
+test_nested_math_row_breaks_are_not_equation_counters (__main__.ParserTests.test_nested_math_row_breaks_are_not_equation_counters) ... ok
+test_orphan_lean_reference_is_an_error (__main__.ParserTests.test_orphan_lean_reference_is_an_error) ... ok
+test_safe_html_accents_and_unknown_constructs (__main__.ParserTests.test_safe_html_accents_and_unknown_constructs) ... ok
+test_shared_statement_and_equation_counters (__main__.ParserTests.test_shared_statement_and_equation_counters) ... ok
+test_bundle_is_used_only_when_installed (__main__.ReproducibilityTests.test_bundle_is_used_only_when_installed) ... ok
+test_current_staging_layout_has_only_a_home_relative_fallback (__main__.ReproducibilityTests.test_current_staging_layout_has_only_a_home_relative_fallback) ... ok
+test_explicit_node_precedes_path (__main__.ReproducibilityTests.test_explicit_node_precedes_path) ... ok
+test_incomplete_clone_does_not_read_an_unrelated_desktop_paper (__main__.ReproducibilityTests.test_incomplete_clone_does_not_read_an_unrelated_desktop_paper) ... ok
+test_path_node_precedes_an_installed_bundle (__main__.ReproducibilityTests.test_path_node_precedes_an_installed_bundle) ... ok
+test_repository_inputs_take_precedence_over_stage_and_desktop (__main__.ReproducibilityTests.test_repository_inputs_take_precedence_over_stage_and_desktop) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.807s
+
+OK

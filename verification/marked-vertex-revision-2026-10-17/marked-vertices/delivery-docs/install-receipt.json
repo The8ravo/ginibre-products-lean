@@ -1,0 +1,19 @@
+{
+  "status": "installed",
+  "checkedUtc": "2026-10-18T07:16:41.3830222Z",
+  "certificateSha256": "584dc707f5e062767e8ab94a0bf314a745b6f7c8085231594f55dd2f9de92e7d",
+  "documents": [
+    {
+      "path": "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\STATUS.md",
+      "sha256": "39993a65fde4c8dd8e08d23a5dae85aba81373f4f526f226f756a081636f4c1c"
+    },
+    {
+      "path": "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\README.md",
+      "sha256": "c61b2eb81f6798baccdd7749efdd879effd53cd672875b679bea542a656e2ab7"
+    },
+    {
+      "path": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\sites\\ginibre-products\\README.md",
+      "sha256": "569a7deff56ff80796336258e18eff09f85b889c8a11c1e8ba3cec427bc2beac"
+    }
+  ]
+}

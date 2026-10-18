@@ -1,0 +1,47 @@
+{
+  "createdUtc": "2026-10-18T06:53:41.7264234Z",
+  "status": "passed",
+  "scope": "Frozen arbitrary-pruning retained marked-class canonicity addendum",
+  "sourceCheckExitCode": 0,
+  "axiomAuditExitCode": 0,
+  "axiomTargets": [
+    "GinibreProducts.Ribbon.MarkedFlagSuppressionReduction.order_independent",
+    "GinibreProducts.Ribbon.TraceRetainedMarkedCore.exists_markedComparison",
+    "GinibreProducts.Ribbon.TraceRetainedMarkedCore.retained_standardCharts_class_eq"
+  ],
+  "allowedAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "files": [
+    {
+      "path": "lean/GinibreProducts/Ribbon/MarkedSuppressionNaturality.lean",
+      "sha256": "389E1C6B92133DA4BBC4EC671747040FAC7B5A66358407C92E5ADBB67D2B2EEF"
+    },
+    {
+      "path": "lean/GinibreProducts/Ribbon/TraceRetainedMarkedNaturality.lean",
+      "sha256": "45F6D369F3D8A4C32E835D372E4525D919FE7FF0352B91E8ED635F0B08B43B46"
+    },
+    {
+      "path": "build/GinibreProducts/Ribbon/MarkedSuppressionNaturality.olean",
+      "sha256": "704AD5F1FBE526E5D1D455732FD5428B7F5612EEF6AF4E542332F39A002F9019"
+    },
+    {
+      "path": "build/GinibreProducts/Ribbon/TraceRetainedMarkedNaturality.olean",
+      "sha256": "FCCFD06B3C7EB88935AE18F9D26622A8E4E7E738071E6AC3B468329E06D636EF"
+    },
+    {
+      "path": "lean/Audit/MarkedCanonicityStatementAudit.lean",
+      "sha256": "C8415225E621DFA21E57576D42DB988F4FB5B4E6949827C36A7A5C544CDBA7EE"
+    },
+    {
+      "path": "verification/marked-lean-canonicity-trace-check.log",
+      "sha256": "BCF8CD3490661E5A9E97472BC42272177CF11ACBC5F2DC5D2AC11FF71A7E9204"
+    },
+    {
+      "path": "verification/marked-lean-canonicity-axioms-check.log",
+      "sha256": "7B3F37EB672E85DC334859E00F712C1A64506BECED557BE624CEAFED48104B59"
+    }
+  ]
+}

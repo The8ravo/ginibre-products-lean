@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "scope": "Review-only annotation replay and exact recovery; frozen canonical ROOT source-index checks",
+  "sourceSha256": "f005eb12584e5888b8d99071e4de7faa2b6c647db68438e24b81cd0944108a43",
+  "symbols": 119,
+  "equations": 71,
+  "symbolOccurrences": 496,
+  "sourceIndexDiagnostics": [],
+  "actualRetainedClassFibreDefined": true,
+  "fibrewiseRetainedClassProjectionFormalized": true,
+  "canonicalRetainedClassUniquenessFormalized": true,
+  "annotationStrippingRecoversSourceByteExactly": true,
+  "annotatedSha256": "d376f483a17c1afa66a398655aca3f27548ce330295658ddba3352e86ba5754a",
+  "definitionsHaveNoProofRoleAnchors": true
+}

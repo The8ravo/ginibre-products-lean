@@ -1,0 +1,135 @@
+Waiting in the shared checker queue: Audit/MarkedVertices.lean
+Checker slot: 2/12; checker PID: 54836
+Checking Lean source: Audit/MarkedVertices.lean
+'GinibreProducts.Ribbon.MarkedFlagSuppressionReduction.order_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedMarkedCore.exists_markedComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedMarkedCore.retained_standardCharts_class_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.FiniteOrientedRibbon.exists_markPreserving_suppression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.MarkedFlagSuppressionReduction.transport_with_degree_history' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.MarkedFlagSuppressionReduction.vertex_range_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedMarkedCore.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedMarkedCore.ofPruning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedMarkedCore.exists_standardRetainedMarkedClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedMarkedCore.edge_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedMarkedCore.toTraceReducedCore' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedMarkedCore.toTraceReducedCore_mark' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.MarkedFlagSuppressionReduction.standardClass_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedMarkedCore.edgeCount_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.project_classIndex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.fullySuppressedFibreEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.card_fullySuppressedFibre_eq_sum_retainedFibres' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.sum_fullySuppressedFibre_eq_sum_retainedFibres' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.ActualPositiveCounts.positiveDefectCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Ribbon.RibbonSuppressionTransport.exists_completeComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.MarkedCompleteSuppression.index_eq_of_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.MarkedCompleteSuppression.index_eq_standardChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.oldIndex_eq_of_isomorphic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.oldIndex_eq_of_fullSuppression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.projectRetainedClasses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.projectRetainedMapIndex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.MarkedVertexDegreeData.defect_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.MarkedVertexDegreeData.defect_pos_iff_not_all_degree_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.MarkedVertexDegreeData.vertex_le_two_defect_add_bivalent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.MarkedVertexDegreeData.edge_le_three_defect_add_bivalent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.MarkedVertexDegreeData.three_defect_add_bivalent_sub_edge_eq_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.MarkedVertexDegreeData.edge_eq_three_defect_add_bivalent_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.MarkedVertexDegreeData.bivalentCount_le_of_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.bivalentCount_le_marks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.defect_pos_of_not_all_degree_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.edge_le_three_defect_add_bivalent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.vertex_le_two_defect_add_bivalent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.deficit_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.trivalent_higher_iff_edge_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.edge_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.trivalent_higher_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.card_retainedMapIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.exists_standardRetainedMarkedMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.bivalentCount_eq_of_flagIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.retainedClassBivalentCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.retainedClassBivalentCount_le_marks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.retainedClass_edge_le_three_defect_add_bivalent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.retainedClass_vertex_le_two_defect_add_bivalent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -81,29 +81,37 @@ lists the verified project's import order.
 
 ## Lean alignment, simplification and statement audit
 
-The latest author source reorganizes Section 4 around a general finite-multiplier
-convolution lemma. `Estimates/FiniteFussMultiplier.lean` proves its actual finite
-series, exact critical mass and normalized product envelope for arbitrary fixed
-shift/exponent bounds. `Limits/FiniteMultiplierConvolution.lean` proves its
-normalized bound and raw leading asymptotic uniformly over K, finite index types,
-weights and term counts. `Decorations/LiteralFiniteMultiplier.lean` identifies
-the actual literal multiplier, so `Limits/LiteralSingularEdge.lean` now uses
-this general proof while keeping its original conclusions and constants.
+The current manuscript retains marked bivalent vertices in the reduced graph
+`Γ`, including them in its edge and vertex counts. The formal model records
+the original face marks as corners, proves that the resulting marked graph
+does not depend on pruning or suppression choices, and derives the corrected
+degree bounds. Fully contracting its remaining bivalent vertices gives an
+auxiliary graph `S` of minimum degree three. The exact fibre equivalence in
+`Ribbon/MarkedReductionPushforward.lean` regroups the `Γ` counts by `S` while
+preserving the original Wick gluings and their weights.
 
-The current cleanup removes four unused theorem interfaces and one definition
-(97 lines), in addition to the earlier 600-line cleanup. No essential
-reconstruction equivalence, critical mass, coefficient tail or main conclusion
-is removed. All surviving previous kernel declaration types are unchanged.
-The latest fresh certificate recompiles all 534 modules without warnings
-or checkpoint reuse. The seven selected new/rewritten convolution targets have
-their own standard-axiom audit.
+`Main/ActualPositiveCounts.lean` now uses this regrouping. The chain and
+fixed-graph estimates apply to the grouped counts; they are not asserted for
+each individual `Γ` fibre. The two original main theorem types and the
+manuscript's main statement are unchanged. The fresh certificate recompiles
+all 546 modules without warnings or checkpoint reuse. The marked-vertex
+definitions and bridges also have a dedicated 48-target axiom audit.
 
-The 36 numbered manuscript statements and the new general lemma were checked
-against their actual Lean contracts. Some other formulas still use composed
-bridges. The stronger Berry--Esseen rate in the unchanged one-face proof remains
-outside the literal formal scope; the required uniform limit is proved.
-Current evidence is in `website/qa/author-refresh.md`. Earlier reports describe
-their own revision dates and source hashes.
+The general finite-multiplier convolution proof remains in the actual
+decorated-edge calculation: `Estimates/FiniteFussMultiplier.lean` proves its
+finite series, critical mass and product envelope;
+`Limits/FiniteMultiplierConvolution.lean` proves its uniform bound and leading
+asymptotic; `Decorations/LiteralFiniteMultiplier.lean` identifies the literal
+multiplier used by `Limits/LiteralSingularEdge.lean`. The earlier cleanup
+removed four unused theorem interfaces and one definition (97 lines), in
+addition to the preceding 600-line cleanup.
+
+All 36 numbered manuscript statements have reviewed Lean correspondences;
+some formulas use composed bridges. The stronger Berry–Esseen rate in the
+one-face proof remains outside the literal formal scope; the uniform limit
+needed there is proved. Current evidence is in
+`website/qa/marked-vertex-revision.json`. Earlier reports retain their own
+revision dates and source hashes.
 
 ## Proof organization
 

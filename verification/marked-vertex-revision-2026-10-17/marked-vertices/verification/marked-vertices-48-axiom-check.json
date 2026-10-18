@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "checkedUtc": "2026-10-18T07:16:50.3464273Z",
+  "expectedCount": 48,
+  "auditSource": "Audit/MarkedVertices.lean",
+  "auditSourceSha256": "7DA59390A8B00911C40A71884BE4037AA088DF1907CBF2320D1B27013EB2D1F9",
+  "auditLog": "verification/parallel-module-logs/Audit.MarkedVertices.log",
+  "auditLogSha256": "02B8ADBE066ABB5B80EC8B6C0A7B7709CD166E92037CDFCE7DEBCE1DB8D57101",
+  "archivedAuditLog": "marked-vertices-48-fresh-module.log",
+  "validationLogSha256": "617CB57B64DE466370337C12DDF4F1B07445965D3F03C1E4F378FD4283C84E3D",
+  "certificateSha256": "584DC707F5E062767E8AB94A0BF314A745B6F7C8085231594F55DD2F9DE92E7D",
+  "permittedAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

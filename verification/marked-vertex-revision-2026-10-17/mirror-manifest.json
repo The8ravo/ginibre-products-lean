@@ -1,0 +1,305 @@
+{
+  "mode": "applied",
+  "siteCommit": "cea659440cbd13c6b2a4045a24edf48a01a84c03",
+  "siteFiles": 789,
+  "siteCommittedBytesVerified": true,
+  "freshCertificate": {
+    "modules": 546,
+    "checkedUtc": "2026-10-18T07:16:41.3830222Z",
+    "currentSourceHashesMatch": true,
+    "pdfDownloadMatches": true,
+    "final48TargetAuditPassed": true,
+    "mainProofDependencyPathsPassed": true,
+    "finalWebsiteChecksPassed": true,
+    "canonicalManuscriptSha256": "f005eb12584e5888b8d99071e4de7faa2b6c647db68438e24b81cd0944108a43",
+    "standaloneManuscriptSha256": "62e8a0c4488eea7eabfbeb5c0dcea4809d3a4da9c36a31f9c4505996f497e635",
+    "siteAnnotatedManuscriptSha256": "d376f483a17c1afa66a398655aca3f27548ce330295658ddba3352e86ba5754a",
+    "siteAnnotationsRecoverCanonicalExactly": true,
+    "standaloneEmbedsCanonicalTikzExactly": true
+  },
+  "preservedRootOnlyWebsiteFiles": [],
+  "archiveDirectory": "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\verification\\marked-vertex-revision-2026-10-17",
+  "reviewFiles": [
+    {
+      "path": "pdf-qa.json",
+      "sha256": "eee75832bf4486b850991046670112297bff986e560743768a203e4f02c873d5",
+      "bytes": 16444
+    },
+    {
+      "path": "browser-qa.json",
+      "sha256": "72b0063545164ee44897f7153ef7549a4eaf168c5a5d581438cc004c8a2a3e1d",
+      "bytes": 480
+    },
+    {
+      "path": "preflight.json",
+      "sha256": "9299919add37d75ec73fc038c9337da34296f4e857aa3debf879076ca4a6f104",
+      "bytes": 4277
+    },
+    {
+      "path": "preflight.py",
+      "sha256": "a4826019c04171015c0aa9f84e36003adc759ac840aeee9a0f5dd8e7c2d43194",
+      "bytes": 2156
+    },
+    {
+      "path": "site-checks.json",
+      "sha256": "dab118d8ef294496fdd9c3fb50ed0bb44db2fcf8a6d921d0acf8a066b9b4ba59",
+      "bytes": 1039
+    },
+    {
+      "path": "build_document.py",
+      "sha256": "6aaedecdd722e2c0adb73325b2fc12572f632ede2d20906eba956f26e5e59edf",
+      "bytes": 1781
+    },
+    {
+      "path": "check_pdf.py",
+      "sha256": "eef2e70d127ddc626f67ae50fb998d0e59c74037b7fc2e0274cef77c44e998ac",
+      "bytes": 5743
+    },
+    {
+      "path": "install_pdf.py",
+      "sha256": "bea9de5b291b2dcceddfc32aab8724916f95c6e10cad1576734114c6af2d0b2a",
+      "bytes": 889
+    },
+    {
+      "path": "check_site.py",
+      "sha256": "e6894c0e1f56b58015d29a6b135d0b987f56410a80bac2d7b79a14918a957a8a",
+      "bytes": 4084
+    },
+    {
+      "path": "marked-vertices/bridge-plan.md",
+      "sha256": "d69d7854dbd7307a7e4a4f018d34a78c9588a3e0d176da5193d9564cba91f86e",
+      "bytes": 17969
+    },
+    {
+      "path": "marked-vertices/reconstruction-audit.md",
+      "sha256": "444e06ce2ce51b94ee6738c72aa2b54419ab6f48322592c2a71b5543dd7fbd5b",
+      "bytes": 13601
+    },
+    {
+      "path": "marked-vertices/marked-manuscript-math-review.md",
+      "sha256": "457567de92aa0e63fada6803958d31665aae9ceebdddcc7b187b1aaed5171881",
+      "bytes": 7738
+    },
+    {
+      "path": "marked-vertices/marked-lean-statement-review.md",
+      "sha256": "12dfcb0f49385c64050a9c38498e754177dbb9e47d57765d8447f4967c72b04a",
+      "bytes": 7249
+    },
+    {
+      "path": "marked-vertices/marked-lean-canonicity-addendum.md",
+      "sha256": "4f0f96985b3af5d9e56b40ae296aaf6df9ff595c545093c6798ada45cf42b4cc",
+      "bytes": 2718
+    },
+    {
+      "path": "marked-vertices/marked-pdf-review.md",
+      "sha256": "66b78f0ec948b52c423a71655479ea5f21fb894b14f19927263a3880e3abbf4e",
+      "bytes": 3713
+    },
+    {
+      "path": "marked-vertices/installed-lean.json",
+      "sha256": "88eb49cf2ef93f65fc60b0490f0e4a7878b8139dd843e713ef089b2cba3e81d0",
+      "bytes": 2453
+    },
+    {
+      "path": "marked-vertices/prepare_marked_revision.py",
+      "sha256": "698fed08b53ea8ad9add6539c6aeb16a5f58f4d35088eda852d16035152bed39",
+      "bytes": 11688
+    },
+    {
+      "path": "marked-vertices/CheckLean.ps1",
+      "sha256": "8a2920623f3b133d282a822b2e74e8e8b4a5c55711789cbaecdb22e620368316",
+      "bytes": 3041
+    },
+    {
+      "path": "marked-vertices/mapping/annotation-replay-audit.json",
+      "sha256": "8e7e665e997a14048ea21e28eb802a46cabc33ced55fcac2e7550ef4be1ee0fb",
+      "bytes": 670
+    },
+    {
+      "path": "marked-vertices/mapping/final-mapping-manifest.json",
+      "sha256": "8a474387e5f746f279c4fdea0f6d4eb3f50a1a589ea721635d44625aa966f2f3",
+      "bytes": 1489
+    },
+    {
+      "path": "marked-vertices/mapping/mapping-scope-audit.json",
+      "sha256": "745fe2814989c9ec36acbaa283bc6bbee07e16ac6b782750f46c18d40c0d17e5",
+      "bytes": 9910
+    },
+    {
+      "path": "marked-vertices/mapping/prepare_mapping.py",
+      "sha256": "6d96a9f9ac1e792ee3367401a862531fb396e7704ab8dc2beaab3079c456d711",
+      "bytes": 34933
+    },
+    {
+      "path": "marked-vertices/mapping/replay_annotations.py",
+      "sha256": "252f1ec79a0e486dc92098fb3feab64668b045e7f3b03097225fc7e08961c5e6",
+      "bytes": 2673
+    },
+    {
+      "path": "marked-vertices/verification/CheckMarkedVerticesAxioms.ps1",
+      "sha256": "eb4c189df48371f11f52998bc85b5cddd8485fe8adb1e9b600f8adb62a0ceed7",
+      "bytes": 2358
+    },
+    {
+      "path": "marked-vertices/verification/marked-vertices-48-axiom-check.log",
+      "sha256": "617cb57b64de466370337c12ddf4f1b07445965d3f03c1e4f378fd4283c84e3d",
+      "bytes": 200
+    },
+    {
+      "path": "marked-vertices/verification/marked-vertices-48-axiom-check.json",
+      "sha256": "5ee8eaf2eb600c92a43483f52566c0f07b9a16819abf020eefd14c68498db1a2",
+      "bytes": 743
+    },
+    {
+      "path": "marked-vertices/verification/marked-vertices-48-fresh-module.log",
+      "sha256": "02b8adbe066abb5b80ec8b6c0a7b7709cd166e92037cdfce7debce1db8d57101",
+      "bytes": 6768
+    },
+    {
+      "path": "marked-vertices/verification/marked-main-kernel-paths.json",
+      "sha256": "494c3184d2859ccc5e79c7c982d145ebf714a4ad9f670af284817e51e2718d3a",
+      "bytes": 52183
+    },
+    {
+      "path": "marked-vertices/verification/marked-main-kernel-paths.log",
+      "sha256": "779dfd83d50ab3bfc472a394e101e92e6f9d5267f00eca8da1d1c62ebb4f8e53",
+      "bytes": 37262
+    },
+    {
+      "path": "marked-vertices/kernel-inspector/KernelDependencyPaths.lean",
+      "sha256": "d0d1fe455a6e8530a5b46ad01ee9d412b966fdb5a8ea9d9f861e901767647b58",
+      "bytes": 2900
+    },
+    {
+      "path": "marked-vertices/kernel-inspector/InspectMarkedKernelPaths.lean",
+      "sha256": "d45338ab2721cc59eff8232a52ab68822bf1a02bea886a87cd3d32b0059cb0fe",
+      "bytes": 3934
+    },
+    {
+      "path": "marked-vertices/kernel-inspector/RunMarkedKernelPaths.ps1",
+      "sha256": "1473551214c1f020b5520049ca07fd77e9eccd5b3327625c8f9e1b820264b0b2",
+      "bytes": 6194
+    },
+    {
+      "path": "marked-vertices/kernel-inspector/RUN-INSTRUCTIONS.md",
+      "sha256": "fa6d72c6328d782f927a6f568c1695ef50e7a051774fbb46ffc8c7761c2a92d3",
+      "bytes": 2804
+    },
+    {
+      "path": "marked-vertices/kernel-inspector/inspector-ready.json",
+      "sha256": "b0754bcbd6be6017a810709312d33c83a3e8ab51255cc50fcfb93d54e0774784",
+      "bytes": 1666
+    },
+    {
+      "path": "mirror_project.py",
+      "sha256": "6e4f6663c610b15d8eb65c53693b01a9f537a75f6d94e9b497a8855f1293e439",
+      "bytes": 13960
+    },
+    {
+      "path": "delivery-checklist.md",
+      "sha256": "670666280290527f7ed1d608b3f319b36b9403ce8430201a3c6cd532e893bee8",
+      "bytes": 4591
+    },
+    {
+      "path": "owned-staging-paths.json",
+      "sha256": "2b4a7f19bd0a0294607d729a505fc9d3df8861437815dd17c3adb570e26799d8",
+      "bytes": 1819
+    },
+    {
+      "path": "mirror-manuscript-preflight.json",
+      "sha256": "2410023f1483d0810cf2ab3306403a8f46b0edee7d5a5fce93763104cbaace9b",
+      "bytes": 635
+    },
+    {
+      "path": "marked-vertices/delivery-docs/install_docs.py",
+      "sha256": "958c3560f765a53ab9188d11f5f6bf01591bb8bfb662b92bb03cbc6450d71148",
+      "bytes": 5989
+    },
+    {
+      "path": "marked-vertices/delivery-docs/STATUS.template.md",
+      "sha256": "4646309fdd09df9df06af98ed4c3c732e091b92a9f2206d35984faf4dbf61dec",
+      "bytes": 1606
+    },
+    {
+      "path": "marked-vertices/delivery-docs/README-alignment.template.md",
+      "sha256": "ff69139079647c140874dbea8aca1073af54d90166712f1fcd7aafa6227daf00",
+      "bytes": 2016
+    },
+    {
+      "path": "marked-vertices/delivery-docs/SITE-current-author.template.md",
+      "sha256": "7435a0b1cab82fe66a1afd30c2520d8ccabea1d364ae2e565bc5de6144120c1d",
+      "bytes": 1655
+    },
+    {
+      "path": "marked-vertices/delivery-docs/install-receipt.json",
+      "sha256": "255b7386fba9e0fdb8322eb94a41390f5578cdb521bef7b557a5244390a32366",
+      "bytes": 751
+    },
+    {
+      "path": "marked-vertices/delivery-qa/update_qa.py",
+      "sha256": "8ab5ee42a9baf65acccbfe56d6609f7d858011358da7e5f48c06dbd6387c8305",
+      "bytes": 19616
+    },
+    {
+      "path": "marked-vertices/verification/marked-class-projection-manifest.json",
+      "sha256": "e7028e966d486ce649b63e94f4f9e73cb4601e1e31d34d62f04918d625e68a0b",
+      "bytes": 2932
+    },
+    {
+      "path": "marked-vertices/verification/marked-class-projection-axioms.log",
+      "sha256": "ec01a2bb6cf73b7f2b7785b7ae35ee69d146a1409fdd26f208b98df90d14daa2",
+      "bytes": 974
+    },
+    {
+      "path": "marked-vertices/verification/marked-flag-suppression-manifest.json",
+      "sha256": "7bc9aea933fb5d3dfca4fe7d2ffbc23c289de59269d2cc44dd43f53c664c8286",
+      "bytes": 3619
+    },
+    {
+      "path": "marked-vertices/verification/marked-flag-suppression-axioms.log",
+      "sha256": "f4e13020602317b6effdd8113d0522da741d32ea4c944e73b5a2436c0daf39d4",
+      "bytes": 1885
+    },
+    {
+      "path": "marked-vertices/verification/marked-lean-statement-sources.json",
+      "sha256": "23d47b3ebbb5a04d729028dfc4875a703f36785bad0d874633634394b686ab0d",
+      "bytes": 2028
+    },
+    {
+      "path": "marked-vertices/verification/marked-lean-statement-axioms-check.log",
+      "sha256": "ec63a0b928d820075859a20ae0d54db4bbfbf0f5ed4b9581809f870d0e8c3ddd",
+      "bytes": 1064
+    },
+    {
+      "path": "marked-vertices/verification/marked-lean-canonicity-sources.json",
+      "sha256": "a71763a63a74777f87b25070e9ed3b0389ddd2527228b4ba56bda7b8a0d201c2",
+      "bytes": 1818
+    },
+    {
+      "path": "marked-vertices/verification/marked-lean-canonicity-axioms-check.log",
+      "sha256": "7b3f37eb672e85dc334859e00f712c1a64506beced557be624ceafed48104b59",
+      "bytes": 779
+    },
+    {
+      "path": "marked-vertices/verification/MarkedVertexSources.json",
+      "sha256": "f60bc9810561c6c53fd75ee0a40c7180f8e48e9ead3520faebb1f5f566b6f96f",
+      "bytes": 16349
+    },
+    {
+      "path": "marked-vertices/verification/MarkedVertexVerification.json",
+      "sha256": "401ae8713049be7c8f4d17b6ef00c23cde5f78a6cf4628005ed4b5bed461f76e",
+      "bytes": 4966
+    },
+    {
+      "path": "marked-vertices/verification/MarkedVertexAxioms-final.log",
+      "sha256": "18f3cabb79edeb8525f8fc18672fdbbc12d88ae028fbeeccd105070d9413db67",
+      "bytes": 3515
+    },
+    {
+      "path": "marked-vertices/verification/MarkedVertexAxioms-validation.log",
+      "sha256": "96f0c3179b74eb7a573448017320937ca9e7f397cc5e175c3bc332a40d1cc294",
+      "bytes": 200
+    }
+  ],
+  "deletedFiles": []
+}

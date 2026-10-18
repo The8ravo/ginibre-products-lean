@@ -23,12 +23,12 @@
     "reduction": {
       "src": "figures/reduction.svg",
       "pdf": "figures/reduction.pdf",
-      "alt": "Okounkov contraction in three aligned panels. Panel a is titled Ribbon graph Upsilon and shows three subdivided chains with attached trees. Panel b removes the trees and moves the marked boundary visit to its root corner. Panel c is titled Reduced ribbon graph Gamma and replaces each chain by one edge, carrying the mark to a side."
+      "alt": "Okounkov contraction in three aligned panels. Panel a shows three subdivided chains with attached trees and has 18 vertices and 19 edges. Panel b removes the trees and carries the mark to its root corner, with 11 vertices and 12 edges. Panel c retains the marked degree-two vertex at the midpoint of the upper chain and suppresses the other chain vertices, giving 3 vertices and 4 edges. The same marked corner is shown above that retained vertex."
     },
     "marked-reduced": {
       "src": "figures/marked-reduced.svg",
       "pdf": "figures/marked-reduced.pdf",
-      "alt": "Three planar marked reduced graphs: a theta graph, two loops at one vertex, and two loops joined by a bridge. The label for outer face three and its side mark zeta three appear above each graph. In panel c the zeta-three diamond lies on the upper exterior side of the right loop, while zeta one and zeta two remain on the two inner faces. The two bridge sides are distinct parts of the outer face."
+      "alt": "Three planar marked reduced graphs retain two degree-two vertices each. The theta graph has 4 vertices and 5 edges; its upper marked vertex has the marks for faces 1 and 3 in its opposite corners, and the lower marked vertex carries the mark for face 2. The two-loop graph has 3 vertices and 4 edges; the left marked vertex carries the mark for face 1, while the upper-right marked vertex has the marks for faces 2 and 3 in its opposite corners. The two loops joined by a bridge have 4 vertices and 5 edges; the left loop apex carries the mark for face 1, while the right loop apex carries the marks for faces 2 and 3 in its opposite corners. Every original unmarked vertex stays at its previous location. Face 3 is outer in all three examples."
     },
     "fuss-catalan": {
       "src": "figures/fuss-catalan.svg",

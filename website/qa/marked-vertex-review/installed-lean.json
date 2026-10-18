@@ -1,0 +1,62 @@
+{
+  "status": "installed-and-freshly-verified",
+  "sources": [
+    {
+      "source": "GinibreProducts/Ribbon/MarkedVertexDegreeBounds.lean",
+      "sha256": "b684bf62353347e3d5607ca64a4b5188eb7fd7a788e361f15b3c1ffce8edede0"
+    },
+    {
+      "source": "GinibreProducts/Ribbon/ActualMarkedVertexMap.lean",
+      "sha256": "5d49d0a194a4d76b29769ebe83699fbd7f203a895d6d4864ba3e1ecbced8bcf4"
+    },
+    {
+      "source": "GinibreProducts/Ribbon/ActualMarkedVertexRange.lean",
+      "sha256": "bcda5cbc6f6559acb04686b9cef29a017de3eddcdbc7c5e580cd49c6e9df2d77"
+    },
+    {
+      "source": "GinibreProducts/Ribbon/MarkedVertexStandardization.lean",
+      "sha256": "23614680b6ca7549a8b6a8c1e78f9b5c754794ef3c7f228edf0d440e680e5819"
+    },
+    {
+      "source": "GinibreProducts/Ribbon/MarkedVertexClassInvariants.lean",
+      "sha256": "0b68888d9f23d08b966529394a9dd283312d2cebebc1c1e654b1533c956387fd"
+    },
+    {
+      "source": "GinibreProducts/Ribbon/MarkedFlagSuppression.lean",
+      "sha256": "1f5bc0e835a7efe7eb576d3a590a9830c6b3b2eb633e217e40cd5459a94901c9"
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceRetainedMarkedCore.lean",
+      "sha256": "f7e6a98b50782d28adce1e81903e5224d6c72ef8060063cab931ba111a7cb83b"
+    },
+    {
+      "source": "GinibreProducts/Ribbon/MarkedClassProjection.lean",
+      "sha256": "a42b24176d1708872ec871179af10cdc263be61f9d156fb7ba23cefc605b2bd7"
+    },
+    {
+      "source": "GinibreProducts/Ribbon/MarkedReductionPushforward.lean",
+      "sha256": "86593d3885c5f033d8049f8f2abeee4f2ff45cca0016dfc77ee0c5499f2c122d"
+    },
+    {
+      "source": "GinibreProducts/Ribbon/MarkedSuppressionNaturality.lean",
+      "sha256": "389e1c6b92133da4bbc4ec671747040fac7b5a66358407c92e5adbb67d2b2eef"
+    },
+    {
+      "source": "GinibreProducts/Ribbon/TraceRetainedMarkedNaturality.lean",
+      "sha256": "45f6d369f3d8a4c32e835d372e4525d919fe7ff0352b91e8ed635f0b08b43b46"
+    },
+    {
+      "source": "GinibreProducts/Main/ActualPositiveCounts.lean",
+      "sha256": "9305b96e5b4b42f861db9cc8b491d2a2c38f95ebc20c1c72dc6215997976b3b9"
+    }
+  ],
+  "newAuditTargets": 48,
+  "mainTheoremSourceUnchanged": true,
+  "freshVerification": {
+    "status": "verified",
+    "modules": 546,
+    "checkedUtc": "2026-10-18T07:16:41.3830222Z",
+    "certificateSha256": "584DC707F5E062767E8AB94A0BF314A745B6F7C8085231594F55DD2F9DE92E7D",
+    "newAuditTargets": 48
+  }
+}

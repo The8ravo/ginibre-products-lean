@@ -1,0 +1,419 @@
+{
+  "createdUtc": "2026-10-18T06:40:08.2919058Z",
+  "sourceStatus": "Frozen after successful kernel compilation; downstream imports are read-only.",
+  "leanToolchain": "leanprover/lean4:v4.32.1",
+  "mathlibRevision": "520045ab14e26149ee970e2e617ca04b09bde5d6",
+  "originalLakeManifestSha256": "45D396890AB2CFCD3ABD654E69BB669D3C8E0770D34363AD86C59C2BAC39BE88",
+  "sourceRoot": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\lean",
+  "buildRoot": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\build",
+  "sourceModules": [
+    {
+      "module": "GinibreProducts.Ribbon.MarkedVertexDegreeBounds",
+      "path": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\lean\\GinibreProducts\\Ribbon\\MarkedVertexDegreeBounds.lean",
+      "sha256": "B684BF62353347E3D5607CA64A4B5188EB7FD7A788E361F15B3C1FFCE8EDEDE0",
+      "imports": [
+        "GinibreProducts.Ribbon.Multigraph",
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Tactic.Ring",
+        "Lean.Elab.Tactic.Omega"
+      ],
+      "declarations": [
+        {
+          "name": "MarkedVertexDegreeData",
+          "line": 24
+        },
+        {
+          "name": "defect",
+          "line": 35
+        },
+        {
+          "name": "bivalentCount",
+          "line": 38
+        },
+        {
+          "name": "higherVertices",
+          "line": 43
+        },
+        {
+          "name": "handshaking_int",
+          "line": 47
+        },
+        {
+          "name": "sum_degree_sub_two",
+          "line": 50
+        },
+        {
+          "name": "defect_nonneg",
+          "line": 57
+        },
+        {
+          "name": "defect_eq_zero_iff",
+          "line": 68
+        },
+        {
+          "name": "defect_pos_iff_not_all_degree_two",
+          "line": 88
+        },
+        {
+          "name": "defect_pos_iff_exists_higher_vertex",
+          "line": 94
+        },
+        {
+          "name": "sum_bivalent_indicator",
+          "line": 109
+        },
+        {
+          "name": "three_defect_add_bivalent_sub_edge_eq_sum",
+          "line": 116
+        },
+        {
+          "name": "three_defect_add_bivalent_sub_edge_nonneg",
+          "line": 143
+        },
+        {
+          "name": "edge_le_three_defect_add_bivalent",
+          "line": 152
+        },
+        {
+          "name": "vertex_le_two_defect_add_bivalent",
+          "line": 157
+        },
+        {
+          "name": "edge_eq_three_defect_add_bivalent_iff",
+          "line": 164
+        },
+        {
+          "name": "vertex_eq_two_defect_add_bivalent_of_trivalent",
+          "line": 190
+        },
+        {
+          "name": "bivalentCount_le_of_support",
+          "line": 198
+        },
+        {
+          "name": "edge_le_three_defect_add_marks",
+          "line": 213
+        },
+        {
+          "name": "vertex_le_two_defect_add_marks",
+          "line": 220
+        },
+        {
+          "name": "markedVertexDegreeData",
+          "line": 232
+        }
+      ],
+      "oleanPath": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\build\\GinibreProducts\\Ribbon\\MarkedVertexDegreeBounds.olean",
+      "oleanSha256": "9DFAA04D32F469B3769FC4E6064945F93587E3B70AE5A9A4CA600A016D86295A",
+      "initialKernelCompilation": "passed"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.ActualMarkedVertexMap",
+      "path": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\lean\\GinibreProducts\\Ribbon\\ActualMarkedVertexMap.lean",
+      "sha256": "5D49D0A194A4D76B29769EBE83699FBD7F203A895D6D4864BA3E1ECBCED8BCF4",
+      "imports": [
+        "GinibreProducts.Ribbon.ActualMapClass",
+        "GinibreProducts.Ribbon.MarkedVertexDegreeBounds"
+      ],
+      "declarations": [
+        {
+          "name": "RetainedMarkedMap",
+          "line": 19
+        },
+        {
+          "name": "markVertex",
+          "line": 40
+        },
+        {
+          "name": "degreeData",
+          "line": 43
+        },
+        {
+          "name": "bivalentCount",
+          "line": 46
+        },
+        {
+          "name": "edgeCount_eq",
+          "line": 48
+        },
+        {
+          "name": "vertexCount_eq",
+          "line": 56
+        },
+        {
+          "name": "defect_eq",
+          "line": 61
+        },
+        {
+          "name": "bivalentCount_le_marks",
+          "line": 67
+        },
+        {
+          "name": "unmarked_minDegree_three",
+          "line": 71
+        },
+        {
+          "name": "defect_nonneg",
+          "line": 79
+        },
+        {
+          "name": "defect_eq_zero_iff",
+          "line": 83
+        },
+        {
+          "name": "defect_pos_of_not_all_degree_two",
+          "line": 91
+        },
+        {
+          "name": "edge_le_three_defect_add_bivalent",
+          "line": 97
+        },
+        {
+          "name": "vertex_le_two_defect_add_bivalent",
+          "line": 103
+        },
+        {
+          "name": "edge_le_three_defect_add_marks",
+          "line": 108
+        },
+        {
+          "name": "vertex_le_two_defect_add_marks",
+          "line": 114
+        },
+        {
+          "name": "deficit_identity",
+          "line": 120
+        },
+        {
+          "name": "trivalent_higher_iff_edge_eq",
+          "line": 128
+        },
+        {
+          "name": "ofFullySuppressed",
+          "line": 138
+        },
+        {
+          "name": "toFullySuppressed",
+          "line": 150
+        },
+        {
+          "name": "ext",
+          "line": 171
+        },
+        {
+          "name": "code",
+          "line": 180
+        },
+        {
+          "name": "code_injective",
+          "line": 185
+        },
+        {
+          "name": "Isomorphic",
+          "line": 200
+        },
+        {
+          "name": "isomorphic_refl",
+          "line": 203
+        },
+        {
+          "name": "isomorphic_symm",
+          "line": 206
+        },
+        {
+          "name": "isomorphic_trans",
+          "line": 215
+        },
+        {
+          "name": "retainedIsomorphismSetoid",
+          "line": 228
+        },
+        {
+          "name": "RetainedClasses",
+          "line": 235
+        }
+      ],
+      "oleanPath": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\build\\GinibreProducts\\Ribbon\\ActualMarkedVertexMap.olean",
+      "oleanSha256": "88FDF11721AB4FCCD2A804DC15140B295F0FCBB84F3B24C95966287E83E023F8",
+      "initialKernelCompilation": "passed"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.ActualMarkedVertexRange",
+      "path": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\lean\\GinibreProducts\\Ribbon\\ActualMarkedVertexRange.lean",
+      "sha256": "BCDA5CBC6F6559ACB04686B9CEF29A017DE3EDDCDBC7C5E580CD49C6E9DF2D77",
+      "imports": [
+        "GinibreProducts.Ribbon.ActualMarkedVertexMap",
+        "GinibreProducts.Ribbon.Euler"
+      ],
+      "declarations": [
+        {
+          "name": "markedFaceEquiv",
+          "line": 24
+        },
+        {
+          "name": "faceCount_eq",
+          "line": 38
+        },
+        {
+          "name": "face_le_defect_add_two",
+          "line": 44
+        },
+        {
+          "name": "edge_range_with_bivalent",
+          "line": 52
+        },
+        {
+          "name": "edge_range",
+          "line": 65
+        },
+        {
+          "name": "vertex_bound_with_bivalent",
+          "line": 71
+        },
+        {
+          "name": "vertex_bound",
+          "line": 76
+        },
+        {
+          "name": "trivalent_higher_iff",
+          "line": 81
+        },
+        {
+          "name": "card_retainedClasses_eq_zero_of_not_edge_range",
+          "line": 90
+        },
+        {
+          "name": "RetainedMapIndex",
+          "line": 100
+        },
+        {
+          "name": "card_retainedMapIndex",
+          "line": 107
+        }
+      ],
+      "oleanPath": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\build\\GinibreProducts\\Ribbon\\ActualMarkedVertexRange.olean",
+      "oleanSha256": "5CEE2147EF83CED905A9A9C034085C5C6E414A307E93A00DDAA27351CAE437CE",
+      "initialKernelCompilation": "passed"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.MarkedVertexStandardization",
+      "path": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\lean\\GinibreProducts\\Ribbon\\MarkedVertexStandardization.lean",
+      "sha256": "23614680B6CA7549A8B6A8C1E78F9B5C754794EF3C7F228EDF0D440E680E5819",
+      "imports": [
+        "GinibreProducts.Ribbon.ActualMarkedVertexMap",
+        "GinibreProducts.Tails.ActualMapSurjection"
+      ],
+      "declarations": [
+        {
+          "name": "exists_standardRetainedMarkedMap",
+          "line": 22
+        }
+      ],
+      "oleanPath": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\build\\GinibreProducts\\Ribbon\\MarkedVertexStandardization.olean",
+      "oleanSha256": "F8FEAEBAEBB366FD9916CD06E5B109E076B8935454CF1527D4A6C3751CD912FE",
+      "initialKernelCompilation": "passed"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.MarkedVertexClassInvariants",
+      "path": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\lean\\GinibreProducts\\Ribbon\\MarkedVertexClassInvariants.lean",
+      "sha256": "0B68888D9F23D08B966529394A9DD283312D2CEBEBC1C1E654B1533C956387FD",
+      "imports": [
+        "GinibreProducts.Ribbon.ActualMarkedVertexMap",
+        "GinibreProducts.Ribbon.FlagIsoDegree"
+      ],
+      "declarations": [
+        {
+          "name": "bivalentVertexEquiv",
+          "line": 18
+        },
+        {
+          "name": "bivalentCount_eq_of_flagIso",
+          "line": 28
+        },
+        {
+          "name": "bivalentCount_eq_of_isomorphic",
+          "line": 35
+        },
+        {
+          "name": "retainedClassBivalentCount",
+          "line": 43
+        },
+        {
+          "name": "retainedClassBivalentCount_le_marks",
+          "line": 53
+        },
+        {
+          "name": "retainedClass_edge_le_three_defect_add_bivalent",
+          "line": 59
+        },
+        {
+          "name": "retainedClass_vertex_le_two_defect_add_bivalent",
+          "line": 66
+        }
+      ],
+      "oleanPath": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\build\\GinibreProducts\\Ribbon\\MarkedVertexClassInvariants.olean",
+      "oleanSha256": "5C2DDC70095CC2E5F881B06E566F54C794294BB1F1ECF7F785522FCF979854F9",
+      "initialKernelCompilation": "passed"
+    }
+  ],
+  "directExistingProjectDependencies": [
+    {
+      "module": "GinibreProducts.Ribbon.Multigraph",
+      "sourcePath": "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\GinibreProducts\\Ribbon\\Multigraph.lean",
+      "sourceSha256": "27583B1B0662D41E08F01BD0B094F646B0345E948E9BA0D06EB0D6AE4C345767",
+      "originalOleanPath": "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\.lake\\build\\lib\\lean\\GinibreProducts\\Ribbon\\Multigraph.olean",
+      "originalOleanSha256": "ED0AAF3ED403FE7D70E41CF34932113D8201EEA6D89AF2583ACF112441CF985B",
+      "mirroredOleanPath": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\build\\GinibreProducts\\Ribbon\\Multigraph.olean",
+      "mirroredOleanSha256": "ED0AAF3ED403FE7D70E41CF34932113D8201EEA6D89AF2583ACF112441CF985B"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.ActualMapClass",
+      "sourcePath": "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\GinibreProducts\\Ribbon\\ActualMapClass.lean",
+      "sourceSha256": "A1BE66AB340D8C4FB03A0E823CA7F22C4FBD445549B14099B695E69E05C3164B",
+      "originalOleanPath": "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\.lake\\build\\lib\\lean\\GinibreProducts\\Ribbon\\ActualMapClass.olean",
+      "originalOleanSha256": "2C6F3A7D208CCD05F2DD9A8699B462B17EC1AC3D7B6CBA6EC35A83DC40129076",
+      "mirroredOleanPath": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\build\\GinibreProducts\\Ribbon\\ActualMapClass.olean",
+      "mirroredOleanSha256": "2C6F3A7D208CCD05F2DD9A8699B462B17EC1AC3D7B6CBA6EC35A83DC40129076"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.Euler",
+      "sourcePath": "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\GinibreProducts\\Ribbon\\Euler.lean",
+      "sourceSha256": "C324978DA864FE5212C70ED54575DB75604992BE523D66886EAFDB83DC094B86",
+      "originalOleanPath": "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\.lake\\build\\lib\\lean\\GinibreProducts\\Ribbon\\Euler.olean",
+      "originalOleanSha256": "5B8F3A9C40AA06A4D05101B294B9EA4AE1A23C17185B0B39911DF7B7DBF78BF2",
+      "mirroredOleanPath": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\build\\GinibreProducts\\Ribbon\\Euler.olean",
+      "mirroredOleanSha256": "5B8F3A9C40AA06A4D05101B294B9EA4AE1A23C17185B0B39911DF7B7DBF78BF2"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.FlagIsoDegree",
+      "sourcePath": "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\GinibreProducts\\Ribbon\\FlagIsoDegree.lean",
+      "sourceSha256": "2B520608A8633380B6BB6615C75C6AD2131BE765086BFCE0A3B6E8210DFA4902",
+      "originalOleanPath": "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\.lake\\build\\lib\\lean\\GinibreProducts\\Ribbon\\FlagIsoDegree.olean",
+      "originalOleanSha256": "740A4716CF65985BFA45CA9CEE86663DE0003AA94E629B94AD0735D9EF1AF293",
+      "mirroredOleanPath": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\build\\GinibreProducts\\Ribbon\\FlagIsoDegree.olean",
+      "mirroredOleanSha256": "740A4716CF65985BFA45CA9CEE86663DE0003AA94E629B94AD0735D9EF1AF293"
+    },
+    {
+      "module": "GinibreProducts.Tails.ActualMapSurjection",
+      "sourcePath": "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\GinibreProducts\\Tails\\ActualMapSurjection.lean",
+      "sourceSha256": "704E086A2550C0424DF3FDC142D09F168C5F5AD347A276D8CE9E61DEF7CC465C",
+      "originalOleanPath": "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\.lake\\build\\lib\\lean\\GinibreProducts\\Tails\\ActualMapSurjection.olean",
+      "originalOleanSha256": "85236DD4ED418DA9166C57BCE597C698E0EB197A7C12520D6651FA5EEFBA51BE",
+      "mirroredOleanPath": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\build\\GinibreProducts\\Tails\\ActualMapSurjection.olean",
+      "mirroredOleanSha256": "85236DD4ED418DA9166C57BCE597C698E0EB197A7C12520D6651FA5EEFBA51BE"
+    }
+  ],
+  "compileCommand": "& '.\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\CheckLean.ps1' -Module 'GinibreProducts/Ribbon/<ModuleName>.lean'",
+  "finalCheckCommand": "& '.\\reviews\\ginibre-minor-revision-2026-10-17\\marked-vertices\\CheckLean.ps1' -Module 'GinibreProducts/Ribbon/<ModuleName>.lean' -CheckOnly -LogName '<ModuleName>-final.log'",
+  "axiomAudit": {
+    "selectedDeclarationCount": 22,
+    "result": "passed",
+    "allowedAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "remainingInterface": "These five modules do not themselves prove the actual Wick extraction, its isomorphism invariance, or the exact weighted contraction fibres; separate bridge modules supply those obligations."
+}

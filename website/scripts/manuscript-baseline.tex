@@ -91,18 +91,18 @@ Let \(K=K_N=o(N)\). For every fixed \(s\geq1\) and \(0<\varepsilon<M<\infty\),
 \end{theorem}
 
 \subsection*{Proof outline}
-Wick's formula expresses joint cumulants as sums over connected ribbon graphs obtained by pairing polygon edges. After the tree and cycle cases are separated, removing attached trees and degree-two chains leaves a ribbon graph of minimum degree three. We retain the face marks and the twists arising from real Gaussian pairings.
+Wick's formula expresses joint cumulants as sums over connected ribbon graphs obtained by pairing polygon edges. After the tree and cycle cases are separated, removing attached trees and unmarked degree-two vertices gives a marked reduced graph. Fully contracting its remaining degree-two vertices gives a graph of minimum degree three. We retain the face marks and the twists arising from real Gaussian pairings.
 
 We reconstruct each ribbon graph by summing its Fuss--Catalan trees and color-dependent chains. Cutting a chain at consecutive lower turns gives an ordered sequence of blocks, whose generating function is a matrix geometric series. Its leading coefficients depend on the sum of the two side lengths; the remaining terms have a smaller, summable product bound.
 
-Two further sums need to be controlled. The number of local color choices grows with the number of matrix factors, so we sum their weights before taking a limit. At the stated scale, only trivalent reduced graphs contribute. An exact sum of their corner and endpoint weights cancels the dependence on \(K\), giving the same fixed-graph limits as for Wishart matrices. The number of reduced graphs also grows with their topological complexity. A uniform summable bound lets us pass from each fixed graph to the full cumulant expansion, and the moment--cumulant formula completes the comparison.
+Two further sums need to be controlled. The number of local color choices grows with the number of matrix factors, so we sum their weights before taking a limit. At the stated scale, only trivalent fully contracted graphs contribute. An exact sum of their corner and endpoint weights cancels the dependence on \(K\), giving the same fixed-graph limits as for Wishart matrices. The number of reduced graphs also grows with their topological complexity. A uniform summable bound lets us pass from each fixed graph to the full cumulant expansion, and the moment--cumulant formula completes the comparison.
 
 Sections~\ref{full-diagram-section} and \ref{diagram-reduction-section} give the polygon expansion and its exact reconstruction. Section~\ref{uniform-analysis-section} estimates the local coefficients, and Section~\ref{fixed-diagram-limit-subsection} sums them over colors and graphs. Section~\ref{wishart-section} returns to the tree and cycle terms and completes the comparison.
 
 \section{From polygons to reduced ribbon graphs}
 \label{full-diagram-section}
 
-Fix integers \(K,s\geq1\), powers \(n=(n_1,\ldots,n_s)\in\mathbb Z_{>0}^s\), and \(p=n_1+\cdots+n_s\). Wick pairings glue the trace polygons into ribbon graphs; joint cumulants retain the connected ribbon graphs. We group them by their reductions after removing trees and degree-two chains, keeping the sides assigned to the original marks. This separates the matrix-size weight, which is unchanged by reduction, from the reconstruction counts computed in the next section.
+Fix integers \(K,s\geq1\), powers \(n=(n_1,\ldots,n_s)\in\mathbb Z_{>0}^s\), and \(p=n_1+\cdots+n_s\). Wick pairings glue the trace polygons into ribbon graphs; joint cumulants retain the connected ribbon graphs. We group them by their reductions after removing trees and unmarked degree-two vertices, keeping the marked corners. This separates the matrix-size weight, which is unchanged by reduction, from the reconstruction counts computed in the next section.
 
 \subsection{From trace polygons to ribbon graphs}
 
@@ -216,45 +216,35 @@ The inverse relation recovers mixed moments:
 \subsection{Removing trees and degree-two chains}
 \label{pruning-diagram-subsection}
 
-The reduction removes the trees and chain interiors that will later be summed by local generating functions. We must also record where the original face marks go, so that reconstruction recovers the same count. We use the Okounkov contraction in Definition~2.3 of \cite{liu2025edge}, with face marks carried to sides as follows.
+The reduction removes the trees and chain interiors that will later be summed by local generating functions. We must also record where the original face marks go, so that reconstruction recovers the same count. We use the Okounkov contraction in Definition~2.3 of \cite{liu2025edge}, retaining vertices that support face marks.
 
 \begin{definition}[Okounkov contraction]
 \label{pruning-suppression-definition}
 First collapse the attached trees by repeatedly contracting an edge incident to a degree-one vertex. If the graph is a tree, this leaves a single vertex. If it has exactly one cycle, this leaves that cycle. Set these two cases aside.
 
-In every other case, replace each maximal chain of degree-two vertices by one edge. Its endpoints have degree at least three and may coincide, so loops and multiple edges are allowed. Keep the surface embedding, including its cyclic orders and twists, and the labels and directions of the faces, but forget the colors and internal chain data.
+In every other case, carry each face mark to its supporting corner after the trees have been collapsed. Replace each maximal chain whose internal vertices are unmarked and have degree two by one edge. Keep every marked vertex. The endpoints may coincide, so loops and multiple edges are allowed. Keep the embedding, cyclic orders, twists, face labels and directions, and marked corners, but forget the colors and internal chain data.
 \end{definition}
 
-Outside the tree case, the contraction is independent of order: every subgraph of minimum degree at least two survives, and every remaining nonisolated vertex has degree at least two. This determines the surviving edges. Each removed component is a tree attached at one vertex, since a cycle or a path between surviving vertices could not be removed. Its branches in each corner form a rooted plane tree. The maximal degree-two chains have disjoint interiors, so their replacement is unique.
+Outside the tree case, the contraction is independent of order: every subgraph of minimum degree at least two survives, and every remaining nonisolated vertex has degree at least two. This determines the surviving edges. Each removed component is a tree attached at one vertex. The maximal degree-two chains have disjoint interiors.
 
-Collapse each attached tree's contour to its root corner, carrying every corner and mark to that root corner. Keep different boundary visits to the same vertex distinct. After replacing the degree-two chains, assign corners to sides as follows:
-\begin{itemize}
-\item A corner at an internal vertex of a replaced chain is assigned to the side of the new edge on which it lies.
-\item A corner at a retained vertex is assigned to the side immediately following it in the face orientation.
-\item A corner carried from a tree has the assignment of its root corner.
-\end{itemize}
-This assigns every original color-\(K\) corner, including each mark, to exactly one side; see Figure~\ref{fig:reduction}.
+Collapse each attached tree to its root corner, carrying every corner and mark to that root corner. Keep different boundary visits to the same vertex distinct. Marked degree-two vertices remain in the reduced graph; see Figure~\ref{fig:reduction}.
 
 \begin{figure}[htbp]
 \centering
 \paperfigure{reduction}
-\caption{Okounkov contraction. (a) Three chains, each with three internal vertices, join two retained vertices; seven further vertices lie in trees. (b) Collapse the trees and carry \(\zeta_r\) to its root corner. (c) Replace the chains by edges, assigning the mark to a side of the reduced theta graph \(\Gamma\). Throughout, \(|E|-|V|=1\), and the mark keeps its boundary visit.}
+\caption{Okounkov contraction. (a) Three chains, each with three internal vertices, join two retained vertices; seven further vertices lie in trees. (b) Collapse the trees and carry \(\zeta_r\) to its root corner. (c) Suppress the unmarked degree-two vertices, retaining the marked vertex on the upper chain and its corner. Throughout, \(|E|-|V|=1\), and the mark keeps its boundary visit.}
 \label{fig:reduction}
 \end{figure}
 
-\begin{definition}[Reduced and marked reduced ribbon graphs]
+\begin{definition}[Marked reduced ribbon graphs]
 \label{reduced-diagram-definition}
-A \emph{reduced ribbon graph} is a nonempty connected ribbon graph \(\Gamma\) of minimum degree at least three, with vertex set \(V\) and edge set \(E\). It is \emph{trivalent} if every vertex has degree three.
-
-A \emph{marked reduced ribbon graph} is a pair \((\Gamma,\zeta)\), where \(\zeta_r\) marks a point inside one side of face \(r\), up to movement within that side. We also write \(\zeta_r\) for the side. The marked reduction uses the sides assigned by the preceding rule.
+A \emph{marked reduced ribbon graph} is a pair \((\Gamma,\zeta)\), where \(\Gamma\) is a nonempty connected ribbon graph which is not a cycle, and \(\zeta_r\) marks a corner on the boundary of face \(r\). Every vertex has degree at least two, and every degree-two vertex supports a mark. Different marked corners may have the same supporting vertex. The vertex and edge sets \(V,E\) include these marked vertices and their incident edges.
 \end{definition}
-
-This follows Definition~2.2 of \cite{liu2025edge}, with face marks placed on sides so that all degree-two vertices are removed. Each color-\(K\) corner assigned to a marked side can restore the original mark. Each new edge keeps its chain's twist; see Figure~\ref{fig:marked-reduced}.
 
 \begin{figure}[htbp]
 \centering
 \paperfigure{marked-reduced}
-\caption{Planar marked reduced graphs with \(s=3\) and \(|E|-|V|=1\): (a) a theta graph; (b) two loops at one vertex; (c) two loops joined by a bridge. Face \(r\) has a direction and side mark \(\zeta_r\); face \(3\) is outer. Loops contribute two half-edges, and the bridge has two distinct sides on the outer face. In each case, \(\chi=|V|-|E|+s=2\).}
+\caption{Planar marked reduced graphs obtained by subdividing (a) a theta graph, (b) two loops at one vertex, and (c) two loops joined by a bridge. Each mark \(\zeta_r\) lies in a corner at a retained degree-two vertex; two marks occupy opposite corners of one vertex in each panel. Face \(3\) is outer, and the bridge has two distinct sides on that face. In each case, \(s=3\), \(|E|-|V|=1\) and \(\chi=2\).}
 \label{fig:marked-reduced}
 \end{figure}
 
@@ -267,68 +257,92 @@ For every \(\Upsilon\in\mathscr R_K^{\mathrm{conn}}(n)\), there are \(Kp\) edges
 
 Each degree-one contraction or internal-chain contraction removes one edge and one vertex without changing the surface. Thus, if a reduced graph \(\Gamma\) remains, \(h(\Upsilon)=h:=|E|-|V|\). Trees have \(h(\Upsilon)=-1\), and connected graphs with exactly one cycle have \(h(\Upsilon)=0\).
 
-For an orientable carrying surface of genus \(g\), \(h=2g+s-2\); for a nonorientable one with \(c\) crosscaps, \(h=c+s-2\). In particular, \(h(\Upsilon)\geq s-2\), since a connected closed surface has \(\chi\leq2\).
+Since a connected closed surface has \(\chi\leq2\), equation~\eqref{topological-index} gives \(h(\Upsilon)\geq s-2\).
 
-Isomorphisms of marked reduced graphs preserve incidence, embedding, twists, face labels, face orientations and marked sides. An automorphism fixes a marked side's starting half-edge and preceding corner. The local cyclic order fixes all half-edges there, and the edge identifications propagate this to adjacent vertices. Connectivity therefore makes the automorphism trivial. We sum over these isomorphism classes, so reconstruction needs no symmetry divisor.
-
-\begin{lemma}[Size of a reduced graph]
+\begin{lemma}[Size of a marked reduced graph]
 \label{reduced-graph-lemma}
-For a reduced graph \(\Gamma\), its integer \(h=|E|-|V|\) is positive, and
+Let \((\Gamma,\zeta)\) be a marked reduced graph with \(s\) faces, and let \(b\) be its number of degree-two vertices. Then \(b\leq s\), \(h=|E|-|V|>0\), and
 \[
- 1\leq |V|\leq2h,\qquad h+1\leq |E|\leq3h,\qquad
- 3h-|E|=\sum_{v\in V(\Gamma)}(\deg_\Gamma(v)-3).
+ 1\leq |V|-b\leq2h,\qquad
+ h+1\leq |E|-b\leq3h,\qquad
+ 3h+b-|E|=\sum_{\substack{v\in V\\\deg_\Gamma(v)\geq3}}(\deg_\Gamma(v)-3).
 \]
-
-Thus \(|E|=3h\) exactly for trivalent reduced graphs.
+Thus \(|E|=3h+b\) exactly when every vertex of degree at least three has degree three.
 \end{lemma}
 
 \begin{proof}
-The degree sum gives \(\sum_v(\deg_\Gamma(v)-2)=2|E|-2|V|=2h\). Since \(|V|\geq1\) and every summand is at least one, \(h>0\) and \(|V|\leq2h\). The bounds on \(|E|\) follow from \(|E|=|V|+h\). Finally, \(\sum_v(\deg_\Gamma(v)-3)=2|E|-3|V|=3h-|E|\); all its summands are nonnegative.
+Every degree-two vertex supports a mark, so \(b\leq s\). Since \(\Gamma\) is not a cycle, at least one vertex has degree at least three. The degree sum gives
+\[
+ \sum_{\deg_\Gamma(v)\geq3}(\deg_\Gamma(v)-2)=2h.
+\]
+Every summand is at least one, so \(h>0\) and \(1\leq|V|-b\leq2h\). Use \(|E|-b=|V|-b+h\) for the edge bounds. Subtracting \(|V|-b\) from the last sum gives the stated identity, whose summands are nonnegative.
 \end{proof}
 
-\subsection{Grouping the connected expansion}
+\subsection{Diagram function}
 \label{diagram-function-subsection}
 \label{boundary-length-convention}
 
-All ribbon graphs with the same reduction have the same matrix-size weight. We now separate the total count at a fixed topological index from the count for one marked reduction; the latter is the object reconstructed in the next section.
+We group the nonexceptional ribbon graphs by marked reduction.
 
-\begin{definition}[Ribbon graph counts]
+\begin{definition}[Diagram function]
 \label{marked-reduction-fibre-definition}
-For an integer \(h\geq-1\), let \(\mathfrak F_{K,h}(n)\) count the ribbon graphs in \(\mathscr R_K^{\mathrm{conn}}(n)\) with \(h(\Upsilon)=h\).
-
-For a marked reduced graph \((\Gamma,\zeta)\), let \(\mathfrak F_{K,\Gamma,\zeta}(n)\) count the ribbon graphs in \(\mathscr R_K^{\mathrm{conn}}(n)\) with marked reduction isomorphic to \((\Gamma,\zeta)\), including all compatible colors, chains, trees and original marks. The mark on face \(r\) must be assigned to \(\zeta_r\). The count is zero when no such ribbon graph exists.
+For a marked reduced graph \((\Gamma,\zeta)\) with \(s\) labeled oriented faces, define
+\[
+ \mathfrak F_{K,\Gamma,\zeta}(n)
+ :=\#\{\Upsilon\in\mathscr R_K^{\mathrm{conn}}(n):
+       \Upsilon\text{ has marked reduction }(\Gamma,\zeta)\}.
+\]
+Marked reductions are identified up to isomorphism.
 \end{definition}
 
-\begin{proposition}[Connected expansion by topological index]
+\begin{proposition}[Connected expansion by marked reductions]
 \label{marked-reduced-cumulant-expansion}
 One has
 \begin{equation}
- \kappa\bigl(T_{N,K}(n_1),\ldots,T_{N,K}(n_s)\bigr)
- =\lambda_K^{-p}\sum_{h\geq-1}N^{-h}
- \mathfrak F_{K,h}(n).
+\begin{aligned}
+ &\kappa\bigl(T_{N,K}(n_1),\ldots,T_{N,K}(n_s)\bigr)\\
+ &\quad=\lambda_K^{-p}\Biggl(
+ N\,\#\{\Upsilon\in\mathscr R_K^{\mathrm{conn}}(n):h(\Upsilon)=-1\}\\
+ &\qquad\quad+\#\{\Upsilon\in\mathscr R_K^{\mathrm{conn}}(n):h(\Upsilon)=0\}\\
+ &\qquad\quad+\sum_{[(\Gamma,\zeta)]}
+ N^{|V(\Gamma)|-|E(\Gamma)|}\mathfrak F_{K,\Gamma,\zeta}(n)\Biggr).
+\end{aligned}
  \label{normalized-surface-cumulant-expansion}
 \end{equation}
-The terms \(h=-1\) and \(h=0\) count trees and ribbon graphs with exactly one cycle, respectively. Trees have one face; the single-cycle case has one face when a neighborhood of the cycle is a M\"obius band, and two when it is an annulus. For \(h>0\), group \(\mathfrak F_{K,h}(n)\) by marked reduced graphs \((\Gamma,\zeta)\) with \(|E(\Gamma)|-|V(\Gamma)|=h\); each isomorphism class contributes \(\mathfrak F_{K,\Gamma,\zeta}(n)\). All sums have finite support.
+The sum is over marked reduced isomorphism classes with \(s\) labeled oriented faces and has finite support. The first two terms count trees and ribbon graphs with exactly one cycle. Trees have one face; a single-cycle graph has one face when a neighborhood of the cycle is a M\"obius band, and two when it is an annulus.
 \end{proposition}
 
 \begin{proof}
-Every connected graph has \(|E|-|V|\geq-1\). Multilinearity gives the factor \(\lambda_K^{-p}\), and \eqref{topological-index} makes each weight in \eqref{connected-cumulant-expansion} equal to \(N^{-h(\Upsilon)}\). Grouping by \(h\) proves \eqref{normalized-surface-cumulant-expansion}; finitely many Wick pairings give finite support.
+Every connected graph has \(|E|-|V|\geq-1\). Multilinearity gives the factor \(\lambda_K^{-p}\), and \eqref{topological-index} makes each weight in \eqref{connected-cumulant-expansion} equal to \(N^{-h(\Upsilon)}\). The cases \(h=-1,0\) give the first two terms. For \(h>0\), contraction and corner transport give a unique marked reduced class. Definition~\ref{marked-reduction-fibre-definition} counts its preimages once, with all original marks retained, and reduction preserves \(|E|-|V|\). This proves \eqref{normalized-surface-cumulant-expansion}; finitely many Wick pairings give finite support.
 
-A neighborhood of a tree is a disc; after attached trees are collapsed, a one-cycle graph has a M\"obius-band or annular neighborhood. Their boundary circuits give the stated face counts. For \(h>0\), contraction and corner assignment give a unique marked reduced class, and Definition~\ref{marked-reduction-fibre-definition} counts its preimages once, with all original marks retained.
+A neighborhood of a tree is a disc; after attached trees are collapsed, a one-cycle graph has a M\"obius-band or annular neighborhood. Their boundary circuits give the stated face counts.
 \end{proof}
 
-The tree and cycle sums are computed in Section~\ref{exceptional-diagram-subsection}.
-\section{Reconstructing a ribbon graph from its reduction}
+The tree and cycle terms are computed in Section~\ref{exceptional-diagram-subsection}.
+
+\paragraph{Full contraction.}
+\label{fully-contracted-diagram-definition}
+For the coefficient estimates, fully contract a marked reduced graph \((\Gamma,\zeta)\) by also suppressing its marked degree-two vertices. This gives a graph \(S\) of minimum degree three. Send a mark at a suppressed vertex to the side of its chain on which its corner lies; send a mark at a surviving vertex to the side immediately following its corner. Write \((S,\widehat{\zeta})\) for this fully contracted data, and \(V=V(S)\), \(E=E(S)\). A graph \(S\) is \emph{trivalent} if every vertex has degree three.
+
+Define the grouped diagram function by
+\begin{equation}
+ \widehat{\mathfrak F}_{K,S,\widehat{\zeta}}(n)
+ :=\sum_{\substack{[(\Gamma,\zeta)]\\
+          \text{full contraction of }(\Gamma,\zeta)=(S,\widehat{\zeta})}}
+          \mathfrak F_{K,\Gamma,\zeta}(n).
+ \label{fully-contracted-diagram-function}
+\end{equation}
+Suppressing the \(b\) degree-two vertices removes \(b\) edges and \(b\) vertices, so \(h=|E|-|V|\) is unchanged and \(|E|\leq3h\) by Lemma~\ref{reduced-graph-lemma}. At most \(s\) marked vertices were suppressed. Hence each fixed \((S,\widehat{\zeta})\) has only finitely many marked reduced preimages: insert at most \(s\) vertices along its edges and specify the marked corners and their order. Full contraction of an original ribbon graph factors through its marked reduction. Thus \eqref{fully-contracted-diagram-function} counts exactly the original ribbon graphs with fully contracted data \((S,\widehat{\zeta})\).
+
+\section{Reconstructing a ribbon graph}
 \label{diagram-reduction-section}
 
-Fix \(K\geq1\) and a reduced graph \(\Gamma\). We derive an exact coefficient formula for \(\mathfrak F_{K,\Gamma,\zeta}(n)\) by restoring its trees, degree-two chains and face marks. The reconstruction proceeds from local pieces to the whole graph. Section~\ref{tree-pruning-preimages} counts the trees that can fill each corner. Section~\ref{block-compression-preimages} sums chain lengths through a matrix geometric series, and Section~\ref{end-chain-encoding-preimages} supplies the end pieces connecting these chains to retained vertices. Section~\ref{local-reconstruction-subsection} then joins the compatible pieces and chooses the original marked points.
+Fix \(K\geq1\) and \((S,\widehat{\zeta})\). We derive an exact coefficient formula for \(\widehat{\mathfrak F}_{K,S,\widehat{\zeta}}(n)\) by restoring trees, degree-two chains and face marks. The reconstruction proceeds from each edge to the whole ribbon graph. Section~\ref{tree-pruning-preimages} counts the trees in each corner. Section~\ref{block-compression-preimages} sums chain lengths, Section~\ref{end-chain-encoding-preimages} supplies their end pieces, and Section~\ref{local-reconstruction-subsection} joins them and restores the original marks.
 
-Use variables \(u,v\) for an edge's two sides in a fixed order, keeping them separate even on the same face. They count the color-\(K\) corners assigned by Section~\ref{pruning-diagram-subsection}, whose total on face \(r\) is \(n_r\).
+Use variables \(u,v\) for an edge's two sides. Assign each original corner to the side containing it after full contraction, using the following side for a surviving vertex corner and the root corner for a corner in an attached tree. The variables count the color-\(K\) corners assigned to each side; their total on face \(r\) is \(n_r\).
 
 \subsection{Fuss--Catalan trees and corner weights}
 \label{tree-pruning-preimages}
-
-Pruning can create a turn at an intermediate color, although an original boundary turns only at the two extreme colors. To restore the missing boundary word, we first identify the forced path to the required extreme and then attach independent rooted trees in the remaining corners. We begin with the series counting those trees.
 
 \phantomsection
 \label{fuss-catalan-tree-definition}
@@ -368,14 +382,14 @@ In a nontrivial tree rooted at \(0\), follow the first branch and the first upwa
 Read the two steps adjacent to a corner at color \(i\) in its face orientation. The passage is \emph{monotone} if its color triple is \((i-1,i,i+1)\) or \((i+1,i,i-1)\). It is a \emph{lower turn} if the triple is \((i+1,i,i+1)\), and an \emph{upper turn} if it is \((i-1,i,i-1)\).
 \end{definition}
 
-The required extreme is \(0\) for a lower turn and \(K\) for an upper turn. An \emph{exposed corner} is a corner at which a rooted tree is restored after the forced path to the required extreme color has been removed.
+Removing trees may create a lower turn at a color other than \(0\), or an upper turn at a color other than \(K\).
 
 \begin{lemma}[Corner factors]
 \label{corner-factor-lemma}
 The generating function for restoring the trees at a corner is given by
 \begin{equation}
 \begin{array}{c|c|c}
- \text{passage at color }i&\text{exposed corners}&\text{corner factor}\\
+ \text{passage at color }i&\text{corners}&\text{corner factor}\\
  \hline
  \text{monotone }(1\leq i<K)&1&F_K(z)\\[1mm]
  \text{lower turn }(0\leq i<K)&i+1&F_K(z)^{i+1}\\[1mm]
@@ -384,23 +398,23 @@ The generating function for restoring the trees at a corner is given by
 \label{corner-tree-table}
 \end{equation}
 
-Here \(z\) counts all color-\(K\) corners in the restored passage, including the original corner when it is already at color \(K\).
+Here \(z\) counts all color-\(K\) corners after all trees are restored.
 \end{lemma}
 
 \begin{proof}
-For a monotone passage, the inserted contour starts and ends at the same position in the periodic word, so it is one Fuss--Catalan tree. At a lower turn, follow the first downward branch to \(0\) and back. Removing this forced path leaves one exposed corner at each color \(0,\ldots,i\), and the path contributes no color-\(K\) corner. At an upper turn, use the first upward branch to \(K\) and back. This leaves exposed corners at colors \(i,\ldots,K\), and the path contributes one color-\(K\) corner. These cuts and their inverse graftings are shown in Figure~\ref{fig:corner-factors}. They are bijections, since the first branch towards the required extreme is fixed by the contour word and the plane order. The forced path has length zero when \(i=0\) in the lower case or \(i=K\) in the upper case. Applying Lemma~\ref{fuss-catalan-tree-series} independently at the exposed corners gives the table.
+For a monotone passage, the inserted contour starts and ends at the same position in the periodic word, so it is one Fuss--Catalan tree. At a lower turn, follow the first downward branch to \(0\) and back. Removing this path leaves one corner for tree attachment at each color \(0,\ldots,i\), and the path contributes no color-\(K\) corner. At an upper turn, use the first upward branch to \(K\) and back. This leaves corners at colors \(i,\ldots,K\), and the path contributes one color-\(K\) corner. These cuts and their inverse graftings are shown in Figure~\ref{fig:corner-factors}. They are bijections, since the first branch towards the required extreme is fixed by the contour word and the plane order. The path has length zero when \(i=0\) in the lower case or \(i=K\) in the upper case. Applying Lemma~\ref{fuss-catalan-tree-series} independently at these corners gives the table.
 \end{proof}
 
 \begin{figure}[htbp]
 \centering
 \paperfigure{corner-factors}
-\caption{Corner factors, drawn for \(K=3\). Black arrows give the face direction, blue segments are restored paths, and each dashed wedge contributes \(F_K(z)\). (a) Monotone passages have one exposed corner. (b) Lower turns reach \(0\) and return, leaving \(i+1\) exposed corners. (c) Upper turns reach \(K\) and return, leaving \(K-i+1\) exposed corners and a color-\(K\) corner of weight \(z\). The formulas hold for all \(K\), including the zero-length paths at \(i=0,K\).}
+\caption{Corner factors, drawn for \(K=3\). Black arrows give the face direction, blue segments are restored paths, and each dashed wedge contributes \(F_K(z)\). (a) Monotone passages have one corner for tree attachment. (b) Lower turns reach \(0\) and return, leaving \(i+1\) corners. (c) Upper turns reach \(K\) and return, leaving \(K-i+1\) corners and a color-\(K\) corner of weight \(z\). The formulas hold for all \(K\), including the zero-length paths at \(i=0,K\).}
 \label{fig:corner-factors}
 \end{figure}
 
 \begin{lemma}[Weight of a fixed chain piece]
 \label{fixed-chain-piece-weight}
-Fix a chain piece and specify which degree-two vertices it includes. At an included endpoint, use the adjacent step outside the piece to read the full-chain passage. If the included vertices give \(t\) upper turns and \(d\) exposed corners per side, their corner restorations have generating function
+Fix a chain piece and specify which degree-two vertices it includes. At an included endpoint, use the adjacent step outside the piece to read the full-chain passage. If the included vertices give \(t\) upper turns and \(d\) corners for tree attachment per side, their corner restorations have generating function
 \begin{equation}
  (uv)^t\bigl(F_K(u)F_K(v)\bigr)^d.
  \label{tree-generating-function-over-a-piece}
@@ -409,13 +423,13 @@ Fix a chain piece and specify which degree-two vertices it includes. At an inclu
 \end{lemma}
 
 \begin{proof}
-At a degree-two vertex, reversing the passage from one side to the other preserves its turning type and its number of exposed corners. The two sides therefore contribute \(u^tF_K(u)^d\) and \(v^tF_K(v)^d\). The exposed corners are distinct and their tree choices are independent, even when both sides belong to the same face. Their product gives \eqref{tree-generating-function-over-a-piece}.
+At a degree-two vertex, reversing the passage from one side to the other preserves its turning type and its number of corners for tree attachment. The two sides therefore contribute \(u^tF_K(u)^d\) and \(v^tF_K(v)^d\). These corners are distinct and their tree choices are independent, even when both sides belong to the same face. Their product gives \eqref{tree-generating-function-over-a-piece}.
 \end{proof}
 
 \subsection{Blocks and the sum over chain lengths}
 \label{block-compression-preimages}
 
-The length of a restored chain is unbounded. Cutting it at its internal lower turns converts the length sum into an ordered sequence of blocks, with the colors at the joins as matrix indices. The corner factors already account for all trees along each block.
+The length of a restored chain is unbounded. Cutting it at its internal lower turns converts the length sum into an ordered sequence of blocks, with the colors at the joins as matrix indices. The corner factors already account for all trees along each block. See Figure~\ref{fig:chain-decoration}(a).
 
 \begin{definition}[Blocks and their series]
 \label{chain-block-definition}
@@ -441,11 +455,11 @@ For \(0\leq i,k<K\),
 \end{lemma}
 
 \begin{proof}
-The block interior has \(j-i-1\) monotone vertices before its upper turn, \(j-k-1\) after it, and \(K-j+1\) exposed corners at the upper turn. Thus it has one upper turn and
+The block interior has \(j-i-1\) monotone vertices before its upper turn, \(j-k-1\) after it, and \(K-j+1\) corners for tree attachment at the upper turn. Thus it has one upper turn and
 \[
  (j-i-1)+(j-k-1)+(K-j+1)=K+j-i-k-1
 \]
-exposed corners per side. Lemma~\ref{fixed-chain-piece-weight}, followed by the sum over the allowed upper color \(j\), gives \eqref{block-preimage-series}.
+corners per side. Lemma~\ref{fixed-chain-piece-weight}, followed by the sum over the allowed upper color \(j\), gives \eqref{block-preimage-series}.
 \end{proof}
 
 \begin{definition}[Joining lower turns and the chain matrix]
@@ -505,7 +519,7 @@ In both cases, record the colors and edge identifications, without attached tree
 \begin{figure}[htbp]
 \centering
 \paperfigure{chain-decoration}
-\caption{Blocks and edge data. (a) For \(K=2\), the two \(01210\) block interiors, the \(010\) interior and the two joining lower turns contribute \(3+3+2+2=10\) exposed corners per side. The three upper turns give \((uv)^3\), so the weight is \((uv)^3(fg)^{10}\), where \(f=F_2(u)\), \(g=F_2(v)\). The two exterior lower-turn corners are excluded and counted in the end chains. The enlarged upper corner changes \(010\) to \(01210\) along both sides of a hanging edge \(1-2\), giving \(zF_2(z)^2\); the other side is restored independently. (b) The decoration \(\delta_e\) records end chains \(\delta_x,\delta_y\) and edge identifications; \((\mathsf M_K)_{i_xi_y}\) sums the middle blocks. Terminal lower turns belong to the end chains; retained-vertex corners are excluded. (c) Each decoration label points to both end portions of its edge, including the two distinct incidences of a loop. The endpoints are vertices \(x,y\).}
+\caption{Blocks and edge data. (a) For \(K=2\), the two \(01210\) block interiors, the \(010\) interior and the two joining lower turns contribute \(3+3+2+2=10\) corners for tree attachment per side. The three upper turns give \((uv)^3\), so the weight is \((uv)^3(fg)^{10}\), where \(f=F_2(u)\), \(g=F_2(v)\). The two exterior lower-turn corners are excluded and counted in the end chains. The enlarged upper corner changes \(010\) to \(01210\) along both sides of a hanging edge \(1-2\), giving \(zF_2(z)^2\); the other side is restored independently. (b) The decoration \(\delta_e\) records end chains \(\delta_x,\delta_y\) and edge identifications; \((\mathsf M_K)_{i_xi_y}\) sums the middle blocks. Terminal lower turns belong to the end chains; retained-vertex corners are excluded. (c) Each decoration label points to both end portions of its edge, including the two distinct incidences of a loop. The endpoints are vertices \(x,y\).}
 \label{fig:chain-decoration}
 \end{figure}
 
@@ -522,7 +536,7 @@ Write \(f=F_K(u),g=F_K(v)\), and let \(L_{\delta_x},R_{\delta_y}\) count the end
 \label{end-chain-factors}
 \end{equation}
 
-In the first row, \(c-i-1\) monotone vertices and the terminal lower turn give \(c\) exposed corners per side. In the second, the two monotone runs and two turns give \(K+j-c\). A monotone run may have no intermediate vertex, but each end chain is nonempty. Read the right end outwards by the same rule.
+In the first row, \(c-i-1\) monotone vertices and the terminal lower turn give \(c\) corners per side. In the second, the two monotone runs and two turns give \(K+j-c\). A monotone run may have no intermediate vertex, but each end chain is nonempty. Read the right end outwards by the same rule.
 
 \begin{lemma}[The decorated-edge series]
 \label{decorated-edge-series-lemma}
@@ -537,7 +551,7 @@ For an edge decoration \(\delta_e\),
  \label{decorated-edge-preimage-series}
 \end{equation}
 
-where \(t\) and \(d\) count the internal upper turns and exposed corners per side of the recorded direct chain. A single-edge direct chain has weight one.
+where \(t\) and \(d\) count the internal upper turns and corners for tree attachment per side of the recorded direct chain. A single-edge direct chain has weight one.
 \end{lemma}
 
 \begin{proof}
@@ -555,24 +569,24 @@ The edge series count chain interiors but omit the corners at retained vertices.
 
 \begin{definition}[Compatible decorations]
 \label{compatible-decoration-definition}
-An \emph{\(\Gamma\)-decoration} is a choice \(\delta=(\delta_e:e\in E(\Gamma))\) of edge decorations such that:
+An \emph{\(S\)-decoration} is a choice \(\delta=(\delta_e:e\in E(S))\) of edge decorations such that:
 \begin{itemize}
 \item all half-edges at a retained vertex specify the same vertex color;
-\item their first steps, in the cyclic order of \(\Gamma\), specify the corner passages;
-\item the edge identifications agree with those of \(\Gamma\), including its labeled oriented boundary circuits.
+\item their first steps, in the cyclic order of \(S\), specify the corner passages;
+\item the edge identifications agree with those of \(S\), including its labeled oriented boundary circuits.
 \end{itemize}
-Treat the two half-edges of a loop separately. Write \(\operatorname{Dec}_K(\Gamma)\) for the compatible decorations. They contain neither corner restorations nor original face marks.
+Treat the two half-edges of a loop separately. Write \(\operatorname{Dec}_K(S)\) for the compatible decorations. They contain neither corner restorations nor original face marks.
 \end{definition}
 
-For a fixed representative of \(\Gamma\) and decoration \(\delta\), an \emph{unmarked restoration} consists of the full chains and all internal- and retained-vertex corner restorations. Give each side \(\sigma\) a variable \(z_\sigma\), denote the two at \(e\) by \(z_e^u,z_e^v\), and put \(\mathbf z=(z_\sigma)_\sigma\). Let \(H_\delta(\mathbf z)\) count these restorations by their assigned color-\(K\) corners.
+For a fixed representative of \(S\) and decoration \(\delta\), an \emph{unmarked restoration} consists of the full chains and all internal- and retained-vertex corner restorations. Give each side \(\sigma\) a variable \(z_\sigma\), denote the two at \(e\) by \(z_e^u,z_e^v\), and put \(\mathbf z=(z_\sigma)_\sigma\). Let \(H_\delta(\mathbf z)\) count these restorations by their assigned color-\(K\) corners.
 
 \begin{lemma}[The decorated-graph series]
 \label{decorated-graph-series-lemma}
-Assign to each side \(\sigma\) the retained-vertex corner immediately preceding it in the face orientation. Let \(d_\sigma\) be its number of exposed corners in \eqref{corner-tree-table}, and put \(t_\sigma=1\) for an upper turn and zero otherwise. Then
+Assign to each side \(\sigma\) the retained-vertex corner immediately preceding it in the face orientation. Let \(d_\sigma\) be its number of corners for tree attachment in \eqref{corner-tree-table}, and put \(t_\sigma=1\) for an upper turn and zero otherwise. Then
 \begin{equation}
  H_\delta(\mathbf z)
  =\prod_\sigma z_\sigma^{t_\sigma}F_K(z_\sigma)^{d_\sigma}
-  \prod_{e\in E(\Gamma)}G_{\delta_e}(z_e^u,z_e^v).
+  \prod_{e\in E(S)}G_{\delta_e}(z_e^u,z_e^v).
  \label{unmarked-reconstruction-product}
 \end{equation}
 
@@ -584,23 +598,23 @@ The first product counts the retained-vertex corners by Lemma~\ref{corner-factor
 
 For fixed face powers \(n\), let \(m_\sigma\) count the color-\(K\) corners assigned to side \(\sigma\), and write \(m=(m_\sigma)_\sigma\). The allowed side counts form the finite set
 \begin{equation}
- \Lambda_\Gamma(n)=\left\{m\in\mathbb Z_{\geq0}^{2|E|}:
+ \Lambda_S(n)=\left\{m\in\mathbb Z_{\geq0}^{2|E|}:
        \sum_{\sigma\text{ on face }r}m_\sigma=n_r
                  \quad(1\leq r\leq s)\right\}.
  \label{side-count-lattice}
 \end{equation}
 
-Write \(m_e^u,m_e^v\) for the two counts at \(e\), and \(\mathbf z^m=\prod_\sigma z_\sigma^{m_\sigma}\). The coefficient \([\mathbf z^m]H_\delta\) counts unmarked restorations. Each one has exactly \(m_{\zeta_r}\) possible original marked points on the prescribed side of face \(r\).
+Write \(m_e^u,m_e^v\) for the two counts at \(e\), and \(\mathbf z^m=\prod_\sigma z_\sigma^{m_\sigma}\). The coefficient \([\mathbf z^m]H_\delta\) counts unmarked restorations. Each one has exactly \(m_{\widehat{\zeta}_r}\) possible original marked points on the prescribed side of face \(r\).
 
 \begin{proposition}[The reconstruction formula]
 \label{exact-reconstruction}
 \label{marked-side-pointing-identity}
-For every marked reduced graph \((\Gamma,\zeta)\) and \(n\in\mathbb Z_{>0}^s\), the graph function from Definition~\ref{marked-reduction-fibre-definition} is
+For every fully contracted pair \((S,\widehat{\zeta})\) and \(n\in\mathbb Z_{>0}^s\), the grouped diagram function \eqref{fully-contracted-diagram-function} is
 \begin{equation}
- \mathfrak F_{K,\Gamma,\zeta}(n)
- =\sum_{\delta\in\operatorname{Dec}_K(\Gamma)}
-    \sum_{m\in\Lambda_\Gamma(n)}
-      \left(\prod_{r=1}^s m_{\zeta_r}\right)
+ \widehat{\mathfrak F}_{K,S,\widehat{\zeta}}(n)
+ =\sum_{\delta\in\operatorname{Dec}_K(S)}
+    \sum_{m\in\Lambda_S(n)}
+      \left(\prod_{r=1}^s m_{\widehat{\zeta}_r}\right)
       [\mathbf z^m]H_\delta(\mathbf z).
  \label{exact-marked-coefficients}
 \end{equation}
@@ -608,13 +622,13 @@ For every marked reduced graph \((\Gamma,\zeta)\) and \(n\in\mathbb Z_{>0}^s\), 
 \end{proposition}
 
 \begin{proof}
-Work with a fixed representative of \((\Gamma,\zeta)\). For each edge, choose the block sequence and all corner restorations counted by \(G_{\delta_e}\), or the corner restorations of its recorded direct chain. Then restore the retained-vertex corners. The common colors, cyclic orders and edge identifications prescribe how these pieces join, with all twists preserved. By the corner construction, every restored boundary follows the periodic color word.
+Work with a fixed representative of \((S,\widehat{\zeta})\). For each edge, choose the block sequence and all corner restorations counted by \(G_{\delta_e}\), or the corner restorations of its recorded direct chain. Then restore the retained-vertex corners. The common colors, cyclic orders and edge identifications prescribe how these pieces join, with all twists preserved. By the corner construction, every restored boundary follows the periodic color word.
 
-For each face \(r\), choose a color-\(K\) corner on side \(\zeta_r\). The corner-to-side assignment in Section~\ref{pruning-diagram-subsection} covers corners in collapsed trees, in chain interiors and at retained vertices, each exactly once. Thus it gives precisely \(\prod_r m_{\zeta_r}\) choices. A zero factor means that no ribbon graph with the required face marks is obtained.
+For each face \(r\), choose a color-\(K\) corner on side \(\widehat{\zeta}_r\). The corner-to-side assignment above covers corners in collapsed trees, in chain interiors and at retained vertices, each exactly once. Thus it gives precisely \(\prod_r m_{\widehat{\zeta}_r}\) choices. A zero factor means that no ribbon graph with the required face marks is obtained.
 
-The marked point and orientation of each face recover its original polygon labels by reading \eqref{one-Q-trace-word}. Conversely, applying the Okounkov contraction to a ribbon graph in \(\mathscr R_K^{\mathrm{conn}}(n)\) recovers \(\Gamma\), its decoration, all full chains and corner restorations, and the chosen marked points. The local cuts in Lemmas~\ref{corner-factor-lemma} and \ref{decorated-edge-series-lemma} recover the same data used to restore it. Since \((\Gamma,\zeta)\) has no nontrivial automorphism, passing to its isomorphism class neither identifies distinct choices nor duplicates a ribbon graph. This proves the required bijection.
+The marked point and orientation of each face recover its original polygon labels by reading \eqref{one-Q-trace-word}. Conversely, fully contracting a ribbon graph in \(\mathscr R_K^{\mathrm{conn}}(n)\) recovers \(S\), its decoration, all full chains and corner restorations, and the chosen marked points. The local cuts in Lemmas~\ref{corner-factor-lemma} and \ref{decorated-edge-series-lemma} recover the same data used to restore it. An automorphism preserving a marked side and its face direction fixes the side's starting half-edge and preceding corner. The cyclic orders and edge identifications then fix every half-edge by connectivity. Thus no nontrivial automorphism remains, and passing to the isomorphism class neither identifies distinct choices nor duplicates a ribbon graph. This proves the required bijection.
 
-For fixed \(K,n\), the decorations and \(\Lambda_\Gamma(n)\) are finite, as are the block lengths in each coefficient by Lemma~\ref{chain-matrix-geometric-identity} and the tree choices by \eqref{Fuss-Catalan-coefficients}. Thus \eqref{exact-marked-coefficients} is a finite sum.
+For fixed \(K,n\), the decorations and \(\Lambda_S(n)\) are finite, as are the block lengths in each coefficient by Lemma~\ref{chain-matrix-geometric-identity} and the tree choices by \eqref{Fuss-Catalan-coefficients}. Thus \eqref{exact-marked-coefficients} is a finite sum.
 \end{proof}
 \section{Estimates for the chain matrix}
 \label{uniform-analysis-section}
@@ -969,12 +983,12 @@ In the whole-graph product \(H_\delta\), each side receives exactly one retained
 
 \paragraph{Separating the leading edge terms.}
 \label{edge-split-subsection}
-Apply Lemma~\ref{decorated-edge-coefficient-estimates} in each reconstruction product \(H_\delta\), recording the edges on which the singular term is absent. For \(J\subseteq E(\Gamma)\), let \(H_{K,\Gamma}^J\) sum the terms using the singular part on every edge outside \(J\), and the regular part or a direct chain on every edge in \(J\). Keep all end-chain and corner factors. The coefficients are nonnegative, and \eqref{exact-marked-coefficients} becomes
+Apply Lemma~\ref{decorated-edge-coefficient-estimates} in each reconstruction product \(H_\delta\), recording the edges on which the singular term is absent. For \(J\subseteq E(S)\), let \(H_{K,S}^J\) sum the terms using the singular part on every edge outside \(J\), and the regular part or a direct chain on every edge in \(J\). Keep all end-chain and corner factors. The coefficients are nonnegative, and \eqref{exact-marked-coefficients} becomes
 \begin{equation}
- \mathfrak F_{K,\Gamma,\zeta}(n)
- =\sum_{J\subseteq E(\Gamma)}\sum_{m\in\Lambda_\Gamma(n)}
-     \left(\prod_{r=1}^s m_{\zeta_r}\right)
-     [\mathbf z^m]H_{K,\Gamma}^J(\mathbf z).
+ \widehat{\mathfrak F}_{K,S,\widehat{\zeta}}(n)
+ =\sum_{J\subseteq E(S)}\sum_{m\in\Lambda_S(n)}
+     \left(\prod_{r=1}^s m_{\widehat{\zeta}_r}\right)
+     [\mathbf z^m]H_{K,S}^J(\mathbf z).
  \label{split-marked-coefficients}
 \end{equation}
 
@@ -990,11 +1004,11 @@ We then sum the side lengths to obtain the fixed-graph limit, showing why regula
 
 The leading coefficient separates into a side-length factor and local color weights. The endpoint weights factor over half-edges, so the latter sum can be performed at the vertices. We collect these weights before carrying out that sum.
 
-Suppose every edge of \(\delta\) has a block sequence. For each edge with half-edges \(x,y\), let \(i_x,i_y\) be the terminal lower colors. Define
+Suppose every edge of \(\delta\) has a block sequence. For each edge with half-edges \(x,y\), let \(i_x,i_y\) be the terminal lower colors. In the product below, \(\sigma\) runs over sides; \(t_\sigma,d_\sigma\) describe their preceding retained-vertex corners as in Section~\ref{local-reconstruction-subsection}. Define
 \[
 W_\delta=
  \prod_\sigma\rho_K^{t_\sigma}\tau_K^{d_\sigma}
- \prod_{e\in E(\Gamma)}
+ \prod_{e\in E(S)}
        \frac{(K-i_x)(K-i_y)\tau_K^{-i_x-i_y}}{(K+1)^2}
        L_{\delta_x}(\rho_K,\rho_K)
        R_{\delta_y}(\rho_K,\rho_K).
@@ -1003,16 +1017,16 @@ The singular coefficient supplies a further factor \(\sqrt{K/(2\pi(K+1)^3)}\) pe
 
 \begin{lemma}[Sum over compatible decorations]
 \label{decoration-sum-bound}
-Let \(\Gamma\) be a connected ribbon graph with minimum degree at least three, \(|E|\) edges, \(|V|\) vertices, and \(h=|E|-|V|>0\). Fix its labeled oriented faces and marked sides \(\zeta\). If every vertex of \(\Gamma\) has degree three, then
+Let \(S\) be a connected ribbon graph with minimum degree at least three, \(|E|\) edges, \(|V|\) vertices, and \(h=|E|-|V|>0\). Fix its labeled oriented faces and marked sides \(\widehat{\zeta}\). If every vertex of \(S\) has degree three, then
 \begin{equation}
-\sum_{\substack{\delta\in\operatorname{Dec}_K(\Gamma)\\\text{every edge has a block sequence}}}W_\delta
+\sum_{\substack{\delta\in\operatorname{Dec}_K(S)\\\text{every edge has a block sequence}}}W_\delta
 =\left(\frac{(K+1)^2}{2}\right)^{|V|}.
 \label{critical-level-sum}
 \end{equation}
 
-For every \(J\subseteq E(\Gamma)\) and \(m\in\Lambda_\Gamma(n)\),
+For every \(J\subseteq E(S)\) and \(m\in\Lambda_S(n)\),
 \begin{align}
-&\rho_K^p[\mathbf z^m]H_{K,\Gamma}^J(\mathbf z) \leq C_s^{|E|} (K+1)^h
+&\rho_K^p[\mathbf z^m]H_{K,S}^J(\mathbf z) \leq C_s^{|E|} (K+1)^h
 \prod_{e\notin J}(m_e^u+m_e^v+1)^{-3/2}
 \prod_{e\in J}(m_e^u+1)^{-3/2}(m_e^v+1)^{-3/2}.
 \label{decoration-coefficient-bound}
@@ -1081,13 +1095,13 @@ The critical tree factors are bounded by an absolute constant per side, since th
 
 Let \(d\) be the number of direct-chain edges in the decoration. Including the \((K+1)^{|V|}\) choices of vertex colors, the power of \(K+1\), before the factor \((K+1)^{-1}\) from each chain-matrix entry, is at most
 \begin{equation}
-|V|-d+\sum_{v\in V(\Gamma)}(a_v-b_v).
+|V|-d+\sum_{v\in V(S)}(a_v-b_v).
 \label{decoration-color-exponent}
 \end{equation}
 
-For a cyclic sequence of \(r\geq3\) signs, the number of minus signs minus the number of consecutive minus--minus pairs is at most \(r-2\). For a nonconstant sequence, this difference counts the runs of minus signs; the two constant sequences also satisfy the bound. Thus \(a_v-b_v\leq\deg_\Gamma(v)-2\), and \eqref{decoration-color-exponent} is at most
+For a cyclic sequence of \(r\geq3\) signs, the number of minus signs minus the number of consecutive minus--minus pairs is at most \(r-2\). For a nonconstant sequence, this difference counts the runs of minus signs; the two constant sequences also satisfy the bound. Thus \(a_v-b_v\leq\deg_S(v)-2\), and \eqref{decoration-color-exponent} is at most
 \[
-|V|-d+\sum_v(\deg_\Gamma(v)-2)
+|V|-d+\sum_v(\deg_S(v)-2)
 =2|E|-|V|-d.
 \]
 There are \(|E|-d\) edges with a block sequence. Their factors \((K+1)^{-1}\) leave at most \((K+1)^{|E|-|V|}=(K+1)^h\). The matrix arrows and the identifications of the two sides contribute at most \(C^{|E|}\). Each side receives only one retained corner, regardless of vertex degree. Together with the two end chains and the finite multiplier of the chain kernel, its total tree-series exponent is at most \(8(K+1)\), and its monomial shift is bounded by an absolute constant. Lemma~\ref{uniform-fuss-estimates} therefore gives a constant per side, uniformly in the vertex degrees. This proves \eqref{decoration-coefficient-bound}.
@@ -1099,13 +1113,13 @@ We now pass from integer side counts to rescaled side lengths, keeping the total
 
 \begin{definition}[Graph integral]
 \label{graph-integral-definition}
-Fix \((\Gamma,\zeta)\) and positive face totals \(x=(x_1,\ldots,x_s)\). Give each side \(\sigma\) a nonnegative length \(y_\sigma\), writing \(y_e^u,y_e^v\) for the two sides of edge \(e\), in the same order as \(m_e^u,m_e^v\). Impose \(\sum_{\sigma\text{ on face }r}y_\sigma=x_r\). Eliminate one coordinate per face using these constraints, and let \(dy\) be Lebesgue measure in the remaining \(2|E|-s\) coordinates. Define
+Fix \((S,\widehat{\zeta})\) and positive face totals \(x=(x_1,\ldots,x_s)\). Give each side \(\sigma\) a nonnegative length \(y_\sigma\), writing \(y_e^u,y_e^v\) for the two sides of edge \(e\), in the same order as \(m_e^u,m_e^v\). Impose \(\sum_{\sigma\text{ on face }r}y_\sigma=x_r\). Eliminate one coordinate per face using these constraints, and let \(dy\) be Lebesgue measure in the remaining \(2|E|-s\) coordinates. Define
 \begin{equation}
-I_{\Gamma,\zeta}(x)
+I_{S,\widehat{\zeta}}(x)
  =\int_{\substack{y_\sigma\geq0\\
            \sum_{\sigma\text{ on face }r}y_\sigma=x_r\ (1\leq r\leq s)}}
-       \left(\prod_{r=1}^s y_{\zeta_r}\right)
-       \prod_{e\in E(\Gamma)}(y_e^u+y_e^v)^{-3/2}\,dy.
+       \left(\prod_{r=1}^s y_{\widehat{\zeta}_r}\right)
+       \prod_{e\in E(S)}(y_e^u+y_e^v)^{-3/2}\,dy.
  \label{graph-integral}
 \end{equation}
 
@@ -1170,12 +1184,12 @@ The cases \(n=0\) or \(\ell_1+\ell_2=0\) are immediate.
 
 \begin{lemma}[The side-length sum]
 \label{moving-fiber-riemann}
-Let \(K=K_N=o(N)\) and fix \((\Gamma,\zeta)\). Uniformly for \(n/a_N\) in a compact subset of \((0,\infty)^s\),
+Let \(K=K_N=o(N)\) and fix \((S,\widehat{\zeta})\). Uniformly for \(n/a_N\) in a compact subset of \((0,\infty)^s\),
 \[
-a_N^{-|E|/2}\sum_{m\in\Lambda_\Gamma(n)}
-       \left(\prod_{r=1}^s m_{\zeta_r}\right)
-       \prod_{e\in E(\Gamma)}(m_e^u+m_e^v+1)^{-3/2}
- =I_{\Gamma,\zeta}(n/a_N)+o(1).
+a_N^{-|E|/2}\sum_{m\in\Lambda_S(n)}
+       \left(\prod_{r=1}^s m_{\widehat{\zeta}_r}\right)
+       \prod_{e\in E(S)}(m_e^u+m_e^v+1)^{-3/2}
+ =I_{S,\widehat{\zeta}}(n/a_N)+o(1).
 \]
 The integral is finite and continuous on \((0,\infty)^s\).
 \end{lemma}
@@ -1196,25 +1210,25 @@ Bound each marked-point factor by its face total and apply Lemma~\ref{side-convo
  \sum_{m\leq\eta a_N}(m+1)^{-3/4}
        \leq C(\eta a_N+1)^{1/4},
 \]
-and the remaining \(d-1\) side factors, whose total is of order \(a_N\), have convolution bounded by \(C_{\Gamma}a_N^{(d-1)/4-1}\). Multiplying by the face total for its marked point and by the bounds for the other faces gives
+and the remaining \(d-1\) side factors, whose total is of order \(a_N\), have convolution bounded by \(C_{S}a_N^{(d-1)/4-1}\). Multiplying by the face total for its marked point and by the bounds for the other faces gives
 \[
  a_N^{-|E|/2}
- \sum_{\substack{m\in\Lambda_\Gamma(n)\\
+ \sum_{\substack{m\in\Lambda_S(n)\\
                  \min_\sigma m_\sigma\leq\eta a_N}}
- \left(\prod_r m_{\zeta_r}\right)
+ \left(\prod_r m_{\widehat{\zeta}_r}\right)
  \prod_e (m_e^u+m_e^v+1)^{-3/2}
- \leq C_{\Gamma,U}(\eta+a_N^{-1})^{1/4}.
+ \leq C_{S,U}(\eta+a_N^{-1})^{1/4}.
 \]
-A one-side face cannot meet this boundary region. The analogous integral bound is \(C_{\Gamma,U}\eta^{1/4}\). Combining this with the interior Riemann sum proves the limit. The same dominating powers, with face totals in a compact subset of \((0,\infty)^s\), give continuity.
+A one-side face cannot meet this boundary region. The analogous integral bound is \(C_{S,U}\eta^{1/4}\). Combining this with the interior Riemann sum proves the limit. The same dominating powers, with face totals in a compact subset of \((0,\infty)^s\), give continuity.
 \end{proof}
 
-\begin{theorem}[Limit for a fixed ribbon graph]
+\begin{theorem}[Limit for a fixed fully contracted graph]
 \label{fixed-diagram-limit}
-Fix a marked reduced graph \((\Gamma,\zeta)\), and put \(h=|E|-|V|>0\). Let \(K=K_N=o(N)\). Uniformly when \(x=n/a_N\) stays in a compact subset of \((0,\infty)^s\),
+Fix fully contracted data \((S,\widehat{\zeta})\), and put \(h=|E|-|V|>0\). Let \(K=K_N=o(N)\). Uniformly when \(x=n/a_N\) stays in a compact subset of \((0,\infty)^s\),
 \[
-N^{-h}\lambda_K^{-p}\mathfrak F_{K,\Gamma,\zeta}(n)
-=\mathbf1_{\{\deg_\Gamma(v)=3\ \text{for all }v\}}
-\frac{I_{\Gamma,\zeta}(x)}{(8\pi^{3/2})^h}+o(1).
+N^{-h}\lambda_K^{-p}\widehat{\mathfrak F}_{K,S,\widehat{\zeta}}(n)
+=\mathbf1_{\{\deg_S(v)=3\ \text{for all }v\}}
+\frac{I_{S,\widehat{\zeta}}(x)}{(8\pi^{3/2})^h}+o(1).
 \]
 \end{theorem}
 
@@ -1227,22 +1241,22 @@ The definition of \(a_N\) gives
 
 since \(\bigl((K+1)/N\bigr)a_N^{3/2}=\sqrt2\bigl((K+1)/K\bigr)^{3/2}\) and \(1\leq (K+1)/K\leq2\).
 
-Let \(U\) be the fixed compact set of rescaled powers, and fix \(J\subseteq E(\Gamma)\). In \eqref{decoration-coefficient-bound}, bound each edge factor outside \(J\) by the product of its side powers with exponent \(-3/4\). The sides of edges in \(J\) have exponent \(-3/2\). Lemma~\ref{side-convolution-bound} then bounds the face sums, including the marked-point factors and \(N^{-h}\rho_K^p\), by
+Let \(U\) be the fixed compact set of rescaled powers, and fix \(J\subseteq E(S)\). In \eqref{decoration-coefficient-bound}, bound each edge factor outside \(J\) by the product of its side powers with exponent \(-3/4\). The sides of edges in \(J\) have exponent \(-3/2\). Lemma~\ref{side-convolution-bound} then bounds the face sums, including the marked-point factors and \(N^{-h}\rho_K^p\), by
 \begin{equation}
- C_{\Gamma,U}N^{-h}(K+1)^ha_N^{(|E|-|J|)/2}
- \leq C_{\Gamma,U}a_N^{-(3h-|E|+|J|)/2}.
+ C_{S,U}N^{-h}(K+1)^ha_N^{(|E|-|J|)/2}
+ \leq C_{S,U}a_N^{-(3h-|E|+|J|)/2}.
  \label{nonleading-graph-bound}
 \end{equation}
 
-The second inequality uses \eqref{edge-scale-relation}. By Lemma~\ref{reduced-graph-lemma}, \(3h-|E|\geq0\), with equality exactly for trivalent \(\Gamma\). Since \(a_N\to\infty\), only that case with \(J=\varnothing\) can survive.
+The second inequality uses \eqref{edge-scale-relation}. By Lemma~\ref{reduced-graph-lemma}, \(3h-|E|\geq0\), with equality exactly for trivalent \(S\). Since \(a_N\to\infty\), only that case with \(J=\varnothing\) can survive.
 
-For trivalent \(\Gamma\), let \(H_\delta^{\mathrm{sing}}\) be the product using the singular part on every edge. Divide each end-chain and corner factor by its critical value; the resulting coefficients have uniformly summable tails by Lemma~\ref{uniform-fuss-estimates}. The edge asymptotic \eqref{decorated-edge-leading-asymptotic} and Lemma~\ref{moving-fiber-riemann} give
+For trivalent \(S\), let \(H_\delta^{\mathrm{sing}}\) be the product using the singular part on every edge. Divide each end-chain and corner factor by its critical value; the resulting coefficients have uniformly summable tails by Lemma~\ref{uniform-fuss-estimates}. The edge asymptotic \eqref{decorated-edge-leading-asymptotic} and Lemma~\ref{moving-fiber-riemann} give
 \[
- \rho_K^p\sum_{m\in\Lambda_\Gamma(n)}
-    \left(\prod_r m_{\zeta_r}\right)
+ \rho_K^p\sum_{m\in\Lambda_S(n)}
+    \left(\prod_r m_{\widehat{\zeta}_r}\right)
     [\mathbf z^m]H_\delta^{\mathrm{sing}}(\mathbf z)
  =\left(\frac{K a_N}{2\pi(K+1)^3}\right)^{|E|/2}W_\delta
-       \bigl(I_{\Gamma,\zeta}(x)+o(1)\bigr).
+       \bigl(I_{S,\widehat{\zeta}}(x)+o(1)\bigr).
 \]
 To justify the convolution, first restrict every side count to at least \(\eta a_N\). The local asymptotics are uniform there, and the normalized factors have total mass one. The coefficient bounds and the boundary estimate in Lemma~\ref{moving-fiber-riemann} then allow \(\eta\downarrow0\). The displayed \(o(1)\) is uniform after the factor \(\bigl(K a_N/(2\pi(K+1)^3)\bigr)^{|E|/2}W_\delta\) is removed. It can therefore be summed with these weights even when the number of decorations grows with \(K\).
 
@@ -1256,30 +1270,15 @@ Sum \(W_\delta\) using \eqref{critical-level-sum}. For a trivalent graph, \(|E|=
 Together with \(a_N=\alpha_KN^{2/3}\), this proves the theorem.
 \end{proof}
 
-For fixed \(h,s\), Lemma~\ref{reduced-graph-lemma} bounds the reduced graphs by \(3h\) edges, so only finitely many marked isomorphism classes \([(\Gamma,\zeta)]\) occur. The underlying trivalent isomorphism classes are independent of \(K\): each can be realized by replacing every edge by sufficiently many copies of
-\[
- 0,1,\ldots,K,\ldots,1,0
-\]
-and placing a marked point at a color-\(K\) corner on each marked side. The edge identifications, labeled oriented faces and marked sides remain unchanged. Summing the fixed-graph limit gives
-\begin{equation}
- N^{-h}\lambda_K^{-p}\mathfrak F_{K,h}(n)
- =\frac1{(8\pi^{3/2})^h}
-   \sum_{\substack{[(\Gamma,\zeta)]:\ \Gamma\text{ trivalent}\\|E(\Gamma)|-|V(\Gamma)|=h}}
-       I_{\Gamma,\zeta}(n/a_N)+o(1),
- \label{fixed-genus-limit-equation}
-\end{equation}
-
-The convergence is locally uniform for \(n/a_N\in(0,\infty)^s\).
-
 \subsection{A bound summable over all graphs}
 \label{all-reduced-diagrams-subsection}
 The fixed-graph limit does not yet justify summing over \(h\). We need bounds that remain effective as the graph grows, so we keep the edge-count dependence in the face convolutions and then count the reduced graphs. For very large topological index, a direct bound on the original Wick pairings controls the remaining tail.
 
 \begin{proposition}[Bound for a fixed ribbon graph]
 \label{one-pattern-bound}
-Let \(\Gamma\) be a connected ribbon graph with minimum degree at least three, marked sides \(\zeta\), \(|E|\) edges, and \(h=|E|-|V|>0\). For \(J\subseteq E(\Gamma)\), put \(k=|E|-|J|\). Then
+Let \(S\) be a connected ribbon graph with minimum degree at least three, marked sides \(\widehat{\zeta}\), \(|E|\) edges, and \(h=|E|-|V|>0\). For \(J\subseteq E(S)\), put \(k=|E|-|J|\). Then
 \begin{equation}
-\rho_K^p\sum_{m\in\Lambda_\Gamma(n)}\left(\prod_r m_{\zeta_r}\right)[\mathbf z^m]H_{K,\Gamma}^J(\mathbf z)
+\rho_K^p\sum_{m\in\Lambda_S(n)}\left(\prod_r m_{\widehat{\zeta}_r}\right)[\mathbf z^m]H_{K,S}^J(\mathbf z)
 \leq C_s^{|E|}(K+1)^h(p+|E|)^{k/2}(k+1)^{-k/2+s/2}.
 \label{one-diagram-bound}
 \end{equation}
@@ -1307,9 +1306,9 @@ Combining these bounds with \eqref{decoration-coefficient-bound} proves \eqref{o
 
 \medskip
 \noindent\textit{Counting the ribbon graphs.}
-For every integer \(q\geq1\), the number of isomorphism classes of connected ribbon graphs with \(s\) labeled oriented faces, marked sides \(\zeta\), minimum degree at least three, \(q\) edges, and \(|E|-|V|=h\) satisfies
+For every integer \(q\geq1\), the number of isomorphism classes of connected ribbon graphs with \(s\) labeled oriented faces, marked sides \(\widehat{\zeta}\), minimum degree at least three, \(q\) edges, and \(|E|-|V|=h\) satisfies
 \begin{equation}
-\#\{[(\Gamma,\zeta)]:|E(\Gamma)|=q,\ |E(\Gamma)|-|V(\Gamma)|=h\}
+\#\{[(S,\widehat{\zeta})]:|E(S)|=q,\ |E(S)|-|V(S)|=h\}
 \leq C_s^q q^{h+s}.
 \label{real-map-count}
 \end{equation}
@@ -1341,7 +1340,9 @@ This proves \eqref{real-map-count}.
 \label{all-graph-bound}
 Let \(K=o(N)\), and let \(U\) have compact closure contained in \((0,\infty)^s\). Suppose \(n/a_N\in U\). There is \(C=C(s,U)\) such that
 \begin{equation}
-N^{-h}\lambda_K^{-p}\mathfrak F_{K,h}(n)
+N^{-h}\lambda_K^{-p}
+\sum_{\substack{[(\Gamma,\zeta)]\\|E(\Gamma)|-|V(\Gamma)|=h}}
+\mathfrak F_{K,\Gamma,\zeta}(n)
 \leq C^h(h+1)^{-h/2+3s/2+2},
 \qquad 1\leq h\leq6p.
 \label{moderate-defect-bound}
@@ -1349,7 +1350,9 @@ N^{-h}\lambda_K^{-p}\mathfrak F_{K,h}(n)
 
 Moreover,
 \begin{equation}
-\sup_{n/a_N\in U}\sum_{h>6p}N^{-h}\lambda_K^{-p}\mathfrak F_{K,h}(n)
+\sup_{n/a_N\in U}\sum_{h>6p}N^{-h}\lambda_K^{-p}
+\sum_{\substack{[(\Gamma,\zeta)]\\|E(\Gamma)|-|V(\Gamma)|=h}}
+\mathfrak F_{K,\Gamma,\zeta}(n)
 \longrightarrow0.
 \label{large-defect-tail}
 \end{equation}
@@ -1357,7 +1360,9 @@ Moreover,
 Consequently, for an integer cut-off \(H\),
 \begin{equation}
 \lim_{H\to\infty}\limsup_{N\to\infty}
-\sup_{n/a_N\in U}\sum_{h\geq H}N^{-h}\lambda_K^{-p}\mathfrak F_{K,h}(n)=0.
+\sup_{n/a_N\in U}\sum_{h\geq H}N^{-h}\lambda_K^{-p}
+\sum_{\substack{[(\Gamma,\zeta)]\\|E(\Gamma)|-|V(\Gamma)|=h}}
+\mathfrak F_{K,\Gamma,\zeta}(n)=0.
 \label{all-graph-tail}
 \end{equation}
 
@@ -1365,9 +1370,11 @@ Consequently, for an integer cut-off \(H\),
 
 \begin{proof}
 \noindent\textit{The range \(h\leq6p\).}
-For each marked reduced graph, sum \eqref{one-diagram-bound} over the \(2^{|E|}\) sets \(J\). Then use \eqref{real-map-count} and sum over the edge counts \(h+1\leq q\leq3h\). Since \(p\asymp_Ua_N\) and \(a_N\geq c_Uh\), \eqref{edge-scale-relation} gives
+By \eqref{fully-contracted-diagram-function}, the sum over marked reduced graphs equals the grouped sum over \((S,\widehat{\zeta})\). For each such pair, sum \eqref{one-diagram-bound} over the \(2^{|E|}\) sets \(J\). Then use \eqref{real-map-count} and sum over the edge counts \(h+1\leq q\leq3h\). Since \(p\asymp_Ua_N\) and \(a_N\geq c_Uh\), \eqref{edge-scale-relation} gives
 \[
-N^{-h}\lambda_K^{-p}\mathfrak F_{K,h}(n)
+N^{-h}\lambda_K^{-p}
+\sum_{\substack{[(\Gamma,\zeta)]\\|E(\Gamma)|-|V(\Gamma)|=h}}
+\mathfrak F_{K,\Gamma,\zeta}(n)
 \leq C^hh^{s+2}
 \max_{0\leq k\leq3h}
 a_N^{-(3h-k)/2}h^h(k+1)^{-k/2+s/2}.
@@ -1413,7 +1420,8 @@ For nonnegative \(a_j\),
 \]
 By \eqref{matching-defect-identity}, the connected ribbon graph count satisfies
 \[
-\mathfrak F_{K,h}(n)
+\sum_{\substack{[(\Gamma,\zeta)]\\|E(\Gamma)|-|V(\Gamma)|=h}}
+\mathfrak F_{K,\Gamma,\zeta}(n)
 \leq[z^{p+h}]P_p(z)^{K+1}
 \leq\frac{((K+1)p(p-1))^{p+h}}{(p+h)!}.
 \]
@@ -1448,7 +1456,7 @@ We return to the tree and cycle terms set aside in Section~\ref{full-diagram-sec
 \subsection{Tree and cycle contributions}
 \label{exceptional-diagram-subsection}
 
-We compute the tree count \(\mathfrak F_{K,-1}(n)\) and the one-face and two-face cycle counts \(\mathfrak F_{K,0}(n)\) and \(\mathfrak F_{K,0}(n_1,n_2)\) from Proposition~\ref{marked-reduced-cumulant-expansion}.
+We compute the tree and cycle cardinalities in Proposition~\ref{marked-reduced-cumulant-expansion}, first for one face and then for two faces.
 
 Trees are counted by the same Fuss--Catalan series. A cycle becomes a closed sequence of blocks when cut at a lower turn; the trace sums the matching colors at the cut, and the logarithm accounts for the cyclic choice of a cut. To count the cycles, define
 \[
@@ -1460,10 +1468,10 @@ For a one-face cycle, the regular neighborhood is a M\"obius band. Each lower tu
 
 For a two-face cycle, the regular neighborhood is an annulus. A cut on face 1 has \(r\) possible positions, and that face's orientation fixes the reading direction. The prescribed orientation of face 2 may agree or disagree, giving two ribbon graph classes distinguished by these face directions. The corner table gives the same cut-chain generating function in both cases. There are \(n_1n_2\) choices of the original marks. Summing over \(r\) gives
 \begin{align}
- \mathfrak F_{K,0}(n)
+ \#\{\Upsilon\in\mathscr R_K^{\mathrm{conn}}(n):h(\Upsilon)=0\}
  &=\frac n2[z^n]\mathcal L_K(z,z),
  \label{one-face-cycle-series}\\
- \mathfrak F_{K,0}(n_1,n_2)
+ \#\{\Upsilon\in\mathscr R_K^{\mathrm{conn}}(n_1,n_2):h(\Upsilon)=0\}
  &=2n_1n_2[u^{n_1}v^{n_2}]\mathcal L_K(u,v).
  \label{two-face-cycle-series}
 \end{align}
@@ -1474,19 +1482,19 @@ The cuts lie on the cycle boundary, whereas the original face marks may lie at a
 \label{one-face}
 For \(n\geq1\),
 \begin{align}
-\mathfrak F_{K,-1}(n) &= [z^n]F_K(z),
+\#\{\Upsilon\in\mathscr R_K^{\mathrm{conn}}(n):h(\Upsilon)=-1\} &= [z^n]F_K(z),
 \label{one-face-tree-exact}
 \\
-\mathfrak F_{K,0}(n) &= \frac{K(K+1)}{2} [t^{n-2}] \frac{(1+t)^{(K+1)n-1}}{1-Kt}.
+\#\{\Upsilon\in\mathscr R_K^{\mathrm{conn}}(n):h(\Upsilon)=0\} &= \frac{K(K+1)}{2} [t^{n-2}] \frac{(1+t)^{(K+1)n-1}}{1-Kt}.
 \label{one-face-cycle-exact}
 \end{align}
 
 The tree coefficients are given by \eqref{Fuss-Catalan-coefficients}, and the cycle coefficient is zero when \(n=1\). If \(K=K_N=o(N)\), then, locally uniformly for \(x=n/a_N\in(0,\infty)\),
 \begin{align}
-N\lambda_K^{-n}\mathfrak F_{K,-1}(n) &= \frac{1}{2\sqrt\pi\,x^{3/2}}+o(1),
+N\lambda_K^{-n}\#\{\Upsilon\in\mathscr R_K^{\mathrm{conn}}(n):h(\Upsilon)=-1\} &= \frac{1}{2\sqrt\pi\,x^{3/2}}+o(1),
 \label{one-face-tree-limit}
 \\
-\lambda_K^{-n}\mathfrak F_{K,0}(n) &= \frac14+o(1).
+\lambda_K^{-n}\#\{\Upsilon\in\mathscr R_K^{\mathrm{conn}}(n):h(\Upsilon)=0\} &= \frac14+o(1).
 \label{one-face-cycle-limit}
 \end{align}
 
@@ -1509,7 +1517,10 @@ Consequently,
 \]
 Lagrange inversion and \eqref{one-face-cycle-series} give
 \[
-\mathfrak F_{K,0}(n) = \frac K2[t^{n-1}] \left( \frac{(1+t)^{(K+1)n}}{1-Kt} -(1+t)^{(K+1)n-1} \right),
+\begin{aligned}
+&\#\{\Upsilon\in\mathscr R_K^{\mathrm{conn}}(n):h(\Upsilon)=0\}\\
+&\quad=\frac K2[t^{n-1}] \left( \frac{(1+t)^{(K+1)n}}{1-Kt} -(1+t)^{(K+1)n-1} \right),
+\end{aligned}
 \]
 which simplifies to \eqref{one-face-cycle-exact}.
 
@@ -1521,7 +1532,7 @@ Together with the definition of \(\alpha_K\), this proves \eqref{one-face-tree-l
 
 For the cycle limit, let \(Y_{K,n}\) have the binomial distribution with \((K+1)n-1\) trials and success probability \(\frac{1}{K+1}\). Expanding the last factor in \eqref{one-face-cycle-exact} gives the exact identity
 \[
-\lambda_K^{-n}\mathfrak F_{K,0}(n) = \frac12\mathbb P\{Y_{K,n}\leq n-2\}.
+\lambda_K^{-n}\#\{\Upsilon\in\mathscr R_K^{\mathrm{conn}}(n):h(\Upsilon)=0\} = \frac12\mathbb P\{Y_{K,n}\leq n-2\}.
 \]
 Its mean is \(n-(K+1)^{-1}\), and its variance is
 \[
@@ -1538,15 +1549,20 @@ This proves \eqref{one-face-cycle-limit}.
 \label{two-faces}
 For \(n_1,n_2\geq1\),
 \begin{equation}
-\mathfrak F_{K,0}(n_1,n_2)
-=\frac{2Kn_1n_2}{(K+1)(n_1+n_2)}
+\begin{aligned}
+&\#\{\Upsilon\in\mathscr R_K^{\mathrm{conn}}(n_1,n_2):h(\Upsilon)=0\}\\
+&\quad=\frac{2Kn_1n_2}{(K+1)(n_1+n_2)}
  \binom{(K+1)n_1}{n_1}\binom{(K+1)n_2}{n_2}.
+\end{aligned}
 \label{two-faces-exact}
 \end{equation}
 
 Uniformly for \(K\geq1\), as \(n_1,n_2\to\infty\) with \(n_1/n_2\) in a compact subset of \((0,\infty)\),
 \begin{equation}
-\lambda_K^{-n_1-n_2}\mathfrak F_{K,0}(n_1,n_2) = \frac{\sqrt{n_1n_2}}{\pi(n_1+n_2)} \left(1+O(n_1^{-1}+n_2^{-1})\right).
+\begin{aligned}
+&\lambda_K^{-n_1-n_2}\#\{\Upsilon\in\mathscr R_K^{\mathrm{conn}}(n_1,n_2):h(\Upsilon)=0\}\\
+&\quad=\frac{\sqrt{n_1n_2}}{\pi(n_1+n_2)} \left(1+O(n_1^{-1}+n_2^{-1})\right).
+\end{aligned}
 \label{two-faces-asymptotic}
 \end{equation}
 
@@ -1572,7 +1588,7 @@ Since
 \]
 formula \eqref{two-face-cycle-series} gives
 \begin{align*}
-\mathfrak F_{K,0}(n_1,n_2)
+\#\{\Upsilon\in\mathscr R_K^{\mathrm{conn}}(n_1,n_2):h(\Upsilon)=0\}
 &=2\sum_{\ell=1}^{\min\{n_1,Kn_2\}}\ell A_\ell,\\
 A_\ell&=\binom{(K+1)n_1}{n_1-\ell}\binom{(K+1)n_2}{n_2+\ell}.
 \end{align*}
@@ -1610,9 +1626,9 @@ Fix \(s\) and \(0<\varepsilon<M<\infty\). For \(1\leq j\leq s\), put
 \]
 By \eqref{same-edge-coordinate}, \(\widehat x=x+O(N^{-2/3})\) uniformly for \(x\in[\varepsilon,M]^s\). Both vectors therefore lie in a fixed compact subset of \((0,\infty)^s\) for all large \(N\).
 
-For each fixed \(h>0\), equation \eqref{fixed-genus-limit-equation} gives the same finite sum of graph integrals for both ensembles, evaluated at \(x\) and \(\widehat x\). By Lemma~\ref{moving-fiber-riemann}, these integrals are continuous, so the contributions differ by \(o(1)\) uniformly. The exceptional limits \eqref{one-face-tree-limit}, \eqref{one-face-cycle-limit} and \eqref{two-faces-asymptotic} are continuous and independent of \(K\), giving the comparison for \(h=-1,0\) as well.
+Fix an integer cutoff \(H\geq1\). Use \eqref{fully-contracted-diagram-function} to group the marked reduced graphs by \((S,\widehat{\zeta})\). Since \(|E(S)|\leq3h\), only finitely many fully contracted classes satisfy \(0<h<H\). These classes are defined without colors, so the same set indexes both ensembles. For each class, Theorem~\ref{fixed-diagram-limit} gives the same limiting contribution at \(x\) and \(\widehat x\), with zero limit unless \(S\) is trivalent. The integrals in that theorem are continuous by Lemma~\ref{moving-fiber-riemann}, so the sum of these contributions differs by \(o(1)\) uniformly.
 
-For a fixed cutoff \(H\geq1\), the sum of differences over \(-1\leq h<H\) tends uniformly to zero. The tail bound \eqref{all-graph-tail} applies to both \(K=K_N\) and \(K=1\). Letting first \(N\to\infty\) and then \(H\to\infty\) gives
+The exceptional limits \eqref{one-face-tree-limit}, \eqref{one-face-cycle-limit} and \eqref{two-faces-asymptotic} are continuous and independent of \(K\). Together with the face counts in Proposition~\ref{marked-reduced-cumulant-expansion}, they give the comparison for the tree and cycle terms. Thus the sum of differences over \(-1\leq h<H\) tends uniformly to zero. The tail bound \eqref{all-graph-tail} applies to both \(K=K_N\) and \(K=1\). Letting first \(N\to\infty\) and then \(H\to\infty\) gives
 \begin{equation}
  \kappa\bigl(T_{N,K}(n_1),\ldots,T_{N,K}(n_s)\bigr)
  -\kappa\bigl(T_{N,1}(\widehat n_1),\ldots,

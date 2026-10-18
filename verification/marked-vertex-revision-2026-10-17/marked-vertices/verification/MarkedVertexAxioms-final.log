@@ -1,0 +1,70 @@
+Toolchain: leanprover/lean4:v4.32.1
+Mode: check only
+Source: C:\Users\Guangyi Zou\Documents\Codex\2026-10-14\tr\reviews\ginibre-minor-revision-2026-10-17\marked-vertices\lean\MarkedVertexAxioms.lean
+Source SHA256: 4A847D105C3D98E8B0AE7C15A93A98B57268F34B56AF45163B03648D16889EAC
+Checked UTC: 2026-10-18T06:37:47.4656439Z
+'GinibreProducts.Ribbon.MarkedVertexDegreeData.defect_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.MarkedVertexDegreeData.defect_pos_iff_not_all_degree_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.MarkedVertexDegreeData.vertex_le_two_defect_add_bivalent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.MarkedVertexDegreeData.edge_le_three_defect_add_bivalent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.MarkedVertexDegreeData.three_defect_add_bivalent_sub_edge_eq_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.MarkedVertexDegreeData.edge_eq_three_defect_add_bivalent_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.MarkedVertexDegreeData.bivalentCount_le_of_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.bivalentCount_le_marks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.defect_pos_of_not_all_degree_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.edge_le_three_defect_add_bivalent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.vertex_le_two_defect_add_bivalent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.deficit_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.trivalent_higher_iff_edge_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.edge_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.trivalent_higher_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.card_retainedMapIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.exists_standardRetainedMarkedMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.bivalentCount_eq_of_flagIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.retainedClassBivalentCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.retainedClassBivalentCount_le_marks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.retainedClass_edge_le_three_defect_add_bivalent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.retainedClass_vertex_le_two_defect_add_bivalent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Exit code: 0

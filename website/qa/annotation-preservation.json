@@ -1,13 +1,13 @@
 {
   "status": "passed",
-  "originalSha256": "4e36fb7b5cea9b34be91a47c855148f5f6418c7097fc6544c99b560b3289f2a6",
-  "annotatedSha256": "eda5d29b7f5129a9fa75bef6468aea087d071c70c6ab370f1c24d18fa190f48e",
-  "recoveredOriginalSha256": "4e36fb7b5cea9b34be91a47c855148f5f6418c7097fc6544c99b560b3289f2a6",
+  "originalSha256": "f005eb12584e5888b8d99071e4de7faa2b6c647db68438e24b81cd0944108a43",
+  "annotatedSha256": "901f6797f3b889688f6554c53e6ca3a6c58fbff5ee3f2cb4545b1ee973e9c5fa",
+  "recoveredOriginalSha256": "f005eb12584e5888b8d99071e4de7faa2b6c647db68438e24b81cd0944108a43",
   "originalRecoveredExactly": true,
   "byteExactRecovery": true,
   "mathematicalContentChanged": false,
   "statementCount": 36,
-  "annotationCount": 167,
+  "annotationCount": 189,
   "statements": [
     {
       "id": "main-theorem",
@@ -58,47 +58,65 @@
         "GinibreProducts.Ribbon.TraceCorePruning.extract",
         "GinibreProducts.Ribbon.FlagMap.LocalSuppressionData",
         "GinibreProducts.Ribbon.FiniteOrientedRibbon.suppress",
-        "GinibreProducts.Ribbon.RibbonSuppressionTransport",
-        "GinibreProducts.Ribbon.RibbonPruningTransport.assignedReducedSide"
+        "GinibreProducts.Ribbon.TraceRetainedMarkedCore",
+        "GinibreProducts.Ribbon.TraceRetainedMarkedCore.extract",
+        "GinibreProducts.Ribbon.TraceRetainedMarkedCore.markedCorner_origin",
+        "GinibreProducts.Ribbon.TraceRetainedMarkedCore.exists_standardRetainedMarkedClass",
+        "GinibreProducts.Ribbon.MarkedFlagSuppressionReduction",
+        "GinibreProducts.Ribbon.MarkedFlagSuppressionReduction.markedCorner_survives",
+        "GinibreProducts.Ribbon.FiniteOrientedRibbon.exists_markPreserving_suppression",
+        "GinibreProducts.Ribbon.MarkedFlagSuppressionReduction.order_independent",
+        "GinibreProducts.Ribbon.MarkedFlagSuppressionReduction.standardClass_eq",
+        "GinibreProducts.Ribbon.TraceRetainedMarkedCore.exists_markedComparison",
+        "GinibreProducts.Ribbon.TraceRetainedMarkedCore.edgeCount_eq",
+        "GinibreProducts.Ribbon.TraceRetainedMarkedCore.retained_standardCharts_class_eq"
       ]
     },
     {
       "id": "reduced-diagram-definition",
       "number": "2.5",
       "references": [
-        "GinibreProducts.Ribbon.ActualMapClass.MarkedMap",
-        "GinibreProducts.Ribbon.ActualMapClass.Classes",
-        "GinibreProducts.Ribbon.TraceReducedCore",
-        "GinibreProducts.Ribbon.TraceReducedCore.markedSide",
-        "GinibreProducts.Ribbon.TraceReducedCore.exists_standardMarkedClass"
+        "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap",
+        "GinibreProducts.Ribbon.ActualMapClass.RetainedClasses",
+        "GinibreProducts.Ribbon.MarkedFlagSuppressionReduction.order_independent",
+        "GinibreProducts.Ribbon.MarkedFlagSuppressionReduction.standardClass_eq",
+        "GinibreProducts.Ribbon.TraceRetainedMarkedCore.exists_markedComparison",
+        "GinibreProducts.Ribbon.TraceRetainedMarkedCore.edgeCount_eq",
+        "GinibreProducts.Ribbon.TraceRetainedMarkedCore.retained_standardCharts_class_eq"
       ]
     },
     {
       "id": "reduced-graph-lemma",
       "number": "2.6",
       "references": [
-        "GinibreProducts.Ribbon.ReducedDegreeData.vertex_le_two_defect",
-        "GinibreProducts.Ribbon.ReducedDegreeData.edge_le_three_defect",
-        "GinibreProducts.Ribbon.ReducedDegreeData.three_defect_sub_edge_eq_sum",
-        "GinibreProducts.Ribbon.ReducedDegreeData.defect_add_one_le_edge",
-        "GinibreProducts.Ribbon.ReducedDegreeData.edge_eq_three_defect_iff"
+        "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.bivalentCount",
+        "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.bivalentCount_le_marks",
+        "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.defect_pos_of_not_all_degree_two",
+        "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.edge_le_three_defect_add_bivalent",
+        "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.vertex_le_two_defect_add_bivalent",
+        "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.deficit_identity",
+        "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.trivalent_higher_iff_edge_eq"
       ]
     },
     {
       "id": "marked-reduction-fibre-definition",
       "number": "2.7",
       "references": [
-        "GinibreProducts.Ribbon.TracePositiveClassFibre.Fibre",
-        "GinibreProducts.Ribbon.connectedGraphDefectCount",
-        "GinibreProducts.Ribbon.TracePositiveClassFibre.Matching",
-        "GinibreProducts.Ribbon.TracePositiveClassFibre.ClassIndex",
-        "GinibreProducts.Ribbon.TracePositiveClassFibre.classIndex"
+        "GinibreProducts.Ribbon.TraceRetainedClassFibre.reduction",
+        "GinibreProducts.Ribbon.TraceRetainedClassFibre.standardMap",
+        "GinibreProducts.Ribbon.TraceRetainedClassFibre.standardMap_chart",
+        "GinibreProducts.Ribbon.TraceRetainedClassFibre.classIndex",
+        "GinibreProducts.Ribbon.TraceRetainedClassFibre.Fibre",
+        "GinibreProducts.Ribbon.TraceRetainedMarkedCore.exists_markedComparison",
+        "GinibreProducts.Ribbon.TraceRetainedMarkedCore.edgeCount_eq",
+        "GinibreProducts.Ribbon.TraceRetainedMarkedCore.retained_standardCharts_class_eq"
       ]
     },
     {
       "id": "marked-reduced-cumulant-expansion",
       "number": "2.8",
       "references": [
+        "GinibreProducts.Ribbon.connectedGraphDefectCount",
         "GinibreProducts.Ribbon.jointCumulant_eq_grouped_graph_defect_sum",
         "GinibreProducts.Ribbon.jointCumulant_eq_tree_cycle_positive_defects",
         "GinibreProducts.Ribbon.TracePositiveClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
@@ -106,7 +124,9 @@
         "GinibreProducts.Ribbon.traceGraph_dimensionWeight_cycle",
         "GinibreProducts.Ribbon.traceMatching_defect_neg_one_faces_eq_one",
         "GinibreProducts.Ribbon.FlagMap.degreeTwoCycleFace_card",
-        "GinibreProducts.Ribbon.TraceCorePruning.cycleTraceFace_card"
+        "GinibreProducts.Ribbon.TraceCorePruning.cycleTraceFace_card",
+        "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
+        "GinibreProducts.Ribbon.TraceRetainedClassFibre.sum_retainedFibres_eq_sum_fullySuppressedFibres"
       ]
     },
     {
@@ -366,7 +386,9 @@
         "GinibreProducts.ActualPositiveCounts.positiveDefectCounts",
         "GinibreProducts.Limits.ActualFixedDefect.eventuallyModerateDominated_of_counts",
         "GinibreProducts.Ribbon.connectedGraphDefectImage_high_tail_uniformly_small",
-        "GinibreProducts.Limits.ActualFixedDefect.uniformImageTails_of_counts"
+        "GinibreProducts.Limits.ActualFixedDefect.uniformImageTails_of_counts",
+        "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
+        "GinibreProducts.Ribbon.TraceRetainedClassFibre.sum_retainedFibres_eq_sum_fullySuppressedFibres"
       ]
     },
     {

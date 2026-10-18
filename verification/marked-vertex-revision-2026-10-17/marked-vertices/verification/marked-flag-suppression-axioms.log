@@ -1,0 +1,34 @@
+'GinibreProducts.Ribbon.FiniteOrientedRibbon.exists_markPreserving_suppression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.MarkedFlagSuppressionReduction.transport_with_degree_history' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.MarkedFlagSuppressionReduction.vertex_range_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedMarkedCore.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedMarkedCore.ofPruning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedMarkedCore.exists_standardRetainedMarkedClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedMarkedCore.edge_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedMarkedCore.toTraceReducedCore' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedMarkedCore.toTraceReducedCore_mark' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.MarkedFlagSuppressionReduction.order_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.MarkedFlagSuppressionReduction.standardClass_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedMarkedCore.exists_markedComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedMarkedCore.edgeCount_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedMarkedCore.retained_standardCharts_class_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

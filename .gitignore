@@ -63,3 +63,7 @@ __pycache__/
 !verification/ConvolutionAlignment.lean
 !verification/convolution-axiom-audit.log
 !verification/convolution-axiom-validation.log
+!/verification/marked-vertex-revision-2026-10-17/
+!/verification/marked-vertex-revision-2026-10-17/**
+!website/qa/marked-vertex-review/**
+!website/qa/*.log
