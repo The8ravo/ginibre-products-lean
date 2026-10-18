@@ -3,9 +3,9 @@
   "checkedUtc": "2026-10-18T07:17:56.546651+00:00",
   "canonicalSourceSha256": "f005eb12584e5888b8d99071e4de7faa2b6c647db68438e24b81cd0944108a43",
   "annotatedSourceSha256": "d376f483a17c1afa66a398655aca3f27548ce330295658ddba3352e86ba5754a",
-  "desktopStandaloneSourceSha256": "62e8a0c4488eea7eabfbeb5c0dcea4809d3a4da9c36a31f9c4505996f497e635",
+  "desktopStandaloneSourceSha256": "1c886ace69bfa0c03f495e42e2422297246f6a25202e8cfacb402b4cd0b72d6e",
   "downloadAnnotatedTexSha256": "d376f483a17c1afa66a398655aca3f27548ce330295658ddba3352e86ba5754a",
-  "pdfSha256": "8ec0f742f439ec93248038e52dd22fbeb20cfc8797cc5e861ccbf0cd3631795f",
+  "pdfSha256": "0915c47105f3e8140f8df79354c8bac46802e52a6b718119ceee59f49bd0cd0d",
   "pdfPages": 33,
   "mainTheoremTexSha256": "7a4ba02f0b3dd7a753f3f0a30c8fa8d68d5bdd251870d15aa3bf3c18c67adf72",
   "mainTheoremLeanSourceSha256": "50edb83da2b30c0239b6cb4bb374a21074cdee93bffcc661d9909d913b8ec6ab",
@@ -204,5 +204,28 @@
       "sha256": "494c3184d2859ccc5e79c7c982d145ebf714a4ad9f670af284817e51e2718d3a"
     }
   ],
-  "auditScopeNote": "Copied independent review reports preserve their own stated snapshots and scopes; they are not rewritten as a new audit of every analytic lemma. The final source/hash identity is recorded separately above. The mathematical review's optional Figure 6 caption suggestion was subsequently applied."
+  "auditScopeNote": "Copied independent review reports preserve their own stated snapshots and scopes; they are not rewritten as a new audit of every analytic lemma. The final source/hash identity is recorded separately above. The mathematical review's optional Figure 6 caption suggestion was subsequently applied.",
+  "presentationUpdate": {
+    "checkedUtc": "2026-10-18T07:44:13.239600+00:00",
+    "scope": "Figure 2(c): remove lower repeated expectation; use color a-1,a in the endpoint circles, matching panel b.",
+    "canonicalTexUnchanged": true,
+    "annotatedTexUnchanged": true,
+    "captionUnchanged": true,
+    "mathematicalTextUnchanged": true,
+    "leanSourcesUnchanged": 546,
+    "leanRebuildNeeded": false,
+    "standaloneTexSha256": "1c886ace69bfa0c03f495e42e2422297246f6a25202e8cfacb402b4cd0b72d6e",
+    "pdfSha256": "0915c47105f3e8140f8df79354c8bac46802e52a6b718119ceee59f49bd0cd0d",
+    "figureSourceSha256": "6eb031eceeabf9888aaf21043905b5cc4fa3a12bcc936bf2d36249550c86e2a0",
+    "figurePdfSha256": "c3c379d39598330a133d54d0057cbd39b8adad724f16bde991ca3d041aa310fe",
+    "figureSvgSha256": "8d7ba43b610ac1e7336cc1ab1a22c512f6eafc39b08502dbb52c73b97d7210c4",
+    "nativeTexCompilation": "passed",
+    "pdfVisualReview": "passed",
+    "pdfPages": 33,
+    "frontendRender": "passed",
+    "frontendNavigation": "passed",
+    "mathFormulas": 918,
+    "mathErrors": 0,
+    "liveBrowserInspection": "not repeated; the previous browser-control infrastructure was unavailable"
+  }
 }

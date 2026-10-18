@@ -1,0 +1,23 @@
+{
+  "checkedUtc": "2026-10-18T07:44:13.239600+00:00",
+  "scope": "Figure 2(c): remove lower repeated expectation; use color a-1,a in the endpoint circles, matching panel b.",
+  "canonicalTexUnchanged": true,
+  "annotatedTexUnchanged": true,
+  "captionUnchanged": true,
+  "mathematicalTextUnchanged": true,
+  "leanSourcesUnchanged": 546,
+  "leanRebuildNeeded": false,
+  "standaloneTexSha256": "1c886ace69bfa0c03f495e42e2422297246f6a25202e8cfacb402b4cd0b72d6e",
+  "pdfSha256": "0915c47105f3e8140f8df79354c8bac46802e52a6b718119ceee59f49bd0cd0d",
+  "figureSourceSha256": "6eb031eceeabf9888aaf21043905b5cc4fa3a12bcc936bf2d36249550c86e2a0",
+  "figurePdfSha256": "c3c379d39598330a133d54d0057cbd39b8adad724f16bde991ca3d041aa310fe",
+  "figureSvgSha256": "8d7ba43b610ac1e7336cc1ab1a22c512f6eafc39b08502dbb52c73b97d7210c4",
+  "nativeTexCompilation": "passed",
+  "pdfVisualReview": "passed",
+  "pdfPages": 33,
+  "frontendRender": "passed",
+  "frontendNavigation": "passed",
+  "mathFormulas": 918,
+  "mathErrors": 0,
+  "liveBrowserInspection": "not repeated; the previous browser-control infrastructure was unavailable"
+}

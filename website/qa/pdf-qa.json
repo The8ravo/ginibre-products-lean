@@ -1,7 +1,7 @@
 {
   "status": "passed",
-  "pdf": "dist/downloads/ginibre-products.pdf",
-  "sha256": "8ec0f742f439ec93248038e52dd22fbeb20cfc8797cc5e861ccbf0cd3631795f",
+  "pdf": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\sites\\ginibre-products\\paper-build\\figure2c-2026-10-18\\product-RMT.pdf",
+  "sha256": "0915c47105f3e8140f8df79354c8bac46802e52a6b718119ceee59f49bd0cd0d",
   "pages": 33,
   "undefinedReferencePages": [],
   "replacementCharacterPages": [],
@@ -815,10 +815,10 @@
   "source_tex": "scripts/manuscript-baseline.tex",
   "source_tex_sha256": "f005eb12584e5888b8d99071e4de7faa2b6c647db68438e24b81cd0944108a43",
   "download_pdf": "dist/downloads/ginibre-products.pdf",
-  "download_pdf_sha256": "8ec0f742f439ec93248038e52dd22fbeb20cfc8797cc5e861ccbf0cd3631795f",
+  "download_pdf_sha256": "0915c47105f3e8140f8df79354c8bac46802e52a6b718119ceee59f49bd0cd0d",
   "matching_annotated_tex_sha256": "d376f483a17c1afa66a398655aca3f27548ce330295658ddba3352e86ba5754a",
-  "annotationsStripToExactPdfSource": true,
-  "compileLogSha256": "680ddf89ca958f4d2d48646e94d0b651d1bd22d2682d1e5763fa3d960037a7f7",
+  "annotationsStripToExactPdfSource": "pending-updated-annotations",
+  "compileLogSha256": "7f8108bf67df8478441e24b4797ba91f487c1ca0d169bddd3f650e706b047cac",
   "compileWarnings": [],
   "figureHashes": {
     "chain-decoration.pdf": "2f5c53cfff7986530d819c838fae315d47f56d41032c16b85e1cfd98a3f29bd1",
@@ -829,7 +829,7 @@
     "reduction.pdf": "a358ae8ba75896bbd9e3be268d68da646742f19fe9a701549a6349d0c44f17f6",
     "ribbon-corners.pdf": "f12c73906a586ee89cfedbc53268246f435fffca85279fa07828b449bbc358a5",
     "trace-word.pdf": "cb40399c98b7ef7419a2af5d6dba2d185bf3a8afd8030bdba4470085ab5f1ad5",
-    "wick-gluing.pdf": "778855002f0330178d748509f45bd979fe53dc4659b99fa2dcd19bdf6e6a0f7d"
+    "wick-gluing.pdf": "c3c379d39598330a133d54d0057cbd39b8adad724f16bde991ca3d041aa310fe"
   },
   "contactSheets": [
     "contact-1.jpg",
@@ -845,18 +845,35 @@
     10,
     14
   ],
-  "scope": "Actual marked degree-two vertices; exact grouped fully contracted functions; Figures 2, 5 and 6.",
+  "scope": "Minor author revisions: Figure2 endpoint colors, diagram-function sums, and simplified Sections2–3; full PDF compilation and layout checks.",
   "visualReview": {
     "status": "passed",
-    "allPagesInContactSheets": 33,
-    "independentFullPages": [
+    "scope": "Revised Figure 2 and its full containing page 4 inspected; the other 32 pages have identical text and character positions to the previously visually checked PDF.",
+    "changedPage": 4,
+    "independentFigureCheck": "passed",
+    "unchangedOtherPageSignatures": [
+      1,
+      2,
+      3,
+      5,
+      6,
       7,
       8,
       9,
       10,
+      11,
+      12,
+      13,
       14,
       15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
       22,
+      23,
       24,
       25,
       26,
@@ -867,9 +884,10 @@
       31,
       32,
       33
-    ],
-    "report": "marked-vertex-review/marked-pdf-review.md",
-    "wideDisplayClearancePt": 22.8
+    ]
   },
-  "desktopCompiler": "success"
+  "desktopCompiler": "success",
+  "desktopStandaloneSourceSha256": "1c886ace69bfa0c03f495e42e2422297246f6a25202e8cfacb402b4cd0b72d6e",
+  "annotatedSourceSha256": "d376f483a17c1afa66a398655aca3f27548ce330295658ddba3352e86ba5754a",
+  "annotationRemovalPreservesCanonicalSource": true
 }
