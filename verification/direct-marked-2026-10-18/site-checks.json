@@ -1,0 +1,58 @@
+{
+  "status": "passed",
+  "checkedUtc": "2026-10-19T01:59:01.798114+00:00",
+  "checks": [
+    {
+      "name": "proof-index",
+      "exitCode": 0
+    },
+    {
+      "name": "paper",
+      "exitCode": 0
+    },
+    {
+      "name": "source-package",
+      "exitCode": 0
+    },
+    {
+      "name": "math",
+      "exitCode": 0
+    },
+    {
+      "name": "parser",
+      "exitCode": 0
+    },
+    {
+      "name": "navigation",
+      "exitCode": 0
+    },
+    {
+      "name": "packaging",
+      "exitCode": 0
+    },
+    {
+      "name": "frontend-render",
+      "exitCode": 0
+    },
+    {
+      "name": "frontend-navigation",
+      "exitCode": 0
+    },
+    {
+      "name": "statement-coverage",
+      "exitCode": 0
+    },
+    {
+      "name": "navigation-coverage",
+      "exitCode": 0
+    }
+  ],
+  "modulesVerified": 580,
+  "leanCertificateCheckedUtc": "2026-10-19T01:58:51.9130578Z",
+  "selectedPaperDeclarations": 431,
+  "numberedStatements": 37,
+  "figures": 9,
+  "inlineSymbolLinks": 482,
+  "explicitLeanReferences": 229,
+  "equationLinks": 71
+}

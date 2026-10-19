@@ -1,16 +1,16 @@
 {
   "status": "verified",
-  "checkedUtc": "2026-10-18T07:16:41.3830222Z",
+  "checkedUtc": "2026-10-19T01:58:51.9130578Z",
   "mainTheoremProved": true,
   "mainSupremumProved": true,
   "sourceClosureFreshlyBuilt": true,
   "compilerExitCode": 0,
   "auditedClosedTargets": 2,
-  "modulesVerified": 546,
+  "modulesVerified": 580,
   "buildLog": "verification/main-closure-fresh-build.log",
-  "buildLogSha256": "C345D7B286D55FA690B15605BB2A8CE34A6B647E76CD0B03D5E25CBC83BA43F4",
+  "buildLogSha256": "D269BA81F779C127FB7C65A14D4EEB8D19E5326A2CAA4BDBB27F15AD26115E29",
   "auditLog": "verification/main-completion-fresh-audit.log",
-  "auditLogSha256": "0B8D40D849F7A090A2B4006D56EEA45EE654CBBC6805ED4ED9DB2BE2A782EB88",
+  "auditLogSha256": "530CEB91C2FC84D6370EB0BE01FEFCBBD599642F15A1931F9FBFDC14F7DAC2D8",
   "permittedAxioms": [
     "propext",
     "Classical.choice",
@@ -3835,11 +3835,249 @@
       "objectSha256": "BD8CC7B115CFFADB0FADFAB3D0020E613377451EE2A311D1286C64BB86CB5794"
     },
     {
+      "module": "GinibreProducts.Decorations.MarkedBivalentMass",
+      "source": "GinibreProducts/Decorations/MarkedBivalentMass.lean",
+      "sourceSha256": "78416CC8299F0D87C41E2F8D9911CB60AB222BB9805E8256C9DADA6F7F1EF0CA",
+      "object": ".lake/build/lib/lean/GinibreProducts/Decorations/MarkedBivalentMass.olean",
+      "objectSha256": "70137BDD7B20B83E8CB1140D86B7355A4D3B77345E8213167FC6DA5261E46EED"
+    },
+    {
+      "module": "GinibreProducts.Decorations.BivalentLocalCoordinates",
+      "source": "GinibreProducts/Decorations/BivalentLocalCoordinates.lean",
+      "sourceSha256": "C70AC89CFEFBDE7CF089DCEFF6DF3815C7F04D11BA64970127EC03C257EFA290",
+      "object": ".lake/build/lib/lean/GinibreProducts/Decorations/BivalentLocalCoordinates.olean",
+      "objectSha256": "C8A511653253A9DF6ACCBA5683EF105C0F9D20C19518CA46ED30D3026B6A9A41"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.VertexRotationDegree",
+      "source": "GinibreProducts/Ribbon/VertexRotationDegree.lean",
+      "sourceSha256": "50381BFCA8180A0415E01B83E5CD028B7A5512DDDAE4D6D9DADA1DB90D609C5D",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/VertexRotationDegree.olean",
+      "objectSha256": "4F5FAF8DB89E4AB799EAAC0301FDDBE398520AC31E3A094A129BDB7D42ACCF00"
+    },
+    {
+      "module": "GinibreProducts.Decorations.MarkedGraphCriticalMass",
+      "source": "GinibreProducts/Decorations/MarkedGraphCriticalMass.lean",
+      "sourceSha256": "130B8D15D8CE797AFDD99A3D407B4518C9A5324BFE34764B77FABF28D09B4607",
+      "object": ".lake/build/lib/lean/GinibreProducts/Decorations/MarkedGraphCriticalMass.olean",
+      "objectSha256": "D8CA25CBB03A16B1732F3948EF0221B9864D840393A573E6AFB6B90DB3F5F226"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.FixedCornerPointings",
+      "source": "GinibreProducts/Ribbon/FixedCornerPointings.lean",
+      "sourceSha256": "2800895C43DC25A799462B1B03D8037C5A035C2820390FC536B79955BD15DEB7",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/FixedCornerPointings.olean",
+      "objectSha256": "A68C3F4A2982ED832E8B987EA82507E513A103B34CF5ABA5C3D9414E0E8D2EB5"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.RetainedLeadingGraphs",
+      "source": "GinibreProducts/Ribbon/RetainedLeadingGraphs.lean",
+      "sourceSha256": "650EE75F37D76AF1E26B9C6629097D3AE4D67D05D1A7018687092C7B7EBAFF15",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/RetainedLeadingGraphs.olean",
+      "objectSha256": "E7BAD2DA250720264A35CE94E8F90C732DFA87AA5C6B375BFEDA2AB6A0ADA630"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.MarkedLeadingStratum",
+      "source": "GinibreProducts/Ribbon/MarkedLeadingStratum.lean",
+      "sourceSha256": "8C4E6C5836A9DBA8D3A8A46BEE9735F4830899890A36EF3A6772D9670316D34C",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/MarkedLeadingStratum.olean",
+      "objectSha256": "14D009A5A23F3C2ED3FA44FD5C03234D4D05882807A0158F941AEE7A282DFE3D"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.PointedCornerDerivative",
+      "source": "GinibreProducts/Ribbon/PointedCornerDerivative.lean",
+      "sourceSha256": "B4EE0B80B685E6A44E7F995B519E4DE723377ED64D3D03C7833197824E28747A",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/PointedCornerDerivative.olean",
+      "objectSha256": "E601487DFA7334B20BD72AFDDDFE7FAF71D798C523C51E3B0495D8659BE50EA5"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.RetainedReductionAcceptance",
+      "source": "GinibreProducts/Ribbon/RetainedReductionAcceptance.lean",
+      "sourceSha256": "43A57E554842E3919F7CB3A81084ADF44C4ECA3767E97EE3B0CE106800A70602",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/RetainedReductionAcceptance.olean",
+      "objectSha256": "222A900EBB100C15DF12A14A6F1F4309F262B7E024B43538E979E3E2AFAA9D86"
+    },
+    {
+      "module": "GinibreProducts.Estimates.MarkedCornerCoefficients",
+      "source": "GinibreProducts/Estimates/MarkedCornerCoefficients.lean",
+      "sourceSha256": "36DEAD9ED523FF26A91DE247B59EE7D3F91C55E9DDBFB6F3F92329292A33F3A9",
+      "object": ".lake/build/lib/lean/GinibreProducts/Estimates/MarkedCornerCoefficients.olean",
+      "objectSha256": "3EA01C68D9447D766D53E057AA9585ED916639B5EAF815258AD9EC06FA5DC1F4"
+    },
+    {
+      "module": "GinibreProducts.Estimates.MarkedFussAsymptotic",
+      "source": "GinibreProducts/Estimates/MarkedFussAsymptotic.lean",
+      "sourceSha256": "C4D053E3F1A859EE2B7BE38B905F5A17C546A5398BB18E18E920D86B96BEB61F",
+      "object": ".lake/build/lib/lean/GinibreProducts/Estimates/MarkedFussAsymptotic.olean",
+      "objectSha256": "F520D0B94E081C613F0D2C814D2A5C7C8714891845271ED435105FF7AD4F5EB6"
+    },
+    {
+      "module": "GinibreProducts.Estimates.MarkedCornerAsymptotic",
+      "source": "GinibreProducts/Estimates/MarkedCornerAsymptotic.lean",
+      "sourceSha256": "0E23D331018537F08D30EB77FD8839F79213384015719350C138AB7BDA4EBBFF",
+      "object": ".lake/build/lib/lean/GinibreProducts/Estimates/MarkedCornerAsymptotic.olean",
+      "objectSha256": "7C38FFFA383D6D2D2E15DE36706729A08D9A5D90E0047983A2E75C0F886DAAB4"
+    },
+    {
+      "module": "GinibreProducts.Limits.RetainedGraphIntegral",
+      "source": "GinibreProducts/Limits/RetainedGraphIntegral.lean",
+      "sourceSha256": "3C851F0457CA9EE97BA0022E09B64D0DA9D4E740319CD09BB58F91A35D50E2D5",
+      "object": ".lake/build/lib/lean/GinibreProducts/Limits/RetainedGraphIntegral.olean",
+      "objectSha256": "B0A670889B5F792FF6DA4B623D271A494C82DE984C731A1E63EB7D02CD97C715"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.RetainedCornerForestDecoder",
+      "source": "GinibreProducts/Ribbon/RetainedCornerForestDecoder.lean",
+      "sourceSha256": "62448EA515463650C92334F7F29BFBB49944F104FA2E8C065097686A3A326CCE",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/RetainedCornerForestDecoder.olean",
+      "objectSha256": "BB419402C66511AEA652990557A57DDE58917D6B1C9230C7A3013A02A613215F"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.RetainedCornerForestHistory",
+      "source": "GinibreProducts/Ribbon/RetainedCornerForestHistory.lean",
+      "sourceSha256": "FCA70AE23621CFE5208B2672D48E58B89063CB013279B924E7636541EC75E0D3",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/RetainedCornerForestHistory.olean",
+      "objectSha256": "28BA10C83A5486DAA4A2918F1D0CA11FA3DB694D3EEF18F12EAFCEE744CD9F50"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.RetainedEdgeSubdivisionRecovery",
+      "source": "GinibreProducts/Ribbon/RetainedEdgeSubdivisionRecovery.lean",
+      "sourceSha256": "944B45A47CE6F57AE512C16C4F6B8658A415883C537AB158FBBD12185C60C997",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/RetainedEdgeSubdivisionRecovery.olean",
+      "objectSha256": "9125BB76E2A542714B73A7DBF97487C8ABCC8D5F31ADAD1F4AF0337458756D1C"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.RetainedTracePresentation",
+      "source": "GinibreProducts/Ribbon/RetainedTracePresentation.lean",
+      "sourceSha256": "46023C7B0C1199F0825A3A93978EF4509C9BD4B24089AF6DB2B7349EE5FADE52",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/RetainedTracePresentation.olean",
+      "objectSha256": "9CBA169546970BDA6D994F5A1761FE3A9650A18CEC0A8BEF223E908623E82A9B"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.RetainedCornerForestCounting",
+      "source": "GinibreProducts/Ribbon/RetainedCornerForestCounting.lean",
+      "sourceSha256": "130F9C36DE0135CD0284AC7530E6A69D399E12B40B5FC680A844F802CFE1C5BF",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/RetainedCornerForestCounting.olean",
+      "objectSha256": "C67FC44293AE9E39A2786997482162C789CAC32E048404A05DEC54DF1FDC46E9"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.RetainedTraceSubdivisionBase",
+      "source": "GinibreProducts/Ribbon/RetainedTraceSubdivisionBase.lean",
+      "sourceSha256": "190C0AC77D7412C161D63A52CAE5B90204775EB212EE1361F57F5A5D0077DE08",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/RetainedTraceSubdivisionBase.olean",
+      "objectSha256": "CCE08D8DADEF0BF056CA3C634F955B0ED05547C221590E4EDEED5221AACDDE66"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.RetainedTraceSuppressionWords",
+      "source": "GinibreProducts/Ribbon/RetainedTraceSuppressionWords.lean",
+      "sourceSha256": "02641ECF2C571EC61091F619C306DF54C824D287896019504C0793EB88F1A9B4",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/RetainedTraceSuppressionWords.olean",
+      "objectSha256": "5E6BB588D70FE7FE83024BA334D28194C88F5482196FEBB1203F423D80333961"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.RetainedTraceSideCharts",
+      "source": "GinibreProducts/Ribbon/RetainedTraceSideCharts.lean",
+      "sourceSha256": "4B389B3980A5533EA452F691D2D5CA0944A5090679FF196A5DA5D200D666232C",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/RetainedTraceSideCharts.olean",
+      "objectSha256": "DB68B0E7FF371168E63C32205CE4F4BE8B1486FD36A078407AAD82EEC40C0395"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.RetainedTraceWordPlan",
+      "source": "GinibreProducts/Ribbon/RetainedTraceWordPlan.lean",
+      "sourceSha256": "1F8E65AA3E7269F1524067CAACB0A13721C61CF7C299D2A9B630497E6A6DFF0B",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/RetainedTraceWordPlan.olean",
+      "objectSha256": "A04C9C3D1B147B8CE3476FDD30FABE1562244F9C0EF8FCCEB1818C5DC1676612"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.RetainedTraceSubdivision",
+      "source": "GinibreProducts/Ribbon/RetainedTraceSubdivision.lean",
+      "sourceSha256": "D796400034AB9FB5E08AFE94E34AA9DB947579420A7284FF1421082E32025B28",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/RetainedTraceSubdivision.olean",
+      "objectSha256": "C75D4951D689544E0A7FEC740A8911D55B1B5CF011E90472AD985ACA6743B221"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.RetainedTraceContours",
+      "source": "GinibreProducts/Ribbon/RetainedTraceContours.lean",
+      "sourceSha256": "D65D9E33B6114453BA8BC7A169EB7D0574E63DF9EE447C1ED273588CA6406285",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/RetainedTraceContours.olean",
+      "objectSha256": "5FC1AF68461C338AF4D3EB1D3742996D1854AE748FA8E30CCA6883FEF1F39187"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.RetainedTracePacket",
+      "source": "GinibreProducts/Ribbon/RetainedTracePacket.lean",
+      "sourceSha256": "B4EE37CA2A8929DCA27609AA289B58D31AB4F9125DC08167C62D73D7E8471867",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/RetainedTracePacket.olean",
+      "objectSha256": "BFA381DE65AED233900B8222D9E5427BD0DA9451544F399A4173242A854033CD"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.RetainedTraceMatching",
+      "source": "GinibreProducts/Ribbon/RetainedTraceMatching.lean",
+      "sourceSha256": "067433A9067C8CBBFBD24969B15B1DFB595421806E093800D696FF8810064A93",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/RetainedTraceMatching.olean",
+      "objectSha256": "A2D0E155DC0C5355497E22DE3B57B8676E4C48503AB0370DAAE41763302F59AB"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.RetainedTracePacketAcceptance",
+      "source": "GinibreProducts/Ribbon/RetainedTracePacketAcceptance.lean",
+      "sourceSha256": "E5A9C2898FF7CB829D88FC094F6DA7C79E640FB85095DC126F369CA261EA5207",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/RetainedTracePacketAcceptance.olean",
+      "objectSha256": "E63BF60D050F99F53A81316370A52860A6DDB8B9AD8D62EE44B6E7D9097A7B5F"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.RetainedTracePacketEncoding",
+      "source": "GinibreProducts/Ribbon/RetainedTracePacketEncoding.lean",
+      "sourceSha256": "CAF6A59CEC5E400E698567E147F3B59879425BC2E3153AE40C3A4DC0FBE0D9E3",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/RetainedTracePacketEncoding.olean",
+      "objectSha256": "9C457C1203201197A34829B7B316CC798670C90A408480BA20E6F93D89E503D4"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.RetainedTracePacketExtensionality",
+      "source": "GinibreProducts/Ribbon/RetainedTracePacketExtensionality.lean",
+      "sourceSha256": "9F8782CBBB19BFDEACFD3C2BA3617C5880C5FC83D83C74184997A92DF1C810D3",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/RetainedTracePacketExtensionality.olean",
+      "objectSha256": "68CB1D562EC9DB3F688978584DD228546D04E42A1A49E5AC24E1D404D7B90CFE"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.RetainedTracePacketDecoding",
+      "source": "GinibreProducts/Ribbon/RetainedTracePacketDecoding.lean",
+      "sourceSha256": "C91585B83AA99072180E16E3F64D0D910EEFC1C9D4BEF1E32611C28580D5820E",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/RetainedTracePacketDecoding.olean",
+      "objectSha256": "B93B8D1641A48B93946991AA2485CCA2CCC0FDDE6D1B4F40C22F5668BC419210"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.RetainedTracePlanRecovery",
+      "source": "GinibreProducts/Ribbon/RetainedTracePlanRecovery.lean",
+      "sourceSha256": "106F7168207F484411533476A8527BBC063414E01E4F53B52830EF5725E74E99",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/RetainedTracePlanRecovery.olean",
+      "objectSha256": "3A5C6D831CB11FF86BA04E5B918C3052741F77F586E56D4C555ED58554A39F13"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.RetainedTracePacketEquiv",
+      "source": "GinibreProducts/Ribbon/RetainedTracePacketEquiv.lean",
+      "sourceSha256": "533CD9FEC6FF0B8A46059F9B93E7861B6F77664961106678F411BF48C74CC81F",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/RetainedTracePacketEquiv.olean",
+      "objectSha256": "0AEA04D0CAA56D0C734DBAE10C37DC5F84AA82B48144630973D9DF04F6774D40"
+    },
+    {
+      "module": "GinibreProducts.Ribbon.RetainedTracePacketCounting",
+      "source": "GinibreProducts/Ribbon/RetainedTracePacketCounting.lean",
+      "sourceSha256": "61041F834EDCC0FCC49212306F44CBDE075790ACEC650AB29403B27BDEFB55F2",
+      "object": ".lake/build/lib/lean/GinibreProducts/Ribbon/RetainedTracePacketCounting.olean",
+      "objectSha256": "6C062F88D6C254E6D7A905FF1E5BD7A57DE3151CB5C09EE9A435F27B3D23D7EC"
+    },
+    {
+      "module": "Audit.DirectMarked",
+      "source": "Audit/DirectMarked.lean",
+      "sourceSha256": "AC7B7E66BC408F8FF38661A0038D9C68C3C46E1E18EEE8DE0DFFE23A393FB29F",
+      "object": ".lake/build/lib/lean/Audit/DirectMarked.olean",
+      "objectSha256": "B69FF7ABE20B376427A4F1FBFFF3C347D08DF1D43F7C1BCCA9AED8B4F2DEC079"
+    },
+    {
       "module": "Audit",
       "source": "Audit.lean",
-      "sourceSha256": "26FFA252A8065CEB87DC9DDD98F34F285FB2D31BA5C38AE13B84B46F23C148A3",
+      "sourceSha256": "EF9C58E4948DFD3107BA014B1F79CC97AC87B752A05A5363104B8A35518485E2",
       "object": ".lake/build/lib/lean/Audit.olean",
-      "objectSha256": "5CA46BC5235B46E4D31172D5254B8DF6FD0F69136076ED7E6E4BCBE690EE7AB9"
+      "objectSha256": "11DAE58A27C2F9798ACAE3CD124F439CD4670B94B90F9341CC2664450D4D3340"
     }
   ],
   "tools": [

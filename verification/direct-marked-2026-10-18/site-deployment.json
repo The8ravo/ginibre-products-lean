@@ -1,0 +1,14 @@
+{
+  "status": "succeeded",
+  "checkedUtc": "2026-10-19 02:01:32 UTC",
+  "projectId": "appgprj_6ad16e4634948191a792f07536ef839d",
+  "deploymentId": "appgdep_6ad579e56e3081918b8976de94adf565",
+  "versionId": "appgprj_6ad16e4634948191a792f07536ef839d~appgver_e869fd4b178481919cd42fc18f9c5100",
+  "versionNumber": 16,
+  "url": "https://ginibre-products-paper.zouguangyi2001.chatgpt.site",
+  "siteCommit": "21273e0f1209de8312f8833e82c10df12013f771",
+  "accessMode": "custom",
+  "allowedAccounts": 1,
+  "externalVisitors": 0,
+  "liveBrowserQa": "unverified; infrastructure unavailable; frontend rendering/navigation tests passed"
+}

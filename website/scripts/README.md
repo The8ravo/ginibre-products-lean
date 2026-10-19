@@ -1,10 +1,10 @@
 # Manuscript content generation
 
-These scripts read `product RMT.tex` and selected Lean sources. They do not
-change either input, invoke Lean, install packages, or use a network service.
-They write `dist/paper.json`, a separate annotated manuscript review copy,
-and audit receipts under `scripts` and `qa`. Python 3.10 or newer uses only
-the standard library.
+The content generator reads the manuscript and selected Lean sources without
+changing either input. The annotation and packaging scripts prepare the
+separate online TeX and download package. They do not invoke Lean, install
+packages, or use a network service. Python 3.10 or newer uses only the
+standard library.
 
 From a clone's `website` directory (or the current staging site's directory), run:
 
@@ -124,9 +124,11 @@ python scripts/validate_math.py
 python scripts/audit_statement_coverage.py --source scripts/annotated-product-RMT.tex
 ```
 
-After the reviewed annotations are integrated into the repository's
-`product RMT.tex`, the default commands at the start of this document use
-that manuscript. Explicit `--source` and `--lean-root` paths remain available.
+The current publication uses `scripts/annotated-product-RMT.tex`; its
+annotations strip back to `scripts/manuscript-baseline.tex` byte for byte.
+The author's `product RMT.tex` remains the separate editable document.
+Use the explicit `--source` commands above to regenerate the published
+copy. Explicit `--lean-root` paths remain available.
 
 `lean_anchors.json` supplies reviewed roles and correspondence notes; the
 explicit TeX names supply each statement's actual ordered links. Unknown
@@ -231,6 +233,27 @@ artifact-specific `qa/pdf-qa.json` identifies the current PDF and the exact
 author baseline used to compile it, with figure hashes and visual checks.
 `math-validation.json` records the HTML and KaTeX hashes. This syntactic
 validation does not replace the frontend's separate browser/layout review.
+
+## Direct marked-graph revision
+
+The current manuscript keeps marked bivalent vertices and their specified
+corners in `Γ` throughout reconstruction. A marked corner with factor
+`C(z)` contributes `z C'(z)`. The whole-graph coefficient uses one variable
+per face, and the leading graphs satisfy `|E| = 3h + s`. The auxiliary
+fully contracted graph, grouped count and side-multiplicity notation are
+absent from the current manuscript and navigation key.
+
+`Ribbon.RetainedTracePacket.natCard_fibre` gives the exact retained-`Γ`
+matching-fibre count through independent chain, tree and prescribed-corner
+marked-position data, with both inverse laws preserving the original
+matching. This raw-plan identity does not by itself establish the paper's
+compact endpoint-decoration/`M`-matrix reindexing or individual-`Γ`
+asymptotic. The closed main proof retains internal regrouping.
+
+Correspondence notes distinguish full statements, raw-plan identities
+and local coefficient or critical-mass results. Current scope and source
+identities are recorded in `qa/direct-marked-revision.json`; older QA
+files remain historical.
 
 ## Illustrated revision and downloads
 

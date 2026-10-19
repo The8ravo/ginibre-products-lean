@@ -67,3 +67,6 @@ __pycache__/
 !/verification/marked-vertex-revision-2026-10-17/**
 !website/qa/marked-vertex-review/**
 !website/qa/*.log
+!/verification/direct-marked-2026-10-18/
+!/verification/direct-marked-2026-10-18/**
+!website/qa/direct-marked-review/**

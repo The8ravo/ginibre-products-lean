@@ -546,7 +546,7 @@ class ActualManuscriptTests(unittest.TestCase):
 class LeanSourceIndexTests(unittest.TestCase):
     def test_namespace_and_same_line_attributes_are_indexed_without_comment_decoys(self):
         source = "namespace Outer\n/- theorem falseName : False := by sorry -/\nnamespace Inner\n@[simp] theorem actual (n : Nat) : n = n := by rfl\nend Inner\nend Outer\n"
-        with patch.object(Path, "read_text", return_value=source):
+        with patch.object(Path, "read_bytes", return_value=source.encode("utf-8")):
             indexed = lean_declarations(Path("unused.lean"))
         self.assertEqual(set(indexed), {"actual"})
         self.assertEqual(indexed["actual"]["qualifiedName"], "Outer.Inner.actual")
@@ -555,9 +555,19 @@ class LeanSourceIndexTests(unittest.TestCase):
 
     def test_local_let_in_result_type_does_not_truncate_signature(self):
         source = "namespace Outer\ntheorem actual :\n    letI : Fintype Nat := exampleInstance;\n    True := by trivial\nend Outer\n"
-        with patch.object(Path, "read_text", return_value=source):
+        with patch.object(Path, "read_bytes", return_value=source.encode("utf-8")):
             declaration = lean_declarations(Path("unused.lean"))["actual"]
         self.assertEqual(declaration["signature"], "theorem actual :\n    letI : Fintype Nat := exampleInstance;\n    True")
+
+    def test_crlf_signatures_and_definition_slices_preserve_verified_bytes(self):
+        source = ("namespace Outer\r\ndef actual (n : Nat) :\r\n    Nat := n\r\n\r\n"
+                  "theorem next : True := by trivial\r\nend Outer\r\n")
+        with patch.object(Path, "read_bytes", return_value=source.encode("utf-8")):
+            declaration = lean_declarations(Path("unused.lean"))["actual"]
+        self.assertEqual(declaration["signature"], "def actual (n : Nat) :\r\n    Nat")
+        self.assertIn(declaration["signature"], source)
+        self.assertEqual(declaration["definitionSource"], "def actual (n : Nat) :\r\n    Nat := n")
+        self.assertEqual((declaration["line"], declaration["sourceEndLine"]), (2, 3))
 
 
 if __name__ == "__main__":

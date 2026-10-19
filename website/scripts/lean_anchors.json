@@ -136,39 +136,6 @@
     "statementLabels": []
   },
   {
-    "file": "GinibreProducts/Ribbon/DegreeBounds.lean",
-    "name": "vertex_le_two_defect",
-    "labels": [
-      "fully-contracted-diagram-definition"
-    ],
-    "role": "component",
-    "note": "Minimum-degree-three size component for auxiliary S only. This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Ribbon/DegreeBounds.lean",
-    "name": "edge_le_three_defect",
-    "labels": [
-      "fully-contracted-diagram-definition"
-    ],
-    "role": "component",
-    "note": "Minimum-degree-three size component for auxiliary S only. This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Ribbon/DegreeBounds.lean",
-    "name": "three_defect_sub_edge_eq_sum",
-    "labels": [
-      "fully-contracted-diagram-definition"
-    ],
-    "role": "component",
-    "note": "Minimum-degree-three size component for auxiliary S only. This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
     "file": "GinibreProducts/Series/FussCatalan.lean",
     "name": "fussCatalanSeries_equation",
     "labels": [
@@ -234,7 +201,8 @@
     ],
     "role": "component",
     "note": "Uniform product bound for the regular chain coefficients.",
-    "statementLabels": []
+    "statementLabels": [],
+    "navigationOnly": true
   },
   {
     "file": "GinibreProducts/Limits/LiteralSingularEdge.lean",
@@ -245,29 +213,8 @@
     ],
     "role": "component",
     "note": "Actual literal singular-edge bound obtained through the general finite-multiplier API and the LiteralFiniteMultiplier representation, boundedness and exact-mass bridge. LiteralBlockEdgeData includes the two end records and one retained corner on each side; this is not a bare-matrix or end-only G_delta wrapper. The original exact decoration mass and singular prefactor remain in the conclusion.",
-    "statementLabels": []
-  },
-  {
-    "file": "GinibreProducts/Decorations/CubicMass.lean",
-    "name": "cubic_vertex_color_mass",
-    "labels": [
-      "critical-level-sum",
-      "decoration-sum-bound"
-    ],
-    "role": "supporting-lemma",
-    "note": "This is the exact local cubic color sum, rather than the full reconstruction theorem.",
-    "statementLabels": []
-  },
-  {
-    "file": "GinibreProducts/Decorations/CubicMass.lean",
-    "name": "cubic_color_mass",
-    "labels": [
-      "critical-level-sum",
-      "decoration-sum-bound"
-    ],
-    "role": "supporting-lemma",
-    "note": "",
-    "statementLabels": []
+    "statementLabels": [],
+    "navigationOnly": true
   },
   {
     "file": "GinibreProducts/Estimates/FixedSingularFace.lean",
@@ -278,89 +225,8 @@
     ],
     "role": "related-formal-component",
     "note": "",
-    "statementLabels": []
-  },
-  {
-    "file": "GinibreProducts/Estimates/GraphIntegral.lean",
-    "name": "graphIntegral",
-    "labels": [
-      "graph-integral-definition",
-      "graph-integral"
-    ],
-    "role": "definition",
-    "note": "Lebesgue integral of the actual marked singular graph kernel in free face coordinates.",
-    "statementLabels": [
-      "graph-integral-definition"
-    ],
-    "statementNotes": {
-      "graph-integral-definition": "The integral is defined in free face coordinates with the marked side omitted. The chart-swap determinant and measure-preservation theorems justify changing the omitted coordinate; integrability is established separately in the next lemma."
-    }
-  },
-  {
-    "file": "GinibreProducts/Estimates/MovingRiemannLimit.lean",
-    "name": "side_sum_limit",
-    "labels": [
-      "moving-fiber-riemann"
-    ],
-    "role": "component",
-    "note": "Actual arbitrary-real-scale side-lattice convergence, uniformly over all allowed integer perimeters.",
-    "statementLabels": [
-      "moving-fiber-riemann"
-    ],
-    "statementNotes": {
-      "moving-fiber-riemann": "The moving-window lattice limit, singular integrability and positive-perimeter continuity are separate analytic results. The limit is uniform before quantifying over the integer perimeter vector."
-    }
-  },
-  {
-    "file": "GinibreProducts/Estimates/GraphIntegralContinuity.lean",
-    "name": "continuousOn_graphIntegral",
-    "labels": [
-      "moving-fiber-riemann"
-    ],
-    "role": "component",
-    "note": "Continuity on the positive perimeter orthant.",
-    "statementLabels": [
-      "moving-fiber-riemann"
-    ]
-  },
-  {
-    "file": "GinibreProducts/Limits/LiteralFixedGraphLimit.lean",
-    "name": "literalFullGraphSector_trivalent_limit",
-    "labels": [
-      "fixed-diagram-limit"
-    ],
-    "role": "component",
-    "note": "Trivalent literal graph limit with all geometric hypotheses explicit.",
-    "statementLabels": [
-      "fixed-diagram-limit"
-    ],
-    "statementNotes": {
-      "fixed-diagram-limit": "The trivalent and strict-deficit limits apply to the grouped widehat F for fully contracted S. They are not individual retained-Gamma limits. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class."
-    }
-  },
-  {
-    "file": "GinibreProducts/Limits/LiteralFixedGraphLimit.lean",
-    "name": "literalFullGraphSector_strict_deficit_limit",
-    "labels": [
-      "fixed-diagram-limit",
-      "nonleading-graph-bound"
-    ],
-    "role": "component",
-    "note": "Strict edge-deficit literal graph contribution vanishes.",
-    "statementLabels": [
-      "fixed-diagram-limit"
-    ]
-  },
-  {
-    "file": "GinibreProducts/Limits/LiteralFixedGraphBound.lean",
-    "name": "literalMarkedGraphSector_uniformly_zero",
-    "labels": [
-      "one-pattern-bound",
-      "one-diagram-bound"
-    ],
-    "role": "related-formal-component",
-    "note": "",
-    "statementLabels": []
+    "statementLabels": [],
+    "navigationOnly": true
   },
   {
     "file": "GinibreProducts/Ribbon/TraceTreeCounting.lean",
@@ -424,7 +290,8 @@
     ],
     "role": "supporting-lemma",
     "note": "Counts actual lower-rooted cycle packets at fixed lower-turn count; the original unrooted count requires the separate cut-fibre equivalence and arithmetic.",
-    "statementLabels": []
+    "statementLabels": [],
+    "navigationOnly": true
   },
   {
     "file": "GinibreProducts/Ribbon/CycleRootedPacketCounting.lean",
@@ -434,7 +301,8 @@
     ],
     "role": "supporting-lemma",
     "note": "Counts the actual false-orientation two-face rooted packets, including the two literal marking factors.",
-    "statementLabels": []
+    "statementLabels": [],
+    "navigationOnly": true
   },
   {
     "file": "GinibreProducts/Main/CumulantTransfer.lean",
@@ -485,61 +353,6 @@
     ]
   },
   {
-    "file": "GinibreProducts/Ribbon/ActualMapClass.lean",
-    "name": "MarkedMap",
-    "labels": [
-      "fully-contracted-diagram-definition"
-    ],
-    "role": "definition",
-    "note": "This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Ribbon/ActualMapClass.lean",
-    "name": "Classes",
-    "labels": [
-      "fully-contracted-diagram-definition"
-    ],
-    "role": "definition",
-    "note": "This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Ribbon/TracePositiveClassFibre.lean",
-    "name": "Fibre",
-    "labels": [
-      "fully-contracted-diagram-function"
-    ],
-    "role": "definition",
-    "note": "Fibre is the exact original matching fibre at the fully contracted class (S,widehat zeta). TraceRetainedClassFibre.fullySuppressedFibreEquiv is an equivalence to the disjoint union of genuine retained-map fibres under projectRetainedMapIndex. Both maps keep the exact original matching and satisfy both inverse identities. card_fullySuppressedFibre_eq_sum_retainedFibres gives the per-S cardinal identity, and sum_fullySuppressedFibre_eq_sum_retainedFibres preserves every original-matching weight. There is no extra multiplicity factor. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Ribbon/DegreeBounds.lean",
-    "name": "defect_add_one_le_edge",
-    "labels": [
-      "fully-contracted-diagram-definition"
-    ],
-    "role": "component",
-    "note": "Minimum-degree-three size component for auxiliary S only. This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Ribbon/DegreeBounds.lean",
-    "name": "edge_eq_three_defect_iff",
-    "labels": [
-      "fully-contracted-diagram-definition"
-    ],
-    "role": "component",
-    "note": "Minimum-degree-three size component for auxiliary S only. This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
     "file": "GinibreProducts/Decorations/MixedGraphWeights.lean",
     "name": "MixedGraphDecoration",
     "labels": [
@@ -567,88 +380,14 @@
     ]
   },
   {
-    "file": "GinibreProducts/Limits/LiteralFullSeries.lean",
-    "name": "literalUnsplitGraphCount",
-    "labels": [
-      "exact-reconstruction"
-    ],
-    "role": "definition",
-    "note": "Sums all direct/block modes and actual decorations, retaining marked side factors.",
-    "statementLabels": [
-      "exact-reconstruction"
-    ],
-    "statementNotes": {
-      "exact-reconstruction": "The exact coefficient/packet theorem is for the fully contracted (S,widehat zeta) matching fibre, identified in the manuscript with grouped widehat F. It does not state this formula for a single retained marked Gamma. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class."
-    }
-  },
-  {
-    "file": "GinibreProducts/Ribbon/TraceClassFibrePresentation.lean",
-    "name": "presentedMatchingEquiv",
-    "labels": [
-      "exact-reconstruction"
-    ],
-    "role": "component",
-    "note": "Actual original class fibre is equivalent to its presented matching carrier, preserving the original matching. The unique representative chart adds no automorphism multiplicity.",
-    "statementLabels": [
-      "exact-reconstruction"
-    ]
-  },
-  {
-    "file": "GinibreProducts/Ribbon/TracePositivePacketEquiv.lean",
-    "name": "presentedMatchingEquivPacketAt",
-    "labels": [
-      "exact-reconstruction"
-    ],
-    "role": "component",
-    "note": "Genuine inverse equivalence between presented original matchings and actual packets.",
-    "statementLabels": [
-      "exact-reconstruction"
-    ],
-    "statementNotes": {
-      "exact-reconstruction": "The exact coefficient/packet theorem is for the fully contracted (S,widehat zeta) matching fibre, identified in the manuscript with grouped widehat F. It does not state this formula for a single retained marked Gamma. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class."
-    }
-  },
-  {
-    "file": "GinibreProducts/Ribbon/PositiveTracePacketCounting.lean",
-    "name": "natCard_packetAt_eq_literalUnsplitGraphCount",
-    "labels": [
-      "exact-reconstruction"
-    ],
-    "role": "component",
-    "note": "Actual packet cardinality equals the literal marked unsplit coefficient sum.",
-    "statementLabels": [
-      "exact-reconstruction"
-    ],
-    "statementNotes": {
-      "exact-reconstruction": "The exact coefficient/packet theorem is for the fully contracted (S,widehat zeta) matching fibre, identified in the manuscript with grouped widehat F. It does not state this formula for a single retained marked Gamma. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class."
-    }
-  },
-  {
-    "file": "GinibreProducts/Limits/LiteralFullSeries.lean",
-    "name": "literalFullGraphSector_eq_lambda_normalized_count",
-    "labels": [
-      "fixed-diagram-limit"
-    ],
-    "role": "component",
-    "note": "Identifies the exact critical normalization of that count.",
-    "statementLabels": [
-      "fixed-diagram-limit"
-    ],
-    "statementNotes": {
-      "fixed-diagram-limit": "The trivalent and strict-deficit limits apply to the grouped widehat F for fully contracted S. They are not individual retained-Gamma limits. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class."
-    }
-  },
-  {
     "file": "GinibreProducts/Main/ActualPositiveCounts.lean",
     "name": "positiveDefectCounts",
     "labels": [
-      "exact-reconstruction",
       "all-graph-bound"
     ],
     "role": "component",
     "note": "The concrete count supplier now first partitions original matchings into genuine retained-Gamma class fibres, then uses the exact global retained/fully-suppressed equality and the existing packet-cardinality identity. Its analytic target and normalization remain unchanged.",
     "statementLabels": [
-      "exact-reconstruction",
       "all-graph-bound"
     ]
   },
@@ -701,7 +440,8 @@
     "name": "bivariateFussChain_split",
     "labels": [
       "positive-kernel-split",
-      "decorated-edge-coefficient-estimates"
+      "decorated-edge-coefficient-estimates",
+      "edge-split-subsection"
     ],
     "role": "component",
     "note": "Exact split into the regular series and a finite multiplier times the singular series.",
@@ -842,60 +582,53 @@
     ],
     "role": "component",
     "note": "Actual literal-edge relative error obtained from the general finite-multiplier error theorem through the corner-inclusive LiteralFiniteMultiplier bridge. The original exact decoration mass and zero-mass conclusion are retained; this is not an exact end-only G_delta wrapper.",
-    "statementLabels": []
-  },
-  {
-    "file": "GinibreProducts/Decorations/GraphFaceCoefficientEnvelope.lean",
-    "name": "literalFaceCoefficient_bound",
-    "labels": [
-      "decoration-sum-bound"
-    ],
-    "role": "component",
-    "note": "Actual decoration coefficient sum bounded with the |E|-|V| color exponent; the source uses scalar edge and vertex counts.",
-    "statementLabels": [
-      "decoration-sum-bound"
-    ],
-    "statementNotes": {
-      "decoration-sum-bound": "The face-coefficient envelope and exact trivalent mass are separate components. The leadingGraphMass identity identifies the actual all-block multiplier sum with the retained graph mass before the trivalent evaluation."
-    }
-  },
-  {
-    "file": "GinibreProducts/Decorations/TrivalentMass.lean",
-    "name": "retainedGraphMass_trivalent",
-    "labels": [
-      "decoration-sum-bound"
-    ],
-    "role": "component",
-    "note": "Exact product of the actual trivalent vertex masses.",
-    "statementLabels": [
-      "decoration-sum-bound"
-    ]
+    "statementLabels": [],
+    "navigationOnly": true
   },
   {
     "file": "GinibreProducts/Decorations/TrivalentMass.lean",
     "name": "localDecorationMass_trivalent",
     "labels": [
-      "decoration-sum-bound"
+      "decoration-sum-bound",
+      "fixed-diagram-limit-subsection",
+      "critical-level-sum",
+      "decoration-coefficient-bound"
     ],
     "role": "component",
     "note": "Actual local trivalent decoration mass equals (K+1)^2/2.",
     "statementLabels": [
       "decoration-sum-bound"
-    ]
+    ],
+    "statementNotes": {
+      "decoration-sum-bound": "For leading graphs, the marks have distinct degree-two supports and the formal weight records one prescribed corner at each such vertex. The indexed-corner multiplier and finite decoration sum give (K+1)^2/2 at marked bivalent and unmarked trivalent vertices. For shared mark supports and the general coefficient envelope, these are local components only."
+    }
   },
   {
     "file": "GinibreProducts/Estimates/SingularFaceBound.lean",
     "name": "side_convolution_estimate",
     "labels": [
-      "side-convolution-bound"
+      "side-convolution-bound",
+      "graph-integral-definition",
+      "moving-fiber-riemann",
+      "one-pattern-bound",
+      "graph-integral",
+      "decoration-coefficient-bound",
+      "nonleading-graph-bound",
+      "one-diagram-bound"
     ],
     "role": "component",
     "note": "Literal ordered face sum with all singular and regular factors.",
     "statementLabels": [
-      "side-convolution-bound"
+      "side-convolution-bound",
+      "graph-integral-definition",
+      "moving-fiber-riemann",
+      "one-pattern-bound"
     ],
     "statementNotes": {
-      "side-convolution-bound": "The ordered antidiagonal theorem is the literal face-assignment sum in the manuscript, with an explicit universal constant and the same singular/regular exponents."
+      "side-convolution-bound": "Related unpointed convolution components. The new formula also convolves one marked-corner factor of exponent -1/2 and uses c=ell_1/4+1/2; the old displayed convolution theorem does not state this additional factor.",
+      "graph-integral-definition": "Exact direct retained-map integral on all 2|E| side coordinates, with residual marked-corner lengths to power -1/2 and normalization (4 pi)^(-s). This definition and its scaling identity assert neither integrability nor the coefficient limit.",
+      "moving-fiber-riemann": "The exact direct integral and its (|E|-s)/2 scaling are formalized. The full moving lattice-sum convergence, boundary estimate, integrability and continuity remain additional assertions of this manuscript proof.",
+      "one-pattern-bound": "Components for the direct marked-corner bound: the generic convolution estimate and actual retained-graph size inequality. The manuscript additionally uses the marked-corner exponent 1/2 on every face and the bivalent color gain; the old minimum-degree-three marked-side graph bound is not presented as the full result."
     }
   },
   {
@@ -908,57 +641,9 @@
     "note": "Equivalent mixed-convolution estimate including the marking factor n.",
     "statementLabels": [
       "side-convolution-bound"
-    ]
-  },
-  {
-    "file": "GinibreProducts/Estimates/SimplexChart.lean",
-    "name": "simplexChartLinear_abs_det",
-    "labels": [
-      "graph-integral-definition"
-    ],
-    "role": "component",
-    "note": "Changing the omitted simplex coordinate has absolute determinant one.",
-    "statementLabels": [
-      "graph-integral-definition"
-    ]
-  },
-  {
-    "file": "GinibreProducts/Estimates/SimplexChart.lean",
-    "name": "measurePreserving_simplexChartSwap",
-    "labels": [
-      "graph-integral-definition"
-    ],
-    "role": "component",
-    "note": "The actual affine chart swap preserves Lebesgue measure.",
-    "statementLabels": [
-      "graph-integral-definition"
-    ]
-  },
-  {
-    "file": "GinibreProducts/Estimates/GraphIntegrability.lean",
-    "name": "integrable_graphIntegrand",
-    "labels": [
-      "moving-fiber-riemann"
-    ],
-    "role": "component",
-    "note": "Integrability of the actual singular graph integrand.",
-    "statementLabels": [
-      "moving-fiber-riemann"
-    ]
-  },
-  {
-    "file": "GinibreProducts/Limits/LiteralFixedGraphBound.lean",
-    "name": "literalMarkedGraphSector_le_oneGraph",
-    "labels": [
-      "one-pattern-bound"
-    ],
-    "role": "component",
-    "note": "Exact growing-size bound for a fixed graph and fixed regular-edge subset.",
-    "statementLabels": [
-      "one-pattern-bound"
     ],
     "statementNotes": {
-      "one-pattern-bound": "This is the actual one-graph inequality, rather than its later vanishing consequence. The literal coefficient envelope and face convolution produce the displayed edge-count-dependent constant and k-dependent denominator."
+      "side-convolution-bound": "Related unpointed convolution components. The new formula also convolves one marked-corner factor of exponent -1/2 and uses c=ell_1/4+1/2; the old displayed convolution theorem does not state this additional factor."
     }
   },
   {
@@ -1065,31 +750,8 @@
     ],
     "role": "component",
     "note": "The actual finite left and right corner factors are included in regularSeries; the bound retains their critical mass.",
-    "statementLabels": []
-  },
-  {
-    "file": "GinibreProducts/Decorations/LeadingGraphMass.lean",
-    "name": "leadingGraphMass_eq_retainedGraphMass",
-    "labels": [
-      "decoration-sum-bound"
-    ],
-    "role": "component",
-    "note": "Identifies the sum of actual all-block finite multiplier masses with the retained graph mass.",
-    "statementLabels": [
-      "decoration-sum-bound"
-    ]
-  },
-  {
-    "file": "GinibreProducts/Decorations/LeadingGraphMass.lean",
-    "name": "leadingGraphMass_trivalent",
-    "labels": [
-      "decoration-sum-bound"
-    ],
-    "role": "component",
-    "note": "Exact all-block mass for a trivalent retained graph, with the literal ownership and rotation hypotheses explicit.",
-    "statementLabels": [
-      "decoration-sum-bound"
-    ]
+    "statementLabels": [],
+    "navigationOnly": true
   },
   {
     "file": "GinibreProducts/Exceptional/CycleGeneratingFunction.lean",
@@ -1393,7 +1055,9 @@
   {
     "file": "GinibreProducts/Ribbon/Flags.lean",
     "name": "Side",
-    "labels": [],
+    "labels": [
+      "graph-integral-definition"
+    ],
     "statementLabels": [],
     "role": "definition",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
@@ -1402,16 +1066,9 @@
   {
     "file": "GinibreProducts/Ribbon/Flags.lean",
     "name": "sideFace",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Estimates/GraphIntegral.lean",
-    "name": "SideIncidence",
-    "labels": [],
+    "labels": [
+      "graph-integral-definition"
+    ],
     "statementLabels": [],
     "role": "definition",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
@@ -1471,41 +1128,10 @@
   {
     "file": "GinibreProducts/Ribbon/TraceReducedCore.lean",
     "name": "TraceReducedCore",
-    "labels": [
-      "fully-contracted-diagram-definition"
-    ],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Ribbon/TraceReducedCore.lean",
-    "name": "markedSide",
-    "labels": [
-      "fully-contracted-diagram-definition"
-    ],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Ribbon/TraceReducedCore.lean",
-    "name": "mark",
     "labels": [],
     "statementLabels": [],
     "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Ribbon/ActualMapClass.lean",
-    "name": "Isomorphic",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "note": "This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
     "navigationOnly": true
   },
   {
@@ -1552,15 +1178,6 @@
     }
   },
   {
-    "file": "GinibreProducts/Limits/ActualFixedGraphSector.lean",
-    "name": "fixedLiteralDefectCount",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
     "file": "GinibreProducts/Cumulants/Finite.lean",
     "name": "jointCumulant",
     "labels": [],
@@ -1590,7 +1207,9 @@
   {
     "file": "GinibreProducts/Ribbon/CornerFactors.lean",
     "name": "sideFactor",
-    "labels": [],
+    "labels": [
+      "edge-split-subsection"
+    ],
     "statementLabels": [],
     "role": "definition",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
@@ -1825,21 +1444,6 @@
     "navigationOnly": true
   },
   {
-    "file": "GinibreProducts/Limits/LiteralFullSeries.lean",
-    "name": "graphLiteralFullEdgeSeries",
-    "labels": [
-      "decorated-graph-series-lemma"
-    ],
-    "statementLabels": [
-      "decorated-graph-series-lemma"
-    ],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "statementNotes": {
-      "decorated-graph-series-lemma": "The manuscript places every retained corner in a separate side product. The source folds each such corner into its uniquely owned edge-side prefix. The fixed-decoration per-edge count and finite product assembly support the same regrouped coefficient identity; no single declaration literally states the manuscript's multivariable H_delta formula."
-    }
-  },
-  {
     "file": "GinibreProducts/Decorations/LiteralEdgeCoefficient.lean",
     "name": "withKernel",
     "labels": [],
@@ -1851,42 +1455,6 @@
   {
     "file": "GinibreProducts/Decorations/LiteralEdgeCoefficient.lean",
     "name": "series",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Estimates/FaceLattice.lean",
-    "name": "LiteralSideCounts",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Estimates/FaceLattice.lean",
-    "name": "AdmissibleFaceCounts",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Estimates/FaceLattice.lean",
-    "name": "sideCountFiberEquiv",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Estimates/FaceLattice.lean",
-    "name": "sideCount",
     "labels": [],
     "statementLabels": [],
     "role": "definition",
@@ -2093,25 +1661,7 @@
   },
   {
     "file": "GinibreProducts/Series/BivariateChain.lean",
-    "name": "bivariateFussPsi",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Series/BivariateChain.lean",
     "name": "bivariateFussPsi_coeff",
-    "labels": [],
-    "statementLabels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Series/BivariateChain.lean",
-    "name": "bivariateFussPsi_factor",
     "labels": [],
     "statementLabels": [],
     "role": "component",
@@ -2137,107 +1687,8 @@
     "navigationOnly": true
   },
   {
-    "file": "GinibreProducts/Series/BivariateChain.lean",
-    "name": "bivariateFussMultiplier",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Series/ChainCriticalMass.lean",
-    "name": "bivariateFussMultiplier_expansion",
-    "labels": [],
-    "statementLabels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Series/BivariateChain.lean",
-    "name": "chainEndpointMass",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Series/ChainCriticalMass.lean",
-    "name": "endpointMass",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Series/ChainCriticalMass.lean",
-    "name": "endpointMass_bounds",
-    "labels": [],
-    "statementLabels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Series/BivariateChain.lean",
-    "name": "chainRegularCriticalValue",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
     "file": "GinibreProducts/Series/ChainCriticalMass.lean",
     "name": "regularMassMatrix",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Series/ChainCriticalMass.lean",
-    "name": "multiplierMassMatrix",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Estimates/Convolution.lean",
-    "name": "sideWeight",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Estimates/Convolution.lean",
-    "name": "summable_sideWeight",
-    "labels": [],
-    "statementLabels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Estimates/SideSumDefinition.lean",
-    "name": "graphEdgeWeight",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Main/TrivalentScaling.lean",
-    "name": "bCoefficientPrefactor",
     "labels": [],
     "statementLabels": [],
     "role": "definition",
@@ -2281,60 +1732,6 @@
     "navigationOnly": true
   },
   {
-    "file": "GinibreProducts/Decorations/GraphCoefficientEnvelope.lean",
-    "name": "literalFixedRegularCoefficient",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Decorations/GraphFaceCoefficientEnvelope.lean",
-    "name": "literalFaceCoefficient",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Decorations/GraphFaceCoefficientEnvelope.lean",
-    "name": "regularModeOfFinset",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Limits/LiteralSingularGraph.lean",
-    "name": "literalSingularGraphMass",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Decorations/LiteralEdgeCoefficient.lean",
-    "name": "multiplierAmplitude",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Decorations/LeadingGraphMass.lean",
-    "name": "multiplierAmplitude_eq_endChainWeights",
-    "labels": [],
-    "statementLabels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
     "file": "GinibreProducts/Estimates/Convolution.lean",
     "name": "singularSideWeight",
     "labels": [],
@@ -2355,195 +1752,6 @@
   {
     "file": "GinibreProducts/Estimates/SingularFaceBound.lean",
     "name": "faceGrowthTarget",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Estimates/GraphIntegral.lean",
-    "name": "FaceSide",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Estimates/GraphIntegral.lean",
-    "name": "sideLength",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Estimates/GraphIntegral.lean",
-    "name": "FreeSide",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Estimates/GraphIntegral.lean",
-    "name": "faceSimplex",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Estimates/GraphIntegral.lean",
-    "name": "free_dimension_add_faces",
-    "labels": [],
-    "statementLabels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Estimates/GraphIntegral.lean",
-    "name": "graphIntegrand",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Estimates/GraphIntegral.lean",
-    "name": "rawGraphKernel",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Estimates/SideSumDefinition.lean",
-    "name": "graphSideSum",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Estimates/SideSumDefinition.lean",
-    "name": "normalizedGraphSideSum",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Estimates/MovingRiemannLimit.lean",
-    "name": "side_sum_limit_comp",
-    "labels": [],
-    "statementLabels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Decorations/LeadingGraphMass.lean",
-    "name": "leadingGraphMass",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Decorations/VertexFactorization.lean",
-    "name": "retainedGraphMass",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Decorations/LiteralSingularCoefficient.lean",
-    "name": "singularSeries",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Limits/LiteralSingularGraph.lean",
-    "name": "literalSingularGraphSideSum",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Limits/LiteralTrivalentGraph.lean",
-    "name": "literalAllSingularGraphSector",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Limits/LiteralFixedGraphBound.lean",
-    "name": "literalMarkedGraphSector",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Limits/LiteralFullSeries.lean",
-    "name": "literalRegularGraphCount",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Limits/LiteralFullSeries.lean",
-    "name": "literalMarkedGraphSector_eq_lambda_normalized_count",
-    "labels": [],
-    "statementLabels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Limits/LiteralFullGraphSector.lean",
-    "name": "literalFullGraphSector",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Limits/LiteralFullSeries.lean",
-    "name": "literalFullGraphSector_eq_fullSeries",
-    "labels": [],
-    "statementLabels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Limits/LiteralFixedGraphComparison.lean",
-    "name": "literalTrivalentGraphProfile",
     "labels": [],
     "statementLabels": [],
     "role": "definition",
@@ -3340,15 +2548,6 @@
     }
   },
   {
-    "file": "GinibreProducts/Ribbon/TraceEulerSupport.lean",
-    "name": "connectedGraphDefectImage_ge_face_sub_two",
-    "labels": [],
-    "statementLabels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
     "file": "GinibreProducts/Ribbon/TraceWeightConnected.lean",
     "name": "jointCumulant_eq_tree_cycle_positive_defects",
     "labels": [
@@ -3377,15 +2576,6 @@
     "statementNotes": {
       "marked-reduced-cumulant-expansion": "COMPOSED identity. The existing cumulant theorem splits the original tree/cycle cardinalities and positive defects. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres partitions each positive defect into genuine retained marked-map classes. Its fibres retain the entire original matching and actual corner marks. TraceRetainedMarkedCore preserves E-V, giving the written matrix-size weight. The matching support is finite. No single listed declaration literally states the entire tree/cycle/class-sum display."
     }
-  },
-  {
-    "file": "GinibreProducts/Limits/ActualClassCountSum.lean",
-    "name": "connectedGraphDefectCount_eq_sum_presented",
-    "labels": [],
-    "statementLabels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
   },
   {
     "file": "GinibreProducts/Series/FussCatalan.lean",
@@ -3583,15 +2773,6 @@
     }
   },
   {
-    "file": "GinibreProducts/Decorations/LiteralOpenChainCoding.lean",
-    "name": "ExteriorChainData",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
     "file": "GinibreProducts/Ribbon/CornerFactors.lean",
     "name": "decreasingEnd_factor",
     "labels": [
@@ -3624,15 +2805,6 @@
   {
     "file": "GinibreProducts/Limits/LiteralFullSeries.lean",
     "name": "fullSeries",
-    "labels": [],
-    "statementLabels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Limits/LiteralFullSeries.lean",
-    "name": "literalUnsplitGraphCoefficient",
     "labels": [],
     "statementLabels": [],
     "role": "definition",
@@ -3714,11 +2886,23 @@
   {
     "file": "GinibreProducts/Estimates/FussBounds.lean",
     "name": "normalizedFussPowerCoefficient_bound",
-    "labels": [],
-    "statementLabels": [],
+    "labels": [
+      "pointed-corner-coefficients",
+      "moving-fiber-riemann",
+      "decoration-coefficient-bound",
+      "pointed-corner-upper-bound",
+      "pointed-corner-asymptotic"
+    ],
+    "statementLabels": [
+      "pointed-corner-coefficients",
+      "moving-fiber-riemann"
+    ],
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
+    "statementNotes": {
+      "pointed-corner-coefficients": "Uniform marked-corner coefficients: the upper bound includes its possible degree-one atom and keeps d/(K+1); the asymptotic has explicit relative error at most 40/m for m>=2, uniformly in K, shift and corner exponent.",
+      "moving-fiber-riemann": "The exact direct integral and its (|E|-s)/2 scaling are formalized. The full moving lattice-sum convergence, boundary estimate, integrability and continuity remain additional assertions of this manuscript proof."
+    }
   },
   {
     "file": "GinibreProducts/Estimates/FussBounds.lean",
@@ -3769,7 +2953,6 @@
     ],
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true,
     "statementNotes": {
       "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire lemma for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices a=K-i_x,b=K-i_y, corresponding to Lean Fin K values a-1,b-1. Only the end factors and finite singular multiplier have finite critical masses; this does not assert a finite critical value for full block-chain G_delta or a uniform relative approximation of full G_delta by its singular part. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers.",
       "chain-coefficient-bounds": "COMPOSED correspondence for the bare chain matrix: no single exported declaration states this entire proposition. The positive split and exact-mass regular bound are proved separately; the singular bound and uniform asymptotic compose the finite multiplier coefficient/mass estimates with the generic singular convolution bound and error theorem. The manuscript uses lower colors 0<=i,j<K; set a=K-i,b=K-j for the one-based distance indices in the formulas, corresponding to Lean Fin K values a-1,b-1. In particular rho_K^2*tau_K^(2K)=1/(K+1)^2 converts the mass factors to the displayed original-color factors. Source coefficient degrees x,y are the manuscript p,q. The literal-edge theorems with mandatory end and retained-corner prefixes are not literal wrappers for this bare matrix statement."
@@ -3786,7 +2969,6 @@
     ],
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true,
     "statementNotes": {
       "chain-coefficient-bounds": "COMPOSED correspondence for the bare chain matrix: no single exported declaration states this entire proposition. The positive split and exact-mass regular bound are proved separately; the singular bound and uniform asymptotic compose the finite multiplier coefficient/mass estimates with the generic singular convolution bound and error theorem. The manuscript uses lower colors 0<=i,j<K; set a=K-i,b=K-j for the one-based distance indices in the formulas, corresponding to Lean Fin K values a-1,b-1. In particular rho_K^2*tau_K^(2K)=1/(K+1)^2 converts the mass factors to the displayed original-color factors. Source coefficient degrees x,y are the manuscript p,q. The literal-edge theorems with mandatory end and retained-corner prefixes are not literal wrappers for this bare matrix statement."
     }
@@ -3804,7 +2986,6 @@
     ],
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true,
     "statementNotes": {
       "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire lemma for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices a=K-i_x,b=K-i_y, corresponding to Lean Fin K values a-1,b-1. Only the end factors and finite singular multiplier have finite critical masses; this does not assert a finite critical value for full block-chain G_delta or a uniform relative approximation of full G_delta by its singular part. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers.",
       "chain-coefficient-bounds": "COMPOSED correspondence for the bare chain matrix: no single exported declaration states this entire proposition. The positive split and exact-mass regular bound are proved separately; the singular bound and uniform asymptotic compose the finite multiplier coefficient/mass estimates with the generic singular convolution bound and error theorem. The manuscript uses lower colors 0<=i,j<K; set a=K-i,b=K-j for the one-based distance indices in the formulas, corresponding to Lean Fin K values a-1,b-1. In particular rho_K^2*tau_K^(2K)=1/(K+1)^2 converts the mass factors to the displayed original-color factors. Source coefficient degrees x,y are the manuscript p,q. The literal-edge theorems with mandatory end and retained-corner prefixes are not literal wrappers for this bare matrix statement."
@@ -3823,7 +3004,6 @@
     ],
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true,
     "statementNotes": {
       "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire lemma for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices a=K-i_x,b=K-i_y, corresponding to Lean Fin K values a-1,b-1. Only the end factors and finite singular multiplier have finite critical masses; this does not assert a finite critical value for full block-chain G_delta or a uniform relative approximation of full G_delta by its singular part. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers.",
       "chain-coefficient-bounds": "COMPOSED correspondence for the bare chain matrix: no single exported declaration states this entire proposition. The positive split and exact-mass regular bound are proved separately; the singular bound and uniform asymptotic compose the finite multiplier coefficient/mass estimates with the generic singular convolution bound and error theorem. The manuscript uses lower colors 0<=i,j<K; set a=K-i,b=K-j for the one-based distance indices in the formulas, corresponding to Lean Fin K values a-1,b-1. In particular rho_K^2*tau_K^(2K)=1/(K+1)^2 converts the mass factors to the displayed original-color factors. Source coefficient degrees x,y are the manuscript p,q. The literal-edge theorems with mandatory end and retained-corner prefixes are not literal wrappers for this bare matrix statement."
@@ -3833,44 +3013,19 @@
     "file": "GinibreProducts/Limits/SingularProductAsymptotic.lean",
     "name": "raw_singularWeight_error",
     "labels": [
-      "chain-coefficient-bounds"
+      "chain-coefficient-bounds",
+      "fixed-diagram-limit"
     ],
     "statementLabels": [
-      "chain-coefficient-bounds"
+      "chain-coefficient-bounds",
+      "fixed-diagram-limit"
     ],
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true,
     "statementNotes": {
-      "chain-coefficient-bounds": "COMPOSED correspondence for the bare chain matrix: no single exported declaration states this entire proposition. The positive split and exact-mass regular bound are proved separately; the singular bound and uniform asymptotic compose the finite multiplier coefficient/mass estimates with the generic singular convolution bound and error theorem. The manuscript uses lower colors 0<=i,j<K; set a=K-i,b=K-j for the one-based distance indices in the formulas, corresponding to Lean Fin K values a-1,b-1. In particular rho_K^2*tau_K^(2K)=1/(K+1)^2 converts the mass factors to the displayed original-color factors. Source coefficient degrees x,y are the manuscript p,q. The literal-edge theorems with mandatory end and retained-corner prefixes are not literal wrappers for this bare matrix statement."
+      "chain-coefficient-bounds": "COMPOSED correspondence for the bare chain matrix: no single exported declaration states this entire proposition. The positive split and exact-mass regular bound are proved separately; the singular bound and uniform asymptotic compose the finite multiplier coefficient/mass estimates with the generic singular convolution bound and error theorem. The manuscript uses lower colors 0<=i,j<K; set a=K-i,b=K-j for the one-based distance indices in the formulas, corresponding to Lean Fin K values a-1,b-1. In particular rho_K^2*tau_K^(2K)=1/(K+1)^2 converts the mass factors to the displayed original-color factors. Source coefficient degrees x,y are the manuscript p,q. The literal-edge theorems with mandatory end and retained-corner prefixes are not literal wrappers for this bare matrix statement.",
+      "fixed-diagram-limit": "On the actual retained marked graph, |E|=3h+s is equivalent to distinct marked bivalent supports and degree three at every other vertex. The individual graph coefficient limit also uses analytic components beyond this structural criterion."
     }
-  },
-  {
-    "file": "GinibreProducts/Limits/LiteralFullSeries.lean",
-    "name": "sum_literalFixedRegularCoefficient_eq_fullSeries",
-    "labels": [],
-    "statementLabels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Decorations/GraphFaceCoefficientEnvelope.lean",
-    "name": "literalFaceCoefficient_bound_of_faceOwnership",
-    "labels": [],
-    "statementLabels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Decorations/GraphFaceCoefficientEnvelope.lean",
-    "name": "graphLiteralEdgeKernel_eq_mixedGraphEdgeWeight",
-    "labels": [],
-    "statementLabels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
   },
   {
     "file": "GinibreProducts/Decorations/MixedColorEnvelope.lean",
@@ -3900,36 +3055,11 @@
     "navigationOnly": true
   },
   {
-    "file": "GinibreProducts/Limits/LiteralFixedGraphBound.lean",
-    "name": "literalMarkedGraphSector_normalized_le",
-    "labels": [],
-    "statementLabels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Estimates/DefectScaling.lean",
-    "name": "defect_scaling_le",
-    "labels": [],
-    "statementLabels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Limits/LiteralFullGraphSector.lean",
-    "name": "exists_uniform_literal_regular_sector_bound",
-    "labels": [],
-    "statementLabels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
     "file": "GinibreProducts/Main/TrivalentScaling.lean",
     "name": "trivalent_cancellation_rpow",
-    "labels": [],
+    "labels": [
+      "trivalent-cancellation"
+    ],
     "statementLabels": [],
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
@@ -3938,34 +3068,9 @@
   {
     "file": "GinibreProducts/Main/TrivalentScaling.lean",
     "name": "trivalent_dimensional_cancellation_rpow",
-    "labels": [],
-    "statementLabels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Main/UniformAssembly.lean",
-    "name": "uniformlyCloseOn_finset_sum",
-    "labels": [],
-    "statementLabels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Limits/ActualClassCountSum.lean",
-    "name": "count_eq_fixedLiteralDefectCount_of_presented",
-    "labels": [],
-    "statementLabels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "navigationOnly": true
-  },
-  {
-    "file": "GinibreProducts/Tails/ActualMapBound.lean",
-    "name": "card_actualMapClasses_le",
-    "labels": [],
+    "labels": [
+      "trivalent-cancellation"
+    ],
     "statementLabels": [],
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
@@ -4329,72 +3434,6 @@
     }
   },
   {
-    "file": "GinibreProducts/Ribbon/SuppressionTransport.lean",
-    "name": "RibbonSuppressionTransport",
-    "labels": [
-      "fully-contracted-diagram-definition"
-    ],
-    "role": "definition",
-    "note": "This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Ribbon/SuppressionTransport.lean",
-    "name": "assignedReducedSide",
-    "labels": [
-      "fully-contracted-diagram-definition"
-    ],
-    "role": "definition",
-    "note": "This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Ribbon/TraceReducedCore.lean",
-    "name": "exists_standardMarkedClass",
-    "labels": [
-      "fully-contracted-diagram-definition"
-    ],
-    "role": "component",
-    "note": "This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Ribbon/TracePositiveClassFibre.lean",
-    "name": "Matching",
-    "labels": [
-      "fully-contracted-diagram-function"
-    ],
-    "role": "definition",
-    "note": "Fibre is the exact original matching fibre at the fully contracted class (S,widehat zeta). TraceRetainedClassFibre.fullySuppressedFibreEquiv is an equivalence to the disjoint union of genuine retained-map fibres under projectRetainedMapIndex. Both maps keep the exact original matching and satisfy both inverse identities. card_fullySuppressedFibre_eq_sum_retainedFibres gives the per-S cardinal identity, and sum_fullySuppressedFibre_eq_sum_retainedFibres preserves every original-matching weight. There is no extra multiplicity factor. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Ribbon/TracePositiveClassFibre.lean",
-    "name": "ClassIndex",
-    "labels": [
-      "fully-contracted-diagram-function"
-    ],
-    "role": "definition",
-    "note": "Fibre is the exact original matching fibre at the fully contracted class (S,widehat zeta). TraceRetainedClassFibre.fullySuppressedFibreEquiv is an equivalence to the disjoint union of genuine retained-map fibres under projectRetainedMapIndex. Both maps keep the exact original matching and satisfy both inverse identities. card_fullySuppressedFibre_eq_sum_retainedFibres gives the per-S cardinal identity, and sum_fullySuppressedFibre_eq_sum_retainedFibres preserves every original-matching weight. There is no extra multiplicity factor. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Ribbon/TracePositiveClassFibre.lean",
-    "name": "classIndex",
-    "labels": [
-      "fully-contracted-diagram-function"
-    ],
-    "role": "definition",
-    "note": "Fibre is the exact original matching fibre at the fully contracted class (S,widehat zeta). TraceRetainedClassFibre.fullySuppressedFibreEquiv is an equivalence to the disjoint union of genuine retained-map fibres under projectRetainedMapIndex. Both maps keep the exact original matching and satisfy both inverse identities. card_fullySuppressedFibre_eq_sum_retainedFibres gives the per-S cardinal identity, and sum_fullySuppressedFibre_eq_sum_retainedFibres preserves every original-matching weight. There is no extra multiplicity factor. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
     "file": "GinibreProducts/Ribbon/TraceWeight.lean",
     "name": "traceGraph_dimensionWeight_tree",
     "labels": [
@@ -4724,17 +3763,20 @@
     "name": "cast_natCard_middleForestFamily",
     "labels": [
       "decorated-edge-series-lemma",
-      "decorated-edge-coefficient-estimates"
+      "decorated-edge-coefficient-estimates",
+      "exact-reconstruction"
     ],
     "role": "component",
     "note": "Actual middle forests after arbitrary admissible finite prefixes are counted by the full reversed chain series.",
     "statementLabels": [
       "decorated-edge-series-lemma",
-      "decorated-edge-coefficient-estimates"
+      "decorated-edge-coefficient-estimates",
+      "exact-reconstruction"
     ],
     "statementNotes": {
       "decorated-edge-series-lemma": "The generic actual-open-chain theorem counts the middle after arbitrary finite before/after corner lists, so it can be specialized to the manuscript's end-only prefixes. Specialized literal edge theorems often include retained corner factors; those must be removed or regrouped when linking to G_delta, which excludes them.",
-      "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire lemma for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices a=K-i_x,b=K-i_y, corresponding to Lean Fin K values a-1,b-1. Only the end factors and finite singular multiplier have finite critical masses; this does not assert a finite critical value for full block-chain G_delta or a uniform relative approximation of full G_delta by its singular part. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers."
+      "decorated-edge-coefficient-estimates": "COMPOSED correspondence: no single exported declaration states this entire lemma for the manuscript G_delta, which excludes both retained-vertex corners. The arbitrary-prefix open-chain count specializes to the two end-only corner lists; the bare regular-chain bound, finite Fuss-power coefficient/tail estimates, and generic singular convolution bound/error then supply the two coefficient estimates and singular asymptotic. Terminal lower colors i_x,i_y use reversed one-based matrix indices a=K-i_x,b=K-i_y, corresponding to Lean Fin K values a-1,b-1. Only the end factors and finite singular multiplier have finite critical masses; this does not assert a finite critical value for full block-chain G_delta or a uniform relative approximation of full G_delta by its singular part. The direct chain uses its finite monomial-times-Fuss product and its own exact critical mass. Specialized LiteralBlockEdgeData theorems include a retained corner on each side and are not exact G_delta wrappers.",
+      "exact-reconstruction": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities."
     }
   },
   {
@@ -4750,51 +3792,6 @@
     ],
     "statementNotes": {
       "compatible-decoration-definition": "The formal graph decoration records common vertex colors, outward signs and compatible data on each edge. The fixed embedded graph retains the cyclic orders, edge gluing data including twists, and the incidence of each side with its face. The two sides remain distinct even when they have the same face."
-    }
-  },
-  {
-    "file": "GinibreProducts/Ribbon/PositiveTraceCodedPacketForests.lean",
-    "name": "cast_natCard_codedEdgeForests",
-    "labels": [
-      "decorated-graph-series-lemma"
-    ],
-    "role": "component",
-    "note": "Fixed decoration and edge have the full series coefficient, including the owned retained corner.",
-    "statementLabels": [
-      "decorated-graph-series-lemma"
-    ],
-    "statementNotes": {
-      "decorated-graph-series-lemma": "The manuscript places every retained corner in a separate side product. The source folds each such corner into its uniquely owned edge-side prefix. The fixed-decoration per-edge count and finite product assembly support the same regrouped coefficient identity; no single declaration literally states the manuscript's multivariable H_delta formula."
-    }
-  },
-  {
-    "file": "GinibreProducts/Ribbon/PositiveTracePacketCounting.lean",
-    "name": "cast_natCard_assembledForests",
-    "labels": [
-      "decorated-graph-series-lemma"
-    ],
-    "role": "component",
-    "note": "Finite products over edges and sums over decorations with the marked-side slot factors.",
-    "statementLabels": [
-      "decorated-graph-series-lemma"
-    ],
-    "statementNotes": {
-      "decorated-graph-series-lemma": "The manuscript places every retained corner in a separate side product. The source folds each such corner into its uniquely owned edge-side prefix. The fixed-decoration per-edge count and finite product assembly support the same regrouped coefficient identity; no single declaration literally states the manuscript's multivariable H_delta formula."
-    }
-  },
-  {
-    "file": "GinibreProducts/Ribbon/TraceClassFibrePresentation.lean",
-    "name": "card_fibre_eq_card_presented",
-    "labels": [
-      "exact-reconstruction"
-    ],
-    "role": "component",
-    "note": "Original matching fibre has the same cardinality as the fixed-representative presented matching carrier.",
-    "statementLabels": [
-      "exact-reconstruction"
-    ],
-    "statementNotes": {
-      "exact-reconstruction": "The exact coefficient/packet theorem is for the fully contracted (S,widehat zeta) matching fibre, identified in the manuscript with grouped widehat F. It does not state this formula for a single retained marked Gamma. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class."
     }
   },
   {
@@ -4921,7 +3918,9 @@
     "file": "GinibreProducts/Ribbon/ActualMarkedVertexMap.lean",
     "name": "RetainedMarkedMap",
     "labels": [
-      "reduced-diagram-definition"
+      "reduced-diagram-definition",
+      "graph-integral-definition",
+      "graph-integral"
     ],
     "role": "definition",
     "note": "RetainedMarkedMap is the actual finite flag-map model for (Gamma,zeta): minimum degree two, every degree-two vertex supporting a face mark, and every face carrying its indexed oriented corner flag. marks retains the corner occurrence; markVertex records its supporting vertex. Several marks may have one supporting vertex. RetainedClasses is the quotient preserving the actual flag map and all indexed marks. These objects include the marked degree-two vertices in both E and V. This type/quotient also permits the all-degree-two sector; the manuscript's noncycle restriction is the positive-defect condition supplied separately. TraceRetainedMarkedCore constructs this actual marked graph from an original matching; its canonical comparison theorem identifies arbitrary pruning/suppression choices and arbitrary standard charts in the genuine retained-class quotient.",
@@ -4936,7 +3935,8 @@
     "file": "GinibreProducts/Ribbon/ActualMarkedVertexMap.lean",
     "name": "RetainedClasses",
     "labels": [
-      "reduced-diagram-definition"
+      "reduced-diagram-definition",
+      "real-map-count"
     ],
     "role": "definition",
     "note": "RetainedMarkedMap is the actual finite flag-map model for (Gamma,zeta): minimum degree two, every degree-two vertex supporting a face mark, and every face carrying its indexed oriented corner flag. marks retains the corner occurrence; markVertex records its supporting vertex. Several marks may have one supporting vertex. RetainedClasses is the quotient preserving the actual flag map and all indexed marks. These objects include the marked degree-two vertices in both E and V. This type/quotient also permits the all-degree-two sector; the manuscript's noncycle restriction is the positive-defect condition supplied separately. TraceRetainedMarkedCore constructs this actual marked graph from an original matching; its canonical comparison theorem identifies arbitrary pruning/suppression choices and arbitrary standard charts in the genuine retained-class quotient.",
@@ -4956,7 +3956,7 @@
     "role": "definition",
     "note": "RetainedMarkedMap is the actual finite flag-map model for (Gamma,zeta): minimum degree two, every degree-two vertex supporting a face mark, and every face carrying its indexed oriented corner flag. marks retains the corner occurrence; markVertex records its supporting vertex. Several marks may have one supporting vertex. RetainedClasses is the quotient preserving the actual flag map and all indexed marks. These objects include the marked degree-two vertices in both E and V. This type/quotient also permits the all-degree-two sector; the manuscript's noncycle restriction is the positive-defect condition supplied separately. TraceRetainedMarkedCore constructs this actual marked graph from an original matching; its canonical comparison theorem identifies arbitrary pruning/suppression choices and arbitrary standard charts in the genuine retained-class quotient.",
     "statementLabels": [],
-    "statementNotes": {}
+    "navigationOnly": true
   },
   {
     "file": "GinibreProducts/Ribbon/ActualMarkedVertexMap.lean",
@@ -4977,7 +3977,8 @@
     "file": "GinibreProducts/Ribbon/ActualMarkedVertexMap.lean",
     "name": "bivalentCount_le_marks",
     "labels": [
-      "reduced-graph-lemma"
+      "reduced-graph-lemma",
+      "real-map-count"
     ],
     "role": "component",
     "note": "The actual retained-map degree theorems prove b<=s, the upper bounds V<=2h+b and E<=3h+b, the deficit identity, and the higher-vertex trivalence criterion. The positive-defect theorem assumes that not every vertex has degree two, matching the manuscript's excluded cycle sector. The displayed lower bounds follow from existence of a higher vertex and E-V=h. The old minimum-degree-three DegreeBounds theorems apply to auxiliary S.",
@@ -5007,15 +4008,23 @@
     "file": "GinibreProducts/Ribbon/ActualMarkedVertexMap.lean",
     "name": "edge_le_three_defect_add_bivalent",
     "labels": [
-      "reduced-graph-lemma"
+      "reduced-graph-lemma",
+      "fixed-diagram-limit",
+      "one-pattern-bound",
+      "nonleading-graph-bound",
+      "one-diagram-bound"
     ],
     "role": "component",
     "note": "The actual retained-map degree theorems prove b<=s, the upper bounds V<=2h+b and E<=3h+b, the deficit identity, and the higher-vertex trivalence criterion. The positive-defect theorem assumes that not every vertex has degree two, matching the manuscript's excluded cycle sector. The displayed lower bounds follow from existence of a higher vertex and E-V=h. The old minimum-degree-three DegreeBounds theorems apply to auxiliary S.",
     "statementLabels": [
-      "reduced-graph-lemma"
+      "reduced-graph-lemma",
+      "fixed-diagram-limit",
+      "one-pattern-bound"
     ],
     "statementNotes": {
-      "reduced-graph-lemma": "The actual retained-map degree theorems prove b<=s, the upper bounds V<=2h+b and E<=3h+b, the deficit identity, and the higher-vertex trivalence criterion. The positive-defect theorem assumes that not every vertex has degree two, matching the manuscript's excluded cycle sector. The displayed lower bounds follow from existence of a higher vertex and E-V=h. The old minimum-degree-three DegreeBounds theorems apply to auxiliary S."
+      "reduced-graph-lemma": "The actual retained-map degree theorems prove b<=s, the upper bounds V<=2h+b and E<=3h+b, the deficit identity, and the higher-vertex trivalence criterion. The positive-defect theorem assumes that not every vertex has degree two, matching the manuscript's excluded cycle sector. The displayed lower bounds follow from existence of a higher vertex and E-V=h. The old minimum-degree-three DegreeBounds theorems apply to auxiliary S.",
+      "fixed-diagram-limit": "On the actual retained marked graph, |E|=3h+s is equivalent to distinct marked bivalent supports and degree three at every other vertex. The individual graph coefficient limit also uses analytic components beyond this structural criterion.",
+      "one-pattern-bound": "Components for the direct marked-corner bound: the generic convolution estimate and actual retained-graph size inequality. The manuscript additionally uses the marked-corner exponent 1/2 on every face and the bivalent color gain; the old minimum-degree-three marked-side graph bound is not presented as the full result."
     }
   },
   {
@@ -5052,15 +4061,18 @@
     "file": "GinibreProducts/Ribbon/ActualMarkedVertexMap.lean",
     "name": "trivalent_higher_iff_edge_eq",
     "labels": [
-      "reduced-graph-lemma"
+      "reduced-graph-lemma",
+      "fixed-diagram-limit"
     ],
     "role": "component",
     "note": "The actual retained-map degree theorems prove b<=s, the upper bounds V<=2h+b and E<=3h+b, the deficit identity, and the higher-vertex trivalence criterion. The positive-defect theorem assumes that not every vertex has degree two, matching the manuscript's excluded cycle sector. The displayed lower bounds follow from existence of a higher vertex and E-V=h. The old minimum-degree-three DegreeBounds theorems apply to auxiliary S.",
     "statementLabels": [
-      "reduced-graph-lemma"
+      "reduced-graph-lemma",
+      "fixed-diagram-limit"
     ],
     "statementNotes": {
-      "reduced-graph-lemma": "The actual retained-map degree theorems prove b<=s, the upper bounds V<=2h+b and E<=3h+b, the deficit identity, and the higher-vertex trivalence criterion. The positive-defect theorem assumes that not every vertex has degree two, matching the manuscript's excluded cycle sector. The displayed lower bounds follow from existence of a higher vertex and E-V=h. The old minimum-degree-three DegreeBounds theorems apply to auxiliary S."
+      "reduced-graph-lemma": "The actual retained-map degree theorems prove b<=s, the upper bounds V<=2h+b and E<=3h+b, the deficit identity, and the higher-vertex trivalence criterion. The positive-defect theorem assumes that not every vertex has degree two, matching the manuscript's excluded cycle sector. The displayed lower bounds follow from existence of a higher vertex and E-V=h. The old minimum-degree-three DegreeBounds theorems apply to auxiliary S.",
+      "fixed-diagram-limit": "On the actual retained marked graph, |E|=3h+s is equivalent to distinct marked bivalent supports and degree three at every other vertex. The individual graph coefficient limit also uses analytic components beyond this structural criterion."
     }
   },
   {
@@ -5072,7 +4084,7 @@
     "role": "component",
     "note": "The actual retained-map degree theorems prove b<=s, the upper bounds V<=2h+b and E<=3h+b, the deficit identity, and the higher-vertex trivalence criterion. The positive-defect theorem assumes that not every vertex has degree two, matching the manuscript's excluded cycle sector. The displayed lower bounds follow from existence of a higher vertex and E-V=h. The old minimum-degree-three DegreeBounds theorems apply to auxiliary S.",
     "statementLabels": [],
-    "statementNotes": {}
+    "navigationOnly": true
   },
   {
     "file": "GinibreProducts/Ribbon/ActualMarkedVertexRange.lean",
@@ -5083,7 +4095,7 @@
     "role": "component",
     "note": "The actual retained-map degree theorems prove b<=s, the upper bounds V<=2h+b and E<=3h+b, the deficit identity, and the higher-vertex trivalence criterion. The positive-defect theorem assumes that not every vertex has degree two, matching the manuscript's excluded cycle sector. The displayed lower bounds follow from existence of a higher vertex and E-V=h. The old minimum-degree-three DegreeBounds theorems apply to auxiliary S.",
     "statementLabels": [],
-    "statementNotes": {}
+    "navigationOnly": true
   },
   {
     "file": "GinibreProducts/Ribbon/ActualMarkedVertexRange.lean",
@@ -5094,7 +4106,7 @@
     "role": "component",
     "note": "The actual retained-map degree theorems prove b<=s, the upper bounds V<=2h+b and E<=3h+b, the deficit identity, and the higher-vertex trivalence criterion. The positive-defect theorem assumes that not every vertex has degree two, matching the manuscript's excluded cycle sector. The displayed lower bounds follow from existence of a higher vertex and E-V=h. The old minimum-degree-three DegreeBounds theorems apply to auxiliary S.",
     "statementLabels": [],
-    "statementNotes": {}
+    "navigationOnly": true
   },
   {
     "file": "GinibreProducts/Ribbon/TraceRetainedMarkedCore.lean",
@@ -5161,17 +4173,6 @@
     }
   },
   {
-    "file": "GinibreProducts/Ribbon/TraceRetainedMarkedCore.lean",
-    "name": "exists_further_fullSuppression",
-    "labels": [
-      "fully-contracted-diagram-definition"
-    ],
-    "role": "component",
-    "note": "This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
     "file": "GinibreProducts/Ribbon/MarkedFlagSuppression.lean",
     "name": "MarkedFlagSuppressionReduction",
     "labels": [
@@ -5225,7 +4226,7 @@
     "role": "definition",
     "note": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
     "statementLabels": [],
-    "statementNotes": {}
+    "navigationOnly": true
   },
   {
     "file": "GinibreProducts/Ribbon/MarkedReductionPushforward.lean",
@@ -5276,30 +4277,44 @@
     "file": "GinibreProducts/Ribbon/MarkedReductionPushforward.lean",
     "name": "classIndex",
     "labels": [
-      "marked-reduction-fibre-definition"
+      "marked-reduction-fibre-definition",
+      "exact-reconstruction",
+      "fixed-diagram-limit",
+      "unmarked-reconstruction-product",
+      "exact-marked-coefficients",
+      "split-marked-coefficients"
     ],
     "role": "definition",
     "note": "TraceRetainedClassFibre.reduction applies actual tree pruning and suppresses only unmarked degree-two vertices. standardMap and standardMap_chart preserve the actual retained graph and its indexed corner marks. classIndex takes its genuine RetainedClasses quotient, with edge count included in RetainedMapIndex. Fibre is the subtype of the complete original compatible connected matching whose classIndex equals this class; Nat.card is the diagram function. This construction assumes positive s,K,n_j,h. It defines actual-class preimages. TraceRetainedMarkedCore.exists_markedComparison preserves original surviving flags and every indexed mark for arbitrary pruning and partial suppression orders; retained_standardCharts_class_eq proves equality of the resulting genuine retained classes.",
     "statementLabels": [
-      "marked-reduction-fibre-definition"
+      "marked-reduction-fibre-definition",
+      "exact-reconstruction"
     ],
     "statementNotes": {
-      "marked-reduction-fibre-definition": "TraceRetainedClassFibre.reduction applies actual tree pruning and suppresses only unmarked degree-two vertices. standardMap and standardMap_chart preserve the actual retained graph and its indexed corner marks. classIndex takes its genuine RetainedClasses quotient, with edge count included in RetainedMapIndex. Fibre is the subtype of the complete original compatible connected matching whose classIndex equals this class; Nat.card is the diagram function. This construction assumes positive s,K,n_j,h. It defines actual-class preimages. TraceRetainedMarkedCore.exists_markedComparison preserves original surviving flags and every indexed mark for arbitrary pruning and partial suppression orders; retained_standardCharts_class_eq proves equality of the resulting genuine retained classes."
+      "marked-reduction-fibre-definition": "TraceRetainedClassFibre.reduction applies actual tree pruning and suppresses only unmarked degree-two vertices. standardMap and standardMap_chart preserve the actual retained graph and its indexed corner marks. classIndex takes its genuine RetainedClasses quotient, with edge count included in RetainedMapIndex. Fibre is the subtype of the complete original compatible connected matching whose classIndex equals this class; Nat.card is the diagram function. This construction assumes positive s,K,n_j,h. It defines actual-class preimages. TraceRetainedMarkedCore.exists_markedComparison preserves original surviving flags and every indexed mark for arbitrary pruning and partial suppression orders; retained_standardCharts_class_eq proves equality of the resulting genuine retained classes.",
+      "exact-reconstruction": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities."
     }
   },
   {
     "file": "GinibreProducts/Ribbon/MarkedReductionPushforward.lean",
     "name": "Fibre",
     "labels": [
-      "marked-reduction-fibre-definition"
+      "marked-reduction-fibre-definition",
+      "exact-reconstruction",
+      "fixed-diagram-limit",
+      "unmarked-reconstruction-product",
+      "exact-marked-coefficients",
+      "split-marked-coefficients"
     ],
     "role": "definition",
     "note": "TraceRetainedClassFibre.reduction applies actual tree pruning and suppresses only unmarked degree-two vertices. standardMap and standardMap_chart preserve the actual retained graph and its indexed corner marks. classIndex takes its genuine RetainedClasses quotient, with edge count included in RetainedMapIndex. Fibre is the subtype of the complete original compatible connected matching whose classIndex equals this class; Nat.card is the diagram function. This construction assumes positive s,K,n_j,h. It defines actual-class preimages. TraceRetainedMarkedCore.exists_markedComparison preserves original surviving flags and every indexed mark for arbitrary pruning and partial suppression orders; retained_standardCharts_class_eq proves equality of the resulting genuine retained classes.",
     "statementLabels": [
-      "marked-reduction-fibre-definition"
+      "marked-reduction-fibre-definition",
+      "exact-reconstruction"
     ],
     "statementNotes": {
-      "marked-reduction-fibre-definition": "TraceRetainedClassFibre.reduction applies actual tree pruning and suppresses only unmarked degree-two vertices. standardMap and standardMap_chart preserve the actual retained graph and its indexed corner marks. classIndex takes its genuine RetainedClasses quotient, with edge count included in RetainedMapIndex. Fibre is the subtype of the complete original compatible connected matching whose classIndex equals this class; Nat.card is the diagram function. This construction assumes positive s,K,n_j,h. It defines actual-class preimages. TraceRetainedMarkedCore.exists_markedComparison preserves original surviving flags and every indexed mark for arbitrary pruning and partial suppression orders; retained_standardCharts_class_eq proves equality of the resulting genuine retained classes."
+      "marked-reduction-fibre-definition": "TraceRetainedClassFibre.reduction applies actual tree pruning and suppresses only unmarked degree-two vertices. standardMap and standardMap_chart preserve the actual retained graph and its indexed corner marks. classIndex takes its genuine RetainedClasses quotient, with edge count included in RetainedMapIndex. Fibre is the subtype of the complete original compatible connected matching whose classIndex equals this class; Nat.card is the diagram function. This construction assumes positive s,K,n_j,h. It defines actual-class preimages. TraceRetainedMarkedCore.exists_markedComparison preserves original surviving flags and every indexed mark for arbitrary pruning and partial suppression orders; retained_standardCharts_class_eq proves equality of the resulting genuine retained classes.",
+      "exact-reconstruction": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities."
     }
   },
   {
@@ -5337,86 +4352,6 @@
       "marked-reduced-cumulant-expansion": "TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres identifies the original positive-defect count with the actual retained-Gamma fibre sum. sum_retainedFibres_eq_sum_fullySuppressedFibres identifies its total with the fully contracted-S total by two exact partitions of the same original matching carrier. Thus these aggregate bounds do not require a fibrewise secondary projection.",
       "all-graph-bound": "TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres identifies the original positive-defect count with the actual retained-Gamma fibre sum. sum_retainedFibres_eq_sum_fullySuppressedFibres identifies its total with the fully contracted-S total by two exact partitions of the same original matching carrier. Thus these aggregate bounds do not require a fibrewise secondary projection."
     }
-  },
-  {
-    "file": "GinibreProducts/Ribbon/MarkedReductionPushforward.lean",
-    "name": "fullySuppressedFibreEquiv",
-    "labels": [
-      "fully-contracted-diagram-function"
-    ],
-    "role": "component",
-    "note": "Fibre is the exact original matching fibre at the fully contracted class (S,widehat zeta). TraceRetainedClassFibre.fullySuppressedFibreEquiv is an equivalence to the disjoint union of genuine retained-map fibres under projectRetainedMapIndex. Both maps keep the exact original matching and satisfy both inverse identities. card_fullySuppressedFibre_eq_sum_retainedFibres gives the per-S cardinal identity, and sum_fullySuppressedFibre_eq_sum_retainedFibres preserves every original-matching weight. There is no extra multiplicity factor. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Ribbon/MarkedReductionPushforward.lean",
-    "name": "card_fullySuppressedFibre_eq_sum_retainedFibres",
-    "labels": [
-      "fully-contracted-diagram-function"
-    ],
-    "role": "component",
-    "note": "Fibre is the exact original matching fibre at the fully contracted class (S,widehat zeta). TraceRetainedClassFibre.fullySuppressedFibreEquiv is an equivalence to the disjoint union of genuine retained-map fibres under projectRetainedMapIndex. Both maps keep the exact original matching and satisfy both inverse identities. card_fullySuppressedFibre_eq_sum_retainedFibres gives the per-S cardinal identity, and sum_fullySuppressedFibre_eq_sum_retainedFibres preserves every original-matching weight. There is no extra multiplicity factor. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Ribbon/MarkedReductionPushforward.lean",
-    "name": "sum_fullySuppressedFibre_eq_sum_retainedFibres",
-    "labels": [
-      "fully-contracted-diagram-function"
-    ],
-    "role": "component",
-    "note": "Fibre is the exact original matching fibre at the fully contracted class (S,widehat zeta). TraceRetainedClassFibre.fullySuppressedFibreEquiv is an equivalence to the disjoint union of genuine retained-map fibres under projectRetainedMapIndex. Both maps keep the exact original matching and satisfy both inverse identities. card_fullySuppressedFibre_eq_sum_retainedFibres gives the per-S cardinal identity, and sum_fullySuppressedFibre_eq_sum_retainedFibres preserves every original-matching weight. There is no extra multiplicity factor. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Ribbon/MarkedReductionPushforward.lean",
-    "name": "project_classIndex",
-    "labels": [
-      "fully-contracted-diagram-function"
-    ],
-    "role": "component",
-    "note": "Fibre is the exact original matching fibre at the fully contracted class (S,widehat zeta). TraceRetainedClassFibre.fullySuppressedFibreEquiv is an equivalence to the disjoint union of genuine retained-map fibres under projectRetainedMapIndex. Both maps keep the exact original matching and satisfy both inverse identities. card_fullySuppressedFibre_eq_sum_retainedFibres gives the per-S cardinal identity, and sum_fullySuppressedFibre_eq_sum_retainedFibres preserves every original-matching weight. There is no extra multiplicity factor. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Ribbon/MarkedClassProjection.lean",
-    "name": "projectRetainedClasses",
-    "labels": [
-      "fully-contracted-diagram-definition",
-      "fully-contracted-diagram-function"
-    ],
-    "role": "component",
-    "note": "This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Ribbon/MarkedClassProjection.lean",
-    "name": "projectRetainedMapIndex",
-    "labels": [
-      "fully-contracted-diagram-definition",
-      "fully-contracted-diagram-function"
-    ],
-    "role": "component",
-    "note": "This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Ribbon/MarkedClassProjection.lean",
-    "name": "oldIndex_eq_of_fullSuppression",
-    "labels": [
-      "fully-contracted-diagram-definition",
-      "fully-contracted-diagram-function"
-    ],
-    "role": "component",
-    "note": "This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
-    "statementLabels": [],
-    "statementNotes": {}
   },
   {
     "file": "GinibreProducts/Ribbon/MarkedSuppressionNaturality.lean",
@@ -5460,19 +4395,22 @@
     "labels": [
       "pruning-suppression-definition",
       "reduced-diagram-definition",
-      "marked-reduction-fibre-definition"
+      "marked-reduction-fibre-definition",
+      "exact-reconstruction"
     ],
     "role": "component",
     "note": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
     "statementLabels": [
       "pruning-suppression-definition",
       "reduced-diagram-definition",
-      "marked-reduction-fibre-definition"
+      "marked-reduction-fibre-definition",
+      "exact-reconstruction"
     ],
     "statementNotes": {
       "pruning-suppression-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
       "reduced-diagram-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
-      "marked-reduction-fibre-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts."
+      "marked-reduction-fibre-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
+      "exact-reconstruction": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities."
     }
   },
   {
@@ -5515,6 +4453,758 @@
       "pruning-suppression-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
       "reduced-diagram-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts.",
       "marked-reduction-fibre-definition": "TraceCorePruning supplies actual tree pruning and corner transport. MarkedFlagSuppressionReduction permits a degree-two splice only when every indexed marked flag survives; markedCorner_survives preserves both flags of each marked corner even when several marks share a vertex. TraceRetainedMarkedCore extracts an actual partially suppressed map with degree-two marked vertices and unchanged defect, and exists_standardRetainedMarkedClass gives its marked flag-map representative. MarkedFlagSuppressionReduction.order_independent compares arbitrary partial suppression orders over one marked core. TraceRetainedMarkedCore.exists_markedComparison also compares arbitrary tree-pruning orders, preserving the original surviving flags and indexed corner marks. Its retained_standardCharts_class_eq proves equality in RetainedClasses for arbitrary standard charts."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/BoundaryCornerSeries.lean",
+    "name": "natCard_pointedCornerContourAtPeaks",
+    "labels": [
+      "decorated-graph-series-lemma",
+      "exact-reconstruction",
+      "marked-corner-pointing-identity",
+      "unmarked-reconstruction-product",
+      "edge-split-subsection",
+      "exact-marked-coefficients",
+      "split-marked-coefficients"
+    ],
+    "role": "component",
+    "statementLabels": [
+      "decorated-graph-series-lemma",
+      "exact-reconstruction",
+      "marked-corner-pointing-identity"
+    ],
+    "statementNotes": {
+      "decorated-graph-series-lemma": "The mark stays in its prescribed retained corner. The local cardinality is the coefficient of z times the derivative of that corner factor; independent prescribed corners multiply.",
+      "exact-reconstruction": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities.",
+      "marked-corner-pointing-identity": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities."
+    },
+    "note": "Local corner components: each prescribed mark belongs to its fixed retained corner. Pointing multiplies that corner coefficient by its color-K corner count. The generic owned-contour theorem is used with one owner per corner; it does not assert the complete retained-graph reconstruction theorem."
+  },
+  {
+    "file": "GinibreProducts/Ribbon/OwnedCornerSeries.lean",
+    "name": "natCard_ownedContours",
+    "labels": [
+      "decorated-graph-series-lemma",
+      "marked-corner-pointing-identity",
+      "unmarked-reconstruction-product",
+      "exact-marked-coefficients",
+      "split-marked-coefficients"
+    ],
+    "role": "component",
+    "statementLabels": [
+      "decorated-graph-series-lemma",
+      "marked-corner-pointing-identity"
+    ],
+    "statementNotes": {
+      "decorated-graph-series-lemma": "The mark stays in its prescribed retained corner. The local cardinality is the coefficient of z times the derivative of that corner factor; independent prescribed corners multiply.",
+      "marked-corner-pointing-identity": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities."
+    },
+    "note": "Local corner components: each prescribed mark belongs to its fixed retained corner. Pointing multiplies that corner coefficient by its color-K corner count. The generic owned-contour theorem is used with one owner per corner; it does not assert the complete retained-graph reconstruction theorem."
+  },
+  {
+    "file": "GinibreProducts/Ribbon/OwnedCornerSeries.lean",
+    "name": "natCard_pointedOwnedContours",
+    "labels": [
+      "decorated-graph-series-lemma",
+      "marked-corner-pointing-identity",
+      "unmarked-reconstruction-product",
+      "exact-marked-coefficients",
+      "split-marked-coefficients"
+    ],
+    "role": "component",
+    "statementLabels": [
+      "decorated-graph-series-lemma",
+      "marked-corner-pointing-identity"
+    ],
+    "statementNotes": {
+      "decorated-graph-series-lemma": "The mark stays in its prescribed retained corner. The local cardinality is the coefficient of z times the derivative of that corner factor; independent prescribed corners multiply.",
+      "marked-corner-pointing-identity": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities."
+    },
+    "note": "Local corner components: each prescribed mark belongs to its fixed retained corner. Pointing multiplies that corner coefficient by its color-K corner count. The generic owned-contour theorem is used with one owner per corner; it does not assert the complete retained-graph reconstruction theorem."
+  },
+  {
+    "file": "GinibreProducts/Estimates/FussBounds.lean",
+    "name": "normalizedFussPowerCoefficient_eq_binomial",
+    "labels": [
+      "pointed-corner-coefficients",
+      "pointed-corner-upper-bound",
+      "pointed-corner-asymptotic"
+    ],
+    "role": "component",
+    "statementLabels": [
+      "pointed-corner-coefficients"
+    ],
+    "statementNotes": {
+      "pointed-corner-coefficients": "Uniform marked-corner coefficients: the upper bound includes its possible degree-one atom and keeps d/(K+1); the asymptotic has explicit relative error at most 40/m for m>=2, uniformly in K, shift and corner exponent."
+    },
+    "note": "Uniform local ingredients: the normalized Fuss-power coefficient is an exact binomial mass times its Lagrange prefactor, and the centered atom has a uniform square-root bound. The sharpened marked-corner estimate, its exceptional degree-one atom, and the uniform shifted asymptotic are separate from the previously formalized unpointed bound."
+  },
+  {
+    "file": "GinibreProducts/Estimates/FussBounds.lean",
+    "name": "fussBinomialMass_zero_upper",
+    "labels": [
+      "pointed-corner-coefficients",
+      "pointed-corner-upper-bound",
+      "pointed-corner-asymptotic"
+    ],
+    "role": "component",
+    "statementLabels": [
+      "pointed-corner-coefficients"
+    ],
+    "statementNotes": {
+      "pointed-corner-coefficients": "Uniform marked-corner coefficients: the upper bound includes its possible degree-one atom and keeps d/(K+1); the asymptotic has explicit relative error at most 40/m for m>=2, uniformly in K, shift and corner exponent."
+    },
+    "note": "Uniform local ingredients: the normalized Fuss-power coefficient is an exact binomial mass times its Lagrange prefactor, and the centered atom has a uniform square-root bound. The sharpened marked-corner estimate, its exceptional degree-one atom, and the uniform shifted asymptotic are separate from the previously formalized unpointed bound."
+  },
+  {
+    "file": "GinibreProducts/Decorations/VertexFactorization.lean",
+    "name": "retainedGraphMass_eq_prod_localDecorationMass",
+    "labels": [
+      "decoration-sum-bound",
+      "fixed-diagram-limit",
+      "fixed-diagram-limit-subsection",
+      "critical-level-sum",
+      "decoration-coefficient-bound"
+    ],
+    "role": "component",
+    "statementLabels": [
+      "decoration-sum-bound",
+      "fixed-diagram-limit"
+    ],
+    "statementNotes": {
+      "decoration-sum-bound": "For leading graphs, the marks have distinct degree-two supports and the formal weight records one prescribed corner at each such vertex. The indexed-corner multiplier and finite decoration sum give (K+1)^2/2 at marked bivalent and unmarked trivalent vertices. For shared mark supports and the general coefficient envelope, these are local components only.",
+      "fixed-diagram-limit": "On the actual retained marked graph, |E|=3h+s is equivalent to distinct marked bivalent supports and degree three at every other vertex. The individual graph coefficient limit also uses analytic components beyond this structural criterion."
+    },
+    "note": "Local components for the direct retained graph: arbitrary-degree vertex factorization and the trivalent local mass. The marked bivalent contribution includes the marked corner exponent d, and its extra 1/(K+1) gain repairs the mixed-sign degree-two case. The old minimum-degree-three graph envelope is not asserted as a proof of that new bivalent step."
+  },
+  {
+    "file": "GinibreProducts/Decorations/VertexFactorization.lean",
+    "name": "retainedGraphWeight_eq_prod_vertex",
+    "labels": [
+      "decoration-sum-bound",
+      "fixed-diagram-limit-subsection",
+      "critical-level-sum",
+      "decoration-coefficient-bound"
+    ],
+    "role": "component",
+    "statementLabels": [
+      "decoration-sum-bound"
+    ],
+    "statementNotes": {
+      "decoration-sum-bound": "For leading graphs, the marks have distinct degree-two supports and the formal weight records one prescribed corner at each such vertex. The indexed-corner multiplier and finite decoration sum give (K+1)^2/2 at marked bivalent and unmarked trivalent vertices. For shared mark supports and the general coefficient envelope, these are local components only."
+    },
+    "note": "Local components for the direct retained graph: arbitrary-degree vertex factorization and the trivalent local mass. The marked bivalent contribution includes the marked corner exponent d, and its extra 1/(K+1) gain repairs the mixed-sign degree-two case. The old minimum-degree-three graph envelope is not asserted as a proof of that new bivalent step."
+  },
+  {
+    "file": "GinibreProducts/Ribbon/PointedCornerDerivative.lean",
+    "name": "natCard_pointedCorner_eq_coeff_derivative",
+    "labels": [
+      "unmarked-reconstruction-product",
+      "exact-marked-coefficients",
+      "decorated-graph-series-lemma",
+      "exact-reconstruction",
+      "marked-corner-pointing-identity"
+    ],
+    "statementLabels": [
+      "decorated-graph-series-lemma",
+      "exact-reconstruction",
+      "marked-corner-pointing-identity"
+    ],
+    "role": "component",
+    "note": "The mark stays in its prescribed retained corner. The local cardinality is the coefficient of z times the derivative of that corner factor; independent prescribed corners multiply.",
+    "statementNotes": {
+      "decorated-graph-series-lemma": "The mark stays in its prescribed retained corner. The local cardinality is the coefficient of z times the derivative of that corner factor; independent prescribed corners multiply.",
+      "exact-reconstruction": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities.",
+      "marked-corner-pointing-identity": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/FixedCornerPointings.lean",
+    "name": "FixedCornerPointings",
+    "labels": [
+      "unmarked-reconstruction-product",
+      "exact-marked-coefficients"
+    ],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "The mark stays in its prescribed retained corner. The local cardinality is the coefficient of z times the derivative of that corner factor; independent prescribed corners multiply.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/FixedCornerPointings.lean",
+    "name": "natCard_fixedCornerPointings",
+    "labels": [
+      "unmarked-reconstruction-product",
+      "exact-marked-coefficients",
+      "decorated-graph-series-lemma",
+      "exact-reconstruction",
+      "marked-corner-pointing-identity"
+    ],
+    "statementLabels": [
+      "decorated-graph-series-lemma",
+      "exact-reconstruction",
+      "marked-corner-pointing-identity"
+    ],
+    "role": "component",
+    "note": "The mark stays in its prescribed retained corner. The local cardinality is the coefficient of z times the derivative of that corner factor; independent prescribed corners multiply.",
+    "statementNotes": {
+      "decorated-graph-series-lemma": "The mark stays in its prescribed retained corner. The local cardinality is the coefficient of z times the derivative of that corner factor; independent prescribed corners multiply.",
+      "exact-reconstruction": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities.",
+      "marked-corner-pointing-identity": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities."
+    }
+  },
+  {
+    "file": "GinibreProducts/Estimates/MarkedCornerCoefficients.lean",
+    "name": "marked_corner_coefficient_atom_bound",
+    "labels": [
+      "pointed-corner-upper-bound",
+      "pointed-corner-coefficients"
+    ],
+    "statementLabels": [
+      "pointed-corner-coefficients"
+    ],
+    "role": "component",
+    "note": "Uniform marked-corner coefficients: the upper bound includes its possible degree-one atom and keeps d/(K+1); the asymptotic has explicit relative error at most 40/m for m>=2, uniformly in K, shift and corner exponent.",
+    "statementNotes": {
+      "pointed-corner-coefficients": "Uniform marked-corner coefficients: the upper bound includes its possible degree-one atom and keeps d/(K+1); the asymptotic has explicit relative error at most 40/m for m>=2, uniformly in K, shift and corner exponent."
+    }
+  },
+  {
+    "file": "GinibreProducts/Estimates/MarkedCornerCoefficients.lean",
+    "name": "marked_sideFactor_coefficient_atom_bound",
+    "labels": [
+      "pointed-corner-upper-bound",
+      "pointed-corner-coefficients"
+    ],
+    "statementLabels": [
+      "pointed-corner-coefficients"
+    ],
+    "role": "component",
+    "note": "Uniform marked-corner coefficients: the upper bound includes its possible degree-one atom and keeps d/(K+1); the asymptotic has explicit relative error at most 40/m for m>=2, uniformly in K, shift and corner exponent.",
+    "statementNotes": {
+      "pointed-corner-coefficients": "Uniform marked-corner coefficients: the upper bound includes its possible degree-one atom and keeps d/(K+1); the asymptotic has explicit relative error at most 40/m for m>=2, uniformly in K, shift and corner exponent."
+    }
+  },
+  {
+    "file": "GinibreProducts/Estimates/MarkedCornerAsymptotic.lean",
+    "name": "marked_shifted_fuss_coefficient_relative_error_own_index",
+    "labels": [
+      "pointed-corner-asymptotic",
+      "pointed-corner-coefficients"
+    ],
+    "statementLabels": [
+      "pointed-corner-coefficients"
+    ],
+    "role": "component",
+    "note": "Uniform marked-corner coefficients: the upper bound includes its possible degree-one atom and keeps d/(K+1); the asymptotic has explicit relative error at most 40/m for m>=2, uniformly in K, shift and corner exponent.",
+    "statementNotes": {
+      "pointed-corner-coefficients": "Uniform marked-corner coefficients: the upper bound includes its possible degree-one atom and keeps d/(K+1); the asymptotic has explicit relative error at most 40/m for m>=2, uniformly in K, shift and corner exponent."
+    }
+  },
+  {
+    "file": "GinibreProducts/Estimates/MarkedCornerAsymptotic.lean",
+    "name": "marked_sideFactor_coefficient_relative_error",
+    "labels": [
+      "pointed-corner-asymptotic",
+      "pointed-corner-coefficients"
+    ],
+    "statementLabels": [
+      "pointed-corner-coefficients"
+    ],
+    "role": "component",
+    "note": "Uniform marked-corner coefficients: the upper bound includes its possible degree-one atom and keeps d/(K+1); the asymptotic has explicit relative error at most 40/m for m>=2, uniformly in K, shift and corner exponent.",
+    "statementNotes": {
+      "pointed-corner-coefficients": "Uniform marked-corner coefficients: the upper bound includes its possible degree-one atom and keeps d/(K+1); the asymptotic has explicit relative error at most 40/m for m>=2, uniformly in K, shift and corner exponent."
+    }
+  },
+  {
+    "file": "GinibreProducts/Decorations/MarkedBivalentMass.lean",
+    "name": "markedBivalentColorMass",
+    "labels": [
+      "critical-level-sum"
+    ],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "For leading graphs, the marks have distinct degree-two supports and the formal weight records one prescribed corner at each such vertex. The indexed-corner multiplier and finite decoration sum give (K+1)^2/2 at marked bivalent and unmarked trivalent vertices. For shared mark supports and the general coefficient envelope, these are local components only.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/MarkedBivalentMass.lean",
+    "name": "markedBivalentColorMass_four_cases",
+    "labels": [
+      "critical-level-sum",
+      "decoration-sum-bound"
+    ],
+    "statementLabels": [
+      "decoration-sum-bound"
+    ],
+    "role": "component",
+    "note": "For leading graphs, the marks have distinct degree-two supports and the formal weight records one prescribed corner at each such vertex. The indexed-corner multiplier and finite decoration sum give (K+1)^2/2 at marked bivalent and unmarked trivalent vertices. For shared mark supports and the general coefficient envelope, these are local components only.",
+    "statementNotes": {
+      "decoration-sum-bound": "For leading graphs, the marks have distinct degree-two supports and the formal weight records one prescribed corner at each such vertex. The indexed-corner multiplier and finite decoration sum give (K+1)^2/2 at marked bivalent and unmarked trivalent vertices. For shared mark supports and the general coefficient envelope, these are local components only."
+    }
+  },
+  {
+    "file": "GinibreProducts/Decorations/MarkedBivalentMass.lean",
+    "name": "markedBivalentColorMass_eq",
+    "labels": [
+      "critical-level-sum",
+      "decoration-sum-bound"
+    ],
+    "statementLabels": [
+      "decoration-sum-bound"
+    ],
+    "role": "component",
+    "note": "For leading graphs, the marks have distinct degree-two supports and the formal weight records one prescribed corner at each such vertex. The indexed-corner multiplier and finite decoration sum give (K+1)^2/2 at marked bivalent and unmarked trivalent vertices. For shared mark supports and the general coefficient envelope, these are local components only.",
+    "statementNotes": {
+      "decoration-sum-bound": "For leading graphs, the marks have distinct degree-two supports and the formal weight records one prescribed corner at each such vertex. The indexed-corner multiplier and finite decoration sum give (K+1)^2/2 at marked bivalent and unmarked trivalent vertices. For shared mark supports and the general coefficient envelope, these are local components only."
+    }
+  },
+  {
+    "file": "GinibreProducts/Decorations/MarkedBivalentMass.lean",
+    "name": "markedBivalentColorMass_sum",
+    "labels": [
+      "critical-level-sum",
+      "decoration-sum-bound"
+    ],
+    "statementLabels": [
+      "decoration-sum-bound"
+    ],
+    "role": "component",
+    "note": "For leading graphs, the marks have distinct degree-two supports and the formal weight records one prescribed corner at each such vertex. The indexed-corner multiplier and finite decoration sum give (K+1)^2/2 at marked bivalent and unmarked trivalent vertices. For shared mark supports and the general coefficient envelope, these are local components only.",
+    "statementNotes": {
+      "decoration-sum-bound": "For leading graphs, the marks have distinct degree-two supports and the formal weight records one prescribed corner at each such vertex. The indexed-corner multiplier and finite decoration sum give (K+1)^2/2 at marked bivalent and unmarked trivalent vertices. For shared mark supports and the general coefficient envelope, these are local components only."
+    }
+  },
+  {
+    "file": "GinibreProducts/Decorations/MarkedGraphCriticalMass.lean",
+    "name": "markedRetainedGraphWeight",
+    "labels": [
+      "critical-level-sum"
+    ],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "For leading graphs, the marks have distinct degree-two supports and the formal weight records one prescribed corner at each such vertex. The indexed-corner multiplier and finite decoration sum give (K+1)^2/2 at marked bivalent and unmarked trivalent vertices. For shared mark supports and the general coefficient envelope, these are local components only.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Decorations/MarkedGraphCriticalMass.lean",
+    "name": "markedRetainedGraphWeight_eq_indexedCorners",
+    "labels": [
+      "critical-level-sum",
+      "decoration-sum-bound"
+    ],
+    "statementLabels": [
+      "decoration-sum-bound"
+    ],
+    "role": "component",
+    "note": "For leading graphs, the marks have distinct degree-two supports and the formal weight records one prescribed corner at each such vertex. The indexed-corner multiplier and finite decoration sum give (K+1)^2/2 at marked bivalent and unmarked trivalent vertices. For shared mark supports and the general coefficient envelope, these are local components only.",
+    "statementNotes": {
+      "decoration-sum-bound": "For leading graphs, the marks have distinct degree-two supports and the formal weight records one prescribed corner at each such vertex. The indexed-corner multiplier and finite decoration sum give (K+1)^2/2 at marked bivalent and unmarked trivalent vertices. For shared mark supports and the general coefficient envelope, these are local components only."
+    }
+  },
+  {
+    "file": "GinibreProducts/Decorations/MarkedGraphCriticalMass.lean",
+    "name": "markedRetainedGraphMass_eq_prod_vertex",
+    "labels": [
+      "critical-level-sum",
+      "decoration-sum-bound"
+    ],
+    "statementLabels": [
+      "decoration-sum-bound"
+    ],
+    "role": "component",
+    "note": "For leading graphs, the marks have distinct degree-two supports and the formal weight records one prescribed corner at each such vertex. The indexed-corner multiplier and finite decoration sum give (K+1)^2/2 at marked bivalent and unmarked trivalent vertices. For shared mark supports and the general coefficient envelope, these are local components only.",
+    "statementNotes": {
+      "decoration-sum-bound": "For leading graphs, the marks have distinct degree-two supports and the formal weight records one prescribed corner at each such vertex. The indexed-corner multiplier and finite decoration sum give (K+1)^2/2 at marked bivalent and unmarked trivalent vertices. For shared mark supports and the general coefficient envelope, these are local components only."
+    }
+  },
+  {
+    "file": "GinibreProducts/Decorations/MarkedGraphCriticalMass.lean",
+    "name": "markedRetainedGraphMass_leading",
+    "labels": [
+      "critical-level-sum",
+      "decoration-sum-bound"
+    ],
+    "statementLabels": [
+      "decoration-sum-bound"
+    ],
+    "role": "component",
+    "note": "For leading graphs, the marks have distinct degree-two supports and the formal weight records one prescribed corner at each such vertex. The indexed-corner multiplier and finite decoration sum give (K+1)^2/2 at marked bivalent and unmarked trivalent vertices. For shared mark supports and the general coefficient envelope, these are local components only.",
+    "statementNotes": {
+      "decoration-sum-bound": "For leading graphs, the marks have distinct degree-two supports and the formal weight records one prescribed corner at each such vertex. The indexed-corner multiplier and finite decoration sum give (K+1)^2/2 at marked bivalent and unmarked trivalent vertices. For shared mark supports and the general coefficient envelope, these are local components only."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/RetainedLeadingGraphs.lean",
+    "name": "edge_eq_leading_iff",
+    "labels": [
+      "critical-level-sum",
+      "reduced-graph-lemma",
+      "decoration-sum-bound",
+      "fixed-diagram-limit"
+    ],
+    "statementLabels": [
+      "reduced-graph-lemma",
+      "decoration-sum-bound",
+      "fixed-diagram-limit"
+    ],
+    "role": "component",
+    "note": "On the actual retained marked graph, |E|=3h+s is equivalent to distinct marked bivalent supports and degree three at every other vertex. The individual graph coefficient limit also uses analytic components beyond this structural criterion.",
+    "statementNotes": {
+      "reduced-graph-lemma": "On the actual retained marked graph, |E|=3h+s is equivalent to distinct marked bivalent supports and degree three at every other vertex. The individual graph coefficient limit also uses analytic components beyond this structural criterion.",
+      "decoration-sum-bound": "For leading graphs, the marks have distinct degree-two supports and the formal weight records one prescribed corner at each such vertex. The indexed-corner multiplier and finite decoration sum give (K+1)^2/2 at marked bivalent and unmarked trivalent vertices. For shared mark supports and the general coefficient envelope, these are local components only.",
+      "fixed-diagram-limit": "On the actual retained marked graph, |E|=3h+s is equivalent to distinct marked bivalent supports and degree three at every other vertex. The individual graph coefficient limit also uses analytic components beyond this structural criterion."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/RetainedLeadingGraphs.lean",
+    "name": "vertex_eq_leading_of_edge_eq",
+    "labels": [
+      "critical-level-sum",
+      "reduced-graph-lemma",
+      "decoration-sum-bound",
+      "fixed-diagram-limit"
+    ],
+    "statementLabels": [
+      "reduced-graph-lemma",
+      "decoration-sum-bound",
+      "fixed-diagram-limit"
+    ],
+    "role": "component",
+    "note": "On the actual retained marked graph, |E|=3h+s is equivalent to distinct marked bivalent supports and degree three at every other vertex. The individual graph coefficient limit also uses analytic components beyond this structural criterion.",
+    "statementNotes": {
+      "reduced-graph-lemma": "On the actual retained marked graph, |E|=3h+s is equivalent to distinct marked bivalent supports and degree three at every other vertex. The individual graph coefficient limit also uses analytic components beyond this structural criterion.",
+      "decoration-sum-bound": "For leading graphs, the marks have distinct degree-two supports and the formal weight records one prescribed corner at each such vertex. The indexed-corner multiplier and finite decoration sum give (K+1)^2/2 at marked bivalent and unmarked trivalent vertices. For shared mark supports and the general coefficient envelope, these are local components only.",
+      "fixed-diagram-limit": "On the actual retained marked graph, |E|=3h+s is equivalent to distinct marked bivalent supports and degree three at every other vertex. The individual graph coefficient limit also uses analytic components beyond this structural criterion."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/RetainedReductionAcceptance.lean",
+    "name": "classIndex_eq_of_concrete_reduction",
+    "labels": [
+      "exact-marked-coefficients",
+      "exact-reconstruction"
+    ],
+    "statementLabels": [
+      "exact-reconstruction"
+    ],
+    "role": "component",
+    "note": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities.",
+    "statementNotes": {
+      "exact-reconstruction": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/RetainedTracePresentation.lean",
+    "name": "presentedMatchingEquiv",
+    "labels": [
+      "exact-marked-coefficients",
+      "exact-reconstruction"
+    ],
+    "statementLabels": [
+      "exact-reconstruction"
+    ],
+    "role": "component",
+    "note": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities.",
+    "statementNotes": {
+      "exact-reconstruction": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/RetainedTracePresentation.lean",
+    "name": "card_fibre_eq_card_presented",
+    "labels": [
+      "exact-marked-coefficients",
+      "exact-reconstruction"
+    ],
+    "statementLabels": [
+      "exact-reconstruction"
+    ],
+    "role": "component",
+    "note": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities.",
+    "statementNotes": {
+      "exact-reconstruction": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/RetainedCornerForestDecoder.lean",
+    "name": "mark_corner",
+    "labels": [
+      "unmarked-reconstruction-product",
+      "decorated-graph-series-lemma",
+      "marked-corner-pointing-identity"
+    ],
+    "statementLabels": [
+      "decorated-graph-series-lemma",
+      "marked-corner-pointing-identity"
+    ],
+    "role": "component",
+    "note": "The mark stays in its prescribed retained corner. The local cardinality is the coefficient of z times the derivative of that corner factor; independent prescribed corners multiply.",
+    "statementNotes": {
+      "decorated-graph-series-lemma": "The mark stays in its prescribed retained corner. The local cardinality is the coefficient of z times the derivative of that corner factor; independent prescribed corners multiply.",
+      "marked-corner-pointing-identity": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/RetainedCornerForestDecoder.lean",
+    "name": "markPositionEquiv",
+    "labels": [
+      "unmarked-reconstruction-product",
+      "decorated-graph-series-lemma",
+      "marked-corner-pointing-identity"
+    ],
+    "statementLabels": [
+      "decorated-graph-series-lemma",
+      "marked-corner-pointing-identity"
+    ],
+    "role": "component",
+    "note": "The mark stays in its prescribed retained corner. The local cardinality is the coefficient of z times the derivative of that corner factor; independent prescribed corners multiply.",
+    "statementNotes": {
+      "decorated-graph-series-lemma": "The mark stays in its prescribed retained corner. The local cardinality is the coefficient of z times the derivative of that corner factor; independent prescribed corners multiply.",
+      "marked-corner-pointing-identity": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/RetainedCornerForestDecoder.lean",
+    "name": "retainedCornerPacket_decode_eq_original",
+    "labels": [
+      "exact-marked-coefficients",
+      "exact-reconstruction"
+    ],
+    "statementLabels": [
+      "exact-reconstruction"
+    ],
+    "role": "component",
+    "note": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities.",
+    "statementNotes": {
+      "exact-reconstruction": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/RetainedEdgeSubdivisionRecovery.lean",
+    "name": "edgeSubdivision_exists_marked_recovery",
+    "labels": [
+      "exact-marked-coefficients",
+      "exact-reconstruction"
+    ],
+    "statementLabels": [
+      "exact-reconstruction"
+    ],
+    "role": "component",
+    "note": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities.",
+    "statementNotes": {
+      "exact-reconstruction": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities."
+    }
+  },
+  {
+    "file": "GinibreProducts/Limits/RetainedGraphIntegral.lean",
+    "name": "sideFace",
+    "labels": [
+      "graph-integral"
+    ],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Exact direct retained-map integral on all 2|E| side coordinates, with residual marked-corner lengths to power -1/2 and normalization (4 pi)^(-s). This definition and its scaling identity assert neither integrability nor the coefficient limit.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Limits/RetainedGraphIntegral.lean",
+    "name": "domain",
+    "labels": [
+      "graph-integral"
+    ],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Exact direct retained-map integral on all 2|E| side coordinates, with residual marked-corner lengths to power -1/2 and normalization (4 pi)^(-s). This definition and its scaling identity assert neither integrability nor the coefficient limit.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Limits/RetainedGraphIntegral.lean",
+    "name": "density",
+    "labels": [
+      "graph-integral"
+    ],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "Exact direct retained-map integral on all 2|E| side coordinates, with residual marked-corner lengths to power -1/2 and normalization (4 pi)^(-s). This definition and its scaling identity assert neither integrability nor the coefficient limit.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Limits/RetainedGraphIntegral.lean",
+    "name": "integral",
+    "labels": [
+      "graph-integral",
+      "graph-integral-definition"
+    ],
+    "statementLabels": [
+      "graph-integral-definition"
+    ],
+    "role": "definition",
+    "note": "Exact direct retained-map integral on all 2|E| side coordinates, with residual marked-corner lengths to power -1/2 and normalization (4 pi)^(-s). This definition and its scaling identity assert neither integrability nor the coefficient limit.",
+    "statementNotes": {
+      "graph-integral-definition": "Exact direct retained-map integral on all 2|E| side coordinates, with residual marked-corner lengths to power -1/2 and normalization (4 pi)^(-s). This definition and its scaling identity assert neither integrability nor the coefficient limit."
+    }
+  },
+  {
+    "file": "GinibreProducts/Limits/RetainedGraphIntegral.lean",
+    "name": "side_card",
+    "labels": [
+      "graph-integral",
+      "graph-integral-definition"
+    ],
+    "statementLabels": [
+      "graph-integral-definition"
+    ],
+    "role": "component",
+    "note": "Exact direct retained-map integral on all 2|E| side coordinates, with residual marked-corner lengths to power -1/2 and normalization (4 pi)^(-s). This definition and its scaling identity assert neither integrability nor the coefficient limit.",
+    "statementNotes": {
+      "graph-integral-definition": "Exact direct retained-map integral on all 2|E| side coordinates, with residual marked-corner lengths to power -1/2 and normalization (4 pi)^(-s). This definition and its scaling identity assert neither integrability nor the coefficient limit."
+    }
+  },
+  {
+    "file": "GinibreProducts/Limits/RetainedGraphIntegral.lean",
+    "name": "integral_eq_setIntegral",
+    "labels": [
+      "graph-integral",
+      "graph-integral-definition"
+    ],
+    "statementLabels": [
+      "graph-integral-definition"
+    ],
+    "role": "component",
+    "note": "Exact direct retained-map integral on all 2|E| side coordinates, with residual marked-corner lengths to power -1/2 and normalization (4 pi)^(-s). This definition and its scaling identity assert neither integrability nor the coefficient limit.",
+    "statementNotes": {
+      "graph-integral-definition": "Exact direct retained-map integral on all 2|E| side coordinates, with residual marked-corner lengths to power -1/2 and normalization (4 pi)^(-s). This definition and its scaling identity assert neither integrability nor the coefficient limit."
+    }
+  },
+  {
+    "file": "GinibreProducts/Limits/RetainedGraphIntegral.lean",
+    "name": "integral_scale",
+    "labels": [
+      "graph-integral",
+      "moving-fiber-riemann"
+    ],
+    "statementLabels": [
+      "moving-fiber-riemann"
+    ],
+    "role": "component",
+    "note": "Exact direct retained-map integral on all 2|E| side coordinates, with residual marked-corner lengths to power -1/2 and normalization (4 pi)^(-s). This definition and its scaling identity assert neither integrability nor the coefficient limit.",
+    "statementNotes": {
+      "moving-fiber-riemann": "The exact direct integral and its (|E|-s)/2 scaling are formalized. The full moving lattice-sum convergence, boundary estimate, integrability and continuity remain additional assertions of this manuscript proof."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/RetainedTracePacket.lean",
+    "name": "Packet",
+    "labels": [
+      "exact-reconstruction"
+    ],
+    "statementLabels": [],
+    "role": "definition",
+    "note": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities.",
+    "navigationOnly": true
+  },
+  {
+    "file": "GinibreProducts/Ribbon/RetainedTracePacketEquiv.lean",
+    "name": "fibreEquivPacketAt",
+    "labels": [
+      "exact-marked-coefficients",
+      "exact-reconstruction",
+      "marked-corner-pointing-identity"
+    ],
+    "statementLabels": [
+      "exact-reconstruction",
+      "marked-corner-pointing-identity"
+    ],
+    "role": "component",
+    "note": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities.",
+    "statementNotes": {
+      "exact-reconstruction": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities.",
+      "marked-corner-pointing-identity": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/RetainedTracePacketEquiv.lean",
+    "name": "fibreEquivPacketAt_matching",
+    "labels": [
+      "exact-marked-coefficients",
+      "exact-reconstruction"
+    ],
+    "statementLabels": [
+      "exact-reconstruction"
+    ],
+    "role": "component",
+    "note": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities.",
+    "statementNotes": {
+      "exact-reconstruction": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/RetainedTracePacketEquiv.lean",
+    "name": "card_fibre_eq_card_packetAt",
+    "labels": [
+      "exact-marked-coefficients",
+      "exact-reconstruction"
+    ],
+    "statementLabels": [
+      "exact-reconstruction"
+    ],
+    "role": "component",
+    "note": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities.",
+    "statementNotes": {
+      "exact-reconstruction": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/RetainedTracePacketCounting.lean",
+    "name": "natCard_fibre",
+    "labels": [
+      "exact-marked-coefficients",
+      "exact-reconstruction",
+      "marked-corner-pointing-identity"
+    ],
+    "statementLabels": [
+      "exact-reconstruction",
+      "marked-corner-pointing-identity"
+    ],
+    "role": "component",
+    "note": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities.",
+    "statementNotes": {
+      "exact-reconstruction": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities.",
+      "marked-corner-pointing-identity": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/RetainedTracePacketCounting.lean",
+    "name": "natCard_packetAt",
+    "labels": [
+      "exact-marked-coefficients",
+      "exact-reconstruction"
+    ],
+    "statementLabels": [
+      "exact-reconstruction"
+    ],
+    "role": "component",
+    "note": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities.",
+    "statementNotes": {
+      "exact-reconstruction": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/RetainedCornerForestCounting.lean",
+    "name": "natCard_packetAt",
+    "labels": [
+      "unmarked-reconstruction-product",
+      "decorated-graph-series-lemma"
+    ],
+    "statementLabels": [
+      "decorated-graph-series-lemma"
+    ],
+    "role": "component",
+    "note": "For a fixed independently restored edge plan, corner grades sum to the face powers and every mark stays in its prescribed retained corner. The exact finite count is the product of its local corner coefficients and marked-corner grades.",
+    "statementNotes": {
+      "decorated-graph-series-lemma": "For a fixed independently restored edge plan, corner grades sum to the face powers and every mark stays in its prescribed retained corner. The exact finite count is the product of its local corner coefficients and marked-corner grades."
     }
   }
 ]

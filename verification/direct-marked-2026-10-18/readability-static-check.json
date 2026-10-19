@@ -1,0 +1,12 @@
+{
+  "sha256": "432642d8c620ead6b9fb7cd9ed3c541e771fbb2d6fb8c9ae53ad79e4c36b3bc7",
+  "main_unchanged": true,
+  "main_sha256": "7a4ba02f0b3dd7a753f3f0a30c8fa8d68d5bdd251870d15aa3bf3c18c67adf72",
+  "duplicate_labels": [],
+  "unresolved_refs": [],
+  "obsolete_source_hits": [],
+  "scalar_coefficient_bold_errors": [
+    1167,
+    1172
+  ]
+}

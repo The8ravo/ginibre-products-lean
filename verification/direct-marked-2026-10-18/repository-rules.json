@@ -1,0 +1,18 @@
+[
+  {
+    "path": ".gitignore",
+    "addedRules": [
+      "!/verification/direct-marked-2026-10-18/",
+      "!/verification/direct-marked-2026-10-18/**",
+      "!website/qa/direct-marked-review/**"
+    ],
+    "sha256": "f516c3fc9834c784c0387207054097a4ea42f41ef8c87860316f6f1d7e29ef0a"
+  },
+  {
+    "path": ".gitattributes",
+    "addedRules": [
+      "verification/direct-marked-2026-10-18/** -text"
+    ],
+    "sha256": "ed98e1a999a80a13ae82e01190c43f3c583e9fcd9d0331a7160163cb4ab90b67"
+  }
+]

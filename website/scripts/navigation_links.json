@@ -280,15 +280,13 @@
       "title": "An edge-side occurrence",
       "qualifiedNames": [
         "GinibreProducts.Ribbon.FlagMap.Side",
-        "GinibreProducts.Ribbon.FlagMap.sideFace",
-        "GinibreProducts.Estimates.SideIncidence"
+        "GinibreProducts.Ribbon.FlagMap.sideFace"
       ],
       "scopeLabels": [
         "ribbon-boundary-data-definition",
-        "reduced-diagram-definition",
-        "side-count-lattice"
+        "reduced-diagram-definition"
       ],
-      "note": "Side is an r0-orbit. SideIncidence pairs the two distinct side occurrences of each edge with face coordinates; sides remain distinct even when they belong to the same face. This entry concerns ribbon sides, not an arbitrary occurrence of the letter sigma.",
+      "note": "A side is an r0-orbit, and sideFace records its face. The two sides remain distinct even on one face. In the reconstruction product the same face variable is used for every corner or side on that face.",
       "role": "definition",
       "match": []
     },
@@ -348,7 +346,7 @@
     {
       "id": "ribbon-reduced-marked-side",
       "tex": "\\zeta_r",
-      "title": "Marked corner of the retained reduced graph",
+      "title": "Retained marked corner",
       "qualifiedNames": [
         "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap",
         "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.markVertex"
@@ -356,7 +354,7 @@
       "scopeLabels": [
         "reduced-diagram-definition"
       ],
-      "note": "zeta_r is an actual marked corner, with its supporting vertex retained. RetainedMarkedMap is the actual finite flag-map model for (Gamma,zeta): minimum degree two, every degree-two vertex supporting a face mark, and every face carrying its indexed oriented corner flag. marks retains the corner occurrence; markVertex records its supporting vertex. Several marks may have one supporting vertex. RetainedClasses is the quotient preserving the actual flag map and all indexed marks. These objects include the marked degree-two vertices in both E and V. This type/quotient also permits the all-degree-two sector; the manuscript's noncycle restriction is the positive-defect condition supplied separately. TraceRetainedMarkedCore constructs this actual marked graph from an original matching; its canonical comparison theorem identifies arbitrary pruning/suppression choices and arbitrary standard charts in the genuine retained-class quotient.",
+      "note": "An actual retained marked corner zeta_r, including its boundary visit and supporting vertex. Every marked degree-two support remains in Gamma. Distinct face marks may share a vertex; their corner occurrences stay distinct.",
       "role": "definition",
       "match": [
         "\\zeta_r"
@@ -386,16 +384,15 @@
       "tex": "\\mathfrak F_{K,\\Gamma,\\zeta}(n)",
       "title": "Diagram function of a marked reduced ribbon graph",
       "qualifiedNames": [
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.classIndex",
         "GinibreProducts.Ribbon.TraceRetainedClassFibre.Fibre",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.reduction",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.standardMap_chart",
-        "GinibreProducts.Ribbon.TraceRetainedMarkedCore.retained_standardCharts_class_eq"
+        "GinibreProducts.Ribbon.TraceRetainedClassFibre.classIndex",
+        "GinibreProducts.Ribbon.TraceRetainedClassFibre.fibreEquivPacketAt",
+        "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre"
       ],
       "scopeLabels": [
         "marked-reduction-fibre-definition"
       ],
-      "note": "TraceRetainedClassFibre.reduction applies actual tree pruning and suppresses only unmarked degree-two vertices. standardMap and standardMap_chart preserve the actual retained graph and its indexed corner marks. classIndex takes its genuine RetainedClasses quotient, with edge count included in RetainedMapIndex. Fibre is the subtype of the complete original compatible connected matching whose classIndex equals this class; Nat.card is the diagram function. This construction assumes positive s,K,n_j,h. It defines actual-class preimages. TraceRetainedMarkedCore.exists_markedComparison preserves original surviving flags and every indexed mark for arbitrary pruning and partial suppression orders; retained_standardCharts_class_eq proves equality of the resulting genuine retained classes.",
+      "note": "Nat.card of the actual original matching fibre defines the diagram function for the retained marked graph, including its marked degree-two vertices. A genuine two-sided equivalence and independent local coefficient count reconstruct this fibre while keeping every marked corner.",
       "role": "definition",
       "match": [
         "\\mathfrak F_{K,\\Gamma,\\zeta}(n)",
@@ -652,25 +649,25 @@
     },
     {
       "id": "local-decorations",
-      "tex": "\\operatorname{Dec}_K(S)",
+      "tex": "\\operatorname{Dec}_K(\\Gamma)",
       "title": "Compatible finite graph decorations",
       "qualifiedNames": [
         "GinibreProducts.Decorations.MixedGraphDecoration",
-        "GinibreProducts.Decorations.FaceCompatibleCornerOwnership"
+        "GinibreProducts.Decorations.MixedGraphEdgeData"
       ],
       "scopeLabels": [
         "compatible-decoration-definition"
       ],
-      "note": "MixedGraphDecoration is relative to a fixed per-edge direct/block mode, and literalUnsplitGraphCount additionally sums all modes. It shares one color per vertex, outward signs per dart, and compatible edge records; face-compatible corner ownership is separate host data. This entry concerns the fully contracted auxiliary (S,widehat zeta).",
+      "note": "Finite compatible chain data. The generic graph-decoration carrier does not impose a minimum vertex degree. The direct construction retains the specified corner marks separately.",
       "role": "definition",
       "match": [
-        "\\operatorname{Dec}_K(S)"
+        "\\operatorname{Dec}_K(\\Gamma)"
       ]
     },
     {
       "id": "local-exposed-corner-count",
       "tex": "d_\\sigma",
-      "title": "Tree slots at a retained corner",
+      "title": "Tree attachment count in a corner",
       "qualifiedNames": [
         "GinibreProducts.Ribbon.CornerFactors.exposed"
       ],
@@ -678,7 +675,7 @@
         "corner-tree-table",
         "unmarked-reconstruction-product"
       ],
-      "note": "For this scope d_sigma is 1, i+1, or K−i+1 according to passage. Do not link it to the later face chart dimension d_f.",
+      "note": "The number d_sigma is 1, i+1, or K-i+1 according to the corner passage in the three-row table.",
       "role": "definition",
       "match": [
         "d_\\sigma"
@@ -687,7 +684,7 @@
     {
       "id": "local-upper-path-indicator",
       "tex": "t_\\sigma",
-      "title": "Explicit upper-turn mark indicator",
+      "title": "Upper-turn indicator",
       "qualifiedNames": [
         "GinibreProducts.Ribbon.CornerFactors.upperIndicator"
       ],
@@ -703,57 +700,21 @@
     },
     {
       "id": "local-unmarked-reconstruction-series",
-      "tex": "H_\\delta(\\mathbf z)",
-      "title": "Unmarked reconstruction product",
+      "tex": "H_{\\delta,\\zeta}(\\mathbf z)",
+      "title": "Reconstruction series with prescribed corner marks",
       "qualifiedNames": [
-        "GinibreProducts.Decorations.graphLiteralFullEdgeSeries",
-        "GinibreProducts.Decorations.LiteralBlockEdgeData.withKernel",
-        "GinibreProducts.Decorations.LiteralDirectEdgeData.series"
+        "GinibreProducts.Ribbon.RetainedCornerForestDecoder.natCard_packetAt",
+        "GinibreProducts.Ribbon.natCard_pointedCorner_eq_coeff_derivative",
+        "GinibreProducts.Ribbon.natCard_fixedCornerPointings"
       ],
       "scopeLabels": [
         "unmarked-reconstruction-product"
       ],
-      "note": "Component mapping: no standalone multivariate fixed-decoration H_delta is declared. The formalization uses products of independent bivariate edge series. Each graphLiteralFullEdgeSeries already absorbs its two assigned retained-corner factors, whereas the paper displays these in a separate product.",
+      "note": "For a fixed independently restored edge plan, corner grades sum to the face powers and every mark stays in its prescribed retained corner. The exact finite count is the product of its local corner coefficients and marked-corner grades.",
       "role": "component",
       "match": [
-        "H_\\delta(\\mathbf z)",
-        "H_\\delta"
-      ]
-    },
-    {
-      "id": "local-side-count-lattice",
-      "tex": "\\Lambda_S(n)",
-      "title": "Literal nonnegative side-count fiber",
-      "qualifiedNames": [
-        "GinibreProducts.Estimates.LiteralSideCounts",
-        "GinibreProducts.Estimates.SideIncidence",
-        "GinibreProducts.Estimates.AdmissibleFaceCounts",
-        "GinibreProducts.Estimates.sideCountFiberEquiv"
-      ],
-      "scopeLabels": [
-        "side-count-lattice"
-      ],
-      "note": "Estimates/FaceLattice.lean:71–77. A face has one marked side none and d_f other sides some i; d_f is the number of free sides, so total face sides are d_f+1. SideIncidence identifies these with Edge×Bool. Definition in Estimates/FaceLattice.lean:73–77. Lean indexes sides by Σ f, Option (Fin (d f)); d f is the number of sides on face f minus one, not the paper's full side count. none is the marked omitted side. LiteralSideCounts imposes the exact natural face totals; sideCountFiberEquiv converts to the finite independent-coordinate carrier. This entry concerns the fully contracted auxiliary (S,widehat zeta).",
-      "role": "definition",
-      "match": [
-        "\\Lambda_S(n)"
-      ]
-    },
-    {
-      "id": "local-marked-side-count",
-      "tex": "m_{\\widehat{\\zeta}_r}",
-      "title": "Number of possible marks on the prescribed side",
-      "qualifiedNames": [
-        "GinibreProducts.Estimates.sideCount",
-        "GinibreProducts.Limits.literalUnsplitGraphCount"
-      ],
-      "scopeLabels": [
-        "exact-marked-coefficients"
-      ],
-      "note": "In the formal face chart the prescribed marked side is ⟨r,none⟩; literalUnsplitGraphCount multiplies its literal count over all faces. This counts corner occurrences, not distinct vertices. This entry concerns the fully contracted auxiliary (S,widehat zeta).",
-      "role": "definition",
-      "match": [
-        "m_{\\widehat{\\zeta}_r}"
+        "H_{\\delta,\\zeta}(\\mathbf z)",
+        "H_{\\delta,\\zeta}"
       ]
     },
     {
@@ -1118,12 +1079,12 @@
     },
     {
       "id": "series-fixed-regular-series",
-      "tex": "H_{K,S}^J",
-      "title": "Fixed regular-edge coefficient array",
+      "tex": "H^J_{K,\\Gamma,\\zeta}",
+      "title": "Fixed regular-edge sector",
       "qualifiedNames": [
-        "GinibreProducts.Decorations.literalFixedRegularCoefficient",
-        "GinibreProducts.Decorations.literalFaceCoefficient",
-        "GinibreProducts.Decorations.regularModeOfFinset"
+        "GinibreProducts.bivariateFussChain_split",
+        "GinibreProducts.Ribbon.CornerFactors.sideFactor",
+        "GinibreProducts.Ribbon.natCard_pointedCornerContourAtPeaks"
       ],
       "scopeLabels": [
         "edge-split-subsection",
@@ -1131,20 +1092,23 @@
         "decoration-sum-bound",
         "decoration-coefficient-bound"
       ],
-      "note": "The original Lean implementation represents rho-normalized coefficients for the fixed set J through finite mode/decoration sums, not a standalone multivariate generating-series definition named H. true regular mode means membership in J; direct chains are permitted only there. Treat these as the typed coefficient counterpart of the paper notation. This entry concerns the fully contracted auxiliary (S,widehat zeta).",
+      "note": "Component mapping: singular/regular edge splitting and local marked-corner coefficients. All retained marks remain fixed; this does not use the old grouped side-mark count.",
       "role": "component",
       "match": [
-        "H_{K,S}^J"
+        "H^J_{K,\\Gamma,\\zeta}",
+        "H^{\\varnothing}_{K,\\Gamma,\\zeta}"
       ]
     },
     {
       "id": "series-decoration-leading-weight",
       "tex": "W_\\delta",
-      "title": "Exact leading mass of one all-block decoration",
+      "title": "Local decoration weight with marked corner exponents",
       "qualifiedNames": [
-        "GinibreProducts.Limits.literalSingularGraphMass",
-        "GinibreProducts.Decorations.LiteralBlockEdgeData.multiplierAmplitude",
-        "GinibreProducts.Decorations.LiteralBlockEdgeData.multiplierAmplitude_eq_endChainWeights"
+        "GinibreProducts.Decorations.markedRetainedGraphWeight",
+        "GinibreProducts.Decorations.markedRetainedGraphWeight_eq_indexedCorners",
+        "GinibreProducts.Decorations.markedRetainedGraphMass_eq_prod_vertex",
+        "GinibreProducts.Decorations.markedRetainedGraphMass_leading",
+        "GinibreProducts.Decorations.markedBivalentColorMass_sum"
       ],
       "scopeLabels": [
         "fixed-diagram-limit-subsection",
@@ -1152,8 +1116,8 @@
         "critical-level-sum",
         "fixed-diagram-limit"
       ],
-      "note": "literalSingularGraphMass is the product of the actual per-edge finite multiplier amplitudes. The end-chain-weight identity separates precisely the two endpoint masses and retained corner factors, matching the local factors in W_delta when the records are those of delta. The scalar sqrt(K)/(sqrt(2*pi)*(K+1)^(3/2)) is intentionally excluded; global reconstruction of the records is a separate interface. For a fixed all-block δ, set D e=graphLiteralBlock P cornerOwner δ.1 δ.2.1 e (δ.2.2 e). literalSingularGraphMass D=∏e (D e).multiplierAmplitude, without that scalar prefactor (LiteralSingularGraph.lean:24–25). The per-edge identity in LeadingGraphMass.lean:105–115 gives the two endpoint-weighted end chains and two owned retained corners. Terminal lower color i becomes zero-based matrix index K−i−1, so its one-based paper index is K−i (TerminalColorIndex.lean:23–36).",
-      "role": "definition",
+      "note": "For leading graphs, the marks have distinct degree-two supports and the formal weight records one prescribed corner at each such vertex. The indexed-corner multiplier and finite decoration sum give (K+1)^2/2 at marked bivalent and unmarked trivalent vertices. For shared mark supports and the general coefficient envelope, these are local components only.",
+      "role": "component",
       "match": [
         "W_\\delta"
       ]
@@ -1195,188 +1159,118 @@
       "tex": "y_\\sigma,\\quad y_e^u,y_e^v",
       "title": "Side occurrences and their lengths",
       "qualifiedNames": [
-        "GinibreProducts.Estimates.FaceSide",
-        "GinibreProducts.Estimates.SideIncidence",
-        "GinibreProducts.Estimates.sideLength"
+        "GinibreProducts.Limits.RetainedGraphIntegral.sideFace",
+        "GinibreProducts.Limits.RetainedGraphIntegral.side_card"
       ],
       "scopeLabels": [
         "graph-integral-definition",
         "graph-integral",
         "moving-fiber-riemann"
       ],
-      "note": "Estimates/GraphIntegral.lean:37–52. SideIncidence.sides is an equivalence (Edge × Bool) ≃ FaceSide d, so the two side occurrences remain distinct on loops and when both lie on one face. sideLength recovers the omitted length x f−Σz. The incidence's false/true occurrences are the first/second arguments of the graph edge kernel; this Bool convention is separate from matching-slot signs.",
+      "note": "Exact direct retained-map integral on all 2|E| side coordinates, with residual marked-corner lengths to power -1/2 and normalization (4 pi)^(-s). This definition and its scaling identity assert neither integrability nor the coefficient limit.",
       "role": "definition",
-      "match": [
-        "y_\\sigma,\\quad y_e^u,y_e^v"
-      ]
+      "match": []
     },
     {
       "id": "limits-free-side-measure",
       "tex": "dy",
-      "title": "Lebesgue measure after omitting one side per face",
+      "title": "Lebesgue measure on all side coordinates",
       "qualifiedNames": [
-        "GinibreProducts.Estimates.FreeSide",
-        "GinibreProducts.Estimates.faceSimplex",
-        "GinibreProducts.Estimates.free_dimension_add_faces",
-        "GinibreProducts.Estimates.measurePreserving_simplexChartSwap"
+        "GinibreProducts.Limits.RetainedGraphIntegral.integral",
+        "GinibreProducts.Limits.RetainedGraphIntegral.side_card"
       ],
       "scopeLabels": [
         "graph-integral-definition",
         "graph-integral"
       ],
-      "note": "The integral uses ordinary volume on (FreeSide d → ℝ), with card FreeSide + card Face = 2 card Edge (GraphIntegral.lean:173–207). Thus this is 2|E|−s dimensional omitted-coordinate measure, not induced Euclidean surface measure. The chart-swap result proves independence from the omitted coordinate; a one-side face has d f=0.",
+      "note": "Exact direct retained-map integral on all 2|E| side coordinates, with residual marked-corner lengths to power -1/2 and normalization (4 pi)^(-s). This definition and its scaling identity assert neither integrability nor the coefficient limit.",
       "role": "definition",
       "match": []
     },
     {
       "id": "limits-graph-integral",
-      "tex": "I_{S,\\widehat{\\zeta}}(x)",
-      "title": "Marked graph integral",
+      "tex": "I_{\\Gamma,\\zeta}(x)",
+      "title": "Integral for a retained marked graph",
       "qualifiedNames": [
-        "GinibreProducts.Estimates.graphIntegral",
-        "GinibreProducts.Estimates.graphIntegrand",
-        "GinibreProducts.Estimates.rawGraphKernel"
+        "GinibreProducts.Limits.RetainedGraphIntegral.integral",
+        "GinibreProducts.Limits.RetainedGraphIntegral.integral_eq_setIntegral"
       ],
       "scopeLabels": [
         "graph-integral",
         "moving-fiber-riemann",
         "fixed-diagram-limit"
       ],
-      "note": "Exact definition at Estimates/GraphIntegral.lean:191–207: product of marked omitted side lengths times the product of edge-sum powers −3/2, integrated on faceSimplex. The graph is represented by SideIncidence d, and widehat zeta is encoded by none on each face. graphIntegrand is explicitly zero on nonpositive side fibers; integrability for positive x is a separate theorem, not a consequence of totalized integration. This entry concerns the fully contracted auxiliary (S,widehat zeta).",
+      "note": "Exact direct retained-map integral on all 2|E| side coordinates, with residual marked-corner lengths to power -1/2 and normalization (4 pi)^(-s). This definition and its scaling identity assert neither integrability nor the coefficient limit.",
       "role": "definition",
       "match": [
-        "I_{S,\\widehat{\\zeta}}(x)",
-        "I_{S,\\widehat{\\zeta}}"
+        "I_{\\Gamma,\\zeta}(x)",
+        "I_{\\Gamma,\\zeta}"
       ]
-    },
-    {
-      "id": "limits-graph-side-sum",
-      "tex": "\\sum_{m\\in\\Lambda_S(n)}\\left(\\prod_r m_{\\widehat{\\zeta}_r}\\right)\\prod_e(m_e^u+m_e^v+1)^{-3/2}",
-      "title": "Marked graph side-length sum",
-      "qualifiedNames": [
-        "GinibreProducts.Estimates.graphSideSum"
-      ],
-      "scopeLabels": [
-        "moving-fiber-riemann"
-      ],
-      "note": "Exact finite sum at Estimates/SideSumDefinition.lean:18–22, over LiteralSideCounts. The marked count m⟨f,none⟩ is retained rather than replaced by n f in this definition. The displayed product spells out graphEdgeWeight rather than introducing a manuscript w_m alias. This entry concerns the fully contracted auxiliary (S,widehat zeta).",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "limits-normalized-graph-side-sum",
-      "tex": "a_N^{-|E|/2}\\sum_{m\\in\\Lambda_S(n)}\\left(\\prod_r m_{\\widehat{\\zeta}_r}\\right)\\prod_e(m_e^u+m_e^v+1)^{-3/2}",
-      "title": "Normalized side-length sum",
-      "qualifiedNames": [
-        "GinibreProducts.Estimates.normalizedGraphSideSum",
-        "GinibreProducts.Estimates.side_sum_limit",
-        "GinibreProducts.Estimates.side_sum_limit_comp"
-      ],
-      "scopeLabels": [
-        "moving-fiber-riemann"
-      ],
-      "note": "normalizedGraphSideSum takes an arbitrary real scale a; the exponent uses card Edge=|E| (SideSumDefinition.lean:24–26). For the paper substitute a=edgeScale N (K N). side_sum_limit is uniform over integer n with ε≤n/a≤M and eventually over real a→∞; the composition theorem supplies the moving N scale. The graphEdgeWeight factors are displayed explicitly without a w_m alias. This entry concerns the fully contracted auxiliary (S,widehat zeta).",
-      "role": "definition",
-      "match": []
     },
     {
       "id": "limits-leading-decoration-mass",
       "tex": "\\sum_{\\delta:\\,\\text{all edges have blocks}}W_\\delta",
       "title": "Total leading decoration mass",
       "qualifiedNames": [
-        "GinibreProducts.Decorations.leadingGraphMass",
-        "GinibreProducts.Decorations.retainedGraphMass",
-        "GinibreProducts.Decorations.leadingGraphMass_eq_retainedGraphMass"
+        "GinibreProducts.Decorations.markedRetainedGraphWeight_eq_indexedCorners",
+        "GinibreProducts.Decorations.markedRetainedGraphMass_eq_prod_vertex",
+        "GinibreProducts.Decorations.markedRetainedGraphMass_leading",
+        "GinibreProducts.Decorations.markedBivalentColorMass_sum"
       ],
       "scopeLabels": [
         "critical-level-sum",
         "fixed-diagram-limit"
       ],
-      "note": "leadingGraphMass is the sum over MixedGraphDecoration P K (fun _=>false), with false here meaning an edge has a block sequence (LeadingGraphMass.lean:140–143). It is not a sum over regular-edge subsets. The identity to retainedGraphMass is exact and allows regrouping by vertices; trivalent evaluation is a separate theorem.",
-      "role": "definition",
+      "note": "For leading graphs, the marks have distinct degree-two supports and the formal weight records one prescribed corner at each such vertex. The indexed-corner multiplier and finite decoration sum give (K+1)^2/2 at marked bivalent and unmarked trivalent vertices. For shared mark supports and the general coefficient envelope, these are local components only.",
+      "role": "component",
       "match": []
     },
     {
-      "id": "limits-singular-decoration-product",
-      "tex": "H_\\delta^{\\mathrm{sing}}",
-      "title": "All-singular decoration product",
-      "qualifiedNames": [
-        "GinibreProducts.Decorations.LiteralBlockEdgeData.singularSeries",
-        "GinibreProducts.Limits.literalSingularGraphSideSum",
-        "GinibreProducts.Limits.literalAllSingularGraphSector"
-      ],
-      "scopeLabels": [
-        "fixed-diagram-limit"
-      ],
-      "note": "A local singularSeries is multiplierSeries*bivariateFussPsi K (LiteralSingularCoefficient.lean:35–36); the multivariate product is represented coefficientwise. literalSingularGraphSideSum is its ρ_K^p-weighted marked side-count functional for one fixed decoration; literalAllSingularGraphSector additionally sums the all-block decorations. These are related representations, not three identical unnormalized series.",
-      "role": "component",
-      "match": [
-        "H_\\delta^{\\mathrm{sing}}"
-      ]
-    },
-    {
       "id": "limits-fixed-regular-coefficient",
-      "tex": "\\rho_K^p[\\mathbf z^m]H_{K,S}^J(\\mathbf z)",
+      "tex": "\\rho_K^p[\\mathbf z^n]H^J_{K,\\Gamma,\\zeta}(\\mathbf z)",
       "title": "Normalized coefficient with fixed regular-edge set",
       "qualifiedNames": [
-        "GinibreProducts.Decorations.literalFaceCoefficient",
-        "GinibreProducts.Decorations.literalFixedRegularCoefficient",
-        "GinibreProducts.Decorations.regularModeOfFinset"
+        "GinibreProducts.side_convolution_estimate",
+        "GinibreProducts.normalizedFussPowerCoefficient_bound"
       ],
       "scopeLabels": [
         "decoration-coefficient-bound",
         "one-diagram-bound",
         "split-marked-coefficients"
       ],
-      "note": "literalFaceCoefficient already includes critical weighting through bivariateWeightedTerm and sums allowed direct/block data (GraphFaceCoefficientEnvelope.lean:40–49). J is converted to the Boolean regular mode by membership. Direct edges are allowed only in regular slots; the coefficient is not a separate multivariate H definition. This entry concerns the fully contracted auxiliary (S,widehat zeta).",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "limits-marked-regular-sector",
-      "tex": "\\rho_K^p\\sum_{m\\in\\Lambda_S(n)}\\left(\\prod_r m_{\\widehat{\\zeta}_r}\\right)[\\mathbf z^m]H_{K,S}^J(\\mathbf z)",
-      "title": "Marked coefficient sector for J",
-      "qualifiedNames": [
-        "GinibreProducts.Limits.literalMarkedGraphSector",
-        "GinibreProducts.Limits.literalRegularGraphCount",
-        "GinibreProducts.Limits.literalMarkedGraphSector_eq_lambda_normalized_count"
-      ],
-      "scopeLabels": [
-        "nonleading-graph-bound",
-        "one-diagram-bound"
-      ],
-      "note": "literalMarkedGraphSector is the normalized marked finite sum (LiteralFixedGraphBound.lean:29–31). literalRegularGraphCount is the corresponding raw coefficient count (LiteralFullSeries.lean:151–158). The displayed theorem gives exactly literalMarkedGraphSector=λ_K^(−p)*literalRegularGraphCount; do not apply another factor ρ_K^p. This entry concerns the fully contracted auxiliary (S,widehat zeta).",
-      "role": "definition",
+      "note": "Components for the direct marked-corner bound: the generic convolution estimate and actual retained-graph size inequality. The manuscript additionally uses the marked-corner exponent 1/2 on every face and the bivalent color gain; the old minimum-degree-three marked-side graph bound is not presented as the full result.",
+      "role": "component",
       "match": []
     },
     {
       "id": "limits-full-normalized-graph-sector",
-      "tex": "\\lambda_K^{-p}\\widehat{\\mathfrak F}_{K,S,\\widehat{\\zeta}}(n)",
+      "tex": "\\lambda_K^{-p}\\mathfrak F_{K,\\Gamma,\\zeta}(n)",
       "title": "Complete normalized graph sector",
       "qualifiedNames": [
-        "GinibreProducts.Limits.literalFullGraphSector",
-        "GinibreProducts.Limits.literalFullGraphSector_eq_fullSeries",
-        "GinibreProducts.Limits.literalFullGraphSector_eq_lambda_normalized_count"
+        "GinibreProducts.Ribbon.TraceRetainedClassFibre.Fibre",
+        "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre"
       ],
       "scopeLabels": [
         "fixed-diagram-limit"
       ],
-      "note": "literalFullGraphSector sums literalMarkedGraphSector over every Finset P.Pair (LiteralFullGraphSector.lean:23–25). Exact identities in LiteralFullSeries.lean:200–246 recover the unsplit local chain/direct series and raw λ-normalized count. The factor N^(−h) is added by the limit theorem, not built into this definition. This entry concerns the fully contracted auxiliary (S,widehat zeta). Its original count endpoint is the fully contracted matching fibre. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class.",
-      "role": "definition",
+      "note": "Normalization of the genuine retained matching fibre and its independent local count. The new individual graph asymptotic is a separate analytic statement.",
+      "role": "component",
       "match": []
     },
     {
       "id": "limits-trivalent-profile",
-      "tex": "\\frac{I_{S,\\widehat{\\zeta}}(x)}{(8\\pi^{3/2})^h}",
-      "title": "Profile of one trivalent graph",
+      "tex": "\\frac{I_{\\Gamma,\\zeta}(x)}{(8\\pi^{3/2})^h}",
+      "title": "Leading retained-graph profile",
       "qualifiedNames": [
-        "GinibreProducts.Limits.literalTrivalentGraphProfile"
+        "GinibreProducts.Limits.RetainedGraphIntegral.integral",
+        "GinibreProducts.Decorations.markedRetainedGraphMass_leading",
+        "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.edge_eq_leading_iff"
       ],
       "scopeLabels": [
         "fixed-diagram-limit"
       ],
-      "note": "LiteralFixedGraphComparison.lean:31–33 defines the profile of one fully contracted auxiliary S as (8pi^(3/2))^(-h)*graphIntegral d S x, with Face=Fin s. The final proof sums these profiles over trivalent auxiliary classes at fixed h. This is not an individual retained-Gamma profile.",
-      "role": "definition",
+      "note": "On the actual retained marked graph, |E|=3h+s is equivalent to distinct marked bivalent supports and degree three at every other vertex. The individual graph coefficient limit also uses analytic components beyond this structural criterion.",
+      "role": "component",
       "match": []
     },
     {
@@ -2063,79 +1957,6 @@
       "match": []
     },
     {
-      "id": "ribbon-fully-contracted-graph",
-      "tex": "S",
-      "title": "Fully contracted auxiliary ribbon graph",
-      "qualifiedNames": [
-        "GinibreProducts.Ribbon.TraceReducedCore",
-        "GinibreProducts.Ribbon.ActualMapClass.MarkedMap"
-      ],
-      "scopeLabels": [
-        "fully-contracted-diagram-definition"
-      ],
-      "note": "This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "ribbon-fully-contracted-marked-side",
-      "tex": "\\widehat{\\zeta}_r",
-      "title": "Marked side of the fully contracted graph",
-      "qualifiedNames": [
-        "GinibreProducts.Ribbon.TraceReducedCore.markedSide",
-        "GinibreProducts.Ribbon.TraceReducedCore.mark"
-      ],
-      "scopeLabels": [
-        "fully-contracted-diagram-definition",
-        "exact-marked-coefficients"
-      ],
-      "note": "This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
-      "role": "definition",
-      "match": [
-        "\\widehat{\\zeta}_r"
-      ]
-    },
-    {
-      "id": "ribbon-fully-contracted-class",
-      "tex": "[(S,\\widehat{\\zeta})]",
-      "title": "Fully contracted marked isomorphism class",
-      "qualifiedNames": [
-        "GinibreProducts.Ribbon.ActualMapClass.MarkedMap",
-        "GinibreProducts.Ribbon.ActualMapClass.Classes",
-        "GinibreProducts.Ribbon.ActualMapClass.projectRetainedMapIndex"
-      ],
-      "scopeLabels": [
-        "fully-contracted-diagram-definition",
-        "real-map-count"
-      ],
-      "note": "This source object represents the fully contracted auxiliary (S,widehat zeta), with minimum degree three and marks carried to oriented sides. It does not represent the manuscript's retained marked graph (Gamma,zeta). TraceReducedCore performs the full suppression; markedSide and its oriented flag encode widehat zeta. projectRetainedMapIndex is the secondary quotient projection from actual retained marked classes.",
-      "role": "definition",
-      "match": [
-        "[(S,\\widehat{\\zeta})]"
-      ]
-    },
-    {
-      "id": "ribbon-grouped-diagram-function",
-      "tex": "\\widehat{\\mathfrak F}_{K,S,\\widehat{\\zeta}}(n)",
-      "title": "Grouped diagram function of the fully contracted data",
-      "qualifiedNames": [
-        "GinibreProducts.Ribbon.TracePositiveClassFibre.Fibre",
-        "GinibreProducts.Limits.literalUnsplitGraphCount",
-        "GinibreProducts.Ribbon.PositiveTracePacket.natCard_packetAt_eq_literalUnsplitGraphCount",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.card_fullySuppressedFibre_eq_sum_retainedFibres"
-      ],
-      "scopeLabels": [
-        "fully-contracted-diagram-function",
-        "exact-marked-coefficients"
-      ],
-      "note": "Fibre is the exact original matching fibre at the fully contracted class (S,widehat zeta). TraceRetainedClassFibre.fullySuppressedFibreEquiv is an equivalence to the disjoint union of genuine retained-map fibres under projectRetainedMapIndex. Both maps keep the exact original matching and satisfy both inverse identities. card_fullySuppressedFibre_eq_sum_retainedFibres gives the per-S cardinal identity, and sum_fullySuppressedFibre_eq_sum_retainedFibres preserves every original-matching weight. There is no extra multiplicity factor. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class.",
-      "role": "component",
-      "match": [
-        "\\widehat{\\mathfrak F}_{K,S,\\widehat{\\zeta}}(n)",
-        "\\widehat{\\mathfrak F}_{K,S,\\widehat{\\zeta}}"
-      ]
-    },
-    {
       "id": "ribbon-retained-bivalent-count",
       "tex": "b",
       "title": "Retained degree-two vertices",
@@ -2387,7 +2208,7 @@
       ],
       "role": "component",
       "note": "The theorem sums independent intermediate colors and gives B(DB)^n at reversed endpoints, with n=L-1. Each displayed factor (F_K(u)F_K(v))^(i_j+1) is the corresponding diagonal entry of D_K. It supplies the summed matrix-product step, as a component of the displayed fixed-color product.",
-      "targetId": "paper-display-179",
+      "targetId": "paper-display-173",
       "targetTexSha256": "0f45661dfab0a270bef11a48af325a0e079848237cfdb81e31238d84b06d226b"
     },
     {
@@ -2425,34 +2246,24 @@
     {
       "label": "unmarked-reconstruction-product",
       "qualifiedNames": [
-        "GinibreProducts.Decorations.graphLiteralFullEdgeSeries",
-        "GinibreProducts.Decorations.literalUnsplitGraphCoefficient",
-        "GinibreProducts.Limits.literalUnsplitGraphCount"
+        "GinibreProducts.Ribbon.RetainedCornerForestDecoder.natCard_packetAt",
+        "GinibreProducts.Ribbon.natCard_pointedCorner_eq_coeff_derivative",
+        "GinibreProducts.Ribbon.natCard_fixedCornerPointings"
       ],
       "role": "component",
-      "note": "No standalone multivariate H_delta definition was located. The formalization multiplies bivariate edge coefficients and uses independent side variables; retained-corner factors have already been absorbed into each full edge series. literalUnsplitGraphCoefficient additionally sums all finite modes/decorations and is rho-weighted, whereas literalUnsplitGraphCount uses raw coefficients and the actual marked factor. All graph notation in this formula refers to fully contracted S."
-    },
-    {
-      "label": "side-count-lattice",
-      "qualifiedNames": [
-        "GinibreProducts.Estimates.LiteralSideCounts",
-        "GinibreProducts.Estimates.SideIncidence",
-        "GinibreProducts.Estimates.sideCountFiberEquiv"
-      ],
-      "role": "definition",
-      "note": "The literal fiber has every side count and exact per-face totals. FaceSide d uses none for the designated marked side and some i for the other d_f sides. SideIncidence is an equivalence Edge×Bool≃FaceSide d, including same-face edge sides. Exact lattice definition after identifying paper side occurrences with FaceSide d. d f is one less than the number of sides, none denotes ζ_f; the equivalence is to the independent finite-coordinate implementation. All graph notation in this formula refers to fully contracted S."
+      "note": "For a fixed independently restored edge plan, corner grades sum to the face powers and every mark stays in its prescribed retained corner. The exact finite count is the product of its local corner coefficients and marked-corner grades."
     },
     {
       "label": "exact-marked-coefficients",
       "qualifiedNames": [
-        "GinibreProducts.Limits.literalUnsplitGraphCount",
-        "GinibreProducts.Ribbon.TracePositiveClassFibre.presentedMatchingEquivPacketAt",
-        "GinibreProducts.Ribbon.PositiveTracePacket.natCard_packetAt_eq_literalUnsplitGraphCount",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.card_fullySuppressedFibre_eq_sum_retainedFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.project_classIndex"
+        "GinibreProducts.Ribbon.TraceRetainedClassFibre.fibreEquivPacketAt",
+        "GinibreProducts.Ribbon.TraceRetainedClassFibre.card_fibre_eq_card_packetAt",
+        "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre",
+        "GinibreProducts.Ribbon.RetainedTracePacket.natCard_packetAt",
+        "GinibreProducts.Ribbon.natCard_pointedCorner_eq_coeff_derivative"
       ],
-      "role": "identity",
-      "note": "The definition is the unweighted sum over literal side counts, all direct/block modes and compatible decorations, with ∏_f m(f,none). The equivalence and cardinality theorem identify it with original positive-defect matching fibers in a chosen marked representative. Global H_delta is represented by independent edge coefficients rather than one multivariate power series. The chosen representative is now auxiliary (S,widehat zeta), and this formula is for grouped widehat F. It does not count an individual retained-Gamma fibre. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class. All graph notation in this formula refers to fully contracted S."
+      "role": "component",
+      "note": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities."
     },
     {
       "label": "edge-scale-relation",
@@ -2612,35 +2423,34 @@
     {
       "label": "split-marked-coefficients",
       "qualifiedNames": [
-        "GinibreProducts.Decorations.sum_literalFixedRegularCoefficient_eq_fullSeries",
-        "GinibreProducts.Limits.literalFullGraphSector_eq_fullSeries",
-        "GinibreProducts.Limits.literalFullGraphSector_eq_lambda_normalized_count",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.card_fullySuppressedFibre_eq_sum_retainedFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.project_classIndex"
+        "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre",
+        "GinibreProducts.bivariateFussChain_split",
+        "GinibreProducts.bivariateFussRegular_nonnegative",
+        "GinibreProducts.bivariateFussSingular_nonnegative"
       ],
-      "role": "identity",
-      "note": "These prove the finite expansion over J and its marked side-count/critical-normalization identities for the literal coefficient arrays. The original source represents H^J coefficientwise. Identification with all Wick matchings of the paper's graph class is a separate reconstruction bridge; these local array identities alone do not establish it. This is the regular/singular decomposition of grouped widehat F for auxiliary S, not of an individual retained-Gamma fibre. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class. All graph notation in this formula refers to fully contracted S."
+      "role": "component",
+      "note": "The retained fibre is counted by independent restored plans and locally pointed corners. The positive singular/regular split is then applied edge by edge; this link composes the direct count with the local kernel identities."
     },
     {
       "label": "decoration-coefficient-bound",
       "qualifiedNames": [
-        "GinibreProducts.Decorations.literalFaceCoefficient_bound",
-        "GinibreProducts.Decorations.literalFaceCoefficient_bound_of_faceOwnership",
-        "GinibreProducts.Decorations.graphLiteralEdgeKernel_eq_mixedGraphEdgeWeight"
+        "GinibreProducts.Decorations.retainedGraphMass_eq_prod_localDecorationMass",
+        "GinibreProducts.Decorations.retainedGraphWeight_eq_prod_vertex",
+        "GinibreProducts.Decorations.localDecorationMass_trivalent"
       ],
       "role": "component",
-      "note": "Concrete finite literal-array coefficient envelope for K>0 and every retained vertex of degree at least three, with factor (K+1)^(|E|-|V|) and the regular/singular edge product. The face-ownership version takes a face-preserving corner assignment explicitly; matching that array with the paper H^J is the reconstruction interface. This is an inequality, not an exact coefficient identity. The coefficient already carries rho_K^p. The source scalar edge and vertex parameters are respectively card P.Pair=|E| and card P.RotationOrbit=|V|, with h=|E|-|V|; minimum degree three justifies their natural-number difference. The explicit constant (2*literalGraphCoefficientConstant)^|E| supplies paper C_s^|E|. The graph and all E,V cardinalities here refer to auxiliary S. All graph notation in this formula refers to fully contracted S."
+      "note": "Local components for the direct retained graph: arbitrary-degree vertex factorization and the trivalent local mass. The marked bivalent contribution includes the marked corner exponent d, and its extra 1/(K+1) gain repairs the mixed-sign degree-two case. The old minimum-degree-three graph envelope is not asserted as a proof of that new bivalent step."
     },
     {
       "label": "critical-level-sum",
       "qualifiedNames": [
-        "GinibreProducts.Decorations.leadingGraphMass_trivalent",
-        "GinibreProducts.Decorations.leadingGraphMass_eq_retainedGraphMass",
-        "GinibreProducts.Decorations.LiteralBlockEdgeData.multiplierAmplitude_eq_endChainWeights",
-        "GinibreProducts.Decorations.retainedGraphMass_trivalent"
+        "GinibreProducts.Decorations.markedRetainedGraphWeight_eq_indexedCorners",
+        "GinibreProducts.Decorations.markedRetainedGraphMass_eq_prod_vertex",
+        "GinibreProducts.Decorations.markedRetainedGraphMass_leading",
+        "GinibreProducts.Decorations.markedBivalentColorMass_sum"
       ],
-      "role": "identity",
-      "note": "Exact finite leading mass sum ((K+1)^2/2)^|V| for the actual literal all-block data. The theorem requires K>0, three darts at every vertex, and the displayed cyclic-rotation conditions. The amplitude identity connects each per-edge critical multiplier to actual end weights/corners. This is a local decoration-mass identity, not by itself a Wick-class enumeration theorem. Exact all-block critical-mass identity for positive K and a trivalent actual vertex presentation, with the auxiliary rotation hypotheses supplied by reduced graphs. Wδ is represented as the product of multiplierAmplitude; cornerOwner is an equivalence assigning one retained corner to every side. The retained-mass equality records the representation conversion. The graph and all E,V cardinalities here refer to auxiliary S. All graph notation in this formula refers to fully contracted S."
+      "role": "component",
+      "note": "For leading graphs, the marks have distinct degree-two supports and the formal weight records one prescribed corner at each such vertex. The indexed-corner multiplier and finite decoration sum give (K+1)^2/2 at marked bivalent and unmarked trivalent vertices. For shared mark supports and the general coefficient envelope, these are local components only."
     },
     {
       "label": "side-convolution-estimate",
@@ -2650,7 +2460,7 @@
         "GinibreProducts.faceGrowthTarget"
       ],
       "role": "component",
-      "note": "The literal ordered tuple-sum theorem proves the paper inequality for arbitrary natural ell_1,ell_2,n, including ell_1=0; its concrete absolute C is 1024. faceGrowthTarget uses c=ell_1/4, with no independent generic c parameter. Exact formal inequality with absolute C=1024. singular=ℓ₁, regular=ℓ₂, c=ℓ₁/4. The first theorem uses the ordered antidiagonal tuple sum; the second uses the equivalent mixed convolution. Neither is an identity."
+      "note": "Related unpointed convolution components. The new formula also convolves one marked-corner factor of exponent -1/2 and uses c=ell_1/4+1/2; the old displayed convolution theorem does not state this additional factor."
     },
     {
       "label": "decoration-color-exponent",
@@ -2660,28 +2470,26 @@
         "GinibreProducts.Decorations.summed_graphSignEnvelope_le_pow"
       ],
       "role": "component",
-      "note": "These are components of the paper's exponent accounting, not a single theorem with conclusion |V|-d+sum_v(a_v-b_v). The Lean global envelope first absorbs direct-edge and block-entry factors, giving the integer exponent -|E|+minusCount-adjacentMinusCount and then the summed (K+1)^(|E|-|V|) bound. The source scalar count parameters are the cardinalities of the manuscript edge and vertex sets. The graph and all E,V cardinalities here refer to auxiliary S. All graph notation in this formula refers to fully contracted S."
+      "note": "The linked sign/run bounds give the degree-at-least-three vertex step. At a marked mixed-sign degree-two vertex the new proof separately uses d=1 and the factor 1/(K+1) from its pointed corner; that additional compensation is not the old graph envelope theorem."
     },
     {
       "label": "graph-integral",
       "qualifiedNames": [
-        "GinibreProducts.Estimates.graphIntegral",
-        "GinibreProducts.Estimates.rawGraphKernel",
-        "GinibreProducts.Estimates.graphIntegrand",
-        "GinibreProducts.Estimates.free_dimension_add_faces"
+        "GinibreProducts.Limits.RetainedGraphIntegral.integral",
+        "GinibreProducts.Limits.RetainedGraphIntegral.integral_eq_setIntegral",
+        "GinibreProducts.Limits.RetainedGraphIntegral.side_card"
       ],
       "role": "definition",
-      "note": "Exact marked graph-integral definition on 2|E|−s independent real coordinates. ζ is encoded as none on each face, d f+1 is the full face side count, and SideIncidence pairs all side occurrences. The implementation assigns boundary value zero explicitly; finiteness and continuity are separate linked theorems in the surrounding lemma. All graph notation in this formula refers to fully contracted S."
+      "note": "Exact direct retained-map integral on all 2|E| side coordinates, with residual marked-corner lengths to power -1/2 and normalization (4 pi)^(-s). This definition and its scaling identity assert neither integrability nor the coefficient limit."
     },
     {
       "label": "nonleading-graph-bound",
       "qualifiedNames": [
-        "GinibreProducts.Limits.literalMarkedGraphSector_normalized_le",
-        "GinibreProducts.Estimates.defect_scaling_le",
-        "GinibreProducts.Limits.exists_uniform_literal_regular_sector_bound"
+        "GinibreProducts.side_convolution_estimate",
+        "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.edge_le_three_defect_add_bivalent"
       ],
       "role": "component",
-      "note": "These inequalities give the stated fixed-graph estimate and the scaling conversion a=edgeScale N K. The factor 4^h and all fixed-graph/J constants are absorbed into C_{S,U}. The common-J theorem chooses one constant before N,K,n,J. This is not an exact scaling identity. The graph and all E,V cardinalities here refer to auxiliary S. All graph notation in this formula refers to fully contracted S."
+      "note": "Components for the direct marked-corner bound: the generic convolution estimate and actual retained-graph size inequality. The manuscript additionally uses the marked-corner exponent 1/2 on every face and the bivalent color gain; the old minimum-degree-three marked-side graph bound is not presented as the full result."
     },
     {
       "label": "trivalent-cancellation",
@@ -2689,24 +2497,26 @@
         "GinibreProducts.trivalent_cancellation_rpow",
         "GinibreProducts.trivalent_dimensional_cancellation_rpow"
       ],
-      "role": "identity",
-      "note": "trivalent_cancellation_rpow gives the scalar cancellation after expanding bCoefficientPrefactor K = sqrt(K)/(sqrt(2*pi)*(K+1)^(3/2)) and combining its 3h power with (alpha K)^(3h/2). This is exactly the displayed (K*alpha_K/(2*pi*(K+1)^3))^(3h/2)*((K+1)^2/2)^(2h)=(8*pi^(3/2))^(-h), for positive K and natural h. The dimensional variant separately incorporates N^(-h) and a_N=alpha_K*N^(2/3). The graph and all E,V cardinalities here refer to auxiliary S."
+      "role": "component",
+      "note": "The existing declarations prove the trivalent normalization identity. The new display also includes the elementary marked-bivalent/edge constant identity 1/(4 pi); that additional scalar cancellation is not asserted to be the old theorem."
     },
     {
       "label": "one-diagram-bound",
       "qualifiedNames": [
-        "GinibreProducts.Limits.literalMarkedGraphSector_le_oneGraph"
+        "GinibreProducts.side_convolution_estimate",
+        "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.edge_le_three_defect_add_bivalent"
       ],
       "role": "component",
-      "note": "Formal inequality matching the displayed bound after k=card P.Pair−J.card, p=Σf n f and h=card P.Pair−card P.RotationOrbit. The coefficient's λ_K^(−p) normalization is already inside literalMarkedGraphSector. An explicit face-count constant replaces C_s; this is a bound, not an identity. The graph and all E,V cardinalities here refer to auxiliary S. All graph notation in this formula refers to fully contracted S."
+      "note": "Components for the direct marked-corner bound: the generic convolution estimate and actual retained-graph size inequality. The manuscript additionally uses the marked-corner exponent 1/2 on every face and the bivalent color gain; the old minimum-degree-three marked-side graph bound is not presented as the full result."
     },
     {
       "label": "real-map-count",
       "qualifiedNames": [
-        "GinibreProducts.Tails.card_actualMapClasses_le"
+        "GinibreProducts.Ribbon.ActualMapClass.RetainedClasses",
+        "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.bivalentCount_le_marks"
       ],
       "role": "component",
-      "note": "Inequality for actual connected reduced signed flag-map classes. The exact source parameterization is Classes E s V, with numerical E>0 and V+h=E; its edge-count parameter E is the manuscript counting index q, and its vertex-count parameter V is q-h. Thus the bound is (64*4^s)^q*q^(h+s), and 64*4^s is a valid paper C_s. The source counts marked oriented faces through flags and allows multiple vertex presentations to map to one actual class. The graph and all E,V cardinalities here refer to auxiliary S. This counts the minimum-degree-three auxiliary classes, not the retained-Gamma classes directly. All graph notation in this formula refers to fully contracted S."
+      "note": "RetainedClasses is the actual isomorphism-class carrier, and bivalentCount_le_marks gives the degree-two restriction. The new q^{h+s} count for these marked-corner classes is not the old minimum-degree-three map-count theorem."
     },
     {
       "label": "moderate-defect-bound",
@@ -2894,17 +2704,22 @@
       "note": "COMPOSED reconstruction identity: specialize arbitrary admissible finite before/after corner lists to the two end chains, then multiply the positive bare-chain split by those factors. Exterior lower colors use reversed one-based chain indices K-i_x,K-i_y. The manuscript G_delta omits retained-vertex corners, so specialized literal-edge series carrying extra retained corners are not direct matches."
     },
     {
-      "label": "fully-contracted-diagram-function",
+      "label": "pointed-corner-upper-bound",
       "qualifiedNames": [
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.fullySuppressedFibreEquiv",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.card_fullySuppressedFibre_eq_sum_retainedFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.sum_fullySuppressedFibre_eq_sum_retainedFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.project_classIndex",
-        "GinibreProducts.Ribbon.ActualMapClass.projectRetainedMapIndex",
-        "GinibreProducts.Ribbon.TracePositiveClassFibre.Fibre"
+        "GinibreProducts.marked_corner_coefficient_atom_bound",
+        "GinibreProducts.marked_sideFactor_coefficient_atom_bound"
       ],
       "role": "component",
-      "note": "Fibre is the exact original matching fibre at the fully contracted class (S,widehat zeta). TraceRetainedClassFibre.fullySuppressedFibreEquiv is an equivalence to the disjoint union of genuine retained-map fibres under projectRetainedMapIndex. Both maps keep the exact original matching and satisfy both inverse identities. card_fullySuppressedFibre_eq_sum_retainedFibres gives the per-S cardinal identity, and sum_fullySuppressedFibre_eq_sum_retainedFibres preserves every original-matching weight. There is no extra multiplicity factor. The two graph spaces remain distinct: RetainedMapIndex represents actual marked Gamma, while TracePositiveClassFibre.ClassIndex represents fully contracted (S,widehat zeta). projectRetainedMapIndex is the secondary quotient projection. project_classIndex proves its factorization on each original matching; fullySuppressedFibreEquiv and its cardinal/weighted identities prove the pushforward separately at every auxiliary class."
+      "note": "Uniform marked-corner coefficients: the upper bound includes its possible degree-one atom and keeps d/(K+1); the asymptotic has explicit relative error at most 40/m for m>=2, uniformly in K, shift and corner exponent."
+    },
+    {
+      "label": "pointed-corner-asymptotic",
+      "qualifiedNames": [
+        "GinibreProducts.marked_shifted_fuss_coefficient_relative_error_own_index",
+        "GinibreProducts.marked_sideFactor_coefficient_relative_error"
+      ],
+      "role": "component",
+      "note": "Uniform marked-corner coefficients: the upper bound includes its possible degree-one atom and keeps d/(K+1); the asymptotic has explicit relative error at most 40/m for m>=2, uniformly in K, shift and corner exponent."
     }
   ],
   "unlinkedResearchItems": [
@@ -2918,6 +2733,19 @@
         "one-face"
       ],
       "note": "Section 6, in the one-face cycle proof. Do not attach a proof-equivalence link to this rate: the inspected formal supplier uniform_cycle_binomial_half proves factor-uniform qualitative convergence using paired atoms and a window radius, not this O(n^-1/2) rate. A related-component link may go in explanatory prose to uniform_cycle_binomial_half; it must be labeled qualitative convergence, not a formalization of this rate."
+    },
+    {
+      "id": "direct-retained-graph-global-formulas",
+      "tex": "\\mathfrak F_{K,\\Gamma,\\zeta}(n)",
+      "title": "Direct retained-graph analytic estimates",
+      "qualifiedNames": [],
+      "scopeLabels": [
+        "moving-fiber-riemann",
+        "fixed-diagram-limit",
+        "one-pattern-bound",
+        "side-convolution-bound"
+      ],
+      "note": "The genuine matching-fibre reconstruction equivalence, independent locally pointed coefficient count, marked critical mass and direct integral definition are formalized. The new per-graph coefficient envelope, moving Riemann limit and individual retained-graph asymptotic remain linked through their proved local analytic components; the unconditional main theorem is separately proved."
     }
   ]
 }

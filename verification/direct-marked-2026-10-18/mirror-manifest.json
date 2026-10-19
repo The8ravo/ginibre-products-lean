@@ -1,0 +1,224 @@
+{
+  "mode": "applied",
+  "checkedUtc": "2026-10-19T02:01:41.040086+00:00",
+  "siteCommit": "21273e0f1209de8312f8833e82c10df12013f771",
+  "siteFiles": 835,
+  "siteCommittedBytesVerified": true,
+  "proof": {
+    "modulesVerified": 580,
+    "sourcesVerified": 580,
+    "objectsVerified": 580,
+    "verificationTools": 8,
+    "checkedUtc": "2026-10-19T01:58:51.9130578Z",
+    "certificateSha256": "3435310ac6eea3e5ed87ab1a9b3c60d418db8d4e9d45c33fa0ff1a3aaa4c1b3e",
+    "allSourceObjectLogAndToolHashesMatch": true,
+    "zeroReusedModules": true,
+    "mainTheoremSourceUnchanged": true
+  },
+  "manuscript": {
+    "canonicalSha256": "2eb63bb987a48d73883ee6ef2b8e5689da51c52d18d52f9fb6fbf92b923ac7cc",
+    "standaloneSha256": "d8b0f97598c6308171a075346703a3c2d484c8035c5565f330fdd4748749accf",
+    "annotatedSha256": "d724ea7c2da6b064c68f521b9a5fe13ed8da135010228db08957db5322a01de5",
+    "sourceZipSha256": "6e1d3e733c80b17fcda330bc61b8eb7180b0887b4d1db5625cb2267a9d666749",
+    "pdfSha256": "8ffa772cdaaf073c5d2663f17388f078045a744ed27f906ed72865672cfc8f52",
+    "pdfPages": 32,
+    "annotationsReversibleByteExactly": true,
+    "sourcePackageMembersVerified": 34
+  },
+  "archiveDirectory": "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\verification\\direct-marked-2026-10-18",
+  "reviewFiles": [
+    {
+      "path": "final-math-review.md",
+      "sha256": "cb9c2ea1406d65cb709295d69ff636291701b68c0d628f3d6e34204a5204177a",
+      "bytes": 12755
+    },
+    {
+      "path": "final-readability-review.md",
+      "sha256": "90d5cfc896d86b5d1d76c0f7e7e7e6dbce321f75e5e137f685b11254d587b6ef",
+      "bytes": 9957
+    },
+    {
+      "path": "pdf-review.json",
+      "sha256": "ef64a4b01d2fd7009e7362bbdc99aac17ddbaefecbe943e62ee48cf26d5ee3ec",
+      "bytes": 18278
+    },
+    {
+      "path": "pdf-review.md",
+      "sha256": "8dc15b8aa164a5702aacf9f746dc61d80aede2e24e187471a765003dd405e06d",
+      "bytes": 1779
+    },
+    {
+      "path": "pdf-figure-identity.json",
+      "sha256": "8fb12f3f09d7bf8d68ebfdd4375234832bd789f0fc9aee83e0e30c01ac08918a",
+      "bytes": 1379
+    },
+    {
+      "path": "site-scope-audit.md",
+      "sha256": "9c5bdeffa932e2f3a2fe887cf3c22018df83d99be807b7e3b404ac7314e5e648",
+      "bytes": 10842
+    },
+    {
+      "path": "integration.json",
+      "sha256": "6ef021a52a3f3de72f7d6243fd550e499b902cf082d0cf5f1f476f1d13d1bd2b",
+      "bytes": 776
+    },
+    {
+      "path": "delivery_guard.py",
+      "sha256": "2751e81762b6092d56a79bc074cb19c29ed11b30975b12f60a39693152231a15",
+      "bytes": 21666
+    },
+    {
+      "path": "mirror_project.py",
+      "sha256": "75a90fcca49020b9a4db21c189efe5b6facf2c3eedef070ff49e585ac26afc73",
+      "bytes": 6507
+    },
+    {
+      "path": "final_repository_check.py",
+      "sha256": "d9971c3c97c0dd08f5bc0a6184ae63cec2b7a7517320cb28478912db50673338",
+      "bytes": 4984
+    },
+    {
+      "path": "delivery-instructions.md",
+      "sha256": "d02f18611cdc0b83c41d9ee50bb5d17d1cd822ea7ab8ef1c080af7ecba0c6013",
+      "bytes": 3057
+    },
+    {
+      "path": "installed-lean.json",
+      "sha256": "f418511cb2e86f1f223dcbdc67325b94dcee531827bd3ce2a6ae684b8cf0b622",
+      "bytes": 20643
+    },
+    {
+      "path": "selected-lean.json",
+      "sha256": "541998b12fa07189f06fd7cdca29b58a8d1f8ac32462c85e38e11da99063b45d",
+      "bytes": 24452
+    },
+    {
+      "path": "direct-axiom-audit.log",
+      "sha256": "d5deccdc88c86f8f255cbd61f1e78130a0141f2ac3ebd6ac0e5fbda17c18322c",
+      "bytes": 20485
+    },
+    {
+      "path": "direct-axiom-validation.log",
+      "sha256": "421ec2c8953be36315d8c4a3071013c78cd0f63775a2aba9d107b9704668804a",
+      "bytes": 198
+    },
+    {
+      "path": "direct-axiom-receipt.json",
+      "sha256": "43c03f9687881304f3157e3ee7af67ce1409551932f56df5d0ab144f25943171",
+      "bytes": 13030
+    },
+    {
+      "path": "site-checks.json",
+      "sha256": "7bef332f15c546d423ae0b2c2c34629fc785c1c0ba3fc97eb1cd8ee691bf9533",
+      "bytes": 1039
+    },
+    {
+      "path": "site-new-target-review.md",
+      "sha256": "8925589deddb453ee773721a8a49b6c10a8ac45cb5d76168c600bc5bca4e416e",
+      "bytes": 6004
+    },
+    {
+      "path": "site-complete-packet-mapping-review.md",
+      "sha256": "c827d9a135e3d16fe179ee770c7867fbad426a1f7b6bbcb387922b29ccaea5c5",
+      "bytes": 5130
+    },
+    {
+      "path": "direct-marked-revision.json",
+      "sha256": "622c2fb9940f1975f46ab9466ffb1a8e2b879f314d98ee40e7818d9828791415",
+      "bytes": 13684
+    },
+    {
+      "path": "github-repository.json",
+      "sha256": "fceeeb446391b3dab3ea65f112c044ac7ed4fcdca1850f1bc20eacccba965add",
+      "bytes": 172
+    },
+    {
+      "path": "delivery-schema-audit.md",
+      "sha256": "3a0868c3f28f1c7cdfcf37f6344f1c241a91c939a5df03bd071b737967ab55e2",
+      "bytes": 13218
+    },
+    {
+      "path": "select_lean.py",
+      "sha256": "c01508acce1de0a0fb5bac2bae5d33b81bf3ea3ebd4fb8643d481699ca81d440",
+      "bytes": 2499
+    },
+    {
+      "path": "install_lean.py",
+      "sha256": "8952595c662feb2210d477671be60c711e692c986c4dc66d82fa6f2b070414f9",
+      "bytes": 3586
+    },
+    {
+      "path": "check_site.py",
+      "sha256": "553a00bf8664c15f60a1c04d284608b776c05441f7100422479f5001c532d4fd",
+      "bytes": 4088
+    },
+    {
+      "path": "update_current_qa.py",
+      "sha256": "93668c53749f4a67c08f32b131285fc44923820a98e7665880f24720addff440",
+      "bytes": 6661
+    },
+    {
+      "path": "install_docs.py",
+      "sha256": "7a68efb7474dc24d6d42d7f2c575857b82ba10aa120494bba55133b4cabf1aca",
+      "bytes": 2806
+    },
+    {
+      "path": "documentation-installed.json",
+      "sha256": "95e8449edddc8673445d362e5fb260ed20918716f369dba629c83203d274c457",
+      "bytes": 675
+    },
+    {
+      "path": "repository-rules.json",
+      "sha256": "f97078562cc0cbf11032963e9e5b86c8a589a1cf909b34987abd0a0c281c833d",
+      "bytes": 512
+    },
+    {
+      "path": "validate_fresh_direct_audit.py",
+      "sha256": "9f602cb38844b0eaf8772eef5d984182d4d757b0bd2f4408eb955812f0eef78b",
+      "bytes": 4029
+    },
+    {
+      "path": "finish_artifact_checks.py",
+      "sha256": "c287f924628383b37366020b1d6f3f1a6da91e55f6eb07d71698983b51c6c7a5",
+      "bytes": 2619
+    },
+    {
+      "path": "final-artifact-checks.json",
+      "sha256": "4f9e5842e35d55cf68b7b4829ab51f00bcc3ad20486a819a606f892ed90ee317",
+      "bytes": 525
+    },
+    {
+      "path": "source-packaging.json",
+      "sha256": "9527f4ccd4d23b564422417c6908b5f6b28896536a5aff07566654f09e3bac54",
+      "bytes": 347
+    },
+    {
+      "path": "pdf-independent-review.md",
+      "sha256": "539e046156a674a007ce2153642211fd2c911db0e28a8dc9a33dcea5018b0e3f",
+      "bytes": 2664
+    },
+    {
+      "path": "readability-static-check.json",
+      "sha256": "575e4d3b57acf66af782032c1a60fbf8c543109683797bc130457b0f543dc97d",
+      "bytes": 349
+    },
+    {
+      "path": "lean-packet/final/components-frozen.json",
+      "sha256": "3e0e9ba17e6fd68c8fbf4cc8c28fe0a2ea0cb616fad7ba4bc790e5aa51007bdc",
+      "bytes": 22530
+    },
+    {
+      "path": "lean-packet/packet-scope.md",
+      "sha256": "b67f789c8349ffa832805340fd97deafdd652dd47288db7711aae761486bb782",
+      "bytes": 3190
+    },
+    {
+      "path": "site-deployment.json",
+      "sha256": "e5c169c5351841ffbbb1dcae9d8b20e5f7b62e040b40c66e010988dfcc9e5de1",
+      "bytes": 627
+    }
+  ],
+  "preservedRootOnlyWebsiteFiles": [],
+  "deletedFiles": [],
+  "gitMutations": []
+}

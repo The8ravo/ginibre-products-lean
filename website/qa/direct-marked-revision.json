@@ -1,0 +1,298 @@
+{
+  "status": "passed",
+  "checkedUtc": "2026-10-19T01:59:01.907349+00:00",
+  "scope": "Author-requested direct reconstruction with the actual marked reduced graph; marks and marked bivalent vertices remain.",
+  "canonicalSourceSha256": "2eb63bb987a48d73883ee6ef2b8e5689da51c52d18d52f9fb6fbf92b923ac7cc",
+  "desktopStandaloneSourceSha256": "d8b0f97598c6308171a075346703a3c2d484c8035c5565f330fdd4748749accf",
+  "annotatedSourceSha256": "d724ea7c2da6b064c68f521b9a5fe13ed8da135010228db08957db5322a01de5",
+  "downloadAnnotatedTexSha256": "d724ea7c2da6b064c68f521b9a5fe13ed8da135010228db08957db5322a01de5",
+  "paperSha256": "9a2fb4fafddb00ab8ed311d087fb9b5e529ee18179948dfa9161ec5f81c574f7",
+  "canonicalManuscriptRecoveredByteExactly": true,
+  "pdfSha256": "8ffa772cdaaf073c5d2663f17388f078045a744ed27f906ed72865672cfc8f52",
+  "pdfPages": 32,
+  "mainTheoremUnchanged": true,
+  "mainTheoremTexSha256": "7a4ba02f0b3dd7a753f3f0a30c8fa8d68d5bdd251870d15aa3bf3c18c67adf72",
+  "mainTheoremLeanSourceSha256": "50edb83da2b30c0239b6cb4bb374a21074cdee93bffcc661d9909d913b8ec6ab",
+  "changes": [
+    "Keep every prescribed marked corner and its supporting vertex in Gamma.",
+    "Remove the auxiliary fully contracted graph, grouped diagram function and side-count alias from the manuscript.",
+    "Restore an original mark by differentiating only its prescribed corner factor.",
+    "Use one generating variable per face, sum marked bivalent local weights before trivalent weights, and estimate the actual Gamma counts."
+  ],
+  "checks": {
+    "status": "passed",
+    "checkedUtc": "2026-10-19T01:59:01.798114+00:00",
+    "checks": [
+      {
+        "name": "proof-index",
+        "exitCode": 0
+      },
+      {
+        "name": "paper",
+        "exitCode": 0
+      },
+      {
+        "name": "source-package",
+        "exitCode": 0
+      },
+      {
+        "name": "math",
+        "exitCode": 0
+      },
+      {
+        "name": "parser",
+        "exitCode": 0
+      },
+      {
+        "name": "navigation",
+        "exitCode": 0
+      },
+      {
+        "name": "packaging",
+        "exitCode": 0
+      },
+      {
+        "name": "frontend-render",
+        "exitCode": 0
+      },
+      {
+        "name": "frontend-navigation",
+        "exitCode": 0
+      },
+      {
+        "name": "statement-coverage",
+        "exitCode": 0
+      },
+      {
+        "name": "navigation-coverage",
+        "exitCode": 0
+      }
+    ],
+    "modulesVerified": 580,
+    "leanCertificateCheckedUtc": "2026-10-19T01:58:51.9130578Z",
+    "selectedPaperDeclarations": 431,
+    "numberedStatements": 37,
+    "figures": 9,
+    "inlineSymbolLinks": 482,
+    "explicitLeanReferences": 229,
+    "equationLinks": 71
+  },
+  "mathValidation": {
+    "version": "0.19.0",
+    "count": 899,
+    "inlineCount": 732,
+    "displayCount": 167,
+    "errors": [],
+    "status": "passed",
+    "articleHtmlSha256": "bd8151a56f9a9d7bcf6a6786f1a7be3573ac046a3925510242f185141a6fc13d",
+    "katexSha256": "a1747100e4a8324e2ffcde63547fc46b21bb247ec08d4ef89e874823221f5d67",
+    "options": {
+      "throwOnError": true,
+      "strict": "error",
+      "trust": "Only href commands to exact reviewed #symbol-ID fragments"
+    },
+    "scope": "Formula parsing using the local KaTeX library; browser layout is separate"
+  },
+  "counts": {
+    "statements": 37,
+    "figures": 9,
+    "leanAnchors": 431,
+    "symbols": 109,
+    "equationLinks": 71,
+    "symbolOccurrences": 482
+  },
+  "leanVerification": {
+    "status": "verified",
+    "modulesVerified": 580,
+    "checkedUtc": "2026-10-19T01:58:51.9130578Z",
+    "reused": 0,
+    "warnings": 0,
+    "certificateSha256": "3435310ac6eea3e5ed87ab1a9b3c60d418db8d4e9d45c33fa0ff1a3aaa4c1b3e",
+    "permittedAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "leanAlignment": {
+    "installedModules": [
+      {
+        "module": "GinibreProducts.Decorations.BivalentLocalCoordinates",
+        "source": "GinibreProducts/Decorations/BivalentLocalCoordinates.lean",
+        "sourceSha256": "c70ac89cfefbde7cf089dceff6df3815c7f04d11ba64970127ec03c257efa290"
+      },
+      {
+        "module": "GinibreProducts.Decorations.MarkedBivalentMass",
+        "source": "GinibreProducts/Decorations/MarkedBivalentMass.lean",
+        "sourceSha256": "78416cc8299f0d87c41e2f8d9911cb60ab222bb9805e8256c9dada6f7f1ef0ca"
+      },
+      {
+        "module": "GinibreProducts.Decorations.MarkedGraphCriticalMass",
+        "source": "GinibreProducts/Decorations/MarkedGraphCriticalMass.lean",
+        "sourceSha256": "130b8d15d8ce797afdd99a3d407b4518c9a5324bfe34764b77fabf28d09b4607"
+      },
+      {
+        "module": "GinibreProducts.Ribbon.FixedCornerPointings",
+        "source": "GinibreProducts/Ribbon/FixedCornerPointings.lean",
+        "sourceSha256": "2800895c43dc25a799462b1b03d8037c5a035c2820390fc536b79955bd15deb7"
+      },
+      {
+        "module": "GinibreProducts.Ribbon.MarkedLeadingStratum",
+        "source": "GinibreProducts/Ribbon/MarkedLeadingStratum.lean",
+        "sourceSha256": "8c4e6c5836a9dba8d3a8a46bee9735f4830899890a36ef3a6772d9670316d34c"
+      },
+      {
+        "module": "GinibreProducts.Ribbon.PointedCornerDerivative",
+        "source": "GinibreProducts/Ribbon/PointedCornerDerivative.lean",
+        "sourceSha256": "b4ee0b80b685e6a44e7f995b519e4de723377ed64d3d03c7833197824e28747a"
+      },
+      {
+        "module": "GinibreProducts.Ribbon.RetainedLeadingGraphs",
+        "source": "GinibreProducts/Ribbon/RetainedLeadingGraphs.lean",
+        "sourceSha256": "650ee75f37d76af1e26b9c6629097d3ae4d67d05d1a7018687092c7b7ebaff15"
+      },
+      {
+        "module": "GinibreProducts.Ribbon.RetainedReductionAcceptance",
+        "source": "GinibreProducts/Ribbon/RetainedReductionAcceptance.lean",
+        "sourceSha256": "43a57e554842e3919f7cb3a81084adf44c4eca3767e97ee3b0ce106800a70602"
+      },
+      {
+        "module": "GinibreProducts.Ribbon.VertexRotationDegree",
+        "source": "GinibreProducts/Ribbon/VertexRotationDegree.lean",
+        "sourceSha256": "50381bfca8180a0415e01b83e5cd028b7a5512dddae4d6d9dada1db90d609c5d"
+      },
+      {
+        "module": "GinibreProducts.Estimates.MarkedCornerCoefficients",
+        "source": "GinibreProducts/Estimates/MarkedCornerCoefficients.lean",
+        "sourceSha256": "36dead9ed523ff26a91de247b59ee7d3f91c55e9ddbfb6f3f92329292a33f3a9"
+      },
+      {
+        "module": "GinibreProducts.Estimates.MarkedFussAsymptotic",
+        "source": "GinibreProducts/Estimates/MarkedFussAsymptotic.lean",
+        "sourceSha256": "c4d053e3f1a859ee2b7be38b905f5a17c546a5398bb18e18e920d86b96beb61f"
+      },
+      {
+        "module": "GinibreProducts.Estimates.MarkedCornerAsymptotic",
+        "source": "GinibreProducts/Estimates/MarkedCornerAsymptotic.lean",
+        "sourceSha256": "0e23d331018537f08d30eb77fd8839f79213384015719350c138ab7bda4ebbff"
+      },
+      {
+        "module": "GinibreProducts.Limits.RetainedGraphIntegral",
+        "source": "GinibreProducts/Limits/RetainedGraphIntegral.lean",
+        "sourceSha256": "3c851f0457ca9ee97ba0022e09b64d0da9d4e740319cd09bb58f91a35d50e2d5"
+      },
+      {
+        "module": "GinibreProducts.Ribbon.RetainedCornerForestDecoder",
+        "source": "GinibreProducts/Ribbon/RetainedCornerForestDecoder.lean",
+        "sourceSha256": "62448ea515463650c92334f7f29bfbb49944f104fa2e8c065097686a3a326cce"
+      },
+      {
+        "module": "GinibreProducts.Ribbon.RetainedCornerForestHistory",
+        "source": "GinibreProducts/Ribbon/RetainedCornerForestHistory.lean",
+        "sourceSha256": "fca70ae23621cfe5208b2672d48e58b89063cb013279b924e7636541ec75e0d3"
+      },
+      {
+        "module": "GinibreProducts.Ribbon.RetainedEdgeSubdivisionRecovery",
+        "source": "GinibreProducts/Ribbon/RetainedEdgeSubdivisionRecovery.lean",
+        "sourceSha256": "944b45a47ce6f57ae512c16c4f6b8658a415883c537ab158fbbd12185c60c997"
+      },
+      {
+        "module": "GinibreProducts.Ribbon.RetainedTracePresentation",
+        "source": "GinibreProducts/Ribbon/RetainedTracePresentation.lean",
+        "sourceSha256": "46023c7b0c1199f0825a3a93978ef4509c9bd4b24089af6db2b7349ee5fade52"
+      },
+      {
+        "module": "GinibreProducts.Ribbon.RetainedCornerForestCounting",
+        "source": "GinibreProducts/Ribbon/RetainedCornerForestCounting.lean",
+        "sourceSha256": "130f9c36de0135cd0284ac7530e6a69d399e12b40b5fc680a844f802cfe1c5bf"
+      },
+      {
+        "module": "GinibreProducts.Ribbon.RetainedTraceSubdivisionBase",
+        "source": "GinibreProducts/Ribbon/RetainedTraceSubdivisionBase.lean",
+        "sourceSha256": "190c0ac77d7412c161d63a52cae5b90204775eb212ee1361f57f5a5d0077de08"
+      },
+      {
+        "module": "GinibreProducts.Ribbon.RetainedTraceSuppressionWords",
+        "source": "GinibreProducts/Ribbon/RetainedTraceSuppressionWords.lean",
+        "sourceSha256": "02641ecf2c571ec61091f619c306df54c824d287896019504c0793eb88f1a9b4"
+      },
+      {
+        "module": "GinibreProducts.Ribbon.RetainedTraceSideCharts",
+        "source": "GinibreProducts/Ribbon/RetainedTraceSideCharts.lean",
+        "sourceSha256": "4b389b3980a5533ea452f691d2d5ca0944a5090679ff196a5da5d200d666232c"
+      },
+      {
+        "module": "GinibreProducts.Ribbon.RetainedTraceWordPlan",
+        "source": "GinibreProducts/Ribbon/RetainedTraceWordPlan.lean",
+        "sourceSha256": "1f8e65aa3e7269f1524067caacb0a13721c61cf7c299d2a9b630497e6a6dff0b"
+      },
+      {
+        "module": "GinibreProducts.Ribbon.RetainedTraceSubdivision",
+        "source": "GinibreProducts/Ribbon/RetainedTraceSubdivision.lean",
+        "sourceSha256": "d796400034ab9fb5e08afe94e34aa9db947579420a7284ff1421082e32025b28"
+      },
+      {
+        "module": "GinibreProducts.Ribbon.RetainedTraceContours",
+        "source": "GinibreProducts/Ribbon/RetainedTraceContours.lean",
+        "sourceSha256": "d65d9e33b6114453ba8bc7a169eb7d0574e63df9ee447c1ed273588ca6406285"
+      },
+      {
+        "module": "GinibreProducts.Ribbon.RetainedTracePacket",
+        "source": "GinibreProducts/Ribbon/RetainedTracePacket.lean",
+        "sourceSha256": "b4ee37ca2a8929dca27609aa289b58d31ab4f9125dc08167c62d73d7e8471867"
+      },
+      {
+        "module": "GinibreProducts.Ribbon.RetainedTracePacketAcceptance",
+        "source": "GinibreProducts/Ribbon/RetainedTracePacketAcceptance.lean",
+        "sourceSha256": "e5a9c2898ff7cb829d88fc094f6da7c79e640fb85095dc126f369ca261ea5207"
+      },
+      {
+        "module": "GinibreProducts.Ribbon.RetainedTracePacketEncoding",
+        "source": "GinibreProducts/Ribbon/RetainedTracePacketEncoding.lean",
+        "sourceSha256": "caf6a59cec5e400e698567e147f3b59879425bc2e3153ae40c3a4dc0fbe0d9e3"
+      },
+      {
+        "module": "GinibreProducts.Ribbon.RetainedTraceMatching",
+        "source": "GinibreProducts/Ribbon/RetainedTraceMatching.lean",
+        "sourceSha256": "067433a9067c8cbbfbd24969b15b1dfb595421806e093800d696ff8810064a93"
+      },
+      {
+        "module": "GinibreProducts.Ribbon.RetainedTracePacketExtensionality",
+        "source": "GinibreProducts/Ribbon/RetainedTracePacketExtensionality.lean",
+        "sourceSha256": "9f8782cbbb19bfdeacfd3c2ba3617c5880c5fc83d83c74184997a92df1c810d3"
+      },
+      {
+        "module": "GinibreProducts.Ribbon.RetainedTracePacketDecoding",
+        "source": "GinibreProducts/Ribbon/RetainedTracePacketDecoding.lean",
+        "sourceSha256": "c91585b83aa99072180e16e3f64d0d910eefc1c9d4bef1e32611c28580d5820e"
+      },
+      {
+        "module": "GinibreProducts.Ribbon.RetainedTracePlanRecovery",
+        "source": "GinibreProducts/Ribbon/RetainedTracePlanRecovery.lean",
+        "sourceSha256": "106f7168207f484411533476a8527bbc063414e01e4f53b52830ef5725e74e99"
+      },
+      {
+        "module": "GinibreProducts.Ribbon.RetainedTracePacketEquiv",
+        "source": "GinibreProducts/Ribbon/RetainedTracePacketEquiv.lean",
+        "sourceSha256": "533cd9fec6ff0b8a46059f9b93e7861b6f77664961106678f411bf48c74cc81f"
+      },
+      {
+        "module": "GinibreProducts.Ribbon.RetainedTracePacketCounting",
+        "source": "GinibreProducts/Ribbon/RetainedTracePacketCounting.lean",
+        "sourceSha256": "61041f834edcc0fcc49212306f44cbde075790acec650ab29403b27bdefb55f2"
+      }
+    ],
+    "mainProof": "The original closed theorem still uses internal retained-class regrouping. Its type and source are unchanged.",
+    "directRouteScope": "The actual retained-Gamma matching fibre is in a proved bijection with independent chain, tree and indexed marked-position data, with a finite raw-plan coefficient count. Compact end-decoration/transfer-matrix reindexing is a composed correspondence. The new individual-Gamma analytic limit remains a supporting-component correspondence; no old minimum-degree-three theorem is presented as that literal result.",
+    "berryEsseen": "The stronger one-face Berry-Esseen rate remains outside the literal formal scope; the required uniform convergence is proved."
+  },
+  "nativeDocumentCompilation": "passed for the original open TeX document",
+  "pdfVisualReview": "passed, independently reviewed",
+  "browserQa": {
+    "status": "live-browser-unverified",
+    "reason": "The established browser-control infrastructure was unavailable; no live-browser layout pass is claimed.",
+    "frontendRenderingTests": "passed",
+    "frontendNavigationTests": "passed"
+  },
+  "publication": "Native private deployment is performed after this source package is committed."
+}

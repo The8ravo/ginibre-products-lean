@@ -1,0 +1,23 @@
+{
+  "status": "staged-for-independent-audit",
+  "mainStatementUnchanged": true,
+  "labels": 136,
+  "canonicalBeforeSha256": "f005eb12584e5888b8d99071e4de7faa2b6c647db68438e24b81cd0944108a43",
+  "canonicalAfterSha256": "2eb63bb987a48d73883ee6ef2b8e5689da51c52d18d52f9fb6fbf92b923ac7cc",
+  "removedLabels": [
+    "fully-contracted-diagram-definition",
+    "fully-contracted-diagram-function",
+    "marked-side-pointing-identity",
+    "marked-side-regrouping-subsection",
+    "side-count-lattice"
+  ],
+  "addedLabels": [
+    "marked-corner-pointing-identity",
+    "marked-corner-restoration-subsection",
+    "pointed-corner-asymptotic",
+    "pointed-corner-coefficients",
+    "pointed-corner-upper-bound"
+  ],
+  "beforeLines": 1652,
+  "afterLines": 1651
+}

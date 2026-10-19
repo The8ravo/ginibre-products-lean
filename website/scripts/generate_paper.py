@@ -831,7 +831,9 @@ def strip_lean_comments(source: str) -> str:
 
 
 def lean_declarations(path: Path) -> dict[str, dict]:
-    source = path.read_text(encoding="utf-8-sig")
+    # Signatures are literal source slices. Preserve the verified file's line
+    # endings rather than applying text-mode newline conversion on Windows.
+    source = path.read_bytes().decode("utf-8-sig")
     clean = strip_lean_comments(source)
     stack: list[tuple[str, str]] = []
     declarations = {}
@@ -883,8 +885,9 @@ def lean_declarations(path: Path) -> dict[str, dict]:
                               "signature": signature, "sourceEndLine": source.count("\n", 0, signature_end) + 1,
                               "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module"}
         if kind in {"def", "abbrev", "structure", "class", "inductive"}:
-            stop = clean.find("\n\n", max(j, start))
-            declarations[name]["definitionSource"] = source[start:stop if stop >= 0 else len(source)].strip()
+            blank = re.search(r"\r?\n[ \t]*\r?\n", clean[max(j, start):])
+            stop = max(j, start) + blank.start() if blank else len(source)
+            declarations[name]["definitionSource"] = source[start:stop].strip()
     return declarations
 
 

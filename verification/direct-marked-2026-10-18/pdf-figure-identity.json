@@ -1,0 +1,47 @@
+[
+  {
+    "name": "chain-decoration.pdf",
+    "sha256": "2f5c53cfff7986530d819c838fae315d47f56d41032c16b85e1cfd98a3f29bd1",
+    "rootMatches": true
+  },
+  {
+    "name": "corner-factors.pdf",
+    "sha256": "525ed99577b135e8dd31b9052da5b1e8e4aa0403d7c43ada4274cde5a122da97",
+    "rootMatches": true
+  },
+  {
+    "name": "fuss-catalan.pdf",
+    "sha256": "4962b2207aaac752898de472dc5f443d250e0ba1ff5913472585b45e845e72cb",
+    "rootMatches": true
+  },
+  {
+    "name": "marked-reduced.pdf",
+    "sha256": "b91637bc0457a9316508de14ae159795bd5e303d98588822e32e51d0e824f818",
+    "rootMatches": true
+  },
+  {
+    "name": "polygon-gluing.pdf",
+    "sha256": "e0308e9c0c777a41026bd50ec7dd58a6403b37a2fecb15baa200882d7399c1f5",
+    "rootMatches": true
+  },
+  {
+    "name": "reduction.pdf",
+    "sha256": "a358ae8ba75896bbd9e3be268d68da646742f19fe9a701549a6349d0c44f17f6",
+    "rootMatches": true
+  },
+  {
+    "name": "ribbon-corners.pdf",
+    "sha256": "f12c73906a586ee89cfedbc53268246f435fffca85279fa07828b449bbc358a5",
+    "rootMatches": true
+  },
+  {
+    "name": "trace-word.pdf",
+    "sha256": "cb40399c98b7ef7419a2af5d6dba2d185bf3a8afd8030bdba4470085ab5f1ad5",
+    "rootMatches": true
+  },
+  {
+    "name": "wick-gluing.pdf",
+    "sha256": "c3c379d39598330a133d54d0057cbd39b8adad724f16bde991ca3d041aa310fe",
+    "rootMatches": true
+  }
+]

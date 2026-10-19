@@ -1,7 +1,7 @@
 {
   "status": "success",
-  "compiler": "Built-in current-document compiler",
-  "source": "product RMT.tex",
-  "sourceSha256": "464297eeba78d5e40b086f9432ccf2c52aca29f2b6c0cdf67b2bce90ec096f48",
-  "scope": "Current original manuscript and matching external figures compiled successfully in its existing editor. No separate article PDF exported."
+  "source": "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\product RMT.tex",
+  "sourceSha256": "d8b0f97598c6308171a075346703a3c2d484c8035c5565f330fdd4748749accf",
+  "compiler": "Codex built-in standalone LaTeX compiler",
+  "editorPreserved": true
 }

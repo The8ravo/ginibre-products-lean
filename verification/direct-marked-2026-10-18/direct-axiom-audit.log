@@ -1,0 +1,397 @@
+Checker slot: 1/12; checker PID: 16572
+Checking Lean source: Audit/DirectMarked.lean
+'GinibreProducts.Ribbon.natCard_fixedCornerPointings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Ribbon.natCard_pointedCorner_eq_coeff_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Decorations.markedBivalentColorMass_four_cases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Decorations.markedBivalentColorMass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Decorations.markedBivalentColorMass_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Decorations.exists_based_twoCycleEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Decorations.pointedLocalColorMass_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Decorations.pointedLocalColorMass_fin2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Decorations.pointedLocalColorMass_bivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Decorations.pointedLocalDecorationMass_bivalent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.classIndex_eq_of_concreteRetainedMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.classIndex_eq_of_concreteRetainedClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedMarkedCore.exists_concreteMarkedComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.classIndex_eq_of_concrete_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.MarkedVertexDegreeData.bivalentCount_eq_marks_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.edge_eq_leading_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.vertex_eq_leading_of_edge_eq' depends on axioms: [propext,
+ Quot.sound]
+'GinibreProducts.Ribbon.VertexPresentation.Data.vertexRotation_ne_of_card_two_or_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.VertexPresentation.Data.vertexRotation_sq_ne_of_card_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Decorations.markedRetainedGraphWeight_eq_indexedCorners' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Decorations.markedRetainedGraphWeight_eq_prod_vertex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Decorations.markedRetainedGraphMass_eq_prod_vertex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Decorations.markedRetainedGraphMass_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.marks_bivalent_and_distinct_of_bivalentCount_eq_marks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.markBivalentEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.faceBivalentEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.faceBivalentEquiv_mark' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.higher_vertex_unmarked_of_bivalentCount_eq_marks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.edge_eq_leading_iff_bivalentCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.higherTrivalent_iff_of_flagIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.retainedClassHigherTrivalent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.retainedClass_edge_le_leading' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.retainedClass_edge_eq_leading_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.ActualMapClass.retainedClassHigherTrivalent_iff_forall_representatives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.coeff_pointed_shifted_fuss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.times_normalizedFussPowerCoefficient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.marked_corner_coefficient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.marked_sideFactor_coefficient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.marked_corner_coefficient_atom_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.marked_sideFactor_coefficient_atom_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.pointedFussPowerCoefficient_relative_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.marked_shifted_fuss_coefficient_relative_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.marked_shifted_fuss_coefficient_relative_error_own_index' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.marked_sideFactor_coefficient_relative_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Limits.RetainedGraphIntegral.integral_eq_setIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Limits.RetainedGraphIntegral.side_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Limits.RetainedGraphIntegral.edge_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Limits.RetainedGraphIntegral.integral_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Limits.RetainedGraphIntegral.integral_eq_zero_of_nonpositive_face' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Limits.RetainedGraphIntegral.integral_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Ribbon.RetainedCornerForestDecoder.Packet.boundaryDatum_corner_slot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedCornerForestDecoder.Packet.chosen_peak_corner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedCornerForestDecoder.Packet.markPositionEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedCornerForestDecoder.Packet.mark_corner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedCornerForestDecoder.Packet.matching_compatible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedCornerForestDecoder.Packet.matching_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedCornerForestDecoder.Packet.matching_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedCornerForestDecoder.Packet.powers_eq_sum_rowGrades' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedCornerForestDecoder.Packet.retainedFlag_traceLevel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedCornerForestDecoder.Packet.traceHistory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedCornerForestDecoder.Packet.traceHistory_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedCornerForestDecoder.Packet.traceHistory_marked_corner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedCornerForestDecoder.Packet.traceHistory_minDegree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedCornerForestDecoder.cornerGradesFinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedCornerForestDecoder.natCard_packetAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedCornerForestDecoder.packetAtEquivCornerGrades' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedCornerForestDecoder.packetAtFinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedCornerForestDecoder.packetEquivFixedCornerGrades' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedCornerForestDecoder.packetEquivFixedCornerGrades_position' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedCornerForestDecoder.rowMarksEquiv_position' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.Packet.classFibre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.Packet.classIndex_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.Packet.coreIso_peakCorner_start' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.Packet.matching_compatible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.Packet.matching_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.Packet.matching_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.Packet.matching_traceConnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.Packet.positiveMatching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.Packet.powers_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.Packet.presentedHistoryComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.Packet.presentedToPlan_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.Packet.presented_subdivision_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.Packet.presented_wordPlan' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.Packet.suppression_degreeTwoMarked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.Packet.suppression_mark_preserved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.PacketAt.classFibre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.PacketAt.ext_of_plan_matching_retained' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.PacketAt.matching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.PacketAt.traceChart_matching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.canonical_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.canonical_defect_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.canonical_degreeTwoMarked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.canonical_minDegree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.exists_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.markedPresentationMarks_distinct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.markedPresentationMarks_exhaustive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.minDegree_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.natCard_packetAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.orientation_compat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.packetAtEquivRealizedPlans' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.realizedPlansFinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.representative_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.subdivision_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.SignedPairing.edgeSubdivision_exists_marked_recovery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.SignedPairing.edgeSubdivision_high_or_marked_iff_endpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.SignedPairing.edgeSubdivision_minDegree_two_of_minDegree_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.SignedPairing.edgeSubdivision_recovered_marked_carrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceCorePruning.retainedCornerFrame_mark' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceCorePruning.retainedCornerPacket_chart_heq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceCorePruning.retainedCornerPacket_decode_eq_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.PresentedMatching.coreIso_mark' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.PresentedMatching.originalFlag_endpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.PresentedMatching.packetAt_matching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.PresentedMatching.packet_decode_eq_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.PresentedMatching.packet_mark_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.PresentedMatching.planContours' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.PresentedMatching.planLabel_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.PresentedMatching.planLevelData_eq_pullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.PresentedMatching.planOriginalSlots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.PresentedMatching.planOriginalSlots_phase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.PresentedMatching.planStartEquiv_mark' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.PresentedMatching.planWordChart_matching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.PresentedMatching.subdivisionIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.PresentedMatching.subdivisionIso_endpointEmbedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.PresentedMatching.subdivisionIso_level' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.PresentedMatching.subdivisionIso_original_endpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.PresentedMatching.subdivisionIso_raw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.PresentedMatching.wordPlan' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.PresentedMatching.wordPlan_dartHeight_eq_outwardWord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.PresentedMatching.wordPlan_raw_endpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.card_fibre_eq_card_packetAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.card_fibre_eq_card_presented' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.classIndex_eq_iff_coreChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.coreChart_subsingleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.fibreEquivPacketAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.fibreEquivPacketAt_matching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.finite_packetAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.packetAt_presentedFromPacketAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.presentedFromPacketAt_packetAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.presentedMatchingEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedClassFibre.presentedMatchingEquivPacketAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedMarkedCore.openLevelWord_unitSteps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.TraceRetainedMarkedCore.outwardCode_decode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GinibreProducts.Ribbon.FixedCornerPointings' depends on axioms: [propext, Quot.sound]
+'GinibreProducts.Decorations.markedBivalentColorMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Limits.RetainedGraphIntegral.sideFace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Limits.RetainedGraphIntegral.domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Limits.RetainedGraphIntegral.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Limits.RetainedGraphIntegral.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Decorations.markedRetainedGraphWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
