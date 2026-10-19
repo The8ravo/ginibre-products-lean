@@ -1,0 +1,244 @@
+{
+  "mode": "applied",
+  "checkedUtc": "2026-10-19T02:56:10.530948+00:00",
+  "siteCommit": "9aea377e862b7be12db084807c7cfad3d2b257db",
+  "siteFiles": 842,
+  "siteCommittedBytesVerified": true,
+  "staticContinuity": {
+    "verificationPolicy": "previous-verification-retained-author-declined-rerun",
+    "previousSourceCommit": "55b5e674d74559e944772841db882e3443129f85",
+    "previousCertificateSha256": "3435310ac6eea3e5ed87ab1a9b3c60d418db8d4e9d45c33fa0ff1a3aaa4c1b3e",
+    "previousCheckedUtc": "2026-10-19T01:58:51.9130578Z",
+    "previousModulesVerified": 580,
+    "currentSourceModules": 578,
+    "unchangedMathematicalSources": 576,
+    "mainProofModules": 539,
+    "sourceContinuitySha256": "9a13fd15cc0c45ed9963338e2821d06ad3dd2546cec894a044c53f848d334f2f",
+    "currentSourceClosureFreshlyBuilt": false,
+    "fullRerunCompleted": false,
+    "repeatRunCancelled": true,
+    "noLeanCommandsAfterCancellation": true,
+    "objectOrCacheValidationPerformed": false
+  },
+  "manuscript": {
+    "canonicalSha256": "bf882d0db345dd5543aa6513392a7e5428f5dd499289f627d8f8beb9a6fd3874",
+    "standaloneSha256": "823361345096d7e018b049a7743188ffc5b088a503f060ae1c381dbf81a06b19",
+    "annotatedSha256": "974c67fe4b33e035d8be230d0f53f239b66a103d112e6bb7b68c2dee71de8a29",
+    "sourceZipSha256": "93a8872607da35711d475a1f442546d87ded4f5b0f4bc39b256c24e4f10611bc",
+    "pdfSha256": "fc5364e7d63d0bc3c35594de1a7c942dd86d140d31c3cbd6da21254602b8caa6",
+    "pdfPages": 32,
+    "annotationsReversibleByteExactly": true,
+    "sourcePackageMembersVerified": 34
+  },
+  "archiveDirectory": "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\verification\\author-update-2026-10-18",
+  "reviewFiles": [
+    {
+      "path": "author-source-installed.json",
+      "sha256": "dc9e13f88b9892305b65729cafa4b940d6fc2adafb5a98c9e28233edc081231b",
+      "bytes": 338
+    },
+    {
+      "path": "mathematical-delta-audit.json",
+      "sha256": "ed9d4bc29ba9245963d72eb91da9262f51c06fbeccdca49907074316cd40b0a7",
+      "bytes": 3034
+    },
+    {
+      "path": "mathematical-delta-audit.md",
+      "sha256": "5e940b4222ef2d260fb4eba5a69600883cdd4d82c42a039b6a95578dfaf1142e",
+      "bytes": 5596
+    },
+    {
+      "path": "lean-pruning-manifest.json",
+      "sha256": "c0d458ef34570ff6c5166a6c97d04b75b33a98e1558c32646356e693d4c2c90a",
+      "bytes": 9542
+    },
+    {
+      "path": "lean-cleanup-installed.json",
+      "sha256": "367b5ce36239218866b195432403e902fb4b03c74fa8077e5504381f53add17e",
+      "bytes": 4986
+    },
+    {
+      "path": "lean-pruning-review.md",
+      "sha256": "26e27ff84ecc684479514fdaee92af677972040dddc55d509c1846f183f9defc",
+      "bytes": 2508
+    },
+    {
+      "path": "source-continuity.json",
+      "sha256": "9a13fd15cc0c45ed9963338e2821d06ad3dd2546cec894a044c53f848d334f2f",
+      "bytes": 238399
+    },
+    {
+      "path": "cancelled-checkpoint.json",
+      "sha256": "d3df6c5b17d021572e7695b29b6aa041ab208baeb1b6ea4a51c35047e66d1292",
+      "bytes": 50354
+    },
+    {
+      "path": "fresh-console.log",
+      "sha256": "5870222610615695140094808ed91773990157a340f905472b266f9e3e9f5463",
+      "bytes": 43035
+    },
+    {
+      "path": "figure-qa.json",
+      "sha256": "6cff36b2d2266db980844f7e4f77c8b27c438162e75f16a5e263e422fc955ac6",
+      "bytes": 3216
+    },
+    {
+      "path": "pdf-review.json",
+      "sha256": "2c1c51b02f3ee9a452c9992b33a119ba167da7d4a99eacc57f015643c3faa46a",
+      "bytes": 18379
+    },
+    {
+      "path": "pdf-review.md",
+      "sha256": "06f56b649865ce152c2349aa7475f81a2e0dc7249d9611de69b8f91e45c75962",
+      "bytes": 1955
+    },
+    {
+      "path": "native-compile.json",
+      "sha256": "80d894872978537ed4318c58cb35a42daea85cbb0fc9a909d748fef6c6808505",
+      "bytes": 372
+    },
+    {
+      "path": "pdf-qa/independent-visual-review.md",
+      "sha256": "09a6fd3ca2fc9e1a50b09764f71ecd99933da18780ae30f547e14026731da3e6",
+      "bytes": 1711
+    },
+    {
+      "path": "author-update-2026-10-18.json",
+      "sha256": "5cc097c8863e4062a089f28300e1b2134eb49fe487807242a8a26ea013c92ff4",
+      "bytes": 8839
+    },
+    {
+      "path": "delivery_guard.py",
+      "sha256": "1e2b3990c2e40a66e4247f2c7fe3069d7ad65b9b07af9b2494b3debb62eb4c73",
+      "bytes": 30378
+    },
+    {
+      "path": "mirror_project.py",
+      "sha256": "02a9c344fd2a690fff438578b502e56106056a91e88796765f81b4ed44540028",
+      "bytes": 6748
+    },
+    {
+      "path": "final_repository_check.py",
+      "sha256": "391b5b304308f726ee789445a15f20002efc60d15f0ff152f3aea0ee7cc7906b",
+      "bytes": 6376
+    },
+    {
+      "path": "delivery-instructions.md",
+      "sha256": "733861b7bc49866f7388dda1eb1de24a963a7cc51bfd63e5d3b5a6fa3ebbf12c",
+      "bytes": 3291
+    },
+    {
+      "path": "delivery-script-review.md",
+      "sha256": "673593c55f4b109f3e8720069e31b37a60bceecb2f0c64a31fd3052716dacfee",
+      "bytes": 4753
+    },
+    {
+      "path": "site-checks.json",
+      "sha256": "17fa36e1caaf445e5422a97b87fdf8d9f892087ec8ce46a49168de1e2647e77d",
+      "bytes": 1296
+    },
+    {
+      "path": "site-maps/mapping-review.json",
+      "sha256": "83523db160301b69aa8e7dd083fbed7400471a4522b12a8d3145a1e4d5bf6905",
+      "bytes": 4430
+    },
+    {
+      "path": "site-maps/mapping-review.md",
+      "sha256": "b07434b28f82a14ac638df95ed3eeae2cfda209c4b0211e98fc9e9855309ed4b",
+      "bytes": 2602
+    },
+    {
+      "path": "docs/manifest.json",
+      "sha256": "5ff19d8db7a000334ffb5a1446abe0d94a38aa92ba317c3c42671e510ac56ad3",
+      "bytes": 2396
+    },
+    {
+      "path": "docs-installed.json",
+      "sha256": "efca9b63ae792bdfb39179eb90f09dcbd8348061cff6a4069befc66a43a052b5",
+      "bytes": 428
+    },
+    {
+      "path": "github-repository.json",
+      "sha256": "fceeeb446391b3dab3ea65f112c044ac7ed4fcdca1850f1bc20eacccba965add",
+      "bytes": 172
+    },
+    {
+      "path": "source-packaging.json",
+      "sha256": "0b121ad9dca007f58c53ad3d2261d55045cd8b75090aaa51cfa8f5b588f548c0",
+      "bytes": 346
+    },
+    {
+      "path": "intake.json",
+      "sha256": "cdd975772282d25748114be11d06e7bb8cd915ff9c8b3be3fde7a807773e9f25",
+      "bytes": 600
+    },
+    {
+      "path": "record_source_continuity.py",
+      "sha256": "606e976b39988ddca02957bad2c9153ec5ba52a23c3e0b54a955b503b104ad49",
+      "bytes": 5699
+    },
+    {
+      "path": "prepare_author_source.py",
+      "sha256": "83d6b96d92148dabd94063eb59d1432cc8fbc9a449afaa4e419dce97aecf8e9a",
+      "bytes": 2707
+    },
+    {
+      "path": "install_author_source.py",
+      "sha256": "c90a70fbc8ffd563a497ebd64bd71aab7eceaee370c07626dc530368995643c5",
+      "bytes": 1377
+    },
+    {
+      "path": "install_lean_cleanup.py",
+      "sha256": "bc770961d9ec534ba132dd3185f7349cabb9c8b640b2fcef4514282d8e637e81",
+      "bytes": 2230
+    },
+    {
+      "path": "refresh_site_source.py",
+      "sha256": "a584079c69219dbab823fdf00f601ffbbb9a010a164eb82896ff86f01f17249b",
+      "bytes": 3160
+    },
+    {
+      "path": "install_figures_export_pdf.py",
+      "sha256": "599977ad1129a06e025634e675b336010d88add9803096b795833d5cd7cdc05e",
+      "bytes": 2370
+    },
+    {
+      "path": "check_current_site.py",
+      "sha256": "40b619182bd3039220f490cac8cfcb8d1dcedf1665d4db2dc52d1b7d89f3e9e6",
+      "bytes": 4577
+    },
+    {
+      "path": "update_author_qa_docs.py",
+      "sha256": "17a68fd7725f4dc6fd8672af3897faa96dc6ea302af210da38aa5d9989244518",
+      "bytes": 5591
+    },
+    {
+      "path": "site-deployment.json",
+      "sha256": "8ac833124872b285cde1176f7b0daf994442647589a13cc9fc1845f48243ed7c",
+      "bytes": 593
+    }
+  ],
+  "authorizedObsoleteFiles": [
+    {
+      "path": "website/dist/sources/GinibreProducts/Ribbon/MarkedLeadingStratum.lean",
+      "oldSha256": "8c4e6c5836a9dba8d3a8a46bee9735f4830899890a36ef3a6772d9670316d34c",
+      "alreadyAbsent": false
+    },
+    {
+      "path": "website/dist/sources/GinibreProducts/Ribbon/MarkedVertexClassInvariants.lean",
+      "oldSha256": "0b68888d9f23d08b966529394a9dd283312d2cebebc1c1e654b1533c956387fd",
+      "alreadyAbsent": false
+    }
+  ],
+  "preservedRootOnlyWebsiteFiles": [
+    "dist/downloads/verification-build.log",
+    "dist/downloads/verification.json"
+  ],
+  "deletedFiles": [
+    "website/dist/sources/GinibreProducts/Ribbon/MarkedLeadingStratum.lean",
+    "website/dist/sources/GinibreProducts/Ribbon/MarkedVertexClassInvariants.lean"
+  ],
+  "gitMutations": [],
+  "leanCommandsExecuted": false,
+  "currentFullVerificationClaimed": false
+}

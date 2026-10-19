@@ -1,0 +1,58 @@
+{
+  "status": "passed",
+  "figureCount": 9,
+  "graphicsChanged": [
+    "chain-decoration"
+  ],
+  "removedEndpointLabels": 6,
+  "allNineNativeBodiesMatchAuthor": true,
+  "eightUnchangedPdfAndSvgAssetsPreservedByteExactly": true,
+  "captionsMatchAuthorParser": true,
+  "fontEmbeddingPassed": true,
+  "vectorOutlinesPassed": true,
+  "visualReview": {
+    "figure": "chain-decoration",
+    "preview": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-author-update-2026-10-18\\figure-build\\output\\png\\chain-decoration.png",
+    "status": "passed",
+    "findings": "All mathematical labels use native TeX. No overlaps or clipping observed. Six endpoint x/y labels removed exactly as author source; delta leaders still point to both short endpoint segments, including loops."
+  },
+  "readyFiles": [
+    {
+      "source": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-author-update-2026-10-18\\figure-build\\chain-decoration.tikz",
+      "target": "scripts/figure_sources/chain-decoration.tikz",
+      "sha256": "59fa380c29eef325c80ba368bf77839bc8c65efd646ecac871ca6e5a62f6219f"
+    },
+    {
+      "source": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-author-update-2026-10-18\\figure-build\\captions.json",
+      "target": "scripts/figure_sources/captions.json",
+      "sha256": "8fa874244f2075fbc0177eb2aea4808b355ce22883bd99ecd96e640095595754"
+    },
+    {
+      "source": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-author-update-2026-10-18\\figure-build\\manifest.json",
+      "target": "scripts/figure_sources/manifest.json",
+      "sha256": "ea4292e3677af9c40eee32aea04b2907329bd71d8355ddabcf8588dde31af83c"
+    },
+    {
+      "source": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-author-update-2026-10-18\\new-embedded-figures.tex",
+      "target": "scripts/figure_sources/embedded-figures.tex",
+      "sha256": "d85e558803f57df1b4f7501c181b503b287bcd6ff6b93ff3ca702278dd73438a"
+    },
+    {
+      "source": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-author-update-2026-10-18\\new-figure-manifest.json",
+      "target": "scripts/figure_manifest.json",
+      "sha256": "91d0c3915b9169b89b2c6c91393607756ab8e446156e9307d68d54a8fea689ca"
+    },
+    {
+      "source": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-author-update-2026-10-18\\figure-build\\output\\pdf\\chain-decoration.pdf",
+      "target": "dist/figures/chain-decoration.pdf",
+      "sha256": "a244cb15b102a67546c24d48cf819f9ad926875748746f93381b965fdb8aa562"
+    },
+    {
+      "source": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-author-update-2026-10-18\\figure-build\\output\\svg\\chain-decoration.svg",
+      "target": "dist/figures/chain-decoration.svg",
+      "sha256": "9a6b78a7159ff6dd6725a5d87fe90604b99f0ee796b6c56ff4fbc90ec7e6c8e1"
+    }
+  ],
+  "chainFigurePdfSha256": "a244cb15b102a67546c24d48cf819f9ad926875748746f93381b965fdb8aa562",
+  "chainFigureSvgSha256": "9a6b78a7159ff6dd6725a5d87fe90604b99f0ee796b6c56ff4fbc90ec7e6c8e1"
+}

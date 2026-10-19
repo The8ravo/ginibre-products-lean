@@ -70,3 +70,7 @@ __pycache__/
 !/verification/direct-marked-2026-10-18/
 !/verification/direct-marked-2026-10-18/**
 !website/qa/direct-marked-review/**
+!/verification/author-update-2026-10-18/
+!/verification/author-update-2026-10-18/**
+!website/qa/author-update-review/**
+!website/dist/downloads/previous-verification-build.log

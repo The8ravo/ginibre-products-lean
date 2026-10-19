@@ -19,7 +19,7 @@
   },
   {
     "label": "fig:ribbon-corners",
-    "caption_tex": "(a) Three half-edges \\(h_1,h_2,h_3\\) determine corners \\(c_1,c_2,c_3\\). The directed sides \\(s_e^+,s_e^-\\) are distinct; open ends continue beyond the drawing. (b) For \\(K=2\\), the three-arm tree has boundary word \\(0121012101210\\) from a color-\\(0\\) leaf. Its color-\\(2\\) corners are three visits to the same vertex.",
+    "caption_tex": "(a) Three half-edges \\(h_1,h_2,h_3\\) determine corners \\(c_1,c_2,c_3\\). The superscripts on the distinct directed sides \\(s_e^+,s_e^-\\) label the sides, not the trace-word signs; open ends continue beyond the drawing. (b) For \\(K=2\\), the three-arm tree has boundary word \\(0121012101210\\) from a color-\\(0\\) leaf. Its color-\\(2\\) corners are three visits to the same vertex.",
     "alt": "Local three-valent ribbon vertex with all three half-edges, all three corners, and the two oppositely traversed sides of one open edge. A separate seven-vertex colored Y-tree has three length-two arms from a central color-two vertex to color-zero leaves, and three highlighted corners at the central vertex.",
     "slug": "ribbon-corners"
   },
@@ -31,7 +31,7 @@
   },
   {
     "label": "fig:marked-reduced",
-    "caption_tex": "Planar marked reduced graphs obtained by subdividing (a) a theta graph, (b) two loops at one vertex, and (c) two loops joined by a bridge. Each mark \\(\\zeta_r\\) lies in a corner at a retained degree-two vertex; two marks occupy opposite corners of one vertex in each panel. Face \\(3\\) is outer, and the bridge has two distinct sides on that face. In each case, \\(s=3\\), \\(|E|-|V|=1\\) and \\(\\chi=2\\).",
+    "caption_tex": "Planar marked reduced graphs obtained by subdividing (a) a theta graph, (b) two loops at one vertex, and (c) two loops joined by a bridge. Each mark \\(\\zeta_r\\) lies in a corner at a retained degree-two vertex; two marks occupy opposite corners of one vertex in each panel. Face \\(3\\) is outer, and the bridge has two distinct sides on that face. In each case, \\(s=3\\), \\(|E|-|V|=1\\) and Euler characteristic \\(\\chi=2\\).",
     "alt": "Three planar marked reduced graphs retain two degree-two vertices each. The theta graph has 4 vertices and 5 edges; its upper marked vertex has the marks for faces 1 and 3 in its opposite corners, and the lower marked vertex carries the mark for face 2. The two-loop graph has 3 vertices and 4 edges; the left marked vertex carries the mark for face 1, while the upper-right marked vertex has the marks for faces 2 and 3 in its opposite corners. The two loops joined by a bridge have 4 vertices and 5 edges; the left loop apex carries the mark for face 1, while the right loop apex carries the marks for faces 2 and 3 in its opposite corners. Every original unmarked vertex stays at its previous location. Face 3 is outer in all three examples.",
     "slug": "marked-reduced"
   },
@@ -50,7 +50,7 @@
   {
     "slug": "chain-decoration",
     "label": "fig:chain-decoration",
-    "caption_tex": "Blocks and edge data. (a) For \\(K=2\\), the two \\(01210\\) block interiors, the \\(010\\) interior and the two joining lower turns contribute \\(3+3+2+2=10\\) corners for tree attachment per side. The three upper turns give \\((uv)^3\\), so the weight is \\((uv)^3(fg)^{10}\\), where \\(f=F_2(u)\\), \\(g=F_2(v)\\). The two exterior lower-turn corners are excluded and counted in the end chains. The enlarged upper corner changes \\(010\\) to \\(01210\\) along both sides of a hanging edge \\(1-2\\), giving \\(zF_2(z)^2\\); the other side is restored independently. (b) The decoration \\(\\delta_e\\) records end chains \\(\\delta_x,\\delta_y\\) and edge identifications; \\((\\mathsf M_K)_{i_xi_y}\\) sums the middle blocks. Terminal lower turns belong to the end chains; retained-vertex corners are excluded. (c) Each decoration label points to both end portions of its edge, including the two distinct incidences of a loop. The endpoints are vertices \\(x,y\\).",
-    "alt": "Blocks and fixed end-chain boundary data. Three blocks are labelled block 1, block 2, block 3. The end-chain factors delta_x and delta_y flank the middle matrix mathsf M_K, with vertices x and y. In a theta graph and a dumbbell graph, each of six decoration labels has two thin leaders to two short blue endpoint segments of its edge. Loop endpoints are two distinct incidences at one supporting vertex. All supporting vertices are labelled x or y."
+    "caption_tex": "Blocks and edge decorations. (a) For \\(K=2\\), two \\(01210\\) blocks and one \\(010\\) block are joined at two lower turns. (b) The end chains include the exterior lower turns and exclude the retained-vertex corners; \\((\\mathsf M_K)_{i_xi_y}\\) counts the middle blocks. (c) Each edge decoration records both end portions, including the two distinct incidences of a loop.",
+    "alt": "Blocks and fixed end-chain boundary data. Three blocks are labelled block 1, block 2, block 3. The end-chain factors delta_x and delta_y flank the middle matrix mathsf M_K. In a theta graph and a dumbbell graph, each of six decoration labels has two thin leaders to two short blue endpoint segments of its edge. Loop endpoints are two distinct incidences at one supporting vertex. Supporting vertices are shown without endpoint letter labels."
   }
 ]

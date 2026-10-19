@@ -56,6 +56,7 @@ button svg, .header-link svg, .field-search svg, .global-search-field svg { widt
 .sidebar-verification > :last-child { margin-left: auto; }
 .status-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #93a0b1; flex: 0 0 auto; }
 .status-dot.verified { background: #39816c; }
+.status-dot.prior { background: #6286a8; }
 .status-dot.pending { background: #b2945b; }
 .sidebar-note { display: block; margin-top: 10px; color: #a5a9b0; font: italic 11px var(--serif); }
 
@@ -218,8 +219,10 @@ button.import-link:hover { border-color: #a9bad1; color: var(--blue); }
 .verification-symbol { display: flex; align-items: center; justify-content: center; border: 1px solid #ceddd7; color: #4d826e; border-radius: 50%; width: 28px; height: 28px; margin-top: 2px; flex-shrink: 0; }
 .verification-symbol svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .verification-status.pending .verification-symbol { color: #a28a59; border-color: #e4d9c5; }
+.verification-status.prior .verification-symbol { color: #6286a8; border-color: #cddbe8; }
 .verification-status h2 { font: 20px/1.5 var(--serif); margin: 0 0 4px; color: #385a4d; font-weight: 400; }
 .verification-status.pending h2 { color: #826e47; }
+.verification-status.prior h2 { color: #4d7091; }
 .verification-status p { margin: 0; color: #858e9b; font-size: 11px; line-height: 1.8; }
 .verification-table { display: grid; grid-template-columns: minmax(150px,1fr) minmax(0,1.4fr); margin: 0 0 42px; font-size: 12px; line-height: 1.8; }
 .verification-table dt, .verification-table dd { margin: 0; border-bottom: 1px solid var(--line); padding: 12px 0; }

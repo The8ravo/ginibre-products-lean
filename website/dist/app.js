@@ -872,20 +872,25 @@
   function renderVerification(record) {
     state.verification = record;
     const verified = record.status === 'verified' && record.sourceClosureFreshlyBuilt === true;
+    const previouslyVerified = record.status === 'previously-verified' && record.sourceClosureFreshlyBuilt === false && record.mainProofSourceClosureUnchanged === true;
+    const statusClass = verified ? 'verified' : previouslyVerified ? 'prior' : 'pending';
     const host = $('verification-content');
     host.replaceChildren();
-    const status = node('div', 'verification-status ' + (verified ? 'verified' : 'pending'));
+    const status = node('div', 'verification-status ' + statusClass);
     const symbol = node('span', 'verification-symbol');
     symbol.append(icon(verified ? 'check' : 'clock'));
     const description = node('div');
-    description.append(node('h2', '', verified ? 'Build verified' : 'Final verification pending'));
+    description.append(node('h2', '', verified ? 'Build verified' : previouslyVerified ? 'Previous verification retained' : 'Final verification pending'));
     const currentIndex = state.modules.length ? `The current source index contains ${number(state.modules.length)} modules. ` : '';
-    description.append(node('p', '', verified ? 'The published verification record reports a successful check of the current source closure.' : currentIndex + 'Fresh verification is pending. The build counts and check date below belong to a prior record.'));
+    const mainClosure = Number.isFinite(record.mainProofModules) ? `${number(record.mainProofModules)}-module main proof source closure` : 'main proof source closure';
+    description.append(node('p', '', verified ? 'The published verification record reports a successful check of the current source closure.' : previouslyVerified ? `No new Lean build was run, as requested for this update. ${currentIndex}The ${mainClosure} is unchanged. The counts and check date below refer to the previous verification.` : currentIndex + 'Fresh verification is pending. The build counts and check date below belong to a prior record.'));
     status.append(symbol, description);
     host.append(status);
     const table = node('dl', 'verification-table');
     const buildLabel = (label) => verified ? label : 'Prior record · ' + label.toLowerCase();
     const rows = [
+      ['Current modules indexed', number(state.modules.length)],
+      ...(previouslyVerified ? [['Main proof source closure unchanged', Number.isFinite(record.mainProofModules) ? `Yes (${number(record.mainProofModules)} modules)` : 'Yes']] : []),
       [buildLabel('Compiler exit code'), record.compilerExitCode === null || record.compilerExitCode === undefined ? 'Not recorded' : String(record.compilerExitCode)],
       [buildLabel('Modules verified'), Number.isFinite(record.modulesVerified) ? number(record.modulesVerified) : 'Not recorded'],
       [buildLabel('Audited closed targets'), Number.isFinite(record.auditedClosedTargets) ? number(record.auditedClosedTargets) : Array.isArray(record.auditedClosedTargets) ? number(record.auditedClosedTargets.length) : 'Not recorded'],
@@ -919,6 +924,7 @@
     const downloads = node('div', 'verification-downloads');
     const availableDownloads = [['Manuscript source', 'downloads/product-RMT.tex']];
     if (verified) availableDownloads.unshift(['Download certificate', record.certificateUrl], ['Read build log', record.buildLogUrl]);
+    else if (previouslyVerified) availableDownloads.unshift(['Previous verification certificate', record.priorCertificateUrl || record.certificateUrl], ['Previous verification build log', record.priorBuildLogUrl || record.buildLogUrl]);
     for (const [label, url] of availableDownloads) {
       const safe = safeUrl(url, true);
       if (!safe) continue;
@@ -929,8 +935,8 @@
       downloads.append(link);
     }
     host.append(downloads);
-    $('sidebar-status').textContent = verified ? 'Build verified' : 'Verification pending';
-    $('sidebar-verification').querySelector('.status-dot').className = 'status-dot ' + (verified ? 'verified' : 'pending');
+    $('sidebar-status').textContent = verified ? 'Build verified' : previouslyVerified ? 'Previously verified' : 'Verification pending';
+    $('sidebar-verification').querySelector('.status-dot').className = 'status-dot ' + statusClass;
   }
 
   function repositorySource(path, line) {

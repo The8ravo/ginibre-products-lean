@@ -1,0 +1,51 @@
+{
+  "productionFilesModified": false,
+  "installOnlyAfterSourceContinuityAndCurrentAuthorWebPdfQa": true,
+  "inputs": {
+    "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\README.md": "b159bb38f268b6ab8a8a3099fe18c8a352ad59fb575834aa97e005c8be639062",
+    "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\STATUS.md": "4957b9e220012028ff01d8075b83fa115593cd5ff734e1b8a68d4e3bb96061f7"
+  },
+  "outputs": {
+    "README.md": "4a10e92d887d52cbaf8e5ac514a7c11a48a836a91597a29722e83faee647cd96",
+    "STATUS.md": "9ddfab2f944b4b778457ebcf5f5855b6103049f81545610ef8ea6ecaa721822b"
+  },
+  "placeholders": [
+    "{{checkedUtc}}",
+    "{{pages}}"
+  ],
+  "sourceContinuityGuard": {
+    "path": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-author-update-2026-10-18\\source-continuity.json",
+    "sha256": "9a13fd15cc0c45ed9963338e2821d06ad3dd2546cec894a044c53f848d334f2f",
+    "expectedFields": {
+      "status": "passed",
+      "verificationPolicy": "previous-verification-retained-author-declined-rerun",
+      "previousCheckedUtc": "2026-10-19T01:58:51.9130578Z",
+      "previousModulesVerified": 580,
+      "currentModules": 578,
+      "mainProofModules": 539,
+      "mainProofSourceClosureUnchanged": true,
+      "allRetainedMathematicalSourcesUnchanged": true,
+      "currentSourceClosureFreshlyBuilt": false,
+      "fullRerunCompleted": false,
+      "repeatRunCancelled": true,
+      "noLeanCommandsAfterCancellation": true
+    }
+  },
+  "previousVerification": {
+    "modulesVerified": 580,
+    "checkedUtc": "2026-10-19T01:58:51.9130578Z",
+    "certificateSha256": "3435310ac6eea3e5ed87ab1a9b3c60d418db8d4e9d45c33fa0ff1a3aaa4c1b3e",
+    "scope": "Historical completed verification; not a fresh certificate for the current 578-module audit closure."
+  },
+  "currentAuditRequests": {
+    "markedVertices": 43,
+    "directMarked": 141,
+    "newPassedAuditClaim": false
+  },
+  "manuscriptInventory": {
+    "numberedStatements": 37,
+    "labels": 136
+  },
+  "currentReport": "website/qa/author-update-2026-10-18.json",
+  "scopeUnchanged": "Exact retained-Gamma raw-plan matching-fibre bijection/count and checked local results; compact endpoint-decoration/M reindexing and individual-Gamma asymptotic remain outside the literal formal scope. The closed main proof retains internal regrouping. Berry-Esseen caveat preserved."
+}

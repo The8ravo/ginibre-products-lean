@@ -1,17 +1,19 @@
 {
-  "status": "author-requested-direct-marked-graph-revision",
-  "previousAnnotatedSourceSha256": "d376f483a17c1afa66a398655aca3f27548ce330295658ddba3352e86ba5754a",
-  "approvedBaselineSha256": "2eb63bb987a48d73883ee6ef2b8e5689da51c52d18d52f9fb6fbf92b923ac7cc",
+  "status": "author-supplied-source-update",
+  "previousAnnotatedSourceSha256": "d724ea7c2da6b064c68f521b9a5fe13ed8da135010228db08957db5322a01de5",
+  "approvedBaselineSha256": "bf882d0db345dd5543aa6513392a7e5428f5dd499289f627d8f8beb9a6fd3874",
   "baselinePath": "scripts/manuscript-baseline.tex",
   "historicalMainTheoremUnchanged": true,
   "figureCount": 9,
-  "scope": "Retain actual marked corners and bivalent vertices throughout reconstruction; remove the auxiliary fully contracted graph and grouped function, use pointed corner factors, and sum marked local weights before trivalent weights.",
-  "previousBaselineSha256": "f005eb12584e5888b8d99071e4de7faa2b6c647db68438e24b81cd0944108a43",
+  "scope": "Author-supplied exposition and Figure 9 label revision; all numbered statements and the main theorem are unchanged.",
+  "previousBaselineSha256": "2eb63bb987a48d73883ee6ef2b8e5689da51c52d18d52f9fb6fbf92b923ac7cc",
   "currentMainTheoremSha256": "7a4ba02f0b3dd7a753f3f0a30c8fa8d68d5bdd251870d15aa3bf3c18c67adf72",
-  "currentStandaloneSourceSha256": "d8b0f97598c6308171a075346703a3c2d484c8035c5565f330fdd4748749accf",
+  "currentStandaloneSourceSha256": "823361345096d7e018b049a7743188ffc5b088a503f060ae1c381dbf81a06b19",
   "historicalAttachmentId": "7217842b-a6fd-4756-b92c-bd19d681d09a",
   "historicalAttachmentStandaloneSha256": "77f3660f80577e1177095fa8fb7cbd0e915d4ffdf70c6ee650b96e751884f794",
-  "sourceIdentityNote": "The current author-requested direct marked-graph revision supersedes the earlier grouped-contraction manuscript; annotations remain exactly reversible.",
+  "sourceIdentityNote": "The open standalone TeX is the author attachment byte for byte. Expanding the canonical figure input recovers its text exactly.",
   "nativeTexCompilation": "passed",
-  "currentAnnotatedSourceSha256": "d724ea7c2da6b064c68f521b9a5fe13ed8da135010228db08957db5322a01de5"
+  "currentAnnotatedSourceSha256": "974c67fe4b33e035d8be230d0f53f239b66a103d112e6bb7b68c2dee71de8a29",
+  "authorAttachmentId": "89e1cd53-5411-447a-a903-b0dfc08fbb9b",
+  "authorAttachmentStandaloneSha256": "823361345096d7e018b049a7743188ffc5b088a503f060ae1c381dbf81a06b19"
 }

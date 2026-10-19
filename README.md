@@ -102,16 +102,27 @@ through `Ribbon/MarkedReductionPushforward.lean`. Its two target types are
 unchanged. The current revision report records each correspondence's
 precise formal scope.
 
-The fresh certificate checks 580 modules at 2026-10-19T01:58:51.9130578Z, with
-zero checkpoint reuse and zero warnings. All 37 numbered
+Two unused ribbon modules were removed. The current audit closure has
+578 modules; the main proof's 539-module source closure is unchanged.
+The marked-vertex and direct-marked audit files now request 43 and 141
+targets; these are not newly completed audit totals.
+
+The last completed verification checked 580 modules at 2026-10-19T01:58:51.9130578Z,
+with zero checkpoint reuse and zero warnings. At the author's request,
+the repeat run was cancelled before completion. Static source checks
+confirm that every retained mathematical module matches that verified
+version; the two audit files changed only imports and print requests.
+
+All 37 numbered
 manuscript statements have reviewed correspondence notes that distinguish
 proofs, supporting components, definitions and specifications. The
 stronger Berry–Esseen rate in the one-face paper proof remains outside
 the literal formal scope; the uniform limit needed there is proved.
 
-Current evidence is in `verification/main-completion-verified.json` and
-`website/qa/direct-marked-revision.json`. Historical reports retain their
-own revision dates and source hashes.
+Current evidence is in `website/qa/author-update-2026-10-18.json` and
+`website/qa/source-continuity.json`. The earlier verification receipt
+remains historical; no fresh verification of the 578-module closure
+is claimed.
 
 ## Proof organization
 
@@ -127,4 +138,5 @@ own revision dates and source hashes.
 The root project contains the required proof closure. `development` retains
 additional development sources and historical checks; its exploratory files
 are not part of the root build. Historical checkpoint receipts describe their
-own dates. `STATUS.md` and the final completion receipt give current status.
+own dates. `STATUS.md` and the current source-continuity and revision reports
+give current status.

@@ -1,0 +1,66 @@
+{
+  "status": "passed",
+  "checkedUtc": "2026-10-19T02:48:27.906339+00:00",
+  "checks": [
+    {
+      "name": "proof-index",
+      "exitCode": 0
+    },
+    {
+      "name": "previous-verification",
+      "exitCode": 0
+    },
+    {
+      "name": "paper",
+      "exitCode": 0
+    },
+    {
+      "name": "source-package",
+      "exitCode": 0
+    },
+    {
+      "name": "math",
+      "exitCode": 0
+    },
+    {
+      "name": "parser",
+      "exitCode": 0
+    },
+    {
+      "name": "navigation",
+      "exitCode": 0
+    },
+    {
+      "name": "packaging",
+      "exitCode": 0
+    },
+    {
+      "name": "frontend-render",
+      "exitCode": 0
+    },
+    {
+      "name": "frontend-navigation",
+      "exitCode": 0
+    },
+    {
+      "name": "statement-coverage",
+      "exitCode": 0
+    },
+    {
+      "name": "navigation-coverage",
+      "exitCode": 0
+    }
+  ],
+  "currentModules": 578,
+  "priorVerifiedModules": 580,
+  "mainProofModulesUnchanged": 539,
+  "numberedStatements": 37,
+  "labels": 136,
+  "figures": 9,
+  "leanAnchors": 431,
+  "symbolOccurrences": 500,
+  "equationLinks": 71,
+  "leanCompilerInvoked": false,
+  "leanAxiomAuditInvoked": false,
+  "verificationPolicy": "previous-verification-retained-author-declined-rerun"
+}

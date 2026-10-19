@@ -1,0 +1,11 @@
+{
+  "status": "staged",
+  "attachment": "C:\\Users\\Guangyi Zou\\.codex\\attachments\\89e1cd53-5411-447a-a903-b0dfc08fbb9b\\Pasted text.txt",
+  "attachmentSha256": "823361345096d7e018b049a7743188ffc5b088a503f060ae1c381dbf81a06b19",
+  "previousStandaloneSha256": "d8b0f97598c6308171a075346703a3c2d484c8035c5565f330fdd4748749accf",
+  "newBaselineSha256": "bf882d0db345dd5543aa6513392a7e5428f5dd499289f627d8f8beb9a6fd3874",
+  "newEmbeddedFiguresSha256": "d85e558803f57df1b4f7501c181b503b287bcd6ff6b93ff3ca702278dd73438a",
+  "mainTheoremUnchanged": true,
+  "labels": 136,
+  "statements": 37
+}

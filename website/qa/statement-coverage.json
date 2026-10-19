@@ -4,24 +4,24 @@
   "scope": "All numbered manuscript correspondences checked against exact source declarations, lines, signatures and hashes; formal compilation evidence is separate",
   "manuscript": {
     "fileName": "annotated-product-RMT.tex",
-    "sha256": "d724ea7c2da6b064c68f521b9a5fe13ed8da135010228db08957db5322a01de5",
-    "lineCount": 2256,
-    "byteSize": 136899,
-    "originalSha256": "2eb63bb987a48d73883ee6ef2b8e5689da51c52d18d52f9fb6fbf92b923ac7cc",
-    "recoveredOriginalSha256": "2eb63bb987a48d73883ee6ef2b8e5689da51c52d18d52f9fb6fbf92b923ac7cc",
+    "sha256": "974c67fe4b33e035d8be230d0f53f239b66a103d112e6bb7b68c2dee71de8a29",
+    "lineCount": 2269,
+    "byteSize": 139571,
+    "originalSha256": "bf882d0db345dd5543aa6513392a7e5428f5dd499289f627d8f8beb9a6fd3874",
+    "recoveredOriginalSha256": "bf882d0db345dd5543aa6513392a7e5428f5dd499289f627d8f8beb9a6fd3874",
     "originalRecoveredByteExactly": true,
     "mathematicalContentChanged": false,
     "baselineScope": "Approved illustrated revision; unchanged by the navigation annotation step",
     "historicalMainTheoremUnchanged": true
   },
-  "paperSha256": "9a2fb4fafddb00ab8ed311d087fb9b5e529ee18179948dfa9161ec5f81c574f7",
-  "proofDataSha256": "ae0318af0780735b7d45539d771ac7275f3f4c57669da7332575d989113cd2bf",
+  "paperSha256": "d36d44cf91395256d7d876804c96f70f3af2314feabcc859c35975637e1790ff",
+  "proofDataSha256": "ac4cada652659d87b471224c431273f5e5d4780fb19fb161a8a3e1535894a90a",
   "statementCount": 37,
   "mappedStatementCount": 37,
   "unmappedStatements": [],
   "explicitReferenceCount": 229,
   "selectedAnchorCount": 431,
-  "retainedModuleCount": 580,
+  "retainedModuleCount": 578,
   "sourceFileCount": 145,
   "lineAndHashChecks": "passed",
   "statements": [
@@ -36,8 +36,8 @@
       ],
       "sectionId": "section-1",
       "source": {
-        "line": 107,
-        "endLine": 123
+        "line": 105,
+        "endLine": 121
       },
       "uses": [
         "same-edge-coordinate",
@@ -62,7 +62,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-693"
+        "paper-proof-703"
       ],
       "correspondenceStatus": "direct-proof-and-specification",
       "anchors": [
@@ -178,8 +178,8 @@
       ],
       "sectionId": "full-diagram-section",
       "source": {
-        "line": 185,
-        "endLine": 190
+        "line": 183,
+        "endLine": 188
       },
       "uses": [
         "fig:polygon-gluing"
@@ -312,8 +312,8 @@
       ],
       "sectionId": "full-diagram-section",
       "source": {
-        "line": 205,
-        "endLine": 212
+        "line": 203,
+        "endLine": 210
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -585,8 +585,8 @@
       ],
       "sectionId": "full-diagram-section",
       "source": {
-        "line": 246,
-        "endLine": 267
+        "line": 244,
+        "endLine": 265
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -745,8 +745,8 @@
       ],
       "sectionId": "full-diagram-section",
       "source": {
-        "line": 303,
-        "endLine": 308
+        "line": 301,
+        "endLine": 306
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -1354,8 +1354,8 @@
       ],
       "sectionId": "full-diagram-section",
       "source": {
-        "line": 340,
-        "endLine": 343
+        "line": 338,
+        "endLine": 341
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -1652,8 +1652,8 @@
       ],
       "sectionId": "full-diagram-section",
       "source": {
-        "line": 377,
-        "endLine": 390
+        "line": 375,
+        "endLine": 388
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -2015,8 +2015,8 @@
       ],
       "sectionId": "full-diagram-section",
       "source": {
-        "line": 418,
-        "endLine": 427
+        "line": 416,
+        "endLine": 425
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -2354,8 +2354,8 @@
       ],
       "sectionId": "full-diagram-section",
       "source": {
-        "line": 440,
-        "endLine": 459
+        "line": 438,
+        "endLine": 457
       },
       "uses": [
         "topological-index",
@@ -2770,8 +2770,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 504,
-        "endLine": 526
+        "line": 502,
+        "endLine": 524
       },
       "uses": [
         "fig:fuss-catalan"
@@ -2972,8 +2972,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 542,
-        "endLine": 545
+        "line": 540,
+        "endLine": 543
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -3137,8 +3137,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 556,
-        "endLine": 575
+        "line": 554,
+        "endLine": 573
       },
       "uses": [
         "fig:corner-factors",
@@ -3305,8 +3305,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 595,
-        "endLine": 607
+        "line": 593,
+        "endLine": 605
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -3439,8 +3439,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 624,
-        "endLine": 632
+        "line": 622,
+        "endLine": 630
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -3571,8 +3571,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 642,
-        "endLine": 655
+        "line": 640,
+        "endLine": 653
       },
       "uses": [
         "fixed-chain-piece-weight"
@@ -3670,8 +3670,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 670,
-        "endLine": 684
+        "line": 668,
+        "endLine": 682
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -3801,8 +3801,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 692,
-        "endLine": 707
+        "line": 690,
+        "endLine": 705
       },
       "uses": [
         "chain-matrix-definition"
@@ -3970,8 +3970,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 739,
-        "endLine": 747
+        "line": 737,
+        "endLine": 745
       },
       "uses": [
         "fig:chain-decoration"
@@ -4104,8 +4104,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 781,
-        "endLine": 799
+        "line": 785,
+        "endLine": 803
       },
       "uses": [
         "fixed-chain-piece-weight"
@@ -4122,7 +4122,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-196"
+        "paper-proof-200"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -4280,8 +4280,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 821,
-        "endLine": 830
+        "line": 825,
+        "endLine": 834
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -4410,8 +4410,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 840,
-        "endLine": 861
+        "line": 844,
+        "endLine": 864
       },
       "uses": [
         "corner-tree-table",
@@ -4435,7 +4435,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-214"
+        "paper-proof-218"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -4765,8 +4765,8 @@
       ],
       "sectionId": "diagram-reduction-section",
       "source": {
-        "line": 880,
-        "endLine": 894
+        "line": 883,
+        "endLine": 897
       },
       "uses": [
         "unmarked-reconstruction-product",
@@ -4805,7 +4805,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-221"
+        "paper-proof-225"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -5611,8 +5611,8 @@
       ],
       "sectionId": "uniform-analysis-section",
       "source": {
-        "line": 939,
-        "endLine": 977
+        "line": 942,
+        "endLine": 979
       },
       "uses": [
         "chain-kernel-analysis",
@@ -5635,7 +5635,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-382"
+        "paper-proof-385"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -5892,8 +5892,8 @@
     {
       "id": "chain-matrix-inverse",
       "kind": "proposition",
-      "title": "The chain matrix and its positive split",
-      "titleHtml": "The chain matrix and its positive split",
+      "title": "The chain matrix and its nonnegative decomposition",
+      "titleHtml": "The chain matrix and its nonnegative decomposition",
       "number": "4.2",
       "labels": [
         "chain-matrix-inverse",
@@ -5901,8 +5901,8 @@
       ],
       "sectionId": "uniform-analysis-section",
       "source": {
-        "line": 1007,
-        "endLine": 1071
+        "line": 1009,
+        "endLine": 1073
       },
       "uses": [
         "block-preimage-series",
@@ -5933,7 +5933,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-275"
+        "paper-proof-279"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -6462,8 +6462,8 @@
       ],
       "sectionId": "uniform-analysis-section",
       "source": {
-        "line": 1158,
-        "endLine": 1190
+        "line": 1160,
+        "endLine": 1192
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -6478,7 +6478,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-316"
+        "paper-proof-320"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -6627,8 +6627,8 @@
       ],
       "sectionId": "uniform-analysis-section",
       "source": {
-        "line": 1212,
-        "endLine": 1237
+        "line": 1214,
+        "endLine": 1239
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -6646,7 +6646,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-332"
+        "paper-proof-336"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -6908,8 +6908,8 @@
       ],
       "sectionId": "uniform-analysis-section",
       "source": {
-        "line": 1276,
-        "endLine": 1305
+        "line": 1278,
+        "endLine": 1307
       },
       "uses": [
         "uniform-fuss-estimates",
@@ -6933,7 +6933,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-361"
+        "paper-proof-365"
       ],
       "correspondenceStatus": "direct-proof-and-specification",
       "anchors": [
@@ -7214,8 +7214,8 @@
       ],
       "sectionId": "uniform-analysis-section",
       "source": {
-        "line": 1372,
-        "endLine": 1410
+        "line": 1373,
+        "endLine": 1411
       },
       "uses": [
         "singular-entry-bound",
@@ -7240,7 +7240,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-400"
+        "paper-proof-403"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -7515,8 +7515,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 1476,
-        "endLine": 1506
+        "line": 1496,
+        "endLine": 1526
       },
       "uses": [
         "reduced-graph-lemma",
@@ -7546,7 +7546,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-427"
+        "paper-proof-440"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -7958,8 +7958,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 1603,
-        "endLine": 1621
+        "line": 1626,
+        "endLine": 1644
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -8139,8 +8139,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 1632,
-        "endLine": 1651
+        "line": 1655,
+        "endLine": 1673
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -8153,7 +8153,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-470"
+        "paper-proof-485"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -8249,8 +8249,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 1676,
-        "endLine": 1688
+        "line": 1697,
+        "endLine": 1709
       },
       "uses": [
         "side-convolution-bound"
@@ -8266,7 +8266,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-485"
+        "paper-proof-499"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -8402,8 +8402,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 1713,
-        "endLine": 1721
+        "line": 1734,
+        "endLine": 1742
       },
       "uses": [
         "decoration-coefficient-bound",
@@ -8428,7 +8428,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-495"
+        "paper-proof-509"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -8677,8 +8677,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 1791,
-        "endLine": 1804
+        "line": 1810,
+        "endLine": 1823
       },
       "uses": [
         "side-convolution-bound",
@@ -8695,7 +8695,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-518"
+        "paper-proof-531"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -8799,8 +8799,8 @@
       ],
       "sectionId": "fixed-diagram-limit-subsection",
       "source": {
-        "line": 1870,
-        "endLine": 1912
+        "line": 1889,
+        "endLine": 1931
       },
       "uses": [
         "one-diagram-bound",
@@ -8823,7 +8823,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-558"
+        "paper-proof-571"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -9039,8 +9039,8 @@
       ],
       "sectionId": "wishart-section",
       "source": {
-        "line": 2046,
-        "endLine": 2076
+        "line": 2065,
+        "endLine": 2095
       },
       "uses": [
         "Fuss-Catalan-coefficients",
@@ -9063,7 +9063,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-626"
+        "paper-proof-639"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -9302,8 +9302,8 @@
       ],
       "sectionId": "wishart-section",
       "source": {
-        "line": 2133,
-        "endLine": 2162
+        "line": 2151,
+        "endLine": 2178
       },
       "uses": [
         "matrix-determinant",
@@ -9321,7 +9321,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-662"
+        "paper-proof-675"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [

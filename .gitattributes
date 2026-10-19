@@ -23,3 +23,4 @@ verification/convolution-axiom-validation.log -text
 verification/marked-vertex-revision-2026-10-17/** -text
 *.lean -text
 verification/direct-marked-2026-10-18/** -text
+verification/author-update-2026-10-18/** -text

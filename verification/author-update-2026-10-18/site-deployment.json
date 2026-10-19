@@ -1,0 +1,14 @@
+{
+  "status": "succeeded",
+  "projectId": "appgprj_6ad16e4634948191a792f07536ef839d",
+  "siteCommit": "9aea377e862b7be12db084807c7cfad3d2b257db",
+  "deploymentId": "appgdep_6ad58679f2888191b65b2e36a1f2f624",
+  "versionId": "appgprj_6ad16e4634948191a792f07536ef839d~appgver_b91414cb0b948191b934fa8b72db8424",
+  "versionNumber": 17,
+  "url": "https://ginibre-products-paper.zouguangyi2001.chatgpt.site",
+  "accessMode": "custom",
+  "allowedAccounts": 1,
+  "externalVisitors": 0,
+  "verificationPolicy": "previous-verification-retained-author-declined-rerun",
+  "fullLeanRerunCompleted": false
+}

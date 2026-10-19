@@ -2,7 +2,6 @@ import GinibreProducts.Ribbon.MarkedVertexDegreeBounds
 import GinibreProducts.Ribbon.ActualMarkedVertexMap
 import GinibreProducts.Ribbon.ActualMarkedVertexRange
 import GinibreProducts.Ribbon.MarkedVertexStandardization
-import GinibreProducts.Ribbon.MarkedVertexClassInvariants
 import GinibreProducts.Ribbon.MarkedFlagSuppression
 import GinibreProducts.Ribbon.TraceRetainedMarkedCore
 import GinibreProducts.Ribbon.MarkedClassProjection
@@ -54,8 +53,3 @@ import GinibreProducts.Main.ActualPositiveCounts
 #print axioms GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.trivalent_higher_iff
 #print axioms GinibreProducts.Ribbon.ActualMapClass.card_retainedMapIndex
 #print axioms GinibreProducts.Ribbon.ActualMapClass.exists_standardRetainedMarkedMap
-#print axioms GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.bivalentCount_eq_of_flagIso
-#print axioms GinibreProducts.Ribbon.ActualMapClass.retainedClassBivalentCount
-#print axioms GinibreProducts.Ribbon.ActualMapClass.retainedClassBivalentCount_le_marks
-#print axioms GinibreProducts.Ribbon.ActualMapClass.retainedClass_edge_le_three_defect_add_bivalent
-#print axioms GinibreProducts.Ribbon.ActualMapClass.retainedClass_vertex_le_two_defect_add_bivalent

@@ -33,6 +33,6 @@ test_path_node_precedes_an_installed_bundle (__main__.ReproducibilityTests.test_
 test_repository_inputs_take_precedence_over_stage_and_desktop (__main__.ReproducibilityTests.test_repository_inputs_take_precedence_over_stage_and_desktop) ... ok
 
 ----------------------------------------------------------------------
-Ran 33 tests in 2.635s
+Ran 33 tests in 2.814s
 
 OK

@@ -1,0 +1,8 @@
+{
+  "status": "installed",
+  "authorStandaloneSha256": "823361345096d7e018b049a7743188ffc5b088a503f060ae1c381dbf81a06b19",
+  "canonicalSha256": "bf882d0db345dd5543aa6513392a7e5428f5dd499289f627d8f8beb9a6fd3874",
+  "authorSourcePreservedByteExactly": true,
+  "canonicalExpandedEqualsAuthor": true,
+  "mainTheoremUnchanged": true
+}

@@ -59,8 +59,6 @@
 \node[cdretained] at (13.4,-6.3) {};
 \node[cdvertex] at (4,-6.3) {};
 \node[cdvertex] at (10.4,-6.3) {};
-\node[above=7pt] at (1,-5.98) {$x$};
-\node[above=7pt] at (13.4,-5.98) {$y$};
 \node at (2.5,-5.58) {$\delta_x$};
 \node at (7.2,-5.58) {$(\mathsf M_K)_{i_xi_y}$};
 \node at (11.9,-5.58) {$\delta_y$};
@@ -98,8 +96,6 @@
 \draw[black!45,line width=.55pt] (cdthetal.north east)--(5.2148,-12.43)--(5.2148,-11.532);
 \node[cdretained] at (1.1,-11.1) {};
 \node[cdretained] at (5.6,-11.1) {};
-\node[anchor=east] at (.85,-11.1) {$x$};
-\node[anchor=west] at (5.85,-11.1) {$y$};
 % Dumbbell: each endpoint has two loop incidences and one bridge incidence.
 \draw[black!12,line width=6pt] (9,-11.1)..controls(6.75,-8.7)and(6.75,-13.5)..(9,-11.1);
 \draw[black!12,line width=6pt] (9,-11.1)--(12.3,-11.1);
@@ -125,6 +121,4 @@
 \draw[black!45,line width=.55pt] (cdloopr.south west)--(12.6807,-11.4573504);
 \node[cdretained] at (9,-11.1) {};
 \node[cdretained] at (12.3,-11.1) {};
-\node[below=5pt] at (9,-11.1) {$x$};
-\node[below=5pt] at (12.3,-11.1) {$y$};
 \end{tikzpicture}

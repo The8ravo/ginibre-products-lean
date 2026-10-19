@@ -252,7 +252,7 @@ asymptotic. The closed main proof retains internal regrouping.
 
 Correspondence notes distinguish full statements, raw-plan identities
 and local coefficient or critical-mass results. Current scope and source
-identities are recorded in `qa/direct-marked-revision.json`; older QA
+identities are recorded in `qa/author-update-2026-10-18.json`; older QA
 files remain historical.
 
 ## Illustrated revision and downloads
@@ -269,3 +269,8 @@ TeX and vector-figure ZIP, validating every member and the rendered-source hash.
 The current PDF is compiled from the same author baseline. The online TeX
 contains reversible Lean navigation annotations; stripping them recovers
 that baseline byte for byte.
+
+For the current cleanup, the author requested no repeat Lean build.
+After rebuilding the source index, `publish_previous_verification.py --project PATH`
+restores the clearly labelled previous record using `qa/author-source-continuity.json`.
+It compares source bytes only and does not claim a fresh build of the current closure.

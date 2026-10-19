@@ -1,16 +1,16 @@
 {
   "status": "passed",
   "scope": "Exact navigation/source/document audit; not a Lean compilation certificate",
-  "sourceSha256": "d724ea7c2da6b064c68f521b9a5fe13ed8da135010228db08957db5322a01de5",
+  "sourceSha256": "974c67fe4b33e035d8be230d0f53f239b66a103d112e6bb7b68c2dee71de8a29",
   "originalRecoveredByteExactly": true,
-  "originalSha256": "2eb63bb987a48d73883ee6ef2b8e5689da51c52d18d52f9fb6fbf92b923ac7cc",
+  "originalSha256": "bf882d0db345dd5543aa6513392a7e5428f5dd499289f627d8f8beb9a6fd3874",
   "mathematicalContentChanged": false,
   "baselineScope": "Approved illustrated revision; unchanged by the annotation step",
   "historicalMainTheoremUnchanged": true,
   "symbolCount": 109,
   "symbolsWithInlineLinks": 56,
   "glossaryOnlySymbols": 53,
-  "inlineSymbolLinkCount": 482,
+  "inlineSymbolLinkCount": 500,
   "equationCount": 71,
   "numberedEquationCount": 64,
   "unlabeledDisplayCount": 7,
@@ -72,7 +72,7 @@
       ],
       "occurrenceCount": 1,
       "sourceLines": [
-        65
+        63
       ]
     },
     {
@@ -95,10 +95,10 @@
       ],
       "occurrenceCount": 10,
       "sourceLines": [
-        65,
-        157,
-        168,
-        181
+        63,
+        155,
+        166,
+        179
       ]
     },
     {
@@ -121,18 +121,18 @@
       ],
       "occurrenceCount": 13,
       "sourceLines": [
-        65,
-        77,
-        147,
-        162,
-        201,
-        211,
-        224,
-        251,
-        255,
-        256,
-        1941,
-        2219
+        63,
+        75,
+        145,
+        160,
+        199,
+        209,
+        222,
+        249,
+        253,
+        254,
+        1960,
+        2232
       ]
     },
     {
@@ -157,24 +157,24 @@
       ],
       "occurrenceCount": 18,
       "sourceLines": [
-        74,
-        77,
-        446,
-        476,
-        934,
-        1717,
-        1874,
-        1888,
-        1902,
-        1927,
-        1993,
-        2064,
-        2067,
-        2114,
-        2120,
-        2152,
-        2210,
-        2219
+        72,
+        75,
+        444,
+        474,
+        937,
+        1738,
+        1893,
+        1907,
+        1921,
+        1946,
+        2012,
+        2083,
+        2086,
+        2132,
+        2138,
+        2169,
+        2223,
+        2232
       ]
     },
     {
@@ -199,10 +199,10 @@
       ],
       "occurrenceCount": 5,
       "sourceLines": [
-        75,
-        96,
-        1773,
-        2116
+        73,
+        94,
+        1792,
+        2134
       ]
     },
     {
@@ -226,36 +226,38 @@
         "GinibreProducts.edgeScale",
         "GinibreProducts.factorRatio_edgeScale_bounds"
       ],
-      "occurrenceCount": 31,
+      "occurrenceCount": 34,
       "sourceLines": [
-        76,
-        85,
-        113,
-        1678,
-        1680,
-        1685,
-        1697,
+        74,
+        83,
+        111,
+        1474,
+        1478,
         1699,
-        1704,
-        1705,
+        1701,
         1706,
-        1707,
-        1715,
-        1733,
-        1735,
-        1742,
-        1747,
-        1757,
-        1761,
-        1784,
-        1793,
-        1872,
-        1888,
-        1902,
-        1925,
-        1932,
-        1934,
-        2062
+        1718,
+        1720,
+        1725,
+        1726,
+        1727,
+        1728,
+        1736,
+        1754,
+        1756,
+        1763,
+        1768,
+        1778,
+        1781,
+        1803,
+        1812,
+        1891,
+        1907,
+        1921,
+        1944,
+        1951,
+        1953,
+        2081
       ]
     },
     {
@@ -280,12 +282,12 @@
       ],
       "occurrenceCount": 8,
       "sourceLines": [
-        77,
-        87,
-        445,
-        2233,
-        2234,
-        2235
+        75,
+        85,
+        443,
+        2246,
+        2247,
+        2248
       ]
     },
     {
@@ -311,8 +313,8 @@
       ],
       "occurrenceCount": 3,
       "sourceLines": [
-        87,
-        2219
+        85,
+        2232
       ]
     },
     {
@@ -335,7 +337,7 @@
       ],
       "occurrenceCount": 1,
       "sourceLines": [
-        96
+        94
       ]
     },
     {
@@ -451,10 +453,11 @@
         "GinibreProducts.WickQuotient.traceColorCompatible",
         "GinibreProducts.Ribbon.traceFlagMap"
       ],
-      "occurrenceCount": 2,
+      "occurrenceCount": 3,
       "sourceLines": [
-        233,
-        252
+        231,
+        250,
+        2038
       ]
     },
     {
@@ -478,10 +481,10 @@
       ],
       "occurrenceCount": 4,
       "sourceLines": [
-        233,
-        257,
-        362,
-        423
+        231,
+        255,
+        360,
+        421
       ]
     },
     {
@@ -625,16 +628,16 @@
       ],
       "occurrenceCount": 13,
       "sourceLines": [
-        336,
-        342,
-        358,
-        849,
-        850,
-        851,
-        921,
-        1465,
-        1468,
-        1505
+        334,
+        340,
+        356,
+        852,
+        853,
+        854,
+        924,
+        1485,
+        1488,
+        1525
       ]
     },
     {
@@ -662,13 +665,13 @@
       ],
       "occurrenceCount": 7,
       "sourceLines": [
-        449,
-        1839,
-        1875,
-        1889,
-        1903,
-        1928,
-        1983
+        447,
+        1858,
+        1894,
+        1908,
+        1922,
+        1947,
+        2002
       ]
     },
     {
@@ -698,17 +701,17 @@
       ],
       "occurrenceCount": 11,
       "sourceLines": [
-        422,
-        450,
-        486,
-        885,
-        1448,
-        1717,
-        1876,
-        1890,
-        1904,
-        1929,
-        1984
+        420,
+        448,
+        484,
+        888,
+        1462,
+        1738,
+        1895,
+        1909,
+        1923,
+        1948,
+        2003
       ]
     },
     {
@@ -753,10 +756,10 @@
       ],
       "occurrenceCount": 6,
       "sourceLines": [
-        383,
-        407,
-        1592,
-        1594
+        381,
+        405,
+        1612,
+        1614
       ]
     },
     {
@@ -780,12 +783,12 @@
       ],
       "occurrenceCount": 6,
       "sourceLines": [
-        237,
-        255,
-        290,
-        445,
-        2233,
-        2234
+        235,
+        253,
+        288,
+        443,
+        2246,
+        2247
       ]
     },
     {
@@ -809,24 +812,25 @@
         "GinibreProducts.fussCatalanSeries",
         "GinibreProducts.fussCatalanSeriesOver"
       ],
-      "occurrenceCount": 16,
+      "occurrenceCount": 17,
       "sourceLines": [
-        495,
-        500,
-        508,
-        518,
-        563,
-        564,
-        591,
-        1153,
-        1162,
+        493,
+        498,
+        506,
+        516,
+        561,
+        562,
+        589,
+        1155,
         1164,
-        1202,
-        1206,
-        1209,
-        1252,
-        2050,
-        2093
+        1166,
+        1204,
+        1208,
+        1211,
+        1254,
+        1485,
+        2069,
+        2112
       ]
     },
     {
@@ -893,8 +897,8 @@
       ],
       "occurrenceCount": 3,
       "sourceLines": [
-        631,
-        646
+        629,
+        644
       ]
     },
     {
@@ -923,20 +927,21 @@
         "GinibreProducts.chainBlockEntry",
         "GinibreProducts.Decorations.literalBlockKernel_eq_chainBlockMatrix"
       ],
-      "occurrenceCount": 17,
+      "occurrenceCount": 18,
       "sourceLines": [
-        631,
-        697,
-        698,
-        727,
-        1022,
-        1095,
-        1102,
-        1105,
-        1127,
-        2023,
-        2025,
-        2097
+        629,
+        695,
+        696,
+        725,
+        1024,
+        1097,
+        1104,
+        1107,
+        1129,
+        2040,
+        2042,
+        2044,
+        2116
       ]
     },
     {
@@ -960,18 +965,19 @@
         "GinibreProducts.chainTurningMatrix",
         "GinibreProducts.Decorations.literalLowerTurn_eq_chainTurningMatrix"
       ],
-      "occurrenceCount": 11,
+      "occurrenceCount": 12,
       "sourceLines": [
-        674,
-        697,
-        698,
-        727,
-        1022,
-        1096,
-        1105,
-        2023,
-        2025,
-        2097
+        672,
+        695,
+        696,
+        725,
+        1024,
+        1098,
+        1107,
+        2040,
+        2042,
+        2044,
+        2116
       ]
     },
     {
@@ -1001,14 +1007,14 @@
       ],
       "occurrenceCount": 8,
       "sourceLines": [
-        683,
-        696,
-        758,
-        787,
-        809,
-        943,
-        998,
-        1105
+        681,
+        694,
+        756,
+        791,
+        813,
+        946,
+        1000,
+        1107
       ]
     },
     {
@@ -1032,10 +1038,9 @@
         "GinibreProducts.Decorations.EndChainData",
         "GinibreProducts.Decorations.DirectionalEndData"
       ],
-      "occurrenceCount": 2,
+      "occurrenceCount": 1,
       "sourceLines": [
-        743,
-        758
+        741
       ]
     },
     {
@@ -1061,10 +1066,11 @@
         "GinibreProducts.Decorations.endChainTerminalFin",
         "GinibreProducts.Decorations.lowerColorChainEquiv"
       ],
-      "occurrenceCount": 2,
+      "occurrenceCount": 3,
       "sourceLines": [
-        743,
-        1465
+        741,
+        1371,
+        1485
       ]
     },
     {
@@ -1088,9 +1094,10 @@
         "GinibreProducts.Decorations.endChainCorners",
         "GinibreProducts.Ribbon.CornerFactors.pieceFactor"
       ],
-      "occurrenceCount": 1,
+      "occurrenceCount": 2,
       "sourceLines": [
-        764
+        768,
+        1371
       ]
     },
     {
@@ -1116,27 +1123,28 @@
         "GinibreProducts.Decorations.DirectChainData",
         "GinibreProducts.Decorations.BlockData"
       ],
-      "occurrenceCount": 23,
+      "occurrenceCount": 26,
       "sourceLines": [
-        741,
-        746,
-        758,
-        783,
-        785,
-        823,
-        852,
-        921,
-        1374,
-        1376,
+        739,
+        744,
+        787,
+        789,
+        827,
+        855,
+        924,
+        1375,
         1377,
-        1380,
-        1384,
-        1398,
-        1400,
-        1409,
-        1425,
-        1428,
-        1439
+        1378,
+        1381,
+        1385,
+        1399,
+        1401,
+        1410,
+        1426,
+        1429,
+        1440,
+        1452,
+        1453
       ]
     },
     {
@@ -1159,11 +1167,12 @@
         "GinibreProducts.Decorations.MixedGraphDecoration",
         "GinibreProducts.Decorations.MixedGraphEdgeData"
       ],
-      "occurrenceCount": 3,
+      "occurrenceCount": 4,
       "sourceLines": [
-        829,
-        886,
-        1480
+        833,
+        889,
+        1450,
+        1500
       ]
     },
     {
@@ -1185,12 +1194,12 @@
       "leanAnchorIds": [
         "GinibreProducts.Ribbon.CornerFactors.exposed"
       ],
-      "occurrenceCount": 4,
+      "occurrenceCount": 5,
       "sourceLines": [
-        842,
-        847,
-        1465,
-        1469
+        846,
+        851,
+        1485,
+        1489
       ]
     },
     {
@@ -1212,12 +1221,12 @@
       "leanAnchorIds": [
         "GinibreProducts.Ribbon.CornerFactors.upperIndicator"
       ],
-      "occurrenceCount": 4,
+      "occurrenceCount": 5,
       "sourceLines": [
-        842,
-        847,
-        1465,
-        1469
+        846,
+        851,
+        1485,
+        1489
       ]
     },
     {
@@ -1243,12 +1252,14 @@
         "GinibreProducts.Ribbon.natCard_pointedCorner_eq_coeff_derivative",
         "GinibreProducts.Ribbon.natCard_fixedCornerPointings"
       ],
-      "occurrenceCount": 4,
+      "occurrenceCount": 6,
       "sourceLines": [
-        838,
-        845,
-        878,
-        887
+        842,
+        849,
+        881,
+        890,
+        1447,
+        1451
       ]
     },
     {
@@ -1278,11 +1289,11 @@
       ],
       "occurrenceCount": 5,
       "sourceLines": [
-        508,
-        847,
+        506,
         851,
-        935,
-        1200
+        854,
+        938,
+        1202
       ]
     },
     {
@@ -1309,17 +1320,17 @@
       ],
       "occurrenceCount": 12,
       "sourceLines": [
-        599,
-        647,
-        675,
-        720,
-        764,
-        996,
-        1280,
-        1439,
-        2174,
-        2178,
-        2187
+        597,
+        645,
+        673,
+        718,
+        768,
+        998,
+        1282,
+        1440,
+        2190,
+        2194,
+        2202
       ]
     },
     {
@@ -1346,17 +1357,17 @@
       ],
       "occurrenceCount": 12,
       "sourceLines": [
-        599,
-        647,
-        675,
-        720,
-        764,
-        996,
-        1280,
-        1439,
-        2174,
-        2178,
-        2187
+        597,
+        645,
+        673,
+        718,
+        768,
+        998,
+        1282,
+        1440,
+        2190,
+        2194,
+        2202
       ]
     },
     {
@@ -1386,55 +1397,56 @@
         "GinibreProducts.lambda",
         "GinibreProducts.rho_mul_tau_pow_K"
       ],
-      "occurrenceCount": 69,
+      "occurrenceCount": 70,
       "sourceLines": [
-        934,
-        935,
         937,
-        947,
-        951,
-        965,
-        1053,
-        1054,
+        938,
+        940,
+        950,
+        954,
+        968,
+        1055,
         1056,
-        1057,
-        1069,
-        1145,
-        1162,
+        1058,
+        1059,
+        1071,
+        1147,
         1164,
-        1177,
+        1166,
         1179,
-        1206,
-        1216,
-        1217,
-        1227,
-        1228,
-        1252,
-        1261,
-        1286,
-        1294,
-        1319,
-        1324,
-        1335,
-        1360,
-        1362,
-        1380,
-        1384,
+        1181,
+        1208,
+        1218,
+        1219,
+        1229,
+        1230,
+        1254,
+        1263,
+        1288,
+        1296,
+        1321,
+        1326,
+        1337,
+        1361,
+        1363,
+        1381,
+        1382,
         1385,
-        1398,
-        1400,
-        1437,
-        1469,
-        1472,
-        1491,
-        1526,
-        1569,
-        1571,
-        1581,
-        1744,
-        1759,
-        1795,
-        1990
+        1386,
+        1399,
+        1401,
+        1438,
+        1489,
+        1492,
+        1511,
+        1546,
+        1589,
+        1591,
+        1601,
+        1765,
+        1780,
+        1814,
+        2009
       ]
     },
     {
@@ -1466,36 +1478,36 @@
       ],
       "occurrenceCount": 38,
       "sourceLines": [
-        935,
-        948,
-        952,
-        966,
-        1054,
-        1057,
-        1068,
-        1145,
-        1162,
+        938,
+        951,
+        955,
+        968,
+        1056,
+        1059,
+        1070,
+        1147,
         1164,
-        1206,
-        1217,
-        1228,
-        1252,
-        1261,
-        1360,
+        1166,
+        1208,
+        1219,
+        1230,
+        1254,
+        1263,
         1361,
         1362,
         1363,
-        1386,
-        1469,
-        1471,
-        1526,
-        1528,
-        1529,
-        1530,
-        1531,
-        1532,
-        1535,
-        1541
+        1364,
+        1387,
+        1489,
+        1491,
+        1546,
+        1548,
+        1549,
+        1550,
+        1551,
+        1552,
+        1555,
+        1561
       ]
     },
     {
@@ -1529,16 +1541,16 @@
       ],
       "occurrenceCount": 19,
       "sourceLines": [
-        1002,
-        1036,
-        1051,
+        1004,
+        1038,
         1053,
-        1125,
+        1055,
         1127,
         1129,
-        1136,
-        1358,
-        1437
+        1131,
+        1138,
+        1359,
+        1438
       ]
     },
     {
@@ -1597,11 +1609,11 @@
       ],
       "occurrenceCount": 5,
       "sourceLines": [
-        998,
-        1012,
-        1042,
-        1110,
-        1134
+        1000,
+        1014,
+        1044,
+        1112,
+        1136
       ]
     },
     {
@@ -1707,13 +1719,13 @@
       ],
       "occurrenceCount": 7,
       "sourceLines": [
-        1154,
-        1175,
-        1209,
-        1264,
-        1267,
-        1324,
-        1335
+        1156,
+        1177,
+        1211,
+        1266,
+        1269,
+        1326,
+        1337
       ]
     },
     {
@@ -1744,14 +1756,14 @@
       ],
       "occurrenceCount": 8,
       "sourceLines": [
-        947,
-        951,
-        965,
-        1266,
-        1286,
-        1295,
-        1384,
-        1398
+        950,
+        954,
+        968,
+        1268,
+        1288,
+        1297,
+        1385,
+        1399
       ]
     },
     {
@@ -1783,14 +1795,14 @@
       ],
       "occurrenceCount": 8,
       "sourceLines": [
-        943,
-        951,
-        1035,
-        1042,
-        1056,
-        1069,
-        1429,
-        1437
+        946,
+        954,
+        1037,
+        1044,
+        1058,
+        1071,
+        1430,
+        1438
       ]
     },
     {
@@ -1822,12 +1834,12 @@
       ],
       "occurrenceCount": 6,
       "sourceLines": [
-        943,
-        947,
-        965,
-        1036,
-        1043,
-        1426
+        946,
+        950,
+        968,
+        1038,
+        1045,
+        1427
       ]
     },
     {
@@ -1877,7 +1889,7 @@
       ],
       "occurrenceCount": 1,
       "sourceLines": [
-        1160
+        1162
       ]
     },
     {
@@ -1906,13 +1918,14 @@
         "GinibreProducts.Ribbon.CornerFactors.sideFactor",
         "GinibreProducts.Ribbon.natCard_pointedCornerContourAtPeaks"
       ],
-      "occurrenceCount": 5,
+      "occurrenceCount": 6,
       "sourceLines": [
-        1446,
         1449,
-        1491,
-        1759,
-        1795
+        1457,
+        1463,
+        1511,
+        1780,
+        1814
       ]
     },
     {
@@ -1946,10 +1959,10 @@
       ],
       "occurrenceCount": 4,
       "sourceLines": [
-        1467,
-        1481,
-        1524,
-        1757
+        1487,
+        1501,
+        1544,
+        1778
       ]
     },
     {
@@ -2065,8 +2078,8 @@
       ],
       "occurrenceCount": 2,
       "sourceLines": [
-        1607,
-        1719
+        1630,
+        1740
       ]
     },
     {
@@ -2372,10 +2385,10 @@
       ],
       "occurrenceCount": 4,
       "sourceLines": [
-        1990,
-        1995,
-        2004,
-        2008
+        2009,
+        2014,
+        2023,
+        2027
       ]
     },
     {
@@ -2404,11 +2417,11 @@
       ],
       "occurrenceCount": 5,
       "sourceLines": [
-        1960,
-        1964,
-        1968,
-        1975,
-        1985
+        1979,
+        1983,
+        1987,
+        1994,
+        2004
       ]
     },
     {
@@ -2434,7 +2447,7 @@
       ],
       "occurrenceCount": 1,
       "sourceLines": [
-        1947
+        1966
       ]
     },
     {
@@ -2511,9 +2524,9 @@
       ],
       "occurrenceCount": 3,
       "sourceLines": [
-        447,
-        2050,
-        2064
+        445,
+        2069,
+        2083
       ]
     },
     {
@@ -2539,12 +2552,12 @@
       ],
       "occurrenceCount": 6,
       "sourceLines": [
-        448,
-        2031,
-        2053,
-        2067,
-        2106,
-        2120
+        446,
+        2050,
+        2072,
+        2086,
+        2125,
+        2138
       ]
     },
     {
@@ -2570,10 +2583,10 @@
       ],
       "occurrenceCount": 4,
       "sourceLines": [
-        2034,
-        2138,
-        2152,
-        2191
+        2053,
+        2156,
+        2169,
+        2206
       ]
     },
     {
@@ -2603,9 +2616,9 @@
       ],
       "occurrenceCount": 3,
       "sourceLines": [
-        2023,
-        2035,
-        2174
+        2042,
+        2054,
+        2190
       ]
     },
     {
@@ -2633,8 +2646,8 @@
       ],
       "occurrenceCount": 2,
       "sourceLines": [
-        2032,
-        2101
+        2051,
+        2120
       ]
     },
     {
@@ -2980,9 +2993,9 @@
       ],
       "occurrenceCount": 3,
       "sourceLines": [
-        2118,
-        2120,
-        2128
+        2136,
+        2138,
+        2146
       ]
     },
     {
@@ -3032,12 +3045,11 @@
       ],
       "occurrenceCount": 6,
       "sourceLines": [
-        2192,
-        2193,
-        2198,
-        2200,
-        2202,
-        2203
+        2207,
+        2212,
+        2214,
+        2216,
+        2217
       ]
     },
     {
@@ -3105,10 +3117,10 @@
       ],
       "occurrenceCount": 4,
       "sourceLines": [
-        2224,
-        2225,
-        2234,
-        2235
+        2237,
+        2238,
+        2247,
+        2248
       ]
     },
     {
@@ -3136,9 +3148,9 @@
       ],
       "occurrenceCount": 3,
       "sourceLines": [
-        2225,
-        2227,
-        2229
+        2238,
+        2240,
+        2242
       ]
     },
     {
@@ -3208,7 +3220,7 @@
         "GinibreProducts.normalizedTrace"
       ],
       "sourceKind": "equation",
-      "annotationLine": 81
+      "annotationLine": 79
     },
     {
       "label": "navigation-model-matrices",
@@ -3232,7 +3244,7 @@
         "GinibreProducts.gramMatrix"
       ],
       "sourceKind": "display",
-      "annotationLine": 68
+      "annotationLine": 66
     },
     {
       "label": "navigation-wishart-model",
@@ -3254,7 +3266,7 @@
         "GinibreProducts.lambda_one"
       ],
       "sourceKind": "display",
-      "annotationLine": 90
+      "annotationLine": 88
     },
     {
       "label": "navigation-match-ratio",
@@ -3272,7 +3284,7 @@
         "GinibreProducts.matchRatio"
       ],
       "sourceKind": "display",
-      "annotationLine": 103
+      "annotationLine": 101
     },
     {
       "label": "same-edge-coordinate",
@@ -3292,7 +3304,7 @@
         "GinibreProducts.edgeScale_matchRatio"
       ],
       "sourceKind": "equation",
-      "annotationLine": 102
+      "annotationLine": 100
     },
     {
       "label": "main-limit",
@@ -3316,7 +3328,7 @@
         "GinibreProducts.CumulantTransfer.uniformlyCloseOn_moments_of_cumulants"
       ],
       "sourceKind": "equation",
-      "annotationLine": 119
+      "annotationLine": 117
     },
     {
       "label": "one-Q-trace-word",
@@ -3338,7 +3350,7 @@
         "GinibreProducts.TraceExpansion.letterCoordinate"
       ],
       "sourceKind": "equation",
-      "annotationLine": 153
+      "annotationLine": 151
     },
     {
       "label": "navigation-entry-covariance",
@@ -3358,7 +3370,7 @@
         "GinibreProducts.scaledMatrix"
       ],
       "sourceKind": "display",
-      "annotationLine": 172
+      "annotationLine": 170
     },
     {
       "label": "navigation-joint-cumulant-definition",
@@ -3378,7 +3390,7 @@
         "GinibreProducts.Cumulants.jointCumulant_satisfies_relation"
       ],
       "sourceKind": "display",
-      "annotationLine": 242
+      "annotationLine": 240
     },
     {
       "label": "factorization-moment",
@@ -3398,7 +3410,7 @@
         "GinibreProducts.Ribbon.traceGraph_vertexCount"
       ],
       "sourceKind": "equation",
-      "annotationLine": 262
+      "annotationLine": 260
     },
     {
       "label": "connected-cumulant-expansion",
@@ -3416,7 +3428,7 @@
         "GinibreProducts.Ribbon.traceGraph_dimensionWeight_eq_zpow"
       ],
       "sourceKind": "equation",
-      "annotationLine": 263
+      "annotationLine": 261
     },
     {
       "label": "cumulant-convention",
@@ -3436,7 +3448,7 @@
         "GinibreProducts.Cumulants.traceSubsetMoment_eq_partitionSum"
       ],
       "sourceKind": "equation",
-      "annotationLine": 294
+      "annotationLine": 292
     },
     {
       "label": "topological-index",
@@ -3456,7 +3468,7 @@
         "GinibreProducts.Ribbon.TraceReducedCore"
       ],
       "sourceKind": "equation",
-      "annotationLine": 369
+      "annotationLine": 367
     },
     {
       "label": "navigation-reduced-size-bounds",
@@ -3484,7 +3496,7 @@
         "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.trivalent_higher_iff_edge_eq"
       ],
       "sourceKind": "display",
-      "annotationLine": 386
+      "annotationLine": 384
     },
     {
       "label": "normalized-surface-cumulant-expansion",
@@ -3508,7 +3520,7 @@
         "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres"
       ],
       "sourceKind": "equation",
-      "annotationLine": 455
+      "annotationLine": 453
     },
     {
       "label": "fuss-catalan-tree-equation",
@@ -3530,7 +3542,7 @@
         "GinibreProducts.fussCatalanSeriesOver_equation"
       ],
       "sourceKind": "equation",
-      "annotationLine": 512
+      "annotationLine": 510
     },
     {
       "label": "Fuss-Catalan-coefficients",
@@ -3550,7 +3562,7 @@
         "GinibreProducts.coeff_fussCatalanSeriesOver"
       ],
       "sourceKind": "equation",
-      "annotationLine": 522
+      "annotationLine": 520
     },
     {
       "label": "corner-tree-table",
@@ -3574,7 +3586,7 @@
         "GinibreProducts.Ribbon.CornerFactors.sideFactor_upper"
       ],
       "sourceKind": "equation",
-      "annotationLine": 570
+      "annotationLine": 568
     },
     {
       "label": "tree-generating-function-over-a-piece",
@@ -3592,7 +3604,7 @@
         "GinibreProducts.Ribbon.CornerFactors.pieceFactor_eq_sidePieceFactors"
       ],
       "sourceKind": "equation",
-      "annotationLine": 603
+      "annotationLine": 601
     },
     {
       "label": "block-preimage-series",
@@ -3612,7 +3624,7 @@
         "GinibreProducts.Decorations.literalBlockKernel_eq_chainBlockMatrix"
       ],
       "sourceKind": "equation",
-      "annotationLine": 651
+      "annotationLine": 649
     },
     {
       "label": "lower-turning-generating-matrix",
@@ -3630,7 +3642,7 @@
         "GinibreProducts.Decorations.literalLowerTurn_eq_chainTurningMatrix"
       ],
       "sourceKind": "equation",
-      "annotationLine": 679
+      "annotationLine": 677
     },
     {
       "label": "navigation-block-sequence-weight",
@@ -3648,7 +3660,7 @@
         "GinibreProducts.Decorations.LiteralMiddleChainSeries.sum_middleChoices_pieceFactor"
       ],
       "sourceKind": "display",
-      "annotationLine": 723
+      "annotationLine": 721
     },
     {
       "label": "chain-matrix-geometric-series",
@@ -3670,7 +3682,7 @@
         "GinibreProducts.Decorations.LiteralMiddleChainSeries.bivariateCoeff_prefix_fussChain"
       ],
       "sourceKind": "equation",
-      "annotationLine": 702
+      "annotationLine": 700
     },
     {
       "label": "end-chain-factors",
@@ -3690,7 +3702,7 @@
         "GinibreProducts.Decorations.endChainCorners"
       ],
       "sourceKind": "equation",
-      "annotationLine": 775
+      "annotationLine": 779
     },
     {
       "label": "decorated-edge-preimage-series",
@@ -3712,7 +3724,7 @@
         "GinibreProducts.Decorations.LiteralOpenChainCoding.endpointWordsDataEquiv"
       ],
       "sourceKind": "equation",
-      "annotationLine": 794
+      "annotationLine": 798
     },
     {
       "label": "unmarked-reconstruction-product",
@@ -3732,7 +3744,7 @@
         "GinibreProducts.Ribbon.natCard_fixedCornerPointings"
       ],
       "sourceKind": "equation",
-      "annotationLine": 857
+      "annotationLine": 860
     },
     {
       "label": "exact-marked-coefficients",
@@ -3756,7 +3768,7 @@
         "GinibreProducts.Ribbon.natCard_pointedCorner_eq_coeff_derivative"
       ],
       "sourceKind": "equation",
-      "annotationLine": 891
+      "annotationLine": 894
     },
     {
       "label": "edge-scale-relation",
@@ -3772,7 +3784,7 @@
         "GinibreProducts.factorRatio_edgeScale_bounds"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1739
+      "annotationLine": 1760
     },
     {
       "label": "chain-matrix-entry",
@@ -3792,7 +3804,7 @@
         "GinibreProducts.matrixFormalBlockChain_eq_mul_inverse"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1016
+      "annotationLine": 1018
     },
     {
       "label": "matrix-determinant",
@@ -3814,7 +3826,7 @@
         "GinibreProducts.cycleDiagonal_chainDet"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1027
+      "annotationLine": 1029
     },
     {
       "label": "tridiagonal-H",
@@ -3836,7 +3848,7 @@
         "GinibreProducts.chainTridiagonal_det"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1121
+      "annotationLine": 1123
     },
     {
       "label": "critical-coefficient",
@@ -3854,7 +3866,7 @@
         "GinibreProducts.Limits.normalizedPsiCoefficient_eq"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1271
+      "annotationLine": 1273
     },
     {
       "label": "positive-kernel-decomposition",
@@ -3874,7 +3886,7 @@
         "GinibreProducts.bivariateFussSingular_nonnegative"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1047
+      "annotationLine": 1049
     },
     {
       "label": "singular-endpoint-mass",
@@ -3892,7 +3904,7 @@
         "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1061
+      "annotationLine": 1063
     },
     {
       "label": "regular-entry-mass",
@@ -3912,7 +3924,7 @@
         "GinibreProducts.bivariateWeightedMass_bivariateFussRegular"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1062
+      "annotationLine": 1064
     },
     {
       "label": "uniform-F-power",
@@ -3930,7 +3942,7 @@
         "GinibreProducts.uniform_fuss_power_estimates"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1168
+      "annotationLine": 1170
     },
     {
       "label": "uniform-F-tail",
@@ -3948,7 +3960,7 @@
         "GinibreProducts.uniform_fuss_power_estimates"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1169
+      "annotationLine": 1171
     },
     {
       "label": "B-coefficient",
@@ -3966,7 +3978,7 @@
         "GinibreProducts.fussCatalanBCoefficient_succ"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1183
+      "annotationLine": 1185
     },
     {
       "label": "B-upper-bound",
@@ -3986,7 +3998,7 @@
         "GinibreProducts.Decorations.bCoefficientPrefactor_le_inverse_colorCount"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1184
+      "annotationLine": 1186
     },
     {
       "label": "B-asymptotic",
@@ -4004,7 +4016,7 @@
         "GinibreProducts.bCoefficientLeading_eq_prefactor"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1185
+      "annotationLine": 1187
     },
     {
       "label": "singular-entry-bound",
@@ -4024,7 +4036,7 @@
         "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier"
       ],
       "sourceKind": "equation",
-      "annotationLine": 957
+      "annotationLine": 960
     },
     {
       "label": "regular-entry-bound",
@@ -4042,7 +4054,7 @@
         "GinibreProducts.Decorations.LiteralBlockEdgeData.regularSeries_weightedCoefficient_bound"
       ],
       "sourceKind": "equation",
-      "annotationLine": 958
+      "annotationLine": 961
     },
     {
       "label": "singular-entry-asymptotic",
@@ -4066,7 +4078,7 @@
         "GinibreProducts.Limits.raw_singularWeight_error"
       ],
       "sourceKind": "equation",
-      "annotationLine": 972
+      "annotationLine": 974
     },
     {
       "label": "split-marked-coefficients",
@@ -4088,7 +4100,7 @@
         "GinibreProducts.bivariateFussSingular_nonnegative"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1453
+      "annotationLine": 1467
     },
     {
       "label": "decoration-coefficient-bound",
@@ -4108,7 +4120,7 @@
         "GinibreProducts.Decorations.localDecorationMass_trivalent"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1502
+      "annotationLine": 1522
     },
     {
       "label": "critical-level-sum",
@@ -4130,7 +4142,7 @@
         "GinibreProducts.Decorations.markedBivalentColorMass_sum"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1486
+      "annotationLine": 1506
     },
     {
       "label": "side-convolution-estimate",
@@ -4150,7 +4162,7 @@
         "GinibreProducts.faceGrowthTarget"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1647
+      "annotationLine": 1669
     },
     {
       "label": "decoration-color-exponent",
@@ -4170,7 +4182,7 @@
         "GinibreProducts.Decorations.summed_graphSignEnvelope_le_pow"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1589
+      "annotationLine": 1609
     },
     {
       "label": "graph-integral",
@@ -4190,7 +4202,7 @@
         "GinibreProducts.Limits.RetainedGraphIntegral.side_card"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1617
+      "annotationLine": 1640
     },
     {
       "label": "nonleading-graph-bound",
@@ -4208,7 +4220,7 @@
         "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.edge_le_three_defect_add_bivalent"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1751
+      "annotationLine": 1772
     },
     {
       "label": "trivalent-cancellation",
@@ -4226,7 +4238,7 @@
         "GinibreProducts.trivalent_dimensional_cancellation_rpow"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1781
+      "annotationLine": 1800
     },
     {
       "label": "one-diagram-bound",
@@ -4244,7 +4256,7 @@
         "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.edge_le_three_defect_add_bivalent"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1801
+      "annotationLine": 1820
     },
     {
       "label": "real-map-count",
@@ -4262,7 +4274,7 @@
         "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.bivalentCount_le_marks"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1844
+      "annotationLine": 1863
     },
     {
       "label": "moderate-defect-bound",
@@ -4288,7 +4300,7 @@
         "GinibreProducts.Ribbon.TraceRetainedClassFibre.sum_retainedFibres_eq_sum_fullySuppressedFibres"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1882
+      "annotationLine": 1901
     },
     {
       "label": "large-defect-tail",
@@ -4314,7 +4326,7 @@
         "GinibreProducts.Ribbon.TraceRetainedClassFibre.sum_retainedFibres_eq_sum_fullySuppressedFibres"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1895
+      "annotationLine": 1914
     },
     {
       "label": "all-graph-tail",
@@ -4342,7 +4354,7 @@
         "GinibreProducts.Ribbon.TraceRetainedClassFibre.sum_retainedFibres_eq_sum_fullySuppressedFibres"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1908
+      "annotationLine": 1927
     },
     {
       "label": "matching-defect-identity",
@@ -4362,7 +4374,7 @@
         "GinibreProducts.Ribbon.traceGraph_defect"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1954
+      "annotationLine": 1973
     },
     {
       "label": "one-face-cycle-series",
@@ -4384,7 +4396,7 @@
         "GinibreProducts.oneFaceCycleFromTrace_eq_neg_logOf_det_one_sub"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2039
+      "annotationLine": 2058
     },
     {
       "label": "two-face-cycle-series",
@@ -4408,7 +4420,7 @@
         "GinibreProducts.twoFaceCycleFromTrace_eq_neg_logOf_det_one_sub"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2040
+      "annotationLine": 2059
     },
     {
       "label": "one-face-tree-exact",
@@ -4428,7 +4440,7 @@
         "GinibreProducts.fussCatalanCoefficient_closed"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2057
+      "annotationLine": 2076
     },
     {
       "label": "one-face-cycle-exact",
@@ -4450,7 +4462,7 @@
         "GinibreProducts.oneFaceCycleCoefficient_eq_diagonalLog"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2058
+      "annotationLine": 2077
     },
     {
       "label": "one-face-tree-limit",
@@ -4472,7 +4484,7 @@
         "GinibreProducts.tree_prefactor_eq_critical_scale"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2071
+      "annotationLine": 2090
     },
     {
       "label": "one-face-cycle-limit",
@@ -4494,7 +4506,7 @@
         "GinibreProducts.ActualCycleComparison.defectTerm_zero_uniformlyCloseOn_profile"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2072
+      "annotationLine": 2091
     },
     {
       "label": "two-faces-exact",
@@ -4516,7 +4528,7 @@
         "GinibreProducts.twoFaceCycle_binomial_telescope"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2145
+      "annotationLine": 2162
     },
     {
       "label": "two-faces-asymptotic",
@@ -4538,7 +4550,7 @@
         "GinibreProducts.twoFaceCycleTerm_uniform_on_window"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2158
+      "annotationLine": 2174
     },
     {
       "label": "cumulant-comparison",
@@ -4562,7 +4574,7 @@
         "GinibreProducts.ActualPositiveCounts.positiveDefectCounts"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2240
+      "annotationLine": 2253
     },
     {
       "label": "decorated-edge-leading-asymptotic",
@@ -4586,7 +4598,7 @@
         "GinibreProducts.Limits.raw_singularWeight_error"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1392
+      "annotationLine": 1393
     },
     {
       "label": "decorated-edge-remainder-bound",
@@ -4606,7 +4618,7 @@
         "GinibreProducts.Decorations.bivariateWeightedTerm_mul_range"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1405
+      "annotationLine": 1406
     },
     {
       "label": "decorated-edge-positive-split",
@@ -4632,7 +4644,7 @@
         "GinibreProducts.bivariateFussSingular_nonnegative"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1433
+      "annotationLine": 1434
     },
     {
       "label": "pointed-corner-upper-bound",
@@ -4650,7 +4662,7 @@
         "GinibreProducts.marked_sideFactor_coefficient_atom_bound"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1222
+      "annotationLine": 1224
     },
     {
       "label": "pointed-corner-asymptotic",
@@ -4668,7 +4680,7 @@
         "GinibreProducts.marked_sideFactor_coefficient_relative_error"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1233
+      "annotationLine": 1235
     }
   ]
 }

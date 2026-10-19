@@ -1,7 +1,9 @@
 {
+  "path": "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\product RMT.tex",
+  "kind": "success",
+  "message": "The current source compiled successfully with the desktop editor's compiler.",
   "status": "success",
-  "source": "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\product RMT.tex",
-  "sourceSha256": "d8b0f97598c6308171a075346703a3c2d484c8035c5565f330fdd4748749accf",
-  "compiler": "Codex built-in standalone LaTeX compiler",
-  "editorPreserved": true
+  "sourceSha256": "823361345096d7e018b049a7743188ffc5b088a503f060ae1c381dbf81a06b19",
+  "editorPreserved": true,
+  "recordedUtc": "2026-10-19 02:49:38 UTC"
 }

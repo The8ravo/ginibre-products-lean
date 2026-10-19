@@ -1,12 +1,13 @@
 {
   "status": "passed",
   "passes": 2,
-  "pdf": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\sites\\ginibre-products\\paper-build\\direct-marked-2026-10-18\\product-RMT.pdf",
-  "sha256": "8ffa772cdaaf073c5d2663f17388f078045a744ed27f906ed72865672cfc8f52",
-  "originalSourceSha256": "d8b0f97598c6308171a075346703a3c2d484c8035c5565f330fdd4748749accf",
-  "canonicalSourceSha256": "2eb63bb987a48d73883ee6ef2b8e5689da51c52d18d52f9fb6fbf92b923ac7cc",
+  "pdf": "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\product RMT.pdf",
+  "sha256": "fc5364e7d63d0bc3c35594de1a7c942dd86d140d31c3cbd6da21254602b8caa6",
+  "originalSourceSha256": "823361345096d7e018b049a7743188ffc5b088a503f060ae1c381dbf81a06b19",
+  "canonicalSourceSha256": "bf882d0db345dd5543aa6513392a7e5428f5dd499289f627d8f8beb9a6fd3874",
+  "authorSourcePreservedByteExactly": true,
   "figureHashes": {
-    "chain-decoration.pdf": "2f5c53cfff7986530d819c838fae315d47f56d41032c16b85e1cfd98a3f29bd1",
+    "chain-decoration.pdf": "a244cb15b102a67546c24d48cf819f9ad926875748746f93381b965fdb8aa562",
     "corner-factors.pdf": "525ed99577b135e8dd31b9052da5b1e8e4aa0403d7c43ada4274cde5a122da97",
     "fuss-catalan.pdf": "4962b2207aaac752898de472dc5f443d250e0ba1ff5913472585b45e845e72cb",
     "marked-reduced.pdf": "b91637bc0457a9316508de14ae159795bd5e303d98588822e32e51d0e824f818",
@@ -16,7 +17,9 @@
     "trace-word.pdf": "cb40399c98b7ef7419a2af5d6dba2d185bf3a8afd8030bdba4470085ab5f1ad5",
     "wick-gluing.pdf": "c3c379d39598330a133d54d0057cbd39b8adad724f16bde991ca3d041aa310fe"
   },
-  "compileWarnings": [],
+  "compileWarnings": [
+    "Overfull \\hbox (4.32663pt too wide) detected at line 2100"
+  ],
   "pages": 32,
   "undefinedReferencePages": [],
   "replacementCharacterPages": [],
@@ -85,8 +88,8 @@
       ],
       "textBounds": [
         71.61,
-        74.78,
-        541.28,
+        78.34,
+        542.12,
         753.05
       ],
       "outsidePageCharacters": 0
@@ -98,7 +101,7 @@
         792
       ],
       "textBounds": [
-        71.61,
+        71.16,
         71.67,
         541.52,
         753.05
@@ -113,7 +116,7 @@
       ],
       "textBounds": [
         72.0,
-        107.85,
+        104.62,
         541.52,
         753.05
       ],
@@ -128,7 +131,7 @@
       "textBounds": [
         70.28,
         74.17,
-        541.51,
+        541.28,
         753.05
       ],
       "outsidePageCharacters": 0
@@ -154,7 +157,7 @@
         792
       ],
       "textBounds": [
-        71.13,
+        71.16,
         74.17,
         542.12,
         753.05
@@ -196,9 +199,9 @@
         792
       ],
       "textBounds": [
-        70.72,
-        123.92,
-        541.52,
+        72.0,
+        157.79,
+        540.03,
         753.05
       ],
       "outsidePageCharacters": 0
@@ -252,7 +255,7 @@
         792
       ],
       "textBounds": [
-        71.58,
+        71.45,
         74.17,
         542.13,
         753.05
@@ -266,8 +269,8 @@
         792
       ],
       "textBounds": [
-        71.44,
-        73.02,
+        71.16,
+        73.32,
         542.12,
         753.05
       ],
@@ -282,7 +285,7 @@
       "textBounds": [
         70.28,
         74.17,
-        541.53,
+        542.12,
         753.05
       ],
       "outsidePageCharacters": 0
@@ -294,9 +297,9 @@
         792
       ],
       "textBounds": [
-        71.6,
-        74.17,
-        542.12,
+        71.44,
+        74.78,
+        541.28,
         753.05
       ],
       "outsidePageCharacters": 0
@@ -309,7 +312,7 @@
       ],
       "textBounds": [
         71.13,
-        73.32,
+        74.17,
         542.14,
         753.05
       ],
@@ -322,9 +325,9 @@
         792
       ],
       "textBounds": [
-        71.16,
+        70.72,
         71.4,
-        542.13,
+        542.14,
         753.05
       ],
       "outsidePageCharacters": 0
@@ -337,7 +340,7 @@
       ],
       "textBounds": [
         70.28,
-        72.43,
+        74.17,
         542.13,
         753.05
       ],
@@ -350,9 +353,9 @@
         792
       ],
       "textBounds": [
-        71.29,
-        73.02,
-        542.12,
+        70.72,
+        72.58,
+        542.15,
         753.05
       ],
       "outsidePageCharacters": 0
@@ -365,8 +368,8 @@
       ],
       "textBounds": [
         70.28,
-        74.17,
-        542.13,
+        72.58,
+        542.12,
         753.05
       ],
       "outsidePageCharacters": 0
@@ -378,9 +381,9 @@
         792
       ],
       "textBounds": [
-        70.71,
-        74.78,
-        542.12,
+        71.29,
+        66.01,
+        544.31,
         753.05
       ],
       "outsidePageCharacters": 0
@@ -392,9 +395,9 @@
         792
       ],
       "textBounds": [
-        71.3,
-        74.17,
-        542.12,
+        70.71,
+        74.78,
+        541.28,
         753.05
       ],
       "outsidePageCharacters": 0
@@ -407,7 +410,7 @@
       ],
       "textBounds": [
         70.28,
-        74.78,
+        74.17,
         542.14,
         753.05
       ],
@@ -421,8 +424,8 @@
       ],
       "textBounds": [
         71.44,
-        74.17,
-        542.12,
+        75.21,
+        542.15,
         753.05
       ],
       "outsidePageCharacters": 0
@@ -435,7 +438,7 @@
       ],
       "textBounds": [
         71.61,
-        74.78,
+        75.21,
         541.84,
         753.05
       ],
@@ -449,7 +452,7 @@
       ],
       "textBounds": [
         71.61,
-        72.58,
+        75.21,
         541.28,
         753.05
       ],
@@ -517,17 +520,17 @@
       "embedded": true
     },
     {
-      "font": "/DLNBFW+LMMathItalic8-Regular",
+      "font": "/CVWDQY+LMMathItalic8-Regular",
       "subtype": "/Type1",
       "embedded": true
     },
     {
-      "font": "/NVAQJZ+LMMathSymbols10-Regular",
+      "font": "/UGZTQP+LMMathSymbols10-Regular",
       "subtype": "/Type1",
       "embedded": true
     },
     {
-      "font": "/AQDTIO+LMMathSymbols8-Regular",
+      "font": "/XJDSZQ+LMMathSymbols8-Regular",
       "subtype": "/Type1",
       "embedded": true
     },
@@ -537,7 +540,7 @@
       "embedded": true
     },
     {
-      "font": "/XPUJSS+LMRoman6-Regular",
+      "font": "/ICHOEW+LMRoman6-Regular",
       "subtype": "/Type1",
       "embedded": true
     },
@@ -557,12 +560,12 @@
       "embedded": true
     },
     {
-      "font": "/YIJLUG+LMMathItalic6-Regular",
+      "font": "/OHEMTY+LMMathItalic6-Regular",
       "subtype": "/Type1",
       "embedded": true
     },
     {
-      "font": "/IOLKDH+LMMathItalic9-Regular",
+      "font": "/FAMLEP+LMMathItalic9-Regular",
       "subtype": "/Type1",
       "embedded": true
     },
@@ -635,7 +638,7 @@
   "missingNamedDestinations": [],
   "namedDestinationCount": 169,
   "links": {
-    "/GoTo": 157,
+    "/GoTo": 162,
     "/URI": 1
   },
   "pageFooters": [
@@ -811,69 +814,55 @@
     "8": 11,
     "9": 13
   },
-  "compileLogSha256": "33f740ee16eeaabddeb1c09071026ae500c1d51d3985ac20643162d3bb45de78",
+  "compileLogSha256": "702f283694a65e2670ceb00f874bf157f40157cc28355d004648d146bf7c4fd5",
   "contactSheets": [
-    "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-direct-marked-2026-10-18\\pdf-render\\contact-1.jpg",
-    "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-direct-marked-2026-10-18\\pdf-render\\contact-2.jpg",
-    "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-direct-marked-2026-10-18\\pdf-render\\contact-3.jpg",
-    "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-direct-marked-2026-10-18\\pdf-render\\contact-4.jpg",
-    "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-direct-marked-2026-10-18\\pdf-render\\contact-5.jpg",
-    "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-direct-marked-2026-10-18\\pdf-render\\contact-6.jpg"
+    "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-author-update-2026-10-18\\pdf-qa\\sheet-01.jpg",
+    "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-author-update-2026-10-18\\pdf-qa\\sheet-02.jpg",
+    "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-author-update-2026-10-18\\pdf-qa\\sheet-03.jpg",
+    "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-author-update-2026-10-18\\pdf-qa\\sheet-04.jpg"
   ],
-  "detailPagesAt1800px": [
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    9,
-    11,
+  "allPagesRendered": true,
+  "detailedPages": [
     13,
-    14,
-    15,
-    16,
-    17,
-    18,
-    19,
-    20,
-    21,
-    22,
-    23,
-    24,
-    25,
-    26,
-    27,
-    28,
-    29,
-    30,
-    31,
-    32
+    26
   ],
-  "scope": "Direct marked-Gamma reconstruction and coefficient estimates; no auxiliary full contraction, unchanged main theorem and nine vector figures.",
-  "visualReview": {
-    "status": "passed",
-    "allContactSheetsInspected": true,
-    "allNineFiguresInspected": true,
-    "detailedRevisedMathPagesInspected": true,
-    "issues": []
-  },
-  "figureAssetIdentity": "All nine figure PDFs are byte-identical between ROOT/figures and SITE/dist/figures.",
-  "obsoleteAuxiliaryTerminologyInPdf": false,
-  "independentVisualReview": {
-    "status": "passed",
-    "report": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-direct-marked-2026-10-18\\pdf-independent-review.md",
-    "reportSha256": "539e046156a674a007ce2153642211fd2c911db0e28a8dc9a33dcea5018b0e3f",
-    "issues": []
-  },
+  "nativeCompilerStatus": "pending; not asserted by this PDF review",
   "installedCopies": [
     {
       "path": "C:\\Users\\Guangyi Zou\\Desktop\\product RMT\\product RMT.pdf",
-      "sha256": "8ffa772cdaaf073c5d2663f17388f078045a744ed27f906ed72865672cfc8f52"
+      "sha256": "fc5364e7d63d0bc3c35594de1a7c942dd86d140d31c3cbd6da21254602b8caa6"
     },
     {
       "path": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\sites\\ginibre-products\\dist\\downloads\\ginibre-products.pdf",
-      "sha256": "8ffa772cdaaf073c5d2663f17388f078045a744ed27f906ed72865672cfc8f52"
+      "sha256": "fc5364e7d63d0bc3c35594de1a7c942dd86d140d31c3cbd6da21254602b8caa6"
     }
-  ]
+  ],
+  "visualReview": {
+    "status": "passed",
+    "allContactSheetsInspected": true,
+    "allPagesInspectedAtContactSheetResolution": true,
+    "allNineFiguresInspected": true,
+    "detailPagesInspected": [
+      3,
+      4,
+      5,
+      7,
+      9,
+      11,
+      13,
+      26
+    ],
+    "blockingIssues": [],
+    "nonblockingIssues": [
+      "The supplied author source produces a 4.32663pt overfull hbox at line 2100 on page 26. The display remains within the physical page and does not overlap the next text line or equation number. Author text was preserved byte exactly."
+    ],
+    "figure9": "Matches author macro; six x/y endpoint labels removed. Delta leaders still point to both edge ends, including distinct loop incidences. No clipped or overlapping text."
+  },
+  "independentVisualReview": {
+    "status": "passed",
+    "report": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-author-update-2026-10-18\\pdf-qa\\independent-visual-review.md",
+    "reportSha256": "09a6fd3ca2fc9e1a50b09764f71ecd99933da18780ae30f547e14026731da3e6",
+    "blockingIssues": []
+  },
+  "figureAssetIdentity": "All nine figure PDF assets are byte-identical between ROOT/figures and SITE/dist/figures. Eight unchanged figures retain their previous PDF/SVG bytes."
 }

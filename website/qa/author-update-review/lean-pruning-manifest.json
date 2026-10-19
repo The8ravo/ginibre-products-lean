@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "status": "staged-read-only-production",
+  "authorSource": "C:\\Users\\Guangyi Zou\\.codex\\attachments\\89e1cd53-5411-447a-a903-b0dfc08fbb9b\\Pasted text.txt",
+  "removedModules": [
+    {
+      "module": "GinibreProducts.Ribbon.MarkedLeadingStratum",
+      "relativePath": "GinibreProducts/Ribbon/MarkedLeadingStratum.lean",
+      "sha256": "8c4e6c5836a9dba8d3a8a46bee9735f4830899890a36ef3a6772d9670316d34c",
+      "lines": 142,
+      "declarations": [
+        "HigherTrivalent",
+        "marks_bivalent_and_distinct_of_bivalentCount_eq_marks",
+        "markBivalentEquiv",
+        "markBivalentEquiv_val",
+        "faceBivalentEquiv",
+        "faceBivalentEquiv_mark",
+        "higher_vertex_unmarked_of_bivalentCount_eq_marks",
+        "edge_eq_leading_iff_bivalentCount",
+        "higherTrivalent_iff_of_flagIso",
+        "retainedClassHigherTrivalent",
+        "retainedClassHigherTrivalent_mk",
+        "retainedClass_edge_le_leading",
+        "retainedClass_edge_eq_leading_iff",
+        "retainedClassHigherTrivalent_iff_forall_representatives"
+      ],
+      "importedBy": [
+        "Audit.DirectMarked"
+      ]
+    },
+    {
+      "module": "GinibreProducts.Ribbon.MarkedVertexClassInvariants",
+      "relativePath": "GinibreProducts/Ribbon/MarkedVertexClassInvariants.lean",
+      "sha256": "0b68888d9f23d08b966529394a9dd283312d2cebebc1c1e654b1533c956387fd",
+      "lines": 73,
+      "declarations": [
+        "bivalentVertexEquiv",
+        "bivalentCount_eq_of_flagIso",
+        "bivalentCount_eq_of_isomorphic",
+        "retainedClassBivalentCount",
+        "retainedClassBivalentCount_mk",
+        "retainedClassBivalentCount_le_marks",
+        "retainedClass_edge_le_three_defect_add_bivalent",
+        "retainedClass_vertex_le_two_defect_add_bivalent"
+      ],
+      "importedBy": [
+        "GinibreProducts.Ribbon.MarkedLeadingStratum",
+        "Audit.MarkedVertices"
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "module": "Audit.MarkedVertices",
+      "relativePath": "Audit/MarkedVertices.lean",
+      "oldSha256": "7da59390a8b00911c40a71884be4037aa088df1907cbf2320d1b27013eb2d1f9",
+      "newSha256": "7dc400fea6c6fa24d60425d987b2d462e296d1237e2e815a6bc2d0e06820d56a",
+      "oldAuditTargets": 48,
+      "newAuditTargets": 43,
+      "deletedLines": [
+        "import GinibreProducts.Ribbon.MarkedVertexClassInvariants",
+        "#print axioms GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.bivalentCount_eq_of_flagIso",
+        "#print axioms GinibreProducts.Ribbon.ActualMapClass.retainedClassBivalentCount",
+        "#print axioms GinibreProducts.Ribbon.ActualMapClass.retainedClassBivalentCount_le_marks",
+        "#print axioms GinibreProducts.Ribbon.ActualMapClass.retainedClass_edge_le_three_defect_add_bivalent",
+        "#print axioms GinibreProducts.Ribbon.ActualMapClass.retainedClass_vertex_le_two_defect_add_bivalent"
+      ],
+      "newlineCountsBefore": {
+        "CRLF": 0,
+        "LF": 61
+      },
+      "newlineCountsAfter": {
+        "CRLF": 0,
+        "LF": 55
+      }
+    },
+    {
+      "module": "Audit.DirectMarked",
+      "relativePath": "Audit/DirectMarked.lean",
+      "oldSha256": "ac7b7e66bc408f8ff38661a0038d9c68c3c46e1e18eee8de0dffe23a393fb29f",
+      "newSha256": "de2e5867a8aed38f3d2abeff4c14ce1fb69a972802f5048c2ccfd94ed1495b5b",
+      "oldAuditTargets": 152,
+      "newAuditTargets": 141,
+      "deletedLines": [
+        "import GinibreProducts.Ribbon.MarkedLeadingStratum",
+        "#print axioms GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.marks_bivalent_and_distinct_of_bivalentCount_eq_marks",
+        "#print axioms GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.markBivalentEquiv",
+        "#print axioms GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.faceBivalentEquiv",
+        "#print axioms GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.faceBivalentEquiv_mark",
+        "#print axioms GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.higher_vertex_unmarked_of_bivalentCount_eq_marks",
+        "#print axioms GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.edge_eq_leading_iff_bivalentCount",
+        "#print axioms GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.higherTrivalent_iff_of_flagIso",
+        "#print axioms GinibreProducts.Ribbon.ActualMapClass.retainedClassHigherTrivalent",
+        "#print axioms GinibreProducts.Ribbon.ActualMapClass.retainedClass_edge_le_leading",
+        "#print axioms GinibreProducts.Ribbon.ActualMapClass.retainedClass_edge_eq_leading_iff",
+        "#print axioms GinibreProducts.Ribbon.ActualMapClass.retainedClassHigherTrivalent_iff_forall_representatives"
+      ],
+      "newlineCountsBefore": {
+        "CRLF": 0,
+        "LF": 188
+      },
+      "newlineCountsAfter": {
+        "CRLF": 0,
+        "LF": 176
+      }
+    }
+  ],
+  "outsideReferences": [
+    {
+      "module": "Audit.DirectMarked",
+      "line": 60,
+      "names": [
+        "marks_bivalent_and_distinct_of_bivalentCount_eq_marks"
+      ],
+      "text": "#print axioms GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.marks_bivalent_and_distinct_of_bivalentCount_eq_marks"
+    },
+    {
+      "module": "Audit.DirectMarked",
+      "line": 61,
+      "names": [
+        "markBivalentEquiv"
+      ],
+      "text": "#print axioms GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.markBivalentEquiv"
+    },
+    {
+      "module": "Audit.DirectMarked",
+      "line": 62,
+      "names": [
+        "faceBivalentEquiv"
+      ],
+      "text": "#print axioms GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.faceBivalentEquiv"
+    },
+    {
+      "module": "Audit.DirectMarked",
+      "line": 63,
+      "names": [
+        "faceBivalentEquiv_mark"
+      ],
+      "text": "#print axioms GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.faceBivalentEquiv_mark"
+    },
+    {
+      "module": "Audit.DirectMarked",
+      "line": 64,
+      "names": [
+        "higher_vertex_unmarked_of_bivalentCount_eq_marks"
+      ],
+      "text": "#print axioms GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.higher_vertex_unmarked_of_bivalentCount_eq_marks"
+    },
+    {
+      "module": "Audit.DirectMarked",
+      "line": 65,
+      "names": [
+        "edge_eq_leading_iff_bivalentCount"
+      ],
+      "text": "#print axioms GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.edge_eq_leading_iff_bivalentCount"
+    },
+    {
+      "module": "Audit.DirectMarked",
+      "line": 66,
+      "names": [
+        "higherTrivalent_iff_of_flagIso"
+      ],
+      "text": "#print axioms GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.higherTrivalent_iff_of_flagIso"
+    },
+    {
+      "module": "Audit.DirectMarked",
+      "line": 67,
+      "names": [
+        "retainedClassHigherTrivalent"
+      ],
+      "text": "#print axioms GinibreProducts.Ribbon.ActualMapClass.retainedClassHigherTrivalent"
+    },
+    {
+      "module": "Audit.DirectMarked",
+      "line": 68,
+      "names": [
+        "retainedClass_edge_le_leading"
+      ],
+      "text": "#print axioms GinibreProducts.Ribbon.ActualMapClass.retainedClass_edge_le_leading"
+    },
+    {
+      "module": "Audit.DirectMarked",
+      "line": 69,
+      "names": [
+        "retainedClass_edge_eq_leading_iff"
+      ],
+      "text": "#print axioms GinibreProducts.Ribbon.ActualMapClass.retainedClass_edge_eq_leading_iff"
+    },
+    {
+      "module": "Audit.DirectMarked",
+      "line": 70,
+      "names": [
+        "retainedClassHigherTrivalent_iff_forall_representatives"
+      ],
+      "text": "#print axioms GinibreProducts.Ribbon.ActualMapClass.retainedClassHigherTrivalent_iff_forall_representatives"
+    },
+    {
+      "module": "Audit.MarkedVertices",
+      "line": 57,
+      "names": [
+        "bivalentCount_eq_of_flagIso"
+      ],
+      "text": "#print axioms GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.bivalentCount_eq_of_flagIso"
+    },
+    {
+      "module": "Audit.MarkedVertices",
+      "line": 58,
+      "names": [
+        "retainedClassBivalentCount"
+      ],
+      "text": "#print axioms GinibreProducts.Ribbon.ActualMapClass.retainedClassBivalentCount"
+    },
+    {
+      "module": "Audit.MarkedVertices",
+      "line": 59,
+      "names": [
+        "retainedClassBivalentCount_le_marks"
+      ],
+      "text": "#print axioms GinibreProducts.Ribbon.ActualMapClass.retainedClassBivalentCount_le_marks"
+    },
+    {
+      "module": "Audit.MarkedVertices",
+      "line": 60,
+      "names": [
+        "retainedClass_edge_le_three_defect_add_bivalent"
+      ],
+      "text": "#print axioms GinibreProducts.Ribbon.ActualMapClass.retainedClass_edge_le_three_defect_add_bivalent"
+    },
+    {
+      "module": "Audit.MarkedVertices",
+      "line": 61,
+      "names": [
+        "retainedClass_vertex_le_two_defect_add_bivalent"
+      ],
+      "text": "#print axioms GinibreProducts.Ribbon.ActualMapClass.retainedClass_vertex_le_two_defect_add_bivalent"
+    }
+  ],
+  "mainClosureBefore": 539,
+  "mainClosureAfter": 539,
+  "auditClosureBefore": 580,
+  "auditClosureAfter": 578,
+  "linkedSourceModules": 145,
+  "currentAnchorCount": 431,
+  "navigationReferencesToRemovedDeclarations": 0,
+  "mainTheoremSourceSha256": "50edb83da2b30c0239b6cb4bb374a21074cdee93bffcc661d9909d913b8ec6ab",
+  "requiresFreshVerification": true,
+  "checkerChangesRequired": false
+}

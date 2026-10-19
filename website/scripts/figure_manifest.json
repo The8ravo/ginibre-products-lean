@@ -43,7 +43,7 @@
     "chain-decoration": {
       "src": "figures/chain-decoration.svg",
       "pdf": "figures/chain-decoration.pdf",
-      "alt": "Blocks and fixed end-chain boundary data. Three blocks are labelled block 1, block 2, block 3. The end-chain factors delta_x and delta_y flank the middle matrix mathsf M_K, with vertices x and y. In a theta graph and a dumbbell graph, each of six decoration labels has two thin leaders to two short blue endpoint segments of its edge. Loop endpoints are two distinct incidences at one supporting vertex. All supporting vertices are labelled x or y."
+      "alt": "Blocks and fixed end-chain boundary data. Three blocks are labelled block 1, block 2, block 3. The end-chain factors delta_x and delta_y flank the middle matrix mathsf M_K. In a theta graph and a dumbbell graph, each of six decoration labels has two thin leaders to two short blue endpoint segments of its edge. Loop endpoints are two distinct incidences at one supporting vertex. Supporting vertices are shown without endpoint letter labels."
     }
   }
 }

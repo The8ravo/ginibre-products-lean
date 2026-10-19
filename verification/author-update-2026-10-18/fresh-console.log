@@ -1,0 +1,688 @@
+Pinned mathlib: 520045ab14e26149ee970e2e617ca04b09bde5d6
+Dependency scheduler: up to 12 Lean processes, two threads each; 578 modules.
+Starting GinibreProducts.Probability.GaussianPolynomial [1/12 running; 0/578 complete]
+Starting GinibreProducts.Model.Definitions [2/12 running; 0/578 complete]
+Starting GinibreProducts.Ribbon.DegreeBounds [3/12 running; 0/578 complete]
+Starting GinibreProducts.Ribbon.Flags [4/12 running; 0/578 complete]
+Starting GinibreProducts.Ribbon.FlagOrbits [5/12 running; 0/578 complete]
+Starting GinibreProducts.Series.FussCatalan [6/12 running; 0/578 complete]
+Starting GinibreProducts.Series.Theta [7/12 running; 0/578 complete]
+Starting GinibreProducts.Cumulants.Finite [8/12 running; 0/578 complete]
+Starting GinibreProducts.Pairings.IndicatorCard [9/12 running; 0/578 complete]
+Starting GinibreProducts.Series.TreeContour [10/12 running; 0/578 complete]
+Starting GinibreProducts.Estimates.Convolution [11/12 running; 0/578 complete]
+Starting GinibreProducts.Ribbon.CornerFactors [12/12 running; 0/578 complete]
+Checking GinibreProducts.Ribbon.FlagOrbits
+Waiting in the shared checker queue: GinibreProducts/Ribbon/FlagOrbits.lean
+Checker slot: 6/12; checker PID: 38844
+Checking Lean source: GinibreProducts/Ribbon/FlagOrbits.lean
+Completed GinibreProducts.Ribbon.FlagOrbits [1/578; 0 reused]
+Starting GinibreProducts.Ribbon.ValleyFree [12/12 running; 1/578 complete]
+Checking GinibreProducts.Ribbon.Flags
+Waiting in the shared checker queue: GinibreProducts/Ribbon/Flags.lean
+Checker slot: 7/12; checker PID: 69556
+Checking Lean source: GinibreProducts/Ribbon/Flags.lean
+Completed GinibreProducts.Ribbon.Flags [2/578; 0 reused]
+Starting GinibreProducts.Ribbon.FaceOrientation [12/12 running; 2/578 complete]
+Checking GinibreProducts.Ribbon.DegreeBounds
+Waiting in the shared checker queue: GinibreProducts/Ribbon/DegreeBounds.lean
+Checker slot: 5/12; checker PID: 55820
+Checking Lean source: GinibreProducts/Ribbon/DegreeBounds.lean
+Completed GinibreProducts.Ribbon.DegreeBounds [3/578; 0 reused]
+Starting GinibreProducts.Ribbon.Multigraph [12/12 running; 3/578 complete]
+Checking GinibreProducts.Series.Theta
+Waiting in the shared checker queue: GinibreProducts/Series/Theta.lean
+Checker slot: 3/12; checker PID: 60888
+Checking Lean source: GinibreProducts/Series/Theta.lean
+Completed GinibreProducts.Series.Theta [4/578; 0 reused]
+Starting GinibreProducts.Series.ChainMatrix [12/12 running; 4/578 complete]
+Checking GinibreProducts.Series.FussCatalan
+Waiting in the shared checker queue: GinibreProducts/Series/FussCatalan.lean
+Checker slot: 4/12; checker PID: 69452
+Checking Lean source: GinibreProducts/Series/FussCatalan.lean
+Completed GinibreProducts.Series.FussCatalan [5/578; 0 reused]
+Starting GinibreProducts.Series.FussCoefficients [12/12 running; 5/578 complete]
+Checking GinibreProducts.Ribbon.CornerFactors
+Waiting in the shared checker queue: GinibreProducts/Ribbon/CornerFactors.lean
+Checker slot: 10/12; checker PID: 41392
+Checking Lean source: GinibreProducts/Ribbon/CornerFactors.lean
+Completed GinibreProducts.Ribbon.CornerFactors [6/578; 0 reused]
+Starting GinibreProducts.Ribbon.FlagCorners [12/12 running; 6/578 complete]
+Checking GinibreProducts.Pairings.IndicatorCard
+Waiting in the shared checker queue: GinibreProducts/Pairings/IndicatorCard.lean
+Checker slot: 11/12; checker PID: 40192
+Checking Lean source: GinibreProducts/Pairings/IndicatorCard.lean
+Completed GinibreProducts.Pairings.IndicatorCard [7/578; 0 reused]
+Starting GinibreProducts.Pairings.QuotientAssignments [12/12 running; 7/578 complete]
+Checking GinibreProducts.Cumulants.Finite
+Waiting in the shared checker queue: GinibreProducts/Cumulants/Finite.lean
+Checker slot: 9/12; checker PID: 49492
+Checking Lean source: GinibreProducts/Cumulants/Finite.lean
+Completed GinibreProducts.Cumulants.Finite [8/578; 0 reused]
+Starting GinibreProducts.Ribbon.SignedPairingQuotients [12/12 running; 8/578 complete]
+Checking GinibreProducts.Series.TreeContour
+Checker slot: 8/12; checker PID: 45512
+Checking Lean source: GinibreProducts/Series/TreeContour.lean
+Completed GinibreProducts.Series.TreeContour [9/578; 0 reused]
+Starting GinibreProducts.Series.TreeSpineIntervals [12/12 running; 9/578 complete]
+Checking GinibreProducts.Ribbon.FaceOrientation
+Checker slot: 7/12; checker PID: 64668
+Checking Lean source: GinibreProducts/Ribbon/FaceOrientation.lean
+Completed GinibreProducts.Ribbon.FaceOrientation [10/578; 0 reused]
+Starting GinibreProducts.Ribbon.FlagLeafPruning [12/12 running; 10/578 complete]
+Checking GinibreProducts.Ribbon.ValleyFree
+Checker slot: 6/12; checker PID: 43000
+Checking Lean source: GinibreProducts/Ribbon/ValleyFree.lean
+Completed GinibreProducts.Ribbon.ValleyFree [11/578; 0 reused]
+Starting GinibreProducts.Ribbon.ValleyFreeEnumeration [12/12 running; 11/578 complete]
+Checking GinibreProducts.Model.Definitions
+Waiting in the shared checker queue: GinibreProducts/Model/Definitions.lean
+Checker slot: 2/12; checker PID: 55772
+Checking Lean source: GinibreProducts/Model/Definitions.lean
+Completed GinibreProducts.Model.Definitions [12/578; 0 reused]
+Starting GinibreProducts.Probability.TraceExpansion [12/12 running; 12/578 complete]
+Checking GinibreProducts.Ribbon.Multigraph
+Checker slot: 5/12; checker PID: 26888
+Checking Lean source: GinibreProducts/Ribbon/Multigraph.lean
+Completed GinibreProducts.Ribbon.Multigraph [13/578; 0 reused]
+Starting GinibreProducts.Model.Scales [12/12 running; 13/578 complete]
+Checking GinibreProducts.Ribbon.FlagCorners
+Checker slot: 10/12; checker PID: 44580
+Checking Lean source: GinibreProducts/Ribbon/FlagCorners.lean
+Completed GinibreProducts.Ribbon.FlagCorners [14/578; 0 reused]
+Starting GinibreProducts.Ribbon.Core [12/12 running; 14/578 complete]
+Checking GinibreProducts.Pairings.QuotientAssignments
+Checker slot: 11/12; checker PID: 2068
+Checking Lean source: GinibreProducts/Pairings/QuotientAssignments.lean
+Completed GinibreProducts.Pairings.QuotientAssignments [15/578; 0 reused]
+Starting GinibreProducts.Ribbon.FlagMultigraph [12/12 running; 15/578 complete]
+Checking GinibreProducts.Ribbon.SignedPairingQuotients
+Checker slot: 9/12; checker PID: 37564
+Checking Lean source: GinibreProducts/Ribbon/SignedPairingQuotients.lean
+Completed GinibreProducts.Ribbon.SignedPairingQuotients [16/578; 0 reused]
+Starting GinibreProducts.Decorations.CubicMass [12/12 running; 16/578 complete]
+Checking GinibreProducts.Series.FussCoefficients
+Checker slot: 4/12; checker PID: 12464
+Checking Lean source: GinibreProducts/Series/FussCoefficients.lean
+Completed GinibreProducts.Series.FussCoefficients [17/578; 0 reused]
+Starting GinibreProducts.Estimates.GraphIntegral [12/12 running; 17/578 complete]
+Checking GinibreProducts.Ribbon.FlagLeafPruning
+Checker slot: 7/12; checker PID: 62340
+Checking Lean source: GinibreProducts/Ribbon/FlagLeafPruning.lean
+Completed GinibreProducts.Ribbon.FlagLeafPruning [18/578; 0 reused]
+Starting GinibreProducts.Ribbon.FlagLeafFaces [12/12 running; 18/578 complete]
+Checking GinibreProducts.Series.TreeSpineIntervals
+Checker slot: 8/12; checker PID: 35920
+Checking Lean source: GinibreProducts/Series/TreeSpineIntervals.lean
+Completed GinibreProducts.Series.TreeSpineIntervals [19/578; 0 reused]
+Starting GinibreProducts.Series.ContourDecomposition [12/12 running; 19/578 complete]
+Checking GinibreProducts.Ribbon.ValleyFreeEnumeration
+Checker slot: 6/12; checker PID: 45604
+Checking Lean source: GinibreProducts/Ribbon/ValleyFreeEnumeration.lean
+Completed GinibreProducts.Ribbon.ValleyFreeEnumeration [20/578; 0 reused]
+Starting GinibreProducts.Ribbon.CornerAssignment [12/12 running; 20/578 complete]
+Checking GinibreProducts.Estimates.Convolution
+Waiting in the shared checker queue: GinibreProducts/Estimates/Convolution.lean
+Checker slot: 12/12; checker PID: 44816
+Checking Lean source: GinibreProducts/Estimates/Convolution.lean
+Completed GinibreProducts.Estimates.Convolution [21/578; 0 reused]
+Starting GinibreProducts.Estimates.SideWeightTail [12/12 running; 21/578 complete]
+Checking GinibreProducts.Series.ChainMatrix
+Checker slot: 3/12; checker PID: 41808
+Checking Lean source: GinibreProducts/Series/ChainMatrix.lean
+Completed GinibreProducts.Series.ChainMatrix [22/578; 0 reused]
+Starting GinibreProducts.Series.BivariateChain [12/12 running; 22/578 complete]
+Checking GinibreProducts.Probability.GaussianPolynomial
+Checker slot: 1/12; checker PID: 29976
+Checking Lean source: GinibreProducts/Probability/GaussianPolynomial.lean
+Completed GinibreProducts.Probability.GaussianPolynomial [23/578; 0 reused]
+Starting GinibreProducts.Probability.WickMatching [12/12 running; 23/578 complete]
+Checking GinibreProducts.Ribbon.FlagMultigraph
+Checker slot: 11/12; checker PID: 66576
+Checking Lean source: GinibreProducts/Ribbon/FlagMultigraph.lean
+Completed GinibreProducts.Ribbon.FlagMultigraph [24/578; 0 reused]
+Starting GinibreProducts.Ribbon.FlagDegreeOne [12/12 running; 24/578 complete]
+Checking GinibreProducts.Decorations.CubicMass
+Checker slot: 9/12; checker PID: 50336
+Checking Lean source: GinibreProducts/Decorations/CubicMass.lean
+Completed GinibreProducts.Decorations.CubicMass [25/578; 0 reused]
+Starting GinibreProducts.Ribbon.FlagIso [12/12 running; 25/578 complete]
+Checking GinibreProducts.Ribbon.Core
+Checker slot: 10/12; checker PID: 46048
+Checking Lean source: GinibreProducts/Ribbon/Core.lean
+Completed GinibreProducts.Ribbon.Core [26/578; 0 reused]
+Starting GinibreProducts.Ribbon.FlagLeafPredicates [12/12 running; 26/578 complete]
+Checking GinibreProducts.Ribbon.FlagLeafFaces
+Checker slot: 7/12; checker PID: 43372
+Checking Lean source: GinibreProducts/Ribbon/FlagLeafFaces.lean
+Completed GinibreProducts.Ribbon.FlagLeafFaces [27/578; 0 reused]
+Starting GinibreProducts.Ribbon.IncidenceEquiv [12/12 running; 27/578 complete]
+Checking GinibreProducts.Ribbon.CornerAssignment
+Checker slot: 6/12; checker PID: 45196
+Checking Lean source: GinibreProducts/Ribbon/CornerAssignment.lean
+Completed GinibreProducts.Ribbon.CornerAssignment [28/578; 0 reused]
+Starting GinibreProducts.Ribbon.TreeGraph [12/12 running; 28/578 complete]
+Checking GinibreProducts.Probability.TraceExpansion
+Checker slot: 2/12; checker PID: 19360
+Checking Lean source: GinibreProducts/Probability/TraceExpansion.lean
+Completed GinibreProducts.Probability.TraceExpansion [29/578; 0 reused]
+Starting GinibreProducts.Ribbon.VertexPresentation [12/12 running; 29/578 complete]
+Checking GinibreProducts.Series.ContourDecomposition
+Checker slot: 8/12; checker PID: 45532
+Checking Lean source: GinibreProducts/Series/ContourDecomposition.lean
+Completed GinibreProducts.Series.ContourDecomposition [30/578; 0 reused]
+Starting GinibreProducts.Ribbon.CoreForest [12/12 running; 30/578 complete]
+Checking GinibreProducts.Model.Scales
+Checker slot: 5/12; checker PID: 4384
+Checking Lean source: GinibreProducts/Model/Scales.lean
+Completed GinibreProducts.Model.Scales [31/578; 0 reused]
+Starting GinibreProducts.Series.CriticalMass [12/12 running; 31/578 complete]
+Checking GinibreProducts.Estimates.GraphIntegral
+Checker slot: 4/12; checker PID: 65476
+Checking Lean source: GinibreProducts/Estimates/GraphIntegral.lean
+Completed GinibreProducts.Estimates.GraphIntegral [32/578; 0 reused]
+Starting GinibreProducts.Estimates.Stirling [12/12 running; 32/578 complete]
+Checking GinibreProducts.Ribbon.FlagDegreeOne
+Checker slot: 9/12; checker PID: 28872
+Checking Lean source: GinibreProducts/Ribbon/FlagDegreeOne.lean
+Completed GinibreProducts.Ribbon.FlagDegreeOne [33/578; 0 reused]
+Starting GinibreProducts.Ribbon.FlagLeafConstructors [12/12 running; 33/578 complete]
+Checking GinibreProducts.Ribbon.FlagIso
+Checker slot: 11/12; checker PID: 27320
+Checking Lean source: GinibreProducts/Ribbon/FlagIso.lean
+Completed GinibreProducts.Ribbon.FlagIso [34/578; 0 reused]
+Starting GinibreProducts.Ribbon.FlagLeafBoundary [12/12 running; 34/578 complete]
+Checking GinibreProducts.Ribbon.FlagLeafPredicates
+Checker slot: 10/12; checker PID: 28396
+Checking Lean source: GinibreProducts/Ribbon/FlagLeafPredicates.lean
+Completed GinibreProducts.Ribbon.FlagLeafPredicates [35/578; 0 reused]
+Starting GinibreProducts.Ribbon.SignedLeaf [12/12 running; 35/578 complete]
+Checking GinibreProducts.Ribbon.IncidenceEquiv
+Checker slot: 7/12; checker PID: 32988
+Checking Lean source: GinibreProducts/Ribbon/IncidenceEquiv.lean
+Completed GinibreProducts.Ribbon.IncidenceEquiv [36/578; 0 reused]
+Checking GinibreProducts.Estimates.SideWeightTail
+Checker slot: 12/12; checker PID: 43964
+Checking Lean source: GinibreProducts/Estimates/SideWeightTail.lean
+Completed GinibreProducts.Estimates.SideWeightTail [37/578; 0 reused]
+Checking GinibreProducts.Ribbon.TreeGraph
+Checker slot: 6/12; checker PID: 51868
+Checking Lean source: GinibreProducts/Ribbon/TreeGraph.lean
+Completed GinibreProducts.Ribbon.TreeGraph [38/578; 0 reused]
+Starting GinibreProducts.Ribbon.FlagIsoIncidence [10/12 running; 38/578 complete]
+Checking GinibreProducts.Series.BivariateChain
+Checker slot: 3/12; checker PID: 35712
+Checking Lean source: GinibreProducts/Series/BivariateChain.lean
+Completed GinibreProducts.Series.BivariateChain [39/578; 0 reused]
+Starting GinibreProducts.Ribbon.FlagLeafGraph [10/12 running; 39/578 complete]
+Starting GinibreProducts.Ribbon.PruningTransport [11/12 running; 39/578 complete]
+Checking GinibreProducts.Ribbon.CoreForest
+Checker slot: 8/12; checker PID: 57780
+Checking Lean source: GinibreProducts/Ribbon/CoreForest.lean
+Completed GinibreProducts.Ribbon.CoreForest [40/578; 0 reused]
+Starting GinibreProducts.Series.ContourGluing [11/12 running; 40/578 complete]
+Checking GinibreProducts.Ribbon.VertexPresentation
+Checker slot: 2/12; checker PID: 37788
+Checking Lean source: GinibreProducts/Ribbon/VertexPresentation.lean
+Completed GinibreProducts.Ribbon.VertexPresentation [41/578; 0 reused]
+Checking GinibreProducts.Probability.WickMatching
+Checker slot: 1/12; checker PID: 67288
+Checking Lean source: GinibreProducts/Probability/WickMatching.lean
+Completed GinibreProducts.Probability.WickMatching [42/578; 0 reused]
+Starting GinibreProducts.Cumulants.MatchingGluing [10/12 running; 42/578 complete]
+Starting GinibreProducts.Probability.RealWick [11/12 running; 42/578 complete]
+Starting GinibreProducts.Decorations.VertexCorners [12/12 running; 42/578 complete]
+Checking GinibreProducts.Ribbon.FlagLeafBoundary
+Checker slot: 10/12; checker PID: 40928
+Checking Lean source: GinibreProducts/Ribbon/FlagLeafBoundary.lean
+Completed GinibreProducts.Ribbon.FlagLeafBoundary [43/578; 0 reused]
+Checking GinibreProducts.Ribbon.FlagLeafConstructors
+Checker slot: 9/12; checker PID: 53156
+Checking Lean source: GinibreProducts/Ribbon/FlagLeafConstructors.lean
+Completed GinibreProducts.Ribbon.FlagLeafConstructors [44/578; 0 reused]
+Starting GinibreProducts.Ribbon.TreeNormalForm [11/12 running; 44/578 complete]
+Starting GinibreProducts.Tails.MatchingInsertion [12/12 running; 44/578 complete]
+Checking GinibreProducts.Ribbon.SignedLeaf
+Checker slot: 11/12; checker PID: 29224
+Checking Lean source: GinibreProducts/Ribbon/SignedLeaf.lean
+Completed GinibreProducts.Ribbon.SignedLeaf [45/578; 0 reused]
+Starting GinibreProducts.Estimates.SingularRegularStability [12/12 running; 45/578 complete]
+Checking GinibreProducts.Ribbon.FlagIsoIncidence
+Checker slot: 6/12; checker PID: 44156
+Checking Lean source: GinibreProducts/Ribbon/FlagIsoIncidence.lean
+Completed GinibreProducts.Ribbon.FlagIsoIncidence [46/578; 0 reused]
+Starting GinibreProducts.Ribbon.SignedRelabel [12/12 running; 46/578 complete]
+Checking GinibreProducts.Ribbon.PruningTransport
+Checker slot: 3/12; checker PID: 68764
+Checking Lean source: GinibreProducts/Ribbon/PruningTransport.lean
+Completed GinibreProducts.Ribbon.PruningTransport [47/578; 0 reused]
+Starting GinibreProducts.Ribbon.DirectEnumeration [12/12 running; 47/578 complete]
+Checking GinibreProducts.Ribbon.FlagLeafGraph
+Waiting in the shared checker queue: GinibreProducts/Ribbon/FlagLeafGraph.lean
+Checker slot: 7/12; checker PID: 18316
+Checking Lean source: GinibreProducts/Ribbon/FlagLeafGraph.lean
+Completed GinibreProducts.Ribbon.FlagLeafGraph [48/578; 0 reused]
+Starting GinibreProducts.Ribbon.FlagLeafConsequences [12/12 running; 48/578 complete]
+Checking GinibreProducts.Series.CriticalMass
+Checker slot: 5/12; checker PID: 48440
+Checking Lean source: GinibreProducts/Series/CriticalMass.lean
+Completed GinibreProducts.Series.CriticalMass [49/578; 0 reused]
+Starting GinibreProducts.Series.ChainCriticalMass [12/12 running; 49/578 complete]
+Checking GinibreProducts.Decorations.VertexCorners
+Checker slot: 12/12; checker PID: 34800
+Checking Lean source: GinibreProducts/Decorations/VertexCorners.lean
+Completed GinibreProducts.Decorations.VertexCorners [50/578; 0 reused]
+Starting GinibreProducts.Ribbon.RibbonPruning [12/12 running; 50/578 complete]
+Checking GinibreProducts.Estimates.Stirling
+Checker slot: 4/12; checker PID: 41448
+Checking Lean source: GinibreProducts/Estimates/Stirling.lean
+Completed GinibreProducts.Estimates.Stirling [51/578; 0 reused]
+Starting GinibreProducts.Estimates.FussBinomial [12/12 running; 51/578 complete]
+Checking GinibreProducts.Series.ContourGluing
+Checker slot: 2/12; checker PID: 53552
+Checking Lean source: GinibreProducts/Series/ContourGluing.lean
+Completed GinibreProducts.Series.ContourGluing [52/578; 0 reused]
+Starting GinibreProducts.Estimates.BCoefficientAsymptotic [12/12 running; 52/578 complete]
+Checking GinibreProducts.Ribbon.TreeNormalForm
+Checker slot: 9/12; checker PID: 52828
+Checking Lean source: GinibreProducts/Ribbon/TreeNormalForm.lean
+Completed GinibreProducts.Ribbon.TreeNormalForm [53/578; 0 reused]
+Starting GinibreProducts.Ribbon.FirstReturn [12/12 running; 53/578 complete]
+Checking GinibreProducts.Ribbon.DirectEnumeration
+Checker slot: 3/12; checker PID: 71308
+Checking Lean source: GinibreProducts/Ribbon/DirectEnumeration.lean
+Completed GinibreProducts.Ribbon.DirectEnumeration [54/578; 0 reused]
+Starting GinibreProducts.Ribbon.FlagLeafFirstReturn [12/12 running; 54/578 complete]
+Checking GinibreProducts.Ribbon.FlagLeafConsequences
+Checker slot: 7/12; checker PID: 33320
+Checking Lean source: GinibreProducts/Ribbon/FlagLeafConsequences.lean
+Completed GinibreProducts.Ribbon.FlagLeafConsequences [55/578; 0 reused]
+Starting GinibreProducts.Ribbon.OrientedCorners [12/12 running; 55/578 complete]
+Checking GinibreProducts.Ribbon.SignedRelabel
+Checker slot: 6/12; checker PID: 68360
+Checking Lean source: GinibreProducts/Ribbon/SignedRelabel.lean
+Completed GinibreProducts.Ribbon.SignedRelabel [56/578; 0 reused]
+Starting GinibreProducts.Ribbon.CyclicLeafCoordinates [12/12 running; 56/578 complete]
+Checking GinibreProducts.Cumulants.MatchingGluing
+Waiting in the shared checker queue: GinibreProducts/Cumulants/MatchingGluing.lean
+Checker slot: 8/12; checker PID: 29308
+Checking Lean source: GinibreProducts/Cumulants/MatchingGluing.lean
+Completed GinibreProducts.Cumulants.MatchingGluing [57/578; 0 reused]
+Checking GinibreProducts.Probability.RealWick
+Checker slot: 1/12; checker PID: 7308
+Checking Lean source: GinibreProducts/Probability/RealWick.lean
+Completed GinibreProducts.Probability.RealWick [58/578; 0 reused]
+Starting GinibreProducts.Cumulants.FaceConnectivity [11/12 running; 58/578 complete]
+Starting GinibreProducts.Cumulants.MatchingWeights [12/12 running; 58/578 complete]
+Checking GinibreProducts.Ribbon.RibbonPruning
+Checker slot: 12/12; checker PID: 68816
+Checking Lean source: GinibreProducts/Ribbon/RibbonPruning.lean
+Completed GinibreProducts.Ribbon.RibbonPruning [59/578; 0 reused]
+Starting GinibreProducts.Probability.TraceWick [12/12 running; 59/578 complete]
+Checking GinibreProducts.Tails.MatchingInsertion
+Waiting in the shared checker queue: GinibreProducts/Tails/MatchingInsertion.lean
+Checker slot: 10/12; checker PID: 70572
+Checking Lean source: GinibreProducts/Tails/MatchingInsertion.lean
+Completed GinibreProducts.Tails.MatchingInsertion [60/578; 0 reused]
+Starting GinibreProducts.Probability.MatchingIndicators [12/12 running; 60/578 complete]
+Checking GinibreProducts.Estimates.SingularRegularStability
+Checker slot: 11/12; checker PID: 53268
+Checking Lean source: GinibreProducts/Estimates/SingularRegularStability.lean
+Completed GinibreProducts.Estimates.SingularRegularStability [61/578; 0 reused]
+Starting GinibreProducts.Ribbon.PruningCornerComponents [12/12 running; 61/578 complete]
+Checking GinibreProducts.Ribbon.FlagLeafFirstReturn
+Checker slot: 3/12; checker PID: 57036
+Checking Lean source: GinibreProducts/Ribbon/FlagLeafFirstReturn.lean
+Completed GinibreProducts.Ribbon.FlagLeafFirstReturn [62/578; 0 reused]
+Checking GinibreProducts.Ribbon.FirstReturn
+Checker slot: 9/12; checker PID: 51896
+Checking Lean source: GinibreProducts/Ribbon/FirstReturn.lean
+Completed GinibreProducts.Ribbon.FirstReturn [63/578; 0 reused]
+Checking GinibreProducts.Ribbon.OrientedCorners
+Checker slot: 7/12; checker PID: 45524
+Checking Lean source: GinibreProducts/Ribbon/OrientedCorners.lean
+Completed GinibreProducts.Ribbon.OrientedCorners [64/578; 0 reused]
+Starting GinibreProducts.Ribbon.PruningFlagCarrier [10/12 running; 64/578 complete]
+Starting GinibreProducts.Ribbon.PruningHistory [11/12 running; 64/578 complete]
+Starting GinibreProducts.Ribbon.Suppression [12/12 running; 64/578 complete]
+Checking GinibreProducts.Ribbon.CyclicLeafCoordinates
+Checker slot: 6/12; checker PID: 6136
+Checking Lean source: GinibreProducts/Ribbon/CyclicLeafCoordinates.lean
+Completed GinibreProducts.Ribbon.CyclicLeafCoordinates [65/578; 0 reused]
+Starting GinibreProducts.Ribbon.TreeRibbon [12/12 running; 65/578 complete]
+Checking GinibreProducts.Series.ChainCriticalMass
+Checker slot: 5/12; checker PID: 2248
+Checking Lean source: GinibreProducts/Series/ChainCriticalMass.lean
+Completed GinibreProducts.Series.ChainCriticalMass [66/578; 0 reused]
+Starting GinibreProducts.Decorations.EndChainMass [12/12 running; 66/578 complete]
+Checking GinibreProducts.Estimates.FussBinomial
+Checker slot: 4/12; checker PID: 68812
+Checking Lean source: GinibreProducts/Estimates/FussBinomial.lean
+Completed GinibreProducts.Estimates.FussBinomial [67/578; 0 reused]
+Starting GinibreProducts.Estimates.FussBounds [12/12 running; 67/578 complete]
+Checking GinibreProducts.Estimates.BCoefficientAsymptotic
+Checker slot: 2/12; checker PID: 70780
+Checking Lean source: GinibreProducts/Estimates/BCoefficientAsymptotic.lean
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Completed GinibreProducts.Estimates.BCoefficientAsymptotic [68/578; 0 reused]
+Starting GinibreProducts.Series.ContourLeaf [12/12 running; 68/578 complete]
+Checking GinibreProducts.Ribbon.PruningCornerComponents
+Checker slot: 11/12; checker PID: 52880
+Checking Lean source: GinibreProducts/Ribbon/PruningCornerComponents.lean
+Completed GinibreProducts.Ribbon.PruningCornerComponents [69/578; 0 reused]
+Starting GinibreProducts.Tails.AlternatingCycles [12/12 running; 69/578 complete]
+Checking GinibreProducts.Ribbon.PruningHistory
+Checker slot: 3/12; checker PID: 49092
+Checking Lean source: GinibreProducts/Ribbon/PruningHistory.lean
+Completed GinibreProducts.Ribbon.PruningHistory [70/578; 0 reused]
+Starting GinibreProducts.Decorations.CriticalTreeBounds [12/12 running; 70/578 complete]
+Checking GinibreProducts.Ribbon.PruningFlagCarrier
+Checker slot: 7/12; checker PID: 53080
+Checking Lean source: GinibreProducts/Ribbon/PruningFlagCarrier.lean
+Completed GinibreProducts.Ribbon.PruningFlagCarrier [71/578; 0 reused]
+Checking GinibreProducts.Cumulants.FaceConnectivity
+Checker slot: 1/12; checker PID: 8636
+Checking Lean source: GinibreProducts/Cumulants/FaceConnectivity.lean
+Completed GinibreProducts.Cumulants.FaceConnectivity [72/578; 0 reused]
+Starting GinibreProducts.Decorations.DirectCodeMass [11/12 running; 72/578 complete]
+Checking GinibreProducts.Ribbon.TreeRibbon
+Checker slot: 6/12; checker PID: 44992
+Checking Lean source: GinibreProducts/Ribbon/TreeRibbon.lean
+Completed GinibreProducts.Ribbon.TreeRibbon [73/578; 0 reused]
+Starting GinibreProducts.Decorations.DirectCornerCounts [11/12 running; 73/578 complete]
+Checking GinibreProducts.Cumulants.MatchingWeights
+Checker slot: 8/12; checker PID: 5984
+Checking Lean source: GinibreProducts/Cumulants/MatchingWeights.lean
+Completed GinibreProducts.Cumulants.MatchingWeights [74/578; 0 reused]
+Checking GinibreProducts.Ribbon.Suppression
+Checker slot: 9/12; checker PID: 64796
+Checking Lean source: GinibreProducts/Ribbon/Suppression.lean
+Completed GinibreProducts.Ribbon.Suppression [75/578; 0 reused]
+Starting GinibreProducts.Cumulants.PairingComponents [10/12 running; 75/578 complete]
+Checking GinibreProducts.Probability.TraceWick
+Checker slot: 12/12; checker PID: 37200
+Checking Lean source: GinibreProducts/Probability/TraceWick.lean
+Completed GinibreProducts.Probability.TraceWick [76/578; 0 reused]
+Starting GinibreProducts.Probability.TraceIncidence [10/12 running; 76/578 complete]
+Checking GinibreProducts.Probability.MatchingIndicators
+Checker slot: 10/12; checker PID: 45936
+Checking Lean source: GinibreProducts/Probability/MatchingIndicators.lean
+Completed GinibreProducts.Probability.MatchingIndicators [77/578; 0 reused]
+Starting GinibreProducts.Estimates.FaceLattice [10/12 running; 77/578 complete]
+Starting GinibreProducts.Estimates.QuarterBinomial [11/12 running; 77/578 complete]
+Starting GinibreProducts.Estimates.SingularConvolution [12/12 running; 77/578 complete]
+Checking GinibreProducts.Series.ContourLeaf
+Checker slot: 2/12; checker PID: 50248
+Checking Lean source: GinibreProducts/Series/ContourLeaf.lean
+Completed GinibreProducts.Series.ContourLeaf [78/578; 0 reused]
+Starting GinibreProducts.Main.TrivalentScaling [12/12 running; 78/578 complete]
+Checking GinibreProducts.Decorations.EndChainMass
+Checker slot: 5/12; checker PID: 19044
+Checking Lean source: GinibreProducts/Decorations/EndChainMass.lean
+Completed GinibreProducts.Decorations.EndChainMass [79/578; 0 reused]
+Starting GinibreProducts.Decorations.GraphWeights [12/12 running; 79/578 complete]
+Checking GinibreProducts.Estimates.FussBounds
+Checker slot: 4/12; checker PID: 58296
+Checking Lean source: GinibreProducts/Estimates/FussBounds.lean
+Completed GinibreProducts.Estimates.FussBounds [80/578; 0 reused]
+Starting GinibreProducts.Ribbon.AttachedTreeFlagMap [12/12 running; 80/578 complete]
+Checking GinibreProducts.Tails.AlternatingCycles
+Checker slot: 11/12; checker PID: 52432
+Checking Lean source: GinibreProducts/Tails/AlternatingCycles.lean
+Completed GinibreProducts.Tails.AlternatingCycles [81/578; 0 reused]
+Starting GinibreProducts.Ribbon.CyclicBoundary [12/12 running; 81/578 complete]
+Checking GinibreProducts.Decorations.CriticalTreeBounds
+Checker slot: 3/12; checker PID: 44104
+Checking Lean source: GinibreProducts/Decorations/CriticalTreeBounds.lean
+Completed GinibreProducts.Decorations.CriticalTreeBounds [82/578; 0 reused]
+Starting GinibreProducts.Ribbon.CyclicLeafContours [12/12 running; 82/578 complete]
+Checking GinibreProducts.Decorations.DirectCodeMass
+Checker slot: 1/12; checker PID: 66720
+Checking Lean source: GinibreProducts/Decorations/DirectCodeMass.lean
+Completed GinibreProducts.Decorations.DirectCodeMass [83/578; 0 reused]
+Starting GinibreProducts.Ribbon.FaceCircuits [12/12 running; 83/578 complete]
+Checking GinibreProducts.Cumulants.PairingComponents
+Checker slot: 7/12; checker PID: 47840
+Checking Lean source: GinibreProducts/Cumulants/PairingComponents.lean
+Completed GinibreProducts.Cumulants.PairingComponents [84/578; 0 reused]
+Starting GinibreProducts.Cumulants.FaceMap [12/12 running; 84/578 complete]
+Checking GinibreProducts.Decorations.DirectCornerCounts
+Checker slot: 6/12; checker PID: 61968
+Checking Lean source: GinibreProducts/Decorations/DirectCornerCounts.lean
+Completed GinibreProducts.Decorations.DirectCornerCounts [85/578; 0 reused]
+Checking GinibreProducts.Probability.TraceIncidence
+Checker slot: 8/12; checker PID: 62592
+Checking Lean source: GinibreProducts/Probability/TraceIncidence.lean
+Completed GinibreProducts.Probability.TraceIncidence [86/578; 0 reused]
+Checking GinibreProducts.Estimates.FaceLattice
+Checker slot: 9/12; checker PID: 43180
+Checking Lean source: GinibreProducts/Estimates/FaceLattice.lean
+Completed GinibreProducts.Estimates.FaceLattice [87/578; 0 reused]
+Starting GinibreProducts.Probability.WickQuotient [10/12 running; 87/578 complete]
+Checking GinibreProducts.Estimates.SingularConvolution
+Checker slot: 12/12; checker PID: 56876
+Checking Lean source: GinibreProducts/Estimates/SingularConvolution.lean
+Completed GinibreProducts.Estimates.SingularConvolution [88/578; 0 reused]
+Starting GinibreProducts.Ribbon.TraceBoundary [10/12 running; 88/578 complete]
+Starting GinibreProducts.Probability.TraceSlotLayers [11/12 running; 88/578 complete]
+Checking GinibreProducts.Estimates.QuarterBinomial
+Checker slot: 10/12; checker PID: 3908
+Checking Lean source: GinibreProducts/Estimates/QuarterBinomial.lean
+Completed GinibreProducts.Estimates.QuarterBinomial [89/578; 0 reused]
+Checking GinibreProducts.Main.TrivalentScaling
+Checker slot: 2/12; checker PID: 65964
+Checking Lean source: GinibreProducts/Main/TrivalentScaling.lean
+Completed GinibreProducts.Main.TrivalentScaling [90/578; 0 reused]
+Starting GinibreProducts.Ribbon.FirstArrival [10/12 running; 90/578 complete]
+Checking GinibreProducts.Decorations.GraphWeights
+Checker slot: 5/12; checker PID: 29144
+Checking Lean source: GinibreProducts/Decorations/GraphWeights.lean
+Completed GinibreProducts.Decorations.GraphWeights [91/578; 0 reused]
+Starting GinibreProducts.Decorations.SideFiniteFactors [10/12 running; 91/578 complete]
+Starting GinibreProducts.Ribbon.FlagSuppression [11/12 running; 91/578 complete]
+Checking GinibreProducts.Ribbon.CyclicBoundary
+Checker slot: 11/12; checker PID: 19496
+Checking Lean source: GinibreProducts/Ribbon/CyclicBoundary.lean
+Completed GinibreProducts.Ribbon.CyclicBoundary [92/578; 0 reused]
+Checking GinibreProducts.Ribbon.AttachedTreeFlagMap
+Checker slot: 4/12; checker PID: 67560
+Checking Lean source: GinibreProducts/Ribbon/AttachedTreeFlagMap.lean
+Completed GinibreProducts.Ribbon.AttachedTreeFlagMap [93/578; 0 reused]
+Starting GinibreProducts.Ribbon.OrientedPresentation [10/12 running; 93/578 complete]
+Checking GinibreProducts.Ribbon.CyclicLeafContours
+Checker slot: 3/12; checker PID: 36152
+Checking Lean source: GinibreProducts/Ribbon/CyclicLeafContours.lean
+Completed GinibreProducts.Ribbon.CyclicLeafContours [94/578; 0 reused]
+Checking GinibreProducts.Ribbon.FaceCircuits
+Checker slot: 1/12; checker PID: 1956
+Checking Lean source: GinibreProducts/Ribbon/FaceCircuits.lean
+Completed GinibreProducts.Ribbon.FaceCircuits [95/578; 0 reused]
+Starting GinibreProducts.Ribbon.PruningCorners [9/12 running; 95/578 complete]
+Starting GinibreProducts.Ribbon.PruningFirstReturn [10/12 running; 95/578 complete]
+Starting GinibreProducts.Ribbon.SignedTree [11/12 running; 95/578 complete]
+Starting GinibreProducts.Tails.MapCount [12/12 running; 95/578 complete]
+Checking GinibreProducts.Cumulants.FaceMap
+Checker slot: 6/12; checker PID: 22808
+Checking Lean source: GinibreProducts/Cumulants/FaceMap.lean
+Completed GinibreProducts.Cumulants.FaceMap [96/578; 0 reused]
+Checking GinibreProducts.Ribbon.FirstArrival
+Checker slot: 2/12; checker PID: 11096
+Checking Lean source: GinibreProducts/Ribbon/FirstArrival.lean
+Completed GinibreProducts.Ribbon.FirstArrival [97/578; 0 reused]
+Starting GinibreProducts.Tails.RelabelAction [11/12 running; 97/578 complete]
+Checking GinibreProducts.Probability.WickQuotient
+Checker slot: 7/12; checker PID: 65916
+Checking Lean source: GinibreProducts/Probability/WickQuotient.lean
+Completed GinibreProducts.Probability.WickQuotient [98/578; 0 reused]
+Starting GinibreProducts.Decorations.ColorBounds [11/12 running; 98/578 complete]
+Checking GinibreProducts.Ribbon.OrientedPresentation
+Checker slot: 10/12; checker PID: 48020
+Checking Lean source: GinibreProducts/Ribbon/OrientedPresentation.lean
+Completed GinibreProducts.Ribbon.OrientedPresentation [99/578; 0 reused]
+Checking GinibreProducts.Ribbon.FlagSuppression
+Checker slot: 4/12; checker PID: 29288
+Checking Lean source: GinibreProducts/Ribbon/FlagSuppression.lean
+Completed GinibreProducts.Ribbon.FlagSuppression [100/578; 0 reused]
+Checking GinibreProducts.Ribbon.TraceBoundary
+Checker slot: 8/12; checker PID: 25152
+Checking Lean source: GinibreProducts/Ribbon/TraceBoundary.lean
+Completed GinibreProducts.Ribbon.TraceBoundary [101/578; 0 reused]
+Starting GinibreProducts.Ribbon.TraceGluing [9/12 running; 101/578 complete]
+Starting GinibreProducts.Decorations.DirectChainBounds [10/12 running; 101/578 complete]
+Checking GinibreProducts.Probability.TraceSlotLayers
+Checker slot: 9/12; checker PID: 42164
+Checking Lean source: GinibreProducts/Probability/TraceSlotLayers.lean
+Completed GinibreProducts.Probability.TraceSlotLayers [102/578; 0 reused]
+Starting GinibreProducts.Probability.LayerMatchings [10/12 running; 102/578 complete]
+Starting GinibreProducts.Decorations.GraphCounts [11/12 running; 102/578 complete]
+Checking GinibreProducts.Ribbon.PruningCorners
+Checker slot: 1/12; checker PID: 61384
+Checking Lean source: GinibreProducts/Ribbon/PruningCorners.lean
+Completed GinibreProducts.Ribbon.PruningCorners [103/578; 0 reused]
+Starting GinibreProducts.Estimates.FaceArithmetic [11/12 running; 103/578 complete]
+Checking GinibreProducts.Decorations.SideFiniteFactors
+Checker slot: 5/12; checker PID: 45288
+Checking Lean source: GinibreProducts/Decorations/SideFiniteFactors.lean
+Completed GinibreProducts.Decorations.SideFiniteFactors [104/578; 0 reused]
+Starting GinibreProducts.Decorations.DirectSideFactors [11/12 running; 104/578 complete]
+Checking GinibreProducts.Ribbon.PruningFirstReturn
+Checker slot: 3/12; checker PID: 37696
+Checking Lean source: GinibreProducts/Ribbon/PruningFirstReturn.lean
+Completed GinibreProducts.Ribbon.PruningFirstReturn [105/578; 0 reused]
+Checking GinibreProducts.Tails.MapCount
+Waiting in the shared checker queue: GinibreProducts/Tails/MapCount.lean
+Checker slot: 11/12; checker PID: 58248
+Checking Lean source: GinibreProducts/Tails/MapCount.lean
+Completed GinibreProducts.Tails.MapCount [106/578; 0 reused]
+Checking GinibreProducts.Ribbon.SignedTree
+Checker slot: 6/12; checker PID: 23764
+Checking Lean source: GinibreProducts/Ribbon/SignedTree.lean
+Completed GinibreProducts.Ribbon.SignedTree [107/578; 0 reused]
+Starting GinibreProducts.Decorations.RawEndBounds [9/12 running; 107/578 complete]
+Checking GinibreProducts.Decorations.ColorBounds
+Checker slot: 4/12; checker PID: 29320
+Checking Lean source: GinibreProducts/Decorations/ColorBounds.lean
+Completed GinibreProducts.Decorations.ColorBounds [108/578; 0 reused]
+Checking GinibreProducts.Tails.RelabelAction
+Checker slot: 2/12; checker PID: 68672
+Checking Lean source: GinibreProducts/Tails/RelabelAction.lean
+Completed GinibreProducts.Tails.RelabelAction [109/578; 0 reused]
+Starting GinibreProducts.Decorations.TerminalColorIndex [8/12 running; 109/578 complete]
+Starting GinibreProducts.Estimates.KernelReordering [9/12 running; 109/578 complete]
+Starting GinibreProducts.Estimates.QuarterSmall [10/12 running; 109/578 complete]
+Starting GinibreProducts.Estimates.SingularBinomial [11/12 running; 109/578 complete]
+Checking GinibreProducts.Decorations.GraphCounts
+Waiting in the shared checker queue: GinibreProducts/Decorations/GraphCounts.lean
+Checker slot: 1/12; checker PID: 42808
+Checking Lean source: GinibreProducts/Decorations/GraphCounts.lean
+Completed GinibreProducts.Decorations.GraphCounts [110/578; 0 reused]
+Starting GinibreProducts.Limits.GraphConvolution [11/12 running; 110/578 complete]
+Checking GinibreProducts.Ribbon.TraceGluing
+Checker slot: 7/12; checker PID: 37076
+Checking Lean source: GinibreProducts/Ribbon/TraceGluing.lean
+Completed GinibreProducts.Ribbon.TraceGluing [111/578; 0 reused]
+Starting GinibreProducts.Ribbon.WordLevel [11/12 running; 111/578 complete]
+Checking GinibreProducts.Decorations.DirectChainBounds
+Checker slot: 8/12; checker PID: 27652
+Checking Lean source: GinibreProducts/Decorations/DirectChainBounds.lean
+Completed GinibreProducts.Decorations.DirectChainBounds [112/578; 0 reused]
+Starting GinibreProducts.Ribbon.TraceFaceOrbit [11/12 running; 112/578 complete]
+Checking GinibreProducts.Estimates.FaceArithmetic
+Checker slot: 5/12; checker PID: 61436
+Checking Lean source: GinibreProducts/Estimates/FaceArithmetic.lean
+Completed GinibreProducts.Estimates.FaceArithmetic [113/578; 0 reused]
+Starting GinibreProducts.Limits.SingularProductAsymptotic [11/12 running; 113/578 complete]
+Checking GinibreProducts.Probability.LayerMatchings
+Checker slot: 9/12; checker PID: 52232
+Checking Lean source: GinibreProducts/Probability/LayerMatchings.lean
+Completed GinibreProducts.Probability.LayerMatchings [114/578; 0 reused]
+Starting GinibreProducts.Model.ScaleAsymptotics [11/12 running; 114/578 complete]
+Starting GinibreProducts.Probability.LayerCorners [12/12 running; 114/578 complete]
+Checking GinibreProducts.Decorations.DirectSideFactors
+Checker slot: 3/12; checker PID: 26608
+Checking Lean source: GinibreProducts/Decorations/DirectSideFactors.lean
+Completed GinibreProducts.Decorations.DirectSideFactors [115/578; 0 reused]
+Checking GinibreProducts.Decorations.RawEndBounds
+Checker slot: 4/12; checker PID: 63000
+Checking Lean source: GinibreProducts/Decorations/RawEndBounds.lean
+Completed GinibreProducts.Decorations.RawEndBounds [116/578; 0 reused]
+Starting GinibreProducts.Ribbon.BoundaryEnumeration [11/12 running; 116/578 complete]
+Starting GinibreProducts.Ribbon.BoundaryGap [12/12 running; 116/578 complete]
+Checking GinibreProducts.Decorations.TerminalColorIndex
+Checker slot: 2/12; checker PID: 8092
+Checking Lean source: GinibreProducts/Decorations/TerminalColorIndex.lean
+Completed GinibreProducts.Decorations.TerminalColorIndex [117/578; 0 reused]
+Starting GinibreProducts.Ribbon.FlagSuppressionGraph [12/12 running; 117/578 complete]
+Checking GinibreProducts.Estimates.KernelReordering
+Checker slot: 6/12; checker PID: 18848
+Checking Lean source: GinibreProducts/Estimates/KernelReordering.lean
+Completed GinibreProducts.Estimates.KernelReordering [118/578; 0 reused]
+Starting GinibreProducts.Ribbon.PruningCornerArrival [12/12 running; 118/578 complete]
+Checking GinibreProducts.Estimates.SingularBinomial
+Checker slot: 11/12; checker PID: 13844
+Checking Lean source: GinibreProducts/Estimates/SingularBinomial.lean
+Completed GinibreProducts.Estimates.SingularBinomial [119/578; 0 reused]
+Starting GinibreProducts.Ribbon.PruningHistoryInvariants [12/12 running; 119/578 complete]
+Checking GinibreProducts.Limits.GraphConvolution
+Checker slot: 1/12; checker PID: 16888
+Checking Lean source: GinibreProducts/Limits/GraphConvolution.lean
+Completed GinibreProducts.Limits.GraphConvolution [120/578; 0 reused]
+Checking GinibreProducts.Estimates.QuarterSmall
+Waiting in the shared checker queue: GinibreProducts/Estimates/QuarterSmall.lean
+Checker slot: 10/12; checker PID: 27608
+Checking Lean source: GinibreProducts/Estimates/QuarterSmall.lean
+Completed GinibreProducts.Estimates.QuarterSmall [121/578; 0 reused]
+Starting GinibreProducts.Ribbon.PruningSideFibres [11/12 running; 121/578 complete]
+Starting GinibreProducts.Ribbon.SignedTreeNoncrossing [12/12 running; 121/578 complete]
+Checking GinibreProducts.Ribbon.WordLevel
+Checker slot: 7/12; checker PID: 48528
+Checking Lean source: GinibreProducts/Ribbon/WordLevel.lean
+Completed GinibreProducts.Ribbon.WordLevel [122/578; 0 reused]
+Checking GinibreProducts.Ribbon.TraceFaceOrbit
+Checker slot: 8/12; checker PID: 59196
+Checking Lean source: GinibreProducts/Ribbon/TraceFaceOrbit.lean
+Completed GinibreProducts.Ribbon.TraceFaceOrbit [123/578; 0 reused]
+Starting GinibreProducts.Ribbon.TraceLevels [11/12 running; 123/578 complete]
+Starting GinibreProducts.Ribbon.StartPresentation [12/12 running; 123/578 complete]
+Checking GinibreProducts.Ribbon.BoundaryEnumeration
+Checker slot: 4/12; checker PID: 56528
+Checking Lean source: GinibreProducts/Ribbon/BoundaryEnumeration.lean
+Completed GinibreProducts.Ribbon.BoundaryEnumeration [124/578; 0 reused]
+Starting GinibreProducts.Tails.FreeOrbit [12/12 running; 124/578 complete]
+Checking GinibreProducts.Ribbon.BoundaryGap
+Checker slot: 12/12; checker PID: 36352
+Checking Lean source: GinibreProducts/Ribbon/BoundaryGap.lean
+Completed GinibreProducts.Ribbon.BoundaryGap [125/578; 0 reused]
+Checking GinibreProducts.Model.ScaleAsymptotics
+Checker slot: 9/12; checker PID: 41816
+Checking Lean source: GinibreProducts/Model/ScaleAsymptotics.lean
+Completed GinibreProducts.Model.ScaleAsymptotics [126/578; 0 reused]
+Checking GinibreProducts.Ribbon.FlagSuppressionGraph
+Checker slot: 2/12; checker PID: 15548
+Checking Lean source: GinibreProducts/Ribbon/FlagSuppressionGraph.lean
+Completed GinibreProducts.Ribbon.FlagSuppressionGraph [127/578; 0 reused]
+Starting GinibreProducts.Tails.LabeledDescriptionBound [10/12 running; 127/578 complete]
+Starting GinibreProducts.Tails.MapCountFinalArithmetic [11/12 running; 127/578 complete]
+Checking GinibreProducts.Probability.LayerCorners
+Checker slot: 3/12; checker PID: 24508
+Checking Lean source: GinibreProducts/Probability/LayerCorners.lean
+Completed GinibreProducts.Probability.LayerCorners [128/578; 0 reused]
+Checking GinibreProducts.Ribbon.PruningCornerArrival
+Checker slot: 6/12; checker PID: 34664
+Checking Lean source: GinibreProducts/Ribbon/PruningCornerArrival.lean
+Completed GinibreProducts.Ribbon.PruningCornerArrival [129/578; 0 reused]
+Checking GinibreProducts.Limits.SingularProductAsymptotic
+Checker slot: 5/12; checker PID: 49008
+Checking Lean source: GinibreProducts/Limits/SingularProductAsymptotic.lean
+Completed GinibreProducts.Limits.SingularProductAsymptotic [130/578; 0 reused]
+Starting GinibreProducts.Decorations.BivariateCoefficientConvolution [9/12 running; 130/578 complete]
+Checking GinibreProducts.Ribbon.PruningHistoryInvariants
+Checker slot: 11/12; checker PID: 52448
+Checking Lean source: GinibreProducts/Ribbon/PruningHistoryInvariants.lean
+Completed GinibreProducts.Ribbon.PruningHistoryInvariants [131/578; 0 reused]
+Starting GinibreProducts.Decorations.LiteralEdgeCoefficient [9/12 running; 131/578 complete]

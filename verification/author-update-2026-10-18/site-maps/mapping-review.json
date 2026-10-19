@@ -1,0 +1,120 @@
+{
+  "status": "passed",
+  "authorFile": "C:\\Users\\Guangyi Zou\\Documents\\Codex\\2026-10-14\\tr\\reviews\\ginibre-author-update-2026-10-18\\site-maps\\author-verbatim.tex",
+  "authorSha256": "823361345096d7e018b049a7743188ffc5b088a503f060ae1c381dbf81a06b19",
+  "labels": 136,
+  "statementCount": 37,
+  "leanAnchorCount": 431,
+  "anchorDiagnostics": [],
+  "statementReferenceCount": 229,
+  "symbolCount": 109,
+  "symbolLinkCount": 500,
+  "equationLinkCount": 71,
+  "removedLabels": [],
+  "addedLabels": [],
+  "proposedMapEdits": [],
+  "mapFilesUnchanged": {
+    "lean_anchors.json": "3ffe34d0a707b1ed9954c46256163bb94dacbd5f68f13c29c60eaecc30308964",
+    "navigation_links.json": "5da5e21594b26fd9ebad569d17bd2e3b359cfcc8704d591083d5fe86f30eb5bb"
+  },
+  "keyStatements": [
+    {
+      "label": "main-theorem",
+      "byteEqualText": true,
+      "whitespaceEqual": true
+    },
+    {
+      "label": "main-limit",
+      "byteEqualText": true,
+      "whitespaceEqual": true
+    },
+    {
+      "label": "graph-integral",
+      "byteEqualText": true,
+      "whitespaceEqual": true
+    },
+    {
+      "label": "marked-corner-pointing-identity",
+      "byteEqualText": true,
+      "whitespaceEqual": true
+    },
+    {
+      "label": "critical-level-sum",
+      "byteEqualText": true,
+      "whitespaceEqual": true
+    },
+    {
+      "label": "fixed-diagram-limit",
+      "byteEqualText": true,
+      "whitespaceEqual": true
+    },
+    {
+      "label": "all-graph-bound",
+      "byteEqualText": true,
+      "whitespaceEqual": true
+    },
+    {
+      "label": "all-graph-tail",
+      "byteEqualText": true,
+      "whitespaceEqual": true
+    }
+  ],
+  "figureBodies": [
+    {
+      "id": "trace-word",
+      "bodyUnchanged": true,
+      "beforeSha256": "4547650d91d9f6d83ee7682de28682a7b2287bb97f78dc2e5450b722d5d1bd13",
+      "authorSha256": "4547650d91d9f6d83ee7682de28682a7b2287bb97f78dc2e5450b722d5d1bd13"
+    },
+    {
+      "id": "wick-gluing",
+      "bodyUnchanged": true,
+      "beforeSha256": "0d07ea75394c4796f079360f09a29e83df5c15f9bdc61557211ccecbc6b1e2c9",
+      "authorSha256": "0d07ea75394c4796f079360f09a29e83df5c15f9bdc61557211ccecbc6b1e2c9"
+    },
+    {
+      "id": "polygon-gluing",
+      "bodyUnchanged": true,
+      "beforeSha256": "3632188dc6d14c7deda8b62f05b5b8753dd50c4f56f136dca160251e3647fab2",
+      "authorSha256": "3632188dc6d14c7deda8b62f05b5b8753dd50c4f56f136dca160251e3647fab2"
+    },
+    {
+      "id": "ribbon-corners",
+      "bodyUnchanged": true,
+      "beforeSha256": "673ac9e741b66b52eb0d59a5fd4652bd7c5d7301c86306beb152f038a54728ed",
+      "authorSha256": "673ac9e741b66b52eb0d59a5fd4652bd7c5d7301c86306beb152f038a54728ed"
+    },
+    {
+      "id": "reduction",
+      "bodyUnchanged": true,
+      "beforeSha256": "0778fc1229f2f2b3593f94c64f967b266a6ee8b097f26a3e2d7c0fd38fc75cac",
+      "authorSha256": "0778fc1229f2f2b3593f94c64f967b266a6ee8b097f26a3e2d7c0fd38fc75cac"
+    },
+    {
+      "id": "marked-reduced",
+      "bodyUnchanged": true,
+      "beforeSha256": "42c40002324b87e54139d76902d8b4be2888223782bb624077fd5d48d8de945e",
+      "authorSha256": "42c40002324b87e54139d76902d8b4be2888223782bb624077fd5d48d8de945e"
+    },
+    {
+      "id": "fuss-catalan",
+      "bodyUnchanged": true,
+      "beforeSha256": "89bfbdad169ecbe91e70a79afb3a2e7e7e79e926de7bd7d884e5ce00fdeac069",
+      "authorSha256": "89bfbdad169ecbe91e70a79afb3a2e7e7e79e926de7bd7d884e5ce00fdeac069"
+    },
+    {
+      "id": "corner-factors",
+      "bodyUnchanged": true,
+      "beforeSha256": "ce2d2a63a583d0925dd141f18c9ff0aa941417974ae648ce794534e544879c6f",
+      "authorSha256": "ce2d2a63a583d0925dd141f18c9ff0aa941417974ae648ce794534e544879c6f"
+    },
+    {
+      "id": "chain-decoration",
+      "bodyUnchanged": false,
+      "beforeSha256": "9bb53a9484fb0d54c6b89176c63e342e1da57791c11df0810e0293ea5b3387bf",
+      "authorSha256": "4ceba24e92cd5b9ef972d37f8007d97aa49cff461cb3c6f0599994d3eca2bda8"
+    }
+  ],
+  "formalScope": "Unchanged. Direct retained-graph coefficient envelopes and individual graph analytic limits remain components-only; do not promote old minimum-degree-three graph theorems to literal proofs of the retained-marked statements.",
+  "pruningMaps": "MarkedLeadingStratum and MarkedVertexClassInvariants have no references from anchors or navigation. Their removal needs no map edits."
+}

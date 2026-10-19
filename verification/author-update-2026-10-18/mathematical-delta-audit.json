@@ -1,0 +1,86 @@
+{
+  "scope": "Read-only delta audit and targeted mathematical interface audit; not a new full-manuscript proof-closure certification",
+  "authorSourceSHA256": "823361345096d7e018b049a7743188ffc5b088a503f060ae1c381dbf81a06b19",
+  "labelsBefore": 136,
+  "labelsAfter": 136,
+  "labelsAdded": [],
+  "labelsRemoved": [],
+  "statementsBefore": 37,
+  "statementsAfter": 37,
+  "mainTheoremChanged": false,
+  "newHypothesesOrStrengthening": false,
+  "sourceDrivenObsoleteLeanInterfaces": [],
+  "criticalStatementLedger": [
+    {
+      "label": "main-theorem",
+      "newLine": 910,
+      "statementSourceUnchanged": true,
+      "sha256": "7a4ba02f0b3dd7a753f3f0a30c8fa8d68d5bdd251870d15aa3bf3c18c67adf72"
+    },
+    {
+      "label": "pruning-suppression-definition",
+      "newLine": 1052,
+      "statementSourceUnchanged": true,
+      "sha256": "ee6581230563432f71498177b12b69670a621de2d09f9a1c0ba3216e50d2eb9d"
+    },
+    {
+      "label": "reduced-graph-lemma",
+      "newLine": 1093,
+      "statementSourceUnchanged": true,
+      "sha256": "df12678383515b8f931680531a836a5c90a0e5aa2c95a75e5db23a4944bfe077"
+    },
+    {
+      "label": "marked-reduction-fibre-definition",
+      "newLine": 1118,
+      "statementSourceUnchanged": true,
+      "sha256": "d9e7d0f1a6ff4966b8593a918e632e8e9bde02542ccaf93a4a46184df98348fc"
+    },
+    {
+      "label": "fuss-catalan-tree-series",
+      "newLine": 1175,
+      "statementSourceUnchanged": true,
+      "sha256": "c24c261a80ab5f4c15fd594a79348eb63c060bde16641114e925b10285d7a519"
+    },
+    {
+      "label": "corner-factor-lemma",
+      "newLine": 1204,
+      "statementSourceUnchanged": true,
+      "sha256": "0934887179124fb6f1d5d0ae7768682e607f10ef9779e63c1dbcc00ca3ed3741"
+    },
+    {
+      "label": "chain-coefficient-bounds",
+      "newLine": 1461,
+      "statementSourceUnchanged": false,
+      "sha256": "af16f03835b0a084b0b3fdcc6cac556fa351820e7437163d46f6a4da5059e951"
+    },
+    {
+      "label": "pointed-corner-coefficients",
+      "newLine": 1656,
+      "statementSourceUnchanged": true,
+      "sha256": "d474bf6f5aff4986f1aff7f25eba3631a652f9d2a2380c32a4612e0c0af8c59e"
+    },
+    {
+      "label": "chain-multiplier-convolution",
+      "newLine": 1698,
+      "statementSourceUnchanged": true,
+      "sha256": "970dcd5ecb6854146df9cc7485a50931c3b6fed114039a82d15f7d8e62ea0797"
+    },
+    {
+      "label": "fixed-diagram-limit",
+      "newLine": 2065,
+      "statementSourceUnchanged": true,
+      "sha256": "844b5887196f3a77a06f57a261a1a462de9712a498b0752c213a2631eb61c499"
+    },
+    {
+      "label": "all-graph-bound",
+      "newLine": 2186,
+      "statementSourceUnchanged": true,
+      "sha256": "f0d440a2d7270307da1a5418cd97ef42a20d8cc909a3355b15c704d8610a4069"
+    }
+  ],
+  "findings": [],
+  "figureChanges": [
+    "chain-decoration: remove 6 x/y node labels in panels (b),(c); all other embedded figure bodies unchanged"
+  ],
+  "status": "delta-reviewed-no-new-mathematical-defect-identified"
+}

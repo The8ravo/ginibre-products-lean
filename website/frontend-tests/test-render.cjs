@@ -175,6 +175,51 @@ verifyRecord('pending', true);
 verifyRecord('verified', false);
 verifyRecord('verified', true);
 
+// A source-continuity record retains the prior evidence without claiming a new build.
+const indexedModules = context.state.modules;
+context.state.modules = Array.from({ length: 578 }, () => ({}));
+function verifyPreviousRecord(unchanged, fresh = false) {
+  context.record = {
+    status: 'previously-verified', sourceClosureFreshlyBuilt: fresh,
+    mainProofSourceClosureUnchanged: unchanged, mainProofModules: 539,
+    compilerExitCode: 0, modulesVerified: 580, auditedClosedTargets: 2,
+    checkedUtc: '2026-10-19T01:58:51Z',
+    certificateUrl: 'downloads/verification.json', buildLogUrl: 'downloads/verification-build.log',
+    priorCertificateUrl: 'downloads/previous-verification.json',
+    priorBuildLogUrl: 'downloads/previous-verification-build.log',
+  };
+  vm.runInContext('renderVerification(record)', context);
+  const root = elements.get('verification-content');
+  const links = walk(root).filter((el) => el.tagName === 'A');
+  const inherited = unchanged === true && fresh === false;
+  assert.equal(elements.get('sidebar-status').textContent, inherited ? 'Previously verified' : 'Verification pending');
+  assert.ok(!root.textContent.includes('Build verified'), 'A non-fresh record never claims a new verified build');
+  assert.equal(links.some((el) => el.href.endsWith('/downloads/previous-verification.json')), inherited);
+  assert.equal(links.some((el) => el.href.endsWith('/downloads/previous-verification-build.log')), inherited);
+  if (inherited) {
+    assert.ok(root.textContent.includes('Previous verification retained'));
+    assert.ok(root.textContent.includes('No new Lean build was run, as requested'));
+    assert.ok(root.textContent.includes('current source index contains 578 modules'));
+    assert.ok(root.textContent.includes('539-module main proof source closure is unchanged'));
+    const terms = root.querySelector('.verification-table').children;
+    const rows = new Map(Array.from({ length: terms.length / 2 }, (_, i) => [terms[2 * i].textContent, terms[2 * i + 1].textContent]));
+    assert.equal(rows.get('Current modules indexed'), '578');
+    assert.equal(rows.get('Prior record · modules verified'), '580');
+    assert.equal(rows.get('Source closure freshly built'), 'No');
+    assert.ok(links.find((el) => el.href.endsWith('/downloads/previous-verification.json')).textContent.includes('Previous verification certificate'));
+    assert.ok(links.find((el) => el.href.endsWith('/downloads/previous-verification-build.log')).textContent.includes('Previous verification build log'));
+    assert.ok(hasClass(sidebar.querySelector('.status-dot'), 'prior'));
+  } else {
+    assert.ok(root.textContent.includes('Final verification pending'), 'An invalid inheritance flag falls back to pending');
+    assert.ok(hasClass(sidebar.querySelector('.status-dot'), 'pending'));
+  }
+}
+verifyPreviousRecord(true);
+verifyPreviousRecord(false);
+verifyPreviousRecord(undefined);
+verifyPreviousRecord(true, true);
+context.state.modules = indexedModules;
+
 // Deep links select their owning section immediately and keep it selected
 // while smooth scrolling crosses earlier headings, including stale IO delivery.
 const toc = node('nav');
@@ -251,4 +296,4 @@ context.location.hash = '#verification';
 vm.runInContext('handleRoute()', context);
 assert.equal(context.state.tocNavigation, null, 'Changing views cancels a pending scroll lock');
 assert.deepEqual(activeToc(), [], 'A non-paper view clears the contents highlight');
-console.log(`PASS: ${paper.statements.length}/${sourceStatementCount} actual manuscript anchors, ${paper.figures.length}/${sourceFigureCount} registered illustrations, ${linkCount} exact source links with published locations/hashes, roles/notes/source actions, four certificate gates, and deep-link TOC navigation.`);
+console.log(`PASS: ${paper.statements.length}/${sourceStatementCount} actual manuscript anchors, ${paper.figures.length}/${sourceFigureCount} registered illustrations, ${linkCount} exact source links with published locations/hashes, roles/notes/source actions, fresh/pending and inherited-verification gates, and deep-link TOC navigation.`);

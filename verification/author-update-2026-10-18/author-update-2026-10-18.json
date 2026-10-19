@@ -1,0 +1,223 @@
+{
+  "status": "passed",
+  "checkedUtc": "2026-10-19T02:49:58.387438+00:00",
+  "scope": "Author-supplied TeX update, faithful figures and removal of two unreferenced Lean modules.",
+  "canonicalSourceSha256": "bf882d0db345dd5543aa6513392a7e5428f5dd499289f627d8f8beb9a6fd3874",
+  "desktopStandaloneSourceSha256": "823361345096d7e018b049a7743188ffc5b088a503f060ae1c381dbf81a06b19",
+  "annotatedSourceSha256": "974c67fe4b33e035d8be230d0f53f239b66a103d112e6bb7b68c2dee71de8a29",
+  "downloadAnnotatedTexSha256": "974c67fe4b33e035d8be230d0f53f239b66a103d112e6bb7b68c2dee71de8a29",
+  "pdfSha256": "fc5364e7d63d0bc3c35594de1a7c942dd86d140d31c3cbd6da21254602b8caa6",
+  "pdfPages": 32,
+  "authorSourcePreservedByteExactly": true,
+  "mainTheoremUnchanged": true,
+  "counts": {
+    "currentModules": 578,
+    "priorVerifiedModules": 580,
+    "mainProofModulesUnchanged": 539,
+    "statements": 37,
+    "figures": 9,
+    "labels": 136,
+    "leanAnchors": 431,
+    "symbols": 109,
+    "symbolOccurrences": 500
+  },
+  "leanVerification": {
+    "status": "previously-verified",
+    "fullRerunCompleted": false,
+    "repeatRunCancelled": true,
+    "noLeanCommandsAfterCancellation": true,
+    "previousCheckedUtc": "2026-10-19T01:58:51.9130578Z",
+    "previousCertificateSha256": "3435310ac6eea3e5ed87ab1a9b3c60d418db8d4e9d45c33fa0ff1a3aaa4c1b3e",
+    "mainProofSourceClosureUnchanged": true,
+    "currentSourceClosureFreshlyBuilt": false
+  },
+  "leanCleanup": {
+    "status": "installed",
+    "checkedUtc": "2026-10-19T02:36:48.454163+00:00",
+    "closureBefore": 580,
+    "closureAfter": 578,
+    "mainClosureUnchanged": 539,
+    "removedModules": [
+      {
+        "module": "GinibreProducts.Ribbon.MarkedLeadingStratum",
+        "relativePath": "GinibreProducts/Ribbon/MarkedLeadingStratum.lean",
+        "sha256": "8c4e6c5836a9dba8d3a8a46bee9735f4830899890a36ef3a6772d9670316d34c",
+        "lines": 142,
+        "declarations": [
+          "HigherTrivalent",
+          "marks_bivalent_and_distinct_of_bivalentCount_eq_marks",
+          "markBivalentEquiv",
+          "markBivalentEquiv_val",
+          "faceBivalentEquiv",
+          "faceBivalentEquiv_mark",
+          "higher_vertex_unmarked_of_bivalentCount_eq_marks",
+          "edge_eq_leading_iff_bivalentCount",
+          "higherTrivalent_iff_of_flagIso",
+          "retainedClassHigherTrivalent",
+          "retainedClassHigherTrivalent_mk",
+          "retainedClass_edge_le_leading",
+          "retainedClass_edge_eq_leading_iff",
+          "retainedClassHigherTrivalent_iff_forall_representatives"
+        ],
+        "importedBy": [
+          "Audit.DirectMarked"
+        ]
+      },
+      {
+        "module": "GinibreProducts.Ribbon.MarkedVertexClassInvariants",
+        "relativePath": "GinibreProducts/Ribbon/MarkedVertexClassInvariants.lean",
+        "sha256": "0b68888d9f23d08b966529394a9dd283312d2cebebc1c1e654b1533c956387fd",
+        "lines": 73,
+        "declarations": [
+          "bivalentVertexEquiv",
+          "bivalentCount_eq_of_flagIso",
+          "bivalentCount_eq_of_isomorphic",
+          "retainedClassBivalentCount",
+          "retainedClassBivalentCount_mk",
+          "retainedClassBivalentCount_le_marks",
+          "retainedClass_edge_le_three_defect_add_bivalent",
+          "retainedClass_vertex_le_two_defect_add_bivalent"
+        ],
+        "importedBy": [
+          "GinibreProducts.Ribbon.MarkedLeadingStratum",
+          "Audit.MarkedVertices"
+        ]
+      }
+    ],
+    "edits": [
+      {
+        "module": "Audit.MarkedVertices",
+        "relativePath": "Audit/MarkedVertices.lean",
+        "oldSha256": "7da59390a8b00911c40a71884be4037aa088df1907cbf2320d1b27013eb2d1f9",
+        "newSha256": "7dc400fea6c6fa24d60425d987b2d462e296d1237e2e815a6bc2d0e06820d56a",
+        "oldAuditTargets": 48,
+        "newAuditTargets": 43,
+        "deletedLines": [
+          "import GinibreProducts.Ribbon.MarkedVertexClassInvariants",
+          "#print axioms GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.bivalentCount_eq_of_flagIso",
+          "#print axioms GinibreProducts.Ribbon.ActualMapClass.retainedClassBivalentCount",
+          "#print axioms GinibreProducts.Ribbon.ActualMapClass.retainedClassBivalentCount_le_marks",
+          "#print axioms GinibreProducts.Ribbon.ActualMapClass.retainedClass_edge_le_three_defect_add_bivalent",
+          "#print axioms GinibreProducts.Ribbon.ActualMapClass.retainedClass_vertex_le_two_defect_add_bivalent"
+        ],
+        "newlineCountsBefore": {
+          "CRLF": 0,
+          "LF": 61
+        },
+        "newlineCountsAfter": {
+          "CRLF": 0,
+          "LF": 55
+        }
+      },
+      {
+        "module": "Audit.DirectMarked",
+        "relativePath": "Audit/DirectMarked.lean",
+        "oldSha256": "ac7b7e66bc408f8ff38661a0038d9c68c3c46e1e18eee8de0dffe23a393fb29f",
+        "newSha256": "de2e5867a8aed38f3d2abeff4c14ce1fb69a972802f5048c2ccfd94ed1495b5b",
+        "oldAuditTargets": 152,
+        "newAuditTargets": 141,
+        "deletedLines": [
+          "import GinibreProducts.Ribbon.MarkedLeadingStratum",
+          "#print axioms GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.marks_bivalent_and_distinct_of_bivalentCount_eq_marks",
+          "#print axioms GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.markBivalentEquiv",
+          "#print axioms GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.faceBivalentEquiv",
+          "#print axioms GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.faceBivalentEquiv_mark",
+          "#print axioms GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.higher_vertex_unmarked_of_bivalentCount_eq_marks",
+          "#print axioms GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.edge_eq_leading_iff_bivalentCount",
+          "#print axioms GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.higherTrivalent_iff_of_flagIso",
+          "#print axioms GinibreProducts.Ribbon.ActualMapClass.retainedClassHigherTrivalent",
+          "#print axioms GinibreProducts.Ribbon.ActualMapClass.retainedClass_edge_le_leading",
+          "#print axioms GinibreProducts.Ribbon.ActualMapClass.retainedClass_edge_eq_leading_iff",
+          "#print axioms GinibreProducts.Ribbon.ActualMapClass.retainedClassHigherTrivalent_iff_forall_representatives"
+        ],
+        "newlineCountsBefore": {
+          "CRLF": 0,
+          "LF": 188
+        },
+        "newlineCountsAfter": {
+          "CRLF": 0,
+          "LF": 176
+        }
+      }
+    ],
+    "mainTheoremSourceUnchanged": true,
+    "verificationToolsChanged": false
+  },
+  "leanFormalScope": "The exact raw-plan retained-Gamma count and local components remain. The main theorem remains closed through its unchanged internal regrouping. Compact endpoint-decoration/M reindexing and the individual-Gamma analytic limit retain component-only correspondence; the stronger one-face Berry-Esseen rate remains outside the literal formal scope.",
+  "checks": {
+    "status": "passed",
+    "checkedUtc": "2026-10-19T02:48:27.906339+00:00",
+    "checks": [
+      {
+        "name": "proof-index",
+        "exitCode": 0
+      },
+      {
+        "name": "previous-verification",
+        "exitCode": 0
+      },
+      {
+        "name": "paper",
+        "exitCode": 0
+      },
+      {
+        "name": "source-package",
+        "exitCode": 0
+      },
+      {
+        "name": "math",
+        "exitCode": 0
+      },
+      {
+        "name": "parser",
+        "exitCode": 0
+      },
+      {
+        "name": "navigation",
+        "exitCode": 0
+      },
+      {
+        "name": "packaging",
+        "exitCode": 0
+      },
+      {
+        "name": "frontend-render",
+        "exitCode": 0
+      },
+      {
+        "name": "frontend-navigation",
+        "exitCode": 0
+      },
+      {
+        "name": "statement-coverage",
+        "exitCode": 0
+      },
+      {
+        "name": "navigation-coverage",
+        "exitCode": 0
+      }
+    ],
+    "currentModules": 578,
+    "priorVerifiedModules": 580,
+    "mainProofModulesUnchanged": 539,
+    "numberedStatements": 37,
+    "labels": 136,
+    "figures": 9,
+    "leanAnchors": 431,
+    "symbolOccurrences": 500,
+    "equationLinks": 71,
+    "leanCompilerInvoked": false,
+    "leanAxiomAuditInvoked": false,
+    "verificationPolicy": "previous-verification-retained-author-declined-rerun"
+  },
+  "nativeDocumentCompilation": "passed",
+  "pdfVisualReview": "passed, independently reviewed",
+  "pdfMinorWarnings": [
+    "Overfull \\hbox (4.32663pt too wide) detected at line 2100"
+  ],
+  "browserQa": {
+    "status": "live-browser-unverified",
+    "frontendRenderingTests": "passed",
+    "frontendNavigationTests": "passed"
+  }
+}

@@ -20,6 +20,7 @@ qa/*.md -text
 qa/repeat-audit/** -text
 qa/marked-vertex-review/** -text
 qa/direct-marked-review/** -text
+qa/author-update-review/** -text
 README.md -text
 scripts/README.md -text
 *.zip binary
