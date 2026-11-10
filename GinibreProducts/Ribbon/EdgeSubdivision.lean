@@ -114,9 +114,6 @@ theorem edgeSubdivisionPairing_across (σ : EdgeSubdivisionSlots ℓ → Bool)
     Bool.xor (Bool.xor b (σ s)) (σ (P.edgeSubdivisionMate ℓ hpairLength s))) = _
   rw [Bool.xor_assoc, hσ s]
 
-theorem edgeSubdivisionCanonicalSigns :
-    P.EdgeSubdivisionSigns ℓ hpairLength (fun s => P.transpose s.1) := fun _ => rfl
-
 section Boundary
 
 variable (hpos : ∀ a, 0 < ℓ a) (next : Equiv.Perm α)
@@ -276,77 +273,6 @@ theorem edgeSubdivisionFlagEmbedding_strip (σ : EdgeSubdivisionSlots ℓ → Bo
           Bool.xor true (P.edgeHolonomy a))
       rw [P.edgeSubdivisionMate_last ℓ hpairLength hpos a]
       cases P.edgeHolonomy a <;> simp [edgeSubdivisionFlagEmbedding]
-
-/-- Changing auxiliary raw signs while preserving the actual paired XOR
-does not change any endpoint, corner or strip move. -/
-def edgeSubdivisionSignsFlagIso (σ : EdgeSubdivisionSlots ℓ → Bool)
-    (hσ : P.EdgeSubdivisionSigns ℓ hpairLength σ) :
-    FlagIso ((P.edgeSubdivisionPairing ℓ hpairLength σ).flagMap (edgeSubdivisionNext ℓ hpos next))
-      ((P.edgeSubdivisionPairing ℓ hpairLength (fun s => P.transpose s.1)).flagMap
-        (edgeSubdivisionNext ℓ hpos next)) where
-  equiv := Equiv.refl _
-  map0 _ := rfl
-  map1 _ := rfl
-  map2 f := by
-    rcases f with ⟨s, b⟩
-    exact (P.edgeSubdivisionPairing_across ℓ hpairLength σ hσ s b).trans
-      (P.edgeSubdivisionPairing_across ℓ hpairLength (fun s => P.transpose s.1)
-        (P.edgeSubdivisionCanonicalSigns ℓ hpairLength) s b).symm
-
-theorem edgeSubdivisionFirst_eq_last_of_one (hone : ∀ a, ℓ a = 1) (a : α) :
-    edgeSubdivisionFirst ℓ hpos a = edgeSubdivisionLast ℓ hpos a := by
-  apply edgeSubdivisionSlot_ext
-  · rfl
-  · simp [edgeSubdivisionFirst, edgeSubdivisionLast, hone a]
-
-/-- In the length-one case every actual segment flag is its original core
-endpoint. The auxiliary raw signs may still differ from the core signs. -/
-def edgeSubdivisionOneEquiv (hone : ∀ a, ℓ a = 1) :
-    α × Bool ≃ EdgeSubdivisionSlots ℓ × Bool :=
-  Equiv.ofBijective (edgeSubdivisionFlagEmbedding ℓ hpos)
-    ⟨(edgeSubdivisionFlagEmbedding ℓ hpos).injective, by
-      rintro ⟨⟨a, i⟩, b⟩
-      refine ⟨(a, b), ?_⟩
-      cases b <;> apply Prod.ext
-      · apply edgeSubdivisionSlot_ext
-        · rfl
-        · have hi := i.isLt
-          have hz := hone a
-          change 0 = i.val
-          omega
-      · rfl
-      · apply edgeSubdivisionSlot_ext
-        · rfl
-        · have hi := i.isLt
-          have hz := hone a
-          change ℓ a - 1 = i.val
-          omega
-      · rfl⟩
-
-/-- Length-one subdivision is the actual core flag map, with no equality
-condition on individual auxiliary transpose bits. -/
-def edgeSubdivisionOneFlagIso (hone : ∀ a, ℓ a = 1)
-    (σ : EdgeSubdivisionSlots ℓ → Bool) (hσ : P.EdgeSubdivisionSigns ℓ hpairLength σ) :
-    FlagIso (P.flagMap next)
-      ((P.edgeSubdivisionPairing ℓ hpairLength σ).flagMap (edgeSubdivisionNext ℓ hpos next)) where
-  equiv := edgeSubdivisionOneEquiv ℓ hpos hone
-  map0 f := by
-    rcases f with ⟨a, b⟩
-    cases b with
-    | false =>
-        change (edgeSubdivisionLast ℓ hpos a, true) = (edgeSubdivisionFirst ℓ hpos a, true)
-        rw [edgeSubdivisionFirst_eq_last_of_one ℓ hpos hone a]
-    | true =>
-        change (edgeSubdivisionFirst ℓ hpos a, false) = (edgeSubdivisionLast ℓ hpos a, false)
-        rw [edgeSubdivisionFirst_eq_last_of_one ℓ hpos hone a]
-  map1 := P.edgeSubdivisionFlagEmbedding_corner ℓ hpairLength hpos next σ
-  map2 := P.edgeSubdivisionFlagEmbedding_strip ℓ hpairLength hpos σ hσ
-
-@[simp] theorem edgeSubdivisionOneFlagIso_apply (hone : ∀ a, ℓ a = 1)
-    (σ : EdgeSubdivisionSlots ℓ → Bool) (hσ : P.EdgeSubdivisionSigns ℓ hpairLength σ)
-    (f : P.Flag) :
-    (P.edgeSubdivisionOneFlagIso ℓ hpairLength hpos next hone σ hσ).equiv f =
-      edgeSubdivisionFlagEmbedding ℓ hpos f := rfl
 
 end Boundary
 

@@ -1,11 +1,96 @@
 import GinibreProducts.Ribbon.Flags
-import GinibreProducts.Ribbon.FlagOrbits
 import GinibreProducts.Ribbon.Multigraph
 
 /-! The finite multigraph underlying a flag map. Incidences are the
 `r2`-pairs, so loops retain two distinct incidences. -/
 
 set_option autoImplicit false
+
+namespace GinibreProducts.Ribbon
+
+/-- A family of permutations that generate the flag connectivity relation. -/
+structure PermutationSystem (Index : Type*) (Flag : Type*) where
+  generator : Index → Equiv.Perm Flag
+
+namespace PermutationSystem
+
+variable {Index Flag Other : Type*}
+
+/-- One generator step. -/
+def Step (S : PermutationSystem Index Flag) (x y : Flag) : Prop :=
+  ∃ i, S.generator i x = y
+
+/-- Flags in the same generated orbit. -/
+def Connected (S : PermutationSystem Index Flag) : Flag → Flag → Prop :=
+  Relation.EqvGen S.Step
+
+/-- The connected-component equivalence relation. -/
+def orbitSetoid (S : PermutationSystem Index Flag) : Setoid Flag :=
+  Relation.EqvGen.setoid S.Step
+
+/-- Every pair of flags belongs to one generated orbit. -/
+def IsConnected (S : PermutationSystem Index Flag) : Prop :=
+  ∀ x y, S.Connected x y
+
+variable (S : PermutationSystem Index Flag)
+
+@[refl] theorem connected_refl (x : Flag) : S.Connected x x :=
+  Relation.EqvGen.refl x
+
+theorem connected_symm {x y : Flag} (h : S.Connected x y) : S.Connected y x :=
+  Relation.EqvGen.symm x y h
+
+theorem connected_trans {x y z : Flag} (hxy : S.Connected x y)
+    (hyz : S.Connected y z) : S.Connected x z :=
+  Relation.EqvGen.trans x y z hxy hyz
+
+theorem connected_generator (i : Index) (x : Flag) :
+    S.Connected x (S.generator i x) :=
+  Relation.EqvGen.rel x _ ⟨i, rfl⟩
+
+/-- A function commuting with generators preserves generated components. -/
+theorem connected_map (T : PermutationSystem Index Other) (f : Flag → Other)
+    (hf : ∀ i x, f (S.generator i x) = T.generator i (f x))
+    {x y : Flag} (h : S.Connected x y) : T.Connected (f x) (f y) := by
+  letI : IsEquiv Other T.Connected := T.orbitSetoid.iseqv.isEquiv
+  refine Relation.EqvGen.eqvGen_le (r := S.Step)
+    (r' := Function.onFun T.Connected f) ?_ h
+  rintro a _ ⟨i, rfl⟩
+  exact Relation.EqvGen.rel _ _ ⟨i, (hf i a).symm⟩
+
+/-- Agreement of two commuting functions propagates along a generated orbit. -/
+theorem agreement_iff_of_connected (T : PermutationSystem Index Other)
+    (f g : Flag → Other)
+    (hf : ∀ i x, f (S.generator i x) = T.generator i (f x))
+    (hg : ∀ i x, g (S.generator i x) = T.generator i (g x))
+    {x y : Flag} (h : S.Connected x y) : f x = g x ↔ f y = g y := by
+  induction h with
+  | rel x y h =>
+      rcases h with ⟨i, rfl⟩
+      simp only [hf, hg, (T.generator i).injective.eq_iff]
+  | refl x => exact Iff.rfl
+  | symm x y _ ih => exact ih.symm
+  | trans x y z _ _ hxy hyz => exact hxy.trans hyz
+
+/-- On a connected system, commuting functions are determined by one value. -/
+theorem hom_ext (hS : S.IsConnected) (T : PermutationSystem Index Other)
+    (f g : Flag → Other)
+    (hf : ∀ i x, f (S.generator i x) = T.generator i (f x))
+    (hg : ∀ i x, g (S.generator i x) = T.generator i (g x))
+    (x : Flag) (hx : f x = g x) : f = g := by
+  funext y
+  exact (S.agreement_iff_of_connected T f g hf hg (hS x y)).mp hx
+
+/-- An automorphism fixing one flag of a connected system fixes every flag. -/
+theorem automorphism_eq_refl_of_fixed (hS : S.IsConnected)
+    (e : Equiv.Perm Flag)
+    (he : ∀ i x, e (S.generator i x) = S.generator i (e x))
+    (x : Flag) (hx : e x = x) : e = Equiv.refl Flag :=
+  Equiv.coe_fn_injective (S.hom_ext hS S e id he (fun _ _ => rfl) x hx)
+
+end PermutationSystem
+
+end GinibreProducts.Ribbon
 
 namespace GinibreProducts.Ribbon.FlagMap
 
@@ -101,89 +186,36 @@ private theorem adjacent_symm (G : FiniteMultigraph) {v w : G.Vertex}
 
 private theorem reachable_symm (G : FiniteMultigraph) {v w : G.Vertex}
     (h : G.Reachable v w) : G.Reachable w v := by
-  induction h with
-  | refl => exact Relation.ReflTransGen.refl
-  | tail h hstep ih =>
-      exact (Relation.ReflTransGen.single (adjacent_symm G hstep)).trans ih
+  letI : Std.Symm G.Adjacent := ⟨fun _ _ => adjacent_symm G⟩
+  change Relation.ReflTransGen G.Adjacent w v
+  exact Std.Symm.symm _ _ h
 
 /-- A flag path projects to a path in the actual incidence graph. -/
 theorem toMultigraph_reachable_of_flag_connected {f g : α₀}
     (h : M₀.system.Connected f g) :
     M₀.toMultigraph.Reachable
       (Quotient.mk M₀.vertexSetoid f) (Quotient.mk M₀.vertexSetoid g) := by
-  change Relation.EqvGen M₀.system.Step f g at h
-  induction h with
-  | rel f g h =>
-      rcases h with ⟨i, rfl⟩
-      refine Fin.cases ?_ (Fin.cases ?_ (fun _ => ?_)) i
-      · exact Relation.ReflTransGen.single
-          ⟨Quotient.mk M₀.halfedgeSetoid f, rfl, rfl⟩
-      · have heq : Quotient.mk M₀.vertexSetoid f =
-            Quotient.mk M₀.vertexSetoid (M₀.r1 f) :=
-          Quotient.sound (M₀.vertex_r1 f)
-        change M₀.toMultigraph.Reachable (Quotient.mk M₀.vertexSetoid f)
-          (Quotient.mk M₀.vertexSetoid (M₀.r1 f))
-        exact Eq.mp (congrArg (fun v : M₀.Vertex => M₀.toMultigraph.Reachable
-          (Quotient.mk M₀.vertexSetoid f) v) heq) Relation.ReflTransGen.refl
-      · have heq : Quotient.mk M₀.vertexSetoid f =
-            Quotient.mk M₀.vertexSetoid (M₀.r2 f) :=
-          Quotient.sound (M₀.vertex_r2 f)
-        change M₀.toMultigraph.Reachable (Quotient.mk M₀.vertexSetoid f)
-          (Quotient.mk M₀.vertexSetoid (M₀.r2 f))
-        exact Eq.mp (congrArg (fun v : M₀.Vertex => M₀.toMultigraph.Reachable
-          (Quotient.mk M₀.vertexSetoid f) v) heq) Relation.ReflTransGen.refl
-  | refl f => exact Relation.ReflTransGen.refl
-  | symm f g _ ih => exact reachable_symm _ ih
-  | trans f g h _ _ hfg hgh => exact hfg.trans hgh
+  let G := M₀.toMultigraph
+  let vertex := Quotient.mk M₀.vertexSetoid
+  letI : IsEquiv α₀ (Function.onFun G.Reachable vertex) :=
+    { refl := fun _ => .refl
+      symm := fun _ _ => reachable_symm G
+      trans := fun _ _ _ => Relation.ReflTransGen.trans }
+  refine Relation.EqvGen.eqvGen_le (r := M₀.system.Step)
+    (r' := Function.onFun G.Reachable vertex) ?_ h
+  rintro a _ ⟨i, rfl⟩
+  refine Fin.cases ?_ (Fin.cases ?_ (fun _ => ?_)) i
+  · exact .single ⟨Quotient.mk M₀.halfedgeSetoid a, rfl, rfl⟩
+  · exact Eq.mp (congrArg (G.Reachable (vertex a)) (Quotient.sound (M₀.vertex_r1 a))) .refl
+  · exact Eq.mp (congrArg (G.Reachable (vertex a)) (Quotient.sound (M₀.vertex_r2 a))) .refl
 
 /-- A nonempty connected flag map has a connected incidence multigraph. -/
 theorem toMultigraph_connected [Nonempty α₀] (hM : M₀.system.IsConnected) :
     M₀.toMultigraph.Connected := by
-  refine ⟨?_, ?_⟩
-  · obtain ⟨f⟩ := ‹Nonempty α₀›
-    exact ⟨Quotient.mk M₀.vertexSetoid f⟩
-  · intro v w
-    induction v using Quotient.inductionOn with
-    | h f =>
-      induction w using Quotient.inductionOn with
-      | h g => exact M₀.toMultigraph_reachable_of_flag_connected (hM f g)
-
-/-- The connected multigraph inequality applies to the actual flag model. -/
-theorem toMultigraph_defect_ge_neg_one [Nonempty α₀]
-    (hM : M₀.system.IsConnected) : -1 ≤ M₀.toMultigraph.defect :=
-  M₀.toMultigraph.defect_ge_neg_one (M₀.toMultigraph_connected hM)
+  refine ⟨Nonempty.map (Quotient.mk M₀.vertexSetoid) ‹Nonempty α₀›, ?_⟩
+  intro v w
+  obtain ⟨f, rfl⟩ := Quotient.exists_rep v
+  obtain ⟨g, rfl⟩ := Quotient.exists_rep w
+  exact M₀.toMultigraph_reachable_of_flag_connected (hM f g)
 
 end GinibreProducts.Ribbon.FlagMap
-
-namespace GinibreProducts.Ribbon.SignedPairing
-
-variable {α : Type*} (P : SignedPairing α) (next : Equiv.Perm α)
-
-/-- Preserving a polygon side and its face orientation fixes its starting
-flag. Endpoint occurrences, rather than supporting vertices, carry the mark. -/
-theorem fixed_of_side_and_orientation (e : Equiv.Perm P.Flag) (f : P.Flag)
-    (hside : (P.flagMap next).sideSetoid (e f) f)
-    (horient : (e f).2 = f.2) : e f = f := by
-  apply Prod.ext
-  · change e f = f ∨ P.along (e f) = f at hside
-    rcases hside with hside | hside
-    · exact congrArg Prod.fst hside
-    · have hfirst := congrArg Prod.fst hside
-      change (e f).1 = f.1 at hfirst
-      exact hfirst
-  · exact horient
-
-/-- A connected marked-side map has no nontrivial automorphism preserving
-the face orientation. All preservation requirements are explicit. -/
-theorem automorphism_eq_refl_of_marked_side
-    (hconn : (P.flagMap next).system.IsConnected)
-    (e : Equiv.Perm P.Flag)
-    (h0 : ∀ f, e (P.along f) = P.along (e f))
-    (h1 : ∀ f, e (P.around next f) = P.around next (e f))
-    (h2 : ∀ f, e (P.across f) = P.across (e f))
-    (f : P.Flag) (hside : (P.flagMap next).sideSetoid (e f) f)
-    (horient : (e f).2 = f.2) : e = Equiv.refl P.Flag :=
-  (P.flagMap next).automorphism_eq_refl_of_fixed hconn e h0 h1 h2 f
-    (P.fixed_of_side_and_orientation next e f hside horient)
-
-end GinibreProducts.Ribbon.SignedPairing

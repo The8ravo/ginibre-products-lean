@@ -9,7 +9,7 @@ The public closed proofs are:
 
 - `GinibreProducts.mainTheorem`, in `GinibreProducts/Main/Theorem.lean`.
 - `GinibreProducts.mainSupremum`, in the same file.
-- `GinibreProducts.traceComparisonWithWishart`, in `GinibreProducts/Main/TraceMomentBound.lean`.
+- `GinibreProducts.traceComparisonWithWishart`, in `GinibreProducts/Main/Theorem.lean`.
   It includes the uniform mixed-moment bounds stated in the November manuscript.
 
 The comparison concerns actual real-Gaussian matrix expectations, defined

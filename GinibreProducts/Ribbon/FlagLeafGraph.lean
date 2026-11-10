@@ -1,11 +1,170 @@
-import GinibreProducts.Ribbon.FlagLeafPredicates
+import GinibreProducts.Ribbon.FlagLeafPruning
+import GinibreProducts.Ribbon.FlagMultigraph
 import GinibreProducts.Ribbon.IncidenceEquiv
+
+set_option autoImplicit false
+
+/-!
+# The vertex removed by a ribbon leaf deletion
+
+The two flags at the leaf form one whole old vertex class.  An old flag is
+deleted precisely when either endpoint of its old edge lies at this vertex.
+These statements use the actual generated vertex relation and do not assume
+that distinct surviving vertices carry different numerical labels.
+-/
+
+
+namespace GinibreProducts.Ribbon.FlagMap.LocalLeafData
+
+variable {α : Type*} {M : FlagMap α} (D : M.LocalLeafData)
+
+/-- The two flags supported at the removed leaf vertex. -/
+def tipFlags (f : α) : Prop := f = D.c ∨ f = D.tip
+
+theorem tipFlags_c : D.tipFlags D.c := Or.inl rfl
+
+theorem tipFlags_tip : D.tipFlags D.tip := Or.inr rfl
+
+theorem tipFlags_r1_of {f : α} (hf : D.tipFlags f) :
+    D.tipFlags (M.r1 f) := by
+  rcases hf with rfl | rfl
+  · exact Or.inr D.r1_c
+  · exact Or.inl D.r1_tip
+
+theorem tipFlags_r2_of {f : α} (hf : D.tipFlags f) :
+    D.tipFlags (M.r2 f) := by
+  rcases hf with rfl | rfl
+  · exact Or.inr rfl
+  · exact Or.inl D.r2_tip
+
+theorem tipFlags_r1_iff (f : α) :
+    D.tipFlags (M.r1 f) ↔ D.tipFlags f := by
+  constructor
+  · intro hf
+    have hh := D.tipFlags_r1_of hf
+    rw [M.involutive1 f] at hh
+    exact hh
+  · exact D.tipFlags_r1_of
+
+theorem tipFlags_r2_iff (f : α) :
+    D.tipFlags (M.r2 f) ↔ D.tipFlags f := by
+  constructor
+  · intro hf
+    have hh := D.tipFlags_r2_of hf
+    rw [M.involutive2 f] at hh
+    exact hh
+  · exact D.tipFlags_r2_of
+
+/-- The leaf predicate is invariant under the full old vertex relation. -/
+theorem tipFlags_iff_of_vertexSetoid {f g : α} (h : M.vertexSetoid f g) :
+    D.tipFlags f ↔ D.tipFlags g := by
+  change Relation.EqvGen (fun f g => M.r1 f = g ∨ M.r2 f = g) f g at h
+  induction h with
+  | rel f g h =>
+      rcases h with rfl | rfl
+      · exact (D.tipFlags_r1_iff f).symm
+      · exact (D.tipFlags_r2_iff f).symm
+  | refl f => exact Iff.rfl
+  | symm f g _ ih => exact ih.symm
+  | trans f g h _ _ ihfg ihgh => exact ihfg.trans ihgh
+
+/-- The leaf vertex consists of exactly its two displayed flags. -/
+theorem tipFlags_iff_vertex_eq_leaf (f : α) :
+    D.tipFlags f ↔
+      (Quotient.mk M.vertexSetoid f : M.Vertex) =
+        Quotient.mk M.vertexSetoid D.c := by
+  constructor
+  · intro hf
+    rcases hf with rfl | rfl
+    · rfl
+    · exact Quotient.sound (M.vertexSetoid.symm (M.vertex_r2 D.c))
+  · intro hf
+    exact (D.tipFlags_iff_of_vertexSetoid (Quotient.exact hf)).mpr D.tipFlags_c
+
+/-- Deleting a leaf deletes precisely the flags of edges meeting its vertex. -/
+theorem removed_iff_tipFlags (f : α) :
+    D.removed f ↔ D.tipFlags f ∨ D.tipFlags (M.r0 f) := by
+  constructor
+  · intro hf
+    rcases hf with rfl | rfl | rfl | rfl
+    · exact Or.inl D.tipFlags_c
+    · exact Or.inl D.tipFlags_tip
+    · exact Or.inr (Or.inl D.r0_a)
+    · exact Or.inr (Or.inr D.r0_b)
+  · intro hf
+    rcases hf with hf | hf
+    · rcases hf with hf | hf
+      · exact Or.inl hf
+      · exact Or.inr (Or.inl hf)
+    · rcases hf with hf | hf
+      · have hfa : f = D.a := by
+          have hh := congrArg M.r0 hf
+          rw [M.involutive0 f] at hh
+          exact hh
+        exact Or.inr (Or.inr (Or.inl hfa))
+      · have hfb : f = D.b := by
+          have hh := congrArg M.r0 hf
+          rw [M.involutive0 f, D.r0_tip] at hh
+          exact hh
+        exact Or.inr (Or.inr (Or.inr hfb))
+
+theorem removed_iff_endpoint_vertex_eq_leaf (f : α) :
+    D.removed f ↔
+      (Quotient.mk M.vertexSetoid f : M.Vertex) =
+          Quotient.mk M.vertexSetoid D.c ∨
+      (Quotient.mk M.vertexSetoid (M.r0 f) : M.Vertex) =
+          Quotient.mk M.vertexSetoid D.c := by
+  rw [D.removed_iff_tipFlags, D.tipFlags_iff_vertex_eq_leaf,
+    D.tipFlags_iff_vertex_eq_leaf]
+
+/-- Both endpoint vertices of every surviving edge differ from the leaf. -/
+theorem alive_iff_endpoint_vertex_ne_leaf (f : α) :
+    ¬ D.removed f ↔
+      (Quotient.mk M.vertexSetoid f : M.Vertex) ≠
+          Quotient.mk M.vertexSetoid D.c ∧
+      (Quotient.mk M.vertexSetoid (M.r0 f) : M.Vertex) ≠
+          Quotient.mk M.vertexSetoid D.c := by
+  rw [D.removed_iff_endpoint_vertex_eq_leaf, not_or]
+
+theorem vertex_ne_leaf_of_alive {f : α} (hf : ¬ D.removed f) :
+    (Quotient.mk M.vertexSetoid f : M.Vertex) ≠
+      Quotient.mk M.vertexSetoid D.c :=
+  ((D.alive_iff_endpoint_vertex_ne_leaf f).mp hf).1
+
+section FiniteMultigraph
+
+variable {α₀ : Type} {M₀ : FlagMap α₀} [Fintype α₀]
+    (D₀ : M₀.LocalLeafData)
+
+/-- The same deletion predicate expressed in the actual finite graph. -/
+theorem removed_iff_toMultigraph_endpoint_eq_leaf (f : α₀) :
+    D₀.removed f ↔
+      M₀.toMultigraph.vertex (Quotient.mk M₀.halfedgeSetoid f) =
+          Quotient.mk M₀.vertexSetoid D₀.c ∨
+      M₀.toMultigraph.vertex
+          (M₀.toMultigraph.edgeFlip (Quotient.mk M₀.halfedgeSetoid f)) =
+          Quotient.mk M₀.vertexSetoid D₀.c := by
+  exact D₀.removed_iff_endpoint_vertex_eq_leaf f
+
+theorem alive_iff_toMultigraph_endpoint_ne_leaf (f : α₀) :
+    ¬ D₀.removed f ↔
+      M₀.toMultigraph.vertex (Quotient.mk M₀.halfedgeSetoid f) ≠
+          Quotient.mk M₀.vertexSetoid D₀.c ∧
+      M₀.toMultigraph.vertex
+          (M₀.toMultigraph.edgeFlip (Quotient.mk M₀.halfedgeSetoid f)) ≠
+          Quotient.mk M₀.vertexSetoid D₀.c := by
+  rw [D₀.removed_iff_toMultigraph_endpoint_eq_leaf, not_or]
+
+end FiniteMultigraph
+
+end GinibreProducts.Ribbon.FlagMap.LocalLeafData
+
+section
 
 /-! The incidence graph of an actual ribbon leaf deletion.  The vertex
 bijection is induced by inclusion of surviving flags; the removed outside
 halfedge is bypassed in its old vertex orbit by the new corner involution. -/
 
-set_option autoImplicit false
 
 namespace GinibreProducts.Ribbon.FlagMap.LocalLeafData
 
@@ -13,79 +172,52 @@ variable {α : Type*} {M : FlagMap α} (D : M.LocalLeafData)
 
 theorem old_vertex_of_new_vertex {f g : D.Alive}
     (h : D.map.vertexSetoid f g) : M.vertexSetoid f.val g.val := by
-  have hraw (f : D.Alive) : M.vertexSetoid f.val (D.raw1 f.val) := by
-    by_cases hx : f.val = D.x
+  have hxy : M.vertexSetoid D.x D.y :=
+    M.vertexSetoid.trans (M.vertexSetoid.symm (M.vertex_r1 D.a))
+      (M.vertexSetoid.trans (M.vertex_r2 D.a) (M.vertex_r1 D.b))
+  refine Setoid.eqvGen_le (s := Setoid.comap Subtype.val M.vertexSetoid) ?_ h
+  rintro a b (rfl | rfl)
+  · change M.vertexSetoid a.val (D.raw1 a.val)
+    by_cases hx : a.val = D.x
     · rw [hx, D.raw1_x]
-      exact M.vertexSetoid.trans (M.vertexSetoid.symm (M.vertex_r1 D.a))
-        (M.vertexSetoid.trans (M.vertex_r2 D.a) (M.vertex_r1 D.b))
-    · by_cases hy : f.val = D.y
-      · rw [hy, D.raw1_y]
-        exact M.vertexSetoid.symm
-          (M.vertexSetoid.trans (M.vertexSetoid.symm (M.vertex_r1 D.a))
-            (M.vertexSetoid.trans (M.vertex_r2 D.a) (M.vertex_r1 D.b)))
-      · rw [D.raw1_eq_r1_of_ne f.property hx hy]
-        exact M.vertex_r1 f.val
-  change Relation.EqvGen
-    (fun a b : D.Alive => D.map.r1 a = b ∨ D.map.r2 a = b) f g at h
-  induction h with
-  | rel f g h =>
-      rcases h with rfl | rfl
-      · exact hraw f
-      · exact M.vertex_r2 f.val
-  | refl f => exact M.vertexSetoid.refl _
-  | symm f g _ ih => exact M.vertexSetoid.symm ih
-  | trans f g h _ _ hfg hgh => exact M.vertexSetoid.trans hfg hgh
+      exact hxy
+    by_cases hy : a.val = D.y
+    · rw [hy, D.raw1_y]
+      exact M.vertexSetoid.symm hxy
+    rw [D.raw1_eq_r1_of_ne a.property hx hy]
+    exact M.vertex_r1 a.val
+  · exact M.vertex_r2 a.val
 
 private theorem retract_r1_related (f : α)
     (hc : f ≠ D.c) (ht : f ≠ D.tip) :
     D.map.vertexSetoid (D.retract f) (D.retract (M.r1 f)) := by
-  by_cases ha : f = D.a
-  · subst f
-    have he : D.retract D.a = D.retract (M.r1 D.a) := by
-      apply Subtype.ext
-      rw [D.retract_val_a]
-      exact (D.retract_val_of_alive D.x_alive).symm
-    simpa only [he] using
-      D.map.vertexSetoid.refl (D.retract (M.r1 D.a))
-  · by_cases hb : f = D.b
-    · subst f
-      have he : D.retract D.b = D.retract (M.r1 D.b) := by
-        apply Subtype.ext
-        rw [D.retract_val_b]
-        exact (D.retract_val_of_alive D.y_alive).symm
-      simpa only [he] using
-        D.map.vertexSetoid.refl (D.retract (M.r1 D.b))
-    · by_cases hx : f = D.x
-      · subst f
-        rw [D.r1_x]
-        have he : D.retract D.x = D.retract D.a := by
-          apply Subtype.ext
-          rw [D.retract_val_a, D.retract_val_of_alive D.x_alive]
-        simpa only [he] using D.map.vertexSetoid.refl (D.retract D.a)
-      · by_cases hy : f = D.y
-        · subst f
-          rw [D.r1_y]
-          have he : D.retract D.y = D.retract D.b := by
-            apply Subtype.ext
-            rw [D.retract_val_b, D.retract_val_of_alive D.y_alive]
-          simpa only [he] using D.map.vertexSetoid.refl (D.retract D.b)
-        · have hf : ¬ D.removed f := by
-            rintro (h | h | h | h)
-            · exact hc h
-            · exact ht h
-            · exact ha h
-            · exact hb h
-          have hr : ¬ D.removed (M.r1 f) := by
-            rw [← D.raw1_eq_r1_of_ne hf hx hy]
-            exact fun h => hf ((D.removed_raw1_iff f).mp h)
-          have he₁ : D.retract f = (⟨f, hf⟩ : D.Alive) :=
-            Subtype.ext (D.retract_val_of_alive hf)
-          have he₂ : D.retract (M.r1 f) = D.map.r1 ⟨f, hf⟩ := by
-            apply Subtype.ext
-            change (D.retract (M.r1 f)).val = D.raw1 f
-            rw [D.retract_val_of_alive hr, D.raw1_eq_r1_of_ne hf hx hy]
-          rw [he₁, he₂]
-          exact D.map.vertex_r1 ⟨f, hf⟩
+  have ea : D.retract D.a = D.retract D.x :=
+    Subtype.ext (D.retract_val_a.trans (D.retract_val_of_alive D.x_alive).symm)
+  have eb : D.retract D.b = D.retract D.y :=
+    Subtype.ext (D.retract_val_b.trans (D.retract_val_of_alive D.y_alive).symm)
+  have hA : D.map.vertexSetoid (D.retract D.a) (D.retract D.x) := by
+    rw [ea]
+  have hB : D.map.vertexSetoid (D.retract D.b) (D.retract D.y) := by
+    rw [eb]
+  rcases eq_or_ne f D.a with rfl | ha
+  · exact hA
+  rcases eq_or_ne f D.b with rfl | hb
+  · exact hB
+  rcases eq_or_ne f D.x with rfl | hx
+  · rw [D.r1_x]
+    exact D.map.vertexSetoid.symm hA
+  rcases eq_or_ne f D.y with rfl | hy
+  · rw [D.r1_y]
+    exact D.map.vertexSetoid.symm hB
+  have hf : ¬ D.removed f := by simp [removed, hc, ht, ha, hb]
+  have hr : ¬ D.removed (M.r1 f) := by
+    rw [← D.raw1_eq_r1_of_ne hf hx hy, D.removed_raw1_iff]
+    exact hf
+  have h₁ : D.retract f = (⟨f, hf⟩ : D.Alive) := Subtype.ext (D.retract_val_of_alive hf)
+  have h₂ : D.retract (M.r1 f) = D.map.r1 ⟨f, hf⟩ :=
+    Subtype.ext ((D.retract_val_of_alive hr).trans (D.raw1_eq_r1_of_ne hf hx hy).symm)
+  rw [h₁, h₂]
+  exact D.map.vertex_r1 ⟨f, hf⟩
 
 private theorem retract_r2_related (f : α)
     (hc : f ≠ D.c) (ht : f ≠ D.tip) :
@@ -320,3 +452,5 @@ theorem map_card_vertex_add_one :
     (Finset.mem_univ (Quotient.mk M.vertexSetoid D.c))
 
 end GinibreProducts.Ribbon.FlagMap.LocalLeafData
+
+end

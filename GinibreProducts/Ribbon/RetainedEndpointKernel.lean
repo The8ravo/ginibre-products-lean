@@ -1,4 +1,5 @@
-import GinibreProducts.Ribbon.RetainedTracePacketCounting
+import GinibreProducts.Ribbon.RetainedTracePacketEquiv
+import GinibreProducts.Ribbon.RetainedCornerForestDecoder
 import GinibreProducts.Ribbon.RetainedEndpointCorners
 import GinibreProducts.Ribbon.EndpointAssignments
 import GinibreProducts.Series.ChainCriticalMass
@@ -48,20 +49,20 @@ def diagramPart : DiagramRows q D → DiagramPart q
 def coordinateMark (j : Fin s) : DiagramRows q D :=
   ⟨(pairSideRows q).symm (retainedMark q j), none⟩
 
-variable (hs : 0 < s) (hh : 0 < h)
+variable (hs : 0 < s)
 
 theorem diagramPart_label (a : DiagramRows q D) :
-    (frame hs hh q D).label (diagramRows q D a) = partLabel q (diagramPart q D a) := by
-  rcases a with ⟨p, (_ | i)⟩ <;> exact diagramRows_label q D hs hh p _
+    (frame hs q D).label (diagramRows q D a) = partLabel q (diagramPart q D a) := by
+  rcases a with ⟨p, (_ | i)⟩ <;> exact diagramRows_label q D hs p _
 
 theorem coordinateMark_mem_range (a : DiagramRows q D) :
     a ∈ Set.range (coordinateMark q D) ↔
-      diagramRows q D a ∈ Set.range (frame hs hh q D).mark := by
+      diagramRows q D a ∈ Set.range (frame hs q D).mark := by
   constructor
   · rintro ⟨j, rfl⟩
-    exact ⟨j, diagramRows_mark q D hs hh j⟩
+    exact ⟨j, diagramRows_mark q D hs j⟩
   · rintro ⟨j, hj⟩
-    exact ⟨j, (diagramRows q D).injective ((diagramRows_mark q D hs hh j).symm.trans hj)⟩
+    exact ⟨j, (diagramRows q D).injective ((diagramRows_mark q D hs j).symm.trans hj)⟩
 
 def unpointedCornerSeries (a : (ribbon q D).orientation.StartFlag) : PowerSeries ℕ :=
   CornerFactors.sideFactor K X (fussCatalanSeries K) ((levels q D).corner a)
@@ -71,8 +72,8 @@ def coordinateSeries : DiagramRows q D → PowerSeries ℕ :=
 
 theorem coordinateSeries_eq (a : DiagramRows q D) :
     coordinateSeries q D a =
-      pointedFactors (frame hs hh q D).mark (unpointedCornerSeries q D) (diagramRows q D a) := by
-  simp only [coordinateSeries, pointedFactors, coordinateMark_mem_range q D hs hh a,
+      pointedFactors (frame hs q D).mark (unpointedCornerSeries q D) (diagramRows q D a) := by
+  simp only [coordinateSeries, pointedFactors, coordinateMark_mem_range q D hs a,
     Function.comp_apply]
   split_ifs <;> rfl
 
@@ -138,12 +139,12 @@ variable [NeZero K]
 /-- The exact forest count for each plan is the convolution of the two
 independent internal side products and the retained corner factors. -/
 theorem natCard_plan_eq_parts (n : Fin s → ℕ) :
-    Nat.card (RetainedCornerForestDecoder.PacketAt (frame hs hh q D) (levels q D) n) =
+    Nat.card (RetainedCornerForestDecoder.PacketAt (frame hs q D) (levels q D) n) =
       ∑ x : FiberAllocation (partLabel q) n,
         ∏ b : DiagramPart q, coeff (x.val b) (planPartSeries q D b) := by
-  let A := frame hs hh q D
+  let A := frame hs q D
   let e := fiberAllocationCongr (diagramRows q D) (partLabel q ∘ diagramPart q D)
-    A.label (diagramPart_label q D hs hh) n
+    A.label (diagramPart_label q D hs) n
   rw [RetainedCornerForestDecoder.natCard_packetAt]
   calc
     _ = ∑ m : FiberAllocation A.label n,
@@ -163,7 +164,7 @@ theorem natCard_plan_eq_parts (n : Fin s → ℕ) :
       symm
       apply Fintype.prod_equiv (diagramRows q D)
       intro a
-      rw [coordinateSeries_eq q D hs hh]
+      rw [coordinateSeries_eq q D hs]
       rfl
     _ = _ := sum_fiberAllocations_group (diagramPart q D) (partLabel q) n (coordinateSeries q D)
 
@@ -296,7 +297,7 @@ theorem sum_pathCoeff_eq_kernel (B x y : ℕ) (u v : EdgeState K)
   rwa [Equiv.symm_apply_apply] at hw
 
 variable [NeZero K]
-variable (hs : 0 < s) (hh : 0 < h) (n : Fin s → ℕ)
+variable (hs : 0 < s) (n : Fin s → ℕ)
 
 /-- Finite face allocation of the two chain sides and retained corners. -/
 abbrev FaceAllocation := FiberAllocation (partLabel q) n
@@ -312,25 +313,25 @@ def endpointDiagramCount : ℝ :=
           (edgeKernel K (A.state ((P).pairEndpoint e false)) (A.state ((P).pairEndpoint e true)))
 
 private abbrev Forests (D : Plan P K) :=
-  RetainedCornerForestDecoder.PacketAt (frame hs hh q D) (levels q D) n
+  RetainedCornerForestDecoder.PacketAt (frame hs q D) (levels q D) n
 
 private theorem natCard_fibre_eq_bounded (hK : 0 < K) (hn : ∀ j, 0 < n j) (B : ℕ)
-    (hB : ∀ Pkt : PacketAt hs hh q K n, ∀ e, Pkt.val.plan.length e - 1 < B) :
-    Nat.card (TraceRetainedClassFibre.Fibre hs hK hn hh q) =
-      ∑ D : Plan.BoundedPlan P K B, Nat.card (Forests q hs hh n D.val) := by
-  letI := TraceRetainedClassFibre.finite_packetAt hs hK hn hh q
-  let equiv : PacketAt hs hh q K n ≃
-      Σ D : Plan.BoundedPlan P K B, Forests q hs hh n D.val :=
+    (hB : ∀ Pkt : PacketAt hs q K n, ∀ e, Pkt.val.plan.length e - 1 < B) :
+    Nat.card (TraceRetainedClassFibre.Fibre hs hK hn q) =
+      ∑ D : Plan.BoundedPlan P K B, Nat.card (Forests q hs n D.val) := by
+  letI := TraceRetainedClassFibre.finite_packetAt hs hK hn q
+  let equiv : PacketAt hs q K n ≃
+      Σ D : Plan.BoundedPlan P K B, Forests q hs n D.val :=
     { toFun := fun pkt => ⟨⟨pkt.val.plan, hB pkt⟩, ⟨pkt.val.forests, pkt.property⟩⟩
       invFun := fun x => ⟨⟨x.1.val, x.2.val⟩, x.2.property⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
-  rw [Nat.card_congr ((TraceRetainedClassFibre.fibreEquivPacketAt hs hK hn hh q).trans equiv),
+  rw [Nat.card_congr ((TraceRetainedClassFibre.fibreEquivPacketAt hs hK hn q).trans equiv),
     Nat.card_sigma]
 
 private theorem forestCount_eq_boundedPaths (A : EndpointAssignment P K) (B : ℕ)
     (W : A.BoundedPaths B) :
-    (Nat.card (Forests q hs hh n (Plan.ofEndpointPaths A (fun e => (W e).val))) : ℝ) =
+    (Nat.card (Forests q hs n (Plan.ofEndpointPaths A (fun e => (W e).val))) : ℝ) =
       ∑ x : FaceAllocation q n, cornerCoefficient q n A x *
         ∏ e : (P).Pair,
           pathCoeff (W e) (x.val (Sum.inr (e, false))) (x.val (Sum.inr (e, true))) := by
@@ -352,11 +353,11 @@ private theorem forestCount_eq_boundedPaths (A : EndpointAssignment P K) (B : �
 of the manuscript. Each bivariate coefficient keeps its two side variables,
 even when both sides have the same face label. -/
 theorem natCard_fibre_eq_endpointDiagramCount (hK : 0 < K) (hn : ∀ j, 0 < n j) :
-    (Nat.card (TraceRetainedClassFibre.Fibre hs hK hn hh q) : ℝ) =
+    (Nat.card (TraceRetainedClassFibre.Fibre hs hK hn q) : ℝ) =
       endpointDiagramCount (K := K) q n := by
-  letI := TraceRetainedClassFibre.finite_packetAt hs hK hn hh q
+  letI := TraceRetainedClassFibre.finite_packetAt hs hK hn q
   obtain ⟨B₀, hB₀⟩ := Plan.exists_transition_bound
-    (fun pkt : PacketAt hs hh q K n => pkt.val.plan)
+    (fun pkt : PacketAt hs q K n => pkt.val.plan)
   let B := B₀ + (K + K) * ((∑ j, n j) + 1)
   have hb (x : FaceAllocation q n) (e : (P).Pair) :
       (K + K) * (x.val (Sum.inr (e, false)) + 1) ≤ B := by
@@ -365,11 +366,11 @@ theorem natCard_fibre_eq_endpointDiagramCount (hK : 0 < K) (hn : ∀ j, 0 < n j)
     calc
       _ ≤ n (partLabel q (Sum.inr (e, false))) := fiberAllocation_le _ _ x _
       _ ≤ _ := Finset.single_le_sum (fun j _ => Nat.zero_le (n j)) (Finset.mem_univ _)
-  rw [natCard_fibre_eq_bounded q hs hh n hK hn B
+  rw [natCard_fibre_eq_bounded q hs n hK hn B
       (fun D e => (hB₀ D e).trans_le (Nat.le_add_right _ _)), Nat.cast_sum]
   calc
     _ = ∑ AW : (Σ A : EndpointAssignment P K, A.BoundedPaths B),
-        (Nat.card (Forests q hs hh n (Plan.ofEndpointPaths AW.1 (fun e => (AW.2 e).val))) : ℝ) := by
+        (Nat.card (Forests q hs n (Plan.ofEndpointPaths AW.1 (fun e => (AW.2 e).val))) : ℝ) := by
       let E : Plan.BoundedPlan P K B ≃ Σ A : EndpointAssignment P K, A.BoundedPaths B :=
         Plan.equivEndpointAssignmentsBounded B
       apply Fintype.sum_equiv E
@@ -378,15 +379,15 @@ theorem natCard_fibre_eq_endpointDiagramCount (hK : 0 < K) (hn : ∀ j, 0 < n j)
       change Plan.ofEndpointPaths (E D).1 (fun e => ((E D).2 e).val) = D.val at h
       rw [h]
     _ = ∑ A : EndpointAssignment P K, ∑ W : A.BoundedPaths B,
-        (Nat.card (Forests q hs hh n (Plan.ofEndpointPaths A (fun e => (W e).val))) : ℝ) :=
+        (Nat.card (Forests q hs n (Plan.ofEndpointPaths A (fun e => (W e).val))) : ℝ) :=
       Fintype.sum_sigma' (ι := EndpointAssignment P K) (α := fun A => A.BoundedPaths B)
         (M := ℝ) (fun A W =>
-          (Nat.card (Forests q hs hh n (Plan.ofEndpointPaths A (fun e => (W e).val))) : ℝ))
+          (Nat.card (Forests q hs n (Plan.ofEndpointPaths A (fun e => (W e).val))) : ℝ))
     _ = _ := by
       unfold endpointDiagramCount
       apply Finset.sum_congr rfl
       intro A _
-      simp_rw [forestCount_eq_boundedPaths q hs hh n A B]
+      simp_rw [forestCount_eq_boundedPaths q hs n A B]
       rw [Finset.sum_comm]
       apply Finset.sum_congr rfl
       intro x _
@@ -401,6 +402,15 @@ theorem natCard_fibre_eq_endpointDiagramCount (hK : 0 < K) (hn : ∀ j, 0 < n j)
           apply Finset.prod_congr rfl
           intro e _
           exact sum_pathCoeff_eq_kernel B _ _ _ _ (hb x e)
+
+include hs in
+/-- The endpoint expansion counts the entire nonnegative-defect sector. -/
+theorem connectedGraphDefectCount_eq_sum_endpointDiagramCounts
+    (hK : 0 < K) (hn : ∀ j, 0 < n j) :
+    (GinibreProducts.Ribbon.connectedGraphDefectCount K n (h : ℤ) : ℝ) =
+      ∑ q : RetainedMapIndex s h, endpointDiagramCount (K := K) q n := by
+  rw [TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres hs hK hn, Nat.cast_sum]
+  exact Finset.sum_congr rfl fun q _ => natCard_fibre_eq_endpointDiagramCount q hs n hK hn
 
 end
 end GinibreProducts.Ribbon.RetainedTracePacket

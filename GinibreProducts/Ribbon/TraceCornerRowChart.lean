@@ -1,7 +1,8 @@
 import GinibreProducts.Ribbon.TraceCornerRows
 import GinibreProducts.Ribbon.TraceOwnedExpansionMarks
-import GinibreProducts.Ribbon.TraceForestNaturality
-import GinibreProducts.Ribbon.TraceWordChartTransport
+import GinibreProducts.Ribbon.LeafCoreUniqueness
+import GinibreProducts.Ribbon.PartialSignedContours
+import GinibreProducts.Ribbon.TraceWordReconstruction
 import GinibreProducts.Ribbon.RibbonContourNaturality
 
 /-!
@@ -111,24 +112,10 @@ theorem rowSlotEquiv_next
   · rw [boundaryExpandNext_apply_interior, D.rowSlotEquiv_succ,
       D.rowSlotEquiv_interior, boundaryExpandNext_apply_interior]
 
-theorem rowSlotEquiv_phase
-    (x : BoundarySlots (fun a => D.ribbonLevelData.residualLength a (D.rowPeriods a))) :
-    boundaryExpandPhase (fun a => D.ribbonLevelData.residualLength a (D.rowPeriods a))
-        D.ribbonLevelData.incomingPhase x =
-      boundaryExpandPhase D.transport.expansionLength D.transport.traceExpansionPhase
-        (D.rowSlotEquiv x) := by
-  change D.ribbonLevelData.incomingPhase x.1 + (x.2.val : ZMod (2 * K)) =
-    D.transport.traceExpansionPhase x.1 + (x.2.val : ZMod (2 * K))
-  rw [D.rowPhase_eq]
-
 omit [NeZero K] in
 theorem rowCoreColor_eq (a : D.core.orientation.StartFlag) :
     D.ribbonLevelData.coreColor a = D.transport.traceExpansionCoreColor a :=
   D.ribbonLevelData_coreColor a
-
-omit [NeZero K] in
-theorem rowCorePairing_eq :
-    D.ribbonLevelData.corePairing = D.transport.traceExpansionCorePairing := rfl
 
 /-- The original local partner is retained under the exact row bound cast. -/
 theorem rowPartialContour_partner_cast (a : D.core.orientation.StartFlag)
@@ -221,89 +208,6 @@ theorem rowWordChart_matching : D.rowWordChart.matching = M :=
   (D.expansionContoursColorChart.reindex_matching D.rowSlotEquiv _ _ _
     D.rowSlotEquiv_next D.rowSlotEquiv_color D.rowSlotEquiv_transpose
     D.rowSlotEquiv_partner).trans D.expansionContoursColorChart_matching
-
-theorem rowSlots_next
-    (x : BoundarySlots (fun a => D.ribbonLevelData.residualLength a (D.rowPeriods a))) :
-    D.rowSlots
-        (boundaryExpandNext (fun a => D.ribbonLevelData.residualLength a (D.rowPeriods a))
-          D.core.orientation.boundaryStep x) = traceNext K n (D.rowSlots x) := by
-  simpa only [D.rowWordChart_slots] using D.rowWordChart.next_image x
-
-theorem rowSlots_partner
-    (x : BoundarySlots (fun a => D.ribbonLevelData.residualLength a (D.rowPeriods a))) :
-    M.partner (D.rowSlots x) =
-      D.rowSlots ((D.ribbonLevelData.expandedPairing D.rowPeriods D.rowContours).partner x) := by
-  simpa only [D.rowWordChart_slots, D.rowWordChart_matching] using
-    D.rowWordChart.matching_partner_image x
-
-theorem rowSlots_letter
-    (x : BoundarySlots (fun a => D.ribbonLevelData.residualLength a (D.rowPeriods a))) :
-    (boundaryExpandColor (fun a => D.ribbonLevelData.residualLength a (D.rowPeriods a))
-        D.ribbonLevelData.incomingPhase D.ribbonLevelData.coreColor x,
-      (D.ribbonLevelData.expandedPairing D.rowPeriods D.rowContours).transpose x) =
-        slotLetter K n (D.rowSlots x) := by
-  simpa only [D.rowWordChart_slots] using D.rowWordChart.letter_image x
-
-theorem rowSlots_phase
-    (x : BoundarySlots (fun a => D.ribbonLevelData.residualLength a (D.rowPeriods a))) :
-    boundaryExpandPhase (fun a => D.ribbonLevelData.residualLength a (D.rowPeriods a))
-        D.ribbonLevelData.incomingPhase x = traceSlotPhase K n (D.rowSlots x) := by
-  rw [D.rowSlotEquiv_phase, D.transport.traceExpansionPhase_original
-    D.history.contractsDeletedSides]
-  rfl
-
-theorem rowSlots_last (a : D.core.orientation.StartFlag) :
-    D.rowSlots ⟨a, Fin.last (D.ribbonLevelData.residualLength a (D.rowPeriods a))⟩ =
-      (D.transport.inclusion a.val).1 := by
-  change (D.transport.expansionStartEquiv D.history.contractsDeletedSides
-    (D.rowSlotEquiv _)).val.1 = _
-  rw [D.rowSlotEquiv_last, D.transport.expansionStartEquiv_last]
-  rfl
-
-/-- Every original Gram-block peak has its actual row owner and position. -/
-def rowPeakCoordinates (j : Fin s) (b : Fin (n j)) :
-    BoundarySlots (fun a => D.ribbonLevelData.residualLength a (D.rowPeriods a)) :=
-  D.rowSlotEquiv.symm (D.peakGapCoordinates j b)
-
-theorem rowPeakCoordinates_owner (j : Fin s) (b : Fin (n j)) :
-    (D.rowPeakCoordinates j b).1 = (D.peakGapCoordinates j b).1 :=
-  congrArg Sigma.fst (D.rowSlotEquiv.apply_symm_apply (D.peakGapCoordinates j b))
-
-theorem rowPeakCoordinates_position (j : Fin s) (b : Fin (n j)) :
-    (D.rowPeakCoordinates j b).2.val = (D.peakGapCoordinates j b).2.val :=
-  congrArg (fun x : BoundarySlots D.transport.expansionLength => x.2.val)
-    (D.rowSlotEquiv.apply_symm_apply (D.peakGapCoordinates j b))
-
-theorem rowSlots_peak (j : Fin s) (b : Fin (n j)) :
-    D.rowSlots (D.rowPeakCoordinates j b) =
-      tracePeakSideAtBlock K n j (NeZero.pos K) b := by
-  change D.transport.traceExpansionSlots D.history.contractsDeletedSides
-    (D.rowSlotEquiv (D.rowSlotEquiv.symm (D.peakGapCoordinates j b))) = _
-  rw [Equiv.apply_symm_apply]
-  exact D.peakGapCoordinates_original j b
-
-theorem rowSlots_peak_face (j : Fin s) (b : Fin (n j)) :
-    (D.rowSlots (D.rowPeakCoordinates j b)).1 = j := by
-  rw [D.rowSlots_peak]
-  rfl
-
-/-- Full occurrence indices are retained even when colors repeat. -/
-theorem rowSlots_peak_val (j : Fin s) (b : Fin (n j)) :
-    (D.rowSlots (D.rowPeakCoordinates j b)).2.val = 2 * K * b.val + K := by
-  rw [D.rowSlots_peak]
-  exact tracePeakSideAtBlock_val K n j (NeZero.pos K) b
-
-theorem rowPeakCoordinates_first (hn : ∀ j, 0 < n j) (j : Fin s) :
-    D.rowPeakCoordinates j ⟨0, hn j⟩ = D.rowSlotEquiv.symm (D.expandedPeak hn j) := by
-  have h : D.peakGapCoordinates j ⟨0, hn j⟩ = D.expandedPeak hn j := by
-    apply (D.transport.traceExpansionSlots D.history.contractsDeletedSides).injective
-    rw [D.peakGapCoordinates_original, D.expandedPeak_slots]
-  exact congrArg D.rowSlotEquiv.symm h
-
-theorem rowSlots_first_peak_val (hn : ∀ j, 0 < n j) (j : Fin s) :
-    (D.rowSlots (D.rowSlotEquiv.symm (D.expandedPeak hn j))).2.val = K := by
-  rw [← D.rowPeakCoordinates_first hn j, D.rowSlots_peak_val]
-  simp only [Nat.mul_zero, zero_add]
 
 end
 end GinibreProducts.Ribbon.TraceCorePruning

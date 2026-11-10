@@ -1,6 +1,6 @@
 import GinibreProducts.Series.FussCoefficients
 import GinibreProducts.Estimates.Stirling
-import GinibreProducts.Exceptional.TreeScale
+import GinibreProducts.Model.ScaleAsymptotics
 
 /-!
 # Uniform one-face tree asymptotic on moving power windows
@@ -19,6 +19,27 @@ open Filter Topology
 namespace GinibreProducts
 noncomputable section
 
+/-- The tree prefactor is exactly the critical `n / edgeScale` power. -/
+theorem tree_prefactor_eq_critical_scale {N K n : ℕ}
+    (hN : 0 < N) (hK : 0 < K) (hn : 0 < n) :
+    (N : ℝ) * Real.sqrt (((K : ℝ) + 1) / (2 * Real.pi * K * n)) /
+        ((K : ℝ) * n) =
+      1 / (2 * Real.sqrt Real.pi *
+        (((n : ℝ) / edgeScale N K) ^ (3 / 2 : ℝ))) := by
+  have ha := edgeScale_pos hN hK
+  have hKr : (0 : ℝ) < K := Nat.cast_pos.mpr hK
+  have hnr : (0 : ℝ) < n := Nat.cast_pos.mpr hn
+  apply (sq_eq_sq₀ (by positivity) (by positivity)).mp
+  have hratio : 0 ≤ (n : ℝ) / edgeScale N K := by positivity
+  have hpower : (((n : ℝ) / edgeScale N K) ^ (3 / 2 : ℝ)) ^ 2 =
+      ((n : ℝ) / edgeScale N K) ^ 3 := by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul hratio]
+    norm_num
+  rw [div_pow, mul_pow, Real.sq_sqrt (by positivity), div_pow, one_pow]
+  simp only [mul_pow]
+  rw [Real.sq_sqrt Real.pi_nonneg, hpower, div_pow, edgeScale_cube hK]
+  field_simp
+
 /-- The normalized Fuss–Catalan coefficient of the one-face Wick tree sector. -/
 def oneFaceTreeTerm (N K n : ℕ) : ℝ :=
   (N : ℝ) * (lambda K)⁻¹ ^ n * (fussCatalanCoefficient K n : ℝ)
@@ -35,16 +56,9 @@ lemma oneFaceTreeCriticalProfile_pos {x : ℝ} (hx : 0 < x) :
 lemma oneFaceTreeCriticalProfile_antitone {x y : ℝ}
     (hx : 0 < x) (hxy : x ≤ y) :
     oneFaceTreeCriticalProfile y ≤ oneFaceTreeCriticalProfile x := by
-  have hy : 0 < y := lt_of_lt_of_le hx hxy
-  have hpow : x ^ (3 / 2 : ℝ) ≤ y ^ (3 / 2 : ℝ) :=
-    Real.rpow_le_rpow hx.le hxy (by norm_num)
-  have hdenx : 0 < 2 * Real.sqrt Real.pi * x ^ (3 / 2 : ℝ) := by positivity
-  have hdeny : 0 < 2 * Real.sqrt Real.pi * y ^ (3 / 2 : ℝ) := by positivity
   unfold oneFaceTreeCriticalProfile
-  apply (div_le_div_iff₀ hdeny hdenx).2
-  simpa only [one_mul] using
-    (mul_le_mul_of_nonneg_left hpow
-      (by positivity : 0 ≤ 2 * Real.sqrt Real.pi))
+  apply one_div_le_one_div_of_le (by positivity)
+  gcongr
 
 private theorem oneFaceTreeTerm_error {N K n : ℕ}
     (hN : 0 < N) (hK : 0 < K) (hn : 0 < n) :
@@ -76,10 +90,7 @@ private theorem oneFaceTreeTerm_error {N K n : ℕ}
       binomialStirlingMain_eq hK hn, inv_pow, hpref]
     change (N : ℝ) * (lambda K ^ n)⁻¹ * (lambda K ^ n * r * q / (k + 1)) =
       ((N : ℝ) * r / k) * (k / (k + 1)) * q
-    rw [← mul_div_assoc ((N : ℝ) * r / k) k (k + 1), div_mul_cancel₀ _ hk.ne']
-    calc
-      _ = (N : ℝ) * ((lambda K ^ n)⁻¹ * lambda K ^ n) * r / (k + 1) * q := by ring
-      _ = _ := by rw [inv_mul_cancel₀ (pow_ne_zero n (lambda_pos hK).ne'), mul_one]
+    field_simp [hk.ne', (lambda_pos hK).ne']
   have hcerror : |c - 1| = 1 / (k + 1) := by
     rw [abs_of_nonpos (sub_nonpos.mpr hc₁)]
     dsimp only [c]
@@ -97,10 +108,7 @@ private theorem oneFaceTreeTerm_error {N K n : ℕ}
       add_le_add ((mul_le_mul_of_nonneg_right hc₁ (abs_nonneg _)).trans (by
         simpa only [one_mul] using binomialStirlingCorrection_error hK hn))
         (one_div_le_one_div_of_le hnr hk₁)
-    _ ≤ 2 / (n : ℝ) := by
-      rw [show (2 : ℝ) / n = 1 / n + 1 / n by ring]
-      have hthree : (n : ℝ) ≤ 3 * (n : ℝ) := by linarith
-      exact add_le_add (one_div_le_one_div_of_le hnr hthree) le_rfl
+    _ ≤ 2 / (n : ℝ) := by field_simp; linarith
   change |oneFaceTreeTerm N K n - p| ≤ p * _
   rw [hterm, show p * c * q - p = p * (c * q - 1) by ring, abs_mul, abs_of_nonneg hp]
   exact mul_le_mul_of_nonneg_left herr hp
@@ -139,10 +147,8 @@ theorem oneFaceTreeTerm_uniform_critical {K : ℕ → ℕ}
   let D : ℝ := oneFaceTreeCriticalProfile ε * (2 / ε)
   have hzero : Tendsto
       (fun N : ℕ => D / edgeScale N (K N)) atTop (𝓝 0) := by
-    have h := (tendsto_const_nhds.mul (edgeScale_inv_tendsto_zero hK) :
-      Tendsto (fun N : ℕ => D * (edgeScale N (K N))⁻¹)
-        atTop (𝓝 (D * 0)))
-    simpa only [mul_zero, div_eq_mul_inv] using h
+    simpa only [mul_zero, div_eq_mul_inv] using
+      (edgeScale_inv_tendsto_zero hK).const_mul D
   have hsmall : ∀ᶠ N : ℕ in atTop,
       D / edgeScale N (K N) < η :=
     hzero.eventually (eventually_lt_nhds hη)

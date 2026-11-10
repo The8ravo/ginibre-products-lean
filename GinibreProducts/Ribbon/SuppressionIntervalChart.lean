@@ -113,28 +113,10 @@ def intervalPairing (R : RawEndpointColoring F.map) :
     SignedPairing (EdgeSubdivisionSlots t.returnWidth) :=
   (F.orientation.startPairing R).relabel (t.sideIntervalChart hfirst ht).symm
 
-private theorem interval_pairing_ext {α : Type*} {P Q : SignedPairing α}
-    (hp : P.partner = Q.partner) (hs : P.transpose = Q.transpose) : P = Q := by
-  cases P
-  cases Q
-  cases hp
-  cases hs
-  rfl
-
-/-- The original individual raw transpose bits are retained at the exact
-ordered occurrences. No auxiliary suppressed-core sign is substituted. -/
-theorem intervalPairing_transpose (R : RawEndpointColoring F.map)
-    (s : EdgeSubdivisionSlots t.returnWidth) :
-    (t.intervalPairing hfirst ht R).transpose s =
-      R.raw (t.sideIntervalChart hfirst ht s).val := by
-  change (F.orientation.startPairing R).transpose
-    ((t.sideIntervalChart hfirst ht).symm.symm s) = _
-  rw [Equiv.symm_symm, F.orientation.startPairing_transpose]
-
 theorem intervalPairing_relabel (R : RawEndpointColoring F.map) :
     (t.intervalPairing hfirst ht R).relabel (t.sideIntervalChart hfirst ht) =
       F.orientation.startPairing R := by
-  apply interval_pairing_ext
+  apply SignedPairing.ext_partner_transpose
   · apply Equiv.ext
     intro a
     change t.sideIntervalChart hfirst ht

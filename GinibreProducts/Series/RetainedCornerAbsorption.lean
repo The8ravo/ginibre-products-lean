@@ -123,9 +123,6 @@ end GinibreProducts.Series.GradedFiniteProducts
 
 /-! Absorb each unmarked corner into its following side coefficient. -/
 
-set_option autoImplicit false
-open scoped BigOperators
-
 namespace GinibreProducts.Series.GradedFiniteProducts
 noncomputable section
 attribute [local instance] Classical.propDecidable
@@ -166,33 +163,20 @@ private theorem retainedCornerPart_inl_iff (marks : Mark → Side)
   classical
   unfold retainedCornerPart
   split_ifs with hp
-  · have h := Classical.choose_spec hp
-    constructor
-    · intro he
-      exact h.symm.trans (congrArg marks (Sum.inl.inj he))
-    · intro he
-      exact congrArg Sum.inl (hinj (h.trans he))
-  · constructor
-    · simp
-    · intro he
-      exact (hp ⟨r, he.symm⟩).elim
+  · rw [Sum.inl.injEq, ← hinj.eq_iff, Classical.choose_spec hp]
+  · simp [show p ≠ marks r from fun h => hp ⟨r, h.symm⟩]
 
 private theorem retainedCornerPart_inr_iff (marks : Mark → Side) (p q : Side) :
     retainedCornerPart marks p = .inr q ↔ p = q ∧ q ∉ Set.range marks := by
   classical
   unfold retainedCornerPart
   split_ifs with hp
-  · constructor
-    · intro h
-      cases h
-    · rintro ⟨rfl, h⟩
-      exact (h hp).elim
-  · constructor
-    · intro h
-      have hpq := Sum.inr.inj h
-      exact ⟨hpq, hpq ▸ hp⟩
-    · rintro ⟨rfl, _⟩
-      rfl
+  · have hno : ¬ (p = q ∧ q ∉ Set.range marks) := by
+      rintro ⟨rfl, h⟩
+      exact h hp
+    exact iff_of_false (by simp) hno
+  · simp only [Sum.inr.injEq]
+    exact ⟨fun h => ⟨h, h ▸ hp⟩, And.left⟩
 
 private def markedRow (marks : Mark → Side) (hinj : Function.Injective marks) (r : Mark) :
     {a : Side ⊕ Side // retainedAllocationPart marks a = .inl r} :=
@@ -217,8 +201,7 @@ private def unmarkedRow (marks : Mark → Side) (p : Side) (hp : p ∉ Set.range
 private theorem internalRow_ne_unmarkedRow (marks : Mark → Side) (p : Side)
     (hp : p ∉ Set.range marks) : internalRow marks p ≠ unmarkedRow marks p hp := by
   intro h
-  have hrow : (Sum.inr p : Side ⊕ Side) = Sum.inl p := congrArg (fun a => a.val) h
-  cases hrow
+  cases (congrArg (fun a => a.val) h : (Sum.inr p : Side ⊕ Side) = Sum.inl p)
 
 private theorem sideRow_cases (marks : Mark → Side) (p : Side)
     (a : {a : Side ⊕ Side // retainedAllocationPart marks a = .inr p}) :
@@ -244,10 +227,23 @@ private def sideRowsBool (marks : Mark → Side) (p : Side) (hp : p ∉ Set.rang
 
 variable [Fintype Edge]
 
-private theorem singleton_univ {α : Type*} [Fintype α] [DecidableEq α]
-    (a₀ : α) (h : ∀ a : α, a = a₀) : (Finset.univ : Finset α) = {a₀} := by
-  ext a
-  simp [h a]
+private theorem prod_sideRows {M : Type*} [CommMonoid M]
+    (marks : Mark → Side) (p : Side)
+    (f : {a : Side ⊕ Side // retainedAllocationPart marks a = .inr p} → M) :
+    (∏ a, f a) = (if hp : p ∉ Set.range marks then f (unmarkedRow marks p hp) else 1) *
+      f (internalRow marks p) := by
+  classical
+  by_cases hp : p ∈ Set.range marks
+  · have unique (a : {a : Side ⊕ Side // retainedAllocationPart marks a = .inr p}) :
+        a = internalRow marks p := by
+      rcases sideRow_cases marks p a with h | ⟨hn, _⟩
+      · exact h
+      · exact (hn hp).elim
+    letI : Subsingleton {a : Side ⊕ Side // retainedAllocationPart marks a = .inr p} :=
+      ⟨fun a b => (unique a).trans (unique b).symm⟩
+    simpa [hp] using Fintype.prod_subsingleton f (internalRow marks p)
+  · rw [← (sideRowsBool marks p hp).prod_comp, Fintype.prod_bool]
+    simp [sideRowsBool, hp]
 
 variable {R : Type*} [CommSemiring R]
 open PowerSeries
@@ -278,8 +274,10 @@ private theorem markedPartWeight_eq (marks : Mark → Side) (hinj : Function.Inj
       rw [markedRow_unique marks hinj r a]
       rfl
     _ = coeff m (∏ a : row, factor a) := (coeff_prod_eq_sum_allocations factor m).symm
-    _ = _ := by rw [singleton_univ (markedRow marks hinj r) (markedRow_unique marks hinj r),
-        Finset.prod_singleton]
+    _ = _ := by
+      letI : Subsingleton row := ⟨fun a b =>
+        (markedRow_unique marks hinj r a).trans (markedRow_unique marks hinj r b).symm⟩
+      rw [Fintype.prod_subsingleton factor (markedRow marks hinj r)]
 
 private theorem sidePartWeight_eq (marks : Mark → Side) (c : Side → PowerSeries R)
     (p : Side) (m : ℕ) (H : ℕ → R) :
@@ -293,37 +291,21 @@ private theorem sidePartWeight_eq (marks : Mark → Side) (c : Side → PowerSer
     match a.val with
     | .inl q => c q
     | .inr _ => PowerSeries.mk H
-  have hfactor (a : row) (k : ℕ) :
-      coeff k (factor a) =
-        cornerRowWeight c a.val k * (if a = internalRow marks p then H k else 1) := by
-    rcases sideRow_cases marks p a with h | ⟨hq, h⟩
-    · subst a
-      simp [factor, internalRow, cornerRowWeight]
-    · subst a
-      rw [if_neg (internalRow_ne_unmarkedRow marks p hq).symm, mul_one]
-      rfl
   have hprod : (∏ a : row, factor a) = absorbedCorner marks c p * PowerSeries.mk H := by
+    rw [prod_sideRows]
     by_cases hp : p ∈ Set.range marks
-    · have h (a : row) : a = internalRow marks p := by
-        rcases sideRow_cases marks p a with h | ⟨hq, _⟩
-        · exact h
-        · exact (hq hp).elim
-      rw [singleton_univ (internalRow marks p) h, Finset.prod_singleton]
-      simp [factor, internalRow, absorbedCorner, hp]
-    · rw [← (sideRowsBool marks p hp).prod_comp, Fintype.prod_bool]
-      simp [factor, sideRowsBool, unmarkedRow, internalRow, absorbedCorner, hp]
+    · simp [factor, absorbedCorner, hp, internalRow]
+    · simp [factor, absorbedCorner, hp, internalRow, unmarkedRow]
   calc
     _ = ∑ g : TotalAllocation row m, ∏ a : row, coeff (g.val a) (factor a) := by
       apply Finset.sum_congr rfl
       intro g _
-      simp only [hfactor, Finset.prod_mul_distrib, partAllocationWeight]
-      congr 1
-      symm
-      rw [Finset.prod_eq_single (internalRow marks p)]
-      · exact if_pos rfl
-      · intro a _ ha
-        exact if_neg ha
-      · simp
+      unfold partAllocationWeight
+      rw [prod_sideRows, prod_sideRows]
+      by_cases hp : p ∈ Set.range marks
+      · simp [factor, cornerRowWeight, hp, internalRow]
+      · simp [factor, cornerRowWeight, hp, internalRow, unmarkedRow]
+
     _ = coeff m (∏ a : row, factor a) := (coeff_prod_eq_sum_allocations factor m).symm
     _ = _ := by
       rw [hprod, PowerSeries.coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]

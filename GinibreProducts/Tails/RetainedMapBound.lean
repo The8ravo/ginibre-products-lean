@@ -1,5 +1,4 @@
 import GinibreProducts.Tails.SignedMapEnumeration
-import GinibreProducts.Tails.VertexCycles
 import GinibreProducts.Tails.MatchingInsertion
 import GinibreProducts.Ribbon.ActualMarkedVertexRange
 

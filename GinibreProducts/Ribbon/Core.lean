@@ -45,8 +45,8 @@ noncomputable def twoCoreVertices : Finset G.Vertex :=
 theorem subset_twoCoreVertices {S : Finset G.Vertex}
     (hS : G.IsTwoClosed S) : S ⊆ G.twoCoreVertices := by
   intro v hv
-  simp only [twoCoreVertices, Finset.mem_filter, Finset.mem_univ, true_and]
-  exact ⟨S, hS, hv⟩
+  simpa [twoCoreVertices] using (show ∃ T : Finset G.Vertex, G.IsTwoClosed T ∧ v ∈ T from
+    ⟨S, hS, hv⟩)
 
 theorem mem_twoCoreVertices_iff (v : G.Vertex) :
     v ∈ G.twoCoreVertices ↔
@@ -59,15 +59,6 @@ theorem twoCore_isTwoClosed : G.IsTwoClosed G.twoCoreVertices := by
   rcases (G.mem_twoCoreVertices_iff v).mp hv with ⟨S, hS, hvS⟩
   exact (hS v hvS).trans
     (G.retainedDegree_mono (G.subset_twoCoreVertices hS) v)
-
-/-- Characterization as the unique greatest induced subgraph of minimum degree
-at least two. -/
-theorem isGreatest_twoCore :
-    IsGreatest {S : Finset G.Vertex | G.IsTwoClosed S} G.twoCoreVertices := by
-  constructor
-  · exact G.twoCore_isTwoClosed
-  · intro S hS
-    exact G.subset_twoCoreVertices hS
 
 /-- Delete one chosen vertex.  The degree hypothesis is stored by the
 multi-step relation below. -/
@@ -91,12 +82,8 @@ namespace LowDegreeReduction
 theorem result_subset {S T : Finset G.Vertex}
     (red : G.LowDegreeReduction S T) : T ⊆ S := by
   induction red with
-  | refl S => exact fun _ h => h
-  | delete v hv hlow tail ih =>
-      intro x hx
-      have hxErase := ih hx
-      exact Finset.mem_of_mem_erase (by
-        simpa [deleteVertex] using hxErase)
+  | refl S => exact Finset.Subset.rfl
+  | delete v hv hlow tail ih => exact ih.trans (Finset.erase_subset _ _)
 
 /-- Deleting a low-degree vertex never removes a vertex belonging to a
 two-closed subset of the current graph. -/
@@ -106,15 +93,11 @@ theorem closed_subset_result {S T U : Finset G.Vertex}
   induction red generalizing U with
   | refl S => exact hUS
   | @delete S T v hv hlow tail ih =>
-      have hvU : v ∉ U := by
-        intro hmem
-        have htwo := hU v hmem
-        have hmono := G.retainedDegree_mono hUS v
-        omega
-      have hUerase : U ⊆ G.deleteVertex S v := by
-        intro x hx
-        exact Finset.mem_erase.mpr ⟨fun h => hvU (h ▸ hx), hUS hx⟩
-      exact ih hU hUerase
+      apply ih hU
+      intro x hx
+      refine Finset.mem_erase.mpr ⟨?_, hUS hx⟩
+      intro hxv
+      exact (not_le_of_gt hlow) ((hU v (hxv ▸ hx)).trans (G.retainedDegree_mono hUS v))
 
 end LowDegreeReduction
 
@@ -125,20 +108,8 @@ theorem terminal_reduction_eq_twoCore
     (red : G.LowDegreeReduction Finset.univ T)
     (terminal : G.IsTwoClosed T) :
     T = G.twoCoreVertices := by
-  apply Finset.Subset.antisymm
-  · exact G.subset_twoCoreVertices terminal
-  · exact LowDegreeReduction.closed_subset_result G red
-      G.twoCore_isTwoClosed (Finset.subset_univ _)
-
-/-- Two terminal deletion sequences have the same result. -/
-theorem terminal_reduction_unique
-    {T U : Finset G.Vertex}
-    (redT : G.LowDegreeReduction Finset.univ T)
-    (redU : G.LowDegreeReduction Finset.univ U)
-    (terminalT : G.IsTwoClosed T) (terminalU : G.IsTwoClosed U) :
-    T = U := by
-  rw [G.terminal_reduction_eq_twoCore redT terminalT,
-    G.terminal_reduction_eq_twoCore redU terminalU]
+  exact Finset.Subset.antisymm (G.subset_twoCoreVertices terminal)
+    (red.closed_subset_result G G.twoCore_isTwoClosed (Finset.subset_univ _))
 
 /-- Starting from any retained vertex set, repeatedly deleting a vertex of
 current retained degree below two terminates at a two-closed set. -/
@@ -163,11 +134,8 @@ decreasing_by
 vertex set to the canonical two-core. -/
 theorem exists_reduction_to_twoCore :
     G.LowDegreeReduction Finset.univ G.twoCoreVertices := by
-  obtain ⟨T, hred, hterminal⟩ :=
-    G.exists_terminal_reduction_from (Finset.univ : Finset G.Vertex)
-  have hT : T = G.twoCoreVertices :=
-    G.terminal_reduction_eq_twoCore hred hterminal
-  simpa [hT] using hred
+  obtain ⟨T, hred, hterminal⟩ := G.exists_terminal_reduction_from Finset.univ
+  exact G.terminal_reduction_eq_twoCore hred hterminal ▸ hred
 
 end FiniteMultigraph
 namespace PruningPath
@@ -181,40 +149,21 @@ theorem reflTransGen_avoid_vertex
     (hab : Relation.ReflTransGen r a b) (ha : a ≠ v) (hb : b ≠ v) :
     Relation.ReflTransGen (fun x y => r x y ∧ x ≠ v ∧ y ≠ v) a b := by
   let r' : α → α → Prop := fun x y => r x y ∧ x ≠ v ∧ y ≠ v
-  have hstrong :
-      (b = v ∧ ∃ z, Relation.ReflTransGen r' a z ∧ r z v ∧ z ≠ v) ∨
-        (b ≠ v ∧ Relation.ReflTransGen r' a b) := by
-    clear hb
-    induction hab with
-    | refl =>
-        exact Or.inr ⟨ha, Relation.ReflTransGen.refl⟩
-    | @tail x y hax hxy ih =>
+  suffices h : (b ≠ v ∧ Relation.ReflTransGen r' a b) ∨
+      (b = v ∧ ∃ z, Relation.ReflTransGen r' a z ∧ r z v ∧ z ≠ v) by
+    exact h.resolve_right (fun h => hb h.1) |>.2
+  clear hb
+  induction hab with
+  | refl => exact .inl ⟨ha, .refl⟩
+  | @tail x y _ hxy ih =>
+      rcases ih with ⟨hx, hpath⟩ | ⟨hx, z, hpath, hzv, hz⟩
+      · by_cases hy : y = v
+        · exact .inr ⟨hy, x, hpath, hy ▸ hxy, hx⟩
+        · exact .inl ⟨hy, hpath.tail ⟨hxy, hx, hy⟩⟩
+      · subst x
         by_cases hy : y = v
-        · apply Or.inl
-          refine ⟨hy, ?_⟩
-          by_cases hx : x = v
-          · rcases ih with ih | ih
-            · exact ih.2
-            · exact (ih.1 hx).elim
-          · rcases ih with ih | ih
-            · exact (hx ih.1).elim
-            · refine ⟨x, ih.2, ?_, hx⟩
-              simpa [hy] using hxy
-        · apply Or.inr
-          refine ⟨hy, ?_⟩
-          by_cases hx : x = v
-          · rcases ih with ih | ih
-            · rcases ih.2 with ⟨z, haz, hzv, hz⟩
-              have hvy : r v y := by simpa [hx] using hxy
-              have hzy : z = y := hunique z y hzv hvy
-              simpa [hzy] using haz
-            · exact (ih.1 hx).elim
-          · rcases ih with ih | ih
-            · exact (hx ih.1).elim
-            · exact ih.2.tail ⟨hxy, hx, hy⟩
-  rcases hstrong with hbad | hgood
-  · exact (hb hbad.1).elim
-  · exact hgood.2
+        · exact .inr ⟨hy, z, hpath, hzv, hz⟩
+        · exact .inl ⟨hy, hunique z y hzv hxy ▸ hpath⟩
 
 end PruningPath
 
@@ -241,18 +190,10 @@ def IsInducedConnected (S : Finset G.Vertex) : Prop :=
 /-- Induced adjacency is symmetric, including for loops and parallel edges. -/
 theorem inducedAdjacent_symm {S : Finset G.Vertex} {x y : G.Vertex}
     (hxy : G.InducedAdjacent S x y) : G.InducedAdjacent S y x := by
-  rcases hxy with ⟨hxS, h, hh, hhy⟩
-  have hh' := hh
-  simp only [retainedHalfEdgesAt, Finset.mem_filter, Finset.mem_univ,
-    true_and] at hh'
-  refine ⟨?_, G.edgeFlip h, ?_, ?_⟩
-  · simpa [hhy] using hh'.2
-  · simp only [retainedHalfEdgesAt, Finset.mem_filter, Finset.mem_univ,
-      true_and]
-    constructor
-    · exact hhy
-    · simpa [hh'.1] using hxS
-  · simpa using hh'.1
+  simp only [InducedAdjacent, retainedHalfEdgesAt, Finset.mem_filter, Finset.mem_univ,
+    true_and] at hxy ⊢
+  rcases hxy with ⟨hx, d, ⟨rfl, hy⟩, rfl⟩
+  exact ⟨hy, G.edgeFlip d, ⟨rfl, by simpa using hx⟩, by simp⟩
 
 /-- An adjacency survives deletion exactly when both of its vertices do. -/
 theorem inducedAdjacent_erase_iff
@@ -269,18 +210,7 @@ theorem retainedHalfEdge_eq_of_degree_lt_two
     {h k : G.Dart}
     (hh : h ∈ G.retainedHalfEdgesAt S v)
     (hk : k ∈ G.retainedHalfEdgesAt S v) : h = k := by
-  by_contra hne
-  have hsubset : ({h, k} : Finset G.Dart) ⊆
-      G.retainedHalfEdgesAt S v := by
-    intro q hq
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hq
-    rcases hq with rfl | rfl
-    · exact hh
-    · exact hk
-  have hcard := Finset.card_le_card hsubset
-  have : 2 ≤ G.retainedDegree S v := by
-    simpa [retainedDegree, hne] using hcard
-  omega
+  exact Finset.card_le_one_iff.mp (Nat.le_of_lt_succ hlow) hh hk
 
 /-- Any path entering and then leaving a degree-less-than-two vertex returns to
 the vertex from which it entered. -/
@@ -289,24 +219,9 @@ theorem inducedAdjacent_unique_through_of_degree_lt_two
     (hlow : G.retainedDegree S v < 2)
     (hxv : G.InducedAdjacent S x v)
     (hvy : G.InducedAdjacent S v y) : x = y := by
-  rcases hxv with ⟨hxS, h, hh, hhv⟩
-  rcases hvy with ⟨_hvS, k, hk, hky⟩
-  have hop : G.edgeFlip h ∈ G.retainedHalfEdgesAt S v := by
-    simp only [retainedHalfEdgesAt, Finset.mem_filter, Finset.mem_univ,
-      true_and]
-    constructor
-    · exact hhv
-    · have hh' := hh
-      simp only [retainedHalfEdgesAt, Finset.mem_filter, Finset.mem_univ,
-        true_and] at hh'
-      simpa [hh'.1] using hxS
-  have heq : G.edgeFlip h = k :=
-    G.retainedHalfEdge_eq_of_degree_lt_two S v hlow hop hk
-  rw [← heq, G.edgeFlip_edgeFlip] at hky
-  have hh' := hh
-  simp only [retainedHalfEdgesAt, Finset.mem_filter, Finset.mem_univ,
-    true_and] at hh'
-  exact hh'.1.symm.trans hky
+  obtain ⟨_, h, hh, rfl⟩ := G.inducedAdjacent_symm hxv
+  obtain ⟨_, k, hk, rfl⟩ := hvy
+  rw [G.retainedHalfEdge_eq_of_degree_lt_two S v hlow hh hk]
 
 /-- Deleting a vertex of retained degree less than two preserves induced
 connectivity whenever the remaining vertex set is nonempty. -/
@@ -318,16 +233,12 @@ theorem isInducedConnected_delete_of_degree_lt_two
     G.IsInducedConnected (G.deleteVertex S v) := by
   refine ⟨hnonempty, ?_⟩
   intro x hx y hy
-  have hxS : x ∈ S := Finset.mem_of_mem_erase (by simpa [deleteVertex] using hx)
-  have hyS : y ∈ S := Finset.mem_of_mem_erase (by simpa [deleteVertex] using hy)
-  have hxne : x ≠ v := (Finset.mem_erase.mp (by simpa [deleteVertex] using hx)).1
-  have hyne : y ≠ v := (Finset.mem_erase.mp (by simpa [deleteVertex] using hy)).1
-  have hpath := hconn.2 x hxS y hyS
-  have havoid := PruningPath.reflTransGen_avoid_vertex
-    (G.inducedAdjacent_unique_through_of_degree_lt_two S v · · hlow)
-    hpath hxne hyne
-  exact Relation.ReflTransGen.mono
-    (fun a b hab => (G.inducedAdjacent_erase_iff S v a b).2 hab) x y havoid
+  obtain ⟨hxv, hxS⟩ := Finset.mem_erase.mp hx
+  obtain ⟨hyv, hyS⟩ := Finset.mem_erase.mp hy
+  exact Relation.ReflTransGen.mono (fun a b => (G.inducedAdjacent_erase_iff S v a b).mpr)
+    x y (PruningPath.reflTransGen_avoid_vertex
+      (G.inducedAdjacent_unique_through_of_degree_lt_two S v · · hlow)
+      (hconn.2 x hxS y hyS) hxv hyv)
 
 namespace LowDegreeReduction
 
@@ -339,13 +250,8 @@ theorem isInducedConnected_result
   induction red with
   | refl S => exact hconn
   | @delete S T v hv hlow tail ih =>
-      have heraseNonempty : (G.deleteVertex S v).Nonempty := by
-        rcases hnonempty with ⟨x, hx⟩
-        exact ⟨x, LowDegreeReduction.result_subset G tail hx⟩
-      apply ih
-      · exact G.isInducedConnected_delete_of_degree_lt_two
-          S v hconn hv hlow heraseNonempty
-      · exact hnonempty
+      exact ih (G.isInducedConnected_delete_of_degree_lt_two S v hconn hv hlow
+        (hnonempty.mono (tail.result_subset G))) hnonempty
 
 end LowDegreeReduction
 
@@ -401,22 +307,16 @@ theorem removedEdges_subset_image_retainedHalfEdgesAt
       (G.retainedHalfEdgesAt S v).image G.edge := by
   classical
   intro e he
-  induction e using Quotient.inductionOn with
-  | h d =>
-    rcases Finset.mem_sdiff.mp he with ⟨hd, hn⟩
-    have hdS := (G.mem_inducedRetainedEdges_edge S d).mp hd
-    by_cases hv : G.vertex d = v
-    · apply Finset.mem_image.mpr
-      exact ⟨d, by simp [retainedHalfEdgesAt, hv, hdS.2], rfl⟩
-    · have hfv : G.vertex (G.edgeFlip d) = v := by
-        by_contra hf
-        apply hn
-        apply (G.mem_inducedRetainedEdges_edge (G.deleteVertex S v) d).mpr
-        exact ⟨Finset.mem_erase.mpr ⟨hv, hdS.1⟩,
-          Finset.mem_erase.mpr ⟨hf, hdS.2⟩⟩
-      apply Finset.mem_image.mpr
-      refine ⟨G.edgeFlip d, ?_, G.edge_flip d⟩
-      simp [retainedHalfEdgesAt, hfv, hdS.1]
+  obtain ⟨d, rfl⟩ := Quotient.exists_rep e
+  change G.edge d ∈ _ at he ⊢
+  simp only [Finset.mem_sdiff, G.mem_inducedRetainedEdges_edge, deleteVertex,
+    Finset.mem_erase] at he
+  obtain ⟨⟨hd, hf⟩, hn⟩ := he
+  by_cases h : G.vertex d = v
+  · exact Finset.mem_image.mpr ⟨d, by simp [retainedHalfEdgesAt, h, hf], rfl⟩
+  · have he : G.vertex (G.edgeFlip d) = v := by tauto
+    exact Finset.mem_image.mpr ⟨G.edgeFlip d, by simp [retainedHalfEdgesAt, he, hd],
+      G.edge_flip d⟩
 
 theorem card_removedEdges_le_retainedDegree (S : Finset G.Vertex) (v : G.Vertex) :
     (G.inducedRetainedEdges S \
@@ -430,15 +330,11 @@ theorem retainedDegree_pos_of_isInducedConnected_delete_nonempty
     (hconn : G.IsInducedConnected S) (hv : v ∈ S)
     (hnonempty : (G.deleteVertex S v).Nonempty) :
     0 < G.retainedDegree S v := by
-  rcases hnonempty with ⟨y, hy⟩
-  have hyS : y ∈ S := Finset.mem_of_mem_erase (by simpa [deleteVertex] using hy)
-  have hyne : y ≠ v :=
-    (Finset.mem_erase.mp (by simpa [deleteVertex] using hy)).1
-  have hpath := hconn.2 v hv y hyS
-  rcases Relation.ReflTransGen.cases_head hpath with heq | ⟨z, hvz, _⟩
-  · exact False.elim (hyne heq.symm)
-  · rcases hvz with ⟨_, h, hh, _⟩
-    exact Finset.card_pos.mpr ⟨h, hh⟩
+  obtain ⟨y, hy⟩ := hnonempty
+  obtain ⟨hyv, hyS⟩ := Finset.mem_erase.mp hy
+  rcases (hconn.2 v hv y hyS).cases_head with h | ⟨_, ⟨_, d, hd, _⟩, _⟩
+  · exact (hyv h.symm).elim
+  · exact Finset.card_pos.mpr ⟨d, hd⟩
 
 theorem retainedDegree_eq_one_of_isInducedConnected_of_lt_two
     (S : Finset G.Vertex) (v : G.Vertex)
@@ -457,22 +353,12 @@ theorem card_removedEdges_eq_one_of_retainedDegree_eq_one
     (G.inducedRetainedEdges S \
       G.inducedRetainedEdges (G.deleteVertex S v)).card = 1 := by
   classical
-  have hinc : (G.retainedHalfEdgesAt S v).Nonempty := by
-    apply Finset.card_pos.mp
-    change 0 < G.retainedDegree S v
-    omega
-  rcases hinc with ⟨d, hd⟩
-  have hd' := hd
-  simp only [retainedHalfEdgesAt, Finset.mem_filter, Finset.mem_univ, true_and] at hd'
-  have heS : G.edge d ∈ G.inducedRetainedEdges S :=
-    (G.mem_inducedRetainedEdges_edge S d).mpr ⟨hd'.1 ▸ hv, hd'.2⟩
-  have heErase : G.edge d ∉ G.inducedRetainedEdges (G.deleteVertex S v) := by
-    intro he
-    have h := (G.mem_inducedRetainedEdges_edge (G.deleteVertex S v) d).mp he
-    exact (Finset.mem_erase.mp h.1).1 hd'.1
-  have hpos : 0 < (G.inducedRetainedEdges S \
-      G.inducedRetainedEdges (G.deleteVertex S v)).card :=
-    Finset.card_pos.mpr ⟨G.edge d, Finset.mem_sdiff.mpr ⟨heS, heErase⟩⟩
+  obtain ⟨d, hd⟩ := Finset.card_pos.mp (show 0 < G.retainedDegree S v by omega)
+  simp only [retainedHalfEdgesAt, Finset.mem_filter, Finset.mem_univ, true_and] at hd
+  have hmem : G.edge d ∈ G.inducedRetainedEdges S \
+      G.inducedRetainedEdges (G.deleteVertex S v) := by
+    simp [G.mem_inducedRetainedEdges_edge, deleteVertex, hd.1, hd.2, hv]
+  have hpos := Finset.card_pos.mpr ⟨G.edge d, hmem⟩
   have hle := G.card_removedEdges_le_retainedDegree S v
   omega
 
@@ -489,17 +375,14 @@ theorem delete_edgeVertex_balance
     (hnonempty : (G.deleteVertex S v).Nonempty) :
     (G.inducedRetainedEdges S).card + (G.deleteVertex S v).card =
       (G.inducedRetainedEdges (G.deleteVertex S v)).card + S.card := by
-  have hdegree :=
-    G.retainedDegree_eq_one_of_isInducedConnected_of_lt_two
-      S v hconn hv hlow hnonempty
-  have hremoved :=
-    G.card_removedEdges_eq_one_of_retainedDegree_eq_one S v hv hdegree
-  have hsub : G.inducedRetainedEdges (G.deleteVertex S v) ⊆
-      G.inducedRetainedEdges S :=
-    G.inducedRetainedEdges_mono (Finset.erase_subset v S)
-  have hedge := Finset.card_sdiff_add_card_eq_card hsub
-  have hvertex : (G.deleteVertex S v).card + 1 = S.card := by
-    simpa [deleteVertex] using Finset.card_erase_add_one hv
+  have hdegree := G.retainedDegree_eq_one_of_isInducedConnected_of_lt_two
+    S v hconn hv hlow hnonempty
+  have hedge := Finset.card_sdiff_add_card_eq_card
+    (G.inducedRetainedEdges_mono (Finset.erase_subset v S))
+  have hremoved := G.card_removedEdges_eq_one_of_retainedDegree_eq_one S v hv hdegree
+  unfold deleteVertex at hremoved ⊢
+  rw [hremoved] at hedge
+  have hvertex := Finset.card_erase_add_one hv
   omega
 
 namespace LowDegreeReduction
@@ -512,40 +395,15 @@ theorem inducedRetainedEdges_card_add_result_eq
     (G.inducedRetainedEdges S).card + T.card =
       (G.inducedRetainedEdges T).card + S.card := by
   induction red with
-  | refl S => omega
+  | refl S => rfl
   | @delete S T v hv hlow tail ih =>
-      have heraseNonempty : (G.deleteVertex S v).Nonempty := by
-        rcases hnonempty with ⟨x, hx⟩
-        exact ⟨x, LowDegreeReduction.result_subset G tail hx⟩
-      have hstep := G.delete_edgeVertex_balance S v hconn hv hlow
-        heraseNonempty
-      have heraseConn := G.isInducedConnected_delete_of_degree_lt_two
-        S v hconn hv hlow heraseNonempty
-      have htail := ih heraseConn hnonempty
+      have hne := hnonempty.mono (tail.result_subset G)
+      have hstep := G.delete_edgeVertex_balance S v hconn hv hlow hne
+      have htail := ih (G.isInducedConnected_delete_of_degree_lt_two S v hconn hv hlow hne)
+        hnonempty
       omega
 
 end LowDegreeReduction
-
-/-- If the full connected graph has defect `h` and the canonical two-core is
-nonempty, then the induced two-core has exactly the same defect. -/
-theorem inducedTwoCore_edgeCard_eq_vertexCard_add
-    (hconn : G.IsInducedConnected (Finset.univ : Finset G.Vertex))
-    (hnonempty : G.twoCoreVertices.Nonempty) (h : ℕ)
-    (hdefect : G.edgeCount = Fintype.card G.Vertex + h) :
-    (G.inducedRetainedEdges G.twoCoreVertices).card =
-      G.twoCoreVertices.card + h := by
-  have hinvariant :=
-    LowDegreeReduction.inducedRetainedEdges_card_add_result_eq G
-      G.exists_reduction_to_twoCore hconn hnonempty
-  have hunivEdges :
-      (G.inducedRetainedEdges (Finset.univ : Finset G.Vertex)).card =
-        G.edgeCount := by
-    simp [inducedRetainedEdges, edgeCount]
-  have hunivVertices :
-      (Finset.univ : Finset G.Vertex).card = Fintype.card G.Vertex := by
-    simp
-  rw [hunivEdges, hunivVertices, hdefect] at hinvariant
-  omega
 
 end FiniteMultigraph
 namespace FiniteMultigraph
@@ -573,18 +431,14 @@ theorem inducedGraph_degree (S : Finset G.Vertex) (v : (G.inducedGraph S).Vertex
     (G.inducedGraph S).degree v = G.retainedDegree S v.val := by
   classical
   unfold degree retainedDegree
-  apply Finset.card_bij (fun d _ => d.val)
+  refine Finset.card_bij (fun d _ => d.val) ?_ (fun _ _ _ _ => Subtype.ext) ?_
   · intro d hd
-    have heq : (G.inducedGraph S).vertex d = v := (Finset.mem_filter.mp hd).2
-    have hv := congrArg Subtype.val heq
-    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hv, d.property.2⟩
-  · intro d _ e _ hde
-    exact Subtype.ext hde
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, congrArg Subtype.val
+      (Finset.mem_filter.mp hd).2, d.property.2⟩
   · intro d hd
-    have hd' := (Finset.mem_filter.mp hd).2
-    let e : (G.inducedGraph S).Dart := ⟨d, hd'.1 ▸ v.property, hd'.2⟩
-    refine ⟨e, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩, rfl⟩
-    exact Subtype.ext hd'.1
+    obtain ⟨h, h'⟩ := (Finset.mem_filter.mp hd).2
+    exact ⟨⟨d, h ▸ v.property, h'⟩,
+      Finset.mem_filter.mpr ⟨Finset.mem_univ _, Subtype.ext h⟩, rfl⟩
 
 @[simp] theorem inducedGraph_vertexCard (S : Finset G.Vertex) :
     Fintype.card (G.inducedGraph S).Vertex = S.card := by
@@ -597,48 +451,18 @@ theorem inducedGraph_twoCore_minDegree :
   rw [G.inducedGraph_degree]
   exact G.twoCore_isTwoClosed v.val v.property
 
-/-- The actual induced edge orbit maps to its original edge orbit. -/
-noncomputable def inducedEdge (S : Finset G.Vertex) : (G.inducedGraph S).Edge → G.Edge :=
-  Quotient.lift (fun d => G.edge d.val) (by
-    intro d e h
-    change d = e ∨ (G.inducedGraph S).edgeFlip d = e at h
-    rcases h with rfl | rfl
-    · rfl
-    · exact (G.edge_flip d.val).symm)
-
-theorem inducedEdge_mem (S : Finset G.Vertex) (e : (G.inducedGraph S).Edge) :
-    G.inducedEdge S e ∈ G.inducedRetainedEdges S := by
-  induction e using Quotient.inductionOn with
-  | h d => exact (G.mem_inducedRetainedEdges_edge S d.val).mpr d.property
-
-theorem inducedEdge_injective (S : Finset G.Vertex) :
-    Function.Injective (G.inducedEdge S) := by
-  intro e f
-  induction e using Quotient.inductionOn with
-  | h d =>
-    induction f using Quotient.inductionOn with
-    | h k =>
-      intro h
-      change G.edge d.val = G.edge k.val at h
-      apply ((G.inducedGraph S).edge_eq_iff d k).mpr
-      rcases (G.edge_eq_iff d.val k.val).mp h with heq | heq
-      · exact Or.inl (Subtype.ext heq)
-      · exact Or.inr (Subtype.ext heq)
-
 /-- Induced edges are precisely the original edge orbits retained by both endpoints. -/
 noncomputable def inducedEdgeEquiv (S : Finset G.Vertex) :
     (G.inducedGraph S).Edge ≃ {e : G.Edge // e ∈ G.inducedRetainedEdges S} :=
-  Equiv.ofBijective (fun e => ⟨G.inducedEdge S e, G.inducedEdge_mem S e⟩) (by
-    constructor
-    · intro e f h
-      exact G.inducedEdge_injective S (congrArg Subtype.val h)
-    · intro e
-      obtain ⟨d, hd⟩ := Quotient.exists_rep e.val
-      have hm := e.property
-      rw [← hd] at hm
-      have hends := (G.mem_inducedRetainedEdges_edge S d).mp hm
-      let q : (G.inducedGraph S).Dart := ⟨d, hends⟩
-      exact ⟨(G.inducedGraph S).edge q, Subtype.ext hd⟩)
+  (Equiv.subtypeQuotientEquivQuotientSubtype
+    (fun d : G.Dart => G.vertex d ∈ S ∧ G.vertex (G.edgeFlip d) ∈ S)
+    (fun e : G.Edge => e ∈ G.inducedRetainedEdges S)
+    (fun d => (G.mem_inducedRetainedEdges_edge S d).symm)
+    (by
+      intro d e
+      change (d = e ∨ (G.inducedGraph S).edgeFlip d = e) ↔
+        d.val = e.val ∨ G.edgeFlip d.val = e.val
+      exact or_congr Subtype.ext_iff Subtype.ext_iff)).symm
 
 theorem inducedGraph_edgeCount (S : Finset G.Vertex) :
     (G.inducedGraph S).edgeCount = (G.inducedRetainedEdges S).card := by
@@ -659,47 +483,6 @@ theorem inducedGraph_edgeCount (S : Finset G.Vertex) :
     change G.edge d ∉ G.inducedRetainedEdges ∅
     rw [G.mem_inducedRetainedEdges_edge]
     simp
-
-/-- A legal deletion loses at most one edge orbit. -/
-theorem inducedRetainedEdges_card_le_delete_add_one
-    (S : Finset G.Vertex) (v : G.Vertex) (hlow : G.retainedDegree S v < 2) :
-    (G.inducedRetainedEdges S).card ≤
-      (G.inducedRetainedEdges (G.deleteVertex S v)).card + 1 := by
-  classical
-  have hsub : G.inducedRetainedEdges (G.deleteVertex S v) ⊆ G.inducedRetainedEdges S :=
-    G.inducedRetainedEdges_mono (Finset.erase_subset v S)
-  have hsplit := Finset.card_sdiff_add_card_eq_card hsub
-  have hloss := G.card_removedEdges_le_retainedDegree S v
-  omega
-
-namespace LowDegreeReduction
-
-theorem inducedRetainedEdges_card_add_result_le
-    {S T : Finset G.Vertex} (red : G.LowDegreeReduction S T) :
-    (G.inducedRetainedEdges S).card + T.card ≤
-      (G.inducedRetainedEdges T).card + S.card := by
-  induction red with
-  | refl S => exact le_rfl
-  | @delete S T v hv hlow tail ih =>
-      have hstep := G.inducedRetainedEdges_card_le_delete_add_one S v hlow
-      have hcard : (G.deleteVertex S v).card + 1 = S.card := by
-        simpa [deleteVertex] using Finset.card_erase_add_one hv
-      omega
-
-end LowDegreeReduction
-
-theorem edgeCard_le_vertexCard_of_twoCoreVertices_eq_empty
-    (hcore : G.twoCoreVertices = ∅) : G.edgeCount ≤ Fintype.card G.Vertex := by
-  have hbound := LowDegreeReduction.inducedRetainedEdges_card_add_result_le
-    G G.exists_reduction_to_twoCore
-  simpa [hcore, edgeCount] using hbound
-
-theorem twoCoreVertices_nonempty_of_edgeCard_gt_vertexCard
-    (hmore : Fintype.card G.Vertex < G.edgeCount) : G.twoCoreVertices.Nonempty := by
-  by_contra hempty
-  have hcore := Finset.not_nonempty_iff_eq_empty.mp hempty
-  have hle := G.edgeCard_le_vertexCard_of_twoCoreVertices_eq_empty hcore
-  omega
 
 /-- Pruning preserves the integer edge--vertex defect on a nonempty connected core. -/
 theorem inducedTwoCore_defect
@@ -726,34 +509,26 @@ theorem two_le_retainedDegree_of_loop (S : Finset G.Vertex) (v : G.Vertex)
     (hv : v ∈ S) (d : G.Dart)
     (hd : G.vertex d = v) (hf : G.vertex (G.edgeFlip d) = v) :
     2 ≤ G.retainedDegree S v := by
-  have hsub : ({d, G.edgeFlip d} : Finset G.Dart) ⊆ G.retainedHalfEdgesAt S v := by
-    intro e he
-    simp only [Finset.mem_insert, Finset.mem_singleton] at he
-    rcases he with rfl | rfl
-    · simp [retainedHalfEdgesAt, hd, hf, hv]
-    · simp [retainedHalfEdgesAt, hd, hf, hv]
-  have hcard := Finset.card_le_card hsub
-  simpa [retainedDegree, (G.fixedpointfree d).symm] using hcard
+  change 1 < (G.retainedHalfEdgesAt S v).card
+  exact Finset.one_lt_card_iff.mpr ⟨d, G.edgeFlip d,
+    by simp [retainedHalfEdgesAt, hd, hf, hv], by simp [retainedHalfEdgesAt, hd, hf, hv],
+    (G.fixedpointfree d).symm⟩
 
 theorem inducedRetainedEdges_eq_empty_of_delete_empty_low
     (S : Finset G.Vertex) (v : G.Vertex) (hv : v ∈ S)
     (hempty : G.deleteVertex S v = ∅) (hlow : G.retainedDegree S v < 2) :
     G.inducedRetainedEdges S = ∅ := by
   classical
-  have heq : ∀ w ∈ S, w = v := by
-    intro w hw
-    by_contra hne
-    have hm : w ∈ G.deleteVertex S v := Finset.mem_erase.mpr ⟨hne, hw⟩
-    simp [hempty] at hm
+  have hS : S = {v} := by
+    rcases (Finset.erase_eq_empty_iff S v).mp hempty with h | h
+    · simp [h] at hv
+    · exact h
   apply Finset.eq_empty_iff_forall_notMem.mpr
-  intro e
-  induction e using Quotient.inductionOn with
-  | h d =>
-    intro hd
-    have hends := (G.mem_inducedRetainedEdges_edge S d).mp hd
-    have htwo := G.two_le_retainedDegree_of_loop S v hv d
-      (heq _ hends.1) (heq _ hends.2)
-    omega
+  intro e he
+  obtain ⟨d, rfl⟩ := Quotient.exists_rep e
+  have hends := (G.mem_inducedRetainedEdges_edge S d).mp he
+  simp only [hS, Finset.mem_singleton] at hends
+  exact (not_le_of_gt hlow) (G.two_le_retainedDegree_of_loop S v hv d hends.1 hends.2)
 
 namespace LowDegreeReduction
 
@@ -771,9 +546,7 @@ theorem edges_lt_vertices_of_connected_empty
       by_cases hnonempty : (G.deleteVertex S v).Nonempty
       · have hc := G.isInducedConnected_delete_of_degree_lt_two S v hconn hv hlow hnonempty
         have hi := ih hc hempty
-        have hbound := G.inducedRetainedEdges_card_le_delete_add_one S v hlow
-        have hvcard : (G.deleteVertex S v).card + 1 = S.card := by
-          simpa [deleteVertex] using Finset.card_erase_add_one hv
+        have hstep := G.delete_edgeVertex_balance S v hconn hv hlow hnonempty
         omega
       · have he := Finset.not_nonempty_iff_eq_empty.mp hnonempty
         have hedges := G.inducedRetainedEdges_eq_empty_of_delete_empty_low S v hv he hlow
@@ -785,13 +558,10 @@ end LowDegreeReduction
 theorem twoCoreVertices_nonempty_of_connected_edgeCard_ge_vertexCard
     (hconn : G.IsInducedConnected Finset.univ)
     (hmore : Fintype.card G.Vertex ≤ G.edgeCount) : G.twoCoreVertices.Nonempty := by
-  by_contra hnonempty
-  have he := Finset.not_nonempty_iff_eq_empty.mp hnonempty
-  have hlt := LowDegreeReduction.edges_lt_vertices_of_connected_empty
-    G G.exists_reduction_to_twoCore hconn he
-  simp only [G.inducedRetainedEdges_univ, Finset.card_univ] at hlt
-  unfold edgeCount at hmore
-  omega
+  by_contra h
+  have hlt := G.exists_reduction_to_twoCore.edges_lt_vertices_of_connected_empty G hconn
+    (Finset.not_nonempty_iff_eq_empty.mp h)
+  exact (not_lt_of_ge hmore) (by simpa [edgeCount] using hlt)
 
 end FiniteMultigraph
 namespace FiniteMultigraph
@@ -803,19 +573,10 @@ theorem inducedAdjacent_univ_iff (x y : G.Vertex) :
 
 theorem connected_iff_isInducedConnected_univ :
     G.Connected ↔ G.IsInducedConnected Finset.univ := by
-  have hrel : G.InducedAdjacent Finset.univ = G.Adjacent := by
-    funext x y
-    exact propext (G.inducedAdjacent_univ_iff x y)
-  constructor
-  · rintro ⟨⟨root⟩, hconn⟩
-    refine ⟨⟨root, Finset.mem_univ _⟩, ?_⟩
-    intro x _hx y _hy
-    simpa only [InducedReachable, Reachable, hrel] using hconn x y
-  · rintro ⟨⟨root, _hroot⟩, hconn⟩
-    refine ⟨⟨root⟩, ?_⟩
-    intro x y
-    have h := hconn x (Finset.mem_univ _) y (Finset.mem_univ _)
-    simpa only [InducedReachable, Reachable, hrel] using h
+  have hrel : G.InducedAdjacent Finset.univ = G.Adjacent :=
+    funext₂ fun x y => propext (G.inducedAdjacent_univ_iff x y)
+  simp [Connected, IsInducedConnected, InducedReachable, Reachable, hrel,
+    Finset.univ_nonempty_iff]
 
 /-- Lift a path in the ambient vertex carrier to the honest induced graph. -/
 theorem inducedReachable_lift (S : Finset G.Vertex)
@@ -823,16 +584,11 @@ theorem inducedReachable_lift (S : Finset G.Vertex)
     (h : G.InducedReachable S x.val y) :
     (G.inducedGraph S).Reachable x ⟨y, hy⟩ := by
   induction h with
-  | refl => exact Relation.ReflTransGen.refl
-  | @tail z y hp hzy ih =>
-      have hz : z ∈ S := hzy.1
-      have hprefix := ih hz
-      rcases hzy with ⟨hzS, d, hd, hdy⟩
-      have hd' := (Finset.mem_filter.mp hd).2
-      let q : (G.inducedGraph S).Dart := ⟨d, hd'.1 ▸ hz, hd'.2⟩
-      refine hprefix.tail ⟨q, ?_, ?_⟩
-      · exact Subtype.ext hd'.1
-      · exact Subtype.ext hdy
+  | refl => exact .refl
+  | @tail z y _ hzy ih =>
+      obtain ⟨hz, d, hd, hdy⟩ := hzy
+      obtain ⟨h, h'⟩ := (Finset.mem_filter.mp hd).2
+      exact (ih hz).tail ⟨⟨d, h ▸ hz, h'⟩, Subtype.ext h, Subtype.ext hdy⟩
 
 /-- Incidence connectivity transports to the actual induced graph. -/
 theorem inducedGraph_connected (S : Finset G.Vertex)
@@ -845,7 +601,3 @@ theorem inducedGraph_connected (S : Finset G.Vertex)
 
 end FiniteMultigraph
 end GinibreProducts.Ribbon
-
-
-
-

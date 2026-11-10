@@ -19,9 +19,8 @@ lemma factorRatio_sq_mul_edgeScale_cube {N K : ℕ} (hN : 0 < N) (hK : 0 < K) :
     ((((K : ℝ) + 1) / (N : ℝ)) ^ 2) * edgeScale N K ^ 3 =
       2 * (((K : ℝ) + 1) / (K : ℝ)) ^ 3 := by
   rw [edgeScale_cube hK]
-  have hn : (N : ℝ) ≠ 0 := (Nat.cast_pos.mpr hN).ne'
-  have hk : (K : ℝ) ≠ 0 := (Nat.cast_pos.mpr hK).ne'
-  field_simp
+  field_simp [ne_of_gt (Nat.cast_pos.mpr hN : (0 : ℝ) < N),
+    ne_of_gt (Nat.cast_pos.mpr hK : (0 : ℝ) < K)]
 
 /-- Positivity of `K` bounds the ratio entering the cubic relation. -/
 lemma one_le_factorSuccessorRatio_le_two {K : ℕ} (hK : 0 < K) :
@@ -50,14 +49,11 @@ lemma factorRatio_mul_edgeScale_threeHalves_bounds {N K : ℕ}
   obtain ⟨h₁, h₂⟩ := one_le_factorSuccessorRatio_le_two hK
   have hlow := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 1) h₁ 3
   have hhigh := pow_le_pow_left₀ (le_trans (by norm_num : (0 : ℝ) ≤ 1) h₁) h₂ 3
-  constructor
-  · apply (sq_le_sq₀ (Real.sqrt_nonneg 2) hr).mp
-    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), heq]
-    norm_num at hlow
+  refine ⟨(sq_le_sq₀ (Real.sqrt_nonneg 2) hr).mp ?_,
+    (sq_le_sq₀ hr (by norm_num : (0 : ℝ) ≤ 4)).mp ?_⟩
+  · rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), heq]
     linarith
-  · apply (sq_le_sq₀ hr (by norm_num : (0 : ℝ) ≤ 4)).mp
-    rw [heq]
-    norm_num at hhigh ⊢
+  · rw [heq]
     linarith
 
 /-- The exact two-sided scale estimate from the formalization plan. -/

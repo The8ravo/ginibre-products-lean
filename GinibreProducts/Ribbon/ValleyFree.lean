@@ -180,22 +180,6 @@ theorem length_identity_of_peak_color {c : ℕ → ℕ} {L m : ℕ}
   have hend := hdown L hp le_rfl
   omega
 
-/-- Endpoints and the upper colour determine the entire finite chain,
-including its edge length.  Values after the final endpoint are irrelevant. -/
-theorem ext_of_endpoints_peak {c d : ℕ → ℕ} {L M m : ℕ}
-    (hcstep : UnitSteps c L) (hcfree : ValleyFree c L)
-    (hdstep : UnitSteps d M) (hdfree : ValleyFree d M)
-    (hcpeak : HasPeakColor c L m) (hdpeak : HasPeakColor d M m)
-    (hstart : c 0 = d 0) (hend : c L = d M) :
-    L = M ∧ ∀ i, i ≤ L → c i = d i := by
-  have hcLen := length_identity_of_peak_color hcstep hcfree hcpeak
-  have hdLen := length_identity_of_peak_color hdstep hdfree hdpeak
-  have hLM : L = M := by omega
-  refine ⟨hLM, ?_⟩
-  intro i hi
-  rw [color_eq_canonical hcstep hcfree hcpeak hi,
-    color_eq_canonical hdstep hdfree hdpeak (by omega), hstart]
-
 /-- Split a chain with one specified lower turn into two valley-free chains. -/
 theorem split_at_only_lower_turn {c : ℕ → ℕ} {L i : ℕ}
     (hone : AtMostOneLowerTurn c L) (hi : i + 2 ≤ L)
@@ -317,36 +301,6 @@ theorem ValleyFreeWords.peakColor_le {K : ℕ} (q : ValleyFreeWords K) :
 noncomputable def ValleyFreeWords.endpointPeakCode {K : ℕ} (q : ValleyFreeWords K) :
     Fin (K + 1) × Fin (K + 1) × Fin (K + 1) :=
   (q.val.2 0, q.val.2 (Fin.last q.val.1), ⟨q.peakColor, by have h := q.peakColor_le; omega⟩)
-
-/-- In particular, a fixed pair of endpoints permits at most `K+1` blocks.
-This injectivity is the precise finite encoding used in reconstruction. -/
-theorem ValleyFreeWords.endpointPeakCode_injective {K : ℕ} :
-    Function.Injective (endpointPeakCode (K := K)) := by
-  intro x y h
-  have hstart : x.val.2.extend 0 = y.val.2.extend 0 := by
-    simpa only [Word.extend_zero, endpointPeakCode] using
-      congrArg (fun z => z.1.val) h
-  have hend : x.val.2.extend x.val.1 = y.val.2.extend y.val.1 := by
-    simpa only [Word.extend_last, endpointPeakCode] using
-      congrArg (fun z => z.2.1.val) h
-  have hpeak : x.peakColor = y.peakColor :=
-    congrArg (fun z => z.2.2.val) h
-  have hyPeak : HasPeakColor y.val.2.extend y.val.1 x.peakColor := by
-    rw [hpeak]
-    exact y.has_peakColor
-  have hext := ext_of_endpoints_peak x.property.1 x.property.2
-    y.property.1 y.property.2 x.has_peakColor hyPeak hstart hend
-  rcases x with ⟨⟨m, u⟩, hx⟩
-  rcases y with ⟨⟨n, v⟩, hy⟩
-  change m = n ∧ _ at hext
-  obtain ⟨hmn, hext⟩ := hext
-  subst n
-  apply Subtype.ext
-  apply congrArg (Sigma.mk m)
-  funext i
-  apply Fin.ext
-  have hi : i.val ≤ m := Nat.le_of_lt_succ i.isLt
-  simpa only [Word.extend_fin] using hext i.val hi
 
 /-- All finite unit chains with at most one lower turn. -/
 def OneLowerTurnWords (K : ℕ) :=

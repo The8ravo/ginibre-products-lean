@@ -1,7 +1,7 @@
 import GinibreProducts.Decorations.EndpointGraphCriticalMass
 import GinibreProducts.Ribbon.EndpointColorChoices
 import GinibreProducts.Ribbon.RetainedTracePresentation
-import GinibreProducts.Ribbon.RetainedLeadingGraphs
+import GinibreProducts.Ribbon.ActualMarkedVertexRange
 
 /-! The critical color sum over valid edge states on a retained diagram. -/
 
@@ -38,23 +38,13 @@ private theorem criticalWeight_zero_of_forbidden {K : ℕ}
   have ha' : endpointCriticalMass K (colors (P.dartVertex a)).val
       (outwardSignIndex (sign a)) = 0 := by
     have hlt := (colors (P.dartVertex a)).isLt
-    cases hs : sign a with
-    | false =>
-      have hbad : ¬ 0 < (colors (P.dartVertex a)).val := by
-        simpa [edgeSignAllowed, hs] using ha
-      have hcolor : (colors (P.dartVertex a)).val = 0 := by
-        omega
-      rw [hcolor]
-      change endpointCriticalMass K 0 0 = 0
-      exact endpointCriticalMass_forbidden_decreasing K
-    | true =>
-      have hbad : ¬ (colors (P.dartVertex a)).val < K := by
-        simpa [edgeSignAllowed, hs] using ha
-      have hcolor : (colors (P.dartVertex a)).val = K := by
-        omega
-      rw [hcolor]
-      change endpointCriticalMass K K 1 = 0
-      exact endpointCriticalMass_forbidden_increasing K
+    cases hs : sign a
+    · simp only [edgeSignAllowed, hs, Bool.false_eq_true, if_false] at ha
+      have hcolor : (colors (P.dartVertex a)).val = 0 := by omega
+      simp [hcolor, outwardSignIndex]
+    · simp only [edgeSignAllowed, hs, if_true] at ha
+      have hcolor : (colors (P.dartVertex a)).val = K := by omega
+      simp [hcolor, outwardSignIndex]
   rw [retainedEndpointCriticalWeight_eq_darts,
     Finset.prod_eq_zero (Finset.mem_univ a) ha', zero_mul, zero_mul]
 
@@ -296,20 +286,9 @@ theorem retained_endpoint_critical_factors_sum {K s h : ℕ} (hK : 0 < K)
   let c := fun a => (A.colors (Q.dartVertex a)).val
   let sign := fun a => outwardSignIndex (A.state a).2
   have hendpoint : (∏ e : Q.Pair, mass (A.state (Q.pairEndpoint e false)) *
-        mass (A.state (Q.pairEndpoint e true))) =
-      ∏ a, endpointCriticalMass K (c a) (sign a) := by
-    calc
-      _ = ∏ p : Q.Pair × Bool, mass (A.state (Q.pairEndpoint p.1 p.2)) := by
-        rw [Fintype.prod_prod_type]
-        apply Finset.prod_congr rfl
-        intro e _
-        rw [Fintype.prod_bool, mul_comm]
-      _ = _ := by
-        apply Fintype.prod_equiv Q.pairEndpointEquiv
-        intro p
-        change mass (A.state (Q.pairEndpoint p.1 p.2)) =
-          endpointCriticalMass K (c (Q.pairEndpoint p.1 p.2)) (sign (Q.pairEndpoint p.1 p.2))
-        simp only [hMass, A.source_eq, c, sign, Q]
+        mass (A.state (Q.pairEndpoint e true))) = ∏ a, endpointCriticalMass K (c a) (sign a) := by
+    rw [← Q.prod_darts_eq_prod_pair_endpoints (fun a => mass (A.state a))]
+    simp only [hMass, A.source_eq, c, sign, Q]
   have hcorner : (∏ p : Q.Pair × Bool, sideFactor K (rho K) (tau K) (C (sideRows p).val)) =
       ∏ a, sideFactor K (rho K) (tau K) (signedCorner (c a) (sign a) (sign (Q.rotation a))) := by
     let e := sideRows.trans

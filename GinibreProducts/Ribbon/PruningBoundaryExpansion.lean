@@ -98,18 +98,6 @@ theorem expansionStartEquiv_next (hSides : t.ContractsDeletedSides)
       F.orientation.boundaryStep ((F.orientation.boundaryStep^[i.val + 1]) _)
     exact Function.iterate_succ_apply' _ _ _
 
-theorem expansionStartEquiv_permCongr_next (hSides : t.ContractsDeletedSides)
-    (hreturn : t.FirstReturnCompatible) :
-    (t.expansionStartEquiv hSides).permCongr
-        (SignedPairing.boundaryExpandNext t.expansionLength H.orientation.boundaryStep) =
-      F.orientation.boundaryStep := by
-  apply Equiv.ext
-  intro f
-  change t.expansionStartEquiv hSides
-      (SignedPairing.boundaryExpandNext t.expansionLength H.orientation.boundaryStep
-        ((t.expansionStartEquiv hSides).symm f)) = F.orientation.boundaryStep f
-  rw [t.expansionStartEquiv_next hSides hreturn, Equiv.apply_symm_apply]
-
 /-- The side occurrences in a deleted interval, indexed directly by its
 actual reduced start flag.  The finite cast changes no position value. -/
 def expansionBlockSideEquiv (hSides : t.ContractsDeletedSides)
@@ -206,44 +194,6 @@ theorem expansionPairing_transpose (hEdges : t.ContractsDeletedEdges)
       (t.expansionBlockSideEquiv hSides h i).val).val = _
     rw [t.expansionBlockSide_start]
 
-private theorem expansion_pairing_ext {α : Type*} {P Q : SignedPairing α}
-    (hp : P.partner = Q.partner) (ht : P.transpose = Q.transpose) : P = Q := by
-  cases P
-  cases Q
-  cases hp
-  cases ht
-  rfl
-
-/-- Relabelling the reconstructed signed matching by its literal interval
-chart gives exactly the original signed matching, not merely its counts. -/
-theorem expansionPairing_relabel (hEdges : t.ContractsDeletedEdges)
-    (hSides : t.ContractsDeletedSides) (R : RawEndpointColoring F.map) :
-    (t.expansionPairing hEdges hSides R).relabel (t.expansionStartEquiv hSides) =
-      F.orientation.startPairing R := by
-  apply expansion_pairing_ext
-  · apply Equiv.ext
-    intro f
-    obtain ⟨a, rfl⟩ := (t.expansionStartEquiv hSides).surjective f
-    rw [SignedPairing.relabel_partner, t.expansionPairing_partner]
-  · funext f
-    obtain ⟨a, rfl⟩ := (t.expansionStartEquiv hSides).surjective f
-    rw [SignedPairing.relabel_transpose, t.expansionPairing_transpose]
-
-/-- Decoding the actual extracted block data reconstructs all original
-flag moves.  The only hypotheses are proved pruning invariants. -/
-def extractedBoundaryExpansionFlagIso (hEdges : t.ContractsDeletedEdges)
-    (hSides : t.ContractsDeletedSides) (hreturn : t.FirstReturnCompatible)
-    (R : RawEndpointColoring F.map) :
-    FlagIso
-      ((t.expansionPairing hEdges hSides R).flagMap
-        (SignedPairing.boundaryExpandNext t.expansionLength H.orientation.boundaryStep))
-      F.map := by
-  have e := (t.expansionPairing hEdges hSides R).relabelFlagIso
-    (t.expansionStartEquiv hSides)
-    (SignedPairing.boundaryExpandNext t.expansionLength H.orientation.boundaryStep)
-  rw [t.expansionPairing_relabel hEdges hSides R,
-    t.expansionStartEquiv_permCongr_next hSides hreturn] at e
-  exact e.trans (F.orientation.startPairingFlagIso R).symm
 
 end
 end GinibreProducts.Ribbon.RibbonPruningTransport

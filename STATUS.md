@@ -11,11 +11,12 @@ fixed-diagram limit. `Main/RetainedEndpointComparison.lean` proves
 the moderate-defect bound. The tree, cycle and high-defect estimates complete
 the comparison.
 
-On November 10, 2026, all 395 project and audit modules were rebuilt from
-source without warnings. The audits of the trace comparison with both
-uniform moment bounds and the two original closed formulations list
-`propext`, `Classical.choice` and `Quot.sound`. The build receipt is
-`verification/main-completion-verified.json`. The joint singular-value
+The current 254-module proof passed the warning-free incremental build.
+The trace comparison, both uniform moment bounds, and the two original closed
+formulations retain their statements. The axiom audits list `propext`,
+`Classical.choice` and `Quot.sound`. The current build checkpoint is
+`verification/parallel-checkpoint.json`. The earlier fresh build of the
+395-module revision is recorded in `verification/main-completion-verified.json`. The joint singular-value
 limit and its Tracy–Widom consequence are proved in the manuscript.
 
 - Private reader: https://ginibre-products-paper.zouguangyi2001.chatgpt.site/

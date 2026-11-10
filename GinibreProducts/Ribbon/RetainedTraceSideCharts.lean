@@ -9,11 +9,11 @@ noncomputable section
 open TraceExpansion ColorChain RetainedTracePacket
 
 variable {s K h : ℕ} {n : Fin s → ℕ}
-    {hs : 0 < s} {hK : 0 < K} {hn : ∀ j, 0 < n j} {hh : 0 < h}
-    {q : ActualMapClass.RetainedMapIndex s h} (A : PresentedMatching hs hK hn hh q)
+    {hs : 0 < s} {hK : 0 < K} {hn : ∀ j, 0 < n j}
+    {q : ActualMapClass.RetainedMapIndex s h} (A : PresentedMatching hs hK hn q)
 
 abbrev core : TraceRetainedMarkedCore K n A.original.val.val.val hK hn :=
-  reduction hs hK hn hh A.original
+  reduction hs hK hn A.original
 
 def coreIso : FlagIso A.core.retained.map (presentation q).flagMap :=
   A.chart.val.trans (presentationChart q)
@@ -55,21 +55,6 @@ theorem pullFlag_endpoint (f : (presentation q).Flag) :
       (markedPresentationOrientation q).endpoint f := by
   simpa only [coreIso_pullFlag] using (A.coreIso_endpoint (A.pullFlag f)).symm
 
-/-- This flag is still a literal occurrence of the original trace matching. -/
-def originalFlag (f : (presentation q).Flag) :
-    (traceFiniteOrientedRibbon K n A.original.val.val.val).Flag :=
-  A.core.pruning.transport.inclusion (A.core.partialTransport.inclusion (A.pullFlag f))
-
-theorem originalFlag_endpoint (f : (presentation q).Flag) :
-    (traceFiniteOrientedRibbon K n A.original.val.val.val).orientation.endpoint
-        (A.originalFlag f) = (markedPresentationOrientation q).endpoint f := by
-  rw [originalFlag, ← A.core.pruning.transport.orientation, ← A.core.partialTransport.orientation]
-  exact A.pullFlag_endpoint f
-
-theorem originalFlag_role (f : (presentation q).Flag) :
-    (A.originalFlag f).2 = (markedPresentationOrientation q).endpoint f :=
-  A.originalFlag_endpoint f
-
 /-- The canonical vertex colours are the original retained vertex levels. -/
 def vertexColors (v : (presentation q).RotationOrbit) : Fin (K + 1) :=
   A.core.retainedVertexLevel
@@ -96,10 +81,6 @@ not by any assumed relation between a Boolean edge coordinate and a start. -/
 def outwardWord (f : (presentation q).Flag) : Word K (A.outwardLength f) :=
   A.core.outwardChainWord (A.pullFlag f)
 
-theorem outwardWord_unitSteps (f : (presentation q).Flag) :
-    UnitSteps (A.outwardWord f).extend (A.outwardLength f) :=
-  A.core.outwardChainWord_unitSteps (A.pullFlag f)
-
 @[simp] theorem outwardWord_zero (f : (presentation q).Flag) :
     A.outwardWord f 0 =
       A.vertexColors (Quotient.mk (presentation q).rotationSetoid f.1) := by
@@ -111,49 +92,6 @@ theorem outwardWord_unitSteps (f : (presentation q).Flag) :
         (Quotient.mk (presentation q).rotationSetoid ((presentation q).partner f.1)) := by
   rw [outwardWord, A.core.outwardChainWord_last, ← A.pullFlag_r0]
   exact A.retainedVertexLevel_pullFlag ((presentation q).flagMap.r0 f)
-
-theorem outwardWord_one (f : (presentation q).Flag) :
-    (A.outwardWord f).extend 1 =
-      (A.core.coreFlagLevel (A.core.pruning.core.map.r0
-        (A.core.partialTransport.inclusion (A.pullFlag f)))).val :=
-  A.core.outwardChainWord_one (A.pullFlag f)
-
-theorem outwardWord_penultimate (f : (presentation q).Flag) :
-    (A.outwardWord f).extend (A.outwardLength f - 1) =
-      (A.core.coreFlagLevel (A.core.pruning.core.map.r0
-        (A.core.partialTransport.inclusion (A.core.retained.map.r0 (A.pullFlag f))))).val :=
-  A.core.outwardChainWord_penultimate (A.pullFlag f)
-
-theorem outwardWord_initial_down_iff (f : (presentation q).Flag) :
-    (A.outwardWord f).extend 0 = (A.outwardWord f).extend 1 + 1 ↔
-      (A.core.coreFlagLevel (A.core.partialTransport.inclusion (A.pullFlag f))).val =
-        (A.core.coreFlagLevel (A.core.pruning.core.map.r0
-          (A.core.partialTransport.inclusion (A.pullFlag f)))).val + 1 :=
-  A.core.outwardChainWord_initial_down_iff (A.pullFlag f)
-
-theorem outwardWord_final_up_iff (f : (presentation q).Flag) :
-    (A.outwardWord f).extend (A.outwardLength f) =
-        (A.outwardWord f).extend (A.outwardLength f - 1) + 1 ↔
-      (A.core.coreFlagLevel
-          (A.core.partialTransport.inclusion (A.core.retained.map.r0 (A.pullFlag f)))).val =
-        (A.core.coreFlagLevel (A.core.pruning.core.map.r0
-          (A.core.partialTransport.inclusion (A.core.retained.map.r0 (A.pullFlag f))))).val + 1 :=
-  A.core.outwardChainWord_final_up_iff (A.pullFlag f)
-
-theorem outwardWord_apply_false (f : (presentation q).Flag)
-    (hf : (markedPresentationOrientation q).endpoint f = false)
-    (i : Fin (A.outwardLength f + 1)) :
-    A.outwardWord f i = A.core.coreFlagLevel
-      (A.core.openStart (A.core.retained.orientation.normalizedStart (A.pullFlag f)) i.val).val :=
-  A.core.outwardChainWord_apply_false (A.pullFlag f) ((A.pullFlag_endpoint f).trans hf) i
-
-theorem outwardWord_apply_true (f : (presentation q).Flag)
-    (hf : (markedPresentationOrientation q).endpoint f = true)
-    (i : Fin (A.outwardLength f + 1)) :
-    A.outwardWord f i = A.core.coreFlagLevel
-      (A.core.openStart (A.core.retained.orientation.normalizedStart (A.pullFlag f))
-        (A.outwardLength f - i.val)).val :=
-  A.core.outwardChainWord_apply_true (A.pullFlag f) ((A.pullFlag_endpoint f).trans hf) i
 
 def outwardUnitWord (f : (presentation q).Flag) :
     OpenChainBlocks.UnitWords K (A.outwardLength f) := A.core.outwardUnitWord (A.pullFlag f)

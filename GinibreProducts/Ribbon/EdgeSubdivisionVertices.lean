@@ -56,17 +56,6 @@ theorem endSquare_side_injective (P : SignedPairing α) (next : Equiv.Perm α) (
     | exact False.elim (h23 hfg)
     | exact False.elim (h23 hfg.symm)
 
-def endSquareSuppressionData (P : SignedPairing α) (next : Equiv.Perm α) (c : P.Flag)
-    (hcomm : (P.flagMap next).r1 ((P.flagMap next).r2 c) =
-      (P.flagMap next).r2 ((P.flagMap next).r1 c))
-    (hturn : c.1 ≠ ((P.flagMap next).r1 c).1)
-    (hcross : P.partner c.1 ≠ ((P.flagMap next).r1 c).1) :
-    (P.flagMap next).LocalSuppressionData :=
-  (P.flagMap next).squareSuppressionData c hcomm
-    (fun h => hcross (congrArg Prod.fst h).symm)
-    ((P.flagMap next).suppressionSquare_external_of_label Prod.fst (fun _ => rfl) c
-      (P.endSquare_side_injective next c hcomm hturn hcross))
-
 variable (P : SignedPairing α) (ℓ : α → ℕ)
     (hpairLength : ∀ a, ℓ (P.partner a) = ℓ a)
     (hpos : ∀ a, 0 < ℓ a) (next : Equiv.Perm α)
@@ -156,27 +145,6 @@ theorem edgeSubdivision_internal_commute (a : α) (i : Fin (ℓ a))
           rw [hv0, hv1]
           omega
       · rfl
-
-/-- This is a concrete legal splice at each interior path vertex. -/
-def edgeSubdivisionInternalSuppression (a : α) (i : Fin (ℓ a))
-    (hi : i.val + 1 < ℓ a) :
-    (P.edgeSubdivisionMap ℓ hpairLength hpos next σ).LocalSuppressionData :=
-  (P.edgeSubdivisionPairing ℓ hpairLength σ).endSquareSuppressionData
-    (edgeSubdivisionNext ℓ hpos next) (⟨a, i⟩, true)
-    (P.edgeSubdivision_internal_commute ℓ hpairLength hpos next σ hσ a i hi)
-    (by
-      change (⟨a, i⟩ : EdgeSubdivisionSlots ℓ) ≠ edgeSubdivisionNext ℓ hpos next ⟨a, i⟩
-      rw [edgeSubdivisionNext_interior ℓ hpos next a i hi]
-      intro h
-      have hv := congrArg (fun s : EdgeSubdivisionSlots ℓ => s.2.val) h
-      change i.val = i.val + 1 at hv
-      omega)
-    (by
-      change P.edgeSubdivisionMate ℓ hpairLength ⟨a, i⟩ ≠
-        edgeSubdivisionNext ℓ hpos next ⟨a, i⟩
-      rw [edgeSubdivisionNext_interior ℓ hpos next a i hi]
-      intro h
-      exact P.free a (congrArg Sigma.fst h))
 
 end
 
@@ -273,41 +241,23 @@ theorem edgeSubdivision_degree_of_not_endpoint (f : EdgeSubdivisionSlots ℓ × 
     (hf : f ∉ Set.range (edgeSubdivisionFlagEmbedding ℓ hpos)) :
     (P.edgeSubdivisionMap ℓ hpairLength hpos next σ).toMultigraph.degree
       (Quotient.mk (P.edgeSubdivisionMap ℓ hpairLength hpos next σ).vertexSetoid f) = 2 := by
+  let M := P.edgeSubdivisionMap ℓ hpairLength hpos next σ
   rcases f with ⟨⟨a, i⟩, b⟩
   cases b
-  · have hi : 0 < i.val := by
-      by_contra hn
-      exact hf ((edgeSubdivision_endpoint_range ℓ hpos ⟨a, i⟩ false).mpr
-        (Or.inl ⟨rfl, by change i.val = 0; omega⟩))
-    let j : Fin (ℓ a) := ⟨i.val - 1, by have := i.isLt; omega⟩
-    have hj : j.val + 1 < ℓ a := by have := i.isLt; change i.val - 1 + 1 < ℓ a; omega
-    have he : (P.edgeSubdivisionMap ℓ hpairLength hpos next σ).r1 (⟨a, j⟩, true) =
-        (⟨a, i⟩, false) := by
-      change (edgeSubdivisionNext ℓ hpos next ⟨a, j⟩, false) = _
-      rw [edgeSubdivisionNext_interior ℓ hpos next a j hj]
-      apply Prod.ext
-      · apply edgeSubdivisionSlot_ext
-        · rfl
-        · change i.val - 1 + 1 = i.val
-          omega
-      · rfl
-    have hv : (Quotient.mk
-        (P.edgeSubdivisionMap ℓ hpairLength hpos next σ).vertexSetoid (⟨a, j⟩, true) :
-          (P.edgeSubdivisionMap ℓ hpairLength hpos next σ).Vertex) =
-        Quotient.mk (P.edgeSubdivisionMap ℓ hpairLength hpos next σ).vertexSetoid
-          (⟨a, i⟩, false) := by
-      rw [← he]
-      exact Quotient.sound ((P.edgeSubdivisionMap ℓ hpairLength hpos next σ).vertex_r1 _)
-    rw [← hv]
-    exact P.edgeSubdivision_internal_degree ℓ hpairLength hpos next σ hσ a j hj
-  · have hi : i.val + 1 < ℓ a := by
-      have hn : i.val ≠ ℓ a - 1 := by
-        intro h
-        exact hf ((edgeSubdivision_endpoint_range ℓ hpos ⟨a, i⟩ true).mpr
-          (Or.inr ⟨rfl, h⟩))
-      have := i.isLt
-      omega
-    exact P.edgeSubdivision_internal_degree ℓ hpairLength hpos next σ hσ a i hi
+  · have hi : 0 < i.val := Nat.pos_of_ne_zero (fun hz =>
+      hf ((edgeSubdivision_endpoint_range ℓ hpos ⟨a, i⟩ false).2 (.inl ⟨rfl, hz⟩)))
+    have he := Quotient.sound (M.vertex_r1 (⟨a, i⟩, false))
+    change (Quotient.mk M.vertexSetoid (⟨a, i⟩, false) : M.Vertex) =
+      Quotient.mk M.vertexSetoid ((edgeSubdivisionNext ℓ hpos next).symm ⟨a, i⟩, true) at he
+    rw [edgeSubdivisionNext_symm_interior ℓ hpos next a i hi] at he
+    change M.toMultigraph.degree (Quotient.mk M.vertexSetoid (⟨a, i⟩, false)) = 2
+    rw [he]
+    exact P.edgeSubdivision_internal_degree ℓ hpairLength hpos next σ hσ a _
+      (by have := i.isLt; change i.val - 1 + 1 < ℓ a; omega)
+  · have hn : i.val ≠ ℓ a - 1 := fun hz =>
+      hf ((edgeSubdivision_endpoint_range ℓ hpos ⟨a, i⟩ true).2 (.inr ⟨rfl, hz⟩))
+    exact P.edgeSubdivision_internal_degree ℓ hpairLength hpos next σ hσ a i
+      (by have := i.isLt; omega)
 
 end Finite
 

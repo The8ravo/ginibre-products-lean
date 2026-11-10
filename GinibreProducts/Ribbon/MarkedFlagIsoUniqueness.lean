@@ -45,23 +45,6 @@ theorem markedIso_subsingleton {s : ℕ} (hM : M.system.IsConnected) (hs : 0 < s
   exact eq_of_apply_eq_of_connected hM e.val f.val (marks ⟨0, hs⟩)
     ((e.property ⟨0, hs⟩).trans (f.property ⟨0, hs⟩).symm)
 
-/-- Choose a mark-preserving chart from its proved existence. -/
-def chosenMarkedIso {s : ℕ} {marks : Fin s → α} {targetMarks : Fin s → β}
-    (h : Nonempty (MarkedIso M N marks targetMarks)) :
-    MarkedIso M N marks targetMarks := Classical.choice h
-
-theorem chosenMarkedIso_unique {s : ℕ} (hM : M.system.IsConnected) (hs : 0 < s)
-    {marks : Fin s → α} {targetMarks : Fin s → β}
-    (h : Nonempty (MarkedIso M N marks targetMarks))
-    (e : MarkedIso M N marks targetMarks) : chosenMarkedIso h = e := by
-  letI := markedIso_subsingleton (N := N) hM hs marks targetMarks
-  exact Subsingleton.elim _ _
-
-theorem chosenMarkedIso_apply {s : ℕ} {marks : Fin s → α} {targetMarks : Fin s → β}
-    (h : Nonempty (MarkedIso M N marks targetMarks)) (j : Fin s) :
-    (chosenMarkedIso h).val.equiv (marks j) = targetMarks j :=
-  (chosenMarkedIso h).property j
-
 end FlagIso
 
 end

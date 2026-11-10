@@ -86,18 +86,6 @@ theorem mark_endpoint (red : MarkedFlagSuppressionReduction B marks C marksC)
   obtain ⟨t, hm⟩ := red.transport
   rw [t.orientation, hm]
 
-/-- Both flags of each marked corner survive, even if several marked
-corners have the same supporting vertex. -/
-theorem markedCorner_survives
-    (red : MarkedFlagSuppressionReduction B marks C marksC) :
-    ∃ inclusion : C.Flag ↪ B.Flag,
-      (∀ j, inclusion (marksC j) = marks j) ∧
-      (∀ j, inclusion (C.map.r1 (marksC j)) = B.map.r1 (marks j)) := by
-  obtain ⟨t, hm⟩ := red.transport
-  refine ⟨t.inclusion, hm, ?_⟩
-  intro j
-  rw [t.corner, hm]
-
 theorem distinctMarks_result
     (red : MarkedFlagSuppressionReduction B marks C marksC)
     (hdistinct : ∀ i j : Fin s, i ≠ j →
@@ -166,12 +154,10 @@ end MarkedFlagSuppressionReduction
 namespace FiniteOrientedRibbon
 
 /-- Repeated suppression removes only unmarked degree-two vertices.
-The measure is the number of actual flags. -/
+A marked vertex survives, including when the starting core is a cycle. -/
 theorem exists_markPreserving_suppression {s : ℕ} (B : FiniteOrientedRibbon)
     (marks : Fin s → B.Flag)
-    (hconn : B.graph.Connected)
-    (hmin : ∀ v : B.graph.Vertex, 2 ≤ B.graph.degree v)
-    (hpos : 0 < B.graph.defect) :
+    (hs : 0 < s) (hconn : B.graph.Connected) :
     ∃ (C : FiniteOrientedRibbon) (marksC : Fin s → C.Flag),
       MarkedFlagSuppressionReduction B marks C marksC ∧
       (∀ v : C.graph.Vertex, C.graph.degree v = 2 →
@@ -189,9 +175,11 @@ theorem exists_markPreserving_suppression {s : ℕ} (B : FiniteOrientedRibbon)
       apply hn
       exact ⟨v, hv, fun j hj => hnone ⟨j, hj⟩⟩
     obtain ⟨v, hv, hunmarked⟩ := hex
-    have hhigh := B.graph.exists_degree_ge_three_of_minDegree_two_of_defect_pos hmin hpos
-    obtain ⟨D, hD, E, hE, hconnD, hdef⟩ :=
-      B.map.exists_degreeTwo_flagSuppression v hv hconn hhigh
+    let j : Fin s := ⟨0, hs⟩
+    have hother : ∃ w : B.graph.Vertex, w ≠ v :=
+      ⟨Quotient.mk B.map.vertexSetoid (marks j), hunmarked j⟩
+    obtain ⟨D, hD, E, hE, hconnD, _⟩ :=
+      B.map.exists_degreeTwo_flagSuppression v hv hconn hother
     have hcenter : ∀ f, D.center f ↔
         (Quotient.mk B.map.vertexSetoid f : B.map.Vertex) = E.center := by
       intro f
@@ -200,18 +188,8 @@ theorem exists_markPreserving_suppression {s : ℕ} (B : FiniteOrientedRibbon)
     have halive : ∀ j, ¬ D.center (marks j) := by
       intro j hj
       exact hunmarked j ((hD _).mp hj)
-    have hminD : ∀ w : (B.suppress D).graph.Vertex,
-        2 ≤ (B.suppress D).graph.degree w := by
-      intro w
-      change 2 ≤ D.map.toMultigraph.degree w
-      rw [D.map_degree E hcenter]
-      exact hmin _
-    have hposD : 0 < (B.suppress D).graph.defect := by
-      change 0 < D.map.toMultigraph.defect
-      rw [hdef]
-      exact hpos
     obtain ⟨C, marksC, red, hmarkedC⟩ := exists_markPreserving_suppression
-      (B.suppress D) (fun j => ⟨marks j, halive j⟩) hconnD hminD hposD
+      (B.suppress D) (fun j => ⟨marks j, halive j⟩) hs hconnD
     exact ⟨C, marksC, .step D E hcenter halive red, hmarkedC⟩
 termination_by Fintype.card B.Flag
 decreasing_by

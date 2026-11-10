@@ -41,9 +41,7 @@ def fullTraceSlotEquiv {s : ℕ} (K : ℕ) (n : Fin s → ℕ) :
     FullTraceFaceSlots K n ≃ MixedTraceSlots K n where
   toFun := totalSlot
   invFun x := ⟨⟨x.1, Finset.mem_univ _⟩, x.2⟩
-  left_inv x := by
-    rcases x with ⟨⟨j, hj⟩, x⟩
-    rfl
+  left_inv _ := rfl
   right_inv _ := rfl
 
 /-- Connectivity of an original trace matching means connectivity of its
@@ -80,12 +78,8 @@ private def fullTraceLabelsEquiv {s : ℕ} (N K : ℕ) (n : Fin s → ℕ) :
       MixedTraceLabels N K n where
   toFun labels j := labels ⟨j, Finset.mem_univ _⟩
   invFun labels j := labels j.1
-  left_inv labels := by
-    funext j
-    rfl
-  right_inv labels := by
-    funext j
-    rfl
+  left_inv _ := rfl
+  right_inv _ := rfl
 
 /-- The full-face product of normalization and closing factors is the original
 normalization product times the original path-closing delta. -/
@@ -95,15 +89,8 @@ private theorem faceLabelWeight_traceFaceWeight_univ {s : ℕ} (N K : ℕ) (n : 
       (∏ j : Fin s, ((lambda K)⁻¹ ^ n j *
         (Real.sqrt (N : ℝ))⁻¹ ^ (2 * K * n j))) *
       mixedTraceClosingDelta N K n (fullTraceLabelsEquiv N K n labels) := by
-  unfold faceLabelWeight traceFaceWeight mixedTraceClosingDelta
-  rw [Finset.prod_mul_distrib]
-  congr 1
-  · exact Finset.prod_coe_sort Finset.univ
-      (fun j : Fin s => (lambda K)⁻¹ ^ n j *
-        (Real.sqrt (N : ℝ))⁻¹ ^ (2 * K * n j))
-  · exact Finset.prod_coe_sort Finset.univ
-      (fun j : Fin s => traceClosingDelta N K (n j)
-        (fullTraceLabelsEquiv N K n labels j))
+  simp [faceLabelWeight, traceFaceWeight, mixedTraceClosingDelta,
+    fullTraceLabelsEquiv, Finset.prod_mul_distrib]
 
 /-- One covariance factor per actual pair is preserved exactly. The orders in
 both presentations come from the same ambient lexicographic slot order. -/

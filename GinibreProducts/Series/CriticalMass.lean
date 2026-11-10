@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Complex.Exponential
 import GinibreProducts.Series.FussCoefficients
 import GinibreProducts.Model.Scales
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
@@ -218,16 +219,6 @@ theorem critical_fixedpoint_unique {K : ℕ} (hK : 0 < K) {x : ℝ}
   rw [hy, one_mul] at hyx
   exact hyx.symm
 
-/-- The genuine Fuss--Catalan coefficient series is summable at `rho K`. -/
-theorem summable_fussCatalan_critical {K : ℕ} (hK : 0 < K) :
-    Summable (fun n : ℕ => (fussCatalanCoefficient K n : ℝ) * rho K ^ n) := by
-  have hfun : criticalPowerTerm K 1 =
-      (fun n : ℕ => (fussCatalanCoefficient K n : ℝ) * rho K ^ n) := by
-    funext n
-    simp [criticalPowerTerm]
-  rw [← hfun]
-  exact summable_criticalPowerTerm hK 1
-
 /-- Critical mass of the convergent Fuss--Catalan coefficient series.  In
 particular, this is an evaluation theorem rather than a definition of mass. -/
 theorem tsum_fussCatalan_critical {K : ℕ} (hK : 0 < K) :
@@ -256,8 +247,39 @@ theorem tsum_fussCatalanSeriesOver_pow_critical {K : ℕ} (hK : 0 < K) (ν : ℕ
 end
 end GinibreProducts
 
+namespace GinibreProducts.Decorations
 
+theorem tau_eq_one_add_inv {K : ℕ} (hK : 0 < K) :
+    tau K = 1 + (K : ℝ)⁻¹ := by
+  rw [tau_fixedpoint hK, rho_mul_tau_pow hK, one_div]
 
+theorem rho_le_inverse_colorCount {K : ℕ} (hK : 0 < K) :
+    rho K ≤ 1 / ((K : ℝ) + 1) := by
+  rw [← rho_mul_tau_pow_K hK]
+  refine le_mul_of_one_le_right (rho_pos hK).le (one_le_pow₀ ?_)
+  rw [tau_eq_one_add_inv hK]
+  exact le_add_of_nonneg_right (by positivity)
 
+theorem tau_le_exp_inv {K : ℕ} (hK : 0 < K) :
+    tau K ≤ Real.exp (K : ℝ)⁻¹ := by
+  rw [tau_eq_one_add_inv hK, add_comm]
+  exact Real.add_one_le_exp _
 
+/-- The bound is uniform in the product length K and in the actual
+integer exponent, provided the latter is at most C(K+1). -/
+theorem tau_pow_le_exp_two_mul {K C ν : ℕ} (hK : 0 < K)
+    (hν : ν ≤ C * (K + 1)) :
+    tau K ^ ν ≤ Real.exp (2 * (C : ℝ)) := by
+  have hk : (0 : ℝ) < K := Nat.cast_pos.mpr hK
+  have hk1 : (1 : ℝ) ≤ K := by exact_mod_cast (Nat.succ_le_of_lt hK)
+  have hνR : (ν : ℝ) ≤ (C : ℝ) * ((K : ℝ) + 1) := by exact_mod_cast hν
+  have hdiv : (ν : ℝ) / K ≤ 2 * (C : ℝ) := by
+    apply (div_le_iff₀ hk).mpr
+    nlinarith [mul_nonneg (Nat.cast_nonneg C) (sub_nonneg.mpr hk1)]
+  calc
+    tau K ^ ν ≤ (Real.exp (K : ℝ)⁻¹) ^ ν :=
+      pow_le_pow_left₀ (tau_pos hK).le (tau_le_exp_inv hK) _
+    _ = Real.exp ((ν : ℝ) / K) := by rw [← Real.exp_nat_mul, div_eq_mul_inv]
+    _ ≤ Real.exp (2 * (C : ℝ)) := Real.exp_le_exp.mpr hdiv
 
+end GinibreProducts.Decorations

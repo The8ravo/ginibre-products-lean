@@ -1,4 +1,5 @@
 import GinibreProducts.Ribbon.PruningCornerNoncrossing
+import GinibreProducts.Ribbon.BoundaryExpansionLetters
 import GinibreProducts.Series.PartialContour
 
 /-!
@@ -108,6 +109,32 @@ def intervalPartialGinibreContour {K : ℕ} [NeZero K]
     ((t.intervalLetter_reverse history R color hcolor s i).trans
       (congrArg reverseLetter (hword
         ((t.intervalPairing history.contractsDeletedEdges history.contractsDeletedSides R s).partner i))))
+
+/-- This is equality of the signed matchings on their original finite
+positions; it retains more information than equality of their cardinalities. -/
+theorem intervalPartialGinibreContour_pairing {K : ℕ} [NeZero K]
+    (e : FiniteMultigraph.IncidenceEquiv H.graph
+      (F.graph.inducedGraph F.graph.twoCoreVertices))
+    (hNatural : t.IncidenceNaturality F.graph
+      (FiniteMultigraph.IncidenceEquiv.induced_univ F.graph) e)
+    (history : t.IsLeafPruning) (hconn : F.graph.Connected)
+    (hcore : F.graph.twoCoreVertices.Nonempty)
+    (R : RawEndpointColoring F.map) (color : F.map.Side → Fin K)
+    (hcolor : ∀ a, color (F.map.stripSidePartner a) = color a)
+    (s : H.map.Side) (phase : ZMod (2 * K))
+    (hword : ∀ i : Fin (t.cornerGapLength (H.orientation.sideStartEquiv s) - 1),
+      t.intervalLetter history R color s i =
+        ginibreLetter K (phase + (i.val : ZMod (2 * K)))) :
+    SignedPairing.partialContourPairing
+        (t.intervalPartialGinibreContour e hNatural history hconn hcore
+          R color hcolor s phase hword) =
+      t.intervalPairing history.contractsDeletedEdges history.contractsDeletedSides R s := by
+  apply SignedPairing.ext_partner_transpose
+  · apply Equiv.ext
+    intro i
+    rfl
+  · funext i
+    exact (congrArg Prod.snd (hword i)).symm
 
 end
 end GinibreProducts.Ribbon.RibbonPruningTransport

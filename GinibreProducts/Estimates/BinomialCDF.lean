@@ -45,18 +45,6 @@ def cycleBinomialCDF (K n : ℕ) : ℝ :=
 @[simp] lemma cycleSuccessProb_coe (K : ℕ) :
     ((cycleSuccessProb K : unitInterval) : ℝ) = (1 : ℝ) / (K + 1) := rfl
 
-lemma cycleSuccessProb_pos (K : ℕ) :
-    0 < ((cycleSuccessProb K : unitInterval) : ℝ) := by
-  rw [cycleSuccessProb_coe]
-  positivity
-
-lemma cycleSuccessProb_lt_one (K : ℕ) (hK : 0 < K) :
-    ((cycleSuccessProb K : unitInterval) : ℝ) < 1 := by
-  rw [cycleSuccessProb_coe]
-  have : (0 : ℝ) < K := Nat.cast_pos.mpr hK
-  apply (div_lt_iff₀ (by positivity : (0 : ℝ) < K + 1)).2
-  linarith
-
 lemma cycleBinomialMass_eq_measureReal (K n j : ℕ) :
     cycleBinomialMass K n j = (cycleBinomialLaw K n).real {j} := by
   exact (ProbabilityTheory.binomial_real_singleton

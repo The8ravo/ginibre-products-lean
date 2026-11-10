@@ -3,7 +3,6 @@ import GinibreProducts.Ribbon.EdgeSubdivisionOrder
 import GinibreProducts.Ribbon.RibbonColoredContours
 import GinibreProducts.Ribbon.ValleyFree
 import GinibreProducts.Decorations.PairEndpoints
-import GinibreProducts.Decorations.VertexCorners
 
 /-!
 # Independent edge words color the literal subdivision
@@ -147,8 +146,6 @@ theorem dartHeight_unit (d : Dart) (i : ℕ) (hi : i < D.dartLength d) :
 
 variable (O : FaceOrientation P.flagMap) (S : RawEndpointColoring P.flagMap)
 
-abbrev pairing : SignedPairing O.StartFlag := O.startPairing S
-
 def sideLength (a : O.StartFlag) : ℕ := D.dartLength a.val.1
 
 theorem sidePositive (a : O.StartFlag) : 0 < D.sideLength O a :=
@@ -211,9 +208,6 @@ theorem seam (a : O.StartFlag) :
 
 def sigma (s : EdgeSubdivisionSlots (D.sideLength O)) : Bool :=
   decide (D.sideHeight O s.1 (s.2.val + 1) < D.sideHeight O s.1 s.2.val)
-
-theorem sigma_eq_height_down (s : EdgeSubdivisionSlots (D.sideLength O)) :
-    D.sigma O s = decide (D.sideHeight O s.1 (s.2.val + 1) < D.sideHeight O s.1 s.2.val) := rfl
 
 /-- A unit step is upward exactly when it is not downward. -/
 theorem sideHeight_up_iff_not_down (s : EdgeSubdivisionSlots (D.sideLength O)) :

@@ -21,11 +21,6 @@ def pairSetoid : Setoid Side := involutionSetoid P.partner P.involutive
 
 abbrev Pair : Type _ := Quotient P.pairSetoid
 
-theorem pair_mk_partner (e : Side) :
-    (Quotient.mk P.pairSetoid (P.partner e) : P.Pair) =
-      Quotient.mk P.pairSetoid e :=
-  Quotient.sound (Or.inr (P.involutive e))
-
 variable (next : Equiv.Perm Side)
 
 private theorem side_class_eq_start (e : Side) (b : Bool) :
@@ -134,10 +129,6 @@ def edgeEquiv : (P.flagMap next).Edge ≃ P.Pair where
 @[simp] theorem edgeEquiv_symm_mk (e : Side) :
     (P.edgeEquiv next).symm (Quotient.mk P.pairSetoid e) =
       Quotient.mk (P.flagMap next).edgeSetoid (e, false) := rfl
-
-theorem card_side [Fintype Side] :
-    Nat.card (P.flagMap next).Side = Nat.card Side :=
-  Nat.card_congr (P.sideEquiv next)
 
 theorem card_edge_eq_pair [Fintype Side] :
     Nat.card (P.flagMap next).Edge = Nat.card P.Pair :=

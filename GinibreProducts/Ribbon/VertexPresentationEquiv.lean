@@ -1,7 +1,8 @@
 import GinibreProducts.Ribbon.VertexPresentation
 import GinibreProducts.Ribbon.FlagMultigraph
-import GinibreProducts.Ribbon.VertexParity
+import GinibreProducts.Ribbon.MarkedFaceOrientation
 import GinibreProducts.Ribbon.FlagIso
+import GinibreProducts.Ribbon.OrientedCorners
 import Mathlib.Logic.Equiv.Defs
 
 /-! Choosing local vertex orientations converts the three-involution model
@@ -35,35 +36,22 @@ def coordinate (f : α) : M.Halfedge × Bool := (O.dart f, O.side f)
 
 theorem coordinate_injective : Function.Injective O.coordinate := by
   intro f g h
-  have hd := congrArg Prod.fst h
-  have hs := congrArg Prod.snd h
-  change O.dart f = O.dart g at hd
-  change O.side f = O.side g at hs
-  rcases Quotient.exact hd with hfg | hfg
-  · exact hfg
-  · have hn : O.side f = !(O.side f) := by
-      calc
-        O.side f = O.side g := hs
-        _ = O.side (M.r2 f) := congrArg O.side hfg.symm
-        _ = !(O.side f) := O.flip2 f
-    exact False.elim (Bool.self_ne_not _ hn)
+  have hd : O.dart f = O.dart g := congrArg Prod.fst h
+  have hs : O.side f = O.side g := congrArg Prod.snd h
+  rcases Quotient.exact hd with rfl | rfl
+  · rfl
+  · exact (Bool.self_ne_not _ (hs.trans (O.flip2 f))).elim
 
-theorem exists_false_rep (d : M.Halfedge) :
-    ∃ f, O.dart f = d ∧ O.side f = false := by
-  refine Quotient.inductionOn d ?_
-  intro f
-  cases hs : O.side f
-  · exact ⟨f, rfl, hs⟩
-  · exact ⟨M.r2 f, O.dart_r2 f, by rw [O.flip2, hs]; rfl⟩
+private def falseChart : M.Halfedge ≃ {f : α // O.side f = false} :=
+  InvolutionPairColoring.quotientStartEquiv M.r2 M.involutive2 O.side O.flip2
 
-noncomputable def falseRep (d : M.Halfedge) : α :=
-  Classical.choose (O.exists_false_rep d)
+def falseRep (d : M.Halfedge) : α := (O.falseChart d).val
 
 @[simp] theorem dart_falseRep (d : M.Halfedge) : O.dart (O.falseRep d) = d :=
-  (Classical.choose_spec (O.exists_false_rep d)).1
+  O.falseChart.symm_apply_apply d
 
 @[simp] theorem side_falseRep (d : M.Halfedge) : O.side (O.falseRep d) = false :=
-  (Classical.choose_spec (O.exists_false_rep d)).2
+  (O.falseChart d).property
 
 noncomputable def trueRep (d : M.Halfedge) : α := M.r2 (O.falseRep d)
 
@@ -100,14 +88,13 @@ noncomputable def coordinateEquiv : α ≃ M.Halfedge × Bool where
     O.represent (O.dart f) (O.side f) = f := O.coordinateEquiv.left_inv f
 
 theorem falseRep_of_false (f : α) (h : O.side f = false) :
-    O.falseRep (O.dart f) = f := by
-  have hh := O.represent_coordinate f
-  simpa [represent, h] using hh
+    O.falseRep (O.dart f) = f :=
+  InvolutionPairColoring.start_of_false M.r2 O.side h
 
 theorem trueRep_of_true (f : α) (h : O.side f = true) :
     O.trueRep (O.dart f) = f := by
-  have hh := O.represent_coordinate f
-  simpa [represent, h] using hh
+  change M.r2 (InvolutionPairColoring.start M.r2 O.side f) = f
+  rw [InvolutionPairColoring.start_of_true M.r2 O.side h, M.involutive2]
 
 /-- The cyclic successor at a vertex crosses a corner from the true flag. -/
 noncomputable def rotation : Equiv.Perm M.Halfedge where
@@ -131,13 +118,7 @@ theorem side_r0_represent (d : M.Halfedge) (b : Bool) :
   cases b
   · simp [represent, twist]
   · change O.side (M.r0 (M.r2 (O.falseRep d))) = Bool.xor true (O.twist d)
-    calc
-      O.side (M.r0 (M.r2 (O.falseRep d))) =
-          O.side (M.r2 (M.r0 (O.falseRep d))) :=
-        congrArg O.side (M.commute02 (O.falseRep d))
-      _ = !(O.side (M.r0 (O.falseRep d))) := O.flip2 _
-      _ = !(O.twist d) := rfl
-      _ = Bool.xor true (O.twist d) := by cases O.twist d <;> rfl
+    simp only [M.commute02 (O.falseRep d), O.flip2, twist, Bool.true_xor]
 
 theorem side_r0 (f : α) :
     O.side (M.r0 f) = Bool.xor (O.side f) (O.twist (O.dart f)) := by
@@ -150,7 +131,7 @@ theorem twist_partner (d : M.Halfedge) :
   rw [M.involutive0 (O.falseRep d), O.side_falseRep, O.dart_r0,
     O.dart_falseRep] at h
   change false = Bool.xor (O.twist d) (O.twist (M.halfedgeFlip d)) at h
-  cases ht : O.twist d <;> cases hp : O.twist (M.halfedgeFlip d) <;> simp_all
+  exact (Bool.xor_right_inj.mp ((Bool.xor_self _).trans h)).symm
 
 /-- The presentation extracted from actual flag incidence classes. -/
 noncomputable def presentation : VertexPresentation.Data M.Halfedge where
@@ -177,18 +158,12 @@ theorem flagEquiv_r1 (f : α) :
     if O.side f then (O.rotation (O.dart f), false)
       else (O.rotation.symm (O.dart f), true)
   cases hs : O.side f
-  · change (O.dart (M.r1 f), O.side (M.r1 f)) =
-      (O.rotation.symm (O.dart f), true)
-    apply Prod.ext
-    · change O.dart (M.r1 f) = O.dart (M.r1 (O.falseRep (O.dart f)))
-      rw [O.falseRep_of_false f hs]
-    · rw [O.flip1, hs]; rfl
-  · change (O.dart (M.r1 f), O.side (M.r1 f)) =
-      (O.rotation (O.dart f), false)
-    apply Prod.ext
-    · change O.dart (M.r1 f) = O.dart (M.r1 (O.trueRep (O.dart f)))
-      rw [O.trueRep_of_true f hs]
-    · rw [O.flip1, hs]; rfl
+  · exact Prod.ext
+      (congrArg (fun g => O.dart (M.r1 g)) (O.falseRep_of_false f hs).symm)
+      (by simp [O.flip1, hs])
+  · exact Prod.ext
+      (congrArg (fun g => O.dart (M.r1 g)) (O.trueRep_of_true f hs).symm)
+      (by simp [O.flip1, hs])
 
 /-- The incidence-preserving equivalence to the extracted presentation. -/
 noncomputable def presentationIso : FlagIso M O.presentation.flagMap where
@@ -204,10 +179,6 @@ noncomputable def vertexOrbitEquiv : M.Vertex ≃ O.presentation.RotationOrbit :
 theorem card_vertex_orbit :
     Nat.card M.Vertex = Nat.card O.presentation.RotationOrbit :=
   Nat.card_congr O.vertexOrbitEquiv
-
-theorem presentation_connected (hM : M.system.IsConnected) :
-    O.presentation.IsConnected :=
-  O.presentation.isConnected_iff_flagMap.mpr (O.presentationIso.isConnected_map hM)
 
 end VertexOrientation
 
@@ -229,10 +200,6 @@ noncomputable def vertexPresentation [Finite α] : VertexPresentation.Data M.Hal
 
 noncomputable def vertexPresentationIso [Finite α] :
     FlagIso M M.vertexPresentation.flagMap := M.chooseVertexOrientation.presentationIso
-
-theorem vertexPresentation_connected [Finite α] (hM : M.system.IsConnected) :
-    M.vertexPresentation.IsConnected :=
-  M.chooseVertexOrientation.presentation_connected hM
 
 theorem vertexPresentation_card_vertices [Finite α] :
     Nat.card M.vertexPresentation.RotationOrbit = Nat.card M.Vertex :=

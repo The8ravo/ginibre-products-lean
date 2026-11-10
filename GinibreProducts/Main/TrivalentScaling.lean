@@ -1,5 +1,5 @@
 import GinibreProducts.Model.Scales
-import GinibreProducts.Decorations.CubicMass
+import GinibreProducts.Decorations.TwoStateColorSum
 import GinibreProducts.Estimates.BCoefficientAsymptotic
 
 /-!
@@ -87,25 +87,6 @@ lemma trivalent_cancellation_one {K : ℕ} (hK : 0 < K) :
   field_simp [hk, hk1, Real.pi_ne_zero]
   ring
 
-/-- The manuscript's exact trivalent cancellation for every natural defect. -/
-theorem trivalent_cancellation {K : ℕ} (hK : 0 < K) (h : ℕ) :
-    bCoefficientPrefactor K ^ (3 * h) * (((K : ℝ) + 1) ^ 2 / 2) ^ (2 * h) *
-      alpha K ^ (3 * (h : ℝ) / 2) =
-        ((8 * Real.pi ^ (3 / 2 : ℝ))⁻¹) ^ h := by
-  have halpha : alpha K ^ (3 * (h : ℝ) / 2) = (alpha K ^ (3 / 2 : ℝ)) ^ h := by
-    rw [← Real.rpow_mul_natCast (alpha_pos hK).le]
-    congr 1
-    ring
-  rw [halpha, pow_mul, pow_mul, ← mul_pow, ← mul_pow, trivalent_cancellation_one hK]
-
-/-- Equivalent notation with the real negative power used in the paper. -/
-theorem trivalent_cancellation_rpow {K : ℕ} (hK : 0 < K) (h : ℕ) :
-    bCoefficientPrefactor K ^ (3 * h) * (((K : ℝ) + 1) ^ 2 / 2) ^ (2 * h) *
-      alpha K ^ (3 * (h : ℝ) / 2) =
-        (8 * Real.pi ^ (3 / 2 : ℝ)) ^ (-(h : ℝ)) := by
-  rw [Real.rpow_neg (by positivity), Real.rpow_natCast, ← inv_pow]
-  exact trivalent_cancellation hK h
-
 lemma edgeScale_threeHalves {N K : ℕ} (_hN : 0 < N) (hK : 0 < K) :
     edgeScale N K ^ (3 / 2 : ℝ) = alpha K ^ (3 / 2 : ℝ) * (N : ℝ) := by
   unfold edgeScale
@@ -145,17 +126,6 @@ theorem trivalent_dimensional_cancellation_rpow {N K : ℕ}
   rw [Real.rpow_neg (Nat.cast_nonneg N), Real.rpow_natCast, ← inv_pow,
     Real.rpow_neg (by positivity), Real.rpow_natCast, ← inv_pow]
   exact trivalent_dimensional_cancellation hN hK h
-
-/-- Cancellation after summing the verified independent cubic local colors. -/
-theorem trivalent_local_color_cancellation {V : Type*} [Fintype V] [DecidableEq V]
-    {K h : ℕ} (hK : 0 < K) (hV : Fintype.card V = 2 * h) :
-    bCoefficientPrefactor K ^ (3 * h) *
-      (∑ colors : V → Fin (K + 1),
-        ∏ v : V, Decorations.cubicVertexColorWeight K (colors v).val) *
-      alpha K ^ (3 * (h : ℝ) / 2) =
-        ((8 * Real.pi ^ (3 / 2 : ℝ))⁻¹) ^ h := by
-  rw [Decorations.cubic_color_mass K hK, hV]
-  exact trivalent_cancellation hK h
 
 end
 end GinibreProducts

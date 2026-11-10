@@ -225,22 +225,6 @@ theorem r0_r2_ne (f : α) : M.r0 (M.r2 f) ≠ f := by
       _ = M.r0 f := congrArg M.r0 h
   exact M.separated02 f heq.symm
 
-/-- The four endpoint occurrences carried by one edge strip. -/
-def edgeFlags [DecidableEq α] (f : α) : Finset α :=
-  {f, M.r0 f, M.r2 f, M.r0 (M.r2 f)}
-
-theorem card_edgeFlags [DecidableEq α] (f : α) :
-    (M.edgeFlags f).card = 4 := by
-  have h01 : f ≠ M.r0 f := (M.free0 f).symm
-  have h02 : f ≠ M.r2 f := (M.free2 f).symm
-  have h03 : f ≠ M.r0 (M.r2 f) := (M.r0_r2_ne f).symm
-  have h12 : M.r0 f ≠ M.r2 f := M.separated02 f
-  have h13 : M.r0 f ≠ M.r0 (M.r2 f) := by
-    intro h
-    exact h02 (M.r0.injective h)
-  have h23 : M.r2 f ≠ M.r0 (M.r2 f) := (M.free0 (M.r2 f)).symm
-  simp [edgeFlags, h01, h02, h03, h12, h13, h23]
-
 end FlagMap
 
 /-- Real Wick pairing data on polygon-side occurrences. `transpose = true`
@@ -252,6 +236,14 @@ structure SignedPairing (Side : Type*) where
   transpose : Side → Bool
 
 namespace SignedPairing
+
+theorem ext_partner_transpose {α : Type*} {P Q : SignedPairing α}
+    (hp : P.partner = Q.partner) (ht : P.transpose = Q.transpose) : P = Q := by
+  cases P
+  cases Q
+  cases hp
+  cases ht
+  rfl
 
 variable {α : Type*} (P : SignedPairing α)
 
@@ -335,12 +327,6 @@ a raw column, including for a twisted strip. -/
     (P.transpose (P.partner e))) (P.transpose (P.partner e)) =
     Bool.xor b (P.transpose e)
   cases b <;> cases P.transpose e <;> cases P.transpose (P.partner e) <;> rfl
-
-theorem across_of_same_sign (e : α) (b : Bool)
-    (h : P.transpose e = P.transpose (P.partner e)) :
-    P.across (e, b) = (P.partner e, b) := by
-  simp only [across_apply, ← h]
-  cases b <;> cases P.transpose e <;> rfl
 
 theorem across_of_opposite_sign (e : α) (b : Bool)
     (h : P.transpose e ≠ P.transpose (P.partner e)) :

@@ -1,10 +1,8 @@
 import GinibreProducts.Ribbon.FlagLeafFaces
-import GinibreProducts.Ribbon.RibbonPruning
-import GinibreProducts.Ribbon.CoreForest
+import GinibreProducts.Ribbon.PruningHistory
 
-/-! Actual pruning contracts the corners of each deleted strip. These local
-equations compose with literal flag inclusion and identify all corners
-in each component outside the core. -/
+/-! Leaf pruning contracts the corners of each removed strip and reverses
+its endpoint roles in the old face direction. -/
 
 set_option autoImplicit false
 
@@ -136,162 +134,104 @@ theorem leafTransport_contractsDeletedSides : (F.leafTransport D).ContractsDelet
 
 end FiniteOrientedRibbon
 
+namespace FlagMap.LocalLeafData
+
+variable {α : Type*} {M : FlagMap α} (D : M.LocalLeafData)
+
+theorem endpoint_r2_of_removed (O : FaceOrientation M) {f : α}
+    (hf : D.removed f) : O.endpoint (M.r2 f) = !(O.endpoint f) := by
+  have hc : O.endpoint D.tip = !(O.endpoint D.c) := by
+    simpa only [D.r1_c] using O.corner D.c
+  have ha : O.endpoint D.b = !(O.endpoint D.a) := by
+    calc
+      O.endpoint D.b = O.endpoint (M.r0 D.tip) := congrArg O.endpoint D.r0_tip.symm
+      _ = !(O.endpoint D.tip) := O.along D.tip
+      _ = !(!(O.endpoint D.c)) := congrArg Bool.not hc
+      _ = !(O.endpoint D.a) := congrArg Bool.not (O.along D.c).symm
+  rcases hf with rfl | rfl | rfl | rfl
+  · exact hc
+  · simpa only [D.r1_tip, D.r2_tip] using O.corner D.tip
+  · exact ha
+  · rw [D.r2_b]
+    simpa only [Bool.not_not] using (congrArg Bool.not ha).symm
+
+end FlagMap.LocalLeafData
+
+namespace RibbonPruningTransport
+
+variable {F H J : FiniteOrientedRibbon}
+
+/-- The prescribed old face directions give opposite endpoint roles on
+every actual strip removed by this pruning. -/
+def DeletedStripOrientation (t : RibbonPruningTransport F H) : Prop :=
+  ∀ f : F.Flag, (¬ ∃ g : H.Flag, t.inclusion g = f) →
+    F.orientation.endpoint (F.map.r2 f) = !(F.orientation.endpoint f)
+
+theorem deletedStripOrientation_refl (F : FiniteOrientedRibbon) :
+    (refl F).DeletedStripOrientation := by
+  intro f hf
+  exact False.elim (hf ⟨f, rfl⟩)
+
+theorem DeletedStripOrientation.trans {a : RibbonPruningTransport F H}
+    {b : RibbonPruningTransport H J} (ha : a.DeletedStripOrientation)
+    (hb : b.DeletedStripOrientation) : (a.trans b).DeletedStripOrientation := by
+  classical
+  intro f hf
+  by_cases hfa : ∃ g : H.Flag, a.inclusion g = f
+  · obtain ⟨g, rfl⟩ := hfa
+    have hg : ¬ ∃ h : J.Flag, b.inclusion h = g := by
+      rintro ⟨h, hh⟩
+      apply hf
+      refine ⟨h, ?_⟩
+      change a.inclusion (b.inclusion h) = a.inclusion g
+      rw [hh]
+    calc
+      F.orientation.endpoint (F.map.r2 (a.inclusion g)) =
+          F.orientation.endpoint (a.inclusion (H.map.r2 g)) :=
+        congrArg F.orientation.endpoint (a.strip g).symm
+      _ = H.orientation.endpoint (H.map.r2 g) := (a.orientation _).symm
+      _ = !(H.orientation.endpoint g) := hb g hg
+      _ = !(F.orientation.endpoint (a.inclusion g)) := congrArg Bool.not (a.orientation g)
+  · exact ha f hfa
+
+end RibbonPruningTransport
+
+namespace FiniteOrientedRibbon
+
+theorem leafTransport_deletedStripOrientation (F : FiniteOrientedRibbon)
+    (D : F.map.LocalLeafData) : (F.leafTransport D).DeletedStripOrientation := by
+  intro f hf
+  have hremoved : D.removed f := by
+    by_contra halive
+    exact hf ⟨⟨f, halive⟩, rfl⟩
+  exact D.endpoint_r2_of_removed F.orientation hremoved
+
+end FiniteOrientedRibbon
+
 namespace RibbonPruningTransport
 
 variable {F H : FiniteOrientedRibbon} {t : RibbonPruningTransport F H}
 
-/-- Naturality detects a deleted flag from its actual old vertex. -/
-theorem IncidenceNaturality.not_inclusion_of_vertex_not_mem
-    {G : FiniteMultigraph} {S T : Finset G.Vertex}
-    {eF : FiniteMultigraph.IncidenceEquiv F.graph (G.inducedGraph S)}
-    {eH : FiniteMultigraph.IncidenceEquiv H.graph (G.inducedGraph T)}
-    (hNatural : t.IncidenceNaturality G eF eH) (f : F.Flag)
-    (hf : (eF.vertices (Quotient.mk F.map.vertexSetoid f)).val ∉ T) :
-    ¬ ∃ g : H.Flag, t.inclusion g = f := by
-  rintro ⟨g, hg⟩
-  have hv := hNatural.vertices (Quotient.mk H.map.vertexSetoid g)
-  change (eH.vertices (Quotient.mk H.map.vertexSetoid g)).val =
-    (eF.vertices (Quotient.mk F.map.vertexSetoid (t.inclusion g))).val at hv
-  rw [hg] at hv
-  exact hf (hv ▸ (eH.vertices (Quotient.mk H.map.vertexSetoid g)).property)
+/-- Corner contraction and strip orientation hold along the same actual leaf history. -/
+theorem IsLeafPruning.corner_orientation_invariants (history : t.IsLeafPruning) :
+    t.ContractsDeletedEdges ∧ t.ContractsDeletedSides ∧ t.DeletedStripOrientation := by
+  induction history with
+  | refl F =>
+      exact ⟨contractsDeletedEdges_refl F, contractsDeletedSides_refl F,
+        deletedStripOrientation_refl F⟩
+  | leaf F D tail _ ih =>
+      exact ⟨(F.leafTransport_contractsDeletedEdges D).trans ih.1,
+        (F.leafTransport_contractsDeletedSides D).trans ih.2.1,
+        (F.leafTransport_deletedStripOrientation D).trans ih.2.2⟩
 
-/-- The `r1` and deleted `r2` moves show that the contracted corner is
-constant at any vertex all of whose flags have been deleted. -/
-theorem ContractsDeletedEdges.corners_eq_of_vertex_relation
-    (hEdges : t.ContractsDeletedEdges) {f g : F.Flag}
-    (hfg : F.map.vertexSetoid f g)
-    (hDeleted : ∀ k : F.Flag, F.map.vertexSetoid f k →
-      ¬ ∃ h : H.Flag, t.inclusion h = k) :
-    t.corners (Quotient.mk F.map.cornerSetoid f) =
-      t.corners (Quotient.mk F.map.cornerSetoid g) := by
-  change Relation.EqvGen (fun f g => F.map.r1 f = g ∨ F.map.r2 f = g) f g at hfg
-  revert hDeleted
-  induction hfg with
-  | rel f g h =>
-      intro hDeleted
-      rcases h with rfl | rfl
-      · exact congrArg t.corners (Quotient.sound (Or.inr rfl))
-      · exact hEdges f (hDeleted f (F.map.vertexSetoid.refl f))
-  | refl f =>
-      intro _
-      rfl
-  | symm f g hfg ih =>
-      intro hDeleted
-      apply (ih ?_).symm
-      intro k hfk
-      exact hDeleted k (F.map.vertexSetoid.trans (F.map.vertexSetoid.symm hfg) hfk)
-  | trans f g k hfg hgk ihfg ihgk =>
-      intro hDeleted
-      apply (ihfg hDeleted).trans (ihgk ?_)
-      intro q hgq
-      exact hDeleted q (F.map.vertexSetoid.trans hfg hgq)
+theorem IsLeafPruning.contractsDeletedEdges (history : t.IsLeafPruning) :
+    t.ContractsDeletedEdges := history.corner_orientation_invariants.1
 
-/-- All corners at an original vertex absent from the retained target have
-the same image under an actual contracting pruning transport. -/
-theorem IncidenceNaturality.corners_eq_of_vertex_not_mem
-    {G : FiniteMultigraph} {S T : Finset G.Vertex}
-    {eF : FiniteMultigraph.IncidenceEquiv F.graph (G.inducedGraph S)}
-    {eH : FiniteMultigraph.IncidenceEquiv H.graph (G.inducedGraph T)}
-    (hNatural : t.IncidenceNaturality G eF eH) (hEdges : t.ContractsDeletedEdges)
-    {f g : F.Flag}
-    (hf : (eF.vertices (Quotient.mk F.map.vertexSetoid f)).val ∉ T)
-    (hfg : F.map.vertexSetoid f g) :
-    t.corners (Quotient.mk F.map.cornerSetoid f) =
-      t.corners (Quotient.mk F.map.cornerSetoid g) := by
-  apply hEdges.corners_eq_of_vertex_relation hfg
-  intro k hfk
-  have hkf : (Quotient.mk F.map.vertexSetoid k : F.map.Vertex) =
-      Quotient.mk F.map.vertexSetoid f := (Quotient.sound hfk).symm
-  apply hNatural.not_inclusion_of_vertex_not_mem k
-  simpa only [hkf] using hf
+theorem IsLeafPruning.contractsDeletedSides (history : t.IsLeafPruning) :
+    t.ContractsDeletedSides := history.corner_orientation_invariants.2.1
 
-/-- Moving inside deleted vertices, or across any edge between them, leaves
-the transported corner unchanged. The path uses actual multigraph incidences. -/
-theorem IncidenceNaturality.corners_eq_of_deleted_vertex_path
-    {G : FiniteMultigraph} {S T : Finset G.Vertex}
-    {eF : FiniteMultigraph.IncidenceEquiv F.graph (G.inducedGraph S)}
-    {eH : FiniteMultigraph.IncidenceEquiv H.graph (G.inducedGraph T)}
-    (hNatural : t.IncidenceNaturality G eF eH)
-    (hEdges : t.ContractsDeletedEdges) (hSides : t.ContractsDeletedSides)
-    {P : Finset F.graph.Vertex}
-    (hP : ∀ v ∈ P, (eF.vertices v).val ∉ T) {f g : F.Flag}
-    (hf : Quotient.mk F.map.vertexSetoid f ∈ P)
-    (hpath : F.graph.InducedReachable P
-      (Quotient.mk F.map.vertexSetoid f) (Quotient.mk F.map.vertexSetoid g)) :
-    t.corners (Quotient.mk F.map.cornerSetoid f) =
-      t.corners (Quotient.mk F.map.cornerSetoid g) := by
-  have aux : ∀ {v : F.graph.Vertex},
-      F.graph.InducedReachable P (Quotient.mk F.map.vertexSetoid f) v →
-      ∀ k : F.Flag, Quotient.mk F.map.vertexSetoid k = v →
-        t.corners (Quotient.mk F.map.cornerSetoid f) =
-          t.corners (Quotient.mk F.map.cornerSetoid k) := by
-    intro v hp
-    induction hp with
-    | refl =>
-        intro k hk
-        exact hNatural.corners_eq_of_vertex_not_mem hEdges (hP _ hf)
-          (Quotient.exact hk.symm)
-    | @tail a b hfa hab ih =>
-        intro q hq
-        have hb : b ∈ P := F.graph.inducedAdjacent_mem_right hab
-        rcases hab with ⟨ha, d, hd, hdb⟩
-        obtain ⟨k, rfl⟩ := Quotient.exists_rep d
-        have hd' := (Finset.mem_filter.mp hd).2
-        have hka : (Quotient.mk F.map.vertexSetoid k : F.graph.Vertex) = a := hd'.1
-        have hkb : (Quotient.mk F.map.vertexSetoid (F.map.r0 k) : F.graph.Vertex) = b :=
-          hdb
-        have hknot : (eF.vertices (Quotient.mk F.map.vertexSetoid k)).val ∉ T := by
-          simpa only [hka] using hP a ha
-        have hside := hSides k (hNatural.not_inclusion_of_vertex_not_mem k hknot)
-        have hotherNot :
-            (eF.vertices (Quotient.mk F.map.vertexSetoid (F.map.r0 k))).val ∉ T := by
-          simpa only [hkb] using hP b hb
-        have hother := hNatural.corners_eq_of_vertex_not_mem hEdges hotherNot
-          (Quotient.exact (hkb.trans hq.symm))
-        exact (ih k hka).trans (hside.trans hother)
-  exact aux hpath g rfl
-
-/-- Each actual complement component contracts to a single surviving corner.
-This is a consequence of the fold invariants and its actual incidence maps. -/
-theorem IncidenceNaturality.corners_eq_on_outsideCoreComponent
-    {e : FiniteMultigraph.IncidenceEquiv H.graph
-      (F.graph.inducedGraph F.graph.twoCoreVertices)}
-    (hNatural : t.IncidenceNaturality F.graph
-      (FiniteMultigraph.IncidenceEquiv.induced_univ F.graph) e)
-    (hEdges : t.ContractsDeletedEdges) (hSides : t.ContractsDeletedSides)
-    {x : F.graph.Vertex} (hx : x ∉ F.graph.twoCoreVertices) {f g : F.Flag}
-    (hf : Quotient.mk F.map.vertexSetoid f ∈ F.graph.outsideCoreComponent x)
-    (hg : Quotient.mk F.map.vertexSetoid g ∈ F.graph.outsideCoreComponent x) :
-    t.corners (Quotient.mk F.map.cornerSetoid f) =
-      t.corners (Quotient.mk F.map.cornerSetoid g) := by
-  apply hNatural.corners_eq_of_deleted_vertex_path hEdges hSides
-    (P := F.graph.outsideCoreComponent x) (fun _ hv =>
-      F.graph.outsideCoreComponent_not_mem_core hv) hf
-  exact (F.graph.outsideCoreComponent_isInducedConnected hx).2 _ hf _ hg
-
-/-- The common image is also the transported core-end corner of the unique
-actual attachment dart. The representative `r` keeps its original flag data. -/
-theorem IncidenceNaturality.corners_eq_root_attachment
-    {e : FiniteMultigraph.IncidenceEquiv H.graph
-      (F.graph.inducedGraph F.graph.twoCoreVertices)}
-    (hNatural : t.IncidenceNaturality F.graph
-      (FiniteMultigraph.IncidenceEquiv.induced_univ F.graph) e)
-    (hEdges : t.ContractsDeletedEdges) (hSides : t.ContractsDeletedSides)
-    (hconn : F.graph.Connected) (hcore : F.graph.twoCoreVertices.Nonempty)
-    {x : F.graph.Vertex} (hx : x ∉ F.graph.twoCoreVertices) {f r : F.Flag}
-    (hf : Quotient.mk F.map.vertexSetoid f ∈ F.graph.outsideCoreComponent x)
-    (hr : (Quotient.mk F.map.halfedgeSetoid r : F.graph.Dart) =
-      F.graph.outsideCoreRootDart hconn hcore x hx) :
-    t.corners (Quotient.mk F.map.cornerSetoid f) =
-      t.corners (Quotient.mk F.map.cornerSetoid (F.map.r0 r)) := by
-  have hrS : Quotient.mk F.map.vertexSetoid r ∈ F.graph.outsideCoreComponent x := by
-    have hroot := F.graph.outsideCoreRootDart_source hconn hcore x hx
-    rw [← hr] at hroot
-    exact hroot
-  have hfr := hNatural.corners_eq_on_outsideCoreComponent hEdges hSides hx hf hrS
-  have hrnot := F.graph.outsideCoreComponent_not_mem_core hrS
-  have hdeleted := hNatural.not_inclusion_of_vertex_not_mem r hrnot
-  exact hfr.trans (hSides r hdeleted)
+theorem IsLeafPruning.deletedStripOrientation (history : t.IsLeafPruning) :
+    t.DeletedStripOrientation := history.corner_orientation_invariants.2.2
 
 end RibbonPruningTransport
 

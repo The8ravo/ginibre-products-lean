@@ -26,82 +26,20 @@ private def rowRawMarkCongr {K : ℕ} [NeZero K]
   subst L'
   exact Equiv.refl _
 
-private theorem rowRawMarkCongr_position {K : ℕ} [NeZero K]
-    {phase phase' : ZMod (2 * K)} {L L' : ℕ}
-    (hp : phase = phase') (hL : L = L') (p : PartialColorKMark K phase L) :
-    (rowRawMarkCongr hp hL p).val.val = p.val.val := by
-  subst phase'
-  subst L'
-  rfl
-
-private def rowSplitPosition {K L : ℕ} [NeZero K]
-    {phase : ZMod (2 * K)} {A : Type}
-    (p : PartialColorKMark K phase L ⊕ A) : ℕ :=
-  match p with
-  | .inl q => q.val.val
-  | .inr _ => L
-
 private def rowClosedSplitEquiv (K L : ℕ) [NeZero K] (phase : ZMod (2 * K)) :
     PartialColorKMark K phase (L + 1) ≃
       PartialColorKMark K phase L ⊕
-        {_u : PUnit.{1} // phase + (L : ZMod (2 * K)) = (K : ZMod (2 * K))} where
-  toFun i := if hi : i.val.val < L then
-      Sum.inl ⟨⟨i.val.val, hi⟩, i.property⟩
-    else Sum.inr ⟨PUnit.unit, by
-      have he : i.val.val = L := by have := i.val.isLt; omega
-      simpa only [he] using i.property⟩
-  invFun
-    | .inl i => ⟨i.val.castSucc, i.property⟩
-    | .inr u => ⟨Fin.last L, u.property⟩
-  left_inv i := by
-    dsimp only
-    split_ifs with hi
-    · rfl
-    · apply Subtype.ext
-      apply Fin.ext
-      have := i.val.isLt
-      change L = i.val.val
-      omega
-  right_inv i := by
-    rcases i with i | u
-    · dsimp only
-      simp only [Fin.val_castSucc]
-      rw [dif_pos i.val.isLt]
-    · dsimp only
-      simp only [Fin.val_last]
-      rw [dif_neg (Nat.lt_irrefl L)]
-
-private theorem rowClosedSplitEquiv_position (K L : ℕ) [NeZero K]
-    (phase : ZMod (2 * K)) (p : PartialColorKMark K phase (L + 1)) :
-    rowSplitPosition (rowClosedSplitEquiv K L phase p) = p.val.val := by
-  have hp (h : ¬ p.val.val < L) :
-      phase + (L : ZMod (2 * K)) = (K : ZMod (2 * K)) := by
-    have he : p.val.val = L := by have := p.val.isLt; omega
-    simpa only [he] using p.property
-  change rowSplitPosition
-    (if h : p.val.val < L then
-      Sum.inl (⟨⟨p.val.val, h⟩, p.property⟩ : PartialColorKMark K phase L)
-    else Sum.inr (⟨PUnit.unit, hp h⟩ :
-      {_u : PUnit.{1} // phase + (L : ZMod (2 * K)) = (K : ZMod (2 * K))})) = p.val.val
-  split_ifs with h
-  · rfl
-  · change L = p.val.val
-    have := p.val.isLt
-    omega
+        {_u : PUnit.{1} // phase + (L : ZMod (2 * K)) = (K : ZMod (2 * K))} :=
+  let e : Fin L ⊕ PUnit.{1} ≃ Fin (L + 1) :=
+    (Equiv.sumCongr (Equiv.refl _) (Equiv.equivPUnit (Fin 1)).symm).trans finSumFinEquiv
+  (Equiv.subtypeEquiv e (fun _ => Iff.rfl)).symm.trans Equiv.subtypeSum
 
 private def rowDropTerminal {K L : ℕ} [NeZero K]
     {phase : ZMod (2 * K)} {P : Prop} (h : ¬ P) :
     (PartialColorKMark K phase L ⊕ {_u : PUnit.{1} // P}) ≃
-      PartialColorKMark K phase L where
-  toFun
-    | .inl p => p
-    | .inr p => False.elim (h p.property)
-  invFun := Sum.inl
-  left_inv p := by
-    cases p with
-    | inl p => rfl
-    | inr p => exact False.elim (h p.property)
-  right_inv _ := rfl
+      PartialColorKMark K phase L := by
+  letI : IsEmpty {_u : PUnit.{1} // P} := ⟨fun q => h q.property⟩
+  exact Equiv.sumEmpty _ _
 
 private def rowSplitCornerMarkEquiv {K : ℕ} [NeZero K]
     (phase : ZMod (2 * K)) (c : CornerFactors.Corner) (m L : ℕ)
@@ -130,42 +68,6 @@ private def rowSplitCornerMarkEquiv {K : ℕ} [NeZero K]
   | upper =>
       exact Equiv.sumCongr (rowRawMarkCongr (hu rfl) hL) (Equiv.refl _)
 
-private theorem rowSplitCornerMarkEquiv_position {K : ℕ} [NeZero K]
-    (phase : ZMod (2 * K)) (c : CornerFactors.Corner) (m L : ℕ)
-    (T : CornerContourAtPeaks K phase c
-      (match c.passage with | .upper => m + 1 | _ => m))
-    (hc : CornerFactors.Admissible K c)
-    (hl : c.passage = .lower → phase = ((2 * K - c.color : ℕ) : ZMod (2 * K)))
-    (hu : c.passage = .upper → phase = (c.color : ZMod (2 * K)))
-    (hL : L = match c.passage with
-      | .monotone => 2 * K * m
-      | .lower => 2 * c.color + 2 * K * m
-      | .upper => 2 * (K - c.color) + 2 * K * m)
-    (x : PartialColorKMark K phase L ⊕ {_u : PUnit.{1} // c.color = K}) :
-    OwnedCornerSeries.cornerMarkPosition K phase c
-        (match c.passage with | .upper => m + 1 | _ => m) T
-        (rowSplitCornerMarkEquiv phase c m L T hc hl hu hL x) = rowSplitPosition x := by
-  rcases c with ⟨i, p⟩
-  cases p with
-  | monotone =>
-      cases x with
-      | inl q => exact rowRawMarkCongr_position rfl hL q
-      | inr q =>
-          change 0 < i ∧ i < K at hc
-          exact (ne_of_lt hc.2 q.property).elim
-  | lower =>
-      cases x with
-      | inl q => exact rowRawMarkCongr_position (hl rfl) hL q
-      | inr q =>
-          change i < K at hc
-          exact (ne_of_lt hc q.property).elim
-  | upper =>
-      cases x with
-      | inl q => exact rowRawMarkCongr_position (hu rfl) hL q
-      | inr q =>
-          change 2 * (K - i) + 2 * K * m = L
-          exact hL.symm
-
 private def rowCornerMarkCongr {K : ℕ} [NeZero K]
     (phase : ZMod (2 * K)) (c : CornerFactors.Corner) {n n' : ℕ}
     (hn : n = n') (T : CornerContourAtPeaks K phase c n)
@@ -174,25 +76,7 @@ private def rowCornerMarkCongr {K : ℕ} [NeZero K]
       OwnedCornerSeries.CornerMark K phase c n' T' := by
   subst n'
   rcases c with ⟨i, passage⟩
-  cases passage with
-  | monotone => exact Equiv.refl _
-  | lower => exact Equiv.refl _
-  | upper => cases n <;> exact Equiv.refl _
-
-private theorem rowCornerMarkCongr_position {K : ℕ} [NeZero K]
-    (phase : ZMod (2 * K)) (c : CornerFactors.Corner) {n n' : ℕ}
-    (hn : n = n') (T : CornerContourAtPeaks K phase c n)
-    (T' : CornerContourAtPeaks K phase c n')
-    (p : OwnedCornerSeries.CornerMark K phase c n T) :
-    OwnedCornerSeries.cornerMarkPosition K phase c n' T'
-        (rowCornerMarkCongr phase c hn T T' p) =
-      OwnedCornerSeries.cornerMarkPosition K phase c n T p := by
-  subst n'
-  rcases c with ⟨i, passage⟩
-  cases passage with
-  | monotone => rfl
-  | lower => rfl
-  | upper => cases n <;> rfl
+  cases passage <;> cases n <;> exact Equiv.refl _
 
 /-- A signed bounded level has phase K exactly at level K. -/
 theorem signedLevelPhase_eq_top_iff (K i : ℕ) [NeZero K] (down : Bool) (hi : i ≤ K) :
@@ -257,14 +141,6 @@ def cornerPeriodGradeEquiv (K : ℕ) [NeZero K] (phase : ZMod (2 * K))
   rcases c with ⟨i, p⟩
   cases p <;> rfl
 
-theorem cornerPeriodGradeEquiv_contour (K : ℕ) [NeZero K]
-    (phase : ZMod (2 * K)) (c : CornerFactors.Corner)
-    (T : Sigma fun m => CornerContourAtPeaks K phase c
-      (match c.passage with | .upper => m + 1 | _ => m)) :
-    HEq (cornerPeriodGradeEquiv K phase c T).2 T.2 := by
-  rcases c with ⟨i, p⟩
-  cases p <;> rfl
-
 @[simp] theorem cornerPeriodGradeEquiv_symm_periods (K : ℕ) [NeZero K]
     (phase : ZMod (2 * K)) (c : CornerFactors.Corner)
     (T : Sigma fun n => CornerContourAtPeaks K phase c n) :
@@ -322,12 +198,6 @@ private def rowPhaseEquiv {K L : ℕ} [NeZero K] {phase phase' : ZMod (2 * K)}
   subst phase'
   exact Equiv.refl _
 
-private theorem rowPhaseEquiv_matching {K L : ℕ} [NeZero K]
-    {phase phase' : ZMod (2 * K)} (h : phase = phase')
-    (T : PartialGinibreContour K phase L) : (rowPhaseEquiv h T).val = T.val := by
-  subst phase'
-  rfl
-
 /-- The row formulas give a literal identity on the finite matching. -/
 def canonicalCornerContourEquiv (K : ℕ) [NeZero K] (phase : ZMod (2 * K))
     (c : CornerFactors.Corner) (m : ℕ) :
@@ -337,14 +207,6 @@ def canonicalCornerContourEquiv (K : ℕ) [NeZero K] (phase : ZMod (2 * K))
   | ⟨_, .monotone⟩ => Equiv.refl _
   | ⟨_, .lower⟩ => Equiv.refl _
   | ⟨_, .upper⟩ => Equiv.refl _
-
-theorem canonicalCornerContourEquiv_matching (K : ℕ) [NeZero K]
-    (phase : ZMod (2 * K)) (c : CornerFactors.Corner) (m : ℕ)
-    (T : PartialGinibreContour K (cornerPeriodPhase K phase c) (cornerPeriodLength K c m)) :
-    HEq (cornerContourMatching K phase c (cornerPeakGrade c m)
-      (canonicalCornerContourEquiv K phase c m T)) T.val := by
-  rcases c with ⟨i, passage⟩
-  cases passage <;> rfl
 
 /-- Formula-based local transport, with no counting or equivalence premise. -/
 def closedContourCornerMarkEquiv {K : ℕ} [NeZero K]
@@ -366,33 +228,6 @@ def closedContourCornerMarkEquiv {K : ℕ} [NeZero K]
     ((Equiv.sumCongr (Equiv.refl _)
       (Equiv.subtypeEquiv (Equiv.refl PUnit.{1}) (fun _ => ht))).trans
         (rowSplitCornerMarkEquiv phase c m L T hc hl hu hL))
-
-theorem closedContourCornerMarkEquiv_position {K : ℕ} [NeZero K]
-    (phase : ZMod (2 * K)) (c : CornerFactors.Corner) (m L : ℕ)
-    (T : CornerContourAtPeaks K phase c
-      (match c.passage with | .upper => m + 1 | _ => m))
-    (hc : CornerFactors.Admissible K c)
-    (hl : c.passage = .lower → phase = ((2 * K - c.color : ℕ) : ZMod (2 * K)))
-    (hu : c.passage = .upper → phase = (c.color : ZMod (2 * K)))
-    (hL : L = match c.passage with
-      | .monotone => 2 * K * m
-      | .lower => 2 * c.color + 2 * K * m
-      | .upper => 2 * (K - c.color) + 2 * K * m)
-    (ht : phase + (L : ZMod (2 * K)) = (K : ZMod (2 * K)) ↔ c.color = K)
-    (p : PartialColorKMark K phase (L + 1)) :
-    OwnedCornerSeries.cornerMarkPosition K phase c
-        (match c.passage with | .upper => m + 1 | _ => m) T
-        (closedContourCornerMarkEquiv phase c m L T hc hl hu hL ht p) = p.val.val := by
-  let e : {_u : PUnit.{1} // phase + (L : ZMod (2 * K)) = (K : ZMod (2 * K))} ≃
-      {_u : PUnit.{1} // c.color = K} :=
-    Equiv.subtypeEquiv (Equiv.refl PUnit.{1}) (fun _ => ht)
-  have hs (x : PartialColorKMark K phase L ⊕
-      {_u : PUnit.{1} // phase + (L : ZMod (2 * K)) = (K : ZMod (2 * K))}) :
-      rowSplitPosition ((Equiv.sumCongr (Equiv.refl _) e) x) = rowSplitPosition x := by
-    cases x <;> rfl
-  exact (rowSplitCornerMarkEquiv_position phase c m L T hc hl hu hL
-    ((Equiv.sumCongr (Equiv.refl _) e) (rowClosedSplitEquiv K L phase p))).trans
-      ((hs _).trans (rowClosedSplitEquiv_position K L phase p))
 
 namespace RibbonColoredContours.LevelData
 
@@ -445,11 +280,6 @@ def rowContourEquiv (a : F.orientation.StartFlag) :
   cornerPeriodGradeEquiv_grade K (D.incomingPhase a) (D.corner a)
     ⟨T.1, D.rowCornerContourEquiv a T.1 T.2⟩
 
-theorem rowContourEquiv_contour (a : F.orientation.StartFlag) (T : D.RowContour a) :
-    HEq (D.rowContourEquiv a T).2 (D.rowCornerContourEquiv a T.1 T.2) :=
-  cornerPeriodGradeEquiv_contour K (D.incomingPhase a) (D.corner a)
-    ⟨T.1, D.rowCornerContourEquiv a T.1 T.2⟩
-
 @[simp] theorem rowContourEquiv_symm_periods (a : F.orientation.StartFlag)
     (T : D.GradedRowContour a) :
     ((D.rowContourEquiv a).symm T).1 = D.periodsOfGrade a T.1 :=
@@ -459,49 +289,6 @@ omit [NeZero K] in
 @[simp] theorem cornerContourLength_peaks (a : F.orientation.StartFlag) (m : ℕ) :
     cornerContourLength K (D.corner a) (D.peaks a m) = D.residualLength a m := by
   cases h : D.passage a <;> simp only [cornerContourLength, corner, peaks, residualLength, h]
-
-theorem rowCornerContourEquiv_matching (a : F.orientation.StartFlag) (m : ℕ)
-    (T : PartialGinibreContour K (D.incomingPhase a) (D.residualLength a m)) :
-    HEq (cornerContourMatching K (D.incomingPhase a) (D.corner a) (D.peaks a m)
-      (D.rowCornerContourEquiv a m T)) T.val :=
-  (canonicalCornerContourEquiv_matching K (D.incomingPhase a) (D.corner a) m
-    (rowPhaseEquiv (D.incomingPhase_eq_cornerPeriodPhase a) T)).trans
-      (heq_of_eq (rowPhaseEquiv_matching (D.incomingPhase_eq_cornerPeriodPhase a) T))
-
-theorem rowContourEquiv_length (a : F.orientation.StartFlag) (T : D.RowContour a) :
-    cornerContourLength K (D.corner a) (D.rowContourEquiv a T).1 =
-      D.residualLength a T.1 := by
-  rw [D.rowContourEquiv_grade, D.cornerContourLength_peaks]
-
-theorem rowContourEquiv_matching (a : F.orientation.StartFlag) (T : D.RowContour a) :
-    HEq (cornerContourMatching K (D.incomingPhase a) (D.corner a)
-      (D.rowContourEquiv a T).1 (D.rowContourEquiv a T).2) T.2.val := by
-  have hc := D.rowContourEquiv_contour a T
-  have hn := D.rowContourEquiv_grade a T
-  have he : D.rowContourEquiv a T = ⟨D.peaks a T.1, D.rowCornerContourEquiv a T.1 T.2⟩ :=
-    Sigma.ext hn hc
-  rw [he]
-  exact D.rowCornerContourEquiv_matching a T.1 T.2
-
-theorem rowContourEquiv_castMatching (a : F.orientation.StartFlag) (T : D.RowContour a) :
-    castLinearMatching (D.rowContourEquiv_length a T)
-        (cornerContourMatching K (D.incomingPhase a) (D.corner a)
-          (D.rowContourEquiv a T).1 (D.rowContourEquiv a T).2) = T.2.val := by
-  have hh {L M : ℕ} (h : L = M) (S : LinearMatching L) :
-      HEq (castLinearMatching h S) S := by cases h; rfl
-  exact eq_of_heq ((hh _ _).trans (D.rowContourEquiv_matching a T))
-
-/-- The mate has exactly its original finite slot value after the length cast. -/
-theorem rowContourEquiv_partner (a : F.orientation.StartFlag) (T : D.RowContour a)
-    (i : Fin (cornerContourLength K (D.corner a) (D.rowContourEquiv a T).1)) :
-    ((cornerContourMatching K (D.incomingPhase a) (D.corner a)
-        (D.rowContourEquiv a T).1 (D.rowContourEquiv a T).2).partner i).val =
-      (T.2.val.partner (Fin.cast (D.rowContourEquiv_length a T) i)).val := by
-  have h := congrArg
-    (fun S : LinearMatching (D.residualLength a T.1) =>
-      (S.partner (Fin.cast (D.rowContourEquiv_length a T) i)).val)
-    (D.rowContourEquiv_castMatching a T)
-  simpa only [castLinearMatching_partner, Fin.val_cast] using h
 
 /-- The endpoint of a row is eligible exactly at the actual top level. -/
 theorem row_terminal_eligible_iff (a : F.orientation.StartFlag) (m : ℕ) :
@@ -525,16 +312,6 @@ def rowClosedMarkEquiv (a : F.orientation.StartFlag) (m : ℕ)
     (D.cornerContourEquiv a m T) (D.corner_admissible a)
     (D.incomingPhase_lower a) (D.incomingPhase_upper a) rfl (D.row_terminal_eligible_iff a m)
 
-theorem rowClosedMarkEquiv_position (a : F.orientation.StartFlag) (m : ℕ)
-    (T : PartialGinibreContour K (D.incomingPhase a) (D.residualLength a m))
-    (p : D.ClosedPeakMark a m) :
-    OwnedCornerSeries.cornerMarkPosition K (D.incomingPhase a) (D.corner a)
-        (D.peaks a m) (D.cornerContourEquiv a m T) (D.rowClosedMarkEquiv a m T p) =
-      p.val.val :=
-  closedContourCornerMarkEquiv_position (D.incomingPhase a) (D.corner a) m
-    (D.residualLength a m) (D.cornerContourEquiv a m T) (D.corner_admissible a)
-    (D.incomingPhase_lower a) (D.incomingPhase_upper a) rfl (D.row_terminal_eligible_iff a m) p
-
 abbrev PointedRowContour (a : F.orientation.StartFlag) :=
   Sigma fun T : D.RowContour a => D.ClosedPeakMark a T.1
 
@@ -550,15 +327,6 @@ def rowGradedMarkEquiv (a : F.orientation.StartFlag) (T : D.RowContour a) :
     (rowCornerMarkCongr (D.incomingPhase a) (D.corner a)
       (D.rowContourEquiv_grade a T).symm _ _)
 
-theorem rowGradedMarkEquiv_position (a : F.orientation.StartFlag) (T : D.RowContour a)
-    (p : D.ClosedPeakMark a T.1) :
-    OwnedCornerSeries.cornerMarkPosition K (D.incomingPhase a) (D.corner a)
-        (D.rowContourEquiv a T).1 (D.rowContourEquiv a T).2
-        (D.rowGradedMarkEquiv a T p) = p.val.val :=
-  (rowCornerMarkCongr_position (D.incomingPhase a) (D.corner a)
-    (D.rowContourEquiv_grade a T).symm _ _ (D.rowClosedMarkEquiv a T.1 T.2 p)).trans
-      (D.rowClosedMarkEquiv_position a T.1 T.2 p)
-
 /-- Pointing and period-to-peak grading commute on literal occurrences. -/
 def pointedRowContourEquiv (a : F.orientation.StartFlag) :
     D.PointedRowContour a ≃ D.PointedGradedRowContour a :=
@@ -568,23 +336,6 @@ def pointedRowContourEquiv (a : F.orientation.StartFlag) :
     (T : D.PointedRowContour a) :
     (D.pointedRowContourEquiv a T).1.1 = D.peaks a T.1.1 :=
   D.rowContourEquiv_grade a T.1
-
-theorem pointedRowContourEquiv_position (a : F.orientation.StartFlag)
-    (T : D.PointedRowContour a) :
-    OwnedCornerSeries.cornerMarkPosition K (D.incomingPhase a) (D.corner a)
-        (D.pointedRowContourEquiv a T).1.1 (D.pointedRowContourEquiv a T).1.2
-        (D.pointedRowContourEquiv a T).2 = T.2.val.val :=
-  D.rowGradedMarkEquiv_position a T.1 T.2
-
-theorem pointedRowContourEquiv_symm_position (a : F.orientation.StartFlag)
-    (T : D.PointedGradedRowContour a) :
-    ((D.pointedRowContourEquiv a).symm T).2.val.val =
-      OwnedCornerSeries.cornerMarkPosition K (D.incomingPhase a) (D.corner a) T.1.1 T.1.2 T.2 := by
-  have h := D.pointedRowContourEquiv_position a ((D.pointedRowContourEquiv a).symm T)
-  have he := congrArg (fun U : D.PointedGradedRowContour a =>
-    OwnedCornerSeries.cornerMarkPosition K (D.incomingPhase a) (D.corner a) U.1.1 U.1.2 U.2)
-    ((D.pointedRowContourEquiv a).apply_symm_apply T)
-  exact h.symm.trans he
 
 /-- The explicit dependent product/sigma rearrangement keeps every row. -/
 def periodRowsEquiv :

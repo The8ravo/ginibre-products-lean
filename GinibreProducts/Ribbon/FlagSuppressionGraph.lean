@@ -14,29 +14,22 @@ variable {α : Type*} {M : FlagMap α} (D : M.LocalSuppressionData)
 
 theorem center_iff_of_old_vertex {f g : α} (h : M.vertexSetoid f g) :
     D.center f ↔ D.center g := by
-  change Relation.EqvGen
-    (fun a b => M.r1 a = b ∨ M.r2 a = b) f g at h
-  induction h with
-  | rel f g h =>
-      rcases h with rfl | rfl
-      · exact (D.stable1 f).symm
-      · exact (D.stable2 f).symm
-  | refl f => exact Iff.rfl
-  | symm f g _ ih => exact ih.symm
-  | trans f g h _ _ hfg hgh => exact hfg.trans hgh
+  have hequiv : Equivalence (fun f g : α => D.center f ↔ D.center g) :=
+    ⟨fun _ => Iff.rfl, Iff.symm, Iff.trans⟩
+  apply hequiv.eqvGen_iff.mp
+  apply Relation.EqvGen.mono (r := fun a b => M.r1 a = b ∨ M.r2 a = b) _ _ _ h
+  rintro a b (rfl | rfl)
+  · exact (D.stable1 a).symm
+  · exact (D.stable2 a).symm
 
 theorem old_vertex_of_new_vertex {f g : D.Alive}
     (h : D.map.vertexSetoid f g) : M.vertexSetoid f.val g.val := by
-  change Relation.EqvGen
-    (fun a b : D.Alive => D.map.r1 a = b ∨ D.map.r2 a = b) f g at h
-  induction h with
-  | rel f g h =>
-      rcases h with rfl | rfl
-      · exact M.vertex_r1 f.val
-      · exact M.vertex_r2 f.val
-  | refl f => exact M.vertexSetoid.refl _
-  | symm f g _ ih => exact M.vertexSetoid.symm ih
-  | trans f g h _ _ hfg hgh => exact M.vertexSetoid.trans hfg hgh
+  apply (M.vertexSetoid.comap Subtype.val).iseqv.eqvGen_iff.mp
+  apply Relation.EqvGen.mono
+    (r := fun a b : D.Alive => D.map.r1 a = b ∨ D.map.r2 a = b) _ _ _ h
+  rintro a b (rfl | rfl)
+  · exact M.vertex_r1 a.val
+  · exact M.vertex_r2 a.val
 
 theorem new_vertex_of_old_vertex {f g : D.Alive}
     (h : M.vertexSetoid f.val g.val) : D.map.vertexSetoid f g := by
@@ -73,13 +66,7 @@ theorem halfedge_relation_iff (f g : D.Alive) :
     D.map.halfedgeSetoid f g ↔ M.halfedgeSetoid f.val g.val := by
   change (f = g ∨ D.map.r2 f = g) ↔
     (f.val = g.val ∨ M.r2 f.val = g.val)
-  constructor
-  · rintro (h | h)
-    · exact Or.inl (congrArg Subtype.val h)
-    · exact Or.inr (congrArg Subtype.val h)
-  · rintro (h | h)
-    · exact Or.inl (Subtype.ext h)
-    · exact Or.inr (Subtype.ext h)
+  exact or_congr Subtype.ext_iff Subtype.ext_iff
 
 noncomputable def halfedgeEquiv (v : M.Vertex)
     (hcenter : ∀ f, D.center f ↔
@@ -202,21 +189,18 @@ theorem map_degree
     exact ⟨fun h => congrArg (fun u => (v u).val) h,
       fun h => v.injective (Subtype.ext h)⟩
   unfold FiniteMultigraph.degree
-  apply Finset.card_bij (fun d _ => (e d).val)
+  refine Finset.card_bij (fun d _ => (e d).val) ?_ (fun _ _ _ _ h =>
+    e.injective (Subtype.ext h)) ?_
   · intro d hd
     exact Finset.mem_filter.mpr
       ⟨Finset.mem_univ _, (hincidence d).mp (Finset.mem_filter.mp hd).2⟩
-  · intro d _ d' _ h
-    exact e.injective (Subtype.ext h)
   · intro d hd
     have hv : M.halfedgeVertex d = (v w).val := (Finset.mem_filter.mp hd).2
     let oldDart : {a : M.Halfedge // M.halfedgeVertex a ≠ E.center} :=
       ⟨d, fun hc => (v w).property (hv.symm.trans hc)⟩
     refine ⟨e.symm oldDart, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩,
       congrArg Subtype.val (e.apply_symm_apply oldDart)⟩
-    apply (hincidence _).mpr
-    rw [e.apply_symm_apply]
-    exact hv
+    exact (hincidence _).mpr (by simpa using hv)
 
 theorem map_connected
     (E : FiniteMultigraph.SuppressionData M.toMultigraph)
@@ -235,22 +219,22 @@ namespace GinibreProducts.Ribbon.FlagMap
 
 variable {α : Type} (M : FlagMap α) [Fintype α]
 
-/-- Every degree-two vertex in the connected positive-defect sector admits
-the flag splice, preserving connectivity and defect. -/
+/-- A connected degree-two vertex with a different surviving vertex
+admits a flag splice preserving connectivity and defect. -/
 theorem exists_degreeTwo_flagSuppression (v : M.Vertex)
     (hdegree : M.toMultigraph.degree v = 2)
     (hconn : M.toMultigraph.Connected)
-    (hhigh : ∃ w : M.toMultigraph.Vertex, 3 ≤ M.toMultigraph.degree w) :
+    (hother : ∃ w : M.toMultigraph.Vertex, w ≠ v) :
     ∃ D : M.LocalSuppressionData,
       (∀ f, D.center f ↔ (Quotient.mk M.vertexSetoid f : M.Vertex) = v) ∧
       ∃ E : FiniteMultigraph.SuppressionData M.toMultigraph,
         E.center = v ∧
         D.map.toMultigraph.Connected ∧
         D.map.toMultigraph.defect = M.toMultigraph.defect := by
-  let D := M.localSuppressionDataOfDegreeTwoConnectedHigh v hdegree hconn hhigh
-  obtain ⟨E, hE⟩ :=
-    M.toMultigraph.exists_suppressionData_of_degree_two_connected_high
-      v hdegree hconn hhigh
+  have hext := M.toMultigraph.external_of_degree_two_connected v hdegree hconn hother
+  let D := M.localSuppressionDataOfDegreeTwo v hdegree
+    (fun f hf => hext (Quotient.mk M.halfedgeSetoid f) hf)
+  obtain ⟨E, hE⟩ := M.toMultigraph.exists_suppressionData_of_degree_two v hdegree hext
   have hcenter : ∀ f, D.center f ↔
       (Quotient.mk M.vertexSetoid f : M.Vertex) = E.center := by
     intro f
@@ -261,5 +245,3 @@ theorem exists_degreeTwo_flagSuppression (v : M.Vertex)
     D.map_connected E hcenter hconn, D.map_defect E hcenter⟩
 
 end GinibreProducts.Ribbon.FlagMap
-
-

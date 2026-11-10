@@ -168,24 +168,6 @@ theorem traceSideLevel_unit_step {s : ℕ}
         (Bool.xor false (traceTranspose K n t))
   cases traceTranspose K n t <;> simp
 
-/-- The two actual vertices at the ends of a polygon-side occurrence are
-adjacent levels of the product chain. -/
-theorem traceSideVertexLevel_unit_step {s : ℕ}
-    (K : ℕ) (n : Fin s → ℕ)
-    (M : Probability.PerfectMatching (MixedTraceSlots K n))
-    (h : WickQuotient.traceColorCompatible K n M)
-    (t : MixedTraceSlots K n) :
-    (traceVertexLevel K n M h
-        (Quotient.mk (traceFlagMap K n M).vertexSetoid (t, false))).val + 1 =
-      (traceVertexLevel K n M h
-        (Quotient.mk (traceFlagMap K n M).vertexSetoid (t, true))).val ∨
-    (traceVertexLevel K n M h
-        (Quotient.mk (traceFlagMap K n M).vertexSetoid (t, true))).val + 1 =
-      (traceVertexLevel K n M h
-        (Quotient.mk (traceFlagMap K n M).vertexSetoid (t, false))).val := by
-  simpa only [traceVertexLevel_mk, traceFlagLevel_val] using
-    traceSideLevel_unit_step K n M t
-
 end
 end GinibreProducts.Ribbon
 

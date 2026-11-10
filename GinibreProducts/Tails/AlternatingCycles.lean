@@ -135,28 +135,8 @@ theorem alternatingCycleCount_congr (e : S ≃ T) (η π : PerfectMatching S) :
       alternatingCycleCount η π :=
   (Nat.card_congr (alternatingComponentCongr e η π)).symm
 
-/-- A function constant across each generating edge is constant on each
-alternating-cycle component. -/
-theorem alternatingRelated_eq_of_step (η π : PerfectMatching S)
-    (f : S → U)
-    (hf : ∀ a b, AlternatingStep η π a b → f a = f b)
-    {a b : S} (h : AlternatingRelated η π a b) : f a = f b :=
-  congrArg (Quot.lift f hf) (Quot.eqvGen_sound h)
-
 /-- The canonical embedding of an old slot after adding two slots. -/
 def oldSlot (a : S) : Option (Option S) := some (some a)
-
-/-- Old components inject into the component system with a separate pair. -/
-def oldComponentIntoAddPair (η π : PerfectMatching S) :
-    AlternatingComponent η π →
-      AlternatingComponent (addPair η) (addPair π) :=
-  alternatingComponentMap η π (addPair η) (addPair π) oldSlot
-    (by
-      rintro a b (rfl | rfl)
-      · simpa [oldSlot, addPair_eq_addOuterPair] using
-          alternatingRelated_left (addPair η) (addPair π) (oldSlot a)
-      · simpa [oldSlot, addPair_eq_addOuterPair] using
-          alternatingRelated_right (addPair η) (addPair π) (oldSlot a))
 
 /-- Classify an enlarged slot as belonging to the fresh common pair or to
 one of the old alternating cycles. -/
@@ -182,20 +162,20 @@ def addPairComponentEquiv (η π : PerfectMatching S) :
     AlternatingComponent (addPair η) (addPair π) ≃
       Option (AlternatingComponent η π) where
   toFun :=
-    Quotient.lift (addPairClassify η π) (fun _ _ h => alternatingRelated_eq_of_step
-      (addPair η) (addPair π) (addPairClassify η π) (addPairClassify_step η π) h)
+    Quotient.lift (addPairClassify η π) fun _ _ h =>
+      congrArg (Quot.lift _ (addPairClassify_step η π)) (Quot.eqvGen_sound h)
   invFun
     | none => Quotient.mk _ none
-    | some q => oldComponentIntoAddPair η π q
-  left_inv := by
-    intro q
-    induction q using Quotient.inductionOn with
-    | _ a =>
-        rcases a with _ | (_ | a)
-        · rfl
-        · exact Quotient.sound
-            (alternatingRelated_left (addPair η) (addPair π) none)
-        · rfl
+    | some q => alternatingComponentMap η π (addPair η) (addPair π) oldSlot
+        (by
+          rintro a _ (rfl | rfl)
+          · exact .rel _ _ (Or.inl (by simp [oldSlot]))
+          · exact .rel _ _ (Or.inr (by simp [oldSlot]))) q
+  left_inv q := Quotient.inductionOn q fun a => by
+    rcases a with _ | (_ | a)
+    · rfl
+    · exact Quotient.sound (alternatingRelated_left (addPair η) (addPair π) none)
+    · rfl
   right_inv
     | none => rfl
     | some q => Quotient.inductionOn q (fun _ => rfl)
@@ -203,12 +183,9 @@ def addPairComponentEquiv (η π : PerfectMatching S) :
 theorem alternatingCycleCount_addPair (η π : PerfectMatching S) [Finite S] :
     alternatingCycleCount (addPair η) (addPair π) =
       alternatingCycleCount η π + 1 := by
-  haveI : Finite (AlternatingComponent η π) :=
-    Finite.of_surjective
-      (fun a : S => Quotient.mk (alternatingSetoid η π) a)
-      Quotient.mk_surjective
-  unfold alternatingCycleCount
-  rw [Nat.card_congr (addPairComponentEquiv η π), Finite.card_option]
+  letI : Finite (AlternatingComponent η π) :=
+    inferInstanceAs (Finite (Quotient (alternatingSetoid η π)))
+  exact (Nat.card_congr (addPairComponentEquiv η π)).trans Finite.card_option
 
 /-- Collapse the inserted three-edge path back to the old matching edge.
 The two fresh endpoints map to the endpoints of the opened old pair. -/
@@ -218,62 +195,40 @@ def insertRetraction (π : PerfectMatching S) (x : S) :
   | some none => π.partner x
   | some (some a) => a
 
-theorem insertRetraction_left_partner (η π : PerfectMatching S) (x : S)
-    (a : Option (Option S)) :
-    AlternatingRelated η π (insertRetraction π x a)
-      (insertRetraction π x ((addPair η).partner a)) := by
-  rcases a with _ | (_ | a)
-  · simpa [insertRetraction, addPair_eq_addOuterPair] using
-      alternatingRelated_right η π x
-  · simpa [insertRetraction, addPair_eq_addOuterPair] using
-      alternatingRelated_symm η π (alternatingRelated_right η π x)
-  · simpa [insertRetraction, addPair_eq_addOuterPair] using
-      alternatingRelated_left η π a
-
-theorem insertRetraction_right_partner (η π : PerfectMatching S) (x : S)
-    (a : Option (Option S)) :
-    AlternatingRelated η π (insertRetraction π x a)
-      (insertRetraction π x ((insertAt π x).partner a)) := by
-  rcases a with _ | (_ | a)
-  · simp [insertRetraction, alternatingRelated_refl]
-  · simp [insertRetraction, alternatingRelated_refl]
-  · by_cases hax : a = x
-    · simp [hax, insertRetraction, alternatingRelated_refl]
-    · by_cases ham : a = π.partner x
-      · simp [ham, insertRetraction, alternatingRelated_refl]
-      · simpa only [insertRetraction, insertAt_partner_unchanged π x a hax ham] using
-          alternatingRelated_right η π a
-
-theorem insertRetraction_step (η π : PerfectMatching S) (x : S)
+private theorem insertRetraction_step (η π : PerfectMatching S) (x : S)
     (a b : Option (Option S))
     (h : AlternatingStep (addPair η) (insertAt π x) a b) :
-    AlternatingRelated η π (insertRetraction π x a)
-      (insertRetraction π x b) := by
+    AlternatingRelated η π (insertRetraction π x a) (insertRetraction π x b) := by
   rcases h with rfl | rfl
-  · exact insertRetraction_left_partner η π x a
-  · exact insertRetraction_right_partner η π x a
+  · rcases a with _ | (_ | a)
+    · simpa [insertRetraction] using alternatingRelated_right η π x
+    · simpa [insertRetraction] using
+        alternatingRelated_symm η π (alternatingRelated_right η π x)
+    · simpa [insertRetraction] using alternatingRelated_left η π a
+  · rcases a with _ | (_ | a) <;> simp [insertRetraction, alternatingRelated_refl]
+    by_cases hax : a = x
+    · simp [hax, alternatingRelated_refl]
+    by_cases ham : a = π.partner x
+    · simp [ham, alternatingRelated_refl]
+    simpa only [insertRetraction, insertAt_partner_unchanged π x a hax ham] using
+      alternatingRelated_right η π a
 
 /-- In the enlarged union of matchings, the opened old pair is connected by
 three edges: old \(x\), first new slot, second new slot, old \(\pi x\). -/
-theorem inserted_edge_related (η π : PerfectMatching S) (x : S) :
+private theorem inserted_edge_related (η π : PerfectMatching S) (x : S) :
     AlternatingRelated (addPair η) (insertAt π x)
       (oldSlot x) (oldSlot (π.partner x)) := by
-  let η' := addPair η
-  let π' := insertAt π x
-  have h₁ : AlternatingRelated η' π' (oldSlot x) none := by
-    simpa [π', oldSlot] using
-      alternatingRelated_symm η' π' (alternatingRelated_right η' π' none)
-  have h₂ : AlternatingRelated η' π' none (some none) := by
-    simpa [η', addPair_eq_addOuterPair] using
-      alternatingRelated_left η' π' none
-  have h₃ : AlternatingRelated η' π' (some none)
+  have h₁ : AlternatingRelated (addPair η) (insertAt π x) none (oldSlot x) := by
+    simpa [oldSlot] using alternatingRelated_right (addPair η) (insertAt π x) none
+  have h₂ : AlternatingRelated (addPair η) (insertAt π x) none (some none) :=
+    Relation.EqvGen.rel _ _ (Or.inl (addPair_partner_none η))
+  have h₃ : AlternatingRelated (addPair η) (insertAt π x) (some none)
       (oldSlot (π.partner x)) := by
-    simpa [π', oldSlot] using
-      alternatingRelated_right η' π' (some none)
-  exact alternatingRelated_trans η' π' h₁
-    (alternatingRelated_trans η' π' h₂ h₃)
+    simpa [oldSlot] using alternatingRelated_right (addPair η) (insertAt π x) (some none)
+  exact alternatingRelated_trans _ _ (alternatingRelated_symm _ _ h₁)
+    (alternatingRelated_trans _ _ h₂ h₃)
 
-theorem oldSlot_related_insert (η π : PerfectMatching S) (x : S)
+private theorem oldSlot_related_insert (η π : PerfectMatching S) (x : S)
     (a b : S) (h : AlternatingStep η π a b) :
     AlternatingRelated (addPair η) (insertAt π x)
       (oldSlot a) (oldSlot b) := by
@@ -300,19 +255,12 @@ def insertAtComponentEquiv (η π : PerfectMatching S) (x : S) :
     oldSlot (insertRetraction π x)
     (oldSlot_related_insert η π x)
     (insertRetraction_step η π x)
-    (by
-      intro a
-      exact alternatingRelated_refl η π a)
-    (by
-      intro b
+    (fun a => alternatingRelated_refl η π a)
+    (fun b => by
       rcases b with _ | (_ | b)
-      · simpa [insertRetraction, oldSlot] using
-          alternatingRelated_symm (addPair η) (insertAt π x)
-            (alternatingRelated_right (addPair η) (insertAt π x) none)
-      · simpa [insertRetraction, oldSlot] using
-          alternatingRelated_symm (addPair η) (insertAt π x)
-            (alternatingRelated_right (addPair η) (insertAt π x) (some none))
-      · exact alternatingRelated_refl (addPair η) (insertAt π x) (oldSlot b))
+      · exact .symm _ _ (.rel _ _ (Or.inr (insertAt_partner_none π x)))
+      · exact .symm _ _ (.rel _ _ (Or.inr (insertAt_partner_some_none π x)))
+      · exact .refl _)
 
 theorem alternatingCycleCount_insertAt (η π : PerfectMatching S) (x : S) :
     alternatingCycleCount (addPair η) (insertAt π x) =
@@ -331,8 +279,7 @@ theorem componentPairFlag_quotient (η π : PerfectMatching S)
   rcases q with ⟨q, b⟩
   cases b
   · exact Quotient.out_eq q
-  · change Quotient.mk _ (η.partner (Quotient.out q)) = q
-    exact (Quotient.sound (alternatingRelated_symm η π
+  · exact (Quotient.sound (alternatingRelated_symm _ _
       (alternatingRelated_left η π (Quotient.out q)))).trans (Quotient.out_eq q)
 
 theorem componentPairFlag_injective (η π : PerfectMatching S) :
@@ -355,10 +302,7 @@ theorem two_mul_alternatingCycleCount_le_card (η π : PerfectMatching S)
     2 * alternatingCycleCount η π ≤ Nat.card S := by
   have h := Nat.card_le_card_of_injective (componentPairFlag η π)
     (componentPairFlag_injective η π)
-  have hb : Nat.card Bool = 2 := by
-    simpa only [Nat.card_eq_fintype_card] using Fintype.card_bool
-  rw [Nat.card_prod, hb] at h
-  simpa [alternatingCycleCount, Nat.mul_comm] using h
+  simpa [alternatingCycleCount, Nat.card_prod, Nat.mul_comm] using h
 
 theorem alternatingCycleCount_le_pairs (η π : PerfectMatching S)
     [Fintype S] (p : ℕ) (hcard : Fintype.card S = 2 * p) :

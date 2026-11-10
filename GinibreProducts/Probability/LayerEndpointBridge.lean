@@ -1,299 +1,513 @@
-import GinibreProducts.Probability.LayerCorners
+import GinibreProducts.Probability.WickQuotient
+import GinibreProducts.Probability.TraceSlotLayers
+import GinibreProducts.Tails.AlternatingCycles
+import Mathlib.Logic.Equiv.Fin.Rotate
 import Mathlib.Data.Setoid.Basic
+import GinibreProducts.Ribbon.TraceVertexEquiv
 
-/-! # Original Wick vertices and adjacent layer components -/
+/-! # Independent real matchings in successive matrix layers
+
+This module separates a color-preserving real matching into its layer
+matchings.  The two boundary matchings encode the cyclic face continuation
+and the turn at the top layer.  The quotient for an abstract layered chain
+is the disjoint union of its adjacent alternating components.
+-/
+
 set_option autoImplicit false
 open scoped BigOperators
 
 namespace GinibreProducts.Probability.LayerMatchings
 noncomputable section
-open TraceExpansion
+open WickMatching
 
-/-- Map the presentation relation to the image, then use that every generator lifts. -/
-private def presentationQuotientEquiv {L C : Type*}
-    (q : Setoid L) (r : C → C → Prop) (F : L → C)
-    (hmap : ∀ u v, q.r u v → Relation.EqvGen r (F u) (F v))
-    (hsurj : Function.Surjective F)
-    (hkernel : ∀ u v, F u = F v → q.r u v)
-    (hlift : ∀ x y, r x y → ∃ u v, F u = x ∧ F v = y ∧ q.r u v) :
-    Quotient q ≃ Quotient (Relation.EqvGen.setoid r) := by
-  let p := q.mapOfSurjective F (fun _ _ h => hkernel _ _ h) hsurj
-  letI : IsEquiv C p.r := p.iseqv.isEquiv
-  have hgen : ∀ ⦃x y⦄, r x y → p.r x y := by
-    intro x y h
-    obtain ⟨u, v, hu, hv, huv⟩ := hlift x y h
-    exact ⟨u, v, huv, hu, hv⟩
-  let f : Quotient q → Quotient (Relation.EqvGen.setoid r) :=
-    Quotient.map F (fun {u v} h => hmap u v h)
-  refine Equiv.ofBijective f ⟨?_, Quotient.map_surjective (fun {u v} h => hmap u v h) hsurj⟩
-  intro a b
-  refine Quotient.inductionOn₂ a b fun u v h => ?_
-  have hr : Relation.EqvGen r (F u) (F v) := Quotient.exact h
-  have hrel : p.r (F u) (F v) := Relation.EqvGen.eqvGen_le (r' := p.r)
-    (fun {x y} h => hgen (x := x) (y := y) h) hr
-  obtain ⟨u₀, v₀, huv, hu, hv⟩ := hrel
-  exact Quotient.sound (q.trans (hkernel _ _ hu.symm) (q.trans huv (hkernel _ _ hv)))
+variable {A H S : Type*}
 
-private theorem layerCornerFiber_same_indices {B q r a b : ℕ}
-    (hB : 0 < B) (ha : a < B) (hb : b < B)
-    (h : B * q + a = B * r + b) : q = r ∧ a = b := by
-  have hrem := congrArg (fun x : ℕ => x % B) h
-  rw [Nat.mul_add_mod, Nat.mul_add_mod, Nat.mod_eq_of_lt ha, Nat.mod_eq_of_lt hb] at hrem
-  rw [hrem] at h
-  exact ⟨Nat.eq_of_mul_eq_mul_left hB (Nat.add_right_cancel h), hrem⟩
+/-- A fibre of the layer coordinate, indexed by the common slot type. -/
+private def layerFiberEquiv (e : S ≃ A × H) (a : A) :
+    {t : S // (e t).1 = a} ≃ H := by
+  letI : Unique {b : A // b = a} := ⟨⟨⟨a, rfl⟩⟩, fun b => Subtype.ext b.property⟩
+  exact (e.subtypeEquivOfSubtype (p := fun b => b.1 = a)).trans
+    ((@Equiv.prodSubtypeFstEquivSubtypeProd A H (fun b => b = a)).trans
+      (Equiv.uniqueProd H {b : A // b = a}))
 
-private theorem layerCornerFiber_opposite_indices
-    {K q r a b : ℕ} (hK : 0 < K) (ha : a ≤ K) (hb : b ≤ K)
-    (h : 2 * K * q + a = 2 * K * r + (2 * K - b)) :
-    (q = r ∧ a = K ∧ b = K) ∨ (q = r + 1 ∧ a = 0 ∧ b = 0) := by
-  by_cases hz : b = 0
-  · subst b
-    have he : 2 * K * q + a = 2 * K * (r + 1) + 0 := by simpa [Nat.mul_add] using h
-    obtain ⟨hqr, ha₀⟩ := layerCornerFiber_same_indices (by omega) (by omega) (by omega) he
-    exact Or.inr ⟨hqr, ha₀, rfl⟩
-  · obtain ⟨hqr, hab⟩ := layerCornerFiber_same_indices (by omega) (by omega) (by omega) h
-    exact Or.inl ⟨hqr, by omega, by omega⟩
+/-- Restrict a colour-compatible matching to each fibre of its layer coordinate. -/
+def colorIndependentLayersEquiv (e : S ≃ A × H) :
+    {M : PerfectMatching S // WickQuotient.ColorCompatible (fun t => (e t).1) M} ≃
+      (A → PerfectMatching H) :=
+  (Equiv.subtypeEquivRight (fun _ => forall_congr' (fun _ => eq_comm))).trans
+    ((coordinateMatchingEquiv (fun t => (e t).1)).trans
+      (Equiv.piCongrRight (fun a => perfectMatchingCongr (layerFiberEquiv e a))))
 
-private theorem layerCornerFiber_upper_related {H : Type*} (K : ℕ) (γ : Equiv.Perm H)
-    (η : Fin K → PerfectMatching (H × Bool)) (t : H) :
-    (LayerQuotient.endpointSetoid (matchingChain γ η)).r
-      (Fin.last K, (t, false)) (Fin.last K, (t, true)) := by
-  refine Relation.EqvGen.rel _ _ ⟨rfl, Or.inr ?_⟩
-  change (matchingChain γ η (Fin.last (K + 1))).partner (t, false) = (t, true)
-  simpa only [matchingChain_last] using (upperBoundaryMatching_plus t)
+/-- At the upper turn, the two signs of the same factor are joined. -/
+def upperBoundaryMatching : PerfectMatching (H × Bool) where
+  partner x := (x.1, !x.2)
+  involutive x := by cases x with | mk t b => cases b <;> rfl
+  no_fixed x := by
+    rcases x with ⟨t, b⟩
+    intro h
+    have hb := congrArg Prod.snd h
+    cases b <;> simp at hb
 
-private theorem layerCornerFiber_lower_related {H : Type*} (K : ℕ) (γ : Equiv.Perm H)
-    (η : Fin K → PerfectMatching (H × Bool)) (t : H) :
-    (LayerQuotient.endpointSetoid (matchingChain γ η)).r
-      (0, (t, true)) (0, (γ t, false)) := by
-  refine Relation.EqvGen.rel _ _ ⟨rfl, Or.inl ?_⟩
-  change (lowerBoundaryMatching γ).partner (t, true) = (γ t, false)
+/-- At the lower turn, a minus endpoint continues to the next factor on
+its face; a plus endpoint continues backwards. -/
+def lowerBoundaryMatching (γ : Equiv.Perm H) : PerfectMatching (H × Bool) where
+  partner x := if x.2 then (γ x.1, false) else (γ.symm x.1, true)
+  involutive x := by
+    rcases x with ⟨t, b⟩
+    cases b <;> simp
+  no_fixed x := by
+    rcases x with ⟨t, b⟩
+    intro h
+    have hb := congrArg Prod.snd h
+    cases b <;> simp_all
+
+@[simp] theorem lowerBoundaryMatching_minus (γ : Equiv.Perm H) (t : H) :
+    (lowerBoundaryMatching γ).partner (t, true) = (γ t, false) := rfl
+
+@[simp] theorem lowerBoundaryMatching_plus (γ : Equiv.Perm H) (t : H) :
+    (lowerBoundaryMatching γ).partner (t, false) = (γ.symm t, true) := rfl
+
+@[simp] theorem upperBoundaryMatching_plus (t : H) :
+    (upperBoundaryMatching : PerfectMatching (H × Bool)).partner (t, false) = (t, true) := rfl
+
+/-- Insert the independent matrix-layer matchings between the prescribed
+cyclic lower boundary and the upper turn matching. -/
+def matchingChain {K : ℕ} (γ : Equiv.Perm H)
+    (η : Fin K → PerfectMatching (H × Bool)) :
+    Fin (K + 2) → PerfectMatching (H × Bool) :=
+  Fin.cons (lowerBoundaryMatching γ) (Fin.snoc η upperBoundaryMatching)
+
+@[simp] theorem matchingChain_zero {K : ℕ} (γ : Equiv.Perm H)
+    (η : Fin K → PerfectMatching (H × Bool)) :
+    matchingChain γ η 0 = lowerBoundaryMatching γ := rfl
+
+@[simp] theorem matchingChain_last {K : ℕ} (γ : Equiv.Perm H)
+    (η : Fin K → PerfectMatching (H × Bool)) :
+    matchingChain γ η (Fin.last (K + 1)) = upperBoundaryMatching := by
+  simp [matchingChain, Fin.cons_last]
+
+@[simp] theorem matchingChain_middle {K : ℕ} (γ : Equiv.Perm H)
+    (η : Fin K → PerfectMatching (H × Bool)) (a : Fin K) :
+    matchingChain γ η a.succ.castSucc = η a := by
+  simp [matchingChain, Fin.castSucc_succ]
+
+/-- Factors are labelled face by face before any matrix layer is chosen. -/
+abbrev TraceFactors {s : ℕ} (n : Fin s → ℕ) := Σ j : Fin s, Fin (n j)
+
+def factorNext {s : ℕ} (n : Fin s → ℕ) : Equiv.Perm (TraceFactors n) :=
+  Equiv.sigmaCongrRight (fun j => finRotate (n j))
+
+theorem card_traceFactors {s : ℕ} (n : Fin s → ℕ) :
+    Fintype.card (TraceFactors n) = ∑ j, n j := by
+  simp only [TraceFactors, Fintype.card_sigma, Fintype.card_fin]
+
+def traceFactorLabelsEquiv {s : ℕ} (n : Fin s → ℕ) :
+    TraceFactors n ≃ Fin (∑ j, n j) :=
+  (Fintype.equivFin (TraceFactors n)).trans (finCongr (card_traceFactors n))
+
+/-- The explicit word-position equivalence preserves the color constraint
+of the original Gaussian Wick expansion. -/
+def actualColorProductEquiv {s : ℕ} (K : ℕ) (n : Fin s → ℕ) :
+    {M : PerfectMatching (TraceExpansion.MixedTraceSlots K n) //
+      WickQuotient.traceColorCompatible K n M} ≃
+    {M : PerfectMatching (TraceExpansion.MixedTraceSlots K n) //
+      WickQuotient.ColorCompatible (fun t => (TraceExpansion.traceSlotLayersEquiv K n t).1) M} :=
+  Equiv.subtypeEquivRight (fun _ => by
+    simp only [WickQuotient.traceColorCompatible, WickQuotient.ColorCompatible,
+      TraceExpansion.traceSlotLayersEquiv_color])
+
+/-- The actual color-compatible real Wick matching is equivalent to one
+independently chosen perfect matching on the signed factors in each layer. -/
+def actualLayerMatchingsEquiv {s : ℕ} (K : ℕ) (n : Fin s → ℕ) :
+    {M : PerfectMatching (TraceExpansion.MixedTraceSlots K n) //
+      WickQuotient.traceColorCompatible K n M} ≃
+      (Fin K → PerfectMatching (TraceFactors n × Bool)) :=
+  (actualColorProductEquiv K n).trans
+    (colorIndependentLayersEquiv (TraceExpansion.traceSlotLayersEquiv K n))
+
+def actualMatchingChain {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
+    (M : {M : PerfectMatching (TraceExpansion.MixedTraceSlots K n) //
+      WickQuotient.traceColorCompatible K n M}) :
+    Fin (K + 2) → PerfectMatching (TraceFactors n × Bool) :=
+  matchingChain (factorNext n) (actualLayerMatchingsEquiv K n M)
+
+theorem actualLayerMatching_partner {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
+    (M : {M : PerfectMatching (TraceExpansion.MixedTraceSlots K n) //
+      WickQuotient.traceColorCompatible K n M})
+    (a : Fin K) (h : TraceFactors n × Bool) :
+    M.val.partner ((TraceExpansion.traceSlotLayersEquiv K n).symm (a, h)) =
+      (TraceExpansion.traceSlotLayersEquiv K n).symm
+        (a, (actualLayerMatchingsEquiv K n M a).partner h) := by
+  apply (TraceExpansion.traceSlotLayersEquiv K n).injective
+  rw [Equiv.apply_symm_apply]
+  apply Prod.ext
+  · have hc := M.property ((TraceExpansion.traceSlotLayersEquiv K n).symm (a, h))
+    rw [← TraceExpansion.traceSlotLayersEquiv_color,
+      ← TraceExpansion.traceSlotLayersEquiv_color, Equiv.apply_symm_apply] at hc
+    exact hc.symm
+  · rfl
+
+def signedFactorLabelsEquiv {s : ℕ} (n : Fin s → ℕ) :
+    (TraceFactors n × Bool) ≃ (Fin (∑ j, n j) × Bool) :=
+  Equiv.prodCongr (traceFactorLabelsEquiv n) (Equiv.refl Bool)
+
+def actualFiniteMatchingChain {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
+    (M : {M : PerfectMatching (TraceExpansion.MixedTraceSlots K n) //
+      WickQuotient.traceColorCompatible K n M})
+    (a : Fin (K + 2)) : PerfectMatching (Fin (∑ j, n j) × Bool) :=
+  transportMatching (signedFactorLabelsEquiv n) (actualMatchingChain K n M a)
+
+namespace LayerQuotient
+
+variable {K : ℕ} (η : Fin (K + 2) → PerfectMatching H)
+
+def Step (u v : Fin (K + 1) × H) : Prop :=
+  u.1 = v.1 ∧ Tails.AlternatingStep (η u.1.castSucc) (η u.1.succ) u.2 v.2
+
+def endpointSetoid : Setoid (Fin (K + 1) × H) := Relation.EqvGen.setoid (Step η)
+
+abbrev Vertex := Quotient (endpointSetoid η)
+
+/-- The generated endpoint relation is the kernel of the adjacent-component map. -/
+def vertexEquiv : Vertex η ≃
+    (Σ a : Fin (K + 1), Tails.AlternatingComponent (η a.castSucc) (η a.succ)) := by
+  let component (u : Fin (K + 1) × H) :
+      Σ a : Fin (K + 1), Tails.AlternatingComponent (η a.castSucc) (η a.succ) :=
+    ⟨u.1, Quotient.mk _ u.2⟩
+  have hle : endpointSetoid η ≤ Setoid.ker component := by
+    apply Setoid.eqvGen_le
+    rintro ⟨a, x⟩ ⟨b, y⟩ ⟨hab, hxy⟩
+    cases hab
+    exact congrArg (Sigma.mk a) (Quotient.sound (Relation.EqvGen.rel _ _ hxy))
+  have hker : ∀ u v, (endpointSetoid η).r u v ↔ (Setoid.ker component).r u v := by
+    rintro ⟨a, x⟩ ⟨b, y⟩
+    refine ⟨Setoid.le_def.mp hle, ?_⟩
+    intro h
+    have hab : a = b := congrArg Sigma.fst h
+    cases hab
+    have hxy : Tails.AlternatingRelated (η a.castSucc) (η a.succ) x y := by
+      apply @Quotient.exact H (Tails.alternatingSetoid (η a.castSucc) (η a.succ)) x y
+      exact sigma_mk_injective (β := fun i : Fin (K + 1) =>
+        Tails.AlternatingComponent (η i.castSucc) (η i.succ)) h
+    let lift : Quot (Tails.AlternatingStep (η a.castSucc) (η a.succ)) → Quot (Step η) :=
+      Quot.map (fun z => (a, z)) (fun {_ _} hz => ⟨rfl, hz⟩)
+    exact Quot.eqvGen_exact (congrArg lift (Quot.eqvGen_sound hxy))
+  have hsurj : Function.Surjective component := by
+    rintro ⟨a, q⟩
+    obtain ⟨x, rfl⟩ := Quotient.exists_rep q
+    exact ⟨(a, x), rfl⟩
+  exact (Quotient.congrRight hker).trans (Setoid.quotientKerEquivOfSurjective component hsurj)
+
+theorem vertexCount_eq [Finite H] :
+    Nat.card (Vertex η) =
+      ∑ a : Fin (K + 1), Tails.alternatingCycleCount (η a.castSucc) (η a.succ) := by
+  letI (a : Fin (K + 1)) :
+      Finite (Tails.AlternatingComponent (η a.castSucc) (η a.succ)) :=
+    inferInstanceAs (Finite (Quotient (Tails.alternatingSetoid (η a.castSucc) (η a.succ))))
+  rw [Nat.card_congr (vertexEquiv η), Nat.card_sigma]
   rfl
 
-private theorem factorNext_eq_of_val_succ {s : ℕ} (n : Fin s → ℕ)
-    (j : Fin s) (q r : Fin (n j)) (hqr : q.val = r.val + 1) :
-    factorNext n ⟨j, r⟩ = ⟨j, q⟩ := by
-  apply Sigma.ext
-  · rfl
-  · apply heq_of_eq
-    apply Fin.ext
-    change (finRotate (n j) r).val = q.val
-    rw [finRotate_val_general]
-    have hlast : r.val + 1 ≠ n j := by
-      have hq := q.isLt
-      omega
-    rw [if_neg hlast]
-    exact hqr.symm
+/-- The exact distance/defect identity in integers also covers the tree
+and cycle defects, before any nonnegative-defect tail restriction. -/
+theorem sum_distance_eq_defect [Fintype H] (p : ℕ) (hcard : Fintype.card H = 2 * p) :
+    (∑ a : Fin (K + 1),
+      ((p - Tails.alternatingCycleCount (η a.castSucc) (η a.succ) : ℕ) : ℤ)) =
+      (p : ℤ) + ((K * p : ℕ) - (Nat.card (Vertex η) : ℤ)) := by
+  have hcast (a : Fin (K + 1)) :
+      ((p - Tails.alternatingCycleCount (η a.castSucc) (η a.succ) : ℕ) : ℤ) = _ :=
+    Nat.cast_sub (Tails.alternatingCycleCount_le_pairs _ _ p hcard)
+  simp_rw [hcast]
+  rw [Finset.sum_sub_distrib]
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  rw [vertexCount_eq]
+  push_cast
+  ring
+
+end LayerQuotient
+end
+end GinibreProducts.Probability.LayerMatchings
+
+/-! In layer coordinates, crossing a Wick strip changes the matching endpoint,
+and crossing a polygon corner changes coordinates only at the two turns. -/
+
+namespace GinibreProducts.Probability.LayerMatchings
+noncomputable section
+open TraceExpansion Ribbon
+
+section Flags
+variable {s : ℕ} (k : ℕ) (n : Fin s → ℕ)
+
+private abbrev H := TraceFactors n × Bool
+private abbrev Slot := MixedTraceSlots (k + 1) n
+private abbrev Flag := Slot k n × Bool
+private abbrev LayerFlag := Fin (k + 2) × H n
+
+private abbrev slot (a : Fin (k + 1)) (h : H n) : Slot k n :=
+  (traceSlotLayersEquiv (k + 1) n).symm (a, h)
+
+private abbrev row (a : Fin (k + 1)) (h : H n) : Flag k n := (slot k n a h, h.2)
+private abbrev col (a : Fin (k + 1)) (h : H n) : Flag k n := (slot k n a h, !h.2)
+
+private theorem rowFlag_slot (a : Fin (k + 1)) (h : H n) :
+    rowFlag (k + 1) n (slot k n a h) = row k n a h := by
+  rcases h with ⟨⟨j, q⟩, b⟩
+  simp [rowFlag, traceTranspose]
+
+private theorem colFlag_slot (a : Fin (k + 1)) (h : H n) :
+    colFlag (k + 1) n (slot k n a h) = col k n a h := by
+  rcases h with ⟨⟨j, q⟩, b⟩
+  simp [colFlag, traceTranspose]
+
+/-- Test the cyclic successor using the ordinary index on a face. -/
+private theorem traceNext_of_val {j : Fin s}
+    (a b : Fin (traceLetters (k + 1) (n j)).length)
+    (h : (a.val + 1) % (traceLetters (k + 1) (n j)).length = b.val) :
+    traceNext (k + 1) n (toLex ⟨j, a⟩) = toLex ⟨j, b⟩ := by
+  letI := a.neZero
+  rw [traceNext_apply]
+  apply congrArg (fun i => (toLex ⟨j, i⟩ : Slot k n))
+  exact Fin.ext (by simpa only [finRotate_apply, Fin.val_add, Fin.val_one', Nat.add_mod_mod] using h)
+
+private theorem traceNext_of_succ {j : Fin s}
+    (a b : Fin (traceLetters (k + 1) (n j)).length) (h : a.val + 1 = b.val) :
+    traceNext (k + 1) n (toLex ⟨j, a⟩) = toLex ⟨j, b⟩ :=
+  traceNext_of_val k n a b (by rw [h, Nat.mod_eq_of_lt b.isLt])
+
+private theorem next_inside (a : Fin k) (t : TraceFactors n) :
+    traceNext (k + 1) n (slot k n a.castSucc (t, false)) =
+      slot k n a.succ (t, false) ∧
+    traceNext (k + 1) n (slot k n a.succ (t, true)) =
+      slot k n a.castSucc (t, true) := by
+  rcases t with ⟨j, q⟩
+  constructor
+  · refine traceNext_of_succ k n
+      (traceBlockSlotEquiv (k + 1) (n j) (q, a.castSucc, false))
+      (traceBlockSlotEquiv (k + 1) (n j) (q, a.succ, false)) ?_
+    simp [traceBlockSlotEquiv_val, Nat.add_assoc]
+  · refine traceNext_of_succ k n
+      (traceBlockSlotEquiv (k + 1) (n j) (q, a.succ, true))
+      (traceBlockSlotEquiv (k + 1) (n j) (q, a.castSucc, true)) ?_
+    simp [traceBlockSlotEquiv_val]
+    omega
+
+private theorem next_top (t : TraceFactors n) :
+    traceNext (k + 1) n (slot k n (Fin.last k) (t, false)) =
+      slot k n (Fin.last k) (t, true) := by
+  rcases t with ⟨j, q⟩
+  refine traceNext_of_succ k n
+    (traceBlockSlotEquiv (k + 1) (n j) (q, Fin.last k, false))
+    (traceBlockSlotEquiv (k + 1) (n j) (q, Fin.last k, true)) ?_
+  simp [traceBlockSlotEquiv_val]
+  omega
+
+private theorem next_bottom (t : TraceFactors n) :
+    traceNext (k + 1) n (slot k n 0 (t, true)) =
+      slot k n 0 (factorNext n t, false) := by
+  rcases t with ⟨j, q⟩
+  refine traceNext_of_val k n
+    (traceBlockSlotEquiv (k + 1) (n j) (q, 0, true))
+    (traceBlockSlotEquiv (k + 1) (n j) (finRotate (n j) q, 0, false)) ?_
+  letI := q.neZero
+  simp only [traceBlockSlotEquiv_val, Fin.val_zero, Nat.sub_zero, if_true,
+    Bool.false_eq_true, if_false, add_zero, length_traceLetters, finRotate_apply,
+    Fin.val_add, Fin.val_one', Nat.add_mod_mod]
+  rw [show 2 * (k + 1) * q.val + (2 * (k + 1) - 1) + 1 =
+    2 * (k + 1) * (q.val + 1) by
+      rw [Nat.mul_add (2 * (k + 1)) q.val 1, Nat.mul_one]
+      omega, Nat.mul_mod_mul_left]
+
+variable
+  (M : {M : PerfectMatching (Slot k n) // WickQuotient.traceColorCompatible (k + 1) n M})
+
+private abbrev flagSetoid := (traceFlagMap (k + 1) n M.val).vertexSetoid
+private abbrev layerSetoid := LayerQuotient.endpointSetoid (actualMatchingChain (k + 1) n M)
+private abbrev layerPartner (a : Fin (k + 1)) (h : H n) : H n :=
+  (actualLayerMatchingsEquiv (k + 1) n M a).partner h
+
+private theorem adjacent (t : Slot k n) :
+    (flagSetoid k n M).r (t, true) (traceNext (k + 1) n t, false) := by
+  simpa only [traceFlagMap_r1, SignedPairing.around_end] using
+    (traceFlagMap (k + 1) n M.val).vertex_r1 (t, true)
+
+private theorem around_inside (a : Fin k) (h : H n) :
+    (flagSetoid k n M).r (col k n a.castSucc h) (row k n a.succ h) := by
+  rcases h with ⟨t, b⟩
+  cases b
+  · simpa only [row, col, Bool.not_false, (next_inside k n a t).1] using adjacent k n M (slot k n a.castSucc (t, false))
+  · exact (flagSetoid k n M).symm (by
+      simpa only [row, col, Bool.not_true, (next_inside k n a t).2] using adjacent k n M (slot k n a.succ (t, true)))
+
+private theorem around_top (t : TraceFactors n) :
+    (flagSetoid k n M).r (col k n (Fin.last k) (t, false)) (col k n (Fin.last k) (t, true)) := by
+  simpa only [col, Bool.not_false, Bool.not_true, next_top] using adjacent k n M (slot k n (Fin.last k) (t, false))
+
+private theorem around_bottom (t : TraceFactors n) :
+    (flagSetoid k n M).r (row k n 0 (t, true)) (row k n 0 (factorNext n t, false)) := by
+  simpa only [next_bottom] using adjacent k n M (slot k n 0 (t, true))
+
+private def project (f : Flag k n) : LayerFlag k n :=
+  let (a, h) := traceSlotLayersEquiv (k + 1) n f.1
+  (if f.2 = h.2 then a.castSucc else a.succ, h)
+
+@[simp] private theorem project_row (a : Fin (k + 1)) (h : H n) :
+    project k n (row k n a h) = (a.castSucc, h) := by simp [project]
+
+@[simp] private theorem project_col (a : Fin (k + 1)) (h : H n) :
+    project k n (col k n a h) = (a.succ, h) := by
+  rcases h with ⟨t, b⟩
+  cases b <;> simp [project]
+
+private def chooseFlag (x : LayerFlag k n) : Flag k n :=
+  Fin.cases (row k n 0 x.2) (fun a => col k n a x.2) x.1
+
+@[simp] private theorem chooseFlag_zero (h : H n) :
+    chooseFlag k n (0, h) = row k n 0 h := rfl
+
+@[simp] private theorem chooseFlag_succ (a : Fin (k + 1)) (h : H n) :
+    chooseFlag k n (a.succ, h) = col k n a h := by simp [chooseFlag]
+
+private theorem chooseFlag_row (a : Fin (k + 1)) (h : H n) :
+    (flagSetoid k n M).r (chooseFlag k n (a.castSucc, h)) (row k n a h) := by
+  refine Fin.cases ?_ (fun b => ?_) a
+  · exact (flagSetoid k n M).refl _
+  · simpa only [← Fin.succ_castSucc, chooseFlag_succ] using around_inside k n M b h
+
+private theorem row_across (a : Fin (k + 1)) (h : H n) :
+    (traceFlagMap (k + 1) n M.val).r2 (row k n a h) =
+      row k n a (layerPartner k n M a h) := by
+  rw [← rowFlag_slot, traceFlagMap_r2, rowFlag_across, actualLayerMatching_partner, rowFlag_slot]
+
+private theorem col_across (a : Fin (k + 1)) (h : H n) :
+    (traceFlagMap (k + 1) n M.val).r2 (col k n a h) =
+      col k n a (layerPartner k n M a h) := by
+  rw [← colFlag_slot, traceFlagMap_r2, colFlag_across, actualLayerMatching_partner, colFlag_slot]
+
+private theorem layer_left (a : Fin (k + 2)) (h : H n) :
+    (layerSetoid k n M).r (a, h)
+      (a, ((actualMatchingChain (k + 1) n M) a.castSucc).partner h) :=
+  Relation.EqvGen.rel _ _ ⟨rfl, Or.inl rfl⟩
+
+private theorem layer_right (a : Fin (k + 2)) (h : H n) :
+    (layerSetoid k n M).r (a, h)
+      (a, ((actualMatchingChain (k + 1) n M) a.succ).partner h) :=
+  Relation.EqvGen.rel _ _ ⟨rfl, Or.inr rfl⟩
+
+private theorem project_adjacent (t : Slot k n) :
+    (layerSetoid k n M).r (project k n (t, true))
+      (project k n (traceNext (k + 1) n t, false)) := by
+  obtain ⟨⟨a, ⟨u, b⟩⟩, rfl⟩ := (traceSlotLayersEquiv (k + 1) n).symm.surjective t
+  cases b
+  · refine Fin.lastCases ?_ (fun i => ?_) a
+    · rw [next_top]
+      change (layerSetoid k n M).r (project k n (col k n (Fin.last k) (u, false)))
+        (project k n (col k n (Fin.last k) (u, true)))
+      simpa only [project_col, Fin.succ_last, actualMatchingChain, matchingChain_last,
+        upperBoundaryMatching_plus] using layer_right k n M (Fin.last (k + 1)) (u, false)
+    · rw [(next_inside k n i u).1]
+      change (layerSetoid k n M).r (project k n (col k n i.castSucc (u, false)))
+        (project k n (row k n i.succ (u, false)))
+      rw [project_col, project_row, Fin.succ_castSucc]
+  · refine Fin.cases ?_ (fun i => ?_) a
+    · rw [next_bottom]
+      change (layerSetoid k n M).r (project k n (row k n 0 (u, true)))
+        (project k n (row k n 0 (factorNext n u, false)))
+      simpa only [project_row, Fin.castSucc_zero, actualMatchingChain, matchingChain_zero,
+        lowerBoundaryMatching_minus] using layer_left k n M 0 (u, true)
+    · rw [(next_inside k n i u).2]
+      change (layerSetoid k n M).r (project k n (row k n i.succ (u, true)))
+        (project k n (col k n i.castSucc (u, true)))
+      rw [project_row, project_col, Fin.succ_castSucc]
+
+private theorem project_respects :
+    flagSetoid k n M ≤ Setoid.comap (project k n) (layerSetoid k n M) := by
+  apply Setoid.eqvGen_le
+  intro f g h
+  change (layerSetoid k n M).r (project k n f) (project k n g)
+  rcases h with rfl | rfl
+  · rcases f with ⟨t, b⟩
+    cases b
+    · simpa only [traceFlagMap_r1, SignedPairing.around_start, Equiv.apply_symm_apply] using
+        (layerSetoid k n M).symm (project_adjacent k n M ((traceNext (k + 1) n).symm t))
+    · exact project_adjacent k n M t
+  · obtain ⟨⟨a, h⟩, ht⟩ := (traceSlotLayersEquiv (k + 1) n).symm.surjective f.1
+    rcases flag_eq_row_or_col (k + 1) n f with hf | hf
+    · rw [hf, ← ht, rowFlag_slot, row_across]
+      simpa only [project_row, Fin.succ_castSucc, actualMatchingChain, matchingChain_middle]
+        using layer_right k n M a.castSucc h
+    · rw [hf, ← ht, colFlag_slot, col_across]
+      simpa only [project_col, actualMatchingChain, matchingChain_middle]
+        using layer_left k n M a.succ h
+
+private theorem chooseFlag_respects :
+    layerSetoid k n M ≤ Setoid.comap (chooseFlag k n) (flagSetoid k n M) := by
+  apply Setoid.eqvGen_le
+  rintro ⟨a, h⟩ ⟨b, g⟩ ⟨hab, he⟩
+  cases hab
+  change (flagSetoid k n M).r (chooseFlag k n (a, h)) (chooseFlag k n (a, g))
+  rcases he with hleft | hright
+  · change (actualMatchingChain (k + 1) n M a.castSucc).partner h = g at hleft
+    subst g
+    refine Fin.cases ?_ (fun i => ?_) a
+    · rcases h with ⟨t, b⟩
+      cases b
+      · simpa only [Fin.castSucc_zero, actualMatchingChain, matchingChain_zero,
+          lowerBoundaryMatching_plus, chooseFlag_zero, Equiv.apply_symm_apply] using
+          (flagSetoid k n M).symm (around_bottom k n M ((factorNext n).symm t))
+      · exact around_bottom k n M t
+    · simpa only [matchingChain_middle, actualMatchingChain, chooseFlag_succ, col_across] using
+        (traceFlagMap (k + 1) n M.val).vertex_r2 (col k n i h)
+  · change (actualMatchingChain (k + 1) n M a.succ).partner h = g at hright
+    subst g
+    refine Fin.lastCases ?_ (fun i => ?_) a
+    · have hlast (g : H n) : chooseFlag k n (Fin.last (k + 1), g) =
+          col k n (Fin.last k) g := by
+        simpa only [Fin.succ_last] using chooseFlag_succ k n (Fin.last k) g
+      rcases h with ⟨t, b⟩
+      cases b
+      · simpa only [Fin.succ_last, actualMatchingChain, matchingChain_last, upperBoundaryMatching_plus,
+          hlast] using around_top k n M t
+      · simpa only [Fin.succ_last, actualMatchingChain, matchingChain_last, upperBoundaryMatching,
+          Bool.not_true, hlast] using (flagSetoid k n M).symm (around_top k n M t)
+    · have hacross := (traceFlagMap (k + 1) n M.val).vertex_r2 (row k n i h)
+      rw [row_across] at hacross
+      simpa only [Fin.succ_castSucc, actualMatchingChain, matchingChain_middle] using
+        (flagSetoid k n M).trans (chooseFlag_row k n M i h) ((flagSetoid k n M).trans
+          hacross ((flagSetoid k n M).symm (chooseFlag_row k n M i (layerPartner k n M i h))))
+
+private def layerFlagVertexEquiv : Quotient (layerSetoid k n M) ≃ Quotient (flagSetoid k n M) where
+  toFun := Quotient.map (chooseFlag k n) (fun {_ _} h => chooseFlag_respects k n M h)
+  invFun := Quotient.map (project k n) (fun {_ _} h => project_respects k n M h)
+  left_inv q := Quotient.inductionOn q fun ⟨a, h⟩ => by
+    change Quotient.mk _ (project k n (chooseFlag k n (a, h))) = Quotient.mk _ (a, h)
+    refine Fin.cases ?_ (fun i => ?_) a
+    · simp
+    · simp
+  right_inv q := Quotient.inductionOn q fun f => by
+    apply Quotient.sound
+    change (flagSetoid k n M).r (chooseFlag k n (project k n f)) f
+    obtain ⟨⟨a, h⟩, ht⟩ := (traceSlotLayersEquiv (k + 1) n).symm.surjective f.1
+    rcases flag_eq_row_or_col (k + 1) n f with hf | hf
+    · rw [hf, ← ht, rowFlag_slot, project_row]
+      exact chooseFlag_row k n M a h
+    · rw [hf, ← ht, colFlag_slot, project_col, chooseFlag_succ]
 
 
-private theorem layerCornerFiber_opposite_related {s : ℕ} (K : ℕ)
-    (n : Fin s → ℕ) (η : Fin K → PerfectMatching (TraceFactors n × Bool))
-    (j : Fin s) (q r : Fin (n j)) (a b : Fin (K + 1))
-    (h : (q.val = r.val ∧ a.val = K ∧ b.val = K) ∨
-      (q.val = r.val + 1 ∧ a.val = 0 ∧ b.val = 0)) :
-    (LayerQuotient.endpointSetoid (matchingChain (factorNext n) η)).r
-      (a, (⟨j, q⟩, false)) (b, (⟨j, r⟩, true)) := by
-  rcases h with ⟨hqr, ha, hb⟩ | ⟨hqr, ha, hb⟩
-  · rw [show q = r from Fin.ext hqr, show a = Fin.last K from Fin.ext ha,
-      show b = Fin.last K from Fin.ext hb]
-    exact layerCornerFiber_upper_related K (factorNext n) η ⟨j, r⟩
-  · rw [show a = 0 from Fin.ext ha, show b = 0 from Fin.ext hb]
-    have hrel := layerCornerFiber_lower_related K (factorNext n) η ⟨j, r⟩
-    rw [factorNext_eq_of_val_succ n j q r hqr] at hrel
-    exact Relation.EqvGen.symm _ _ hrel
+end Flags
 
-/-- The two representations of a turn lie in the same endpoint class. -/
-private theorem layerCorner_fiber_related {s : ℕ} (K : ℕ) (hK : 0 < K)
-    (n : Fin s → ℕ) (η : Fin K → PerfectMatching (TraceFactors n × Bool))
-    (u v : Fin (K + 1) × (TraceFactors n × Bool))
-    (huv : layerCorner K n u = layerCorner K n v) :
-    (LayerQuotient.endpointSetoid (matchingChain (factorNext n) η)).r u v := by
-  rcases u with ⟨a, ⟨⟨j, q⟩, b⟩⟩
-  rcases v with ⟨c, ⟨⟨k, r⟩, d⟩⟩
-  have hface := congrArg (fun x : ExtendedTraceCorners K n => x.1) huv
-  cases hface
-  have hval := congrArg (fun x : ExtendedTraceCorners K n => x.2.val) huv
-  change 2 * K * q.val + (if b then 2 * K - a.val else a.val) =
-    2 * K * r.val + (if d then 2 * K - c.val else c.val) at hval
-  have ha : a.val ≤ K := Nat.le_of_lt_succ a.isLt
-  have hc : c.val ≤ K := Nat.le_of_lt_succ c.isLt
-  cases b <;> cases d
-  · change 2 * K * q.val + a.val = 2 * K * r.val + c.val at hval
-    obtain ⟨hqr, hac⟩ := layerCornerFiber_same_indices (by omega) (by omega) (by omega) hval
-    rw [show q = r from Fin.ext hqr, show a = c from Fin.ext hac]
-  · exact layerCornerFiber_opposite_related K n η j q r a c
-      (layerCornerFiber_opposite_indices hK ha hc hval)
-  · exact Relation.EqvGen.symm _ _ (layerCornerFiber_opposite_related K n η j r q c a
-      (layerCornerFiber_opposite_indices hK hc ha hval.symm))
-  · have h' : 2 * K * q.val + c.val = 2 * K * r.val + a.val := by
-      change 2 * K * q.val + (2 * K - a.val) = 2 * K * r.val + (2 * K - c.val) at hval
-      omega
-    obtain ⟨hqr, hca⟩ := layerCornerFiber_same_indices (by omega) (by omega) (by omega) h'
-    rw [show q = r from Fin.ext hqr, show c = a from Fin.ext hca]
-
+section ExactCounts
 variable {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
   (M : {M : PerfectMatching (MixedTraceSlots K n) // WickQuotient.traceColorCompatible K n M})
 
-private abbrev TraceRelated := (WickQuotient.traceEndpointSetoid K n M.val).r
-
-theorem row_layer_edge_maps (a : Fin K) (h : TraceFactors n × Bool) :
-    TraceRelated K n M (layerCorner K n (a.castSucc, h))
-      (layerCorner K n (a.castSucc, (actualLayerMatchingsEquiv K n M a).partner h)) := by
-  let t := (traceSlotLayersEquiv K n).symm (a, h)
-  have hgen : TraceRelated K n M (rowCorner K n t) (rowCorner K n (M.val.partner t)) :=
-    Relation.EqvGen.rel _ _ (Or.inr (Or.inl ⟨t, rfl, rfl⟩))
-  dsimp [t] at hgen
-  rw [actualLayerMatching_partner, rowCorner_traceSlotLayersEquiv_symm_general,
-    rowCorner_traceSlotLayersEquiv_symm_general] at hgen
-  exact hgen
-
-theorem col_layer_edge_maps (a : Fin K) (h : TraceFactors n × Bool) :
-    TraceRelated K n M (layerCorner K n (a.succ, h))
-      (layerCorner K n (a.succ, (actualLayerMatchingsEquiv K n M a).partner h)) := by
-  let t := (traceSlotLayersEquiv K n).symm (a, h)
-  have hgen : TraceRelated K n M (colCorner K n t) (colCorner K n (M.val.partner t)) :=
-    Relation.EqvGen.rel _ _ (Or.inr (Or.inr ⟨t, rfl, rfl⟩))
-  dsimp [t] at hgen
-  rw [actualLayerMatching_partner, colCorner_traceSlotLayersEquiv_symm_general,
-    colCorner_traceSlotLayersEquiv_symm_general] at hgen
-  exact hgen
-
-theorem lower_boundary_edge_maps (h : TraceFactors n × Bool) :
-    TraceRelated K n M (layerCorner K n (0, h))
-      (layerCorner K n (0, (lowerBoundaryMatching (factorNext n)).partner h)) := by
-  rcases h with ⟨t, b⟩
-  cases b
-  · have hturn := layerCorner_lower_turn K n M.val ((factorNext n).symm t)
-    have hs : TraceRelated K n M
-        (layerCorner K n (0, (factorNext n ((factorNext n).symm t), false)))
-        (layerCorner K n (0, ((factorNext n).symm t, true))) :=
-      (WickQuotient.traceEndpointSetoid K n M.val).symm hturn
-    simpa only [lowerBoundaryMatching, Bool.false_eq_true, if_false,
-      Equiv.apply_symm_apply] using hs
-  · exact layerCorner_lower_turn K n M.val t
-
-theorem upper_boundary_edge_maps (h : TraceFactors n × Bool) :
-    TraceRelated K n M (layerCorner K n (Fin.last K, h))
-      (layerCorner K n (Fin.last K,
-        (upperBoundaryMatching : PerfectMatching (TraceFactors n × Bool)).partner h)) := by
-  rcases h with ⟨t, b⟩
-  cases b
-  · rw [upperBoundaryMatching_plus, layerCorner_upper_turn]
-  · change TraceRelated K n M (layerCorner K n (Fin.last K, (t, true)))
-      (layerCorner K n (Fin.last K, (t, false)))
-    rw [layerCorner_upper_turn]
-
-theorem chain_left_edge_maps (a : Fin (K + 1)) (h : TraceFactors n × Bool) :
-    TraceRelated K n M (layerCorner K n (a, h))
-      (layerCorner K n (a, (actualMatchingChain K n M a.castSucc).partner h)) := by
-  refine Fin.cases ?_ (fun i => ?_) a
-  · simpa only [actualMatchingChain, Fin.castSucc_zero, matchingChain_zero] using
-      lower_boundary_edge_maps K n M h
-  · simpa only [actualMatchingChain, matchingChain_middle] using col_layer_edge_maps K n M i h
-
-theorem chain_right_edge_maps (a : Fin (K + 1)) (h : TraceFactors n × Bool) :
-    TraceRelated K n M (layerCorner K n (a, h))
-      (layerCorner K n (a, (actualMatchingChain K n M a.succ).partner h)) := by
-  refine Fin.lastCases ?_ (fun i => ?_) a
-  · simpa only [actualMatchingChain, Fin.succ_last, matchingChain_last] using
-      upper_boundary_edge_maps K n M h
-  · simpa only [actualMatchingChain, Fin.succ_castSucc, matchingChain_middle] using
-      row_layer_edge_maps K n M i h
-
-theorem layer_step_maps (u v : Fin (K + 1) × (TraceFactors n × Bool))
-    (h : LayerQuotient.Step (actualMatchingChain K n M) u v) :
-    TraceRelated K n M (layerCorner K n u) (layerCorner K n v) := by
-  rcases u with ⟨a, x⟩
-  rcases v with ⟨b, y⟩
-  obtain ⟨hab, hxy⟩ := h
-  cases hab
-  rcases hxy with hxy | hxy
-  · change (actualMatchingChain K n M a.castSucc).partner x = y at hxy
-    rw [← hxy]
-    exact chain_left_edge_maps K n M a x
-  · change (actualMatchingChain K n M a.succ).partner x = y at hxy
-    rw [← hxy]
-    exact chain_right_edge_maps K n M a x
-
-theorem layer_related_maps (u v : Fin (K + 1) × (TraceFactors n × Bool))
-    (h : (LayerQuotient.endpointSetoid (actualMatchingChain K n M)).r u v) :
-    TraceRelated K n M (layerCorner K n u) (layerCorner K n v) := by
-  let p := Setoid.comap (layerCorner K n) (WickQuotient.traceEndpointSetoid K n M.val)
-  letI : IsEquiv _ p.r := p.iseqv.isEquiv
-  exact Relation.EqvGen.eqvGen_le (r' := p.r) (fun {u v} h => layer_step_maps K n M u v h) h
-
-theorem internal_row_layer_related (a : Fin K) (h : TraceFactors n × Bool) :
-    (LayerQuotient.endpointSetoid (actualMatchingChain K n M)).r
-      (a.castSucc, h) (a.castSucc, (actualLayerMatchingsEquiv K n M a).partner h) := by
-  refine Relation.EqvGen.rel _ _ ⟨rfl, Or.inr ?_⟩
-  change (actualMatchingChain K n M a.succ.castSucc).partner h = _
-  rw [actualMatchingChain, matchingChain_middle]
-
-theorem internal_col_layer_related (a : Fin K) (h : TraceFactors n × Bool) :
-    (LayerQuotient.endpointSetoid (actualMatchingChain K n M)).r
-      (a.succ, h) (a.succ, (actualLayerMatchingsEquiv K n M a).partner h) := by
-  refine Relation.EqvGen.rel _ _ ⟨rfl, Or.inl ?_⟩
-  change (actualMatchingChain K n M a.succ.castSucc).partner h = _
-  rw [actualMatchingChain, matchingChain_middle]
-
-/-- Every original vertex-identification generator lifts to a path in the
-layered endpoint relation. -/
-theorem trace_generator_lifts (hn : ∀ j, 0 < n j)
-    (x y : ExtendedTraceCorners K n)
-    (hxy : WickQuotient.endpointRelation (finalCorner K n) (startCorner K n)
-      (rowCorner K n) (colCorner K n) M.val x y) :
-    ∃ u v, layerCorner K n u = x ∧ layerCorner K n v = y ∧
-      (LayerQuotient.endpointSetoid (actualMatchingChain K n M)).r u v := by
-  rcases hxy with ⟨j, rfl, rfl⟩ | ⟨t, rfl, rfl⟩ | ⟨t, rfl, rfl⟩
-  · let q : Fin (n j) := ⟨n j - 1, Nat.sub_lt (hn j) (by decide : 0 < (1 : ℕ))⟩
-    let t₁ : TraceFactors n := ⟨j, q⟩
-    let t₂ : TraceFactors n := ⟨j, ⟨0, hn j⟩⟩
-    have hlast : q.val + 1 = n j := by
-      dsimp [q]
-      exact Nat.sub_add_cancel (hn j)
-    have hnext : factorNext n t₁ = t₂ := by
-      apply Sigma.ext
-      · rfl
-      · apply heq_of_eq
-        apply Fin.ext
-        change (finRotate (n j) q).val = 0
-        rw [finRotate_val_general, if_pos hlast]
-    refine ⟨(0, (t₁, true)), (0, (t₂, false)),
-      layerCorner_final_of_last K n j q hlast, layerCorner_initial K n j (hn j), ?_⟩
-    have hr := layerCornerFiber_lower_related K (factorNext n)
-      (actualLayerMatchingsEquiv K n M) t₁
-    rw [hnext] at hr
-    exact hr
-  · let a := (traceSlotLayersEquiv K n t).1
-    let h := (traceSlotLayersEquiv K n t).2
-    refine ⟨(a.castSucc, h), (a.castSucc, (actualLayerMatchingsEquiv K n M a).partner h),
-      ?_, ?_, internal_row_layer_related K n M a h⟩
-    · rw [← rowCorner_traceSlotLayersEquiv_symm_general]
-      simp only [a, h, Prod.mk.eta, Equiv.symm_apply_apply]
-    · rw [← rowCorner_traceSlotLayersEquiv_symm_general, ← actualLayerMatching_partner]
-      simp only [a, h, Prod.mk.eta, Equiv.symm_apply_apply]
-  · let a := (traceSlotLayersEquiv K n t).1
-    let h := (traceSlotLayersEquiv K n t).2
-    refine ⟨(a.succ, h), (a.succ, (actualLayerMatchingsEquiv K n M a).partner h),
-      ?_, ?_, internal_col_layer_related K n M a h⟩
-    · rw [← colCorner_traceSlotLayersEquiv_symm_general]
-      simp only [a, h, Prod.mk.eta, Equiv.symm_apply_apply]
-    · rw [← colCorner_traceSlotLayersEquiv_symm_general, ← actualLayerMatching_partner]
-      simp only [a, h, Prod.mk.eta, Equiv.symm_apply_apply]
-
-/-- The original vertex quotient is obtained from the adjacent-layer
-alternating-component quotient by a proved equivalence of presentations. -/
+/-- Layer vertices and actual trace vertices have the same flags modulo gluing. -/
 def actualLayerVertexEquiv (hK : 0 < K) (hn : ∀ j, 0 < n j) :
     LayerQuotient.Vertex (actualMatchingChain K n M) ≃
-      Quotient (WickQuotient.traceEndpointSetoid K n M.val) :=
-  presentationQuotientEquiv
-    (LayerQuotient.endpointSetoid (actualMatchingChain K n M))
-    (WickQuotient.endpointRelation (finalCorner K n) (startCorner K n)
-      (rowCorner K n) (colCorner K n) M.val)
-    (layerCorner K n) (layer_related_maps K n M)
-    (layerCorner_surjective K n hn)
-    (layerCorner_fiber_related K hK n (actualLayerMatchingsEquiv K n M))
-    (trace_generator_lifts K n M hn)
+      Quotient (WickQuotient.traceEndpointSetoid K n M.val) := by
+  cases K with
+  | zero => omega
+  | succ k =>
+    exact (layerFlagVertexEquiv k n M).trans
+      (traceFlagVertexEquiv (k + 1) n M.val (traceWordLength_pos_of_pos (k + 1) n hK hn))
+
 
 /-- The color-index vertices of the actual Wick gluing are exactly the
 alternating components of successive independent layer matchings. -/
@@ -301,12 +515,9 @@ theorem traceVertexCount_eq_alternating_sum (hK : 0 < K) (hn : ∀ j, 0 < n j) :
     WickQuotient.traceVertexCount K n M.val =
       ∑ a : Fin (K + 1), Tails.alternatingCycleCount
         (actualMatchingChain K n M a.castSucc) (actualMatchingChain K n M a.succ) := by
-  calc
-    _ = Nat.card (Quotient (WickQuotient.traceEndpointSetoid K n M.val)) :=
-      (Nat.card_eq_fintype_card).symm
-    _ = Nat.card (LayerQuotient.Vertex (actualMatchingChain K n M)) :=
-      (Nat.card_congr (actualLayerVertexEquiv K n M hK hn)).symm
-    _ = _ := LayerQuotient.vertexCount_eq _
+  unfold WickQuotient.traceVertexCount
+  rw [← Nat.card_eq_fintype_card, ← Nat.card_congr (actualLayerVertexEquiv K n M hK hn),
+    LayerQuotient.vertexCount_eq]
 
 /-- The matching-distance identity for the actual Ginibre trace polygons.
 Its right side is `p + h`, with `h = E - V` and the actual edge count `E=Kp`. -/
@@ -320,11 +531,8 @@ theorem actual_sum_distance_eq_defect (hK : 0 < K) (hn : ∀ j, 0 < n j) :
   have hcard : Fintype.card (TraceFactors n × Bool) = 2 * ∑ j, n j := by
     simp only [Fintype.card_prod, card_traceFactors, Fintype.card_bool]
     exact Nat.mul_comm _ _
-  have hd := LayerQuotient.sum_distance_eq_defect (actualMatchingChain K n M)
-    (∑ j, n j) hcard
-  rw [LayerQuotient.vertexCount_eq,
-    ← traceVertexCount_eq_alternating_sum K n M hK hn] at hd
-  exact hd
+  simpa only [LayerQuotient.vertexCount_eq, ← traceVertexCount_eq_alternating_sum K n M hK hn] using
+    LayerQuotient.sum_distance_eq_defect (actualMatchingChain K n M) (∑ j, n j) hcard
 
 theorem actual_finite_sum_distance_eq_defect (hK : 0 < K) (hn : ∀ j, 0 < n j) :
     (∑ a : Fin (K + 1),
@@ -348,5 +556,6 @@ theorem actual_finite_sum_distance_eq_add (hK : 0 < K) (hn : ∀ j, 0 < n j)
   rw [hdefect] at hd
   exact_mod_cast hd
 
+end ExactCounts
 end
 end GinibreProducts.Probability.LayerMatchings

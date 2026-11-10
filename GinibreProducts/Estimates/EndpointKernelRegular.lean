@@ -1,5 +1,5 @@
 import GinibreProducts.Estimates.EndpointKernelBounds
-import GinibreProducts.Decorations.CriticalTreeBounds
+import GinibreProducts.Series.ChainCriticalMass
 
 /-! The regular endpoint kernels are bounded finite Fuss multipliers. -/
 
@@ -196,11 +196,10 @@ private theorem sum_upper_le {K : ℕ} (i : Fin K) (f : ↥(Finset.Ici i) → �
     rw [Fintype.card_coe]
     simpa only [Finset.card_univ, Fintype.card_fin] using
       Finset.card_le_card (Finset.subset_univ (Finset.Ici i))
-  calc
-    _ ≤ ∑ _k : ↥(Finset.Ici i), A := Finset.sum_le_sum (fun k _ => h k)
-    _ = (Fintype.card ↥(Finset.Ici i) : ℝ) * A := by
-      simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-    _ ≤ _ := mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hcard) hA
+  have hs := Finset.sum_le_card_nsmul Finset.univ f A (fun k _ => h k)
+  exact (by simpa only [Finset.card_univ, nsmul_eq_mul] using hs :
+    (∑ k, f k) ≤ (Fintype.card ↥(Finset.Ici i) : ℝ) * A).trans
+      (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hcard) hA)
 
 private theorem upperMultiplier_mass_bound {K : ℕ} (hK : 0 < K) (i : Fin K) :
     (upperMultiplier K i).criticalMass ≤ (((K : ℝ) + 1)⁻¹) ^ 2 := by
@@ -214,38 +213,35 @@ private theorem upperMultiplier_mass_bound {K : ℕ} (hK : 0 < K) (i : Fin K) :
       pow_le_pow_left₀ (mul_nonneg (rho_pos hK).le (pow_nonneg (tau_pos hK).le _)) h _
     _ = _ := by rw [rho_mul_tau_pow_K hK, one_div]
 
+private theorem upperMultiplier_sum_mass_bound {K : ℕ} (hK : 0 < K) (i : Fin K)
+    (f : ↥(Finset.Ici i) → ℝ) {A : ℝ} (hA : 0 ≤ A)
+    (hf : ∀ k, 0 ≤ f k) (h : ∀ k, f k ≤ A) :
+    (upperMultiplier K i).criticalMass * (∑ k, f k) ≤ A / ((K : ℝ) + 1) := by
+  have hsum := (sum_upper_le i f hA h).trans
+    (mul_le_mul_of_nonneg_right (show (K : ℝ) ≤ K + 1 by linarith) hA)
+  calc
+    _ ≤ (((K : ℝ) + 1)⁻¹) ^ 2 * (((K : ℝ) + 1) * A) :=
+      mul_le_mul (upperMultiplier_mass_bound hK i) hsum
+        (Finset.sum_nonneg fun k _ => hf k) (by positivity)
+    _ = _ := by field_simp
+
 private theorem regularUD_mass_bound {K : ℕ} (hK : 0 < K) (i j : Fin K) :
     (regularUD i j).criticalMass ≤ 2 * Real.exp 4 := by
   simp only [regularUD, criticalMass_add, criticalMass_mul, criticalMass_sum]
-  have h := sum_upper_le i (fun k => (regularDD k.val j).criticalMass)
-    (by positivity : 0 ≤ ((K : ℝ) + 1) * Real.exp 4)
+  have h := upperMultiplier_sum_mass_bound hK i
+    (fun k => (regularDD k.val j).criticalMass) (by positivity)
+    (fun k => (regularDD k.val j).criticalMass_nonneg hK)
     (fun k => regularDD_mass_bound hK k.val j)
-  have hC : (K : ℝ) ≤ (K : ℝ) + 1 := by linarith
-  have hK1 : (K : ℝ) + 1 ≠ 0 := by positivity
-  have h' := h.trans (mul_le_mul_of_nonneg_right hC (by positivity))
-  calc
-    _ ≤ Real.exp 4 + (((K : ℝ) + 1)⁻¹) ^ 2 * (((K : ℝ) + 1) *
-        (((K : ℝ) + 1) * Real.exp 4)) := by
-      apply add_le_add (regularMonotone_mass_bound hK i j)
-      exact mul_le_mul (upperMultiplier_mass_bound hK i) h'
-        (Finset.sum_nonneg fun k _ => (regularDD k.val j).criticalMass_nonneg hK)
-        (by positivity)
-    _ = _ := by field_simp [hK1]; ring
+  rw [mul_div_cancel_left₀ _ (by positivity : (K : ℝ) + 1 ≠ 0)] at h
+  linarith [regularMonotone_mass_bound hK i j]
 
 private theorem regularUU_mass_bound {K : ℕ} (hK : 0 < K) (i j : Fin K) :
     (regularUU i j).criticalMass ≤ (2 * Real.exp 4) / ((K : ℝ) + 1) := by
   simp only [regularUU, criticalMass_mul, criticalMass_sum]
-  have h := sum_upper_le i (fun k => (regularUD j k.val).criticalMass)
-    (by positivity : 0 ≤ 2 * Real.exp 4) (fun k => regularUD_mass_bound hK j k.val)
-  have hC : (K : ℝ) ≤ (K : ℝ) + 1 := by linarith
-  have hK1 : (K : ℝ) + 1 ≠ 0 := by positivity
-  have h' := h.trans (mul_le_mul_of_nonneg_right hC (by positivity))
-  calc
-    _ ≤ (((K : ℝ) + 1)⁻¹) ^ 2 * (((K : ℝ) + 1) * (2 * Real.exp 4)) :=
-      mul_le_mul (upperMultiplier_mass_bound hK i) h'
-        (Finset.sum_nonneg fun k _ => (regularUD j k.val).criticalMass_nonneg hK)
-        (by positivity)
-    _ = _ := by field_simp [hK1]
+  exact upperMultiplier_sum_mass_bound hK i
+    (fun k => (regularUD j k.val).criticalMass) (by positivity)
+    (fun k => (regularUD j k.val).criticalMass_nonneg hK)
+    (fun k => regularUD_mass_bound hK j k.val)
 
 /-- At the critical radius the regular mass has size proportional to
 the color count, a constant, or its reciprocal, by outward signs. -/

@@ -1,5 +1,5 @@
 import GinibreProducts.Decorations.CriticalCornerMatrix
-import GinibreProducts.Decorations.VertexCorners
+import GinibreProducts.Decorations.PairEndpoints
 import GinibreProducts.Ribbon.BoundaryEnumeration
 import Mathlib.Logic.Equiv.Fin.Rotate
 
@@ -54,38 +54,24 @@ private theorem local_sum_coordinates {Slot : Type*} [Fintype Slot] [DecidableEq
   | none => rfl
   | some i => simp only [Option.map_some, ← he, hs]
 
-private def endpointPairEquiv : (Fin 2 → Fin 2) ≃ Fin 2 × Fin 2 where
-  toFun f := (f 0, f 1)
-  invFun p := ![p.1, p.2]
-  left_inv f := by funext i; fin_cases i <;> rfl
-  right_inv _ := rfl
-
-private def endpointTripleEquiv : (Fin 3 → Fin 2) ≃ Fin 2 × Fin 2 × Fin 2 where
-  toFun f := (f 0, f 1, f 2)
-  invFun p := ![p.1, p.2.1, p.2.2]
-  left_inv f := by funext i; fin_cases i <;> rfl
-  right_inv _ := rfl
-
 private theorem local_sum_fin3 {K c : ℕ} (hK : 0 < K) (hc : c ≤ K) :
     (∑ sign : Fin 3 → Fin 2, localEndpointCriticalWeight K c (finRotate 3) none sign) =
       criticalVertexSignSum K c false := by
   classical
+  let e := (Fin.consEquiv (fun _ : Fin 3 => Fin 2)).symm.trans
+    (Equiv.prodCongr (Equiv.refl _) (finTwoArrowEquiv _))
   calc
     _ = ∑ p : Fin 2 × Fin 2 × Fin 2,
         localEndpointCriticalWeight K c (finRotate 3) none ![p.1, p.2.1, p.2.2] := by
-      exact Fintype.sum_equiv endpointTripleEquiv _ _ (fun f =>
+      exact Fintype.sum_equiv e _ _ (fun f =>
         congrArg (localEndpointCriticalWeight K c (finRotate 3) none)
-          (endpointTripleEquiv.left_inv f).symm)
+          (e.left_inv f).symm)
     _ = _ := by
       rw [Fintype.sum_prod_type]
       simp_rw [Fintype.sum_prod_type]
       rw [← trivalent_endpointColorSum hK hc]
-      apply Finset.sum_congr rfl
-      intro i _
-      apply Finset.sum_congr rfl
-      intro j _
-      apply Finset.sum_congr rfl
-      intro k _
+      refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+      refine Finset.sum_congr rfl fun k _ => ?_
       simp only [localEndpointCriticalWeight, Fin.prod_univ_three, finRotate_apply,
         show (0 : Fin 3) + 1 = 1 from rfl, show (1 : Fin 3) + 1 = 2 from rfl,
         show (2 : Fin 3) + 1 = 0 from rfl,
@@ -99,15 +85,12 @@ private theorem local_sum_fin2 {K c : ℕ} (hK : 0 < K) (hc : c ≤ K) :
   calc
     _ = ∑ p : Fin 2 × Fin 2,
         localEndpointCriticalWeight K c (finRotate 2) (some 0) ![p.1, p.2] := by
-      exact Fintype.sum_equiv endpointPairEquiv _ _ (fun f =>
+      exact Fintype.sum_equiv (finTwoArrowEquiv _) _ _ (fun f =>
         congrArg (localEndpointCriticalWeight K c (finRotate 2) (some 0))
-          (endpointPairEquiv.left_inv f).symm)
+          ((finTwoArrowEquiv _).left_inv f).symm)
     _ = _ := by
       rw [Fintype.sum_prod_type, ← markedBivalent_endpointColorSum hK hc]
-      apply Finset.sum_congr rfl
-      intro i _
-      apply Finset.sum_congr rfl
-      intro j _
+      refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
       simp only [localEndpointCriticalWeight, Fin.prod_univ_two, finRotate_apply,
         show (0 : Fin 2) + 1 = 1 from rfl, show (1 : Fin 2) + 1 = 0 from rfl,
         Matrix.cons_val_zero, Matrix.cons_val_one]
@@ -124,14 +107,11 @@ private theorem vertex_sameCycle (v : P.RotationOrbit) (x y : P.DartsAt v) :
     (P.vertexRotation v).SameCycle x y := by
   change (P.rotation.subtypePerm (fun d => by rw [P.dartVertex_rotation])).SameCycle x y
   apply Equiv.Perm.SameCycle.subtypePerm
-  have same {a b : Dart} (h : Relation.EqvGen (fun a b => P.rotation a = b) a b) :
-      P.rotation.SameCycle a b := by
-    induction h with
-    | rel a b h => subst b; exact (Equiv.Perm.SameCycle.refl P.rotation a).apply_right
-    | refl a => exact Equiv.Perm.SameCycle.refl P.rotation a
-    | symm _ _ _ ih => exact ih.symm
-    | trans _ _ _ _ _ ih₁ ih₂ => exact ih₁.trans ih₂
-  exact same (Quotient.exact (x.property.trans y.property.symm))
+  refine (Equiv.Perm.SameCycle.equivalence P.rotation).eqvGen_iff.mp ?_
+  refine Relation.EqvGen.mono (fun a b (h : P.rotation a = b) => ?_) _ _ ?_
+  · subst b
+    exact (Equiv.Perm.SameCycle.refl P.rotation a).apply_right
+  · exact Quotient.exact (x.property.trans y.property.symm)
 
 omit [Fintype P.RotationOrbit] in
 private theorem vertex_coordinates (v : P.RotationOrbit) {r : ℕ} [NeZero r]
@@ -152,15 +132,9 @@ private theorem vertex_coordinates (v : P.RotationOrbit) {r : ℕ} [NeZero r]
     exact Ribbon.BoundaryEnumeration.equiv_add_one _ _ _ _
 
 private def signCoordinates : (Dart → Fin 2) ≃
-    ((v : P.RotationOrbit) → P.DartsAt v → Fin 2) where
-  toFun sign _ a := sign a.val
-  invFun sign a := sign (P.dartVertex a) ⟨a, rfl⟩
-  left_inv _ := rfl
-  right_inv sign := by
-    funext v a
-    rcases a with ⟨a, ha⟩
-    cases ha
-    rfl
+    ((v : P.RotationOrbit) → P.DartsAt v → Fin 2) :=
+  ((Equiv.sigmaFiberEquiv P.dartVertex).symm.arrowCongr (Equiv.refl _)).trans
+    (Equiv.piCurry (fun _ _ => Fin 2))
 
 /-- The retained vertex product, indexed by the actual half-edge signs.
 Forbidden outward signs have zero endpoint mass. -/

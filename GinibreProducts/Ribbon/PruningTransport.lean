@@ -111,13 +111,6 @@ def trans (a : RibbonPruningTransport F H) (b : RibbonPruningTransport H J) :
       (a.inclusion (b.inclusion f)))) = Quotient.mk J.map.cornerSetoid f
     rw [a.corner_inclusion, b.corner_inclusion]
 
-/-- Every surviving corner has an original occurrence mapping to it. -/
-theorem corners_surjective (a : RibbonPruningTransport F H) :
-    Function.Surjective a.corners := by
-  intro c
-  obtain ⟨f, rfl⟩ := Quotient.exists_rep c
-  exact ⟨Quotient.mk F.map.cornerSetoid (a.inclusion f), a.corner_inclusion f⟩
-
 /-- The retained strip pairs are precisely their old pairs.  Injectivity of
 the flag inclusion prevents a new halfedge from being identified with another. -/
 theorem halfedge_relation_iff (a : RibbonPruningTransport F H) (f g : H.Flag) :
@@ -168,24 +161,7 @@ def halfedgeEmbedding (a : RibbonPruningTransport F H) :
     a.halfedgeEmbedding (Quotient.mk H.map.halfedgeSetoid f) =
       Quotient.mk F.map.halfedgeSetoid (a.inclusion f) := rfl
 
-theorem halfedgeEmbedding_vertex (a : RibbonPruningTransport F H)
-    (h : H.map.Halfedge) :
-    F.map.halfedgeVertex (a.halfedgeEmbedding h) =
-      a.vertexEmbedding (H.map.halfedgeVertex h) := by
-  induction h using Quotient.inductionOn with
-  | h f => rfl
-
-theorem halfedgeEmbedding_flip (a : RibbonPruningTransport F H)
-    (h : H.map.Halfedge) :
-    a.halfedgeEmbedding (H.map.halfedgeFlip h) =
-      F.map.halfedgeFlip (a.halfedgeEmbedding h) := by
-  induction h using Quotient.inductionOn with
-  | h f =>
-      change Quotient.mk F.map.halfedgeSetoid (a.inclusion (H.map.r0 f)) =
-        Quotient.mk F.map.halfedgeSetoid (F.map.r0 (a.inclusion f))
-      rw [a.along]
-
-@[simp] theorem vertexEmbedding_trans (a : RibbonPruningTransport F H)
+theorem vertexEmbedding_trans (a : RibbonPruningTransport F H)
     (b : RibbonPruningTransport H J) (v : J.map.Vertex) :
     (a.trans b).vertexEmbedding v = a.vertexEmbedding (b.vertexEmbedding v) := by
   induction v using Quotient.inductionOn with

@@ -1,4 +1,5 @@
 import GinibreProducts.Probability.TraceIncidence
+import GinibreProducts.Series.TreeContour
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Logic.Equiv.Prod
 import Mathlib.Data.Fin.Rev
@@ -157,10 +158,35 @@ theorem traceSlotLayersEquiv_color {s : ℕ}
     (traceSlotLayersEquiv K n t).1 = slotColor K n t :=
   (congrArg Prod.fst (slotLetter_eq_layer_and_transpose K n t)).symm
 
-theorem traceSlotLayersEquiv_transpose {s : ℕ}
-    (K : ℕ) (n : Fin s → ℕ) (t : MixedTraceSlots K n) :
-    (traceSlotLayersEquiv K n t).2.2 = (slotLetter K n t).2 :=
-  (congrArg Prod.snd (slotLetter_eq_layer_and_transpose K n t)).symm
+open Series.TreeContour
+
+/-- One literal Gram block is the triangular contour word. -/
+theorem gramLetters_get_eq_ginibreLetter (K : ℕ) [NeZero K]
+    (u : Fin (gramLetters K).length) :
+    (gramLetters K).get u = ginibreLetter K (u.val : ZMod (2 * K)) := by
+  let p : ZMod (2 * K) := u.val
+  have hu : u.val < 2 * K := by simpa only [length_gramLetters] using u.isLt
+  have hp : p.val = u.val := ZMod.val_natCast_of_lt hu
+  change _ = ginibreLetter K p
+  unfold ginibreLetter
+  split
+  · exact gramLetters_get_of_val K _ false u hp.symm
+  · apply gramLetters_get_of_val
+    change u.val = 2 * K - 1 - (2 * K - 1 - p.val)
+    omega
+
+/-- Each trace letter is the Gram-block letter at the same residue. -/
+theorem traceLetters_get_eq_ginibreLetter (K n : ℕ) [NeZero K]
+    (u : Fin (traceLetters K n).length) :
+    (traceLetters K n).get u = ginibreLetter K (u.val : ZMod (2 * K)) := by
+  have hm : 0 < 2 * K := Nat.pos_of_ne_zero (NeZero.ne _)
+  have hu : u.val < n * (2 * K) := by simpa [Nat.mul_comm] using u.isLt
+  let q : Fin n := ⟨u.val / (2 * K), (Nat.div_lt_iff_lt_mul hm).mpr hu⟩
+  let r : Fin (2 * K) := ⟨u.val % (2 * K), Nat.mod_lt _ hm⟩
+  rw [traceLetters_get_block K n q r u (by
+    simpa [q, r, Nat.add_comm] using (Nat.mod_add_div u.val (2 * K)).symm)]
+  simpa [r, ZMod.natCast_mod] using
+    gramLetters_get_eq_ginibreLetter K ⟨r.val, by simpa only [length_gramLetters] using r.isLt⟩
 
 end TraceExpansion
 end

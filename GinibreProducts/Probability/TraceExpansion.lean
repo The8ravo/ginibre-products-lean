@@ -55,37 +55,13 @@ theorem trace_ordered_product_eq_sum_closedPathLabels {n : ℕ}
     Matrix.trace (List.ofFn A).prod =
       ∑ labelData : Index × (Fin n → Index),
         orderedPathWeight A labelData.1 labelData.1 labelData.2 := by
-  calc
-    Matrix.trace (List.ofFn A).prod =
-        ∑ i, ∑ labels : Fin n → Index, orderedPathWeight A i i labels := by
-      unfold Matrix.trace
-      apply Finset.sum_congr rfl
-      intro i _
-      exact ordered_product_entry A i i
-    _ = _ := (Fintype.sum_prod_type'
-      (fun i labels => orderedPathWeight A i i labels)).symm
+  simp only [Matrix.trace, Matrix.diag_apply, ordered_product_entry, Fintype.sum_prod_type]
 
 end OrderedMatrices
 
 section ScalarWeights
 
 variable [Fintype Index] [DecidableEq Index] [CommSemiring R]
-
-omit [Fintype Index] in
-/-- One scalar per matrix letter factors out with exponent equal to word length. -/
-theorem orderedPathWeight_mul_const {n : ℕ} (c : R)
-    (A : Fin n → Matrix Index Index R) (i j : Index)
-    (labels : Fin n → Index) :
-    orderedPathWeight (fun a => Matrix.of (fun u v => c * A a u v)) i j labels =
-      c ^ n * orderedPathWeight A i j labels := by
-  induction n generalizing i j with
-  | zero => simp [orderedPathWeight]
-  | succ n ih =>
-      simp only [orderedPathWeight, Matrix.of_apply]
-      rw [show Fin.tail (fun a => Matrix.of (fun u v => c * A a u v)) =
-        (fun a => Matrix.of (fun u v => c * Fin.tail A a u v)) from rfl,
-        ih, pow_succ]
-      ac_rfl
 
 omit [Fintype Index] in
 /-- A recursive path weight is the literal edge product times its endpoint delta. -/
@@ -105,6 +81,16 @@ theorem orderedPathWeight_eq_prod {n : ℕ}
       simp only [Fin.cons_self_tail, Fin.castSucc_zero,
         Fin.cons_zero, Fin.castSucc_succ, Fin.cons_succ, Fin.cons_last, mul_assoc]
       rfl
+
+omit [Fintype Index] in
+/-- One scalar per matrix letter factors out with exponent equal to word length. -/
+theorem orderedPathWeight_mul_const {n : ℕ} (c : R)
+    (A : Fin n → Matrix Index Index R) (i j : Index)
+    (labels : Fin n → Index) :
+    orderedPathWeight (fun a => Matrix.of (fun u v => c * A a u v)) i j labels =
+      c ^ n * orderedPathWeight A i j labels := by
+  simp only [orderedPathWeight_eq_prod, Matrix.of_apply, Finset.prod_mul_distrib,
+    Finset.prod_const, Finset.card_univ, Fintype.card_fin, mul_assoc]
 
 end ScalarWeights
 
@@ -134,19 +120,6 @@ def letterMatrix (N K : ℕ) (ω : Sample N K) (c : MatrixLetter K) :
 /-- A transposed letter reverses its row and column coordinate. -/
 def letterCoordinate {N K : ℕ} (c : MatrixLetter K) (i j : Fin N) :
     Coordinate N K := if c.2 then (c.1, j, i) else (c.1, i, j)
-
-/-- Entry expansion of the source's increasing-index ordered product. -/
-theorem productMatrix_eq_coordinateSum (N K : ℕ) (ω : Sample N K)
-    (i j : Fin N) :
-    productMatrix N K ω i j = (Real.sqrt (N : ℝ))⁻¹ ^ K *
-      ∑ labels : Fin K → Fin N,
-        orderedPathWeight (fun a => Matrix.of (fun u v => ω (a, u, v))) i j labels := by
-  rw [productMatrix, ordered_product_entry]
-  change (∑ labels, orderedPathWeight
-    (fun a => Matrix.of (fun u v => (Real.sqrt (N : ℝ))⁻¹ *
-      (Matrix.of (fun x y => ω (a, x, y))) u v)) i j labels) = _
-  simp_rw [orderedPathWeight_mul_const]
-  exact (Finset.mul_sum ..).symm
 
 theorem letterMatrix_apply (N K : ℕ) (ω : Sample N K)
     (c : MatrixLetter K) (i j : Fin N) :

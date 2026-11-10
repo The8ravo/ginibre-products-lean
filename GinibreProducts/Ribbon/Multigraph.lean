@@ -1,7 +1,12 @@
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import GinibreProducts.Ribbon.DegreeBounds
+import Mathlib.SetTheory.Cardinal.NatCard
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Ring
+import Lean.Elab.Tactic.Omega
+import Mathlib.Tactic.NormNum
 
 /-! Finite multigraphs represented by incidences. The fixed-point-free edge
 involution keeps the two incidences of every loop distinct. Parallel edges
@@ -69,13 +74,7 @@ theorem edge_eq_iff (d e : G.Dart) :
     G.edge d = G.edge e ↔ d = e ∨ d = G.edgeFlip e := by
   rw [edge, edge, Quotient.eq_iff_equiv]
   change (d = e ∨ G.edgeFlip d = e) ↔ _
-  constructor
-  · rintro (h | h)
-    · exact Or.inl h
-    · exact Or.inr (by rw [← h, G.involutive])
-  · rintro (h | h)
-    · exact Or.inl h
-    · exact Or.inr (by rw [h, G.involutive])
+  rw [G.involutive.eq_iff]
 
 def degree (v : G.Vertex) : ℕ :=
   (Finset.univ.filter fun d => G.vertex d = v).card
@@ -120,14 +119,6 @@ theorem handshaking : ∑ v, G.degree v = 2 * G.edgeCount :=
 /-- The integer edge--vertex defect, before any assumption on connectivity. -/
 noncomputable def defect : ℤ := (G.edgeCount : ℤ) - Fintype.card G.Vertex
 
-/-- The actual incidence degrees supply the earlier reduced-degree interface. -/
-noncomputable def reducedDegreeData (h : ∀ v, 3 ≤ G.degree v) :
-    ReducedDegreeData G.Vertex where
-  degree := G.degree
-  edgeCount := G.edgeCount
-  minDegree := h
-  handshaking := G.handshaking
-
 /-- The unordered endpoints of an edge do not depend on its chosen dart. -/
 def edgeEnds : G.Edge → Sym2 G.Vertex :=
   Quotient.lift
@@ -150,43 +141,19 @@ def toSimpleGraph : SimpleGraph G.Vertex :=
 
 /-- Forgetting multiplicity and loops cannot increase the number of edges. -/
 theorem simple_edgeSet_card_le : Nat.card G.toSimpleGraph.edgeSet ≤ G.edgeCount := by
-  classical
-  have hfinite : (Set.range G.edgeEnds).Finite := Set.finite_range _
-  have hsub : G.toSimpleGraph.edgeSet ⊆ Set.range G.edgeEnds := by
-    rw [toSimpleGraph, SimpleGraph.edgeSet_fromEdgeSet]
-    exact Set.sdiff_subset
-  calc
-    Nat.card G.toSimpleGraph.edgeSet ≤ Nat.card (Set.range G.edgeEnds) :=
-      Nat.card_mono hfinite hsub
-    _ ≤ Nat.card G.Edge := by
-      apply Nat.card_le_card_of_surjective
-        (fun e => (⟨G.edgeEnds e, ⟨e, rfl⟩⟩ : Set.range G.edgeEnds))
-      rintro ⟨p, e, he⟩
-      exact ⟨e, Subtype.ext he⟩
-    _ = G.edgeCount := by rw [Nat.card_eq_fintype_card]; rfl
-
-/-- A loop becomes a length-zero walk; a nonloop becomes a simple edge. -/
-theorem edge_endpoints_reachable (d : G.Dart) :
-    G.toSimpleGraph.Reachable (G.vertex d) (G.vertex (G.edgeFlip d)) := by
-  by_cases h : G.vertex d = G.vertex (G.edgeFlip d)
-  · rw [h]
-  · apply SimpleGraph.Adj.reachable
-    change s(G.vertex d, G.vertex (G.edgeFlip d)) ∈ Set.range G.edgeEnds ∧
-      G.vertex d ≠ G.vertex (G.edgeFlip d)
-    exact ⟨⟨G.edge d, rfl⟩, h⟩
+  rw [toSimpleGraph, SimpleGraph.edgeSet_fromEdgeSet]
+  exact (Nat.card_mono (Set.finite_range G.edgeEnds) Set.sdiff_subset).trans
+    (by simpa only [Nat.card_eq_fintype_card, edgeCount] using Finite.card_range_le G.edgeEnds)
 
 /-- Incidence paths descend to ordinary simple-graph reachability. -/
 theorem incidencePath_reachable {x y : G.Vertex}
     (h : Relation.ReflTransGen
       (fun a b => ∃ d : G.Dart, G.vertex d = a ∧ G.vertex (G.edgeFlip d) = b) x y) :
     G.toSimpleGraph.Reachable x y := by
-  induction h with
-  | refl => exact SimpleGraph.Reachable.refl _
-  | @tail a b hab hstep ih =>
-      rcases hstep with ⟨d, ha, hb⟩
-      have hd := G.edge_endpoints_reachable d
-      rw [ha, hb] at hd
-      exact ih.trans hd
+  rw [toSimpleGraph, SimpleGraph.reachable_fromEdgeSet_eq_reflTransGen_toRel]
+  refine Relation.ReflTransGen.mono (fun a b hab => ?_) x y h
+  obtain ⟨d, rfl, rfl⟩ := hab
+  exact ⟨G.edge d, rfl⟩
 
 /-- Every connected incidence multigraph has at least one fewer edge than vertices. -/
 theorem vertexCard_le_edgeCount_add_one_of_incidence_paths

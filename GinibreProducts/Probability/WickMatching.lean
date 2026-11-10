@@ -67,13 +67,6 @@ def transportMatching {S T : Type*} (e : S ≃ T)
     (transportMatching e M).partner (e x) = e (M.partner x) := by
   simp [transportMatching]
 
-theorem transportMatching_trans {S T U : Type*} (e : S ≃ T) (d : T ≃ U)
-    (M : PerfectMatching S) :
-    transportMatching d (transportMatching e M) =
-      transportMatching (e.trans d) M := by
-  ext x
-  simp [transportMatching]
-
 @[simp] theorem transportMatching_symm_transport {S T : Type*} (e : S ≃ T)
     (M : PerfectMatching S) :
     transportMatching e.symm (transportMatching e M) = M := by
@@ -186,14 +179,6 @@ def removeOuterPair {S : Type*} (K : AnchoredMatching S) : PerfectMatching S whe
   · exact K.2.symm
   · exact (anchored_partner_some_none K).symm
   · exact (residualPartner_spec K x).symm
-
-/-- An anchored matching is exactly a matching on the residual slots. -/
-def anchoredMatchingEquiv (S : Type*) :
-    PerfectMatching S ≃ AnchoredMatching S where
-  toFun := addOuterPairAnchored
-  invFun := removeOuterPair
-  left_inv := removeOuterPair_addOuterPair
-  right_inv := addOuterPair_removeOuterPair
 
 def emptyMatching : PerfectMatching (Fin 0) where
   partner x := Fin.elim0 x

@@ -60,12 +60,76 @@ theorem boundaryExpand_firstReturn_previous (a : α) :
     change k - 1 = ℓ a at hmem
     omega
 
-theorem boundaryExpand_returnTime_last [Finite α] (a : α) :
-    FirstReturn.returnTime (boundaryExpandNext ℓ next) (boundaryRetainedSet ℓ)
-      (boundaryRetainedEquiv ℓ (next.symm a)) = ℓ a + 1 :=
-  (FirstReturn.returnTime_spec (boundaryExpandNext ℓ next) (boundaryRetainedSet ℓ)
-    (boundaryRetainedEquiv ℓ (next.symm a))).unique
-      (boundaryExpand_firstReturn_previous ℓ next a)
+end
+end GinibreProducts.Ribbon.SignedPairing
+
+namespace GinibreProducts.Ribbon.SignedPairing
+noncomputable section
+
+open FirstReturn
+
+variable {α β : Type}
+
+private theorem boundaryChart_firstReturn (p : Equiv.Perm α) (ℓ : α → ℕ)
+    (q : Equiv.Perm β) (e : BoundarySlots ℓ ≃ β)
+    (he : ∀ x, e (boundaryExpandNext ℓ p x) = q (e x)) (a : α) :
+    IsFirst q (e '' boundaryRetainedSet ℓ)
+      (e (boundaryLastEmbedding ℓ (p.symm a))) (ℓ a + 1) := by
+  have hc : Function.Semiconj e (boundaryExpandNext ℓ p) q := he
+  have hraw := boundaryExpand_firstReturn_previous ℓ p a
+  refine ⟨hraw.pos, ?_, ?_⟩
+  · rw [← hc.iterate_right]
+    exact Set.mem_image_of_mem _ hraw.hit
+  · intro k hk hkn hmem
+    rw [← hc.iterate_right] at hmem
+    exact hraw.avoid k hk hkn (e.injective.mem_set_image.mp hmem)
+
+/-- The full block lengths are forced by the actual original successor
+and the labelled retained-last occurrences. -/
+theorem boundaryChart_lengths_eq [Fintype α] [Fintype β]
+    (p : Equiv.Perm α) (ℓ m : α → ℕ) (q : Equiv.Perm β)
+    (e : BoundarySlots ℓ ≃ β) (f : BoundarySlots m ≃ β)
+    (he : ∀ x, e (boundaryExpandNext ℓ p x) = q (e x))
+    (hf : ∀ x, f (boundaryExpandNext m p x) = q (f x))
+    (hlast : ∀ a, e ⟨a, Fin.last (ℓ a)⟩ = f ⟨a, Fin.last (m a)⟩) :
+    ∀ a, ℓ a = m a := by
+  intro a
+  have hset : e '' boundaryRetainedSet ℓ = f '' boundaryRetainedSet m := by
+    simp only [boundaryRetainedSet, ← Set.range_comp']
+    exact congrArg Set.range (funext hlast)
+  have hfirst := boundaryChart_firstReturn p ℓ q e he a
+  have hother := boundaryChart_firstReturn p m q f hf a
+  have hprevious := hlast (p.symm a)
+  change e (boundaryLastEmbedding ℓ (p.symm a)) =
+    f (boundaryLastEmbedding m (p.symm a)) at hprevious
+  rw [hset, hprevious] at hfirst
+  exact Nat.add_right_cancel (hfirst.unique hother)
+
+/-- Equality holds at every literal position; the finite cast changes
+only its bound. -/
+theorem boundaryChart_apply_eq [Fintype α] [Fintype β]
+    (p : Equiv.Perm α) (ℓ m : α → ℕ) (q : Equiv.Perm β)
+    (e : BoundarySlots ℓ ≃ β) (f : BoundarySlots m ≃ β)
+    (he : ∀ x, e (boundaryExpandNext ℓ p x) = q (e x))
+    (hf : ∀ x, f (boundaryExpandNext m p x) = q (f x))
+    (hlast : ∀ a, e ⟨a, Fin.last (ℓ a)⟩ = f ⟨a, Fin.last (m a)⟩)
+    (a : α) (i : Fin (ℓ a + 1)) :
+    e ⟨a, i⟩ = f ⟨a, Fin.cast
+      (congrArg (fun L => L + 1) (boundaryChart_lengths_eq p ℓ m q e f he hf hlast a)) i⟩ := by
+  let j : Fin (m a + 1) := Fin.cast
+    (congrArg (fun L => L + 1) (boundaryChart_lengths_eq p ℓ m q e f he hf hlast a)) i
+  change e ⟨a, i⟩ = f ⟨a, j⟩
+  have hprevious := hlast (p.symm a)
+  change e (boundaryLastEmbedding ℓ (p.symm a)) =
+    f (boundaryLastEmbedding m (p.symm a)) at hprevious
+  calc
+    e ⟨a, i⟩ = (q^[i.val + 1]) (e (boundaryLastEmbedding ℓ (p.symm a))) := by
+      rw [← Function.Semiconj.iterate_right he, boundaryExpand_iterate_from_previous]
+    _ = (q^[i.val + 1]) (f (boundaryLastEmbedding m (p.symm a))) :=
+      congrArg (q^[i.val + 1]) hprevious
+    _ = f ⟨a, j⟩ := by
+      change (q^[j.val + 1]) (f (boundaryLastEmbedding m (p.symm a))) = _
+      rw [← Function.Semiconj.iterate_right hf, boundaryExpand_iterate_from_previous]
 
 end
 end GinibreProducts.Ribbon.SignedPairing

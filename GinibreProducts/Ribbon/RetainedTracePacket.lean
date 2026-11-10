@@ -20,7 +20,7 @@ noncomputable section
 open TraceExpansion SignedPairing ActualMapClass
 attribute [local instance] Classical.propDecidable
 
-variable {s h K : ℕ} (hs : 0 < s) (hh : 0 < h) (q : RetainedMapIndex s h)
+variable {s h K : ℕ} (hs : 0 < s) (q : RetainedMapIndex s h)
 
 def faceLabels : (presentation q).flagMap.Face ≃ Fin s :=
   (presentation q).flagMap.markedFaceEquiv (markedPresentationMarks q)
@@ -50,7 +50,7 @@ structure Recovery (D : EdgeSubdivisionColors.Plan (presentation q) K) where
   degreeTwoMarked : ∀ v, terminal.graph.degree v = 2 →
     ∃ j : Fin s, (Quotient.mk terminal.map.vertexSetoid (marks j) : terminal.map.Vertex) = v
 
-include hs hh in
+include hs in
 theorem exists_recovery (D : EdgeSubdivisionColors.Plan (presentation q) K) :
     Nonempty (Recovery q D) := by
   let O := markedPresentationOrientation q
@@ -65,9 +65,6 @@ theorem exists_recovery (D : EdgeSubdivisionColors.Plan (presentation q) K) :
     have hd := canonical_minDegree q (e₀.vertexEquiv.symm v)
     rw [e₀.degree_eq] at hd
     simpa only [Equiv.apply_symm_apply] using hd
-  have hd : 0 < (P.flagMap O.boundaryStep).toMultigraph.defect := by
-    rw [← e₀.incidenceEquiv.defect_eq, canonical_defect_eq q]
-    exact_mod_cast hh
   have htwo : ∀ v, (P.flagMap O.boundaryStep).toMultigraph.degree v = 2 →
       ∃ j : Fin s, (Quotient.mk (P.flagMap O.boundaryStep).vertexSetoid (marksP j) :
         (P.flagMap O.boundaryStep).Vertex) = v := by
@@ -83,7 +80,7 @@ theorem exists_recovery (D : EdgeSubdivisionColors.Plan (presentation q) K) :
   obtain ⟨C, marksC, red, hconn, hmin, hmarked, t, e, ht, he, hend, hi⟩ :=
     P.edgeSubdivision_exists_marked_recovery
       (D.sideLength O) (D.pairLength O raw) (D.sidePositive O) O.boundaryStep
-      (D.sigma O) (D.sigmaSigns O raw) marksP hc hm hd htwo
+      (D.sigma O) (D.sigmaSigns O raw) marksP hc hm hs htwo
   let iso := e.trans e₀.symm
   refine ⟨{
     terminal := C
@@ -112,9 +109,9 @@ theorem exists_recovery (D : EdgeSubdivisionColors.Plan (presentation q) K) :
       (edgeSubdivisionFlagEmbedding (D.sideLength O) (D.sidePositive O))
       (e₀.equiv.apply_symm_apply (e.equiv f)).symm)
 
-include hs hh in
+include hs in
 opaque recovery (D : EdgeSubdivisionColors.Plan (presentation q) K) : Recovery q D :=
-  Classical.choice (exists_recovery hs hh q D)
+  Classical.choice (exists_recovery hs q D)
 
 theorem minDegree_two (D : EdgeSubdivisionColors.Plan (presentation q) K) :
     ∀ v, 2 ≤ (ribbon q D).graph.degree v := by
@@ -151,45 +148,45 @@ theorem endpointEmbedding_endpoint (D : EdgeSubdivisionColors.Plan (presentation
     cases b <;> rfl
   exact hem ((O.literalStartPairingFlagIso raw).equiv f)
 
-include hs hh in
+include hs in
 /-- The frame retains the same corner on its uncontracted subdivided graph. -/
 def frame (D : EdgeSubdivisionColors.Plan (presentation q) K) :
     RetainedCornerForestDecoder.Frame (ribbon q D) s where
-  label a := faceLabels q ((recovery hs hh q D).iso.faceEquiv
-    ((recovery hs hh q D).transport.faces (Quotient.mk (ribbon q D).map.faceSetoid a.val)))
+  label a := faceLabels q ((recovery hs q D).iso.faceEquiv
+    ((recovery hs q D).transport.faces (Quotient.mk (ribbon q D).map.faceSetoid a.val)))
   label_next a := by
-    apply congrArg (fun b => faceLabels q ((recovery hs hh q D).iso.faceEquiv
-      ((recovery hs hh q D).transport.faces b)))
+    apply congrArg (fun b => faceLabels q ((recovery hs q D).iso.faceEquiv
+      ((recovery hs q D).transport.faces b)))
     exact (Quotient.sound ((ribbon q D).orientation.boundaryStep_same_face a)).symm
   label_cycle a b hab := by
     apply ((ribbon q D).orientation.face_iff_boundaryStep_sameCycle a b).mp
     apply Quotient.exact
-    apply (recovery hs hh q D).transport.faces.injective
-    apply (recovery hs hh q D).iso.faceEquiv.injective
+    apply (recovery hs q D).transport.faces.injective
+    apply (recovery hs q D).iso.faceEquiv.injective
     exact (faceLabels q).injective hab
   mark j := ⟨endpointEmbedding q D (markedPresentationMarks q j),
     (endpointEmbedding_endpoint q D _).trans (markedPresentationOrientation_mark q j)⟩
   mark_label j := by
-    have hm := (recovery hs hh q D).inclusion_eq ((recovery hs hh q D).marks j)
-    rw [(recovery hs hh q D).mark_iso j] at hm
-    change faceLabels q ((recovery hs hh q D).iso.faceEquiv
-      ((recovery hs hh q D).transport.faces (Quotient.mk (ribbon q D).map.faceSetoid
+    have hm := (recovery hs q D).inclusion_eq ((recovery hs q D).marks j)
+    rw [(recovery hs q D).mark_iso j] at hm
+    change faceLabels q ((recovery hs q D).iso.faceEquiv
+      ((recovery hs q D).transport.faces (Quotient.mk (ribbon q D).map.faceSetoid
         (endpointEmbedding q D (markedPresentationMarks q j))))) = j
-    rw [← hm, (recovery hs hh q D).transport.face_inclusion,
-      FlagIso.faceEquiv_mk, (recovery hs hh q D).mark_iso j]
+    rw [← hm, (recovery hs q D).transport.face_inclusion,
+      FlagIso.faceEquiv_mk, (recovery hs q D).mark_iso j]
     exact faceLabels_mark q j
   connected := subdivision_connected hs q D
 
 variable [NeZero K]
 
-structure Packet (hs : 0 < s) (hh : 0 < h) (q : RetainedMapIndex s h)
+structure Packet (hs : 0 < s) (q : RetainedMapIndex s h)
     (K : ℕ) [NeZero K] where
   plan : EdgeSubdivisionColors.Plan (presentation q) K
-  forests : RetainedCornerForestDecoder.Packet (frame hs hh q plan) (levels q plan)
+  forests : RetainedCornerForestDecoder.Packet (frame hs q plan) (levels q plan)
 
 namespace Packet
 
-variable {hs : 0 < s} {hh : 0 < h} {q : RetainedMapIndex s h} (P : Packet hs hh q K)
+variable {hs : 0 < s} {q : RetainedMapIndex s h} (P : Packet hs q K)
 
 def powers : Fin s → ℕ := P.forests.powers
 
@@ -205,10 +202,37 @@ theorem matching_connected : (traceGraph K P.powers P.matching).Connected :=
 
 theorem matching_defect : (traceGraph K P.powers P.matching).defect = (h : ℤ) := by
   exact P.forests.matching_defect.trans
-    (((recovery hs hh q P.plan).reduction.forget.defect_eq).symm.trans
-      ((recovery hs hh q P.plan).iso.incidenceEquiv.defect_eq.trans (canonical_defect_eq q)))
+    (((recovery hs q P.plan).reduction.forget.defect_eq).symm.trans
+      ((recovery hs q P.plan).iso.incidenceEquiv.defect_eq.trans (canonical_defect_eq q)))
+
+
+theorem matching_traceConnected : Cumulants.TraceMatchingConnected K P.powers P.matching := by
+  apply (traceFlagMap_connected_iff_traceMatchingConnected K P.powers P.matching
+    (traceWordLength_pos_of_pos K P.powers (NeZero.pos K) P.powers_pos)).mp
+  exact (traceFlagMap K P.powers P.matching).system_connected_of_toMultigraph_connected
+    P.matching_connected
+
+def compatibleMatching : Cumulants.CompatibleTraceConnectedMatching K P.powers :=
+  ⟨⟨P.matching, P.matching_traceConnected⟩, P.matching_compatible⟩
+
+def positiveMatching : TracePositiveClassFibre.Matching K P.powers h :=
+  ⟨P.compatibleMatching, P.matching_defect⟩
 
 end Packet
+
+abbrev PacketAt (hs : 0 < s) (q : RetainedMapIndex s h)
+    (K : ℕ) [NeZero K] (n : Fin s → ℕ) :=
+  {P : Packet hs q K // P.powers = n}
+
+namespace PacketAt
+
+variable {hs : 0 < s} {q : RetainedMapIndex s h} {n : Fin s → ℕ}
+
+/-- Only the proved perimeter index is transported. -/
+def matching (P : PacketAt hs q K n) : TracePositiveClassFibre.Matching K n h :=
+  P.property ▸ P.val.positiveMatching
+
+end PacketAt
 
 end
 end GinibreProducts.Ribbon.RetainedTracePacket

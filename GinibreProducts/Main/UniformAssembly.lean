@@ -1,4 +1,4 @@
-import Mathlib.Analysis.Normed.Ring.Basic
+import Mathlib.Analysis.Asymptotics.Lemmas
 import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp
@@ -16,7 +16,7 @@ The truncation theorem explicitly requires those inputs separately.
 
 set_option autoImplicit false
 open scoped BigOperators
-open Filter
+open Asymptotics Filter Topology
 
 namespace GinibreProducts.UniformAssembly
 
@@ -32,6 +32,33 @@ def EventuallyBoundedOn [NormedAddCommGroup E] (L : Filter I) (W : I → Set X)
     (f : I → X → E) : Prop :=
   ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ n in L, ∀ x ∈ W n, ‖f n x‖ ≤ C
 
+private def windowFilter (L : Filter I) (W : I → Set X) : Filter (I × X) :=
+  L.comap Prod.fst ⊓ 𝓟 {p | p.2 ∈ W p.1}
+
+private theorem eventually_windowFilter {L : Filter I} {W : I → Set X} {P : I × X → Prop} :
+    (∀ᶠ p in windowFilter L W, P p) ↔ ∀ᶠ i in L, ∀ x ∈ W i, P (i, x) := by
+  rw [windowFilter, eventually_inf_principal, eventually_comap]
+  refine eventually_congr <| .of_forall fun i => ?_
+  constructor
+  · exact fun h x => h (i, x) rfl
+  · rintro h ⟨_, x⟩ rfl
+    exact h x
+
+variable [NormedAddCommGroup E] {L : Filter I} {W : I → Set X} {f g : I → X → E} in
+private theorem close_iff_isLittleO :
+    UniformlyCloseOn L W f g ↔
+      (fun p => f p.1 p.2 - g p.1 p.2) =o[windowFilter L W] (fun _ => (1 : ℝ)) := by
+  simp only [isLittleO_one_iff, Metric.tendsto_nhds, dist_eq_norm, sub_zero,
+    eventually_windowFilter, UniformlyCloseOn]
+
+variable [NormedAddCommGroup E] {L : Filter I} {W : I → Set X} {f : I → X → E} in
+private theorem bounded_iff_isBigO :
+    EventuallyBoundedOn L W f ↔
+      (fun p => f p.1 p.2) =O[windowFilter L W] (fun _ => (1 : ℝ)) := by
+  simp only [isBigO_iff, norm_one, mul_one, eventually_windowFilter, EventuallyBoundedOn]
+  refine ⟨fun ⟨C, _, h⟩ => ⟨C, h⟩, fun ⟨C, h⟩ => ⟨max C 0, le_max_right .., ?_⟩⟩
+  exact h.mono fun _ h x hx => (h x hx).trans (le_max_left ..)
+
 section Additive
 variable [NormedAddCommGroup E] {L : Filter I} {W : I → Set X}
 variable {f g f' g' : I → X → E}
@@ -43,24 +70,30 @@ theorem UniformlyCloseOn.refl (f : I → X → E) : UniformlyCloseOn L W f f := 
 theorem UniformlyCloseOn.add (h : UniformlyCloseOn L W f g)
     (h' : UniformlyCloseOn L W f' g') :
     UniformlyCloseOn L W (fun n x => f n x + f' n x)
-      (fun n x => g n x + g' n x) := by
-  intro ε hε
-  filter_upwards [h (ε / 2) (by positivity), h' (ε / 2) (by positivity)]
-    with n hn hn'
-  intro x hx
-  rw [add_sub_add_comm]
-  exact lt_of_le_of_lt (norm_add_le _ _) (by linarith [hn x hx, hn' x hx])
+      (fun n x => g n x + g' n x) :=
+  close_iff_isLittleO.mpr <| by
+    simpa only [add_sub_add_comm] using (close_iff_isLittleO.mp h).add (close_iff_isLittleO.mp h')
 
 theorem uniformlyCloseOn_finset_sum {D : Type*} (s : Finset D)
     (a b : D → I → X → E) (h : ∀ i ∈ s, UniformlyCloseOn L W (a i) (b i)) :
-    UniformlyCloseOn L W (fun n x => ∑ i ∈ s, a i n x)
-      (fun n x => ∑ i ∈ s, b i n x) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using UniformlyCloseOn.refl (L := L) (W := W) (fun _ _ => (0 : E))
-  | @insert i s hi ih =>
-      rw [Finset.forall_mem_insert] at h
-      simpa only [Finset.sum_insert hi] using h.1.add (ih h.2)
+    UniformlyCloseOn L W (fun n x => ∑ i ∈ s, a i n x) (fun n x => ∑ i ∈ s, b i n x) :=
+  close_iff_isLittleO.mpr <| by
+    simpa only [Finset.sum_sub_distrib] using
+      (IsLittleO.sum (s := s) fun i hi => close_iff_isLittleO.mp (h i hi))
+
+theorem UniformlyCloseOn.symm (hfg : UniformlyCloseOn L W f g) :
+    UniformlyCloseOn L W g f :=
+  close_iff_isLittleO.mpr <| by
+    simpa only [neg_sub] using (close_iff_isLittleO.mp hfg).neg_left
+
+theorem UniformlyCloseOn.trans {h : I → X → E} (hfg : UniformlyCloseOn L W f g)
+    (hgh : UniformlyCloseOn L W g h) : UniformlyCloseOn L W f h :=
+  close_iff_isLittleO.mpr <| (close_iff_isLittleO.mp hfg).triangle (close_iff_isLittleO.mp hgh)
+
+theorem UniformlyCloseOn.eventuallyBoundedOn (hfg : UniformlyCloseOn L W f g)
+    (hg : EventuallyBoundedOn L W g) : EventuallyBoundedOn L W f :=
+  bounded_iff_isBigO.mpr <|
+    (close_iff_isLittleO.mp hfg).isBigO.congr_of_sub.mpr (bounded_iff_isBigO.mp hg)
 
 /-- Finite comparison and a common small-tail cutoff imply uniform comparison.
 The cutoff may depend on the tolerance; its eventual threshold is uniform in `x`.
@@ -106,13 +139,9 @@ variable {f g f' g' : I → X → E}
 
 theorem EventuallyBoundedOn.mul (hf : EventuallyBoundedOn L W f)
     (hg : EventuallyBoundedOn L W g) :
-    EventuallyBoundedOn L W (fun n x => f n x * g n x) := by
-  obtain ⟨B, hB, hboundF⟩ := hf
-  obtain ⟨C, hC, hboundG⟩ := hg
-  refine ⟨B * C, mul_nonneg hB hC, ?_⟩
-  filter_upwards [hboundF, hboundG] with n hn hn'
-  intro x hx
-  exact norm_mul_le_of_le (hn x hx) (hn' x hx)
+    EventuallyBoundedOn L W (fun n x => f n x * g n x) :=
+  bounded_iff_isBigO.mpr <| by
+    simpa only [mul_one] using (bounded_iff_isBigO.mp hf).mul (bounded_iff_isBigO.mp hg)
 
 /-- A bounded product comparison, with two cross-factor norm bounds. -/
 theorem UniformlyCloseOn.mul (h : UniformlyCloseOn L W f g)
@@ -120,24 +149,10 @@ theorem UniformlyCloseOn.mul (h : UniformlyCloseOn L W f g)
     (hf : EventuallyBoundedOn L W f) (hg' : EventuallyBoundedOn L W g') :
     UniformlyCloseOn L W (fun n x => f n x * f' n x)
       (fun n x => g n x * g' n x) := by
-  obtain ⟨B, hB, hboundF⟩ := hf
-  obtain ⟨C, hC, hboundG'⟩ := hg'
-  intro ε hε
-  let δ : ℝ := ε / (B + C + 1)
-  have hd : 0 < δ := by dsimp [δ]; positivity
-  have hδ : (B + C + 1) * δ = ε := mul_div_cancel₀ _ (by positivity)
-  filter_upwards [h δ hd, h' δ hd, hboundF, hboundG'] with n hn hn' hbn hcn
-  intro x hx
-  have heq : f n x * f' n x - g n x * g' n x =
-      f n x * (f' n x - g' n x) + (f n x - g n x) * g' n x := by noncomm_ring
-  rw [heq]
-  calc
-    ‖f n x * (f' n x - g' n x) + (f n x - g n x) * g' n x‖
-        ≤ ‖f n x * (f' n x - g' n x)‖ + ‖(f n x - g n x) * g' n x‖ := norm_add_le _ _
-    _ ≤ B * δ + δ * C := add_le_add
-      (norm_mul_le_of_le (hbn x hx) (hn' x hx).le)
-      (norm_mul_le_of_le (hn x hx).le (hcn x hx))
-    _ < ε := by nlinarith
+  apply close_iff_isLittleO.mpr
+  have hf' := (bounded_iff_isBigO.mp hf).mul_isLittleO (close_iff_isLittleO.mp h')
+  have hg := (close_iff_isLittleO.mp h).mul_isBigO (bounded_iff_isBigO.mp hg')
+  simpa only [mul_one, mul_sub, sub_mul, sub_add_sub_cancel] using hf'.add hg
 
 end Multiplicative
 
@@ -146,14 +161,10 @@ variable [NormedCommRing E] {L : Filter I} {W : I → Set X}
 
 theorem eventuallyBoundedOn_finset_prod {D : Type*} (s : Finset D)
     (a : D → I → X → E) (h : ∀ i ∈ s, EventuallyBoundedOn L W (a i)) :
-    EventuallyBoundedOn L W (fun n x => ∏ i ∈ s, a i n x) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty =>
-      exact ⟨‖(1 : E)‖, norm_nonneg _, .of_forall fun _ _ _ => by simp⟩
-  | @insert i s hi ih =>
-      rw [Finset.forall_mem_insert] at h
-      simpa only [Finset.prod_insert hi] using h.1.mul (ih h.2)
+    EventuallyBoundedOn L W (fun n x => ∏ i ∈ s, a i n x) :=
+  bounded_iff_isBigO.mpr <| by
+    simpa only [Finset.prod_apply, Finset.prod_const_one] using
+      (IsBigO.finsetProd (s := s) fun i hi => bounded_iff_isBigO.mp (h i hi))
 
 /-- A finite product of pairwise uniformly close, eventually uniformly bounded
 factors is uniformly close, including when the admissible windows move. -/

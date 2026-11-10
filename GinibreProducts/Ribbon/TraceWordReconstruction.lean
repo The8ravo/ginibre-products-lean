@@ -58,7 +58,7 @@ theorem matching_colorCompatible (hcolor : ∀ a, color (P.partner a) = color a)
     WickQuotient.traceColorCompatible K n C.matching := by
   intro t
   obtain ⟨a, rfl⟩ := C.slots.surjective t
-  rw [C.matching_partner_image, C.color_image, C.color_image, hcolor]
+  simpa only [C.matching_partner_image, C.color_image] using (hcolor a).symm
 
 theorem slots_permCongr_next : C.slots.permCongr next = traceNext K n := by
   apply Equiv.ext
@@ -67,33 +67,42 @@ theorem slots_permCongr_next : C.slots.permCongr next = traceNext K n := by
   rw [Equiv.permCongr_apply, C.slots.symm_apply_apply]
   exact C.next_image a
 
-private theorem pairing_ext {β : Type*} {A B : SignedPairing β}
-    (hp : A.partner = B.partner) (ht : A.transpose = B.transpose) : A = B := by
-  cases A
-  cases B
-  cases hp
-  cases ht
-  rfl
-
 /-- The actual decoded matching has exactly the original transpose signs
 under the same occurrence chart as its strip partners. -/
 theorem traceSignedPairing_eq_relabel :
     traceSignedPairing K n C.matching = P.relabel C.slots := by
-  apply pairing_ext
-  · apply Equiv.ext
-    intro t
-    rfl
+  apply SignedPairing.ext_partner_transpose
+  · exact Equiv.ext fun _ => rfl
   · funext t
     obtain ⟨a, rfl⟩ := C.slots.surjective t
     change traceTranspose K n (C.slots a) = P.transpose (C.slots.symm (C.slots a))
     rw [C.slots.symm_apply_apply]
     exact C.transpose_image a
 
-/-- Decoding preserves the literal endpoint, corner and strip involutions. -/
-def flagIso : FlagIso (P.flagMap next) (traceFlagMap K n C.matching) := by
-  have e := P.relabelFlagIso C.slots next
-  rw [C.slots_permCongr_next, ← C.traceSignedPairing_eq_relabel] at e
-  exact e
+/-- Decoding preserves the literal endpoint, corner and strip involutions.
+The flag equivalence acts on occurrences and leaves the endpoint bits fixed. -/
+def literalFlagIso : FlagIso (P.flagMap next) (traceFlagMap K n C.matching) := by
+  let e := P.relabelFlagIso C.slots next
+  have h : (P.relabel C.slots).flagMap (C.slots.permCongr next) =
+      traceFlagMap K n C.matching := by
+    rw [C.slots_permCongr_next, ← C.traceSignedPairing_eq_relabel]
+    rfl
+  refine ⟨e.equiv, ?_, ?_, ?_⟩ <;> rw [← h]
+  · exact e.map0
+  · exact e.map1
+  · exact e.map2
+
+def flagIso : FlagIso (P.flagMap next) (traceFlagMap K n C.matching) :=
+  C.literalFlagIso
+
+@[simp] theorem literalFlagIso_apply (f : α × Bool) :
+    C.literalFlagIso.equiv f = (C.slots f.1, f.2) := rfl
+
+@[simp] theorem literalFlagIso_endpoint (f : α × Bool) :
+    (C.literalFlagIso.equiv f).2 = f.2 := rfl
+
+@[simp] theorem literalFlagIso_symm_apply (f : MixedTraceSlots K n × Bool) :
+    C.literalFlagIso.equiv.symm f = (C.slots.symm f.1, f.2) := rfl
 
 theorem graph_connected {β : Type} {Q : SignedPairing β}
     {boundaryNext : Equiv.Perm β} {factorColor : β → Fin K}
@@ -117,23 +126,44 @@ theorem matching_unique (M : Probability.PerfectMatching (MixedTraceSlots K n))
   obtain ⟨a, rfl⟩ := C.slots.surjective t
   exact (C.matching_partner_image a).trans (hpartner a).symm
 
+section Reindex
+
+variable {α β : Type*} {s K : ℕ} {n : Fin s → ℕ}
+    {Q : SignedPairing β} {q : Equiv.Perm β} {d : β → Fin K}
+
+/-- Reindex the original occurrences while keeping their target trace positions. -/
+def reindex (C : TraceWordChart Q q K d n) (e : α ≃ β)
+    (P : SignedPairing α) (p : Equiv.Perm α) (color : α → Fin K)
+    (hnext : ∀ a, e (p a) = q (e a))
+    (hcolor : ∀ a, color a = d (e a))
+    (hsign : ∀ a, P.transpose a = Q.transpose (e a)) :
+    TraceWordChart P p K color n where
+  slots := e.trans C.slots
+  next_image a := by
+    simpa only [Equiv.trans_apply, hnext] using C.next_image (e a)
+  letter_image a := by
+    simpa only [Equiv.trans_apply, hcolor, hsign] using C.letter_image (e a)
+
+@[simp] theorem reindex_slots (C : TraceWordChart Q q K d n) (e : α ≃ β)
+    (P : SignedPairing α) (p : Equiv.Perm α) (color : α → Fin K)
+    (hnext : ∀ a, e (p a) = q (e a))
+    (hcolor : ∀ a, color a = d (e a))
+    (hsign : ∀ a, P.transpose a = Q.transpose (e a)) :
+    (C.reindex e P p color hnext hcolor hsign).slots = e.trans C.slots := rfl
+
+theorem reindex_matching (C : TraceWordChart Q q K d n) (e : α ≃ β)
+    (P : SignedPairing α) (p : Equiv.Perm α) (color : α → Fin K)
+    (hnext : ∀ a, e (p a) = q (e a))
+    (hcolor : ∀ a, color a = d (e a))
+    (hsign : ∀ a, P.transpose a = Q.transpose (e a))
+    (hpartner : ∀ a, e (P.partner a) = Q.partner (e a)) :
+    (C.reindex e P p color hnext hcolor hsign).matching = C.matching := by
+  refine (C.reindex e P p color hnext hcolor hsign).matching_unique C.matching fun a => ?_
+  simpa only [reindex_slots, Equiv.trans_apply, hpartner] using C.matching_partner_image (e a)
+
+end Reindex
+
 end TraceWordChart
-
-/-- Original literal trace slots carry their identity word chart. -/
-def traceIdentityWordChart {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
-    (M : Probability.PerfectMatching (MixedTraceSlots K n)) :
-    TraceWordChart (traceSignedPairing K n M) (traceNext K n) K (slotColor K n) n where
-  slots := Equiv.refl _
-  next_image _ := rfl
-  letter_image _ := rfl
-
-@[simp] theorem traceIdentityWordChart_matching {s : ℕ}
-    (K : ℕ) (n : Fin s → ℕ)
-    (M : Probability.PerfectMatching (MixedTraceSlots K n)) :
-    (traceIdentityWordChart K n M).matching = M := by
-  apply (traceIdentityWordChart K n M).matching_unique M
-  intro a
-  rfl
 
 end
 end GinibreProducts.Ribbon

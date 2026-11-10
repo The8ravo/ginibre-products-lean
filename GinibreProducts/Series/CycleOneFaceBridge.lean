@@ -1,7 +1,8 @@
-import GinibreProducts.Series.CycleDiagonalDet
+import GinibreProducts.Series.ChainMatrix
 import GinibreProducts.Series.LagrangeFuss
-import GinibreProducts.Series.LogAlgebraGeneral
-import GinibreProducts.Exceptional.CycleGeneratingFunction
+import GinibreProducts.Series.CycleLog
+import GinibreProducts.Exceptional.CycleCoefficients
+import Mathlib.RingTheory.PowerSeries.Binomial
 import Mathlib.RingTheory.PowerSeries.Derivative
 import Mathlib.Tactic.Ring
 import Lean.Elab.Tactic.Omega
@@ -22,6 +23,69 @@ namespace GinibreProducts
 noncomputable section
 
 open PowerSeries
+
+/-- Exact diagonal form of the block-chain determinant:
+`F_K(z)^K ((K+1)-K F_K(z))`. -/
+theorem cycleDiagonal_chainDet (K : ℕ) :
+    (1 -
+      chainTurningMatrix K (cycleTreeSeries K * cycleTreeSeries K) *
+        chainBlockMatrix K
+          (PowerSeries.X * PowerSeries.X)
+          (cycleTreeSeries K * cycleTreeSeries K)).det =
+      cycleTreeSeries K ^ K *
+        (((K + 1 : ℕ) : PowerSeries ℚ) -
+          (K : PowerSeries ℚ) * cycleTreeSeries K) := by
+  have he : X * cycleTreeSeries K ^ (K + 1) = cycleTreeSeries K - 1 := by
+    linear_combination -(cycleTreeSeries_equation K)
+  rw [chainResolvent_det K _ _ _
+    (chainBlock_scalar_of_tree_equations K _ _ _ _ he he)]
+  exact chainContinuant_self (cycleTreeSeries K) K
+
+/-- The formal series with coefficient `K^j` at degree `j`. -/
+private def cycleGeometricSeries (K : ℕ) : PowerSeries ℚ :=
+  PowerSeries.rescale (K : ℚ) (PowerSeries.mk 1)
+
+private theorem coeff_cycleGeometricSeries (K j : ℕ) :
+    PowerSeries.coeff j (cycleGeometricSeries K) = (K : ℚ) ^ j := by
+  simp [cycleGeometricSeries]
+
+/-- The geometric series is exactly the inverse of `1-KX`. -/
+private theorem cycleGeometricSeries_eq_inv (K : ℕ) :
+    cycleGeometricSeries K =
+      (1 - PowerSeries.C (K : ℚ) * PowerSeries.X : PowerSeries ℚ)⁻¹ := by
+  apply (PowerSeries.eq_inv_iff_mul_eq_one (by simp)).2
+  simpa only [cycleGeometricSeries, map_mul, map_sub, map_one, PowerSeries.rescale_X] using
+    congrArg (PowerSeries.rescale (K : ℚ)) (PowerSeries.mk_one_mul_one_sub_eq_one ℚ)
+
+private theorem coeff_one_add_X_pow (a j : ℕ) :
+    PowerSeries.coeff j ((1 + PowerSeries.X : PowerSeries ℚ) ^ a) =
+      (Nat.choose a j : ℚ) := by
+  have h := PowerSeries.binomialSeries_nat (R := ℚ) (A := ℚ) a
+  rw [← h, PowerSeries.binomialSeries_coeff]
+  simp [Ring.choose_natCast]
+
+/-- The Cauchy product gives the finite coefficient sum used in the cycle
+formula. -/
+private theorem coeff_cycle_binomial_mul_geometric (K a m : ℕ) :
+    PowerSeries.coeff m
+      (((1 + PowerSeries.X : PowerSeries ℚ) ^ a) * cycleGeometricSeries K) =
+      ∑ j ∈ Finset.range (m + 1),
+        (K : ℚ) ^ j * (Nat.choose a (m - j) : ℚ) := by
+  rw [mul_comm, PowerSeries.coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
+  simp only [coeff_cycleGeometricSeries, coeff_one_add_X_pow]
+
+/-- Exact formal-series version of the exceptional one-face cycle coefficient.
+The degree is `n-2`, so this formula is stated only for `n≥2`. -/
+theorem oneFaceCycleCoefficient_eq_generatingFunction
+    (K n : ℕ) (hn : 2 ≤ n) :
+    oneFaceCycleCoefficient K n =
+      (K : ℚ) * (K + 1 : ℚ) / 2 *
+        PowerSeries.coeff (n - 2)
+          (((1 + PowerSeries.X : PowerSeries ℚ) ^ ((K + 1) * n - 1)) *
+            (1 - PowerSeries.C (K : ℚ) * PowerSeries.X : PowerSeries ℚ)⁻¹) := by
+  have hrange : n - 1 = (n - 2) + 1 := by omega
+  rw [← cycleGeometricSeries_eq_inv,
+    coeff_cycle_binomial_mul_geometric, oneFaceCycleCoefficient, hrange]
 
 /-- The scalar logarithm after the change of variable `T = F_K - 1`. -/
 private def cycleOneFaceKernel (K : ℕ) : PowerSeries ℚ :=

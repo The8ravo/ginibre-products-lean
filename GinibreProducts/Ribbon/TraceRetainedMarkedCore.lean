@@ -1,8 +1,89 @@
+import GinibreProducts.Ribbon.ActualMarkedVertexMap
+import GinibreProducts.Ribbon.VertexPresentationEquiv
+import GinibreProducts.Ribbon.FlagIsoDegree
 import GinibreProducts.Ribbon.MarkedFlagSuppression
-import GinibreProducts.Ribbon.MarkedVertexStandardization
 import GinibreProducts.Ribbon.TraceCorePruning
 import GinibreProducts.Ribbon.TracePeakMark
 import GinibreProducts.Ribbon.FlagConnectivity
+
+set_option autoImplicit false
+
+/-!
+Standardizing an actual retained-vertex map without changing its marks.
+
+The input flag type may be the survivor subtype of a pruning and a partial
+suppression.  A chart on its actual halfedges gives standard flags.  The
+resulting isomorphism preserves every indexed marked corner flag.
+-/
+
+
+namespace GinibreProducts.Ribbon.ActualMapClass
+
+open VertexPresentation
+
+/-- Every finite actual retained-vertex map has a representative on standard
+flags.  All topological and marking conditions are supplied on the actual
+input flag map; a chosen presentation supplies only the labels. -/
+theorem exists_standardRetainedMarkedMap {α : Type} [Fintype α] {E s V : ℕ}
+    (M : FlagMap α) (marks : Fin s → α)
+    (hconnected : M.system.IsConnected) (hvertices : Nat.card M.Vertex = V)
+    (hhalfedges : Nat.card M.Halfedge = 2 * E)
+    (hdegree : ∀ v, 2 ≤ M.toMultigraph.degree v)
+    (hdistinct : ∀ i j : Fin s, i ≠ j → ¬ M.faceSetoid (marks i) (marks j))
+    (hexhaustive : ∀ f : α, ∃ j : Fin s, M.faceSetoid f (marks j))
+    (htwoMarked : ∀ v, M.toMultigraph.degree v = 2 →
+      ∃ j : Fin s, (Quotient.mk M.vertexSetoid (marks j) : M.Vertex) = v) :
+    ∃ A : RetainedMarkedMap E s V, ∃ e : FlagIso M A.map,
+      ∀ j : Fin s, e.equiv (marks j) = A.marks j := by
+  classical
+  let c : M.Halfedge ≃ Fin (2 * E) := Finite.equivFinOfCardEq hhalfedges
+  let P : Data (Fin (2 * E)) := transportPresentation c M.vertexPresentation
+  let e : FlagIso M P.flagMap :=
+    M.vertexPresentationIso.trans (transportIso c M.vertexPresentation)
+  let A : RetainedMarkedMap E s V :=
+    { map := P.flagMap
+      marks := fun j => e.equiv (marks j)
+      connected := e.isConnected_map hconnected
+      vertexCount := by
+        calc
+          Nat.card P.flagMap.Vertex = Nat.card M.Vertex :=
+            (Nat.card_congr e.vertexEquiv).symm
+          _ = V := hvertices
+      halfedgeCount := by
+        calc
+          Nat.card P.flagMap.Halfedge = Nat.card M.Halfedge :=
+            (Nat.card_congr e.halfedgeEquiv).symm
+          _ = 2 * E := hhalfedges
+      minDegree := by
+        intro w
+        have hd := hdegree (e.vertexEquiv.symm w)
+        rw [e.degree_eq] at hd
+        simpa only [Equiv.apply_symm_apply] using hd
+      distinctMarks := by
+        intro i j hij hface
+        apply hdistinct i j hij
+        apply Quotient.exact
+        apply e.faceEquiv.injective
+        simpa only [FlagIso.faceEquiv_mk] using Quotient.sound hface
+      everyFaceMarked := by
+        intro f
+        obtain ⟨j, hj⟩ := hexhaustive (e.equiv.symm f)
+        refine ⟨j, ?_⟩
+        apply Quotient.exact
+        have hq := congrArg e.faceEquiv (Quotient.sound hj)
+        simpa only [FlagIso.faceEquiv_mk, Equiv.apply_symm_apply] using hq
+      degreeTwoMarked := by
+        intro w hw
+        have hd : M.toMultigraph.degree (e.vertexEquiv.symm w) = 2 := by
+          rw [e.degree_eq]
+          simpa only [Equiv.apply_symm_apply] using hw
+        obtain ⟨j, hj⟩ := htwoMarked (e.vertexEquiv.symm w) hd
+        refine ⟨j, ?_⟩
+        change Quotient.mk P.flagMap.vertexSetoid (e.equiv (marks j)) = w
+        rw [← e.vertexEquiv_mk, hj, Equiv.apply_symm_apply] }
+  exact ⟨A, e, fun _ => rfl⟩
+
+end GinibreProducts.Ribbon.ActualMapClass
 
 /-!
 # An actual retained-mark core of a Wick gluing
@@ -14,7 +95,6 @@ The standard representative below is isomorphic to this actual map and
 preserves every indexed marked corner flag.
 -/
 
-set_option autoImplicit false
 
 namespace GinibreProducts.Ribbon
 noncomputable section
@@ -104,15 +184,14 @@ structure TraceRetainedMarkedCore {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
 
 namespace TraceRetainedMarkedCore
 
-/-- Partial suppression can start from any prescribed actual tree pruning,
-including the pruning already chosen by an old full extraction. -/
+/-- Partial suppression can start from any actual tree pruning. -/
 def ofPruning {s K : ℕ} {n : Fin s → ℕ}
     {M : Probability.PerfectMatching (MixedTraceSlots K n)}
     (P : TraceCorePruning K n M) (hK : 0 < K) (hn : ∀ j, 0 < n j)
-    (hposP : 0 < P.core.graph.defect) : TraceRetainedMarkedCore K n M hK hn := by
+    (hs : 0 < s) : TraceRetainedMarkedCore K n M hK hn := by
   classical
   let hex := P.core.exists_markPreserving_suppression (P.corePeakMark hK hn)
-    P.connected P.min_degree hposP
+    hs P.connected
   let C := Classical.choose hex
   let marksC := Classical.choose (Classical.choose_spec hex)
   have red := (Classical.choose_spec (Classical.choose_spec hex)).1
@@ -130,42 +209,30 @@ def ofPruning {s K : ℕ} {n : Fin s → ℕ}
 @[simp] theorem ofPruning_pruning {s K : ℕ} {n : Fin s → ℕ}
     {M : Probability.PerfectMatching (MixedTraceSlots K n)}
     (P : TraceCorePruning K n M) (hK : 0 < K) (hn : ∀ j, 0 < n j)
-    (hposP : 0 < P.core.graph.defect) :
-    (ofPruning P hK hn hposP).pruning = P := rfl
+    (hs : 0 < s) :
+    (ofPruning P hK hn hs).pruning = P := rfl
 
 theorem nonempty {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
     (M : Probability.PerfectMatching (MixedTraceSlots K n))
     (hK : 0 < K) (hn : ∀ j, 0 < n j)
     (hconn : (traceGraph K n M).Connected)
     (hcompatible : WickQuotient.traceColorCompatible K n M)
-    (hpos : 0 < (traceGraph K n M).defect) :
+    (hs : 0 < s) (hdef : 0 ≤ (traceGraph K n M).defect) :
     Nonempty (TraceRetainedMarkedCore K n M hK hn) := by
-  have hmore : Fintype.card (traceGraph K n M).Vertex < (traceGraph K n M).edgeCount := by
-    unfold FiniteMultigraph.defect at hpos
+  have hcard : Fintype.card (traceGraph K n M).Vertex ≤ (traceGraph K n M).edgeCount := by
+    unfold FiniteMultigraph.defect at hdef
     omega
-  have hcore := (traceGraph K n M).twoCoreVertices_nonempty_of_edgeCard_gt_vertexCard hmore
-  let D := TraceCorePruning.extract K n M hconn hcore hcompatible
-  have hposD : 0 < D.core.graph.defect := by rw [D.defect_eq]; exact hpos
-  obtain ⟨C, marksC, red, hmarked⟩ :=
-    D.core.exists_markPreserving_suppression (D.corePeakMark hK hn)
-      D.connected D.min_degree hposD
-  exact ⟨{
-    pruning := D
-    retained := C
-    marks := marksC
-    reduction := red
-    connected := red.forget.connected_result D.connected
-    min_degree := red.forget.minDegree_two_result D.min_degree
-    degreeTwoMarked := hmarked
-    defect_eq := red.forget.defect_eq.trans D.defect_eq }⟩
+  have hcore := (traceGraph K n M).twoCoreVertices_nonempty_of_connected_edgeCard_ge_vertexCard
+    (((traceGraph K n M).connected_iff_isInducedConnected_univ).mp hconn) hcard
+  exact ⟨ofPruning (TraceCorePruning.extract K n M hconn hcore hcompatible) hK hn hs⟩
 
 def extract {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
     (M : Probability.PerfectMatching (MixedTraceSlots K n))
     (hK : 0 < K) (hn : ∀ j, 0 < n j)
     (hconn : (traceGraph K n M).Connected)
     (hcompatible : WickQuotient.traceColorCompatible K n M)
-    (hpos : 0 < (traceGraph K n M).defect) : TraceRetainedMarkedCore K n M hK hn :=
-  Classical.choice (nonempty K n M hK hn hconn hcompatible hpos)
+    (hs : 0 < s) (hdef : 0 ≤ (traceGraph K n M).defect) : TraceRetainedMarkedCore K n M hK hn :=
+  Classical.choice (nonempty K n M hK hn hconn hcompatible hs hdef)
 
 variable {s K : ℕ} {n : Fin s → ℕ}
     {M : Probability.PerfectMatching (MixedTraceSlots K n)}
@@ -180,22 +247,6 @@ theorem partialHistory : D.partialTransport.IsDegreeTwoSuppression :=
 theorem partialMarks (j : Fin s) :
     D.partialTransport.inclusion (D.marks j) = D.pruning.corePeakMark hK hn j :=
   (Classical.choose_spec D.reduction.transport_with_degree_history).2 j
-
-/-- Side ownership agrees with the exact retained marked corner. -/
-theorem partialAssignedSide (j : Fin s) :
-    D.pruning.transport.assignedReducedSide D.partialTransport
-        (Quotient.mk (traceFlagMap K n M).cornerSetoid (tracePeakMark K n j hK (hn j))) =
-      Quotient.mk D.retained.map.sideSetoid (D.marks j) := by
-  change D.partialTransport.sides
-    (D.pruning.core.orientation.cornerFollowingSideEquiv
-      (D.pruning.corePeakCorner hK hn j)) = _
-  rw [← D.pruning.corePeakMark_corner hK hn j]
-  rw [D.pruning.core.orientation.cornerFollowingSideEquiv_start
-    ⟨D.pruning.corePeakMark hK hn j, D.pruning.corePeakMark_endpoint hK hn j⟩]
-  change D.partialTransport.sides
-    (Quotient.mk D.pruning.core.map.sideSetoid (D.pruning.corePeakMark hK hn j)) = _
-  rw [← D.partialMarks j]
-  exact D.partialTransport.side_inclusion (D.marks j)
 
 theorem mark_endpoint (j : Fin s) : D.retained.orientation.endpoint (D.marks j) = false :=
   (D.reduction.mark_endpoint j).trans (D.pruning.corePeakMark_endpoint hK hn j)

@@ -28,45 +28,36 @@ theorem finiteFussMultiplierConstant_pos (c0 : ℝ) (s0 : ℕ) :
   have := fussPowerBoundConstant_pos c0
   positivity
 
-private theorem summable_scalarWeightedTerm_X_pow_mul (r : ℝ) (A : PowerSeries ℝ)
-    (hA : Summable (scalarWeightedTerm r A)) (t : ℕ) :
-    Summable (scalarWeightedTerm r (PowerSeries.X ^ t * A)) := by
-  induction t with
-  | zero => simpa using hA
-  | succ t ih =>
-      rw [pow_succ', mul_assoc]
-      exact summable_scalarWeightedTerm_X_mul r _ ih
-
-private theorem scalarWeightedMass_X_pow_mul (r : ℝ) (A : PowerSeries ℝ)
-    (hA : Summable (scalarWeightedTerm r A)) (t : ℕ) :
-    scalarWeightedMass r (PowerSeries.X ^ t * A) = r ^ t * scalarWeightedMass r A := by
-  induction t with
-  | zero => simp
-  | succ t ih =>
-      rw [pow_succ', mul_assoc, scalarWeightedMass_X_mul r _
-        (summable_scalarWeightedTerm_X_pow_mul r A hA t), ih, pow_succ', mul_assoc]
-
-private theorem shiftedFussPower_criticalMass {K : ℕ} (hK : 0 < K) (t ν : ℕ) :
-    scalarWeightedMass (rho K)
-      (PowerSeries.X ^ t * fussCatalanSeriesOver ℝ K ^ ν) = rho K ^ t * tau K ^ ν := by
-  rw [scalarWeightedMass_X_pow_mul _ _ (summable_scalarWeightedTerm_fuss_pow hK ν),
-    scalarWeightedMass_fuss_pow hK]
-
-private theorem summable_shiftedFussPower_weightedTerm {K : ℕ}
-    (hK : 0 < K) (t ν : ℕ) :
-    Summable (scalarWeightedTerm (rho K)
-      (PowerSeries.X ^ t * fussCatalanSeriesOver ℝ K ^ ν)) :=
-  summable_scalarWeightedTerm_X_pow_mul _ _ (summable_scalarWeightedTerm_fuss_pow hK ν) t
+private theorem hasSum_shiftedFussPower {K : ℕ} (hK : 0 < K) (t ν : ℕ) :
+    HasSum (scalarWeightedTerm (rho K) (PowerSeries.X ^ t * fussCatalanSeriesOver ℝ K ^ ν))
+      (rho K ^ t * tau K ^ ν) := by
+  have hzero : (∑ i ∈ Finset.range t, scalarWeightedTerm (rho K)
+      (PowerSeries.X ^ t * fussCatalanSeriesOver ℝ K ^ ν) i) = 0 := by
+    apply Finset.sum_eq_zero
+    intro i hi
+    simp only [scalarWeightedTerm, PowerSeries.coeff_X_pow_mul',
+      if_neg (not_le_of_gt (Finset.mem_range.mp hi)), zero_mul]
+  have h := (summable_scalarWeightedTerm_fuss_pow hK ν).hasSum
+  change HasSum _ (scalarWeightedMass (rho K) (fussCatalanSeriesOver ℝ K ^ ν)) at h
+  rw [scalarWeightedMass_fuss_pow hK] at h
+  apply (hasSum_nat_add_iff' t).mp
+  rw [hzero, sub_zero]
+  refine (h.mul_left (rho K ^ t)).congr_fun fun n => ?_
+  simp only [scalarWeightedTerm, PowerSeries.coeff_X_pow_mul, pow_add]
+  ring
 
 private theorem shiftedFussPower_weightedCoefficient_exact {K : ℕ}
     (hK : 0 < K) (t ν m : ℕ) :
-    scalarWeightedTerm (rho K)
-      (PowerSeries.X ^ t * fussCatalanSeriesOver ℝ K ^ ν) (m + t) =
-        (rho K ^ t * tau K ^ ν) * normalizedFussPowerCoefficient K ν m := by
-  have hτ : tau K ^ ν ≠ 0 := pow_ne_zero _ (tau_pos hK).ne'
-  simp only [scalarWeightedTerm, PowerSeries.coeff_X_pow_mul,
-    normalizedFussPowerCoefficient, pow_add]
-  field_simp [hτ]
+    scalarWeightedTerm (rho K) (PowerSeries.X ^ t * fussCatalanSeriesOver ℝ K ^ ν) m =
+      if t ≤ m then (rho K ^ t * tau K ^ ν) * normalizedFussPowerCoefficient K ν (m - t)
+      else 0 := by
+  by_cases ht : t ≤ m
+  · have hρ : rho K ^ m = rho K ^ t * rho K ^ (m - t) := by
+      rw [← pow_add, Nat.add_sub_of_le ht]
+    simp only [scalarWeightedTerm, PowerSeries.coeff_X_pow_mul', if_pos ht,
+      normalizedFussPowerCoefficient, hρ]
+    field_simp [pow_ne_zero ν (tau_pos hK).ne']
+  · simp only [scalarWeightedTerm, PowerSeries.coeff_X_pow_mul', if_neg ht, zero_mul]
 
 private theorem sideWeight_finite_shift (m t : ℕ) :
     sideWeight m ≤ (4 : ℝ) ^ t * sideWeight (m + t) := by
@@ -92,37 +83,29 @@ private theorem shiftedFussPower_weightedCoefficient_bound_general (c0 : ℝ) (s
   have hτ := tau_pos hK
   have hc := fussPowerBoundConstant_pos c0
   have hs := sideWeight_nonneg m
-  by_cases htm : t ≤ m
-  · have hshift : sideWeight (m - t) ≤ (4 : ℝ) ^ t * sideWeight m := by
-      simpa only [Nat.sub_add_cancel htm] using sideWeight_finite_shift (m - t) t
-    have hw : sideWeight (m - t) ≤ (4 : ℝ) ^ s0 * sideWeight m :=
-      hshift.trans (by
-        gcongr
-        norm_num)
+  rw [shiftedFussPower_weightedCoefficient_exact hK]
+  split_ifs with htm
+  · have hshift : sideWeight (m - t) ≤ (4 : ℝ) ^ s0 * sideWeight m := by
+      refine (by simpa only [Nat.sub_add_cancel htm] using sideWeight_finite_shift (m - t) t :
+        sideWeight (m - t) ≤ (4 : ℝ) ^ t * sideWeight m).trans ?_
+      gcongr
+      norm_num
     calc
-      _ = (rho K ^ t * tau K ^ ν) * normalizedFussPowerCoefficient K ν (m - t) := by
-        simpa only [Nat.sub_add_cancel htm] using
-          shiftedFussPower_weightedCoefficient_exact hK t ν (m - t)
       _ ≤ (rho K ^ t * tau K ^ ν) *
           (fussPowerBoundConstant c0 * ((4 : ℝ) ^ s0 * sideWeight m)) := by
         gcongr
         exact (normalizedFussPowerCoefficient_bound c0 hK hν).trans (by gcongr)
       _ = _ := by ring
-  · rw [scalarWeightedTerm, PowerSeries.coeff_X_pow_mul', if_neg htm, zero_mul]
-    positivity
-
-private theorem shiftedFussPower_coefficient_nonneg (K t ν m : ℕ) :
-    0 ≤ PowerSeries.coeff m
-      (PowerSeries.X ^ t * fussCatalanSeriesOver ℝ K ^ ν) := by
-  rw [PowerSeries.coeff_X_pow_mul']
-  split <;> simp [coeff_fussCatalanSeriesOver_pow]
+  · positivity
 
 private theorem shiftedFussPower_weightedCoefficient_nonneg {K : ℕ}
     (hK : 0 < K) (t ν m : ℕ) :
-    0 ≤ scalarWeightedTerm (rho K)
-      (PowerSeries.X ^ t * fussCatalanSeriesOver ℝ K ^ ν) m :=
-  mul_nonneg (shiftedFussPower_coefficient_nonneg K t ν m)
-    (pow_nonneg (rho_pos hK).le _)
+    0 ≤ scalarWeightedTerm (rho K) (PowerSeries.X ^ t * fussCatalanSeriesOver ℝ K ^ ν) m := by
+  rw [shiftedFussPower_weightedCoefficient_exact hK]
+  split_ifs
+  · exact mul_nonneg (by positivity [rho_pos hK, tau_pos hK])
+      (normalizedFussPowerCoefficient_nonneg hK ν _)
+  · exact le_rfl
 
 /-- Finite coefficients and exponents of an actual formal multiplier.
 No bound on the size of the finite index type or on its weights is imposed. -/
@@ -156,12 +139,6 @@ def Bounded (c0 : ℝ) (s0 : ℕ) : Prop :=
   ∀ i, d.alpha i ≤ s0 ∧ d.beta i ≤ s0 ∧
     (d.mu i : ℝ) ≤ c0 * ((K : ℝ) + 1) ∧
     (d.nu i : ℝ) ≤ c0 * ((K : ℝ) + 1)
-
-def weightedCoefficient (p : ℕ × ℕ) : ℝ :=
-  bivariateWeightedTerm (rho K) d.series p
-
-def normalizedCoefficient (p : ℕ × ℕ) : ℝ :=
-  d.weightedCoefficient p / d.criticalMass
 
 theorem termSeries_eq_monomial (i : ι) :
     d.termSeries i = d.weight i •
@@ -217,56 +194,26 @@ theorem raw_coefficient_nonneg (hK : 0 < K) (p q : ℕ) :
   have h := d.coefficient_nonneg hK (p, q)
   exact (mul_nonneg_iff_of_pos_right (pow_pos (rho_pos hK) (p + q))).mp h
 
-private theorem term_summable (hK : 0 < K) (i : ι) :
-    Summable (bivariateWeightedTerm (rho K) (d.termSeries i)) := by
-  have hs := summable_bivariateWeightedTerm_uMap_mul_vMap (rho K)
-    (PowerSeries.X ^ d.alpha i * fussCatalanSeriesOver ℝ K ^ d.mu i)
-    (PowerSeries.X ^ d.beta i * fussCatalanSeriesOver ℝ K ^ d.nu i)
-    (summable_shiftedFussPower_weightedTerm hK _ _)
-    (summable_shiftedFussPower_weightedTerm hK _ _)
-  apply (hs.mul_left (d.weight i)).congr
-  intro p
-  rw [d.term_weightedCoefficient, bivariateWeightedTerm_uMap_mul_vMap]
-  ring
-
-theorem summable (hK : 0 < K) :
-    Summable (bivariateWeightedTerm (rho K) d.series) := by
-  classical
-  exact summable_bivariateWeightedTerm_finset_sum _ Finset.univ d.termSeries
-    (fun i _ => d.term_summable hK i)
-
-private theorem term_total_mass (hK : 0 < K) (i : ι) :
-    bivariateWeightedMass (rho K) (d.termSeries i) = d.termCriticalMass i := by
-  have hs := summable_bivariateWeightedTerm_uMap_mul_vMap (rho K)
-    (PowerSeries.X ^ d.alpha i * fussCatalanSeriesOver ℝ K ^ d.mu i)
-    (PowerSeries.X ^ d.beta i * fussCatalanSeriesOver ℝ K ^ d.nu i)
-    (summable_shiftedFussPower_weightedTerm hK _ _)
-    (summable_shiftedFussPower_weightedTerm hK _ _)
-  have he : bivariateWeightedTerm (rho K) (d.termSeries i) = fun p =>
-      d.weight i * bivariateWeightedTerm (rho K)
-        (bivariateUMap (PowerSeries.X ^ d.alpha i * fussCatalanSeriesOver ℝ K ^ d.mu i) *
-          bivariateVMap (PowerSeries.X ^ d.beta i * fussCatalanSeriesOver ℝ K ^ d.nu i)) p := by
-    funext p
-    rw [d.term_weightedCoefficient, bivariateWeightedTerm_uMap_mul_vMap]
+private theorem term_hasSum (hK : 0 < K) (i : ι) :
+    HasSum (bivariateWeightedTerm (rho K) (d.termSeries i)) (d.termCriticalMass i) := by
+  have hleft := hasSum_shiftedFussPower hK (d.alpha i) (d.mu i)
+  have hright := hasSum_shiftedFussPower hK (d.beta i) (d.nu i)
+  have h := (hleft.mul hright (hleft.summable.mul_of_nonneg hright.summable
+    (shiftedFussPower_weightedCoefficient_nonneg hK _ _)
+    (shiftedFussPower_weightedCoefficient_nonneg hK _ _))).mul_left (d.weight i)
+  have hm : d.weight i * ((rho K ^ d.alpha i * tau K ^ d.mu i) *
+      (rho K ^ d.beta i * tau K ^ d.nu i)) = d.termCriticalMass i := by
+    simp only [termCriticalMass, pow_add]
     ring
-  unfold bivariateWeightedMass
-  rw [he, hs.tsum_mul_left]
-  change d.weight i * bivariateWeightedMass (rho K) _ = _
-  rw [bivariateWeightedMass_uMap_mul_vMap _ _ _
-    (summable_shiftedFussPower_weightedTerm hK _ _)
-    (summable_shiftedFussPower_weightedTerm hK _ _),
-    shiftedFussPower_criticalMass hK,
-    shiftedFussPower_criticalMass hK]
-  unfold termCriticalMass
-  simp only [pow_add]
-  ring
+  rw [hm] at h
+  exact h.congr_fun fun p => by rw [d.term_weightedCoefficient, mul_assoc]
 
 /-- The critical polynomial is the convergent coefficient sum of the actual series. -/
 theorem total_mass (hK : 0 < K) :
     bivariateWeightedMass (rho K) d.series = d.criticalMass := by
   classical
-  rw [series, bivariateWeightedMass_finset_sum _ _ _ (fun i _ => d.term_summable hK i)]
-  exact Finset.sum_congr rfl (fun i _ => d.term_total_mass hK i)
+  have h := hasSum_sum (s := Finset.univ) (fun i _ => d.term_hasSum hK i)
+  exact (h.congr_fun (d.coefficient_eq_sum)).tsum_eq
 
 private theorem termCriticalMass_nonneg (hK : 0 < K) (i : ι) :
     0 ≤ d.termCriticalMass i :=
@@ -297,16 +244,6 @@ private theorem exists_weight_pos_of_series_ne_zero (hne : d.series ≠ 0) :
 theorem criticalMass_pos_of_series_ne_zero (hK : 0 < K) (hne : d.series ≠ 0) :
     0 < d.criticalMass :=
   d.criticalMass_pos_of_weight_pos hK (d.exists_weight_pos_of_series_ne_zero hne)
-
-theorem criticalMass_pos_iff_series_ne_zero (hK : 0 < K) :
-    0 < d.criticalMass ↔ d.series ≠ 0 := by
-  constructor
-  · intro hmass hzero
-    have hz : d.criticalMass = 0 := by
-      rw [← d.total_mass hK, hzero]
-      simp [bivariateWeightedMass, bivariateWeightedTerm, bivariateCoeff]
-    exact hmass.ne' hz
-  · exact d.criticalMass_pos_of_series_ne_zero hK
 
 private theorem term_coefficient_bound {c0 : ℝ} {s0 : ℕ} (hK : 0 < K)
     (hbounded : d.Bounded c0 s0) (i : ι) (p : ℕ × ℕ) :
@@ -339,36 +276,6 @@ theorem coefficient_bound {c0 : ℝ} {s0 : ℕ} (hK : 0 < K)
         sideWeight p.1 * sideWeight p.2 :=
       Finset.sum_le_sum (fun i _ => d.term_coefficient_bound hK hbounded i p)
     _ = _ := by simp only [criticalMass, Finset.mul_sum, Finset.sum_mul]
-
-theorem normalized_nonneg (hK : 0 < K) (p : ℕ × ℕ) :
-    0 ≤ d.normalizedCoefficient p :=
-  div_nonneg (d.coefficient_nonneg hK p) (d.criticalMass_nonneg hK)
-
-theorem normalized_summable (hK : 0 < K) : Summable d.normalizedCoefficient :=
-  (d.summable hK).div_const d.criticalMass
-
-theorem normalized_total_mass (hK : 0 < K) (hmass : 0 < d.criticalMass) :
-    ∑' p, d.normalizedCoefficient p = 1 := by
-  simp only [normalizedCoefficient, weightedCoefficient, tsum_div_const]
-  change bivariateWeightedMass (rho K) d.series / d.criticalMass = 1
-  rw [d.total_mass hK, div_self hmass.ne']
-
-theorem normalized_bound {c0 : ℝ} {s0 : ℕ} (hK : 0 < K)
-    (hbounded : d.Bounded c0 s0) (hmass : 0 < d.criticalMass) (p : ℕ × ℕ) :
-    d.normalizedCoefficient p ≤
-      finiteFussMultiplierConstant c0 s0 * sideWeight p.1 * sideWeight p.2 := by
-  apply (div_le_iff₀ hmass).mpr
-  exact (d.coefficient_bound hK hbounded p).trans_eq (by ring)
-
-theorem normalized_total_mass_of_series_ne_zero (hK : 0 < K) (hne : d.series ≠ 0) :
-    ∑' p, d.normalizedCoefficient p = 1 :=
-  d.normalized_total_mass hK (d.criticalMass_pos_of_series_ne_zero hK hne)
-
-theorem normalized_bound_of_series_ne_zero {c0 : ℝ} {s0 : ℕ} (hK : 0 < K)
-    (hbounded : d.Bounded c0 s0) (hne : d.series ≠ 0) (p : ℕ × ℕ) :
-    d.normalizedCoefficient p ≤
-      finiteFussMultiplierConstant c0 s0 * sideWeight p.1 * sideWeight p.2 :=
-  d.normalized_bound hK hbounded (d.criticalMass_pos_of_series_ne_zero hK hne) p
 
 end FiniteFussMultiplier
 

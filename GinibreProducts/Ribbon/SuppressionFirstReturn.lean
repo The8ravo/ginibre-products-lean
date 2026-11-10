@@ -1,5 +1,5 @@
 import GinibreProducts.Ribbon.SuppressionTransport
-import GinibreProducts.Ribbon.FirstArrival
+import GinibreProducts.Ribbon.FirstReturn
 import GinibreProducts.Ribbon.FlagIso
 
 /-!
@@ -8,8 +8,7 @@ import GinibreProducts.Ribbon.FlagIso
 Every local splice is a first return on the original directed boundary.
 The certificates compose along the same transport. They determine the
 remaining flag map from the literal retained flags, independently of the
-order of splicing. Traversing a reduced edge is first arrival along the
-original chain, starting at the opposite endpoint of its first side.
+order of splicing.
 -/
 
 set_option autoImplicit false
@@ -52,12 +51,7 @@ theorem FirstReturnCompatible.trans {t : RibbonSuppressionTransport F H}
   have h := (hu f).map_induced t.startFlagEmbedding ht
   have hset : t.startFlagEmbedding '' Set.range u.startFlagEmbedding =
       Set.range (t.trans u).startFlagEmbedding := by
-    ext x
-    constructor
-    · rintro ⟨y, ⟨z, rfl⟩, rfl⟩
-      exact ⟨z, rfl⟩
-    · rintro ⟨z, rfl⟩
-      exact ⟨u.startFlagEmbedding z, ⟨z, rfl⟩, rfl⟩
+    exact (Set.range_comp t.startFlagEmbedding u.startFlagEmbedding).symm
   rw [hset] at h
   exact h
 
@@ -125,76 +119,17 @@ theorem mem_range_inclusion_corner_iff (t : RibbonSuppressionTransport F H)
   · rintro ⟨g, rfl⟩
     exact ⟨H.map.r1 g, t.corner g⟩
 
-private theorem nextHit_chainArrival (t : RibbonSuppressionTransport F H)
-    {x y : F.orientation.StartFlag}
-    (h : FirstReturn.NextHit F.orientation.boundaryStep
-      (Set.range t.startFlagEmbedding) x y) :
-    FirstReturn.Arrival (fun f => F.map.r0 (F.map.r1 f)) (Set.range t.inclusion)
-      (F.map.r0 x.val) (F.map.r1 y.val) := by
-  induction h with
-  | step x hx =>
-    have hmem : F.map.r0 x.val ∈ Set.range t.inclusion := by
-      apply (t.mem_range_inclusion_corner_iff _).mp
-      exact (t.mem_range_startFlagEmbedding_iff (F.orientation.boundaryStep x)).mp hx
-    change FirstReturn.Arrival _ _ (F.map.r0 x.val)
-      (F.map.r1 (F.map.r1 (F.map.r0 x.val)))
-    rw [F.map.involutive1]
-    exact .here _ hmem
-  | skip x hx _ ih =>
-    have hnot : F.map.r0 x.val ∉ Set.range t.inclusion := by
-      intro hmem
-      apply hx
-      apply (t.mem_range_startFlagEmbedding_iff (F.orientation.boundaryStep x)).mpr
-      exact (t.mem_range_inclusion_corner_iff _).mpr hmem
-    exact .advance _ hnot ih
-
-/-- The end of an actual reduced edge is the first retained original flag
-encountered through its degree-two chain. A chain of one edge has zero
-intermediate advances. -/
-theorem chain_firstArrival (t : RibbonSuppressionTransport F H)
-    (ht : t.FirstReturnCompatible) (f : H.orientation.StartFlag) :
-    FirstReturn.Arrival (fun x => F.map.r0 (F.map.r1 x)) (Set.range t.inclusion)
-      (F.map.r0 (t.inclusion f.val)) (t.inclusion (H.map.r0 f.val)) := by
-  have h := t.nextHit_chainArrival (ht f)
-  change FirstReturn.Arrival _ _ _
-    (F.map.r1 (t.inclusion (H.map.r1 (H.map.r0 f.val)))) at h
-  rw [t.corner, F.map.involutive1] at h
-  exact h
-
-private def sameCarrierMap (t : RibbonSuppressionTransport F H)
-    (u : RibbonSuppressionTransport F J)
-    (hcarrier : Set.range t.inclusion = Set.range u.inclusion) (f : H.Flag) : J.Flag :=
-  Classical.choose (show ∃ g, u.inclusion g = t.inclusion f from
-    by
-      change t.inclusion f ∈ Set.range u.inclusion
-      rw [← hcarrier]
-      exact ⟨f, rfl⟩)
-
-private theorem sameCarrierMap_spec (t : RibbonSuppressionTransport F H)
-    (u : RibbonSuppressionTransport F J)
-    (hcarrier : Set.range t.inclusion = Set.range u.inclusion) (f : H.Flag) :
-    u.inclusion (sameCarrierMap t u hcarrier f) = t.inclusion f :=
-  Classical.choose_spec (show ∃ g, u.inclusion g = t.inclusion f from
-    by
-      change t.inclusion f ∈ Set.range u.inclusion
-      rw [← hcarrier]
-      exact ⟨f, rfl⟩)
-
 def sameCarrierEquiv (t : RibbonSuppressionTransport F H)
     (u : RibbonSuppressionTransport F J)
-    (hcarrier : Set.range t.inclusion = Set.range u.inclusion) : H.Flag ≃ J.Flag where
-  toFun := sameCarrierMap t u hcarrier
-  invFun := sameCarrierMap u t hcarrier.symm
-  left_inv f := t.inclusion.injective
-    ((sameCarrierMap_spec u t hcarrier.symm _).trans (sameCarrierMap_spec t u hcarrier f))
-  right_inv f := u.inclusion.injective
-    ((sameCarrierMap_spec t u hcarrier _).trans (sameCarrierMap_spec u t hcarrier.symm f))
+    (hcarrier : Set.range t.inclusion = Set.range u.inclusion) : H.Flag ≃ J.Flag :=
+  (Equiv.ofInjective t.inclusion t.inclusion.injective).trans
+    ((Equiv.setCongr hcarrier).trans (Equiv.ofInjective u.inclusion u.inclusion.injective).symm)
 
 @[simp] theorem sameCarrierEquiv_inclusion (t : RibbonSuppressionTransport F H)
     (u : RibbonSuppressionTransport F J)
     (hcarrier : Set.range t.inclusion = Set.range u.inclusion) (f : H.Flag) :
     u.inclusion (t.sameCarrierEquiv u hcarrier f) = t.inclusion f :=
-  sameCarrierMap_spec t u hcarrier f
+  Equiv.apply_ofInjective_symm u.inclusion.injective _
 
 theorem sameCarrierEquiv_orientation (t : RibbonSuppressionTransport F H)
     (u : RibbonSuppressionTransport F J)

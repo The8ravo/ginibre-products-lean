@@ -1,7 +1,7 @@
-import GinibreProducts.Ribbon.RetainedTraceMatching
+import GinibreProducts.Ribbon.RetainedTracePacket
 import GinibreProducts.Ribbon.RetainedCornerForestHistory
 import GinibreProducts.Ribbon.RibbonContourNaturality
-import GinibreProducts.Ribbon.BoundaryExpansionChartUniqueness
+import GinibreProducts.Ribbon.BoundaryExpansionIntervals
 import GinibreProducts.Ribbon.PartialSignedContours
 
 /-!
@@ -22,14 +22,6 @@ open TraceExpansion SignedPairing RibbonColoredContours Series.TreeContour Actua
 local instance packetStartFintype (F : FiniteOrientedRibbon) :
     Fintype F.orientation.StartFlag := Fintype.ofFinite _
 
-private theorem pairing_ext {α : Type} {R S : SignedPairing α}
-    (hp : R.partner = S.partner) (ht : R.transpose = S.transpose) : R = S := by
-  cases R
-  cases S
-  cases hp
-  cases ht
-  rfl
-
 private theorem mixedSlot_ext {s K : ℕ} {n : Fin s → ℕ}
     {x y : MixedTraceSlots K n} (hface : x.1 = y.1)
     (hval : x.2.val = y.2.val) : x = y := by
@@ -39,12 +31,12 @@ private theorem mixedSlot_ext {s K : ℕ} {n : Fin s → ℕ}
   subst k
   exact congrArg (fun z => (toLex ⟨j, z⟩ : MixedTraceSlots K n)) (Fin.ext hval)
 
-variable {s h K : ℕ} [NeZero K] {hs : 0 < s} {hh : 0 < h}
+variable {s h K : ℕ} [NeZero K] {hs : 0 < s}
     {q : RetainedMapIndex s h} {n : Fin s → ℕ}
 
 namespace PacketAt
 
-variable (P : PacketAt hs hh q K n)
+variable (P : PacketAt hs q K n)
 
 /-- Only the proved perimeter index is transported. -/
 def traceChart : TraceWordChart
@@ -110,17 +102,17 @@ end PacketAt
 
 private theorem forests_eq_of_originalFlags
     (plan : EdgeSubdivisionColors.Plan (presentation q) K)
-    (p r : RetainedCornerForestDecoder.Packet (frame hs hh q plan) (levels q plan))
+    (p r : RetainedCornerForestDecoder.Packet (frame hs q plan) (levels q plan))
     (hp : p.powers = n) (hr : r.powers = n)
-    (hM : PacketAt.matching (q := q) (⟨⟨plan, p⟩, hp⟩ : PacketAt hs hh q K n) =
-      PacketAt.matching (q := q) (⟨⟨plan, r⟩, hr⟩ : PacketAt hs hh q K n))
+    (hM : PacketAt.matching (q := q) (⟨⟨plan, p⟩, hp⟩ : PacketAt hs q K n) =
+      PacketAt.matching (q := q) (⟨⟨plan, r⟩, hr⟩ : PacketAt hs q K n))
     (hflags : ∀ f,
-      PacketAt.originalFlag (q := q) (⟨⟨plan, r⟩, hr⟩ : PacketAt hs hh q K n) f =
-        PacketAt.originalFlag (q := q) (⟨⟨plan, p⟩, hp⟩ : PacketAt hs hh q K n) f) : p = r := by
+      PacketAt.originalFlag (q := q) (⟨⟨plan, r⟩, hr⟩ : PacketAt hs q K n) f =
+        PacketAt.originalFlag (q := q) (⟨⟨plan, p⟩, hp⟩ : PacketAt hs q K n) f) : p = r := by
   rcases p with ⟨mp, Tp, marksP⟩
   rcases r with ⟨mr, Tr, marksR⟩
-  let P : PacketAt hs hh q K n := ⟨⟨plan, ⟨mp, Tp, marksP⟩⟩, hp⟩
-  let R : PacketAt hs hh q K n := ⟨⟨plan, ⟨mr, Tr, marksR⟩⟩, hr⟩
+  let P : PacketAt hs q K n := ⟨⟨plan, ⟨mp, Tp, marksP⟩⟩, hp⟩
+  let R : PacketAt hs q K n := ⟨⟨plan, ⟨mr, Tr, marksR⟩⟩, hr⟩
   let D := levels q plan
   let Lp := fun a => D.residualLength a (mp a)
   let Lr := fun a => D.residualLength a (mr a)
@@ -163,7 +155,7 @@ private theorem forests_eq_of_originalFlags
   have hcontours : Tp = Tr := by
     funext a
     apply partialContourPairing_injective
-    apply pairing_ext
+    apply SignedPairing.ext_partner_transpose
     · apply Equiv.ext
       intro i
       apply Fin.ext
@@ -203,7 +195,7 @@ namespace PacketAt
 /-- The actual original matching and every retained flag determine the
 entire independent packet, including each chosen phase-K occurrence. -/
 theorem ext_of_plan_matching_retained
-    (P R : PacketAt hs hh q K n) (hplan : P.val.plan = R.val.plan)
+    (P R : PacketAt hs q K n) (hplan : P.val.plan = R.val.plan)
     (hM : P.matching = R.matching)
     (hflags : ∀ f, R.originalFlag (planFlagCongr hplan f) = P.originalFlag f) : P = R := by
   rcases P with ⟨⟨p, Tp⟩, hp⟩

@@ -1,9 +1,168 @@
-import GinibreProducts.Series.TreeSpineIntervals
+import GinibreProducts.Series.TreeContour
+import Mathlib.Data.Finset.Max
+import Lean.Elab.Tactic.Omega
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.Fintype.Sum
 import Mathlib.Order.Interval.Finset.Fin
+
+/-!
+# Intervals cut out by contour chords
+
+A noncrossing matching closes the intervals between nested chords. Cyclic
+order in the finite line coordinates lets the same results be used for
+partial and full periodic contours.
+-/
+
+namespace GinibreProducts.Series.TreeContour
+
+variable {L : ℕ} [NeZero L]
+
+theorem crossing_of_val_order {a b c d : ZMod L}
+    (hac : a.val < c.val) (hcb : c.val < b.val) (hbd : b.val < d.val) :
+    Crossing a b c d := by
+  unfold Crossing
+  rw [ZMod.val_sub (by omega : a.val ≤ c.val),
+    ZMod.val_sub (by omega : a.val ≤ b.val),
+    ZMod.val_sub (by omega : a.val ≤ d.val)]
+  omega
+omit [NeZero L] in
+
+theorem Contour.partner_injective (T : Contour L) : Function.Injective T.partner :=
+  T.involutive.injective
+
+theorem Contour.partner_val_ne (T : Contour L) {a b : ZMod L}
+    (h : a.val ≠ b.val) : (T.partner a).val ≠ (T.partner b).val := by
+  simpa only [ne_eq, (ZMod.val_injective L).eq_iff, T.partner_injective.eq_iff] using h
+
+private theorem Contour.partner_val_eq_iff (T : Contour L) {a b : ZMod L} :
+    (T.partner a).val = b.val ↔ a.val = (T.partner b).val := by
+  simp only [(ZMod.val_injective L).eq_iff]
+  constructor <;> intro h <;> simpa only [T.involutive _] using congrArg T.partner h
+
+/-- An interior side is paired to another interior side of the same chord. -/
+theorem Contour.partner_mem_openInterval (T : Contour L) {a x : ZMod L}
+    (hax : a.val < x.val) (hxp : x.val < (T.partner a).val) :
+    a.val < (T.partner x).val ∧ (T.partner x).val < (T.partner a).val := by
+  refine ⟨?_, ?_⟩
+  · have hne : (T.partner x).val ≠ a.val := by rw [ne_eq, T.partner_val_eq_iff]; omega
+    by_contra hbad
+    apply T.noncrossing (T.partner x) a
+    simpa only [T.involutive x] using
+      crossing_of_val_order (by omega : (T.partner x).val < a.val) hax hxp
+  · have hne := T.partner_val_ne (by omega : x.val ≠ a.val)
+    by_contra hbad
+    exact T.noncrossing a x (crossing_of_val_order hax hxp (by omega))
+
+/-- Between the mates of two consecutive opening sides, the pairing is closed.
+The adjacency of the opening sides is the reason there is only one interval
+between the two nested chords, rather than a union of two intervals.
+-/
+theorem Contour.partner_mem_between_mates (T : Contour L) {a b x : ZMod L}
+    (hab : b.val = a.val + 1) (hbp : b.val < (T.partner b).val)
+    (hleft : (T.partner b).val < x.val)
+    (hright : x.val < (T.partner a).val) :
+    (T.partner b).val < (T.partner x).val ∧
+      (T.partner x).val < (T.partner a).val := by
+  have houter := T.partner_mem_openInterval (by omega : a.val < x.val) hright
+  refine ⟨?_, houter.2⟩
+  have hnotb : (T.partner x).val ≠ b.val := by rw [ne_eq, T.partner_val_eq_iff]; omega
+  have hneq := T.partner_val_ne (by omega : x.val ≠ b.val)
+  by_contra hbad
+  have hinner := T.partner_mem_openInterval (a := b) (x := T.partner x) (by omega) (by omega)
+  rw [T.involutive x] at hinner
+  omega
+
+/-- The complementary open interval is also closed under pairing.
+The interval here is a literal interval of side occurrences after the chord,
+so it does not identify two equal-colored corners.
+-/
+theorem Contour.partner_mem_tail (T : Contour L) {x : ZMod L}
+    (hx : (T.partner 0).val < x.val) :
+    (T.partner 0).val < (T.partner x).val := by
+  have hnotroot : (T.partner x).val ≠ (0 : ZMod L).val := by
+    rw [ne_eq, T.partner_val_eq_iff]
+    omega
+  have hneq := T.partner_val_ne (a := x) (b := 0) (by simp only [ZMod.val_zero]; omega)
+  by_contra hbad
+  have hclosed := T.partner_mem_openInterval (a := 0) (x := T.partner x)
+    (by simp only [ZMod.val_zero] at *; omega) (by omega)
+  rw [T.involutive x] at hclosed
+  omega
+
+/-- Every nonempty noncrossing contour has an adjacent paired pair of sides.
+This gives the literal leaf deletion step for the graph/contour correspondence.
+-/
+theorem Contour.exists_adjacent_pair (T : Contour L) :
+    ∃ a : ZMod L, (T.partner a).val = a.val + 1 := by
+  classical
+  let openings : Finset (ZMod L) :=
+    Finset.univ.filter (fun a => a.val < (T.partner a).val)
+  have hzero : (0 : ZMod L).val < (T.partner 0).val := by
+    rw [ZMod.val_zero, Nat.pos_iff_ne_zero, ne_eq, ZMod.val_eq_zero]
+    exact T.no_fixed 0
+  have mem_openings (a : ZMod L) : a ∈ openings ↔ a.val < (T.partner a).val := by
+    simp [openings]
+  obtain ⟨a, ha, hmax⟩ := Finset.exists_max_image openings ZMod.val ⟨0, (mem_openings 0).2 hzero⟩
+  have ha' := (mem_openings a).1 ha
+  refine ⟨a, ?_⟩
+  by_contra hnot
+  have hgap : a.val + 1 < (T.partner a).val := by omega
+  let x : ZMod L := ((a.val + 1 : ℕ) : ZMod L)
+  have hxval : x.val = a.val + 1 :=
+    ZMod.val_natCast_of_lt (lt_trans hgap (T.partner a).val_lt)
+  have hinside := T.partner_mem_openInterval
+    (by omega : a.val < x.val) (by omega : x.val < (T.partner a).val)
+  have hxne : (T.partner x).val ≠ x.val := by
+    simpa only [ne_eq, (ZMod.val_injective L).eq_iff] using T.no_fixed x
+  have hmax' := hmax x ((mem_openings x).2 (by omega))
+  omega
+
+/-- Natural-number coordinates for subtraction in a finite cyclic group. -/
+theorem val_sub_eq_if (a b : ZMod L) :
+    (a - b).val = if b.val ≤ a.val then a.val - b.val
+      else L - (b.val - a.val) := by
+  by_cases h : b.val ≤ a.val
+  · rw [if_pos h, ZMod.val_sub h]
+  · rw [if_neg h]
+    have hab : a.val < b.val := by omega
+    have hne : b - a ≠ 0 := sub_ne_zero.mpr (ne_of_apply_ne ZMod.val (ne_of_gt hab))
+    rw [← neg_sub b a, ZMod.neg_val, if_neg hne,
+      ZMod.val_sub (le_of_lt hab)]
+
+/-- Circular alternation is exactly the four possible linear cuts of the
+same ordered quadruple.  This form is useful when passing to a subinterval. -/
+theorem crossing_iff_val_order (a b c d : ZMod L) :
+    Crossing a b c d ↔
+      (a.val < c.val ∧ c.val < b.val ∧ b.val < d.val) ∨
+      (c.val < b.val ∧ b.val < d.val ∧ d.val < a.val) ∨
+      (b.val < d.val ∧ d.val < a.val ∧ a.val < c.val) ∨
+      (d.val < a.val ∧ a.val < c.val ∧ c.val < b.val) := by
+  have ha := a.val_lt
+  have hb := b.val_lt
+  have hc := c.val_lt
+  have hd := d.val_lt
+  simp only [Crossing, val_sub_eq_if]
+  split_ifs <;> omega
+
+variable {M : ℕ} [NeZero M]
+
+/-- An increasing embedding of side occurrences preserves their circular
+order, even though the two contours may have different lengths. -/
+theorem crossing_embedding_iff (e : ZMod M ↪ ZMod L)
+    (he : ∀ a b, (e a).val < (e b).val ↔ a.val < b.val)
+    (a b c d : ZMod M) :
+    Crossing (e a) (e b) (e c) (e d) ↔ Crossing a b c d := by
+  simp only [crossing_iff_val_order, he]
+
+theorem periodMap_apply_val (K m : ℕ) [NeZero K] [NeZero m]
+    (a : ZMod (2 * K * m)) :
+    periodMap K m a = (a.val : ZMod (2 * K)) := by
+  change (ZMod.cast a : ZMod (2 * K)) = _
+  exact ZMod.cast_eq_val a
+
+end GinibreProducts.Series.TreeContour
 
 /-!
 # Gluing the actual side occurrences of a first-spine forest
@@ -83,14 +242,11 @@ def spinePrefix (n : Fin (K + 1) → ℕ) (j : Fin (K + 1)) : ℕ :=
 
 theorem spinePrefix_add_le (n : Fin (K + 1) → ℕ) {i j : Fin (K + 1)}
     (hij : i < j) : spinePrefix n i + n i ≤ spinePrefix n j := by
-  have hi : i ∉ Finset.Iio i := by simp
   have hs : insert i (Finset.Iio i) ⊆ Finset.Iio j := by
-    intro x hx
-    rcases Finset.mem_insert.mp hx with h | h
-    · subst x; exact Finset.mem_Iio.mpr hij
-    · exact Finset.mem_Iio.mpr (lt_trans (Finset.mem_Iio.mp h) hij)
-  have h := Finset.sum_le_sum_of_subset (f := n) hs
-  simpa only [Finset.sum_insert hi, spinePrefix, Nat.add_comm] using h
+    rw [Finset.Iio_insert]
+    exact fun k hk => Finset.mem_Iio.mpr ((Finset.mem_Iic.mp hk).trans_lt hij)
+  simpa only [spinePrefix, Finset.sum_insert (by simp : i ∉ Finset.Iio i), Nat.add_comm] using
+    Finset.sum_le_sum_of_subset (f := n) hs
 
 theorem spinePrefix_add_le_sum (n : Fin (K + 1) → ℕ) (i : Fin (K + 1)) :
     spinePrefix n i + n i ≤ ∑ j, n j := by
@@ -106,11 +262,7 @@ def spineChildEnd (n : Fin (K + 1) → ℕ) (j : Fin (K + 1)) : ℕ :=
   spineChildStart n j + n j
 
 @[simp] theorem spinePrefix_zero (n : Fin (K + 1) → ℕ) : spinePrefix n 0 = 0 := by
-  have hs : Finset.Iio (0 : Fin (K + 1)) = ∅ := by
-    ext j
-    simp only [Finset.mem_Iio, Finset.notMem_empty, iff_false]
-    exact not_lt_of_ge (Fin.zero_le j)
-  simp only [spinePrefix, hs, Finset.sum_empty]
+  rw [spinePrefix, ← bot_eq_zero, Finset.Iio_bot, Finset.sum_empty]
 
 theorem spinePrefix_succ (n : Fin (K + 1) → ℕ) (i : Fin K) :
     spinePrefix n i.succ = spinePrefix n i.castSucc + n i.castSucc := by
@@ -134,17 +286,10 @@ theorem spineChildStart_succ (n : Fin (K + 1) → ℕ) (i : Fin K) :
 
 @[simp] theorem spineChildEnd_last (n : Fin (K + 1) → ℕ) :
     spineChildEnd n (Fin.last K) = 2 * K + ∑ j, n j := by
-  have hs : insert (Fin.last K) (Finset.Iio (Fin.last K)) = Finset.univ := by
-    ext j
-    simp only [Finset.mem_insert, Finset.mem_Iio, Finset.mem_univ, iff_true,
-      Fin.ext_iff, Fin.lt_def, Fin.val_last]
-    have hj := j.isLt
-    omega
   have hsum : (∑ j, n j) = n (Fin.last K) + spinePrefix n (Fin.last K) := by
-    rw [← hs, Finset.sum_insert (by simp : Fin.last K ∉ Finset.Iio (Fin.last K))]
-    rfl
-  dsimp [spineChildEnd, spineChildStart]
-  rw [hsum]
+    rw [← Finset.Iic_top, Fin.top_eq_last, ← Finset.Iio_insert,
+      Finset.sum_insert (by simp), spinePrefix]
+  simp only [spineChildEnd, spineChildStart, Fin.val_last, hsum]
   omega
 
 theorem spineChildEnd_lt_start (n : Fin (K + 1) → ℕ)
@@ -194,64 +339,47 @@ theorem spineSlotPosition_lt (n : Fin (K + 1) → ℕ) (a : SpineSlot K n) :
 
 theorem spineSlotPosition_injective (n : Fin (K + 1) → ℕ) :
     Function.Injective (spineSlotPosition n) := by
-  have hstart (j : Fin (K + 1)) : K ≤ spineChildStart n j := by
-    dsimp [spineChildStart]; omega
-  have hend (j : Fin (K + 1)) : K ≤ spineChildEnd n j :=
-    le_trans (hstart j) (spineChildStart_le_end n j)
-  have hchild (j : Fin (K + 1)) (x : Fin (n j)) :
-      spineChildStart n j + x.val < spineChildEnd n j := by
-    dsimp [spineChildEnd]; exact Nat.add_lt_add_left x.isLt _
-  have hends : Function.Injective (spineChildEnd n) := by
-    intro i j h
-    rcases lt_trichotomy i j with hij | hij | hij
-    · have := spineChildEnd_lt_start n hij
-      have := spineChildStart_le_end n j
+  have sameBlock {i j : Fin (K + 1)} {x y : ℕ} (hx : x ≤ n i) (hy : y ≤ n j)
+      (h : spineChildStart n i + x = spineChildStart n j + y) : i = j := by
+    by_contra hij
+    rcases lt_or_gt_of_ne hij with hlt | hgt
+    · have hsep := spineChildEnd_lt_start n hlt
+      unfold spineChildEnd at hsep
       omega
-    · exact hij
-    · have := spineChildEnd_lt_start n hij
-      have := spineChildStart_le_end n i
-      omega
-  have hne (i j : Fin (K + 1)) (x : Fin (n j)) :
-      spineChildEnd n i ≠ spineChildStart n j + x.val := by
-    rcases lt_trichotomy i j with hij | hij | hij
-    · have := spineChildEnd_lt_start n hij; omega
-    · subst j; have := hchild i x; omega
-    · have := spineChildEnd_lt_start n hij
-      have := spineChildStart_le_end n i
-      have := hchild j x
+    · have hsep := spineChildEnd_lt_start n hgt
+      unfold spineChildEnd at hsep
       omega
   intro a b h
-  rcases a with i | (i | ⟨j, x⟩) <;>
-    rcases b with i' | (i' | ⟨j', x'⟩)
+  rcases a with i | (i | ⟨j, x⟩) <;> rcases b with i' | (i' | ⟨j', x'⟩) <;>
+    simp only [spineSlotPosition, spineChildEnd] at h
   · exact congrArg Sum.inl (Fin.ext h)
-  · have hi := i.isLt; have := hend (Fin.rev i').castSucc
-    dsimp [spineSlotPosition] at h; omega
-  · have hi := i.isLt; have := hstart j'
-    dsimp [spineSlotPosition] at h; omega
-  · have hi := i'.isLt; have := hend (Fin.rev i).castSucc
-    dsimp [spineSlotPosition] at h; omega
-  · have he := hends h
-    have hr : Fin.rev i = Fin.rev i' := Fin.castSucc_injective K he
-    have hi : i = i' := Fin.rev_injective hr
-    subst i'; rfl
-  · exact False.elim (hne (Fin.rev i).castSucc j' x' h)
-  · have hi := i'.isLt; have := hstart j
-    dsimp [spineSlotPosition] at h; omega
-  · exact False.elim (hne (Fin.rev i').castSucc j x h.symm)
-  · have hj : j = j' := by
-      rcases lt_trichotomy j j' with hij | hij | hij
-      · have := spineChildEnd_lt_start n hij
-        have := hchild j x
-        dsimp [spineSlotPosition] at h
-        omega
-      · exact hij
-      · have := spineChildEnd_lt_start n hij
-        have := hchild j' x'
-        dsimp [spineSlotPosition] at h
-        omega
+  · have := i.isLt
+    unfold spineChildStart at h
+    omega
+  · have := i.isLt
+    unfold spineChildStart at h
+    omega
+  · have := i'.isLt
+    unfold spineChildStart at h
+    omega
+  · have hi := sameBlock le_rfl le_rfl h
+    obtain rfl := Fin.rev_injective (Fin.castSucc_injective K hi)
+    rfl
+  · have hj := sameBlock le_rfl x'.isLt.le h
     subst j'
-    have hx : x = x' := by apply Fin.ext; dsimp [spineSlotPosition] at h; omega
-    subst x'; rfl
+    have := x'.isLt
+    omega
+  · have := i'.isLt
+    unfold spineChildStart at h
+    omega
+  · have hj := sameBlock x.isLt.le le_rfl h
+    subst j
+    have := x.isLt
+    omega
+  · obtain rfl := sameBlock x.isLt.le x'.isLt.le h
+    have hx : x = x' := Fin.ext (Nat.add_left_cancel h)
+    cases hx
+    rfl
 
 /-- Ordered coordinates on all occurrences, with no quotient by tree symmetry. -/
 noncomputable def spineSlotEquiv (n : Fin (K + 1) → ℕ) :
@@ -314,11 +442,8 @@ theorem spineSlotPartner_noncrossing (n : Fin (K + 1) → ℕ)
   rcases a with i | (i | ⟨j, x⟩) <;>
     rcases c with i' | (i' | ⟨j', x'⟩) <;>
     dsimp [spineSlotPosition, spineSlotPartner] at h
-  · have hij : (Fin.rev i').castSucc < (Fin.rev i).castSucc := by
-      have hi := i.isLt
-      have hi' := i'.isLt
-      simp only [Fin.lt_def, Fin.val_castSucc, Fin.val_rev]
-      omega
+  · have hij : (Fin.rev i').castSucc < (Fin.rev i).castSucc :=
+      Fin.rev_lt_rev.mpr h.1
     have := spineChildEnd_lt_start n hij
     have := spineChildStart_le_end n (Fin.rev i).castSucc
     omega
@@ -374,22 +499,13 @@ noncomputable def glueSpineLinear (n : Fin (K + 1) → ℕ)
   · intro a
     change e (p (e.symm (e (p (e.symm a))))) = a
     rw [Equiv.symm_apply_apply]
-    dsimp [p]
-    rw [spineSlotPartner_involutive _ _ _, Equiv.apply_symm_apply]
+    exact (congrArg e (spineSlotPartner_involutive n T (e.symm a))).trans (e.apply_symm_apply a)
   · intro a h
     apply spineSlotPartner_no_fixed n T (e.symm a)
     simpa only [Equiv.symm_apply_apply] using congrArg e.symm h
   · intro a c h
-    have hn := spineSlotPartner_noncrossing n T (e.symm a) (e.symm c)
-    apply hn
-    have ha : spineSlotPosition n (e.symm a) = a.val := by
-      rw [← spineSlotEquiv_val]
-      exact congrArg Fin.val (e.apply_symm_apply a)
-    have hc : spineSlotPosition n (e.symm c) = c.val := by
-      rw [← spineSlotEquiv_val]
-      exact congrArg Fin.val (e.apply_symm_apply c)
-    rw [ha, hc]
-    simpa only [e, p, spineSlotEquiv_val] using h
+    apply spineSlotPartner_noncrossing n T (e.symm a) (e.symm c)
+    simpa only [← spineSlotEquiv_val, e, p, Equiv.apply_symm_apply] using h
 
 @[simp] theorem glueSpineLinear_partner_slot (n : Fin (K + 1) → ℕ)
     (T : ∀ j, LinearMatching (n j)) (a : SpineSlot K n) :

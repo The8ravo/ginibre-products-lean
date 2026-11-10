@@ -55,19 +55,6 @@ theorem ownedBoundaryMark_label {s : ℕ} (label : α → Fin s) (ownerFace : β
   (howner (marks j).val.1).symm.trans
     ((congrArg ownerFace (marks j).property.1).trans (hmarked j))
 
-omit [NeZero K] in
-/-- Marks on distinct labelled faces remain distinct original positions. -/
-theorem ownedBoundaryMarkChoices_injective {s : ℕ} (label : α → Fin s)
-    (ownerFace : β → Fin s) (howner : ∀ a, ownerFace (owner a) = label a)
-    (marked : Fin s → β) (hmarked : ∀ j, ownerFace (marked j) = j)
-    (marks : OwnedBoundaryMarkChoices ℓ phase owner marked) :
-    Function.Injective (fun j => (marks j).val) := by
-  intro i j h
-  exact (ownedBoundaryMark_label ℓ phase owner label ownerFace howner
-    marked hmarked marks i).symm.trans
-      ((congrArg (fun x : BoundarySlots ℓ => label x.1) h).trans
-        (ownedBoundaryMark_label ℓ phase owner label ownerFace howner marked hmarked marks j))
-
 end Marks
 
 variable {α : Type} [Fintype α] {β : Type*} {K s : ℕ} [NeZero K]
@@ -165,15 +152,6 @@ theorem chart_mark (T : ∀ a, PartialGinibreContour K (phase a) (ℓ a))
     (marks : OwnedBoundaryMarkChoices ℓ phase owner marked) (j : Fin s) :
     (D.chart T marks).slots (marks j).val = (D.data marks).markSlot j :=
   (D.data marks).slots_mark (boundaryExpandPartialPairing P ℓ phase T)
-    (boundaryExpandColor ℓ phase coreColor)
-    (boundaryExpand_letter P ℓ phase coreColor T D.terminal) j
-
-theorem chart_start (T : ∀ a, PartialGinibreContour K (phase a) (ℓ a))
-    (marks : OwnedBoundaryMarkChoices ℓ phase owner marked) (j : Fin s) :
-    (D.chart T marks).slots
-      (((boundaryExpandNext ℓ next).symm^[K]) (marks j).val) =
-        (D.data marks).zeroSlot j :=
-  (D.data marks).slots_start (boundaryExpandPartialPairing P ℓ phase T)
     (boundaryExpandColor ℓ phase coreColor)
     (boundaryExpand_letter P ℓ phase coreColor T D.terminal) j
 

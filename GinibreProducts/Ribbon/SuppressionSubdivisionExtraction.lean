@@ -73,51 +73,6 @@ theorem extractedPairing_eq :
       t.intervalPairing history.firstReturnCompatible history.everyStartArrives R :=
   (t.intervalEndpointAlgebra history R S).pairing_eq
 
-theorem extractedPairing_relabel :
-    ((H.orientation.startPairing S).edgeSubdivisionPairing t.returnWidth
-      (t.extractedWidth_partner history R S)
-      (t.intervalPairing history.firstReturnCompatible history.everyStartArrives R).transpose).relabel
-      (t.sideIntervalChart history.firstReturnCompatible history.everyStartArrives) =
-        F.orientation.startPairing R := by
-  rw [t.extractedPairing_eq history R S]
-  exact t.intervalPairing_relabel history.firstReturnCompatible history.everyStartArrives R
-
-/-- Insertion of the actual extracted ordered chains recovers all three
-original flag moves and the original prescribed boundary order. -/
-def extractedSubdivisionFlagIso :
-    FlagIso
-      (((H.orientation.startPairing S).edgeSubdivisionPairing t.returnWidth
-        (t.extractedWidth_partner history R S)
-        (t.intervalPairing history.firstReturnCompatible history.everyStartArrives R).transpose).flagMap
-          (edgeSubdivisionNext t.returnWidth t.returnWidth_pos H.orientation.boundaryStep))
-      F.map := by
-  rw [t.extractedPairing_eq history R S]
-  exact t.intervalFlagIso history.firstReturnCompatible history.everyStartArrives R
-
-/-- The finite interval chart carries the same actual local incidence
-history, with every original retained endpoint still in its exact slot. -/
-theorem intervalEndpointDatum (degreeHistory : t.IsDegreeTwoSuppression) :
-    Nonempty (EdgeEndpointDatum (H.orientation.startPairing S)
-      t.returnWidth t.returnWidth_pos H.orientation.boundaryStep
-      (t.intervalPairing degreeHistory.isSuppression.firstReturnCompatible
-        degreeHistory.isSuppression.everyStartArrives R)) := by
-  let hf := degreeHistory.isSuppression.firstReturnCompatible
-  let ha := degreeHistory.isSuppression.everyStartArrives
-  let Q := t.intervalPairing hf ha R
-  let A := edgePathRibbon t.returnWidth t.returnWidth_pos H.orientation.boundaryStep Q
-  let e := t.intervalFlagIso hf ha R
-  let c := H.orientation.literalStartPairingFlagIso S
-  obtain ⟨C, u, hu, d, _hd, hincl⟩ := degreeHistory.transfer A e
-    (t.intervalFlagIso_endpoint hf ha R)
-  refine ⟨⟨C, u, hu, d.trans c, ?_⟩⟩
-  intro f
-  apply e.equiv.injective
-  refine (hincl f).trans ?_
-  change t.inclusion (d.equiv f) = e.equiv (edgeSubdivisionFlagEmbedding
-    t.returnWidth t.returnWidth_pos (c.equiv (d.equiv f)))
-  simpa only [c, Equiv.symm_apply_apply] using
-    (t.intervalFlagIso_endpoints hf ha R S (c.equiv (d.equiv f))).symm
-
 end
 
 end GinibreProducts.Ribbon.RibbonSuppressionTransport

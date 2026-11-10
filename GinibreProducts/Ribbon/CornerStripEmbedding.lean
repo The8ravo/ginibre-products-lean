@@ -90,10 +90,6 @@ theorem vertex_range_iff {x y : β} (h : N.vertexSetoid x y) :
 theorem vertex_reflect {f g : α} (h : N.vertexSetoid (e.embedding f) (e.embedding g)) :
     M.vertexSetoid f g := (e.vertex_lift h).2 f g rfl rfl
 
-theorem vertex_iff (f g : α) :
-    M.vertexSetoid f g ↔ N.vertexSetoid (e.embedding f) (e.embedding g) :=
-  ⟨e.vertex_map, e.vertex_reflect⟩
-
 def vertexEmbedding : M.Vertex ↪ N.Vertex :=
   ⟨Quotient.lift (fun f => Quotient.mk N.vertexSetoid (e.embedding f))
     (fun _ _ h => Quotient.sound (e.vertex_map h)), by

@@ -1,7 +1,9 @@
 import GinibreProducts.Limits.MarkedCornerLatticeBound
 import GinibreProducts.Limits.RetainedGraphSideLimit
 import GinibreProducts.Limits.RetainedLeadingMass
-import GinibreProducts.Limits.RetainedSectorLimit
+import GinibreProducts.Main.ProfileComparison
+import GinibreProducts.Model.ScaleComparison
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-! From the retained local coefficients to the fixed marked-diagram profile. -/
 
@@ -21,53 +23,50 @@ local instance fixedLimitEdgeDecidableEq : DecidableEq A.map.Edge := Classical.d
 local instance fixedLimitSideFintype : Fintype A.map.Side := Fintype.ofFinite _
 attribute [local instance] Classical.propDecidable
 
-/-- For every fixed integer cutoff, the rescaled contribution of arrays
-with a small side or marked corner tends to zero. -/
-theorem fixedCutoff_lattice_tends_to_zero {K : ℕ → ℕ} (hK : sublinearFactors K)
-    {ε M : ℝ} (hε : 0 < ε) (L : ℕ) :
-    UniformlyCloseOn atTop (tracePowerWindow K s ε M)
-      (fun N n => edgeScale N (K N) ^ (-((E : ℝ) - s) / 2) *
-        markedCornerBoundarySum (sideDimensions A) (retainedIncidence A) n L)
-      (fun _ _ => 0) := by
-  obtain ⟨C, hC, hbound⟩ :=
+private theorem scaling_le {N K : ℕ} (hN : 0 < N) (hK : 0 < K) (h : ℕ) (t : ℝ) :
+    (N : ℝ) ^ (-(h : ℝ)) * ((K : ℝ) + 1) ^ h * edgeScale N K ^ t ≤
+      (4 : ℝ) ^ h * edgeScale N K ^ (t - 3 * (h : ℝ) / 2) := by
+  have ha := edgeScale_pos hN hK
+  calc
+    _ = (((K : ℝ) + 1) / (N : ℝ)) ^ h * edgeScale N K ^ t := by
+      rw [Real.rpow_neg (Nat.cast_nonneg N), Real.rpow_natCast, div_pow]
+      ring
+    _ ≤ (4 * edgeScale N K ^ (-3 / 2 : ℝ)) ^ h * edgeScale N K ^ t :=
+      mul_le_mul_of_nonneg_right
+        (pow_le_pow_left₀ (by positivity) (factorRatio_edgeScale_bounds hN hK).2 h)
+        (Real.rpow_nonneg ha.le _)
+    _ = _ := by
+      rw [mul_pow, ← Real.rpow_natCast (edgeScale N K ^ (-3 / 2 : ℝ)) h,
+        ← Real.rpow_mul ha.le, mul_assoc, ← Real.rpow_add ha]
+      congr 2
+      ring
+
+private theorem fixedBoundary_lt {K : ℕ → ℕ} (hK : sublinearFactors K)
+    {ε M δ : ℝ} (hε : 0 < ε) (hδ : 0 < δ) (L : ℕ) :
+    ∀ᶠ N in atTop, ∀ n ∈ tracePowerWindow K s ε M N,
+      edgeScale N (K N) ^ (-((E : ℝ) - s) / 2) *
+        markedCornerBoundarySum (sideDimensions A) (retainedIncidence A) n L < δ := by
+  obtain ⟨C, _, hbound⟩ :=
     markedCornerBoundarySum_compact_bound (sideDimensions A) (retainedIncidence A) (M := M) hε
   let a : ℕ → ℝ := fun N => edgeScale N (K N)
   have ha : Tendsto a atTop atTop := edgeScale_tendsto_atTop hK
-  have hi : Tendsto (fun N => (a N)⁻¹) atTop (𝓝 0) := ha.inv_tendsto_atTop
-  have hscale : Tendsto (fun N => C * (((L : ℝ) + 1) * (a N)⁻¹) ^ (1 / 4 : ℝ))
+  have hlim : Tendsto (fun N => C * (((L : ℝ) + 1) * (a N)⁻¹) ^ (1 / 4 : ℝ))
       atTop (𝓝 0) := by
+    have hi : Tendsto (fun N => (a N)⁻¹) atTop (𝓝 0) := ha.inv_tendsto_atTop
     have hm : Tendsto (fun N => ((L : ℝ) + 1) * (a N)⁻¹) atTop (𝓝 0) := by
       simpa only [mul_zero] using hi.const_mul ((L : ℝ) + 1)
     simpa only [mul_zero] using (hm.rpow_const_nhds_zero (by norm_num : (0 : ℝ) < 1 / 4)).const_mul C
-  intro δ hδ
-  filter_upwards [ha.eventually_ge_atTop 1,
-    ha.eventually_ge_atTop (2 * (L : ℝ) / ε), hscale.eventually (Iio_mem_nhds hδ)]
-    with N ha1 haL hsmall
-  intro n hn
+  filter_upwards [ha.eventually_ge_atTop 1, ha.eventually_ge_atTop (2 * (L : ℝ) / ε),
+    hlim.eventually (Iio_mem_nhds hδ)] with N ha1 haL hsmall n hn
   have ha0 : 0 < a N := zero_lt_one.trans_le ha1
   have hη : 2 * ((L : ℝ) / a N) ≤ ε := by
     rw [← mul_div_assoc]
-    exact (div_le_iff₀ ha0).mpr (by
-      simpa only [mul_comm ε (a N)] using (div_le_iff₀ hε).mp haL)
-  have hfloor : ⌊((L : ℝ) / a N * a N)⌋₊ = L := by
-    rw [div_mul_cancel₀ _ ha0.ne', Nat.floor_natCast]
+    exact (div_le_iff₀ ha0).2 (by simpa only [mul_comm ε (a N)] using (div_le_iff₀ hε).1 haL)
   have hb := hbound n ha1 (div_nonneg (Nat.cast_nonneg L) ha0.le) hη
     (fun r => (hn r).2.1) (fun r => (hn r).2.2)
-  rw [hfloor, edge_card A, Fintype.card_fin] at hb
   have heq : (L : ℝ) / a N + (a N)⁻¹ = ((L : ℝ) + 1) * (a N)⁻¹ := by
     rw [div_eq_mul_inv, add_mul, one_mul]
-  rw [heq] at hb
-  have hpos : 0 ≤ a N ^ (-((E : ℝ) - s) / 2) *
-      markedCornerBoundarySum (sideDimensions A) (retainedIncidence A) n L := by
-    apply mul_nonneg (Real.rpow_nonneg ha0.le _)
-    unfold markedCornerBoundarySum
-    exact Finset.sum_nonneg fun m _ => by
-      split_ifs
-      · exact markedCornerGraphTerm_nonneg _ _ _ _ m
-      · exact le_rfl
-  change ‖a N ^ (-((E : ℝ) - s) / 2) *
-    markedCornerBoundarySum (sideDimensions A) (retainedIncidence A) n L - 0‖ < δ
-  rw [Real.norm_eq_abs, sub_zero, abs_of_nonneg hpos]
+  rw [div_mul_cancel₀ _ ha0.ne', Nat.floor_natCast, edge_card A, Fintype.card_fin, heq] at hb
   simpa only [neg_div] using hb.trans_lt hsmall
 
 set_option maxHeartbeats 1600000 in
@@ -100,185 +99,196 @@ theorem fixedDiagramLimit_of_local_coefficients {K : ℕ → ℕ} (hK : sublinea
   let a : ℕ → ℝ := fun N => edgeScale N (K N)
   let b : ℕ → ℝ := fun N => (N : ℝ) ^ (-(h : ℝ))
   let W := tracePowerWindow K s ε M
-  let f : Finset A.map.Edge → ℕ → (Fin s → ℕ) → ℝ :=
-    fun J N n => ∑ m : LiteralSideCounts d n, b N * coeff (K N) J n m
+  let w (J : Finset A.map.Edge) (n : Fin s → ℕ) (m : LiteralSideCounts d n) :=
+    markedCornerGraphTerm d S J n m
+  let f (J : Finset A.map.Edge) (N : ℕ) (n : Fin s → ℕ) :=
+    ∑ m : LiteralSideCounts d n, b N * coeff (K N) J n m
+  let P (N : ℕ) (n : Fin s → ℕ) :=
+    (8 * Real.pi ^ (3 / 2 : ℝ)) ^ (-(h : ℝ)) * integral A (normalizedPowers N (K N) n)
   have ha : Tendsto a atTop atTop := edgeScale_tendsto_atTop hK
-  have hRiemann : UniformlyCloseOn atTop W (fun N n => normalizedMarkedGraphSum A (a N) n)
-      (fun N n => ∫ y, integrand A (normalizedPowers N (K N) n) y) := by
-    intro δ hδ
-    filter_upwards [side_sum_limit_comp A ε M hε hεM ha δ hδ] with N hN
-    intro n hn
-    rw [Real.norm_eq_abs, rawIntegral_eq]
-    exact hN n (fun r => (hn r).2)
-  have hE : E ≤ 3 * h + s := by
-    have he := A.edge_le_three_defect_add_marks
-    omega
-  suffices hmain : UniformlyCloseOn atTop W (fun N n => ∑ J, f J N n)
-      (fun N n => if E = 3 * h + s then
-        (8 * Real.pi ^ (3 / 2 : ℝ)) ^ (-(h : ℝ)) *
-          integral A (normalizedPowers N (K N) n) else 0) by
-    simpa only [f, b, W, d, Finset.mul_sum] using hmain
-  apply retainedSector_sum_limit W E s h hE
-  · intro J hstrict
+  have hb (N : ℕ) : 0 ≤ b N := Real.rpow_nonneg (Nat.cast_nonneg N) _
+  have hw (J n m) : 0 ≤ w J n m := markedCornerGraphTerm_nonneg _ _ _ _ m
+  have hcoef' (N : ℕ) (hN : 0 < N) (J n m) :
+      |b N * coeff (K N) J n m| ≤ C * (b N * ((K N : ℝ) + 1) ^ h) * w J n m := by
+    rw [abs_mul, abs_of_nonneg (hb N)]
+    simpa only [mul_left_comm C (b N), mul_assoc] using
+      mul_le_mul_of_nonneg_left (hcoef (K N) (hK.1 N hN) J n m) (hb N)
+  have hsum (J : Finset A.map.Edge) :
+      ∃ D : ℝ, 0 < D ∧ ∀ N, 1 ≤ a N → ∀ n ∈ W N,
+        (∑ m : LiteralSideCounts d n, w J n m) ≤ D * a N ^ (((E : ℝ) - s - J.card) / 2) := by
     obtain ⟨D, hD, hbound⟩ := markedCornerGraphSum_compact_bound d S J (M := M) hε
-    apply retainedSector_uniformly_zero hK h E s J.card hstrict W (f J) (C := C * D)
-    filter_upwards [eventually_gt_atTop 0, ha.eventually_ge_atTop 1] with N hN ha1
-    intro n hn
-    have hKN := hK.1 N hN
-    have hsum := hbound n ha1 (fun r => (hn r).2.1) (fun r => (hn r).2.2)
-    rw [edge_card A, Fintype.card_fin] at hsum
-    unfold f
+    refine ⟨D, hD, fun N ha1 n hn => ?_⟩
+    have hh := hbound n ha1 (fun r => (hn r).2.1) (fun r => (hn r).2.2)
+    rw [edge_card A, Fintype.card_fin, sub_right_comm _ (J.card : ℝ) s] at hh
+    exact hh
+  have hvanish (J : Finset A.map.Edge) (hstrict : E < 3 * h + s + J.card) :
+      UniformlyCloseOn atTop W (f J) (fun _ _ => 0) := by
+    obtain ⟨D, hD, hsumJ⟩ := hsum J
+    let t : ℝ := ((E : ℝ) - s - J.card) / 2
+    have ht : t - 3 * (h : ℝ) / 2 < 0 := by
+      have hr : (E : ℝ) < 3 * (h : ℝ) + s + J.card := by exact_mod_cast hstrict
+      dsimp [t]
+      linarith
+    have hlim : Tendsto (fun N => C * D * 4 ^ h * a N ^ (t - 3 * (h : ℝ) / 2)) atTop (𝓝 0) := by
+      simpa only [Function.comp_def, neg_neg, mul_zero] using
+        ((tendsto_rpow_neg_atTop (neg_pos.mpr ht)).comp ha).const_mul (C * D * 4 ^ h)
+    intro δ hδ
+    filter_upwards [eventually_gt_atTop 0, ha.eventually_ge_atTop 1,
+      hlim.eventually (Iio_mem_nhds hδ)] with N hN ha1 hsmall n hn
+    rw [Real.norm_eq_abs, sub_zero]
+    apply lt_of_le_of_lt _ hsmall
     calc
-      _ ≤ ∑ m : LiteralSideCounts d n, |b N * coeff (K N) J n m| :=
+      |f J N n| ≤ ∑ m : LiteralSideCounts d n, |b N * coeff (K N) J n m| :=
         Finset.abs_sum_le_sum_abs _ _
-      _ ≤ b N * (C * ((K N : ℝ) + 1) ^ h) * markedCornerGraphSum d S J n := by
-        unfold markedCornerGraphSum
+      _ ≤ (C * (b N * ((K N : ℝ) + 1) ^ h)) * ∑ m : LiteralSideCounts d n, w J n m := by
         rw [Finset.mul_sum]
-        apply Finset.sum_le_sum
-        intro m _
-        have hb : 0 ≤ b N := Real.rpow_nonneg (Nat.cast_nonneg N) _
-        rw [abs_mul, abs_of_nonneg hb, mul_assoc]
-        exact mul_le_mul_of_nonneg_left (hcoef (K N) hKN J n m) hb
-      _ ≤ b N * (C * ((K N : ℝ) + 1) ^ h) * (D * a N ^ (((E : ℝ) - J.card - s) / 2)) :=
-        mul_le_mul_of_nonneg_left hsum (by dsimp [b]; positivity)
-      _ = _ := by
-        have he : ((E : ℝ) - J.card - s) / 2 = ((E : ℝ) - s - J.card) / 2 := by ring
-        rw [he]
-        ring
-  · intro htyp
-    have hV : V = 2 * h + s := by omega
+        exact Finset.sum_le_sum fun m _ => hcoef' N hN J n m
+      _ ≤ C * (b N * ((K N : ℝ) + 1) ^ h) * (D * a N ^ t) :=
+        mul_le_mul_of_nonneg_left (hsumJ N ha1 n hn) (by positivity)
+      _ = C * D * (b N * ((K N : ℝ) + 1) ^ h * a N ^ t) := by ring
+      _ ≤ _ := by
+        rw [mul_assoc (C * D)]
+        exact mul_le_mul_of_nonneg_left (scaling_le hN (hK.1 N hN) h t) (by positivity)
+  have hlead (htyp : E = 3 * h + s) : UniformlyCloseOn atTop W (f ∅) P := by
     let t : ℝ := ((E : ℝ) - s) / 2
     let κ : ℝ := (4 * Real.pi) ^ (-(s : ℝ)) *
       (8 * Real.pi ^ (3 / 2 : ℝ)) ^ (-(h : ℝ))
+    let u (N : ℕ) (n : Fin s → ℕ) (m : LiteralSideCounts d n) := a N ^ (-t) * w ∅ n m
+    let B : ℝ := C * 4 ^ h + κ
     have hκ : 0 < κ := by dsimp [κ]; positivity
-    let g : (N : ℕ) → (n : Fin s → ℕ) → LiteralSideCounts d n → ℝ :=
-      fun N n m => (κ * a N ^ (-t)) * markedCornerGraphTerm d S ∅ n m
+    have hB : 0 ≤ B := by dsimp [B]; positivity
+    have hu (N n m) : 0 ≤ u N n m :=
+      mul_nonneg (Real.rpow_nonneg (by unfold a edgeScale alpha; positivity) _) (hw ∅ n m)
     have hmass (N : ℕ) (hN : 0 < N) :
         b N * retainedLeadingMass (K N) E s V = κ * a N ^ (-t) := by
       have ha0 := edgeScale_pos hN (hK.1 N hN)
-      have hm := retained_leading_dimensional_cancellation hN (hK.1 N hN) htyp hV
+      have hV : V = 2 * h + s := by omega
+      have hm : b N * a N ^ t * retainedLeadingMass (K N) E s V = κ :=
+        retained_leading_dimensional_cancellation hN (hK.1 N hN) htyp hV
       have hinv : a N ^ t * a N ^ (-t) = 1 := by
         rw [← Real.rpow_add ha0, add_neg_cancel, Real.rpow_zero]
       calc
         _ = (b N * a N ^ t * retainedLeadingMass (K N) E s V) * a N ^ (-t) := by
-          rw [show (b N * a N ^ t * retainedLeadingMass (K N) E s V) * a N ^ (-t) =
-            (b N * retainedLeadingMass (K N) E s V) * (a N ^ t * a N ^ (-t)) by ring,
-            hinv, mul_one]
-        _ = _ := by rw [show b N * a N ^ t * retainedLeadingMass (K N) E s V = κ from hm]
+          rw [mul_right_comm (b N), mul_assoc, hinv, mul_one]
+        _ = _ := by rw [hm]
     have hscale (N : ℕ) (hN : 0 < N) :
         b N * ((K N : ℝ) + 1) ^ h ≤ (4 : ℝ) ^ h * a N ^ (-t) := by
       have ha0 := edgeScale_pos hN (hK.1 N hN)
-      have hz : -((3 : ℝ) * (h : ℝ) - (E : ℝ) + s) / 2 = 0 := by
+      have hz : t - 3 * (h : ℝ) / 2 = 0 := by
+        dsimp [t]
         rw [htyp]
         push_cast
         ring
-      have hb := defect_scaling_le hN (hK.1 N hN) h E s
-      rw [hz, Real.rpow_zero, mul_one] at hb
-      have hmul := mul_le_mul_of_nonneg_right hb (Real.rpow_nonneg ha0.le (-t))
+      have hh := scaling_le hN (hK.1 N hN) h t
+      rw [hz, Real.rpow_zero, mul_one] at hh
+      have hmul := mul_le_mul_of_nonneg_right hh (Real.rpow_nonneg ha0.le (-t))
       change (b N * ((K N : ℝ) + 1) ^ h * a N ^ t) * a N ^ (-t) ≤ _ at hmul
-      rwa [mul_assoc (b N * ((K N : ℝ) + 1) ^ h),
-        ← Real.rpow_add ha0, add_neg_cancel, Real.rpow_zero, mul_one] at hmul
-    have hg (N : ℕ) (n : Fin s → ℕ) (m : LiteralSideCounts d n) : 0 ≤ g N n m := by
-      unfold g
-      exact mul_nonneg (mul_nonneg hκ.le
-        (Real.rpow_nonneg (by unfold a edgeScale alpha; positivity) _))
-        (markedCornerGraphTerm_nonneg _ _ _ _ _)
-    have hgsum (N : ℕ) (n : Fin s → ℕ) :
-        (∑ m : LiteralSideCounts d n, g N n m) = κ * normalizedMarkedGraphSum A (a N) n := by
-      simp only [g, normalizedMarkedGraphSum, markedGraphSum_eq_lattice, ← Finset.mul_sum,
-        markedCornerGraphSum, mul_assoc, t, neg_div, d, S]
+      have hinv : a N ^ t * a N ^ (-t) = 1 := by
+        rw [← Real.rpow_add ha0, add_neg_cancel, Real.rpow_zero]
+      rwa [mul_assoc (b N * ((K N : ℝ) + 1) ^ h), hinv, mul_one] at hmul
+    have hrough (N n m) (hN : 0 < N) :
+        |b N * coeff (K N) ∅ n m - κ * u N n m| ≤ B * u N n m := by
+      calc
+        _ ≤ |b N * coeff (K N) ∅ n m| + |κ * u N n m| := by
+          simpa using abs_sub_le (b N * coeff (K N) ∅ n m) 0 (κ * u N n m)
+        _ ≤ C * (b N * ((K N : ℝ) + 1) ^ h) * w ∅ n m + κ * u N n m := by
+          rw [abs_of_nonneg (mul_nonneg hκ.le (hu N n m))]
+          exact add_le_add (hcoef' N hN ∅ n m) le_rfl
+        _ ≤ C * (4 ^ h * a N ^ (-t)) * w ∅ n m + κ * u N n m :=
+          add_le_add (mul_le_mul_of_nonneg_right
+            (mul_le_mul_of_nonneg_left (hscale N hN) hC) (hw ∅ n m)) le_rfl
+        _ = _ := by dsimp [B, u]; ring
+    have hgsum (N n) : (∑ m : LiteralSideCounts d n, κ * u N n m) =
+        κ * normalizedMarkedGraphSum A (a N) n := by
+      simp only [u, w, normalizedMarkedGraphSum, markedGraphSum_eq_lattice,
+        ← Finset.mul_sum, markedCornerGraphSum, d, S, t, neg_div]
     have happrox : UniformlyCloseOn atTop W (f ∅)
-        (fun N n => ∑ m : LiteralSideCounts d n, g N n m) := by
-      apply retainedSideArray_sum_close d W (fun N n m => b N * coeff (K N) ∅ n m) g hg
-        (C := C * (4 : ℝ) ^ h / κ + 1)
-      · obtain ⟨D, hD, hbound⟩ := markedCornerGraphSum_compact_bound d S ∅ (M := M) hε
-        refine ⟨κ * D, by positivity, ?_⟩
-        filter_upwards [ha.eventually_ge_atTop 1] with N ha1
-        intro n hn
-        have ha0 : 0 < a N := zero_lt_one.trans_le ha1
-        have hsum := hbound n ha1 (fun r => (hn r).2.1) (fun r => (hn r).2.2)
-        rw [edge_card A, Fintype.card_fin, Finset.card_empty, Nat.cast_zero, sub_zero] at hsum
-        rw [Real.norm_eq_abs, abs_of_nonneg (Finset.sum_nonneg fun m _ => hg N n m), hgsum,
-          normalizedMarkedGraphSum, markedGraphSum_eq_lattice]
-        apply mul_le_mul_of_nonneg_left _ hκ.le
-        have hb := mul_le_mul_of_nonneg_left hsum (Real.rpow_nonneg ha0.le (-t))
-        change a N ^ (-t) * markedCornerGraphSum d S ∅ n ≤ a N ^ (-t) * (D * a N ^ t) at hb
-        rw [mul_left_comm (a N ^ (-t)) D,
-          ← Real.rpow_add ha0, neg_add_cancel, Real.rpow_zero, mul_one] at hb
-        simpa only [t, neg_div] using hb
-      · positivity
-      · filter_upwards [eventually_gt_atTop 0] with N hN
-        intro n hn m
-        have hcoefN := hcoef (K N) (hK.1 N hN) ∅ n m
-        let U := markedCornerGraphTerm d S ∅ n m
-        have hU : 0 ≤ U := markedCornerGraphTerm_nonneg _ _ _ _ _
+        (fun N n => κ * normalizedMarkedGraphSum A (a N) n) := by
+      obtain ⟨D, hD, hsum0⟩ := hsum ∅
+      intro δ hδ
+      let τ := δ / (D * κ + B + 1)
+      have hτ : 0 < τ := by dsimp [τ]; positivity
+      obtain ⟨L, hL⟩ := hinterior htyp τ hτ
+      filter_upwards [eventually_gt_atTop 0, ha.eventually_ge_atTop 1,
+        fixedBoundary_lt A hK (M := M) hε hτ L] with N hN ha1 hsmall n hn
+      have ha0 : 0 < a N := zero_lt_one.trans_le ha1
+      have htotal : (∑ m : LiteralSideCounts d n, u N n m) ≤ D := by
+        have hh := hsum0 N ha1 n hn
+        rw [Finset.card_empty, Nat.cast_zero, sub_zero] at hh
+        change _ ≤ D * a N ^ t at hh
+        simp only [u, ← Finset.mul_sum]
         calc
-          _ ≤ |b N * coeff (K N) ∅ n m| + |g N n m| := by
-            simpa using abs_sub_le (b N * coeff (K N) ∅ n m) 0 (g N n m)
-          _ ≤ b N * (C * ((K N : ℝ) + 1) ^ h * U) + g N n m := by
-            rw [abs_mul, abs_of_nonneg (show 0 ≤ b N by dsimp [b]; positivity),
-              abs_of_nonneg (hg N n m)]
-            exact add_le_add (mul_le_mul_of_nonneg_left hcoefN
-              (show 0 ≤ b N by dsimp [b]; positivity)) le_rfl
-          _ = C * (b N * ((K N : ℝ) + 1) ^ h) * U + g N n m := by ring
-          _ ≤ C * ((4 : ℝ) ^ h * a N ^ (-t)) * U + g N n m :=
-            add_le_add (mul_le_mul_of_nonneg_right
-              (mul_le_mul_of_nonneg_left (hscale N hN) hC) hU) le_rfl
-          _ = _ := by dsimp [g, U]; field_simp [hκ.ne']
-      · intro η hη
-        obtain ⟨L, hL⟩ := hinterior htyp η hη
-        refine ⟨L, ?_⟩
-        filter_upwards [eventually_gt_atTop 0] with N hN
-        intro n hn m hm
-        have h := hL (K N) (hK.1 N hN) n m hm
-        have hb : 0 ≤ b N := by dsimp [b]; positivity
-        have h' := mul_le_mul_of_nonneg_left h hb
-        rw [show b N * (η * (retainedLeadingMass (K N) E s V *
-          markedCornerGraphTerm d S ∅ n m)) = η * g N n m by
-            dsimp [g]; rw [← hmass N hN]; ring] at h'
-        rw [← abs_of_nonneg hb, ← abs_mul, mul_sub,
-          ← mul_assoc (b N) (retainedLeadingMass (K N) E s V), hmass N hN] at h'
-        exact h'
-      · intro L δ hδ
-        have hsmall := fixedCutoff_lattice_tends_to_zero A hK (M := M) hε L (δ / κ) (by positivity)
-        filter_upwards [hsmall] with N hN
-        intro n hn
-        let U := fun m : LiteralSideCounts d n => markedCornerGraphTerm d S ∅ n m
-        have hU (m : LiteralSideCounts d n) : 0 ≤ U m := markedCornerGraphTerm_nonneg _ _ _ _ _
-        have hle : (∑ m : LiteralSideCounts d n, if ∃ σ, m.val σ < L then g N n m else 0) ≤
-            κ * (a N ^ (-t) * markedCornerBoundarySum d S n L) := by
-          unfold markedCornerBoundarySum
-          rw [← mul_assoc, Finset.mul_sum]
-          apply Finset.sum_le_sum
-          intro m _
-          by_cases hm : ∃ σ, m.val σ < L
-          · rw [if_pos hm, if_pos (hm.imp fun σ hσ => hσ.le)]
-          · rw [if_neg hm]
-            exact mul_nonneg (mul_nonneg hκ.le
-              (Real.rpow_nonneg (by unfold a edgeScale alpha; positivity) _))
-              (by split_ifs <;> first | exact hU m | exact le_rfl)
-        have hnonneg : 0 ≤ ∑ m : LiteralSideCounts d n,
-            if ∃ σ, m.val σ < L then g N n m else 0 :=
-          Finset.sum_nonneg fun m _ => by split_ifs <;> first | exact hg N n m | exact le_rfl
-        have hb : a N ^ (-t) * markedCornerBoundarySum d S n L < δ / κ := by
-          apply (le_abs_self _).trans_lt
-          simpa only [a, t, neg_div, Real.norm_eq_abs, sub_zero] using hN n hn
-        rw [Real.norm_eq_abs, sub_zero, abs_of_nonneg hnonneg]
-        exact hle.trans_lt ((mul_lt_mul_of_pos_left hb hκ).trans_eq
-          (by field_simp [hκ.ne']))
+          _ ≤ a N ^ (-t) * (D * a N ^ t) := mul_le_mul_of_nonneg_left hh (by positivity)
+          _ = D := by rw [mul_left_comm, ← Real.rpow_add ha0, neg_add_cancel, Real.rpow_zero, mul_one]
+      let cut (m : LiteralSideCounts d n) := if ∃ σ, m.val σ ≤ L then u N n m else 0
+      have hcut : (∑ m : LiteralSideCounts d n, cut m) < τ := by
+        simpa only [cut, u, mul_ite, mul_zero, Finset.mul_sum, markedCornerBoundarySum,
+          w, d, S, t, neg_div] using hsmall n hn
+      have hterm (m : LiteralSideCounts d n) :
+          |b N * coeff (K N) ∅ n m - κ * u N n m| ≤ τ * κ * u N n m + B * cut m := by
+        by_cases hm : ∃ σ, m.val σ ≤ L
+        · simpa only [cut, if_pos hm] using
+            (hrough N n m hN).trans
+              (le_add_of_nonneg_left (mul_nonneg (mul_nonneg hτ.le hκ.le) (hu N n m)))
+        · have hh := mul_le_mul_of_nonneg_left
+            (hL (K N) (hK.1 N hN) n m (fun σ => by
+              have hσ : ¬ m.val σ ≤ L := fun hσ => hm ⟨σ, hσ⟩
+              omega)) (hb N)
+          have hright : b N * (τ * (retainedLeadingMass (K N) E s V * w ∅ n m)) =
+              τ * κ * u N n m := by
+            rw [show b N * (τ * (retainedLeadingMass (K N) E s V * w ∅ n m)) =
+              τ * (b N * retainedLeadingMass (K N) E s V) * w ∅ n m by ring, hmass N hN]
+            dsimp [u]
+            ring
+          change _ ≤ b N * (τ * (retainedLeadingMass (K N) E s V * w ∅ n m)) at hh
+          rw [hright, ← abs_of_nonneg (hb N), ← abs_mul, mul_sub,
+            ← mul_assoc (b N) (retainedLeadingMass (K N) E s V), hmass N hN] at hh
+          simpa only [cut, if_neg hm, mul_zero, add_zero, u, mul_assoc] using hh
+      change ‖(∑ m : LiteralSideCounts d n, b N * coeff (K N) ∅ n m) -
+        κ * normalizedMarkedGraphSum A (a N) n‖ < δ
+      rw [Real.norm_eq_abs, ← hgsum, ← Finset.sum_sub_distrib]
+      calc
+        _ ≤ ∑ m : LiteralSideCounts d n, |b N * coeff (K N) ∅ n m - κ * u N n m| :=
+          Finset.abs_sum_le_sum_abs _ _
+        _ ≤ ∑ m : LiteralSideCounts d n, (τ * κ * u N n m + B * cut m) :=
+          Finset.sum_le_sum fun m _ => hterm m
+        _ = τ * κ * (∑ m : LiteralSideCounts d n, u N n m) +
+            B * (∑ m : LiteralSideCounts d n, cut m) := by
+          simp only [Finset.sum_add_distrib, Finset.mul_sum]
+        _ ≤ τ * κ * D + B * τ := add_le_add
+          (mul_le_mul_of_nonneg_left htotal (by positivity))
+          (mul_le_mul_of_nonneg_left hcut.le hB)
+        _ < δ := by
+          have hτδ : τ * (D * κ + B + 1) = δ := div_mul_cancel₀ _ (by positivity)
+          nlinarith
     apply happrox.trans
     intro δ hδ
-    filter_upwards [hRiemann (δ / κ) (by positivity)] with N hN
-    intro n hn
-    rw [hgsum, integral]
-    have hN' := hN n hn
-    rw [← mul_assoc ((8 * Real.pi ^ (3 / 2 : ℝ)) ^ (-(h : ℝ))),
-      mul_comm ((8 * Real.pi ^ (3 / 2 : ℝ)) ^ (-(h : ℝ))) ((4 * Real.pi) ^ (-(s : ℝ)))]
-    change ‖κ * normalizedMarkedGraphSum A (a N) n -
-      κ * ∫ y, integrand A (normalizedPowers N (K N) n) y‖ < δ
-    rw [← mul_sub, Real.norm_eq_abs, abs_mul, abs_of_nonneg hκ.le]
-    exact (mul_lt_mul_of_pos_left (by simpa only [a, Real.norm_eq_abs] using hN') hκ).trans_eq
-      (by field_simp [hκ.ne'])
+    filter_upwards [side_sum_limit_comp A ε M hε hεM ha (δ / κ) (div_pos hδ hκ)]
+      with N hN n hn
+    rw [Real.norm_eq_abs]
+    have h := hN n (fun r => (hn r).2)
+    change |normalizedMarkedGraphSum A (a N) n -
+      (4 * Real.pi) ^ s * integral A (normalizedPowers N (K N) n)| < δ / κ at h
+    have hP : P N n = κ * ((4 * Real.pi) ^ s * integral A (normalizedPowers N (K N) n)) := by
+      dsimp [P, κ]
+      rw [Real.rpow_neg (by positivity : 0 ≤ 4 * Real.pi), Real.rpow_natCast]
+      field_simp
+    rw [hP, ← mul_sub, abs_mul, abs_of_nonneg hκ.le]
+    simpa only [mul_comm] using (lt_div_iff₀ hκ).mp h
+  have hE : E ≤ 3 * h + s := by have hh := A.edge_le_three_defect_add_marks; omega
+  have hEach (J : Finset A.map.Edge) : UniformlyCloseOn atTop W (f J)
+      (fun N n => if E = 3 * h + s ∧ J = ∅ then P N n else 0) := by
+    by_cases ht : E = 3 * h + s
+    · by_cases hJ : J = ∅
+      · subst J
+        simpa [ht] using hlead ht
+      · have hp : 0 < J.card := Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr hJ)
+        simpa only [hJ, and_false, if_false] using hvanish J (by omega)
+    · simpa only [ht, false_and, if_false] using hvanish J (by omega)
+  have hSum := uniformlyCloseOn_finset_sum (Finset.univ : Finset (Finset A.map.Edge)) f
+    (fun J N n => if E = 3 * h + s ∧ J = ∅ then P N n else 0) (fun J _ => hEach J)
+  by_cases ht : E = 3 * h + s <;>
+    simpa [ht, Finset.sum_ite_eq', f, b, d, W, P, Finset.mul_sum] using hSum
 
 end
 end GinibreProducts.Limits.RetainedGraphIntegral

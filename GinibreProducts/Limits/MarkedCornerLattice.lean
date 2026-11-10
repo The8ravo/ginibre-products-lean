@@ -1,5 +1,7 @@
-import GinibreProducts.Estimates.FixedSingularFace
-import GinibreProducts.Limits.FaceConvolution
+import GinibreProducts.Estimates.SingularRegularStability
+import GinibreProducts.Estimates.FaceLattice
+import Mathlib.Algebra.Order.Antidiag.Finsupp
+import Mathlib.RingTheory.PowerSeries.Basic
 
 /-! The lattice for retained diagrams has two strip coordinates per edge
 and one separate restored-corner coordinate per face. -/
@@ -12,6 +14,84 @@ noncomputable section
 
 open Estimates
 
+/-- Recover the marked count in one literal face-count fiber. -/
+def singleFaceSideCount {d n : ℕ} (m : SingleFaceCounts d n)
+    (i : Option (Fin d)) : ℕ :=
+  match i with
+  | none => n - ∑ j, (m.val j).val
+  | some j => (m.val j).val
+
+theorem sum_singleFaceSideCount {d n : ℕ} (m : SingleFaceCounts d n) :
+    (∑ i, singleFaceSideCount m i) = n := by
+  simp only [Fintype.sum_option, singleFaceSideCount]
+  exact Nat.sub_add_cancel m.property
+
+/-- A finite face convolution with the original side occurrences as indices. -/
+def singleFaceKernelSum (d n : ℕ) (w : Option (Fin d) → ℕ → ℝ) : ℝ :=
+  ∑ m : SingleFaceCounts d n, ∏ i, w i (singleFaceSideCount m i)
+
+variable {Face : Type*} [Fintype Face] [DecidableEq Face] in
+
+/-- Any product of independent side weights factors over the literal face
+constraints, with no lost coordinate or additional multiplicity. -/
+theorem sum_literalSideCounts_prod (d n : Face → ℕ)
+    (w : FaceSide d → ℕ → ℝ) :
+    (∑ m : LiteralSideCounts d n, ∏ σ, w σ (m.val σ)) =
+      ∏ f, singleFaceKernelSum (d f) (n f) (fun i => w ⟨f, i⟩) := by
+  classical
+  have hCount (m : AdmissibleFaceCounts d n) (f : Face) (i : Option (Fin (d f))) :
+      (sideCountFiberEquiv d n m).val ⟨f, i⟩ =
+        singleFaceSideCount (admissibleFaceCountsEquivPi d n m f) i := by
+    cases i <;> rfl
+  rw [← (sideCountFiberEquiv d n).sum_comp (fun m => ∏ σ, w σ (m.val σ))]
+  simp only [Fintype.prod_sigma]
+  simp_rw [hCount]
+  exact sum_admissibleFaceCounts_prod d n
+    (fun f m => ∏ i, w ⟨f, i⟩ (singleFaceSideCount m i))
+
+/-- The actual face counts are exactly all finitely supported assignments
+whose total is the prescribed perimeter. -/
+def singleFaceCountsEquivAntidiag (d n : ℕ) :
+    SingleFaceCounts d n ≃
+      ↥(Finset.finsuppAntidiag (Finset.univ : Finset (Option (Fin d))) n) where
+  toFun m := ⟨Finsupp.equivFunOnFinite.symm (singleFaceSideCount m), by
+    simpa only [Finset.mem_finsuppAntidiag, Finsupp.coe_equivFunOnFinite_symm,
+      Finset.subset_univ, and_true] using sum_singleFaceSideCount m⟩
+  invFun l :=
+    have hsum : (∑ i, l.val i) = n := (Finset.mem_finsuppAntidiag.mp l.property).1
+    ⟨fun j => ⟨l.val (some j), Nat.lt_succ_of_le
+      ((Finset.single_le_sum (f := l.val) (fun _ _ => Nat.zero_le _)
+        (Finset.mem_univ (some j))).trans_eq hsum)⟩, by
+      rw [Fintype.sum_option] at hsum
+      change (∑ j : Fin d, l.val (some j)) ≤ n
+      omega⟩
+  left_inv _ := rfl
+  right_inv l := by
+    apply Subtype.ext
+    ext i
+    cases i with
+    | some j => rfl
+    | none =>
+      have hsum : (∑ i, l.val i) = n := (Finset.mem_finsuppAntidiag.mp l.property).1
+      simp only [Fintype.sum_option] at hsum
+      change n - ∑ j : Fin d, l.val (some j) = l.val none
+      omega
+
+/-- The face convolution is literally a coefficient of the finite product
+over its original side occurrences.  No analytic evaluation is involved. -/
+theorem singleFaceKernelSum_eq_coeff_prod (d n : ℕ)
+    (w : Option (Fin d) → ℕ → ℝ) :
+    singleFaceKernelSum d n w =
+      PowerSeries.coeff n (∏ i : Option (Fin d), PowerSeries.mk (w i)) := by
+  classical
+  unfold singleFaceKernelSum
+  rw [PowerSeries.coeff_prod]
+  simp only [PowerSeries.coeff_mk]
+  conv_rhs => rw [← Finset.sum_coe_sort]
+  apply Fintype.sum_equiv (singleFaceCountsEquivAntidiag d n)
+  intro m
+  rfl
+
 def markedCornerLatticeWeight (q : ℕ) : ℝ :=
   ((q : ℝ) + 1) ^ (-(1 : ℝ) / 2)
 
@@ -19,42 +99,92 @@ theorem markedCornerLatticeWeight_nonneg (q : ℕ) : 0 ≤ markedCornerLatticeWe
   unfold markedCornerLatticeWeight
   positivity
 
-private theorem coeff_mul_le_of_coeff_le {f g h i : PowerSeries ℝ}
-    (hf : ∀ n, 0 ≤ PowerSeries.coeff n f)
-    (hg : ∀ n, PowerSeries.coeff n f ≤ PowerSeries.coeff n g)
-    (hh : ∀ n, 0 ≤ PowerSeries.coeff n h)
-    (hi : ∀ n, PowerSeries.coeff n h ≤ PowerSeries.coeff n i) (n : ℕ) :
-    PowerSeries.coeff n (f * h) ≤ PowerSeries.coeff n (g * i) := by
+private theorem coeff_mul_mono_left {f g h : PowerSeries ℝ}
+    (hfg : ∀ n, PowerSeries.coeff n f ≤ PowerSeries.coeff n g)
+    (hh : ∀ n, 0 ≤ PowerSeries.coeff n h) (n : ℕ) :
+    PowerSeries.coeff n (f * h) ≤ PowerSeries.coeff n (g * h) := by
   simp only [PowerSeries.coeff_mul]
-  exact Finset.sum_le_sum fun p _ => mul_le_mul (hg p.1) (hi p.2) (hh p.2)
-    ((hf p.1).trans (hg p.1))
+  exact Finset.sum_le_sum fun p _ => mul_le_mul_of_nonneg_right (hfg p.1) (hh p.2)
 
-private theorem coeff_prod_nonneg {ι : Type*} (s : Finset ι)
-    (f : ι → PowerSeries ℝ) (hf : ∀ i ∈ s, ∀ n, 0 ≤ PowerSeries.coeff n (f i))
-    (n : ℕ) : 0 ≤ PowerSeries.coeff n (∏ i ∈ s, f i) := by
-  classical
-  rw [PowerSeries.coeff_prod]
-  exact Finset.sum_nonneg fun k _ => Finset.prod_nonneg fun i hi => hf i hi (k i)
+private theorem coeff_mul_nonneg {f g : PowerSeries ℝ}
+    (hf : ∀ n, 0 ≤ PowerSeries.coeff n f) (hg : ∀ n, 0 ≤ PowerSeries.coeff n g)
+    (n : ℕ) : 0 ≤ PowerSeries.coeff n (f * g) := by
+  simpa using coeff_mul_mono_left (f := 0) (by simpa using hf) hg n
 
 private theorem coeff_pow_nonneg {f : PowerSeries ℝ} (hf : ∀ n, 0 ≤ PowerSeries.coeff n f)
     (k n : ℕ) : 0 ≤ PowerSeries.coeff n (f ^ k) := by
-  simpa only [Finset.prod_const, Finset.card_univ, Fintype.card_fin] using
-    (coeff_prod_nonneg (Finset.univ : Finset (Fin k)) (fun _ => f) (fun _ _ => hf) n)
+  rw [PowerSeries.coeff_pow]
+  exact Finset.sum_nonneg fun l _ => Finset.prod_nonneg fun i _ => hf (l i)
 
-private theorem coeff_singular_pow (k n : ℕ) :
-    PowerSeries.coeff n (PowerSeries.mk singularSideWeight ^ k) =
-      singularFaceConvolution k n :=
-  (replicateKernelFaceConvolution_eq_coeff_pow k n singularSideWeight).symm
+private theorem coeff_mk_mul (w : ℕ → ℝ) (f : PowerSeries ℝ) (n : ℕ) :
+    PowerSeries.coeff n (PowerSeries.mk w * f) =
+      ∑ i ∈ Finset.range (n + 1), w i * PowerSeries.coeff (n - i) f := by
+  rw [PowerSeries.coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
+  simp
+
+private theorem coeff_mk_mul_le_of_bound (w : ℕ → ℝ) (hw : ∀ i, 0 ≤ w i)
+    (f : PowerSeries ℝ) (g : ℕ → ℝ) (C : ℝ)
+    (hf : ∀ n, PowerSeries.coeff n f ≤ C * g n) (n : ℕ) :
+    PowerSeries.coeff n (PowerSeries.mk w * f) ≤
+      C * ∑ i ∈ Finset.range (n + 1), w i * g (n - i) := by
+  rw [coeff_mk_mul, Finset.mul_sum]
+  exact Finset.sum_le_sum fun i _ => by
+    rw [mul_left_comm C]
+    exact mul_le_mul_of_nonneg_left (hf _) (hw i)
+
+private theorem singular_fractional_convolution_le (e : ℝ) (he : -(3 : ℝ) / 4 ≤ e) (n : ℕ) :
+    (∑ i ∈ Finset.range (n + 1), singularSideWeight i * fractionalWeight e (n - i)) ≤
+      16 * fractionalWeight (e + 1 / 4) n := by
+  simpa only [show (-1 / 2 : ℝ) + (e + 3 / 4) = e + 1 / 4 by ring] using
+    fractionalWeight_convolution_of_singular_le he singularSideWeight singularSideWeight_nonneg
+      (n - ·) (fun i _ => Nat.sub_le n i) (singularSideWeight_self_convolution_le n)
+
+/-- A fixed power of the singular series has the expected power bound. -/
+private theorem coeff_singularPow_fixed_bound (k : ℕ) (hk : 1 ≤ k) :
+    ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ,
+      PowerSeries.coeff n (PowerSeries.mk singularSideWeight ^ k) ≤
+        C * fractionalWeight ((k : ℝ) / 4 - 1) n := by
+  induction k, hk using Nat.le_induction with
+  | base =>
+    refine ⟨1, by norm_num, fun n => ?_⟩
+    norm_num [fractionalWeight, singularSideWeight]
+  | succ k hk ih =>
+    obtain ⟨C, hC, hb⟩ := ih
+    let e : ℝ := (k : ℝ) / 4 - 1
+    have he : -(3 : ℝ) / 4 ≤ e := by
+      have h : (1 : ℝ) ≤ (k : ℝ) := by exact_mod_cast hk
+      dsimp [e]
+      linarith
+    have he' : e + 1 / 4 = ((k + 1 : ℕ) : ℝ) / 4 - 1 := by push_cast; dsimp [e]; ring
+    refine ⟨16 * C, by positivity, fun n => ?_⟩
+    rw [pow_succ', ← he']
+    refine (coeff_mk_mul_le_of_bound _ singularSideWeight_nonneg _ _ C hb n).trans ?_
+    calc
+      _ ≤ C * (16 * fractionalWeight (e + 1 / 4) n) :=
+        mul_le_mul_of_nonneg_left (singular_fractional_convolution_le e he n) hC.le
+      _ = _ := by ring
+
+private theorem coeff_regularPow_mul_le_of_bound
+    (f : PowerSeries ℝ) (e C : ℝ) (he : -(3 : ℝ) / 4 ≤ e) (hC : 0 ≤ C)
+    (hf : ∀ n, PowerSeries.coeff n f ≤ C * fractionalWeight e n) (r n : ℕ) :
+    PowerSeries.coeff n (PowerSeries.mk sideWeight ^ r * f) ≤
+      22 ^ r * C * fractionalWeight e n := by
+  induction r generalizing n with
+  | zero => simpa using hf n
+  | succ r ih =>
+    rw [pow_succ', mul_assoc]
+    refine (coeff_mk_mul_le_of_bound _ sideWeight_nonneg _ _ _ ih n).trans ?_
+    calc
+      _ ≤ (22 ^ r * C) * (22 * fractionalWeight e n) :=
+        mul_le_mul_of_nonneg_left (sideWeight_fractionalWeight_convolution_le e he n) (by positivity)
+      _ = _ := by rw [pow_succ]; ring
 
 /-- Splitting the marked coordinate into two virtual quarter-power
 coordinates yields a coefficientwise majorant, also at degree zero. -/
-theorem markedCornerLatticeWeight_le_two_singular (n : ℕ) :
-    markedCornerLatticeWeight n ≤ singularFaceConvolution 2 n := by
-  have hOne (q : ℕ) :
-      singularFaceConvolution 1 q = singularSideWeight q := by
-    rw [← coeff_singular_pow, pow_one, PowerSeries.coeff_mk]
-  rw [show (2 : ℕ) = 1 + 1 by decide, singularFaceConvolution_succ]
-  simp_rw [hOne]
+private theorem markedCornerLatticeWeight_le_two_singular (n : ℕ) :
+    markedCornerLatticeWeight n ≤ PowerSeries.coeff n (PowerSeries.mk singularSideWeight ^ 2) := by
+  rw [pow_two, coeff_mk_mul]
+  simp only [PowerSeries.coeff_mk]
   have hbase : 0 < (n : ℝ) + 1 := by positivity
   have hW (q : ℕ) (hq : q ≤ n) : singularSideWeight n ≤ singularSideWeight q := by
     unfold singularSideWeight
@@ -65,12 +195,9 @@ theorem markedCornerLatticeWeight_le_two_singular (n : ℕ) :
         ∑ _q ∈ Finset.range (n + 1), singularSideWeight n * singularSideWeight n := by
       simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul, Nat.cast_add, Nat.cast_one]
       unfold markedCornerLatticeWeight singularSideWeight
-      symm
-      calc
-        _ = ((n : ℝ) + 1) ^ (1 : ℝ) *
-            ((n : ℝ) + 1) ^ (-(3 : ℝ) / 4 + -(3 : ℝ) / 4) := by
-          rw [Real.rpow_one, Real.rpow_add hbase]
-        _ = _ := by rw [← Real.rpow_add hbase]; norm_num
+      rw [← Real.rpow_add hbase, ← Real.rpow_one_add' hbase.le
+        (by norm_num : (1 : ℝ) + (-(3 : ℝ) / 4 + -(3 : ℝ) / 4) ≠ 0)]
+      norm_num
     _ ≤ _ := by
       apply Finset.sum_le_sum
       intro q hq
@@ -94,9 +221,10 @@ theorem markedCornerFaceKernel_nonneg {d : ℕ} (R : Finset (Fin d))
 
 /-- The distinguished corner adds two quarter-power factors to the
 majorant, independently of the positions of the regular sides. -/
-theorem markedCornerFaceSum_le_mixed (d n : ℕ) (R : Finset (Fin d)) :
+theorem markedCornerFaceSum_le_coeff (d n : ℕ) (R : Finset (Fin d)) :
     singleFaceKernelSum d n (markedCornerFaceKernel R) ≤
-      mixedFaceConvolution (Rᶜ.card + 2) R.card n := by
+      PowerSeries.coeff n (PowerSeries.mk sideWeight ^ R.card *
+        PowerSeries.mk singularSideWeight ^ (Rᶜ.card + 2)) := by
   classical
   let f : PowerSeries ℝ := PowerSeries.mk markedCornerLatticeWeight
   let g : PowerSeries ℝ := PowerSeries.mk singularSideWeight
@@ -111,24 +239,16 @@ theorem markedCornerFaceSum_le_mixed (d n : ℕ) (R : Finset (Fin d)) :
     have hfilter : ({i : Fin d | i ∉ R} : Finset (Fin d)) = Rᶜ := by ext i; simp
     simp [hfilter]
   rw [singleFaceKernelSum_eq_coeff_prod, Fintype.prod_option, hp]
-  change PowerSeries.coeff n (f * (h ^ R.card * g ^ Rᶜ.card)) ≤ _
-  rw [mixedFaceConvolution, kernelFaceConvolution_eq_powerSeries_coeff]
-  simp only [List.map_append, List.map_replicate, List.prod_append, List.prod_replicate]
-  change _ ≤ PowerSeries.coeff n (h ^ R.card * g ^ (Rᶜ.card + 2))
+  change PowerSeries.coeff n (f * (h ^ R.card * g ^ Rᶜ.card)) ≤
+    PowerSeries.coeff n (h ^ R.card * g ^ (Rᶜ.card + 2))
   rw [show h ^ R.card * g ^ (Rᶜ.card + 2) = g ^ 2 * (h ^ R.card * g ^ Rᶜ.card) by
     rw [pow_add]; ac_rfl]
-  exact coeff_mul_le_of_coeff_le
-    (fun q => by simpa [f] using markedCornerLatticeWeight_nonneg q)
-    (fun q => by
-      rw [show PowerSeries.coeff q f = markedCornerLatticeWeight q by simp [f],
-        show PowerSeries.coeff q (g ^ 2) = singularFaceConvolution 2 q from coeff_singular_pow 2 q]
-      exact markedCornerLatticeWeight_le_two_singular q)
-    (fun q => by
-      rw [PowerSeries.coeff_mul]
-      exact Finset.sum_nonneg fun p _ => mul_nonneg
-        (coeff_pow_nonneg (by simp [h, sideWeight_nonneg]) _ _)
-        (coeff_pow_nonneg (by simp [g, (singularSideWeight_pos _).le]) _ _))
-    (fun _ => le_rfl) n
+  refine coeff_mul_mono_left ?_ (coeff_mul_nonneg
+    (coeff_pow_nonneg (by simp [h, sideWeight_nonneg]) _)
+    (coeff_pow_nonneg (by simp [g, (singularSideWeight_pos _).le]) _)) n
+  intro q
+  simpa only [f, PowerSeries.coeff_mk, g] using
+    markedCornerLatticeWeight_le_two_singular q
 
 /-- The fixed-face power bound is uniform in the perimeter and regular-side
 locations. The only dependence of the constant is on the number of singular sides. -/
@@ -136,16 +256,16 @@ theorem markedCornerFaceSum_bound (l : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∀ {d : ℕ} (n : ℕ) (R : Finset (Fin d)), Rᶜ.card = l →
       singleFaceKernelSum d n (markedCornerFaceKernel R) ≤
         (22 : ℝ) ^ R.card * C * ((n : ℝ) + 1) ^ ((l : ℝ) / 4 - 1 / 2) := by
-  obtain ⟨C, hC, hbound⟩ := singularFaceConvolution_fixed_bound (l + 2) (by omega)
+  obtain ⟨C, hC, hbound⟩ := coeff_singularPow_fixed_bound (l + 2) (by omega)
   refine ⟨C, hC, fun n R hR => ?_⟩
   have hExp : ((l + 2 : ℕ) : ℝ) / 4 - 1 = (l : ℝ) / 4 - 1 / 2 := by
     push_cast
     ring
   rw [hExp] at hbound
-  apply (markedCornerFaceSum_le_mixed _ n R).trans
+  apply (markedCornerFaceSum_le_coeff _ n R).trans
   rw [hR]
-  exact mixedFaceConvolution_le_of_singular_bound (l + 2) R.card _ C
-    (by linarith [Nat.cast_nonneg (α := ℝ) l]) hC.le hbound n
+  exact coeff_regularPow_mul_le_of_bound _ _ C
+    (by linarith [Nat.cast_nonneg (α := ℝ) l]) hC.le hbound R.card n
 
 private def cutoffWeight (b : ℕ) (w : ℕ → ℝ) (q : ℕ) : ℝ :=
   if q ≤ b then w q else 0
@@ -171,73 +291,48 @@ private theorem markedCornerFaceBoundarySum_le_singularCoeff (d n : ℕ)
   let f : PowerSeries ℝ := PowerSeries.mk markedCornerLatticeWeight
   let g : PowerSeries ℝ := PowerSeries.mk singularSideWeight
   let gCut : PowerSeries ℝ := PowerSeries.mk (cutoffWeight b singularSideWeight)
-  have hf (q : ℕ) : 0 ≤ PowerSeries.coeff q f := by
-    simpa only [f, PowerSeries.coeff_mk] using markedCornerLatticeWeight_nonneg q
-  have hg (q : ℕ) : 0 ≤ PowerSeries.coeff q g := by
-    simpa only [g, PowerSeries.coeff_mk] using (singularSideWeight_pos q).le
+  have hg (q : ℕ) : 0 ≤ PowerSeries.coeff q g := by simp [g, (singularSideWeight_pos q).le]
   have hCut (q : ℕ) : 0 ≤ PowerSeries.coeff q gCut := by
     simpa only [gCut, PowerSeries.coeff_mk] using
       cutoffWeight_nonneg b (fun t => (singularSideWeight_pos t).le) q
   have hfg (q : ℕ) : PowerSeries.coeff q f ≤ PowerSeries.coeff q (g ^ 2) := by
-    rw [coeff_singular_pow]
-    simpa only [f, PowerSeries.coeff_mk] using markedCornerLatticeWeight_le_two_singular q
-  rw [markedCornerFaceBoundarySum, singleFaceKernelSum_eq_coeff_prod]
+    simpa only [f, PowerSeries.coeff_mk, g] using
+      markedCornerLatticeWeight_le_two_singular q
+  rw [markedCornerFaceBoundarySum, singleFaceKernelSum_eq_coeff_prod, Fintype.prod_option]
   change _ ≤ PowerSeries.coeff n (gCut * g ^ (d + 1))
   cases i with
   | none =>
-    simp only [Fintype.prod_option, Option.some_ne_none, if_false,
-      markedCornerFaceKernel, Finset.notMem_empty, Finset.prod_const, Finset.card_univ,
-      Fintype.card_fin]
+    simp only [Option.some_ne_none, if_false, markedCornerFaceKernel,
+      Finset.notMem_empty, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
     change PowerSeries.coeff n (PowerSeries.mk (cutoffWeight b markedCornerLatticeWeight) * g ^ d)
       ≤ _
     rw [show gCut * g ^ (d + 1) = (gCut * g) * g ^ d by rw [pow_succ]; ac_rfl]
-    apply coeff_mul_le_of_coeff_le
-      (fun q => by
-        rw [PowerSeries.coeff_mk]
-        exact cutoffWeight_nonneg b markedCornerLatticeWeight_nonneg q)
-      _ (coeff_pow_nonneg hg d) (fun _ => le_rfl)
+    refine coeff_mul_mono_left ?_ (coeff_pow_nonneg hg d) n
     intro q
     by_cases hq : q ≤ b
     · rw [PowerSeries.coeff_mk, cutoffWeight, if_pos hq]
-      have h : markedCornerLatticeWeight q ≤ PowerSeries.coeff q (g * g) := by
-        simpa only [f, PowerSeries.coeff_mk, pow_two] using hfg q
-      refine h.trans_eq ?_
+      apply (by simpa only [f, PowerSeries.coeff_mk, pow_two] using hfg q :
+        markedCornerLatticeWeight q ≤ PowerSeries.coeff q (g * g)).trans_eq
       simp only [PowerSeries.coeff_mul, g, gCut, PowerSeries.coeff_mk]
       apply Finset.sum_congr rfl
       intro p hp
-      have hp' : p.1 + p.2 = q := Finset.mem_antidiagonal.mp hp
+      have := Finset.mem_antidiagonal.mp hp
       rw [cutoffWeight, if_pos (by omega : p.1 ≤ b)]
-    · rw [PowerSeries.coeff_mk, cutoffWeight, if_neg hq, PowerSeries.coeff_mul]
-      exact Finset.sum_nonneg fun p _ => mul_nonneg (hCut p.1) (hg p.2)
+    · rw [PowerSeries.coeff_mk, cutoffWeight, if_neg hq]
+      exact coeff_mul_nonneg hCut hg q
   | some i =>
-    rw [Fintype.prod_option]
-    have hne : (none : Option (Fin d)) ≠ some i := by intro h; cases h
-    simp only [if_neg hne, markedCornerFaceKernel, Finset.notMem_empty, if_false]
+    simp only [if_neg (Option.some_ne_none i).symm, if_false, markedCornerFaceKernel, Finset.notMem_empty]
     have hprod :
         (∏ j : Fin d, PowerSeries.mk (if some j = some i
           then cutoffWeight b singularSideWeight else singularSideWeight)) =
           gCut * g ^ (d - 1) := by
-      rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ i)]
-      rw [if_pos rfl]
-      apply congrArg (gCut * ·)
-      calc
-        _ = ∏ _j ∈ Finset.univ.erase i, g := by
-          apply Finset.prod_congr rfl
-          intro j hj
-          simp only [Option.some.injEq, if_neg (Finset.mem_erase.mp hj).1, g]
-        _ = _ := by simp
+      simp_rw [Option.some.injEq, apply_ite (PowerSeries.mk (R := ℝ))]
+      simp [Finset.prod_ite, Finset.filter_eq', Finset.filter_ne', g, gCut]
     rw [hprod]
     change PowerSeries.coeff n (f * (gCut * g ^ (d - 1))) ≤ _
-    have hd : 0 < d := Nat.zero_lt_of_lt i.isLt
-    rw [← mul_assoc, mul_comm f gCut, mul_assoc,
-      show d + 1 = 2 + (d - 1) by omega, pow_add]
-    apply coeff_mul_le_of_coeff_le hCut (fun _ => le_rfl)
-    · intro q
-      rw [PowerSeries.coeff_mul]
-      exact Finset.sum_nonneg fun p _ => mul_nonneg (hf p.1)
-        (coeff_pow_nonneg hg _ p.2)
-    · intro q
-      exact coeff_mul_le_of_coeff_le hf hfg (coeff_pow_nonneg hg _) (fun _ => le_rfl) q
+    have hd := i.isLt
+    rw [show d + 1 = 2 + (d - 1) by omega, pow_add, mul_left_comm gCut]
+    exact coeff_mul_mono_left hfg (coeff_mul_nonneg hCut (coeff_pow_nonneg hg _)) n
 
 /-- A specified small strip side or small marked corner gains a quarter
 power by summing the one-coordinate slices. -/
@@ -246,35 +341,20 @@ theorem markedCornerFaceBoundarySum_bound (d : ℕ) :
       markedCornerFaceBoundarySum d n i b ≤ C *
         ((n : ℝ) + 1) ^ ((d : ℝ) / 4 - 3 / 4) * ((b : ℝ) + 1) ^ (1 / 4 : ℝ) := by
   let p := (d : ℝ) / 4 - 3 / 4
-  have hp : 0 ≤ p + 1 := by dsimp [p]; linarith [Nat.cast_nonneg (α := ℝ) d]
-  obtain ⟨C, hC, hBound⟩ := singularFaceConvolution_fixed_bound (d + 1) (by omega)
+  have hp : -1 ≤ p := by dsimp [p]; linarith [Nat.cast_nonneg (α := ℝ) d]
+  obtain ⟨C, hC, hBound⟩ := coeff_singularPow_fixed_bound (d + 1) (by omega)
   have hExp : ((d + 1 : ℕ) : ℝ) / 4 - 1 = p := by push_cast; dsimp [p]; ring
   rw [hExp] at hBound
   refine ⟨8 * C, by positivity, fun n b i _ hb => ?_⟩
   apply (markedCornerFaceBoundarySum_le_singularCoeff d n i b).trans
-  rw [PowerSeries.coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
-  simp only [PowerSeries.coeff_mk, coeff_singular_pow, cutoffWeight, ite_mul, zero_mul]
+  rw [coeff_mk_mul]
+  simp only [cutoffWeight, ite_mul, zero_mul]
   rw [← Finset.sum_filter, show (Finset.range (n + 1)).filter (· ≤ b) = Finset.range (b + 1) by
     ext q
     simp only [Finset.mem_filter, Finset.mem_range]
     omega]
-  have hRemain (q : ℕ) (hq : q ≤ b) : fractionalWeight p (n - q) ≤ 2 * fractionalWeight p n := by
-    let x := ((n - q : ℕ) : ℝ) + 1
-    let y := (n : ℝ) + 1
-    have hx : 0 < x := by dsimp [x]; positivity
-    have hy : 0 < y := by dsimp [y]; positivity
-    have hxy : x ≤ y := by dsimp [x, y]; exact_mod_cast Nat.add_le_add_right (Nat.sub_le n q) 1
-    have hyx : y / 2 ≤ x := by
-      have hq' : (2 : ℝ) * (q : ℝ) ≤ n := by exact_mod_cast (by omega : 2 * q ≤ n)
-      dsimp [x, y]
-      rw [Nat.cast_sub (by omega : q ≤ n)]
-      linarith
-    change x ^ p ≤ 2 * y ^ p
-    rw [show p = (p + 1) - 1 by ring, Real.rpow_sub_one hx.ne', Real.rpow_sub_one hy.ne']
-    calc
-      _ ≤ y ^ (p + 1) / x := div_le_div_of_nonneg_right (Real.rpow_le_rpow hx.le hxy hp) hx.le
-      _ ≤ y ^ (p + 1) / (y / 2) := div_le_div_of_nonneg_left (by positivity) (half_pos hy) hyx
-      _ = _ := by field_simp
+  have hRemain (q : ℕ) (hq : q ≤ b) : fractionalWeight p (n - q) ≤ 2 * fractionalWeight p n :=
+    fractionalWeight_le_two_mul hp (Nat.sub_le n q) (by omega)
   calc
     _ ≤ ∑ q ∈ Finset.range (b + 1), singularSideWeight q * (C * (2 * fractionalWeight p n)) :=
       Finset.sum_le_sum fun q hq => mul_le_mul_of_nonneg_left
@@ -328,10 +408,8 @@ omit [Fintype Face] [DecidableEq Face] [Fintype Edge] in
 private theorem markedCornerEdgeWeight_nonneg {d n : Face → ℕ} (S : Edge × Bool ≃ FreeSide d)
     (J : Finset Edge) (m : LiteralSideCounts d n) (e : Edge) :
     0 ≤ markedCornerEdgeWeight S J m e := by
-  unfold markedCornerEdgeWeight
-  split_ifs
-  · exact mul_nonneg (sideWeight_nonneg _) (sideWeight_nonneg _)
-  · exact sideWeight_nonneg _
+  unfold markedCornerEdgeWeight sideWeight
+  split_ifs <;> positivity
 
 omit [DecidableEq Face] in
 theorem markedCornerGraphTerm_nonneg (d : Face → ℕ) (S : Edge × Bool ≃ FreeSide d)
@@ -358,13 +436,9 @@ private theorem markedCornerGraphTerm_le_prod (d : Face → ℕ) (S : Edge × Bo
         sideWeight_add_le (markedCornerFreeCount m (S (e, false)))
           (markedCornerFreeCount m (S (e, true)))
   have hEdges : (∏ e, markedCornerEdgeWeight S J m e) ≤ ∏ σ, W σ := by
-    calc
-      _ ≤ ∏ e, W (S (e, true)) * W (S (e, false)) :=
-        Finset.prod_le_prod (fun e _ => markedCornerEdgeWeight_nonneg S J m e) (fun e _ => hSplit e)
-      _ = ∏ p : Edge × Bool, W (S p) := by
-        rw [Fintype.prod_prod_type]
-        simp only [Fintype.prod_bool]
-      _ = _ := S.prod_comp W
+    rw [← S.prod_comp W, Fintype.prod_prod_type]
+    simpa only [Fintype.prod_bool] using
+      Finset.prod_le_prod (fun e _ => markedCornerEdgeWeight_nonneg S J m e) (fun e _ => hSplit e)
   simp only [Fintype.prod_sigma, Fintype.prod_option, Finset.prod_mul_distrib,
     markedCornerFaceKernel]
   unfold markedCornerGraphTerm
@@ -390,28 +464,18 @@ private theorem restrictedCornerGraphSum_le_prod_face (d : Face → ℕ) (S : Ed
         ∏ g ∈ (Finset.univ : Finset Face).erase f,
           singleFaceKernelSum (d g) (n g) (markedCornerFaceKernel ∅) := by
   classical
-  let W : FaceSide d → ℕ → ℝ := fun σ =>
-    if σ = ⟨f, i⟩ then cutoffWeight b (markedCornerFaceKernel ∅ σ.2)
-    else markedCornerFaceKernel ∅ σ.2
+  let W : FaceSide d → ℕ → ℝ := fun σ q =>
+    if σ = ⟨f, i⟩ → q ≤ b then markedCornerFaceKernel ∅ σ.2 q else 0
   have hRegular (g : Face) : markedCornerRegularSides S ∅ g = ∅ := by
     ext j
     simp [markedCornerRegularSides]
   have hTerm (m : LiteralSideCounts d n) :
       (if m.val ⟨f, i⟩ ≤ b then markedCornerGraphTerm d S ∅ n m else 0) ≤
         ∏ σ : FaceSide d, W σ (m.val σ) := by
-    by_cases hm : m.val ⟨f, i⟩ ≤ b
-    · rw [if_pos hm]
-      apply (markedCornerGraphTerm_le_prod d S ∅ n m).trans_eq
-      apply Finset.prod_congr rfl
-      intro σ _
-      rw [hRegular]
-      by_cases hσ : σ = ⟨f, i⟩
-      · subst σ
-        simp only [W, if_pos rfl, cutoffWeight, if_pos hm]
-      · simp only [W, if_neg hσ]
-    · rw [if_neg hm]
-      rw [Finset.prod_eq_zero (Finset.mem_univ (⟨f, i⟩ : FaceSide d)) (by
-        simp only [W, if_pos rfl, cutoffWeight, if_neg hm])]
+    simp only [W, Fintype.prod_ite_zero, forall_eq]
+    split_ifs
+    · simpa only [hRegular] using markedCornerGraphTerm_le_prod d S ∅ n m
+    · rfl
   calc
     _ ≤ ∑ m : LiteralSideCounts d n, ∏ σ : FaceSide d, W σ (m.val σ) :=
       Finset.sum_le_sum fun m _ => hTerm m
@@ -422,8 +486,8 @@ private theorem restrictedCornerGraphSum_le_prod_face (d : Face → ℕ) (S : Ed
       congr 1
       · unfold markedCornerFaceBoundarySum
         congr 1
-        funext j
-        simp only [W, Sigma.mk.inj_iff, heq_eq_eq, true_and]
+        funext j q
+        by_cases hj : j = i <;> simp [W, cutoffWeight, hj]
       · apply Finset.prod_congr rfl
         intro g hg
         have hgf : g ≠ f := (Finset.mem_erase.mp hg).1
@@ -431,7 +495,8 @@ private theorem restrictedCornerGraphSum_le_prod_face (d : Face → ℕ) (S : Ed
         funext j
         have hne : (⟨g, j⟩ : FaceSide d) ≠ ⟨f, i⟩ :=
           fun h => hgf (congrArg (fun σ : FaceSide d => σ.1) h)
-        simp only [W, if_neg hne]
+        funext q
+        simp [W, hne]
 
 private theorem unrestrictedCornerFaceBound (d : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∀ n,
@@ -500,9 +565,7 @@ theorem markedCornerBoundarySum_bound (d : Face → ℕ) (S : Edge × Bool ≃ F
       intro m _
       have h0 (σ : FaceSide d) : 0 ≤
           (if m.val σ ≤ b then markedCornerGraphTerm d S ∅ n m else 0) := by
-        split_ifs
-        · exact markedCornerGraphTerm_nonneg d S ∅ n m
-        · exact le_rfl
+        split_ifs <;> simp [markedCornerGraphTerm_nonneg]
       split_ifs with hm
       · obtain ⟨σ, hσ⟩ := hm
         simpa only [if_pos hσ] using Finset.single_le_sum (fun τ _ => h0 τ) (Finset.mem_univ σ)

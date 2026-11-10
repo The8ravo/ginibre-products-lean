@@ -1,5 +1,4 @@
 import GinibreProducts.Decorations.PairEndpoints
-import GinibreProducts.Decorations.VertexCorners
 import GinibreProducts.Ribbon.ActualMarkedVertexMap
 import GinibreProducts.Ribbon.FlagIsoDegree
 import GinibreProducts.Ribbon.OrientedCorners
@@ -270,24 +269,11 @@ theorem retainedGraphSignEnvelope_eq_endpoint_corner_prod [Fintype P.Pair]
         (endpointSignEnvelope K (sign (P.pairEndpoint e false)) *
           endpointSignEnvelope K (sign (P.pairEndpoint e true)))) *
         ∏ d : Dart, markedCornerSignEnvelope K (marked d) (sign d) (sign (P.rotation d)) := by
-  have he :
-      (∏ e : P.Pair, endpointSignEnvelope K (sign (P.pairEndpoint e false)) *
-        endpointSignEnvelope K (sign (P.pairEndpoint e true))) =
-        ∏ d : Dart, endpointSignEnvelope K (sign d) :=
-    (P.prod_darts_eq_prod_pair_endpoints (fun d => endpointSignEnvelope K (sign d))).symm
   unfold retainedGraphSignEnvelope
-  simp only [markedCornerSignEnvelope, Finset.prod_mul_distrib]
-  rw [Finset.prod_const, Finset.card_univ, Fintype.card_eq_nat_card, inv_pow,
-    zpow_neg, zpow_natCast]
-  have he' :
-      (∏ e : P.Pair, endpointSignEnvelope K (sign (P.pairEndpoint e false))) *
-        (∏ e : P.Pair, endpointSignEnvelope K (sign (P.pairEndpoint e true))) =
-        ∏ d : Dart, endpointSignEnvelope K (sign d) := by
-    rw [← Finset.prod_mul_distrib]
-    exact he
-  rw [he']
-  simp only [endpointSignEnvelope]
-  ring
+  rw [Finset.prod_mul_distrib, ← P.prod_darts_eq_prod_pair_endpoints (fun d => endpointSignEnvelope K (sign d))]
+  simp only [markedCornerSignEnvelope, Finset.prod_mul_distrib, Finset.prod_const,
+    Finset.card_univ, Fintype.card_eq_nat_card, inv_pow, zpow_neg, zpow_natCast,
+    endpointSignEnvelope, mul_assoc]
 
 end
 end GinibreProducts.Decorations

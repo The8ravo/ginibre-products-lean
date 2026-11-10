@@ -48,10 +48,8 @@ theorem partialContourPairing_opposite {phase : ZMod (2 * K)} {L : ℕ}
   have h := congrArg Prod.snd (T.property i)
   change (ginibreLetter K (phase + (i.val : ZMod (2 * K)))).2 =
     !(ginibreLetter K (phase + ((T.val.partner i).val : ZMod (2 * K)))).2 at h
-  change (ginibreLetter K (phase + (i.val : ZMod (2 * K)))).2 ≠
-    (ginibreLetter K (phase + ((T.val.partner i).val : ZMod (2 * K)))).2
-  rw [h]
-  cases (ginibreLetter K (phase + ((T.val.partner i).val : ZMod (2 * K)))).2 <;> decide
+  simp only [partialContourPairing_transpose, partialContourPairing_partner, h]
+  exact Bool.not_ne_self _
 
 def boundaryExpandPhase (ℓ : α → ℕ) (phase : α → ZMod (2 * K))
     (t : BoundarySlots ℓ) : ZMod (2 * K) := phase t.1 + (t.2.val : ZMod (2 * K))
@@ -98,19 +96,6 @@ theorem boundaryExpandPhase_next (ℓ : α → ℕ) (next : Equiv.Perm α)
       (phase a + (i.val : ZMod (2 * K))) + 1
     rw [Nat.cast_add, Nat.cast_one, add_assoc]
 
-omit [NeZero K] in
-theorem boundaryExpandPhase_iterate (ℓ : α → ℕ) (next : Equiv.Perm α)
-    (phase : α → ZMod (2 * K))
-    (hseam : ∀ a, phase (next a) = phase a + (ℓ a : ZMod (2 * K)) + 1)
-    (t : BoundarySlots ℓ) (n : ℕ) :
-    boundaryExpandPhase ℓ phase ((boundaryExpandNext ℓ next)^[n] t) =
-      boundaryExpandPhase ℓ phase t + (n : ZMod (2 * K)) := by
-  induction n with
-  | zero => simp only [Function.iterate_zero, id_eq, Nat.cast_zero, add_zero]
-  | succ n ih =>
-      rw [Function.iterate_succ_apply', boundaryExpandPhase_next ℓ next phase hseam,
-        ih, Nat.cast_add, Nat.cast_one, add_assoc]
-
 /-- Terminal and interior letters agree with the actual expanded pairing
 and original core colours at every literal occurrence. -/
 theorem boundaryExpand_letter (P : SignedPairing α) (ℓ : α → ℕ)
@@ -123,16 +108,11 @@ theorem boundaryExpand_letter (P : SignedPairing α) (ℓ : α → ℕ)
         ginibreLetter K (boundaryExpandPhase ℓ phase t) := by
   rcases t with ⟨a, i⟩
   refine Fin.lastCases ?_ (fun i => ?_) i
-  · change (boundaryExpandColor ℓ phase coreColor ⟨a, Fin.last (ℓ a)⟩,
-      (P.boundaryExpand ℓ (fun a => partialContourPairing (T a))).transpose
-        ⟨a, Fin.last (ℓ a)⟩) = _
-    rw [boundaryExpandColor_last, boundaryExpand_transpose_last]
-    exact (hterminal a).symm
-  · change (boundaryExpandColor ℓ phase coreColor ⟨a, i.castSucc⟩,
-      (P.boundaryExpand ℓ (fun a => partialContourPairing (T a))).transpose
-        ⟨a, i.castSucc⟩) = _
-    rw [boundaryExpandColor_interior, boundaryExpand_transpose_interior]
-    rfl
+  · simpa only [boundaryExpandPartialPairing, boundaryExpand_transpose_last,
+      boundaryExpandColor_last, boundaryExpandPhase, Fin.val_last] using (hterminal a).symm
+  · simp only [boundaryExpandPartialPairing, boundaryExpand_transpose_interior,
+      boundaryExpandColor_interior, partialContourPairing_transpose, boundaryExpandPhase,
+      Fin.val_castSucc]
 
 /-- Original compatible core colours and the inserted contour matchings
 give actual factor-colour compatibility of the full expanded matching. -/
@@ -145,29 +125,10 @@ theorem boundaryExpand_color_partner (P : SignedPairing α) (ℓ : α → ℕ)
         boundaryExpandColor ℓ phase coreColor t := by
   rcases t with ⟨a, i⟩
   refine Fin.lastCases ?_ (fun i => ?_) i
-  · change boundaryExpandColor ℓ phase coreColor
-      ((P.boundaryExpand ℓ (fun a => partialContourPairing (T a))).partner
-        ⟨a, Fin.last (ℓ a)⟩) = _
-    rw [boundaryExpand_partner_last, boundaryExpandColor_last, boundaryExpandColor_last]
-    exact hcore a
-  · change boundaryExpandColor ℓ phase coreColor
-      ((P.boundaryExpand ℓ (fun a => partialContourPairing (T a))).partner
-        ⟨a, i.castSucc⟩) = _
-    rw [boundaryExpand_partner_interior, partialContourPairing_partner,
-      boundaryExpandColor_interior, boundaryExpandColor_interior]
-    exact (congrArg Prod.fst ((T a).property i)).symm
-
-theorem boundaryExpand_letter_iterate_from_zero (P : SignedPairing α) (ℓ : α → ℕ)
-    (next : Equiv.Perm α) (phase : α → ZMod (2 * K)) (coreColor : α → Fin K)
-    (T : ∀ a : α, PartialGinibreContour K (phase a) (ℓ a))
-    (hseam : ∀ a, phase (next a) = phase a + (ℓ a : ZMod (2 * K)) + 1)
-    (hterminal : ∀ a, ginibreLetter K (phase a + (ℓ a : ZMod (2 * K))) =
-      (coreColor a, P.transpose a))
-    (root : BoundarySlots ℓ) (hroot : boundaryExpandPhase ℓ phase root = 0) (n : ℕ) :
-    (boundaryExpandColor ℓ phase coreColor ((boundaryExpandNext ℓ next)^[n] root),
-      (boundaryExpandPartialPairing P ℓ phase T).transpose
-        ((boundaryExpandNext ℓ next)^[n] root)) = ginibreLetter K (n : ZMod (2 * K)) := by
-  rw [boundaryExpand_letter P ℓ phase coreColor T hterminal,
-    boundaryExpandPhase_iterate ℓ next phase hseam, hroot, zero_add]
+  · simpa only [boundaryExpandPartialPairing, boundaryExpand_partner_last,
+      boundaryExpandColor_last] using hcore a
+  · simpa only [boundaryExpandPartialPairing, boundaryExpand_partner_interior,
+      partialContourPairing_partner, boundaryExpandColor_interior, reverseLetter] using
+        (congrArg Prod.fst ((T a).property i)).symm
 
 end GinibreProducts.Ribbon.SignedPairing

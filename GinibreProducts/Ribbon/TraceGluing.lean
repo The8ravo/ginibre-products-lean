@@ -402,14 +402,6 @@ theorem signedTraceVertexSetoid_eq_traceEndpointSetoid {s : ℕ}
   simp only [signedTraceVertexSetoid, WickQuotient.traceEndpointSetoid,
     WickQuotient.endpointSetoid, hrel]
 
-theorem signedTraceVertexCount_eq_traceVertexCount {s : ℕ}
-    (K : ℕ) (n : Fin s → ℕ)
-    (M : Probability.PerfectMatching (MixedTraceSlots K n)) :
-    Fintype.card (Quotient (signedTraceVertexSetoid K n M)) =
-      WickQuotient.traceVertexCount K n M := by
-  simp only [signedTraceVertexSetoid_eq_traceEndpointSetoid,
-    WickQuotient.traceVertexCount]
-
 /-- Crossing a Wick strip joins the same two face labels as the literal
 matching edge, including for a twisted strip or a loop edge. -/
 def AcrossFaceAdjacent {s : ℕ} (K : ℕ) (n : Fin s → ℕ)

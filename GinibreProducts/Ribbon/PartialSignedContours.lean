@@ -70,14 +70,6 @@ def fromSignedPartialContour (T : SignedPartialContour K phase L) :
     (i : Fin L) :
     (fromSignedPartialContour T).val.partner i = T.val.partner i := rfl
 
-private theorem signed_partial_pairing_ext {α : Type*} {P Q : SignedPairing α}
-    (hp : P.partner = Q.partner) (ht : P.transpose = Q.transpose) : P = Q := by
-  cases P
-  cases Q
-  cases hp
-  cases ht
-  rfl
-
 @[simp] theorem fromSignedPartialContour_toSignedPartialContour
     (T : PartialGinibreContour K phase L) :
     fromSignedPartialContour (toSignedPartialContour T) = T := by
@@ -89,7 +81,7 @@ private theorem signed_partial_pairing_ext {α : Type*} {P Q : SignedPairing α}
     (T : SignedPartialContour K phase L) :
     toSignedPartialContour (fromSignedPartialContour T) = T := by
   apply Subtype.ext
-  apply signed_partial_pairing_ext
+  apply SignedPairing.ext_partner_transpose
   · apply Equiv.ext
     intro i
     rfl
@@ -111,17 +103,6 @@ theorem partialContourPairing_injective :
   intro T U h
   apply (partialSignedContourEquiv K phase L).injective
   exact Subtype.ext h
-
-theorem card_signedPartialContour :
-    Nat.card (SignedPartialContour K phase L) = Nat.card (PartialGinibreContour K phase L) :=
-  (Nat.card_congr (partialSignedContourEquiv K phase L)).symm
-
-/-- Independent original intervals retain their individual phases and lengths. -/
-def partialSignedContourFamilyEquiv {α : Type*} (K : ℕ) [NeZero K]
-    (phase : α → ZMod (2 * K)) (ℓ : α → ℕ) :
-    (∀ a, PartialGinibreContour K (phase a) (ℓ a)) ≃
-      (∀ a, SignedPartialContour K (phase a) (ℓ a)) :=
-  Equiv.piCongrRight (fun a => partialSignedContourEquiv K (phase a) (ℓ a))
 
 end
 end GinibreProducts.Ribbon.SignedPairing

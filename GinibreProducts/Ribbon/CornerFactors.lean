@@ -136,25 +136,6 @@ def decreasingEndCorners (c i : ℕ) : List Corner :=
     upperCount (decreasingEndCorners c i) = 0 := by
   simp [decreasingEndCorners, upperIndicator]
 
-theorem decreasingEnd_exposedCount {K c i : ℕ} (hi : i < c) :
-    exposedCount K (decreasingEndCorners c i) = c := by
-  simp only [decreasingEndCorners, exposedCount_append, exposedCount_reverse,
-    exposedCount_monotoneRun, exposedCount_cons, exposedCount_nil, exposed,
-    Nat.add_zero]
-  omega
-
-theorem decreasingEndCorners_admissible {K c i : ℕ}
-    (hi : i < c) (hc : c ≤ K) :
-    ∀ q ∈ decreasingEndCorners c i, Admissible K q := by
-  intro q hq
-  simp only [decreasingEndCorners, List.mem_append, List.mem_reverse,
-    List.mem_singleton] at hq
-  rcases hq with hq | hq
-  · exact monotoneRun_admissible (by omega) (by omega) q hq
-  · subst q
-    change i < K
-    omega
-
 /-- An increasing end chain goes over the upper color `j`; it omits the
 retained color `c` and includes its terminal lower turn `i`. -/
 def increasingEndCorners (c j i : ℕ) : List Corner :=
@@ -164,30 +145,6 @@ def increasingEndCorners (c j i : ℕ) : List Corner :=
 @[simp] theorem increasingEnd_upperCount (c j i : ℕ) :
     upperCount (increasingEndCorners c j i) = 1 := by
   simp [increasingEndCorners, upperIndicator]
-
-theorem increasingEnd_exposedCount {K c j i : ℕ}
-    (hc : c < j) (hi : i < j) (hj : j ≤ K) :
-    exposedCount K (increasingEndCorners c j i) = K + j - c := by
-  simp only [increasingEndCorners, exposedCount_append, exposedCount_reverse,
-    exposedCount_monotoneRun, exposedCount_cons, exposedCount_nil, exposed,
-    Nat.add_zero]
-  omega
-
-theorem increasingEndCorners_admissible {K c j i : ℕ}
-    (hc : c < j) (hi : i < j) (hj : j ≤ K) :
-    ∀ q ∈ increasingEndCorners c j i, Admissible K q := by
-  intro q hq
-  simp only [increasingEndCorners, List.mem_append, List.mem_reverse,
-    List.mem_singleton] at hq
-  rcases hq with ((hq | hq) | hq) | hq
-  · exact monotoneRun_admissible (by omega) (by omega) q hq
-  · subst q
-    change 0 < j ∧ j ≤ K
-    omega
-  · exact monotoneRun_admissible (by omega) (by omega) q hq
-  · subst q
-    change i < K
-    omega
 
 section Factors
 
@@ -262,20 +219,6 @@ theorem block_factor {K i j k : ℕ} (hi : i < j) (hk : k < j) (hj : j ≤ K)
     pieceFactor K u v f g (blockCorners i j k) =
       u * v * (f * g) ^ (K + j - i - k - 1) := by
   rw [pieceFactor_eq_counts, block_upperCount, block_exposedCount hi hk hj]
-  simp only [pow_one]
-
-theorem decreasingEnd_factor {K c i : ℕ} (hi : i < c) (u v f g : R) :
-    pieceFactor K u v f g (decreasingEndCorners c i) = (f * g) ^ c := by
-  rw [pieceFactor_eq_counts, decreasingEnd_upperCount,
-    decreasingEnd_exposedCount hi]
-  simp only [pow_zero, one_mul]
-
-theorem increasingEnd_factor {K c j i : ℕ}
-    (hc : c < j) (hi : i < j) (hj : j ≤ K) (u v f g : R) :
-    pieceFactor K u v f g (increasingEndCorners c j i) =
-      u * v * (f * g) ^ (K + j - c) := by
-  rw [pieceFactor_eq_counts, increasingEnd_upperCount,
-    increasingEnd_exposedCount hc hi hj]
   simp only [pow_one]
 
 end Factors

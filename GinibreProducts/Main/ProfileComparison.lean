@@ -1,4 +1,4 @@
-import GinibreProducts.Main.TraceTransfer
+import GinibreProducts.Main.UniformAssembly
 import GinibreProducts.Model.MatchedWindow
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.Topology.MetricSpace.Pseudo.Pi
@@ -19,38 +19,20 @@ open Filter Topology
 namespace GinibreProducts
 noncomputable section
 
-namespace UniformAssembly
+/-- The entire admissible window for the varying-factor ensemble. -/
+def tracePowerWindow (K : ℕ → ℕ) (s : ℕ) (ε M : ℝ) :
+    ℕ → Set (Fin s → ℕ) :=
+  fun N => {n | powerWindow N (K N) ε M n}
 
-variable {I X E : Type*} [NormedAddCommGroup E]
-variable {L : Filter I} {W : I → Set X} {f g h : I → X → E}
+theorem wishartComparisonUniform_iff_uniformlyCloseOn
+    (K : ℕ → ℕ) (s : ℕ) (ε M : ℝ) :
+    WishartComparisonUniform K s ε M ↔
+      UniformAssembly.UniformlyCloseOn atTop (tracePowerWindow K s ε M)
+        (fun N n => mixedTraceMoment N (K N) n)
+        (fun N n => mixedTraceMoment N 1 (matchedPowers (K N) n)) := by
+  simp only [WishartComparisonUniform, UniformAssembly.UniformlyCloseOn,
+    tracePowerWindow, Set.mem_setOf_eq, Real.norm_eq_abs]
 
-theorem UniformlyCloseOn.symm (hfg : UniformlyCloseOn L W f g) :
-    UniformlyCloseOn L W g f := by
-  intro η hη
-  filter_upwards [hfg η hη] with N hN x hx
-  simpa only [norm_sub_rev] using hN x hx
-
-theorem UniformlyCloseOn.trans (hfg : UniformlyCloseOn L W f g)
-    (hgh : UniformlyCloseOn L W g h) : UniformlyCloseOn L W f h := by
-  intro η hη
-  filter_upwards [hfg (η / 2) (half_pos hη), hgh (η / 2) (half_pos hη)]
-    with N hN hN' x hx
-  calc
-    ‖f N x - h N x‖ ≤ ‖f N x - g N x‖ + ‖g N x - h N x‖ := by
-      simpa only [dist_eq_norm] using dist_triangle (f N x) (g N x) (h N x)
-    _ < η := by linarith [hN x hx, hN' x hx]
-
-theorem UniformlyCloseOn.eventuallyBoundedOn (hfg : UniformlyCloseOn L W f g)
-    (hg : EventuallyBoundedOn L W g) : EventuallyBoundedOn L W f := by
-  obtain ⟨C, hC, hbound⟩ := hg
-  refine ⟨1 + C, by positivity, ?_⟩
-  filter_upwards [hfg 1 zero_lt_one, hbound] with N hN hN' x hx
-  calc
-    ‖f N x‖ ≤ ‖f N x - g N x‖ + ‖g N x‖ := by
-      simpa only [dist_eq_norm, sub_zero] using dist_triangle (f N x) (g N x) 0
-    _ ≤ 1 + C := add_le_add (hN x hx).le (hN' x hx)
-
-end UniformAssembly
 
 namespace ProfileComparison
 

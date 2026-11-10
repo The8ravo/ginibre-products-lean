@@ -1,5 +1,5 @@
 import GinibreProducts.Ribbon.SuppressionFirstReturn
-import GinibreProducts.Ribbon.BoundaryGap
+import GinibreProducts.Ribbon.FirstReturn
 
 /-!
 # The original high-degree carrier of an actual suppression
@@ -171,6 +171,59 @@ theorem IsDegreeTwoSuppression.high_survives {t : RibbonSuppressionTransport F H
     refine ⟨z, ?_⟩
     rw [vertexMap_trans, hz, hw]
 
+
+/-- A suppression retains the whole original supporting vertex of each
+surviving flag. -/
+theorem flag_range_iff_vertex_range (t : RibbonSuppressionTransport F H) (f : F.Flag) :
+    f ∈ Set.range t.inclusion ↔
+      ∃ v : H.map.Vertex, t.vertexMap v = Quotient.mk F.map.vertexSetoid f := by
+  constructor
+  · rintro ⟨g, rfl⟩
+    exact ⟨Quotient.mk H.map.vertexSetoid g, rfl⟩
+  · rintro ⟨v, hv⟩
+    obtain ⟨g, rfl⟩ := Quotient.exists_rep v
+    let P := Set.range t.inclusion
+    have stable : Equivalence (fun x y : F.Flag => x ∈ P ↔ y ∈ P) :=
+      ⟨fun _ => Iff.rfl, Iff.symm, Iff.trans⟩
+    letI := stable.isEquiv
+    refine (Relation.EqvGen.eqvGen_le (r := fun x y => F.map.r1 x = y ∨ F.map.r2 x = y)
+      (r' := fun x y => x ∈ P ↔ y ∈ P) ?_ (Quotient.exact hv)).mp ⟨g, rfl⟩
+    rintro x y (rfl | rfl)
+    · exact (t.mem_range_inclusion_corner_iff x).symm
+    · constructor
+      · rintro ⟨k, rfl⟩
+        exact ⟨_, t.strip k⟩
+      · rintro ⟨k, hk⟩
+        exact ⟨H.map.r2 k, by rw [t.strip, hk, F.map.involutive2]⟩
+
+/-- The same carrier characterization applies to any one actual history
+with a compatible surviving mark witness. -/
+theorem IsDegreeTwoSuppression.marked_flag_range_iff {s : ℕ}
+    {t : RibbonSuppressionTransport F H} (history : t.IsDegreeTwoSuppression)
+    (marksF : Fin s → F.Flag) (marksH : Fin s → H.Flag)
+    (hmarks : ∀ j, t.inclusion (marksH j) = marksF j)
+    (hmin : ∀ v : F.graph.Vertex, 2 ≤ F.graph.degree v)
+    (htwo : ∀ v : H.graph.Vertex, H.graph.degree v = 2 →
+      ∃ j : Fin s, (Quotient.mk H.map.vertexSetoid (marksH j) : H.map.Vertex) = v)
+    (f : F.Flag) :
+    f ∈ Set.range t.inclusion ↔
+      3 ≤ F.graph.degree (Quotient.mk F.map.vertexSetoid f) ∨
+        ∃ j : Fin s, (Quotient.mk F.map.vertexSetoid (marksF j) : F.map.Vertex) =
+          Quotient.mk F.map.vertexSetoid f := by
+  rw [t.flag_range_iff_vertex_range]
+  constructor
+  · rintro ⟨w, hw⟩
+    have hd := (history.degree_eq w).trans (congrArg F.graph.degree hw)
+    by_cases hdegree : H.graph.degree w = 2
+    · obtain ⟨j, hj⟩ := htwo w hdegree
+      exact .inr ⟨j, by
+        simpa only [t.vertexMap_mk, hmarks] using (congrArg t.vertexMap hj).trans hw⟩
+    · have hv := hmin (Quotient.mk F.map.vertexSetoid f)
+      exact .inl (by omega)
+  · rintro (hhigh | ⟨j, hj⟩)
+    · exact history.high_survives _ (by omega)
+    · refine ⟨Quotient.mk H.map.vertexSetoid (marksH j), ?_⟩
+      rw [t.vertexMap_mk, hmarks, hj]
 
 end RibbonSuppressionTransport
 

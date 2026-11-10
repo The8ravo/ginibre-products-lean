@@ -19,21 +19,15 @@ The inverse switches the edge at `x` back.  This is an exact bijection;
 `x` ranges over *oriented* endpoints of the old pairs.
 -/
 
-/-- The partner of the first new slot is necessarily a `some` value. -/
-private theorem outerPartner_exists {S : Type*}
-    (M : PerfectMatching (Option (Option S))) :
-    ∃ y : Option S, M.partner none = some y :=
-  Option.ne_none_iff_exists'.mp (M.no_fixed none)
-
 /-- The partner of `none`, with the outer `some` constructor removed. -/
 def outerPartner {S : Type*}
     (M : PerfectMatching (Option (Option S))) : Option S :=
-  Classical.choose (outerPartner_exists M)
+  (M.partner none).get (Option.isSome_iff_ne_none.mpr (M.no_fixed none))
 
 theorem outerPartner_spec {S : Type*}
     (M : PerfectMatching (Option (Option S))) :
     M.partner none = some (outerPartner M) :=
-  Classical.choose_spec (outerPartner_exists M)
+  (Option.some_get _).symm
 
 /-- Relabel the chosen partner of `none` as `some none`. -/
 def outerSwap {S : Type*} (y : Option S) :
@@ -115,36 +109,13 @@ def joinMatching {S : Type*}
   simpa only [splitMatching, joinMatching, h, outerSwap_symm] using
     transportMatching_symm_transport (outerSwap (outerPartner M)) M
 
-/-- Every enlarged matching is one old matching together with the chosen
-partner of the first new slot. -/
-def matchingPairEquiv (S : Type*) :
-    PerfectMatching (Option (Option S)) ≃
-      Option S × PerfectMatching S where
-  toFun := splitMatching
-  invFun := joinMatching
-  left_inv := joinMatching_splitMatching
-  right_inv := splitMatching_joinMatching
-
-/-- Put the case of a fresh pair in the left summand; in the right summand,
-the old endpoint records one of the two insertion orders on its old pair. -/
-def optionPairSumEquiv (S : Type*) :
-    (Option S × PerfectMatching S) ≃
-      PerfectMatching S ⊕ (PerfectMatching S × S) where
-  toFun p := match p.1 with
-    | none => Sum.inl p.2
-    | some x => Sum.inr (p.2, x)
-  invFun q := match q with
-    | Sum.inl M => (none, M)
-    | Sum.inr (M, x) => (some x, M)
-  left_inv := by rintro ⟨_ | x, M⟩ <;> rfl
-  right_inv q := by
-    rcases q with M | ⟨M, x⟩ <;> rfl
-
 /-- Exact insertion/deletion equivalence for two new slots. -/
 def matchingInsertionEquiv (S : Type*) :
     PerfectMatching (Option (Option S)) ≃
       PerfectMatching S ⊕ (PerfectMatching S × S) :=
-  (matchingPairEquiv S).trans (optionPairSumEquiv S)
+  let split : PerfectMatching (Option (Option S)) ≃ Option S × PerfectMatching S :=
+    ⟨splitMatching, joinMatching, joinMatching_splitMatching, splitMatching_joinMatching⟩
+  split.trans (optionProdEquiv.trans (Equiv.sumCongr (Equiv.refl _) (Equiv.prodComm _ _)))
 
 /-- There is one unchanged insertion and one opened-edge insertion for
 each old slot; the latter counts the two endpoints of every old pair. -/
@@ -226,14 +197,12 @@ theorem insertAt_partner_unchanged {S : Type*}
 @[simp] theorem matchingInsertionEquiv_addPair {S : Type*}
     (M : PerfectMatching S) :
     matchingInsertionEquiv S (addPair M) = Sum.inl M := by
-  simp [matchingInsertionEquiv, addPair, optionPairSumEquiv,
-    matchingPairEquiv, splitMatching]
+  simp [matchingInsertionEquiv, addPair, optionProdEquiv, splitMatching]
 
 @[simp] theorem matchingInsertionEquiv_insertAt {S : Type*}
     (M : PerfectMatching S) (x : S) :
     matchingInsertionEquiv S (insertAt M x) = Sum.inr (M, x) := by
-  simp [matchingInsertionEquiv, insertAt, optionPairSumEquiv,
-    matchingPairEquiv, splitMatching]
+  simp [matchingInsertionEquiv, insertAt, optionProdEquiv, splitMatching]
 
 @[simp] theorem matchingInsertionEquiv_symm_inl {S : Type*}
     (M : PerfectMatching S) :

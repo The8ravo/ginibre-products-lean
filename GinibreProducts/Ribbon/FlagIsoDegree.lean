@@ -1,4 +1,23 @@
-import GinibreProducts.Ribbon.FlagIsoIncidence
+import GinibreProducts.Ribbon.FlagIso
+import GinibreProducts.Ribbon.IncidenceEquiv
+
+set_option autoImplicit false
+
+/-! A literal flag isomorphism induces its actual incidence isomorphism. -/
+
+
+namespace GinibreProducts.Ribbon.FlagIso
+
+variable {α β : Type} [Fintype α] [Fintype β]
+    {M : FlagMap α} {N : FlagMap β} (e : FlagIso M N)
+
+def incidenceEquiv : FiniteMultigraph.IncidenceEquiv M.toMultigraph N.toMultigraph where
+  vertices := e.vertexEquiv
+  darts := e.halfedgeEquiv
+  vertex_commutes := e.halfedgeVertex_compat
+  flip_commutes := e.halfedgeFlip_compat
+
+end GinibreProducts.Ribbon.FlagIso
 
 /-!
 # Degrees are intrinsic to flag-map isomorphism
@@ -9,7 +28,6 @@ halfedge-to-vertex map, so it preserves degrees, including the two
 incidences of a loop.
 -/
 
-set_option autoImplicit false
 
 namespace GinibreProducts.Ribbon.FlagIso
 
@@ -23,14 +41,5 @@ theorem degree_eq (v : M.Vertex) :
     M.toMultigraph.degree v =
       N.toMultigraph.degree (e.vertexEquiv v) :=
   e.incidenceEquiv.degree_eq v
-
-/-- Minimum degree three transports across any flag-map isomorphism. -/
-theorem minDegreeThree_map
-    (hM : ∀ v, 3 ≤ M.toMultigraph.degree v) :
-    ∀ w, 3 ≤ N.toMultigraph.degree w := by
-  intro w
-  have h := hM (e.vertexEquiv.symm w)
-  rw [e.degree_eq] at h
-  simpa only [Equiv.apply_symm_apply] using h
 
 end GinibreProducts.Ribbon.FlagIso

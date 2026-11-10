@@ -1,5 +1,5 @@
 import GinibreProducts.Ribbon.RetainedTracePresentation
-import GinibreProducts.Ribbon.EdgeSubdivisionLevels
+import GinibreProducts.Ribbon.EdgeSubdivisionEndpointColors
 
 set_option autoImplicit false
 

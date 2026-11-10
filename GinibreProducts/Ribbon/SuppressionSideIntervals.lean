@@ -1,5 +1,5 @@
 import GinibreProducts.Ribbon.SuppressionFirstReturn
-import GinibreProducts.Ribbon.BoundaryGap
+import GinibreProducts.Ribbon.FirstReturn
 
 /-!
 # Complete ordered side fibres of an actual suppression
@@ -54,12 +54,7 @@ theorem everyStartArrives_trans {t : RibbonSuppressionTransport F H}
   have h := FirstReturn.Arrival.nested t.startFlagEmbedding hfirst hg hz
   have hset : t.startFlagEmbedding '' Set.range u.startFlagEmbedding =
       Set.range (t.trans u).startFlagEmbedding := by
-    ext x
-    constructor
-    · rintro ⟨y, ⟨w, rfl⟩, rfl⟩
-      exact ⟨w, rfl⟩
-    · rintro ⟨w, rfl⟩
-      exact ⟨u.startFlagEmbedding w, ⟨w, rfl⟩, rfl⟩
+    exact (Set.range_comp t.startFlagEmbedding u.startFlagEmbedding).symm
   rw [hset] at h
   exact ⟨z, h⟩
 
@@ -90,12 +85,6 @@ theorem arrivalStart_eq_of_certificate (t : RibbonSuppressionTransport F H)
     t.arrivalStart ht (t.startFlagEmbedding g) = g :=
   t.arrivalStart_eq_of_certificate ht _ g (.here _ ⟨g, rfl⟩)
 
-private theorem nextHit_tailArrival {α : Type*} {p : α → α} {A : Set α} {x y : α}
-    (h : FirstReturn.NextHit p A x y) : FirstReturn.Arrival p A (p x) y := by
-  cases h with
-  | step x hx => exact .here _ hx
-  | skip x hx tail => exact tail.arrival_of_not_mem hx
-
 /-- The reduced side preceding the next retained occurrence. -/
 def sideOwner (t : RibbonSuppressionTransport F H) (ht : t.EveryStartArrives)
     (f : F.orientation.StartFlag) : H.orientation.StartFlag :=
@@ -123,7 +112,7 @@ theorem sideOwner_eq_iff (t : RibbonSuppressionTransport F H) (ht : t.EveryStart
 @[simp] theorem sideOwner_embedded (t : RibbonSuppressionTransport F H)
     (hfirst : t.FirstReturnCompatible) (ht : t.EveryStartArrives)
     (g : H.orientation.StartFlag) : t.sideOwner ht (t.startFlagEmbedding g) = g :=
-  (t.sideOwner_eq_iff ht _ g).mpr (nextHit_tailArrival (hfirst g))
+  (t.sideOwner_eq_iff ht _ g).mpr (hfirst g)
 
 def returnWidth (t : RibbonSuppressionTransport F H) (g : H.orientation.StartFlag) : ℕ :=
   FirstReturn.returnTime F.orientation.boundaryStep (Set.range t.startFlagEmbedding)
@@ -176,12 +165,6 @@ def sideIntervalEquiv (t : RibbonSuppressionTransport F H)
   change F.orientation.boundaryStep.symm
     ((F.orientation.boundaryStep^[i.val + 1]) (t.startFlagEmbedding g)) = _
   rw [Function.iterate_succ_apply', F.orientation.boundaryStep.symm_apply_apply]
-
-theorem card_sideOwner_fibre (t : RibbonSuppressionTransport F H)
-    (hfirst : t.FirstReturnCompatible) (ht : t.EveryStartArrives)
-    (g : H.orientation.StartFlag) :
-    Nat.card {f : F.orientation.StartFlag // t.sideOwner ht f = g} = t.returnWidth g := by
-  simpa only [Nat.card_fin] using (Nat.card_congr (t.sideIntervalEquiv hfirst ht g)).symm
 
 end
 end GinibreProducts.Ribbon.RibbonSuppressionTransport

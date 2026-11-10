@@ -121,18 +121,6 @@ theorem skipTwo_surjective (a : Fin (M + 1)) (x : Fin (M + 2))
     rw [if_neg (by omega)]
     omega
 
-/-- All and only the two omitted literal positions are removed. -/
-def skipTwoEquiv (a : Fin (M + 1)) :
-    Fin M ≃ {x : Fin (M + 2) // x ≠ a.castSucc ∧ x ≠ a.succ} :=
-  Equiv.ofBijective (fun i => ⟨skipTwo a i, skipTwo_avoids a i⟩)
-    ⟨by
-      intro i j hij
-      exact (skipTwo_strictMono a).injective (congrArg Subtype.val hij),
-    by
-      intro x
-      obtain ⟨i, hi⟩ := skipTwo_surjective a x.val x.property
-      exact ⟨i, Subtype.ext hi⟩⟩
-
 variable (P : SignedPairing (Fin (M + 2))) (a : Fin (M + 1))
     (hpair : P.partner a.castSucc = a.succ)
 
@@ -174,13 +162,6 @@ theorem linearDeletePair_noncrossing (hn : P.LinearNoncrossing) :
   rw [← linearDeletePair_partner P a hpair i, ← linearDeletePair_partner P a hpair j]
   exact ⟨(skipTwo_strictMono a) hcross.1,
     (skipTwo_strictMono a) hcross.2.1, (skipTwo_strictMono a) hcross.2.2⟩
-
-theorem linearDeletePair_opposite (hsign : P.OppositePartners) :
-    (linearDeletePair P a hpair).OppositePartners := by
-  intro i
-  simp only [linearDeletePair_transpose]
-  rw [linearDeletePair_partner]
-  exact hsign (skipTwo a i)
 
 end
 

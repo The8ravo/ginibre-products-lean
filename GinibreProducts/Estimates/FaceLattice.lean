@@ -1,11 +1,12 @@
-import GinibreProducts.Estimates.GraphIntegral
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Data.Fintype.Option
+import Mathlib.Data.Fintype.Pi
+import Mathlib.Data.Real.Basic
+import Lean.Elab.Tactic.Omega
 
-/-! Literal finite face-count fibers and their rescaling to the omitted-side
-coordinates.  The omitted count is a natural subtraction justified by the
-defining face inequality. -/
+/-! Finite side counts with one residual marked corner per face. -/
 
 set_option autoImplicit false
 open scoped BigOperators
@@ -13,11 +14,19 @@ open scoped BigOperators
 namespace GinibreProducts.Estimates
 noncomputable section
 
-variable {Face : Type*} [Fintype Face] [DecidableEq Face]
+variable {Face : Type*}
+
+/-- The strip-side coordinates of the faces. -/
+abbrev FreeSide (d : Face → ℕ) := Σ f, Fin (d f)
+
+/-- The strip-side coordinates together with one marked corner per face. -/
+abbrev FaceSide (d : Face → ℕ) := Σ f, Option (Fin (d f))
+
+variable [Fintype Face] [DecidableEq Face]
 
 abbrev BoundedFaceCounts (d n : Face → ℕ) := ∀ f, Fin (d f) → Fin (n f + 1)
 
-/-- One face, with its marked side omitted. -/
+/-- Strip-side counts on one face, before adding its residual marked count. -/
 def SingleFaceCounts (d n : ℕ) :=
   {m : Fin d → Fin (n + 1) // (∑ i, (m i).val) ≤ n}
 
@@ -26,7 +35,7 @@ instance (d n : ℕ) : Fintype (SingleFaceCounts d n) := by
   unfold SingleFaceCounts
   infer_instance
 
-/-- The free side counts with the exact nonnegative omitted-side constraint. -/
+/-- Strip-side counts whose residual marked count is nonnegative on every face. -/
 def AdmissibleFaceCounts (d n : Face → ℕ) :=
   {m : BoundedFaceCounts d n // ∀ f, (∑ i : Fin (d f), (m f i).val) ≤ n f}
 
@@ -68,8 +77,8 @@ theorem sum_sideCount (d n : Face → ℕ) (m : AdmissibleFaceCounts d n) (f : F
   simp only [Fintype.sum_option, sideCount]
   exact Nat.sub_add_cancel (m.property f)
 
-/-- The manuscript's literal side-count lattice: every side occurrence has a
-nonnegative count and every face has its prescribed exact total. -/
+/-- The literal lattice has a count at every side and marked corner, with
+the prescribed total on each face. -/
 def LiteralSideCounts (d n : Face → ℕ) :=
   {m : FaceSide d → ℕ // ∀ f, (∑ i : Option (Fin (d f)), m ⟨f, i⟩) = n f}
 
@@ -108,58 +117,6 @@ def sideCountFiberEquiv (d n : Face → ℕ) :
 
 instance (d n : Face → ℕ) : Fintype (LiteralSideCounts d n) :=
   Fintype.ofEquiv (AdmissibleFaceCounts d n) (sideCountFiberEquiv d n)
-
-/-- Coordinates in the original fiber with perimeters `n f / a`. -/
-def rescaledFaceCounts (d n : Face → ℕ) (a : ℝ) (m : AdmissibleFaceCounts d n) :
-    FreeSide d → ℝ := fun q => (m.val q.1 q.2).val / a
-
-/-- Coordinates in the fixed product of standard simplices. -/
-def standardFaceCounts (d n : Face → ℕ) (m : AdmissibleFaceCounts d n) :
-    FreeSide d → ℝ := fun q => (m.val q.1 q.2).val / (n q.1 : ℝ)
-omit [Fintype Face] [DecidableEq Face] in
-
-theorem sideLength_rescaledFaceCounts (d n : Face → ℕ) (a : ℝ)
-    (m : AdmissibleFaceCounts d n) (σ : FaceSide d) :
-    sideLength d (fun f => (n f : ℝ) / a) (rescaledFaceCounts d n a m) σ =
-      (sideCount d n m σ : ℝ) / a := by
-  rcases σ with ⟨f, i⟩
-  cases i with
-  | none =>
-    simp only [sideLength, rescaledFaceCounts, sideCount,
-      Nat.cast_sub (m.property f), Nat.cast_sum, Finset.sum_div, sub_div]
-  | some i => rfl
-omit [Fintype Face] [DecidableEq Face] in
-
-theorem rescaledFaceCounts_mem_faceSimplex (d n : Face → ℕ) {a : ℝ}
-    (ha : 0 < a) (m : AdmissibleFaceCounts d n) :
-    rescaledFaceCounts d n a m ∈ faceSimplex d (fun f => (n f : ℝ) / a) := by
-  apply (mem_faceSimplex_iff_sideLength_nonneg _ _ _).mpr
-  intro σ
-  rw [sideLength_rescaledFaceCounts]
-  exact div_nonneg (Nat.cast_nonneg _) ha.le
-omit [Fintype Face] [DecidableEq Face] in
-
-theorem scale_standardFaceCounts (d n : Face → ℕ) (hn : ∀ f, 0 < n f)
-    (a : ℝ) (m : AdmissibleFaceCounts d n) :
-    scaleFaceCoordinates d (fun f => (n f : ℝ) / a) (standardFaceCounts d n m) =
-      rescaledFaceCounts d n a m := by
-  funext q
-  change (n q.1 : ℝ) / a * ((m.val q.1 q.2).val / (n q.1 : ℝ)) =
-    (m.val q.1 q.2).val / a
-  have hn' : (n q.1 : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.ne_of_gt (hn q.1))
-  by_cases ha : a = 0
-  · simp [ha]
-  · field_simp
-
-omit [Fintype Face] [DecidableEq Face] in
-
-theorem standardFaceCounts_mem_standardFaceSimplex (d n : Face → ℕ)
-    (hn : ∀ f, 0 < n f) (m : AdmissibleFaceCounts d n) :
-    standardFaceCounts d n m ∈ standardFaceSimplex d := by
-  have h := rescaledFaceCounts_mem_faceSimplex d n (a := 1) (by norm_num) m
-  rw [← scale_standardFaceCounts d n hn 1 m] at h
-  apply (scaleFaceCoordinates_mem_iff d (fun f => (n f : ℝ) / 1)
-    (fun f => by simpa using (Nat.cast_pos.mpr (hn f) : (0 : ℝ) < n f)) _).mp h
 
 end
 end GinibreProducts.Estimates

@@ -32,67 +32,24 @@ lemma cycleBinomialMass_succ_mul (K n j : ℕ) :
     ((j + 1 : ℕ) : ℝ) * (K : ℝ) * cycleBinomialMass K n (j + 1) =
       ((cycleTrials K n - j : ℕ) : ℝ) * cycleBinomialMass K n j := by
   let T := cycleTrials K n
-  by_cases hj : j ≤ T
-  · by_cases hstrict : j < T
-    · have hsub : T - j = (T - (j + 1)) + 1 := by omega
-      have hc := Nat.choose_succ_right_eq T j
-      have hcR : (((T.choose (j + 1)) : ℕ) : ℝ) * (j + 1 : ℝ) =
-          (((T.choose j) : ℕ) : ℝ) * (T - j : ℝ) := by exact_mod_cast hc
-      have hr := success_failure_ratio K
-      have hp : (((cycleSuccessProb K : unitInterval) : ℝ) ^ (j + 1)) =
-          (((cycleSuccessProb K : unitInterval) : ℝ) ^ j) *
-            ((cycleSuccessProb K : unitInterval) : ℝ) := pow_succ _ _
-      have hq : (1 - ((cycleSuccessProb K : unitInterval) : ℝ)) ^ (T - j) =
-          ((1 - ((cycleSuccessProb K : unitInterval) : ℝ)) ^
-            (T - (j + 1))) *
-            (1 - ((cycleSuccessProb K : unitInterval) : ℝ)) := by
-        rw [hsub, pow_succ]
-      unfold cycleBinomialMass
-      change ((j + 1 : ℕ) : ℝ) * (K : ℝ) *
-          (((T.choose (j + 1) : ℕ) : ℝ) *
-            (((cycleSuccessProb K : unitInterval) : ℝ) ^ (j + 1)) *
-            (1 - ((cycleSuccessProb K : unitInterval) : ℝ)) ^ (T - (j + 1))) =
-        ((T - j : ℕ) : ℝ) *
-          (((T.choose j : ℕ) : ℝ) *
-            (((cycleSuccessProb K : unitInterval) : ℝ) ^ j) *
-            (1 - ((cycleSuccessProb K : unitInterval) : ℝ)) ^ (T - j))
-      rw [hp, hq]
-      calc
-        ((j + 1 : ℕ) : ℝ) * (K : ℝ) *
-            ((T.choose (j + 1) : ℝ) *
-              (((cycleSuccessProb K : unitInterval) : ℝ) ^ j *
-                ((cycleSuccessProb K : unitInterval) : ℝ)) *
-              ((1 - ((cycleSuccessProb K : unitInterval) : ℝ)) ^
-                (T - (j + 1)))) =
-            ((T.choose (j + 1) : ℝ) * (j + 1 : ℝ)) *
-              (((cycleSuccessProb K : unitInterval) : ℝ) ^ j) *
-              ((1 - ((cycleSuccessProb K : unitInterval) : ℝ)) ^
-                (T - (j + 1))) *
-              ((K : ℝ) * ((cycleSuccessProb K : unitInterval) : ℝ)) := by
-          push_cast
-          ring
-        _ = ((T.choose j : ℝ) * (T - j : ℝ)) *
-              (((cycleSuccessProb K : unitInterval) : ℝ) ^ j) *
-              ((1 - ((cycleSuccessProb K : unitInterval) : ℝ)) ^
-                (T - (j + 1))) *
-              (1 - ((cycleSuccessProb K : unitInterval) : ℝ)) := by rw [hcR, hr]
-        _ = ((T - j : ℕ) : ℝ) *
-              ((T.choose j : ℝ) *
-                (((cycleSuccessProb K : unitInterval) : ℝ) ^ j) *
-                (((1 - ((cycleSuccessProb K : unitInterval) : ℝ)) ^
-                  (T - (j + 1))) *
-                  (1 - ((cycleSuccessProb K : unitInterval) : ℝ)))) := by
-          rw [Nat.cast_sub hj]
-          ring
-    · have heq : j = T := by omega
-      subst j
-      dsimp only [T]
-      simp [cycleBinomialMass]
-  · have hgt : T < j := by omega
-    have hgt' : T < j + 1 := by omega
-    dsimp only [T] at hgt hgt' ⊢
-    simp [cycleBinomialMass, Nat.choose_eq_zero_of_lt hgt,
-      Nat.choose_eq_zero_of_lt hgt']
+  let p : ℝ := (cycleSuccessProb K : unitInterval)
+  change ((j + 1 : ℕ) : ℝ) * (K : ℝ) *
+      ((T.choose (j + 1) : ℝ) * p ^ (j + 1) * (1 - p) ^ (T - (j + 1))) =
+    ((T - j : ℕ) : ℝ) * ((T.choose j : ℝ) * p ^ j * (1 - p) ^ (T - j))
+  by_cases hj : j < T
+  · have hchoose : (T.choose (j + 1) : ℝ) * ((j + 1 : ℕ) : ℝ) =
+        (T.choose j : ℝ) * ((T - j : ℕ) : ℝ) := by
+      exact_mod_cast Nat.choose_succ_right_eq T j
+    have hpow : (1 - p) ^ (T - j) = (1 - p) ^ (T - (j + 1)) * (1 - p) := by
+      rw [show T - j = T - (j + 1) + 1 by omega, pow_succ]
+    rw [pow_succ, hpow]
+    calc
+      _ = ((T.choose (j + 1) : ℝ) * ((j + 1 : ℕ) : ℝ)) *
+          (p ^ j * (1 - p) ^ (T - (j + 1))) * ((K : ℝ) * p) := by ring
+      _ = _ := by rw [hchoose, show (K : ℝ) * p = 1 - p from success_failure_ratio K]; ring
+  · have hzero : T - j = 0 := by omega
+    have hchoose : T.choose (j + 1) = 0 := Nat.choose_eq_zero_of_lt (by omega)
+    simp [hzero, hchoose]
 
 /-- The two center atoms of the cycle binomial law have exactly the same mass. -/
 lemma cycleBinomialMass_central_eq (K n : ℕ) (hK : 0 < K) (hn : 0 < n) :
@@ -103,17 +60,9 @@ lemma cycleBinomialMass_central_eq (K n : ℕ) (hK : 0 < K) (hn : 0 < n) :
     omega
   have hrec := cycleBinomialMass_succ_mul K n (n - 1)
   rw [hindex, hrem, Nat.cast_mul] at hrec
-  have hcoef : (n : ℝ) * (K : ℝ) ≠ 0 := by
-    have hn' : (0 : ℝ) < n := Nat.cast_pos.mpr hn
-    have hK' : (0 : ℝ) < K := Nat.cast_pos.mpr hK
-    positivity
-  have hrec' : ((n : ℝ) * (K : ℝ)) * cycleBinomialMass K n n =
-      ((n : ℝ) * (K : ℝ)) * cycleBinomialMass K n (n - 1) := by
-    calc
-      ((n : ℝ) * (K : ℝ)) * cycleBinomialMass K n n =
-          ((K : ℝ) * (n : ℝ)) * cycleBinomialMass K n (n - 1) := hrec
-      _ = ((n : ℝ) * (K : ℝ)) * cycleBinomialMass K n (n - 1) := by ring
-  exact (mul_left_cancel₀ hcoef hrec').symm
+  have hcoef : (n : ℝ) * (K : ℝ) ≠ 0 := by positivity
+  apply mul_left_cancel₀ hcoef
+  linear_combination -hrec
 
 private lemma paired_step {A B A' B' X Y U V c c' : ℝ}
     (hXU : 0 < X * U) (hYU : 0 ≤ Y * U)
@@ -144,11 +93,6 @@ private lemma paired_step {A B A' B' X Y U V c c' : ℝ}
 def cyclePairedCubicAllowance (n r : ℕ) : ℝ :=
   4 * (r : ℝ) ^ 3 / (n : ℝ) ^ 2
 
-lemma cyclePairedCubicAllowance_nonneg (n r : ℕ) :
-    0 ≤ cyclePairedCubicAllowance n r := by
-  unfold cyclePairedCubicAllowance
-  positivity
-
 private lemma paired_coefficients {k n r : ℝ} (hk : 1 ≤ k) (hn : 0 < n)
     (hr : 0 ≤ r) (ha : r + 1 ≤ n) :
     (k * (n - (r + 1))) * (k * (n + (r + 1))) ≤
@@ -171,28 +115,18 @@ private lemma paired_coefficients {k n r : ℝ} (hk : 1 ≤ k) (hn : 0 < n)
     dsimp [yu]
     positivity
   have hxv := hyu.trans hcross
-  have hgap : xv - yu ≤ xv * (4 * a ^ 2 / n ^ 2) := by
-    rw [← mul_div_assoc]
-    apply (le_div_iff₀ (sq_pos_of_pos hn)).2
-    have hsq : 0 ≤ n ^ 2 - a ^ 2 := sub_nonneg.mpr (pow_le_pow_left₀ ha0 ha 2)
-    calc
-      (xv - yu) * n ^ 2 ≤ xv * a ^ 2 := by
-        dsimp [xv, yu]
-        nlinarith only [mul_nonneg hsq (sq_nonneg a)]
-      _ ≤ xv * (4 * a ^ 2) := mul_le_mul_of_nonneg_left
-        (by nlinarith only [sq_nonneg a]) hxv
-  have hinc : 4 * r ^ 3 / n ^ 2 + 4 * a ^ 2 / n ^ 2 ≤ 4 * a ^ 3 / n ^ 2 := by
-    rw [← add_div]
-    apply div_le_div_of_nonneg_right _ (sq_nonneg n)
+  have hsq : 0 ≤ n ^ 2 - a ^ 2 := sub_nonneg.mpr (pow_le_pow_left₀ ha0 ha 2)
+  have hgap : (xv - yu) * n ^ 2 ≤ xv * a ^ 2 := by
+    dsimp [xv, yu]
+    nlinarith only [mul_nonneg hsq (sq_nonneg a)]
+  have hinc : a ^ 2 + 4 * r ^ 3 ≤ 4 * a ^ 3 := by
     dsimp [a]
     nlinarith only [hr, sq_nonneg r]
   refine ⟨hcross, ?_⟩
   change yu * (4 * r ^ 3 / n ^ 2) + (xv - yu) ≤ xv * (4 * a ^ 3 / n ^ 2)
-  calc
-    _ ≤ xv * (4 * r ^ 3 / n ^ 2) + xv * (4 * a ^ 2 / n ^ 2) :=
-      add_le_add (mul_le_mul_of_nonneg_right hcross (by positivity)) hgap
-    _ = xv * (4 * r ^ 3 / n ^ 2 + 4 * a ^ 2 / n ^ 2) := (mul_add _ _ _).symm
-    _ ≤ _ := mul_le_mul_of_nonneg_left hinc hxv
+  field_simp [hn.ne']
+  nlinarith only [hgap, mul_le_mul_of_nonneg_left hinc hxv,
+    mul_le_mul_of_nonneg_right hcross (show 0 ≤ 4 * r ^ 3 by positivity)]
 
 private lemma paired_recurrences {K n r : ℕ} (hK : 0 < K) (hn : 0 < n) (hr : r + 1 < n) :
     ((K : ℝ) * (n : ℝ) + (r + 1 : ℝ)) * cycleBinomialMass K n (n - 1 - (r + 1)) =
@@ -261,15 +195,6 @@ lemma cycleBinomialMass_paired_deficit_bound (K n r : ℕ) (hK : 0 < K)
     cycleBinomialMass K n (n + r) - cycleBinomialMass K n (n - 1 - r) ≤
       cyclePairedCubicAllowance n r * cycleBinomialMass K n (n + r) :=
   (cycleBinomialMass_paired_bounds K n r hK hn hr).2
-
-/-- Absolute form of the paired asymmetry estimate. -/
-lemma cycleBinomialMass_paired_abs_bound (K n r : ℕ) (hK : 0 < K)
-    (hn : 0 < n) (hr : r < n) :
-    |cycleBinomialMass K n (n + r) - cycleBinomialMass K n (n - 1 - r)| ≤
-      cyclePairedCubicAllowance n r *
-        cycleBinomialMass K n (n + r) := by
-  obtain ⟨hle, hdeficit⟩ := cycleBinomialMass_paired_bounds K n r hK hn hr
-  rwa [abs_of_nonneg (sub_nonneg.mpr hle)]
 
 end
 
