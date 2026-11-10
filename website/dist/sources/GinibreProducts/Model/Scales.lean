@@ -36,34 +36,29 @@ lemma edgeScale_pos {N K : ℕ} (hN : 0 < N) (hK : 0 < K) : 0 < edgeScale N K :=
 @[simp] lemma tau_one : tau 1 = 2 := by norm_num [tau]
 @[simp] lemma alpha_one : alpha 1 = (4 : ℝ) ^ (1 / 3 : ℝ) := by norm_num [alpha]
 @[simp] lemma matchRatio_one : matchRatio 1 = 1 := by
-  unfold matchRatio
-  exact div_self (ne_of_gt (alpha_pos (by decide : 0 < (1 : ℕ))))
+  exact div_self (alpha_pos Nat.one_pos).ne'
 @[simp] lemma matchedPower_one (n : ℕ) : matchedPower 1 n = n := by
   simp [matchedPower]
 @[simp] lemma matchedPowers_one {s : ℕ} (n : Fin s → ℕ) : matchedPowers 1 n = n := by
   funext j
-  exact matchedPower_one (n j)
+  simp [matchedPowers]
 
 lemma alpha_cube {K : ℕ} (hK : 0 < K) :
     (alpha K) ^ 3 = 2 * ((K : ℝ) + 1) / (K : ℝ) ^ 3 := by
-  unfold alpha
-  rw [div_pow]
+  rw [alpha, div_pow]
   congr 1
-  rw [← Real.rpow_natCast, ← Real.rpow_mul (by positivity)]
-  norm_num
+  simpa using Real.rpow_inv_natCast_pow (x := 2 * ((K : ℝ) + 1))
+    (n := 3) (by positivity) (by decide)
 
 lemma alpha_le_alpha_one {K : ℕ} (hK : 0 < K) : alpha K ≤ alpha 1 := by
   have hk : (1 : ℝ) ≤ K := by exact_mod_cast hK
-  have hkpos : (0 : ℝ) < K := by positivity
-  have hcube : alpha K ^ 3 ≤ alpha 1 ^ 3 := by
-    rw [alpha_cube hK, alpha_cube (by decide : 0 < (1 : ℕ))]
-    norm_num
-    apply (div_le_iff₀ (pow_pos hkpos 3)).mpr
-    have hp : (K : ℝ) ≤ (K : ℝ) ^ 3 := by
-      simpa using pow_le_pow_right₀ hk (by decide : (1 : ℕ) ≤ 3)
-    linarith
-  exact le_of_pow_le_pow_left₀ (by decide : (3 : ℕ) ≠ 0)
-    (alpha_pos (by decide : 0 < (1 : ℕ))).le hcube
+  apply le_of_pow_le_pow_left₀ (n := 3) (by decide) (alpha_pos Nat.one_pos).le
+  rw [alpha_cube hK, alpha_cube Nat.one_pos]
+  norm_num
+  apply (div_le_iff₀ (by positivity)).mpr
+  have hp : (K : ℝ) ≤ (K : ℝ) ^ 3 := by
+    simpa using pow_le_pow_right₀ hk (by decide : (1 : ℕ) ≤ 3)
+  linarith
 
 lemma one_le_matchRatio {K : ℕ} (hK : 0 < K) : 1 ≤ matchRatio K := by
   unfold matchRatio
@@ -73,27 +68,22 @@ lemma matchRatio_pos {K : ℕ} (hK : 0 < K) : 0 < matchRatio K :=
   lt_of_lt_of_le zero_lt_one (one_le_matchRatio hK)
 
 lemma matchedPower_le {K n : ℕ} (hK : 0 < K) :
-    (matchedPower K n : ℝ) ≤ matchRatio K * n := by
-  exact Nat.floor_le (mul_nonneg (matchRatio_pos hK).le (Nat.cast_nonneg n))
+    (matchedPower K n : ℝ) ≤ matchRatio K * n :=
+  Nat.floor_le (mul_nonneg (matchRatio_pos hK).le (Nat.cast_nonneg n))
 
 /-- Natural floor agrees with the manuscript's integer floor on the matching input. -/
 lemma matchedPower_eq_int_floor {K n : ℕ} (hK : 0 < K) :
-    (matchedPower K n : ℤ) = ⌊matchRatio K * (n : ℝ)⌋ := by
-  exact Int.natCast_floor_eq_floor
+    (matchedPower K n : ℤ) = ⌊matchRatio K * (n : ℝ)⌋ :=
+  Int.natCast_floor_eq_floor
     (mul_nonneg (matchRatio_pos hK).le (Nat.cast_nonneg n))
 
 lemma matchedPower_error {K n : ℕ} (hK : 0 < K) :
     |(matchedPower K n : ℝ) - matchRatio K * n| < 1 := by
-  unfold matchedPower
-  have hnonneg := mul_nonneg (matchRatio_pos hK).le (Nat.cast_nonneg n)
-  rw [abs_of_nonpos (sub_nonpos.mpr (Nat.floor_le hnonneg))]
-  have h := Nat.self_sub_floor_lt_one (matchRatio K * (n : ℝ))
-  linarith
+  rw [abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr (matchedPower_le hK))]
+  exact Nat.self_sub_floor_lt_one _
 
-lemma le_matchedPower {K n : ℕ} (hK : 0 < K) : n ≤ matchedPower K n := by
-  unfold matchedPower
-  apply Nat.le_floor
-  exact le_mul_of_one_le_left (Nat.cast_nonneg n) (one_le_matchRatio hK)
+lemma le_matchedPower {K n : ℕ} (hK : 0 < K) : n ≤ matchedPower K n :=
+  Nat.le_floor (le_mul_of_one_le_left (Nat.cast_nonneg n) (one_le_matchRatio hK))
 
 lemma matchedPower_pos {K n : ℕ} (hK : 0 < K) (hn : 0 < n) : 0 < matchedPower K n :=
   lt_of_lt_of_le hn (le_matchedPower hK)

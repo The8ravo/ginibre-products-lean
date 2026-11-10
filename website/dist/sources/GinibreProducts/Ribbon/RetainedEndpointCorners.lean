@@ -1,14 +1,88 @@
+import GinibreProducts.Decorations.PairEndpoints
 import GinibreProducts.Ribbon.RetainedTracePacket
 import GinibreProducts.Ribbon.EdgeSubdivisionEndpointColors
 import GinibreProducts.Ribbon.EdgeSubdivisionOrder
 import GinibreProducts.Ribbon.EndpointCorner
-import GinibreProducts.Ribbon.MarkedSideIncidence
 import Mathlib.Data.Fin.Rev
 import Mathlib.Logic.Equiv.Fin.Basic
 
+set_option autoImplicit false
+
+/-! Each partner orbit has two sides in the actual flag quotient. -/
+
+
+namespace GinibreProducts.Ribbon.MarkedSideIncidence
+noncomputable section
+
+variable {Dart : Type} (P : VertexPresentation.Data Dart)
+
+/-- The two side occurrences over an actual partner orbit. -/
+def sideOfPair (p : P.Pair × Bool) : P.flagMap.Side :=
+  Quotient.mk P.flagMap.sideSetoid (P.pairRep p.1, p.2)
+
+theorem sideOfPair_injective : Function.Injective (sideOfPair P) := by
+  rintro ⟨e, a⟩ ⟨f, b⟩ h
+  have hr := Quotient.exact h
+  change (P.pairRep e, a) = (P.pairRep f, b) ∨
+    P.edgeMove (P.pairRep e, a) = (P.pairRep f, b) at hr
+  rcases hr with hr | hr
+  · have hef : e = f := by
+      simpa only [VertexPresentation.Data.pairOfDart_pairRep] using
+        congrArg P.pairOfDart (congrArg Prod.fst hr)
+    have hab : a = b := congrArg (fun z : Dart × Bool => z.2) hr
+    exact Prod.ext hef hab
+  · have hrep : P.partner (P.pairRep e) = P.pairRep f := congrArg Prod.fst hr
+    have hef : e = f := by
+      simpa only [VertexPresentation.Data.pairOfDart_partner,
+        VertexPresentation.Data.pairOfDart_pairRep] using congrArg P.pairOfDart hrep
+    subst f
+    exact False.elim (P.partner_free (P.pairRep e) hrep)
+
+theorem sideOfPair_surjective : Function.Surjective (sideOfPair P) := by
+  intro q
+  refine Quotient.inductionOn q ?_
+  rintro ⟨d, b⟩
+  obtain ⟨⟨e, a⟩, hd⟩ := P.pairEndpoint_surjective d
+  cases a with
+  | false =>
+      refine ⟨(e, b), ?_⟩
+      change P.pairRep e = d at hd
+      subst d
+      rfl
+  | true =>
+      refine ⟨(e, Bool.xor b (P.twist (P.pairRep e))), ?_⟩
+      change P.partner (P.pairRep e) = d at hd
+      subst d
+      apply Quotient.sound
+      apply Or.inr
+      change (P.partner (P.pairRep e),
+        Bool.xor (Bool.xor b (P.twist (P.pairRep e))) (P.twist (P.pairRep e))) =
+          (P.partner (P.pairRep e), b)
+      cases b <;> cases P.twist (P.pairRep e) <;> rfl
+
+/-- A literal bijection with the actual side quotient; no side chart is
+assumed. The Boolean is a side coordinate at the chosen orbit representative. -/
+def sideEquiv : P.Pair × Bool ≃ P.flagMap.Side :=
+  Equiv.ofBijective (sideOfPair P)
+    ⟨sideOfPair_injective P, sideOfPair_surjective P⟩
+
+@[simp] theorem sideEquiv_apply (e : P.Pair) (b : Bool) :
+    sideEquiv P (e, b) =
+      Quotient.mk P.flagMap.sideSetoid (P.pairRep e, b) := rfl
+
+@[simp] theorem sideEquiv_edge (p : P.Pair × Bool) :
+    P.edgeEquiv (P.flagMap.sideEdge (sideEquiv P p)) = p.1 := by
+  rcases p with ⟨e, b⟩
+  change P.pairOfDart (P.pairRep e) = e
+  exact P.pairOfDart_pairRep e
+
+end
+end GinibreProducts.Ribbon.MarkedSideIncidence
+
+section
+
 /-! Retained corners and internal side corners of a subdivided diagram. -/
 
-set_option autoImplicit false
 set_option quotPrecheck false
 
 namespace GinibreProducts.Ribbon
@@ -153,20 +227,20 @@ theorem internal_corner (a : (O).StartFlag) (i : Fin (D.sideLength O a))
 def sideLabel (a : (O).StartFlag) : Fin s :=
   faceLabels q (Quotient.mk (presentation q).flagMap.faceSetoid a.val)
 
-variable (hs : 0 < s) (hh : 0 < h)
+variable (hs : 0 < s)
 
 theorem sideRows_label (a : (O).StartFlag) (i : Fin (D.sideLength O a)) :
-    (frame hs hh q D).label (sideRows q D ⟨a, i⟩) = sideLabel q a := by
+    (frame hs q D).label (sideRows q D ⟨a, i⟩) = sideLabel q a := by
   rw [← sideRows_iterate]
   have label_iterate (a : (ribbon q D).orientation.StartFlag) (n : ℕ) :
-      (frame hs hh q D).label (((ribbon q D).orientation.boundaryStep^[n]) a) =
-        (frame hs hh q D).label a := by
+      (frame hs q D).label (((ribbon q D).orientation.boundaryStep^[n]) a) =
+        (frame hs q D).label a := by
     induction n with
     | zero => rfl
     | succ n ih =>
-      rw [Function.iterate_succ_apply', (frame hs hh q D).label_next, ih]
+      rw [Function.iterate_succ_apply', (frame hs q D).label_next, ih]
   rw [label_iterate]
-  let R := recovery hs hh q D
+  let R := recovery hs q D
   change faceLabels q (R.iso.faceEquiv (R.transport.faces (Quotient.mk _
     (sideRows q D (edgeSubdivisionFirst (D.sideLength O) (D.sidePositive O) a)).val))) =
       sideLabel q a
@@ -180,7 +254,7 @@ def retainedMark (j : Fin s) : (O).StartFlag :=
   ⟨markedPresentationMarks q j, markedPresentationOrientation_mark q j⟩
 
 theorem sideRows_mark (j : Fin s) :
-    (frame hs hh q D).mark j = sideRows q D
+    (frame hs q D).mark j = sideRows q D
       (edgeSubdivisionFirst (D.sideLength O) (D.sidePositive O) (retainedMark q j)) := by
   apply Subtype.ext
   exact (sideRows_start q D (retainedMark q j)).symm
@@ -248,11 +322,11 @@ theorem diagramRows_none (p : (P).Pair × Bool) :
         (pairSideRows q p)) := rfl
 
 theorem diagramRows_label (p : (P).Pair × Bool) (i : Option (Fin (D.length p.1 - 1))) :
-    (frame hs hh q D).label (diagramRows q D ⟨p, i⟩) = sideLabel q (pairSideRows q p) :=
-  sideRows_label q D hs hh (pairSideRows q p) (pairSidePositions q D p i)
+    (frame hs q D).label (diagramRows q D ⟨p, i⟩) = sideLabel q (pairSideRows q p) :=
+  sideRows_label q D hs (pairSideRows q p) (pairSidePositions q D p i)
 
 theorem diagramRows_mark (j : Fin s) :
-    (frame hs hh q D).mark j = diagramRows q D ⟨(pairSideRows q).symm (retainedMark q j), none⟩ := by
+    (frame hs q D).mark j = diagramRows q D ⟨(pairSideRows q).symm (retainedMark q j), none⟩ := by
   rw [diagramRows_none, Equiv.apply_symm_apply, sideRows_mark]
 
 theorem diagramRows_retained (p : (P).Pair × Bool) :
@@ -291,3 +365,5 @@ theorem diagramRows_internal (p : (P).Pair × Bool) (i : Fin (D.length p.1 - 1))
 end
 end RetainedTracePacket
 end GinibreProducts.Ribbon
+
+end

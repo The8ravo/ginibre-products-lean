@@ -52,24 +52,17 @@ theorem partitionSum_empty {ι R : Type*} [DecidableEq ι] [CommSemiring R]
     Finpartition.parts_eq_empty_iff.mpr rfl
   simp [partitionSum, partitionProduct, hp]
 
-theorem eq_indiscrete_of_self_mem {ι : Type*} [DecidableEq ι]
-    {t : Finset ι} (ht : t.Nonempty) (P : Finpartition t) (hmem : t ∈ P.parts) :
-    P = Finpartition.indiscrete ht.ne_empty := by
-  ext B
-  simp only [Finpartition.indiscrete_parts, Finset.mem_singleton]
-  exact ⟨fun hB => P.disjoint.eq_of_le hB hmem (P.ne_bot hB) (P.le hB),
-    fun hB => hB.symm ▸ hmem⟩
-
 /-- Every block in a nontrivial partition is a strict subset. -/
 theorem ssubset_of_mem_parts_of_ne_indiscrete {ι : Type*} [DecidableEq ι]
     {t : Finset ι} (ht : t.Nonempty) (P : Finpartition t)
     (hP : P ≠ Finpartition.indiscrete ht.ne_empty)
     {B : Finset ι} (hB : B ∈ P.parts) : B ⊂ t := by
-  rw [Finset.ssubset_iff_subset_ne]
-  refine ⟨P.subset hB, ?_⟩
-  intro hEq
-  subst B
-  exact hP (eq_indiscrete_of_self_mem ht P hB)
+  refine Finset.ssubset_iff_subset_ne.mpr ⟨P.subset hB, ?_⟩
+  rintro rfl
+  apply hP
+  exact Finpartition.ext (by
+    rw [Finpartition.indiscrete_parts, Finset.eq_singleton_iff_unique_mem]
+    exact ⟨hB, fun _ hC => P.disjoint.eq_of_le hC hB (P.ne_bot hC) (P.le hC)⟩)
 
 /-- The one-block term and the sum over every other partition. -/
 theorem partitionSum_eq_self_add {ι R : Type*} [DecidableEq ι] [CommSemiring R]
@@ -77,9 +70,8 @@ theorem partitionSum_eq_self_add {ι R : Type*} [DecidableEq ι] [CommSemiring R
     partitionSum w t = w t +
       ∑ P : {P : Finpartition t // P ≠ Finpartition.indiscrete ht.ne_empty},
         partitionProduct w P.1 := by
-  unfold partitionSum
-  rw [Fintype.sum_eq_add_sum_subtype_ne _ (Finpartition.indiscrete ht.ne_empty)]
-  rw [partitionProduct_indiscrete w ht]
+  rw [partitionSum, Fintype.sum_eq_add_sum_subtype_ne _ (Finpartition.indiscrete ht.ne_empty),
+    partitionProduct_indiscrete w ht]
 
 /-- On nonempty sets, the finite partition relation determines all cumulants
 uniquely. Additive cancellation is sufficient; no division is required. -/
@@ -93,24 +85,12 @@ theorem momentCumulant_unique_nonempty
   induction t using Finset.strongInductionOn with
   | _ t ih =>
     intro ht
-    have hmoment : partitionSum kappa t = partitionSum lambda t :=
-      (hk t).symm.trans (hl t)
-    rw [partitionSum_eq_self_add kappa ht,
-      partitionSum_eq_self_add lambda ht] at hmoment
-    have hrest :
-        (∑ P : {P : Finpartition t // P ≠ Finpartition.indiscrete ht.ne_empty},
-          partitionProduct kappa P.1) =
-        ∑ P : {P : Finpartition t // P ≠ Finpartition.indiscrete ht.ne_empty},
-          partitionProduct lambda P.1 := by
-      apply Fintype.sum_congr
-      intro P
-      unfold partitionProduct
-      apply Finset.prod_congr rfl
-      intro B hB
-      exact ih B (ssubset_of_mem_parts_of_ne_indiscrete ht P.1 P.2 hB)
-        (P.1.nonempty_of_mem_parts hB)
-    rw [hrest] at hmoment
-    exact add_right_cancel hmoment
+    have hprod (P : {P : Finpartition t // P ≠ Finpartition.indiscrete ht.ne_empty}) :
+        partitionProduct kappa P.1 = partitionProduct lambda P.1 :=
+      Finset.prod_congr rfl fun B hB => ih B
+        (ssubset_of_mem_parts_of_ne_indiscrete ht P.1 P.2 hB) (P.1.nonempty_of_mem_parts hB)
+    exact add_right_cancel (by
+      simpa only [partitionSum_eq_self_add _ ht, hprod] using (hk t).symm.trans (hl t))
 
 /-- One recursive step: subtract the products over all proper partitions.
 The empty cumulant is fixed to zero; no partition ever uses its value. -/
@@ -143,12 +123,7 @@ theorem jointCumulant_recursion {ι R : Type*} [DecidableEq ι] [CommRing R]
         partitionProduct (jointCumulant moment) P.1 := by
   change Finset.strongInduction (cumulantStep moment) t = _
   rw [Finset.strongInduction_eq]
-  simp only [cumulantStep, dif_pos ht]
-  congr 1
-  apply Fintype.sum_congr
-  intro P
-  rw [partitionProduct, ← Finset.prod_attach P.1.parts]
-  rfl
+  simp only [cumulantStep, dif_pos ht, partitionProduct, Finset.prod_coe_sort, jointCumulant]
 
 /-- Recursive inversion always reconstructs the original moments on nonempty
 sets; normalization of the empty moment is not needed for this assertion. -/
@@ -167,11 +142,9 @@ theorem jointCumulant_satisfies_relation
     (moment : Finset ι → R) (hzero : moment ∅ = 1) :
     SatisfiesMomentCumulantRelation moment (jointCumulant moment) := by
   intro t
-  by_cases ht : t.Nonempty
+  rcases t.eq_empty_or_nonempty with rfl | ht
+  · rwa [partitionSum_empty]
   · exact jointCumulant_partitionSum_nonempty moment ht
-  · have hte : t = ∅ := Finset.not_nonempty_iff_eq_empty.mp ht
-    subst t
-    rw [hzero, partitionSum_empty]
 
 /-- The canonical cumulant is the connected weight whenever an independently
 proved component expansion holds. The expansion itself enforces the empty

@@ -105,21 +105,10 @@ theorem defect_eq : G.defect = H.defect := by
 theorem degree_eq (v : G.Vertex) : G.degree v = H.degree (e.vertices v) := by
   classical
   unfold degree
-  apply Finset.card_bij (fun d _ => e.darts d)
-  · intro d hd
-    have hv : G.vertex d = v := (Finset.mem_filter.mp hd).2
-    apply Finset.mem_filter.mpr
-    refine ⟨Finset.mem_univ _, ?_⟩
-    rw [← e.vertex_commutes d, hv]
-  · intro d _ d' _ h
-    exact e.darts.injective h
-  · intro d hd
-    have hv : H.vertex d = e.vertices v := (Finset.mem_filter.mp hd).2
-    refine ⟨e.darts.symm d, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩,
-      e.darts.apply_symm_apply d⟩
-    apply e.vertices.injective
-    rw [e.vertex_commutes, e.darts.apply_symm_apply]
-    exact hv
+  apply Finset.card_bijective e.darts e.darts.bijective
+  intro d
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and, ← e.vertex_commutes d,
+    e.vertices.injective.eq_iff]
 
 theorem adjacent_map {v w : G.Vertex} (h : G.Adjacent v w) :
     H.Adjacent (e.vertices v) (e.vertices w) := by
@@ -129,20 +118,11 @@ theorem adjacent_map {v w : G.Vertex} (h : G.Adjacent v w) :
   · rw [← e.flip_commutes d, ← e.vertex_commutes, hfd]
 
 theorem connected_map (h : G.Connected) : H.Connected := by
-  refine ⟨?_, ?_⟩
-  · obtain ⟨v⟩ := h.1
-    exact ⟨e.vertices v⟩
-  · intro v w
-    change Relation.ReflTransGen H.Adjacent v w
-    have hp := h.2 (e.vertices.symm v) (e.vertices.symm w)
-    change Relation.ReflTransGen G.Adjacent (e.vertices.symm v) (e.vertices.symm w) at hp
-    have ht := Relation.ReflTransGen.lift e.vertices
-      (fun _ _ ha => e.adjacent_map ha) _ _ hp
-    change Relation.ReflTransGen H.Adjacent
-      (e.vertices (e.vertices.symm v)) (e.vertices (e.vertices.symm w)) at ht
-    simpa only [Equiv.apply_symm_apply] using ht
+  refine ⟨h.1.map e.vertices, ?_⟩
+  intro v w
+  obtain ⟨v, rfl⟩ := e.vertices.surjective v
+  obtain ⟨w, rfl⟩ := e.vertices.surjective w
+  exact Relation.ReflTransGen.lift e.vertices (fun _ _ => e.adjacent_map) _ _ (h.2 v w)
 
 end IncidenceEquiv
 end GinibreProducts.Ribbon.FiniteMultigraph
-
-

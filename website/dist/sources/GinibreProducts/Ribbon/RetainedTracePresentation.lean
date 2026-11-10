@@ -147,9 +147,6 @@ theorem canonical_defect_eq {s h : ℕ} (q : RetainedMapIndex s h) :
   have hr := (Finset.mem_Icc.mp q.1.property).1
   omega
 
-theorem canonical_defect_eq_h {s h : ℕ} (q : RetainedMapIndex s h) :
-    (presentation q).flagMap.toMultigraph.defect = (h : ℤ) := canonical_defect_eq q
-
 end
 end GinibreProducts.Ribbon.RetainedTracePacket
 
@@ -160,102 +157,76 @@ open TracePositiveClassFibre ActualMapClass RetainedTracePacket
 attribute [local instance] Classical.propDecidable
 
 variable {s K h : ℕ} {n : Fin s → ℕ}
-    (hs : 0 < s) (hK : 0 < K) (hn : ∀ j, 0 < n j) (hh : 0 < h)
+    (hs : 0 < s) (hK : 0 < K) (hn : ∀ j, 0 < n j)
 
 abbrev CoreChart (A : Matching K n h) (q : RetainedMapIndex s h) :=
-  FlagIso.MarkedIso (reduction hs hK hn hh A).retained.map (representative q).map
-    (reduction hs hK hn hh A).marks (representative q).marks
+  FlagIso.MarkedIso (reduction hs hK hn A).retained.map (representative q).map
+    (reduction hs hK hn A).marks (representative q).marks
 
 theorem coreChart_subsingleton (A : Matching K n h) (q : RetainedMapIndex s h) :
-    Subsingleton (CoreChart hs hK hn hh A q) :=
+    Subsingleton (CoreChart hs hK hn A q) :=
   FlagIso.markedIso_subsingleton
-    ((reduction hs hK hn hh A).retained.map.system_connected_of_toMultigraph_connected
-      (reduction hs hK hn hh A).connected) hs _ _
+    ((reduction hs hK hn A).retained.map.system_connected_of_toMultigraph_connected
+      (reduction hs hK hn A).connected) hs _ _
 
 theorem classIndex_eq_iff_coreChart (A : Matching K n h) (q : RetainedMapIndex s h) :
-    classIndex hs hK hn hh A = q ↔
-      (reduction hs hK hn hh A).edgeCount = q.1.val ∧
-        Nonempty (CoreChart hs hK hn hh A q) := by
+    classIndex hs hK hn A = q ↔
+      (reduction hs hK hn A).edgeCount = q.1.val ∧
+        Nonempty (CoreChart hs hK hn A q) := by
   constructor
   · intro hq
     subst q
-    obtain ⟨e, he⟩ := standardMap_chart hs hK hn hh A
-    have hclass :
-        (Quotient.mk _ (standardMap hs hK hn hh A) :
-          RetainedClasses (reduction hs hK hn hh A).edgeCount s
-            ((reduction hs hK hn hh A).edgeCount - h)) =
-        Quotient.mk _ (representative (classIndex hs hK hn hh A)) :=
-      (representative_spec (classIndex hs hK hn hh A)).symm
-    obtain ⟨d, hd⟩ := Quotient.exact hclass
-    refine ⟨rfl, ⟨⟨e.trans d, ?_⟩⟩⟩
-    intro j
-    change d.equiv (e.equiv ((reduction hs hK hn hh A).marks j)) = _
-    rw [he j]
-    exact hd j
+    obtain ⟨e, he⟩ := standardMap_chart hs hK hn A
+    obtain ⟨d, hd⟩ := Quotient.exact (representative_spec (classIndex hs hK hn A)).symm
+    exact ⟨rfl, ⟨⟨e.trans d, fun j => (congrArg d.equiv (he j)).trans (hd j)⟩⟩⟩
   · rintro ⟨hE, ⟨e⟩⟩
     rcases q with ⟨⟨E, hErange⟩, q⟩
-    change (reduction hs hK hn hh A).edgeCount = E at hE
+    change (reduction hs hK hn A).edgeCount = E at hE
     subst E
-    obtain ⟨d, hd⟩ := standardMap_chart hs hK hn hh A
-    have hiso : RetainedMarkedMap.Isomorphic (standardMap hs hK hn hh A)
-        (representative ⟨⟨(reduction hs hK hn hh A).edgeCount, hErange⟩, q⟩) := by
+    obtain ⟨d, hd⟩ := standardMap_chart hs hK hn A
+    let q' : RetainedMapIndex s h := ⟨⟨_, hErange⟩, q⟩
+    have hiso : RetainedMarkedMap.Isomorphic (standardMap hs hK hn A) (representative q') := by
       refine ⟨d.symm.trans e.val, ?_⟩
       intro j
-      change e.val.equiv (d.equiv.symm ((standardMap hs hK hn hh A).marks j)) = _
-      have hj : d.equiv.symm ((standardMap hs hK hn hh A).marks j) =
-          (reduction hs hK hn hh A).marks j := by
-        rw [← hd j, Equiv.symm_apply_apply]
-      rw [hj]
+      change e.val.equiv (d.equiv.symm ((standardMap hs hK hn A).marks j)) = _
+      rw [← hd j, Equiv.symm_apply_apply]
       exact e.property j
-    have hclass :
-        (Quotient.mk _ (standardMap hs hK hn hh A) :
-          RetainedClasses (reduction hs hK hn hh A).edgeCount s
-            ((reduction hs hK hn hh A).edgeCount - h)) = q :=
-      (Quotient.sound hiso).trans
-        (representative_spec ⟨⟨(reduction hs hK hn hh A).edgeCount, hErange⟩, q⟩)
-    exact congrArg
-      (fun z : RetainedClasses (reduction hs hK hn hh A).edgeCount s
-          ((reduction hs hK hn hh A).edgeCount - h) =>
-        (⟨⟨(reduction hs hK hn hh A).edgeCount, hErange⟩, z⟩ : RetainedMapIndex s h)) hclass
+    exact congrArg (fun z => (⟨⟨_, hErange⟩, z⟩ : RetainedMapIndex s h))
+      ((Quotient.sound hiso).trans (representative_spec q'))
 
 structure PresentedMatching (q : RetainedMapIndex s h) where
   original : Matching K n h
-  edge_count : (reduction hs hK hn hh original).edgeCount = q.1.val
-  chart : CoreChart hs hK hn hh original q
+  edge_count : (reduction hs hK hn original).edgeCount = q.1.val
+  chart : CoreChart hs hK hn original q
 
 theorem PresentedMatching.ext {q : RetainedMapIndex s h}
-    (A B : PresentedMatching hs hK hn hh q) (heq : A.original = B.original) : A = B := by
+    (A B : PresentedMatching hs hK hn q) (heq : A.original = B.original) : A = B := by
   cases A with
   | mk a ha ca =>
     cases B with
     | mk b hb cb =>
       cases heq
-      have hc : ca = cb := (coreChart_subsingleton hs hK hn hh a q).elim _ _
+      have hc : ca = cb := (coreChart_subsingleton hs hK hn a q).elim _ _
       cases hc
       rfl
 
-instance (q : RetainedMapIndex s h) : Finite (PresentedMatching hs hK hn hh q) :=
+instance (q : RetainedMapIndex s h) : Finite (PresentedMatching hs hK hn q) :=
   Finite.of_injective PresentedMatching.original
-    (fun _ _ h => PresentedMatching.ext hs hK hn hh _ _ h)
+    (fun _ _ h => PresentedMatching.ext hs hK hn _ _ h)
 
-instance (q : RetainedMapIndex s h) : Fintype (PresentedMatching hs hK hn hh q) :=
+instance (q : RetainedMapIndex s h) : Fintype (PresentedMatching hs hK hn q) :=
   Fintype.ofFinite _
 
 def presentedMatchingEquiv (q : RetainedMapIndex s h) :
-    Fibre hs hK hn hh q ≃ PresentedMatching hs hK hn hh q where
+    Fibre hs hK hn q ≃ PresentedMatching hs hK hn q where
   toFun A :=
-    let hA := (classIndex_eq_iff_coreChart hs hK hn hh A.val q).mp A.property
+    let hA := (classIndex_eq_iff_coreChart hs hK hn A.val q).mp A.property
     ⟨A.val, hA.1, Classical.choice hA.2⟩
   invFun A := ⟨A.original,
-    (classIndex_eq_iff_coreChart hs hK hn hh A.original q).mpr
+    (classIndex_eq_iff_coreChart hs hK hn A.original q).mpr
       ⟨A.edge_count, ⟨A.chart⟩⟩⟩
   left_inv _ := Subtype.ext rfl
-  right_inv A := PresentedMatching.ext hs hK hn hh _ A rfl
-
-theorem card_fibre_eq_card_presented (q : RetainedMapIndex s h) :
-    Nat.card (Fibre hs hK hn hh q) =
-      Nat.card (PresentedMatching hs hK hn hh q) :=
-  Nat.card_congr (presentedMatchingEquiv hs hK hn hh q)
+  right_inv A := PresentedMatching.ext hs hK hn _ A rfl
 
 end
 end GinibreProducts.Ribbon.TraceRetainedClassFibre

@@ -1198,9 +1198,7 @@ Let $\boldsymbol n=(n_1,\ldots,n_s)$ have positive integer entries. For every $\
 \end{proposition}
 % BEGIN LEAN REFERENCES prop:reconstruction
 \leanref{GinibreProducts.Ribbon.TraceRetainedClassFibre.fibreEquivPacketAt}
-\leanref{GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre}
 \leanref{GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre_eq_endpointDiagramCount}
-\leanref{GinibreProducts.Ribbon.RetainedTracePacket.natCard_packetAt}
 % END LEAN REFERENCES
 
 \begin{proof}
@@ -1238,7 +1236,6 @@ The same reconstruction count is
 \end{corollary}
 % BEGIN LEAN REFERENCES cor:raney-reconstruction
 \leanref{GinibreProducts.Ribbon.natCard_pointedCornerContourAtPeaks}
-\leanref{GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre}
 \leanref{GinibreProducts.coeff_fussCatalanSeriesOver_pow_closed}
 % END LEAN REFERENCES
 
@@ -1576,7 +1573,6 @@ where the sum is over nonnegative counts. For fixed $c$, the coefficient on the 
 \end{lemma}
 % BEGIN LEAN REFERENCES lem:ft-convolution
 \leanref{GinibreProducts.Limits.markedCornerFaceSum_le_binomial}
-\leanref{GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre}
 % END LEAN REFERENCES
 
 \begin{proof}
@@ -1813,9 +1809,13 @@ In \eqref{eq:connected-reduced}, the trees contribute $N\leansymbol{series-criti
 
 Cut the band of one core edge and follow the cycle in either direction. For a cycle of length $\ell$, this gives a closed walk of $\ell$ steps for the transfer matrix $\mathcal T$ in \eqref{rt-transfer}. Each step restores the two corners at one core vertex. Let
 \begin{equation}\label{eq:cycle-log}
- L_K(u,v)=\sum_{\ell\ge1}\frac1\ell \Tr \bigl(\mathcal T(u,v)^\ell\bigr) =-\log\det(I-\mathcal T(u,v)).
+ \leansymbol{cycle-trace-log}{L_K(u,v)}=\sum_{\ell\ge1}\frac1\ell \Tr \bigl(\mathcal T(u,v)^\ell\bigr) =-\log\det(I-\mathcal T(u,v)).
 \end{equation}
-There are at most $2K$ steps between upper turns, and each upper turn contributes $uv$. Thus only cycles of length $\ell\le2K\min(n_1,n_2)$ can contribute to $[u^{n_1}v^{n_2}]L_K$, which justifies the trace--log identity.
+% BEGIN LEAN EQUATION LINKS paper-math-510
+\leanequation{eq:cycle-log}
+% END LEAN EQUATION LINKS
+
+There are at most $2K$ steps between upper turns, and each upper turn contributes $uv$. Thus only cycles of length $\ell\le2K\min(n_1,n_2)$ can contribute to $[u^{n_1}v^{n_2}]\leansymbol{cycle-trace-log}{L_K}$, which justifies the trace--log identity.
 
 As in Section~\ref{sec:coefficients}, write $f=\leansymbol{trees-fuss-series}{G_K(u)}$, $g=\leansymbol{trees-fuss-series}{G_K(v)}$ and $w=fg$. Since reversing $(K-1)+$ gives $K-$, \eqref{rt-edge-kernel} and \eqref{eq:raney-open-kernel} give
 \[
@@ -1830,8 +1830,8 @@ The divided difference $(f-g)/(u-v)$ has constant term one, so the identity also
 \begin{lemma}[Cycle rooting factors]\label{lem:cycle-rooting}
 The cycle counts are
 \begin{align}
- \#\mathcal C_K(n) &=\frac n2[z^n]L_K(z,z),\label{eq:mobius-rooting}\\
- \#\mathcal C_K(n_1,n_2) &=2n_1n_2[u^{n_1}v^{n_2}]L_K(u,v).\label{eq:annulus-rooting}
+ \#\mathcal C_K(n) &=\frac n2[z^n]\leansymbol{cycle-trace-log}{L_K}(z,z),\label{eq:mobius-rooting}\\
+ \#\mathcal C_K(n_1,n_2) &=2n_1n_2[u^{n_1}v^{n_2}]\leansymbol{cycle-trace-log}{L_K(u,v)}.\label{eq:annulus-rooting}
 \end{align}
 % BEGIN LEAN EQUATION LINKS paper-math-522
 \leanequation{eq:mobius-rooting}
@@ -1843,8 +1843,9 @@ A connected graph of excess zero has at most two faces. A tree has one face.
 % BEGIN LEAN REFERENCES lem:cycle-rooting
 \leanref{GinibreProducts.ActualCycleCounts.oneFaceCycleCount}
 \leanref{GinibreProducts.ActualCycleCounts.twoFaceCycleCount}
-\leanref{GinibreProducts.Ribbon.CycleCutPacketEquiv.oneCutFibrePacketEquiv}
-\leanref{GinibreProducts.Ribbon.CycleCutPacketEquiv.twoFalseCutFibrePacketEquiv}
+\leanref{GinibreProducts.ActualCycleCounts.oneFaceCycleCount_eq_diagonalLog}
+\leanref{GinibreProducts.ActualCycleCounts.twoFaceCycleCount_eq_determinantLog}
+\leanref{GinibreProducts.Ribbon.ActualMapClass.isEmpty_retainedMapIndex_zero_of_three_le}
 % END LEAN REFERENCES
 
 \begin{proof}
@@ -1890,7 +1891,7 @@ In the M\"obius case, the directed boundary traverses the core twice, giving $2\
 
 The operator $u\partial_u+v\partial_v$ multiplies the coefficient of $u^{n_1}v^{n_2}$ by $n_1+n_2$. Applying it to \eqref{eq:cycle-log} and using \eqref{eq:chain-determinant} gives
 \begin{align*}
- (u\partial_u+v\partial_v)L_K(u,v) &=\frac{uf'-vg'}{f-g}-1-(K+1)\left(\frac{uf'}f+\frac{vg'}g\right)\\
+ (u\partial_u+v\partial_v)\leansymbol{cycle-trace-log}{L_K(u,v)} &=\frac{uf'-vg'}{f-g}-1-(K+1)\left(\frac{uf'}f+\frac{vg'}g\right)\\
  &=K(K+1)\frac{uf'}f\frac{vg'}g.
 \end{align*}
 For the second equality, the tree equation gives $uf'/f=(f-1)/(K+1-Kf)$ and the corresponding identity for $v$ and $g$. Hence
@@ -1939,7 +1940,7 @@ In particular, if $K=o(N)$ and $x=n/\leansymbol{model-edge-scale}{a_N}$ ranges i
 \begin{proof}
 Cutting a tree at its marked color-$K$ corner gives a Fuss--Catalan tree. Its oriented contour recovers the polygon positions, so \eqref{eq:tree-full-coefficient} gives \eqref{eq:tree-count-final}.
 
-On the diagonal $u=v=z$, $(u\partial_u+v\partial_v)L_K$ equals $z\frac{d}{dz}L_K(z,z)$.  By \eqref{eq:mobius-rooting},
+On the diagonal $u=v=z$, $(u\partial_u+v\partial_v)\leansymbol{cycle-trace-log}{L_K}$ equals $z\frac{d}{dz}\leansymbol{cycle-trace-log}{L_K}(z,z)$.  By \eqref{eq:mobius-rooting},
 \[
  \#\mathcal C_K(n) =\frac{K(K+1)}2[z^n]\left(\frac{zG_K'}{\leansymbol{trees-fuss-series}{G_K}}\right)^2.
 \]
@@ -1987,9 +1988,9 @@ In particular, if $K=o(N)$ and $x_j=n_j/\leansymbol{model-edge-scale}{a_N}$, the
 % END LEAN REFERENCES
 
 \begin{proof}
-Taking the coefficient of $u^{n_1}v^{n_2}$ in $(u\partial_u+v\partial_v)L_K$ gives
+Taking the coefficient of $u^{n_1}v^{n_2}$ in $(u\partial_u+v\partial_v)\leansymbol{cycle-trace-log}{L_K}$ gives
 \[
- (n_1+n_2)[u^{n_1}v^{n_2}]L_K =\frac K{K+1}\binom{(K+1)n_1}{n_1}\binom{(K+1)n_2}{n_2}.
+ (n_1+n_2)[u^{n_1}v^{n_2}]\leansymbol{cycle-trace-log}{L_K} =\frac K{K+1}\binom{(K+1)n_1}{n_1}\binom{(K+1)n_2}{n_2}.
 \]
 Multiply by $2n_1n_2/(n_1+n_2)$ and use \eqref{eq:annulus-rooting} to obtain \eqref{eq:annular-exact-final}.  Applying \eqref{eq:binomial-stirling-uniform} to the two factors gives \eqref{eq:annular-asymptotic-final} and the stated limit.
 \end{proof}

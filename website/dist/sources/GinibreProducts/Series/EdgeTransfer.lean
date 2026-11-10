@@ -1,6 +1,6 @@
 import GinibreProducts.Series.BivariateChain
-import GinibreProducts.Series.CycleVanishing
-import Mathlib.LinearAlgebra.Matrix.Block
+import GinibreProducts.Series.CycleLog
+import Mathlib.RingTheory.Nilpotent.Basic
 
 /-!
 # Edge transfer on outward color states
@@ -36,65 +36,65 @@ def edgeTransfer (K : ℕ) : Matrix (EdgeState K) (EdgeState K) (BivariateSeries
 
 /-- Order decreasing steps from high to low and increasing steps from low to
 high. At `u=0`, every permitted transition increases this rank. -/
-private def edgeStateRank (K : ℕ) : EdgeState K ≃ Fin (K + K) :=
-  (show EdgeState K ≃ Fin K ⊕ Fin K from
-    { toFun := fun s => if s.2 then Sum.inr s.1 else Sum.inl s.1.rev
-      invFun := Sum.elim (fun i => (i.rev, false)) (fun i => (i, true))
-      left_inv := by rintro ⟨i, b⟩; cases b <;> simp
-      right_inv := by rintro (i | i) <;> simp }).trans finSumFinEquiv
-
-private theorem edgeStateRank_false (K : ℕ) (i : Fin K) :
-    (edgeStateRank K (i, false)).val = K - (i.val + 1) := by
-  change (finSumFinEquiv (Sum.inl i.rev) : Fin (K + K)).val = _
-  rw [finSumFinEquiv_apply_left, Fin.val_castAdd, Fin.val_rev]
-
-private theorem edgeStateRank_true (K : ℕ) (i : Fin K) :
-    (edgeStateRank K (i, true)).val = K + i.val := by
-  change (finSumFinEquiv (Sum.inr i) : Fin (K + K)).val = _
-  rw [finSumFinEquiv_apply_right, Fin.val_natAdd]
+private def edgeStateRank {K : ℕ} (s : EdgeState K) : ℕ :=
+  if s.2 then K + s.1.val else K - (s.1.val + 1)
 
 private theorem edgeTransfer_constantCoeff_eq_zero_of_rank (K : ℕ)
-    (s t : EdgeState K) (h : edgeStateRank K t ≤ edgeStateRank K s) :
+    (s t : EdgeState K) (h : edgeStateRank t ≤ edgeStateRank s) :
     PowerSeries.constantCoeff (edgeTransfer (R := R) K s t) = 0 := by
   rcases s with ⟨i, a⟩
   rcases t with ⟨j, b⟩
   have hi := i.isLt
   have hj := j.isLt
   cases a <;> cases b <;>
-    simp only [Fin.le_def, edgeStateRank_false, edgeStateRank_true] at h <;>
+    simp only [edgeStateRank, Bool.false_eq_true, if_false, if_true] at h <;>
     simp only [edgeTransfer]
   · rw [if_neg (by omega), map_zero]
   · omega
   · split <;> simp [map_mul]
   · rw [if_neg (by omega), map_zero]
 
+private theorem edgeTransfer_const_pow_apply (K n : ℕ) (s t : EdgeState K)
+    (h : edgeStateRank t < edgeStateRank s + n) :
+    (((PowerSeries.constantCoeff : BivariateSeries R →+* PowerSeries R).mapMatrix
+      (edgeTransfer K)) ^ n) s t = 0 := by
+  induction n generalizing s t with
+  | zero => simp [show s ≠ t by rintro rfl; omega]
+  | succ n ih =>
+    rw [pow_succ, Matrix.mul_apply]
+    apply Finset.sum_eq_zero
+    intro k _
+    by_cases hk : edgeStateRank t ≤ edgeStateRank k
+    · rw [RingHom.mapMatrix_apply, Matrix.map_apply,
+        edgeTransfer_constantCoeff_eq_zero_of_rank K k t hk, mul_zero]
+    · have hkt : edgeStateRank k < edgeStateRank t := lt_of_not_ge hk
+      rw [ih s k (by omega), zero_mul]
+
+/-- With the first variable set to zero, the transfer is nilpotent. -/
+theorem edgeTransfer_constantCoeff_pow (K : ℕ) (s t : EdgeState K) :
+    PowerSeries.constantCoeff (((edgeTransfer (R := R) K) ^ (K + K)) s t) = 0 := by
+  let C : BivariateSeries R →+* PowerSeries R := PowerSeries.constantCoeff
+  change (C.mapMatrix ((edgeTransfer K) ^ (K + K))) s t = 0
+  rw [map_pow]
+  have ht : edgeStateRank t < K + K := by
+    rcases t with ⟨i, b⟩
+    have hi := i.isLt
+    cases b <;> simp [edgeStateRank]
+    omega
+  apply edgeTransfer_const_pow_apply
+  omega
+
 theorem edgeTransfer_det_isUnit (K : ℕ) :
     IsUnit (1 - edgeTransfer (R := R) K).det := by
-  classical
-  let e := edgeStateRank K
-  let A : Matrix (EdgeState K) (EdgeState K) (BivariateSeries R) := 1 - edgeTransfer K
   let C : BivariateSeries R →+* PowerSeries R := PowerSeries.constantCoeff
-  let B := (C.mapMatrix A).submatrix e.symm e.symm
-  have hB : B.BlockTriangular id := by
-    intro i j h
-    have h' : j < i := h
-    have hle : e (e.symm j) ≤ e (e.symm i) := by simpa using h'.le
-    have hne : e.symm i ≠ e.symm j := fun he => (ne_of_gt h') (e.symm.injective he)
-    change C ((1 : Matrix _ _ _) (e.symm i) (e.symm j) -
-      edgeTransfer K (e.symm i) (e.symm j)) = 0
-    rw [map_sub, Matrix.one_apply, if_neg hne, map_zero,
-      edgeTransfer_constantCoeff_eq_zero_of_rank K _ _ hle, sub_zero]
-  have hdiag (i : Fin (K + K)) : B i i = 1 := by
-    change C ((1 : Matrix _ _ _) (e.symm i) (e.symm i) -
-      edgeTransfer K (e.symm i) (e.symm i)) = 1
-    rw [map_sub, Matrix.one_apply, if_pos rfl, map_one,
-      edgeTransfer_constantCoeff_eq_zero_of_rank K _ _ le_rfl, sub_zero]
-  have hdet : C A.det = 1 := by
-    rw [C.map_det, ← Matrix.det_submatrix_equiv_self e.symm (C.mapMatrix A)]
-    change B.det = 1
-    rw [Matrix.det_of_upperTriangular hB]
-    simp [hdiag]
-  exact PowerSeries.isUnit_iff_constantCoeff.mpr (hdet ▸ isUnit_one)
+  have hnil : IsNilpotent (C.mapMatrix (edgeTransfer K)) := ⟨K + K, by
+    rw [← map_pow]
+    apply Matrix.ext
+    intro s t
+    exact edgeTransfer_constantCoeff_pow K s t⟩
+  apply PowerSeries.isUnit_iff_constantCoeff.mpr
+  rw [C.map_det, map_sub, map_one]
+  exact (Matrix.isUnit_iff_isUnit_det _).mp hnil.isUnit_one_sub
 
 /-- The entry of the transfer resolvent, indexed by outward endpoint states. -/
 def edgeKernel (K : ℕ) (s t : EdgeState K) : BivariateSeries R :=
@@ -205,31 +205,21 @@ theorem edgeKernel_increasing_step (K : ℕ) (i j : Fin K) :
   simpa only [reverseEdgeState, Prod.mk.injEq, Bool.not_false, and_true] using
     edgeKernel_increasing_step_general (R := R) K i (j, false)
 
-private theorem edgeTransfer_const_pow_apply (K n : ℕ) (s t : EdgeState K)
-    (h : (edgeStateRank K t).val < (edgeStateRank K s).val + n) :
-    (((PowerSeries.constantCoeff : BivariateSeries R →+* PowerSeries R).mapMatrix
-      (edgeTransfer K)) ^ n) s t = 0 := by
-  induction n generalizing s t with
-  | zero => simp [show s ≠ t by rintro rfl; omega]
-  | succ n ih =>
-    rw [pow_succ, Matrix.mul_apply]
-    apply Finset.sum_eq_zero
-    intro k _
-    by_cases hk : edgeStateRank K t ≤ edgeStateRank K k
-    · rw [RingHom.mapMatrix_apply, Matrix.map_apply,
-        edgeTransfer_constantCoeff_eq_zero_of_rank K k t hk, mul_zero]
-    · have hkt : (edgeStateRank K k).val < (edgeStateRank K t).val := lt_of_not_ge hk
-      rw [ih s k (by omega), zero_mul]
+private theorem coeff_edgeTransfer_pow_mul_eq_zero (K p : ℕ) (s t : EdgeState K)
+    (A : Matrix (EdgeState K) (EdgeState K) (BivariateSeries R)) :
+    PowerSeries.coeff p (((edgeTransfer (R := R) K) ^ ((K + K) * (p + 1)) * A) s t) = 0 := by
+  simp only [Matrix.mul_apply, map_sum, PowerSeries.coeff_mul]
+  refine Finset.sum_eq_zero fun k _ => Finset.sum_eq_zero fun ij hij => ?_
+  have hp := Finset.mem_antidiagonal.mp hij
+  rw [pow_mul, coeff_matrix_pow_eq_zero_of_lt _
+    (edgeTransfer_constantCoeff_pow K) _ _ (by omega), zero_mul]
 
-/-- With the first variable set to zero, the transfer is nilpotent. -/
-theorem edgeTransfer_constantCoeff_pow (K : ℕ) (s t : EdgeState K) :
-    PowerSeries.constantCoeff (((edgeTransfer (R := R) K) ^ (K + K)) s t) = 0 := by
-  let C : BivariateSeries R →+* PowerSeries R := PowerSeries.constantCoeff
-  change (C.mapMatrix ((edgeTransfer K) ^ (K + K))) s t = 0
-  rw [map_pow]
-  have ht := (edgeStateRank K t).isLt
-  apply edgeTransfer_const_pow_apply
-  omega
+theorem coeff_edgeTransfer_pow_eq_zero_of_le (K m p : ℕ) (s t : EdgeState K)
+    (hm : (K + K) * (p + 1) ≤ m) :
+    PowerSeries.coeff p (((edgeTransfer (R := R) K) ^ m) s t) = 0 := by
+  let N := (K + K) * (p + 1)
+  rw [show m = N + (m - N) by dsimp [N]; omega, pow_add]
+  exact coeff_edgeTransfer_pow_mul_eq_zero (R := R) K p s t _
 
 /-- Each bidegree of the resolvent is a finite sum over chain lengths. -/
 theorem bivariateCoeff_edgeKernel_eq_sum (K p q : ℕ) (s t : EdgeState K) :
@@ -246,20 +236,8 @@ theorem bivariateCoeff_edgeKernel_eq_sum (K p q : ℕ) (s t : EdgeState K) :
   change (G * (1 - T)) * M = (1 - T ^ N) * M at hgeom
   rw [mul_assoc, hM, mul_one, sub_mul, one_mul] at hgeom
   have hEq : M = G + T ^ N * M := sub_eq_iff_eq_add.mp hgeom.symm
-  have hpow (r : ℕ) (hr : r ≤ p) (a b : EdgeState K) :
-      PowerSeries.coeff r ((T ^ N) a b) = 0 := by
-    dsimp only [N]
-    rw [pow_mul]
-    exact coeff_matrix_pow_eq_zero_of_lt (T ^ (K + K))
-      (edgeTransfer_constantCoeff_pow K) (p + 1) r (by omega) a b
-  have hz : PowerSeries.coeff p ((T ^ N * M) s (reverseEdgeState t)) = 0 := by
-    simp only [Matrix.mul_apply, map_sum, PowerSeries.coeff_mul]
-    apply Finset.sum_eq_zero
-    intro k _
-    apply Finset.sum_eq_zero
-    intro ij hij
-    have hp := Finset.mem_antidiagonal.mp hij
-    rw [hpow ij.1 (by omega), zero_mul]
+  have hz : PowerSeries.coeff p ((T ^ N * M) s (reverseEdgeState t)) = 0 :=
+    coeff_edgeTransfer_pow_mul_eq_zero (R := R) K p s (reverseEdgeState t) M
   change bivariateCoeff p q (M s (reverseEdgeState t)) =
     bivariateCoeff p q (G s (reverseEdgeState t))
   rw [hEq]

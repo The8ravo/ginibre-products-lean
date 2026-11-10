@@ -1,4 +1,4 @@
-import GinibreProducts.Ribbon.RetainedTraceMatching
+import GinibreProducts.Ribbon.RetainedTracePacket
 import GinibreProducts.Ribbon.RetainedReductionAcceptance
 import GinibreProducts.Ribbon.RetainedCornerForestHistory
 
@@ -21,24 +21,24 @@ open TraceExpansion ActualMapClass
 
 namespace Packet
 
-variable {s h K : ℕ} [NeZero K] {hs : 0 < s} {hh : 0 < h}
-    {q : RetainedMapIndex s h} (P : Packet hs hh q K)
+variable {s h K : ℕ} [NeZero K] {hs : 0 < s}
+    {q : RetainedMapIndex s h} (P : Packet hs q K)
 
 /-- Transfer the same actual endpoint suppression through the leaf-pruning chart. -/
-structure Suppression (P : Packet hs hh q K) where
+structure Suppression (P : Packet hs q K) where
   terminal : FiniteOrientedRibbon
   transport : RibbonSuppressionTransport P.forests.traceHistory.terminal terminal
   history : transport.IsDegreeTwoSuppression
-  toFrame : FlagIso terminal.map (recovery hs hh q P.plan).terminal.map
-  endpoint : ∀ f, (recovery hs hh q P.plan).terminal.orientation.endpoint (toFrame.equiv f) =
+  toFrame : FlagIso terminal.map (recovery hs q P.plan).terminal.map
+  endpoint : ∀ f, (recovery hs q P.plan).terminal.orientation.endpoint (toFrame.equiv f) =
     terminal.orientation.endpoint f
   inclusion : ∀ f, P.forests.coreIso.equiv (transport.inclusion f) =
-    (recovery hs hh q P.plan).transport.inclusion (toFrame.equiv f)
+    (recovery hs q P.plan).transport.inclusion (toFrame.equiv f)
 
 def suppression : Suppression P := by
   apply Classical.choice
   obtain ⟨C, u, hu, e, he, hi⟩ :=
-    (recovery hs hh q P.plan).history.transfer P.forests.traceHistory.terminal
+    (recovery hs q P.plan).history.transfer P.forests.traceHistory.terminal
       P.forests.coreIso P.forests.coreIso_endpoint
   exact ⟨{
     terminal := C
@@ -49,44 +49,32 @@ def suppression : Suppression P := by
     inclusion := hi }⟩
 
 def suppressionMark (j : Fin s) : P.suppression.terminal.Flag :=
-  P.suppression.toFrame.equiv.symm ((recovery hs hh q P.plan).marks j)
+  P.suppression.toFrame.equiv.symm ((recovery hs q P.plan).marks j)
 
 def canonicalIso : FlagIso P.suppression.terminal.map (presentation q).flagMap :=
-  P.suppression.toFrame.trans (recovery hs hh q P.plan).iso
-
-theorem canonicalIso_endpoint (f : P.suppression.terminal.Flag) :
-    (markedPresentationOrientation q).endpoint (P.canonicalIso.equiv f) =
-      P.suppression.terminal.orientation.endpoint f :=
-  ((recovery hs hh q P.plan).endpoint (P.suppression.toFrame.equiv f)).trans
-    (P.suppression.endpoint f)
-
-theorem suppression_minDegree (v : P.suppression.terminal.graph.Vertex) :
-    2 ≤ P.suppression.terminal.graph.degree v := by
-  change 2 ≤ P.suppression.terminal.map.toMultigraph.degree v
-  rw [P.suppression.toFrame.degree_eq]
-  exact (recovery hs hh q P.plan).minDegree _
+  P.suppression.toFrame.trans (recovery hs q P.plan).iso
 
 theorem canonicalIso_suppressionMark (j : Fin s) :
     P.canonicalIso.equiv (P.suppressionMark j) = markedPresentationMarks q j := by
-  change (recovery hs hh q P.plan).iso.equiv
+  change (recovery hs q P.plan).iso.equiv
     (P.suppression.toFrame.equiv (P.suppression.toFrame.equiv.symm
-      ((recovery hs hh q P.plan).marks j))) = _
+      ((recovery hs q P.plan).marks j))) = _
   rw [P.suppression.toFrame.equiv.apply_symm_apply]
-  exact (recovery hs hh q P.plan).mark_iso j
+  exact (recovery hs q P.plan).mark_iso j
 
 theorem suppression_degreeTwoMarked (v : P.suppression.terminal.graph.Vertex)
     (hv : P.suppression.terminal.graph.degree v = 2) :
     ∃ j : Fin s, (Quotient.mk P.suppression.terminal.map.vertexSetoid
       (P.suppressionMark j) : P.suppression.terminal.map.Vertex) = v := by
-  have hw : (recovery hs hh q P.plan).terminal.graph.degree
+  have hw : (recovery hs q P.plan).terminal.graph.degree
       (P.suppression.toFrame.vertexEquiv v) = 2 := by
     exact (P.suppression.toFrame.degree_eq v).symm.trans hv
-  obtain ⟨j, hj⟩ := (recovery hs hh q P.plan).degreeTwoMarked _ hw
+  obtain ⟨j, hj⟩ := (recovery hs q P.plan).degreeTwoMarked _ hw
   refine ⟨j, P.suppression.toFrame.vertexEquiv.injective ?_⟩
   rw [P.suppression.toFrame.vertexEquiv_mk]
-  change Quotient.mk (recovery hs hh q P.plan).terminal.map.vertexSetoid
+  change Quotient.mk (recovery hs q P.plan).terminal.map.vertexSetoid
     (P.suppression.toFrame.equiv (P.suppression.toFrame.equiv.symm
-      ((recovery hs hh q P.plan).marks j))) = _
+      ((recovery hs q P.plan).marks j))) = _
   rw [P.suppression.toFrame.equiv.apply_symm_apply]
   exact hj
 
@@ -97,7 +85,7 @@ theorem coreIso_peakCorner_start (j : Fin s) :
         (P.forests.traceHistory.transport.corners
           (Quotient.mk P.forests.ribbon.map.cornerSetoid
             (tracePeakMark K P.powers j (NeZero.pos K) (P.powers_pos j))))).val =
-      ((frame hs hh q P.plan).mark j).val := by
+      ((frame hs q P.plan).mark j).val := by
   let c := P.forests.traceHistory.transport.corners
     (Quotient.mk P.forests.ribbon.map.cornerSetoid
       (tracePeakMark K P.powers j (NeZero.pos K) (P.powers_pos j)))
@@ -107,7 +95,7 @@ theorem coreIso_peakCorner_start (j : Fin s) :
       (P.forests.coreIso_endpoint _).trans
         (P.forests.traceHistory.terminal.orientation.cornerStartEquiv c).property⟩
   have hc : (ribbon q P.plan).orientation.cornerStartEquiv.symm a =
-      (ribbon q P.plan).orientation.cornerStartEquiv.symm ((frame hs hh q P.plan).mark j) := by
+      (ribbon q P.plan).orientation.cornerStartEquiv.symm ((frame hs q P.plan).mark j) := by
     change Quotient.mk (ribbon q P.plan).map.cornerSetoid
       (P.forests.coreIso.equiv
         (P.forests.traceHistory.terminal.orientation.cornerStartEquiv c).val) = _
@@ -128,17 +116,17 @@ theorem suppression_mark_preserved (j : Fin s) :
             (tracePeakMark K P.powers j (NeZero.pos K) (P.powers_pos j))))).val := by
   apply P.forests.coreIso.equiv.injective
   rw [P.suppression.inclusion, P.coreIso_peakCorner_start]
-  change (recovery hs hh q P.plan).transport.inclusion
+  change (recovery hs q P.plan).transport.inclusion
     (P.suppression.toFrame.equiv (P.suppression.toFrame.equiv.symm
-      ((recovery hs hh q P.plan).marks j))) = _
+      ((recovery hs q P.plan).marks j))) = _
   rw [P.suppression.toFrame.equiv.apply_symm_apply,
-    (recovery hs hh q P.plan).inclusion_eq, (recovery hs hh q P.plan).mark_iso j]
+    (recovery hs q P.plan).inclusion_eq, (recovery hs q P.plan).mark_iso j]
   rfl
 
 theorem classIndex_eq :
-    TraceRetainedClassFibre.classIndex hs (NeZero.pos K) P.powers_pos hh P.positiveMatching = q := by
+    TraceRetainedClassFibre.classIndex hs (NeZero.pos K) P.powers_pos P.positiveMatching = q := by
   apply TraceRetainedClassFibre.classIndex_eq_of_concrete_reduction
-    hs (NeZero.pos K) P.powers_pos hh P.positiveMatching q
+    hs (NeZero.pos K) P.powers_pos P.positiveMatching q
     P.forests.traceHistory.transport P.forests.traceHistory.history
     (P.forests.traceHistory_minDegree (minDegree_two q P.plan))
     P.suppression.transport P.suppression.history P.suppressionMark
@@ -151,18 +139,18 @@ theorem classIndex_eq :
   exact (presentationChart q).equiv.symm_apply_apply _
 
 def classFibre :
-    TraceRetainedClassFibre.Fibre hs (NeZero.pos K) P.powers_pos hh q :=
+    TraceRetainedClassFibre.Fibre hs (NeZero.pos K) P.powers_pos q :=
   ⟨P.positiveMatching, P.classIndex_eq⟩
 
 end Packet
 
 namespace PacketAt
 
-variable {s h K : ℕ} [NeZero K] {hs : 0 < s} {hh : 0 < h}
+variable {s h K : ℕ} [NeZero K] {hs : 0 < s}
     {q : RetainedMapIndex s h} {n : Fin s → ℕ}
 
-def classFibre (hn : ∀ j, 0 < n j) (P : PacketAt hs hh q K n) :
-    TraceRetainedClassFibre.Fibre hs (NeZero.pos K) hn hh q := by
+def classFibre (hn : ∀ j, 0 < n j) (P : PacketAt hs q K n) :
+    TraceRetainedClassFibre.Fibre hs (NeZero.pos K) hn q := by
   rcases P with ⟨P, hp⟩
   subst n
   exact ⟨P.positiveMatching, P.classIndex_eq⟩

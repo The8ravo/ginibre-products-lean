@@ -1,6 +1,5 @@
 import GinibreProducts.Exceptional.CycleClosedAsymptotic
-import GinibreProducts.Exceptional.CycleBinomial
-import GinibreProducts.Exceptional.CycleBinomialCDF
+import GinibreProducts.Exceptional.CycleCoefficients
 import GinibreProducts.Estimates.BinomialUniform
 
 /-!
@@ -46,6 +45,60 @@ lemma power_eventually_large_on_lower_window {K : ℕ → ℕ}
   have hn : ε * edgeScale N (K N) ≤ (n : ℝ) := (le_div_iff₀ ha).mp hlow
   exact_mod_cast (show (b : ℝ) ≤ n by nlinarith)
 
+/-- The exceptional one-face cycle coefficient is exactly half the measured
+binomial lower tail, with the manuscript's edge normalization. -/
+private theorem oneFaceCycleCoefficient_eq_half_binomialCDF (K n : ℕ)
+    (hK : 0 < K) :
+    (lambda K)⁻¹ ^ n * (oneFaceCycleCoefficient K n : ℝ) =
+      (1 / 2 : ℝ) * cycleBinomialCDF K n := by
+  by_cases hn : 2 ≤ n
+  · let a : ℝ := (K : ℝ) + 1
+    let t := cycleTrials K n
+    have ha : a ≠ 0 := ne_of_gt (add_pos (Nat.cast_pos.mpr hK) zero_lt_one)
+    have ht : t + 1 = (K + 1) * n := by
+      have hpos : 0 < (K + 1) * n := Nat.mul_pos (Nat.succ_pos K) (by omega)
+      exact Nat.sub_add_cancel hpos
+    have hprob : 1 - 1 / a = (K : ℝ) / a := by
+      field_simp [ha]
+      simp [a]
+    have hlam : (lambda K)⁻¹ ^ n = (K : ℝ) ^ (K * n) / a ^ (t + 1) := by
+      rw [ht]
+      simp only [lambda, a, inv_div, div_pow, ← pow_mul]
+    rw [cycleBinomialCDF_eq_sum,
+      ← Finset.sum_range_reflect (cycleBinomialMass K n) (n - 1),
+      oneFaceCycleCoefficient]
+    push_cast
+    rw [← mul_assoc, Finset.mul_sum, Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j hj
+    have hj' := Finset.mem_range.mp hj
+    let i := n - 2 - j
+    have hi : n - 1 - 1 - j = i := by dsimp [i]; omega
+    have hit : i ≤ t := by dsimp [i, t, cycleTrials]; rw [Nat.add_mul]; omega
+    have hexp : t - i = K * n + j + 1 := by
+      dsimp [i, t, cycleTrials]
+      rw [Nat.add_mul]
+      omega
+    have hden : a ^ i * a ^ (t - i) = a ^ t := by
+      rw [← pow_add, Nat.add_sub_of_le hit]
+    rw [hi]
+    change ((lambda K)⁻¹ ^ n * ((K : ℝ) * a / 2)) *
+        ((K : ℝ) ^ j * (t.choose i : ℝ)) = (1 / 2 : ℝ) * cycleBinomialMass K n i
+    calc
+      _ = (1 / 2 : ℝ) * ((t.choose i : ℝ) * (K : ℝ) ^ (t - i) / a ^ t) := by
+        rw [hlam, hexp, pow_succ a, pow_succ (K : ℝ), pow_add (K : ℝ)]
+        field_simp [ha]
+      _ = _ := by
+        unfold cycleBinomialMass
+        rw [cycleSuccessProb_coe]
+        change _ = (1 / 2 : ℝ) * ((t.choose i : ℝ) * (1 / a) ^ i *
+          (1 - 1 / a) ^ (t - i))
+        rw [hprob, div_pow, div_pow, one_pow, ← hden]
+        field_simp [ha]
+  · have hn' : n = 0 ∨ n = 1 := by omega
+    rcases hn' with rfl | rfl <;>
+      simp [oneFaceCycleCoefficient, cycleBinomialCDF_eq_sum]
+
 /-- The one-face limit uses the proved half-CDF limit for every positive
 factor count, rather than a fixed-factor central limit theorem. -/
 theorem oneFaceCycleTerm_uniform_critical {K : ℕ → ℕ}
@@ -55,10 +108,16 @@ theorem oneFaceCycleTerm_uniform_critical {K : ℕ → ℕ}
         |oneFaceCycleTerm (K N) n - (1 / 4 : ℝ)| < η := by
   intro η hη
   obtain ⟨b, hb⟩ := eventually_atTop.1
-    (oneFaceCycleCoefficient_uniform_quarter uniform_cycle_binomial_half η hη)
+    (uniform_cycle_binomial_half (2 * η) (by positivity))
   filter_upwards [power_eventually_large_on_lower_window hK hε b,
     eventually_gt_atTop 0] with N hlarge hN n _hn hlow
-  exact hb n (hlarge n hlow) (K N) (hK.1 N hN)
+  have hKN := hK.1 N hN
+  have h := hb n (hlarge n hlow) (K N) hKN
+  rw [oneFaceCycleTerm, oneFaceCycleCoefficient_eq_half_binomialCDF _ _ hKN,
+    show (1 / 2 : ℝ) * cycleBinomialCDF (K N) n - 1 / 4 =
+      (1 / 2 : ℝ) * (cycleBinomialCDF (K N) n - 1 / 2) by ring,
+    abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2)]
+  linarith
 
 /-- The one-face cycle limit on a positive two-sided moving window. -/
 theorem oneFaceCycleTerm_uniform_on_window {K : ℕ → ℕ}

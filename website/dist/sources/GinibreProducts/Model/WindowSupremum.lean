@@ -33,9 +33,6 @@ lemma mem_admissiblePowers_iff {s N K : ℕ} {ε M : ℝ} {n : Fin s → ℕ}
 def traceMomentError {s : ℕ} (N K : ℕ) (n : Fin s → ℕ) : ℝ :=
   |mixedTraceMoment N K n - mixedTraceMoment N 1 (matchedPowers K n)|
 
-lemma traceMomentError_nonneg {s N K : ℕ} (n : Fin s → ℕ) :
-    0 ≤ traceMomentError N K n := abs_nonneg _
-
 /-- The finite supremum with the explicit convention that an empty window gives zero. -/
 def uniformErrorSup {s : ℕ} (N K : ℕ) (ε M : ℝ) : ℝ := by
   classical
@@ -46,12 +43,6 @@ lemma uniformErrorSup_nonneg {s N K : ℕ} (ε M : ℝ) :
     0 ≤ uniformErrorSup (s := s) N K ε M := by
   classical
   exact Finset.le_sup' id (Finset.mem_insert_self _ _)
-
-lemma uniformErrorSup_eq_zero_of_empty {s N K : ℕ} {ε M : ℝ}
-    (hempty : admissiblePowers (s := s) N K ε M = ∅) :
-    uniformErrorSup (s := s) N K ε M = 0 := by
-  classical
-  simp [uniformErrorSup, hempty]
 
 lemma uniformErrorSup_lt_iff {s N K : ℕ} {ε M η : ℝ}
     (hscale : 0 < edgeScale N K) (hη : 0 < η) :
@@ -68,21 +59,10 @@ theorem wishartComparisonUniform_iff_uniformErrorSup_tendsto
     (hscale : ∀ᶠ N : ℕ in atTop, 0 < edgeScale N (K N)) :
     WishartComparisonUniform K s ε M ↔
       Tendsto (fun N : ℕ => uniformErrorSup (s := s) N (K N) ε M) atTop (nhds 0) := by
-  constructor
-  · intro h
-    apply tendsto_order.mpr
-    constructor
-    · intro a ha
-      exact Filter.Eventually.of_forall
-        (fun N => lt_of_lt_of_le ha (uniformErrorSup_nonneg (s := s) (N := N)
-          (K := K N) ε M))
-    · intro η hη
-      filter_upwards [hscale, h η hη] with N hs hN
-      exact (uniformErrorSup_lt_iff hs hη).mpr hN
-  · intro h η hη
-    have hupper := (tendsto_order.mp h).2 η hη
-    filter_upwards [hscale, hupper] with N hs hN
-    exact (uniformErrorSup_lt_iff hs hη).mp hN
+  rw [tendsto_order, and_iff_right (fun _ ha => Eventually.of_forall fun _ =>
+    ha.trans_le (uniformErrorSup_nonneg ε M)), WishartComparisonUniform]
+  refine forall_congr' fun η => imp_congr_right fun hη => eventually_congr ?_
+  exact hscale.mono fun _ hs => (uniformErrorSup_lt_iff hs hη).symm
 
 end
 end GinibreProducts

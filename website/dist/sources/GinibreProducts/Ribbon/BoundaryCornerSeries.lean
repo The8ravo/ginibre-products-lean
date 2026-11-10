@@ -1,5 +1,5 @@
 import GinibreProducts.Ribbon.CornerFactors
-import GinibreProducts.Series.PartialContourCounting
+import GinibreProducts.Series.ContourCounting
 
 /-!
 # Literal partial-contour interpretations of the corner table

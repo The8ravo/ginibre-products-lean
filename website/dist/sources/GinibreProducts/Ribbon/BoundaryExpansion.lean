@@ -23,15 +23,9 @@ variable {α : Type*}
 /-- The exact block label and position of an expanded side occurrence. -/
 abbrev BoundarySlots (ℓ : α → ℕ) := Σ a : α, Fin (ℓ a + 1)
 
-/-- Each expanded occurrence is an interior position or the retained last
-side of its own labelled block. -/
-theorem boundarySlot_eq_interior_or_last (ℓ : α → ℕ) (t : BoundarySlots ℓ) :
-    (∃ i : Fin (ℓ t.1), t = ⟨t.1, i.castSucc⟩) ∨
-      t = ⟨t.1, Fin.last (ℓ t.1)⟩ := by
-  rcases t with ⟨a, i⟩
-  refine Fin.lastCases ?_ (fun i => ?_) i
-  · exact Or.inr rfl
-  · exact Or.inl ⟨i, rfl⟩
+theorem boundarySlot_ext_of_face_val {ℓ : α → ℕ} {t u : BoundarySlots ℓ}
+    (hf : t.1 = u.1) (hv : t.2.val = u.2.val) : t = u := by
+  exact Sigma.ext hf ((Fin.heq_ext_iff (congrArg (fun b => ℓ b + 1) hf)).mpr hv)
 
 private def boundaryPartner (P : SignedPairing α) (ℓ : α → ℕ)
     (Q : ∀ a : α, SignedPairing (Fin (ℓ a)))

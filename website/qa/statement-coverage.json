@@ -4,9 +4,9 @@
   "scope": "All numbered manuscript correspondences checked against exact source declarations, lines, signatures and hashes; formal compilation evidence is separate",
   "manuscript": {
     "fileName": "annotated-product-RMT.tex",
-    "sha256": "82efdace9961b8b28cd1be20ed4637bb4d9aff1bc0e9104e142cf555d8926097",
-    "lineCount": 2134,
-    "byteSize": 162421,
+    "sha256": "1f1ee5a2cba0c6943e11be3e91ecc4853085a526b3dd1aa4a91192ae3333e3a4",
+    "lineCount": 2135,
+    "byteSize": 162608,
     "originalSha256": "fbe91cd42a91c3ca656d7bb04a3c9bec1c3f55311386a3a9ee179d02a2e1945c",
     "recoveredOriginalSha256": "fbe91cd42a91c3ca656d7bb04a3c9bec1c3f55311386a3a9ee179d02a2e1945c",
     "originalRecoveredByteExactly": true,
@@ -14,17 +14,17 @@
     "baselineScope": "Author manuscript; unchanged by the navigation annotation step",
     "historicalMainTheoremUnchanged": false
   },
-  "paperSha256": "8f8685f32ab64657a101551f3c29bd00860f0f02ca52ed986a4f8e5787b577ba",
-  "proofDataSha256": "5e0e586c5f3f477c4b2b37fd63a969e50d4e5671fca8e3e43a56361ba2ed1504",
+  "paperSha256": "da371b2fa98502d99a7d7511bae619d1a18875fe9576f86f0a6085554702fb59",
+  "proofDataSha256": "6b8cc7b3649a4943136b482e0b2a1037b393984468e5e1f640bbac277db79dd4",
   "statementCount": 37,
   "mappedStatementCount": 36,
   "unmappedStatements": [
     "paper-statement-139"
   ],
-  "explicitReferenceCount": 120,
-  "selectedAnchorCount": 194,
-  "retainedModuleCount": 395,
-  "sourceFileCount": 82,
+  "explicitReferenceCount": 117,
+  "selectedAnchorCount": 191,
+  "retainedModuleCount": 254,
+  "sourceFileCount": 73,
   "lineAndHashChecks": "passed",
   "statements": [
     {
@@ -73,13 +73,13 @@
           "name": "traceComparisonWithWishart",
           "qualifiedName": "GinibreProducts.traceComparisonWithWishart",
           "kind": "theorem",
-          "line": 71,
-          "signature": "theorem traceComparisonWithWishart {K : ℕ → ℕ} (hK : sublinearFactors K)\n    {s : ℕ} (hs : 0 < s) {ε M : ℝ} (hε : 0 < ε) (hεM : ε < M) :\n    Tendsto (fun N : ℕ => uniformErrorSup (s := s) N (K N) ε M) atTop (nhds 0) ∧\n    ∃ C : ℝ, 0 ≤ C ∧ ∀ (N : ℕ), 0 < N → ∀ n : Fin s → ℕ,\n      powerWindow N (K N) ε M n →\n      |mixedTraceMoment N (K N) n| ≤ C ∧\n      |mixedTraceMoment N 1 (matchedPowers (K N) n)| ≤ C",
-          "sourceEndLine": 77,
+          "line": 85,
+          "signature": "theorem traceComparisonWithWishart {K : ℕ → ℕ} (hK : sublinearFactors K)\r\n    {s : ℕ} (hs : 0 < s) {ε M : ℝ} (hε : 0 < ε) (hεM : ε < M) :\r\n    Tendsto (fun N : ℕ => uniformErrorSup (s := s) N (K N) ε M) atTop (nhds 0) ∧\r\n    ∃ C : ℝ, 0 ≤ C ∧ ∀ (N : ℕ), 0 < N → ∀ n : Fin s → ℕ,\r\n      powerWindow N (K N) ε M n →\r\n      |mixedTraceMoment N (K N) n| ≤ C ∧\r\n      |mixedTraceMoment N 1 (matchedPowers (K N) n)| ≤ C",
+          "sourceEndLine": 91,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.traceComparisonWithWishart",
-          "file": "GinibreProducts/Main/TraceMomentBound.lean",
-          "sourceSha256": "808fc2f70fc467bd8721abf1e6393ce177559583f3b855b88f50a975fd1f744e",
+          "file": "GinibreProducts/Main/Theorem.lean",
+          "sourceSha256": "26c56c7c556c4e73b179caed3bbc8b3f3f8ade5cef759e435739d58f3579cec6",
           "manuscriptLabels": [
             "thm:main"
           ],
@@ -106,13 +106,13 @@
           "name": "mixedTraceMoments_uniformlyBounded",
           "qualifiedName": "GinibreProducts.mixedTraceMoments_uniformlyBounded",
           "kind": "theorem",
-          "line": 39,
-          "signature": "theorem mixedTraceMoments_uniformlyBounded {K : ℕ → ℕ} (hK : sublinearFactors K)\n    {s : ℕ} (hs : 0 < s) {ε M : ℝ} (hε : 0 < ε) (hεM : ε < M) :\n    ∃ C : ℝ, 0 ≤ C ∧ ∀ (N : ℕ), 0 < N → ∀ n : Fin s → ℕ,\n      powerWindow N (K N) ε M n →\n      |mixedTraceMoment N (K N) n| ≤ C ∧\n      |mixedTraceMoment N 1 (matchedPowers (K N) n)| ≤ C",
-          "sourceEndLine": 44,
+          "line": 53,
+          "signature": "theorem mixedTraceMoments_uniformlyBounded {K : ℕ → ℕ} (hK : sublinearFactors K)\r\n    {s : ℕ} (hs : 0 < s) {ε M : ℝ} (hε : 0 < ε) (hεM : ε < M) :\r\n    ∃ C : ℝ, 0 ≤ C ∧ ∀ (N : ℕ), 0 < N → ∀ n : Fin s → ℕ,\r\n      powerWindow N (K N) ε M n →\r\n      |mixedTraceMoment N (K N) n| ≤ C ∧\r\n      |mixedTraceMoment N 1 (matchedPowers (K N) n)| ≤ C",
+          "sourceEndLine": 58,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.mixedTraceMoments_uniformlyBounded",
-          "file": "GinibreProducts/Main/TraceMomentBound.lean",
-          "sourceSha256": "808fc2f70fc467bd8721abf1e6393ce177559583f3b855b88f50a975fd1f744e",
+          "file": "GinibreProducts/Main/Theorem.lean",
+          "sourceSha256": "26c56c7c556c4e73b179caed3bbc8b3f3f8ade5cef759e435739d58f3579cec6",
           "manuscriptLabels": [
             "thm:main"
           ],
@@ -139,13 +139,13 @@
           "name": "mainTheorem",
           "qualifiedName": "GinibreProducts.mainTheorem",
           "kind": "theorem",
-          "line": 19,
+          "line": 33,
           "signature": "theorem mainTheorem : MainTheoremStatement",
-          "sourceEndLine": 19,
+          "sourceEndLine": 33,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.mainTheorem",
           "file": "GinibreProducts/Main/Theorem.lean",
-          "sourceSha256": "55a057c29f8f7bae40320fb7af0263e23f2a9c1369eb71eb8aae06e75336ac44",
+          "sourceSha256": "26c56c7c556c4e73b179caed3bbc8b3f3f8ade5cef759e435739d58f3579cec6",
           "manuscriptLabels": [
             "thm:main"
           ],
@@ -172,13 +172,13 @@
           "name": "mainSupremum",
           "qualifiedName": "GinibreProducts.mainSupremum",
           "kind": "theorem",
-          "line": 36,
+          "line": 43,
           "signature": "theorem mainSupremum : MainSupremumStatement",
-          "sourceEndLine": 36,
+          "sourceEndLine": 43,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.mainSupremum",
           "file": "GinibreProducts/Main/Theorem.lean",
-          "sourceSha256": "55a057c29f8f7bae40320fb7af0263e23f2a9c1369eb71eb8aae06e75336ac44",
+          "sourceSha256": "26c56c7c556c4e73b179caed3bbc8b3f3f8ade5cef759e435739d58f3579cec6",
           "manuscriptLabels": [
             "thm:main"
           ],
@@ -309,7 +309,7 @@
           "definitionSource": "structure FlagMap (Flag : Type*) where\n  r0 : Equiv.Perm Flag\n  r1 : Equiv.Perm Flag\n  r2 : Equiv.Perm Flag\n  involutive0 : Function.Involutive r0\n  involutive1 : Function.Involutive r1\n  involutive2 : Function.Involutive r2\n  free0 : ∀ f, r0 f ≠ f\n  free1 : ∀ f, r1 f ≠ f\n  free2 : ∀ f, r2 f ≠ f\n  commute02 : Function.Commute r0 r2\n  separated02 : ∀ f, r0 f ≠ r2 f",
           "id": "GinibreProducts.Ribbon.FlagMap",
           "file": "GinibreProducts/Ribbon/Flags.lean",
-          "sourceSha256": "f718023701bce6d90c0626e06c727cc7af2c12e80ffbbcace5ec41f0e8895feb",
+          "sourceSha256": "5cf99a193303ed98f9edee391a84cdee16dd89bef078284c4e568a724d7eed13",
           "manuscriptLabels": [
             "def:ribbon"
           ],
@@ -343,7 +343,7 @@
           "definitionSource": "def traceFiniteOrientedRibbon {s : ℕ} (K : ℕ) (n : Fin s → ℕ)\n    (M : Probability.PerfectMatching (MixedTraceSlots K n)) : FiniteOrientedRibbon :=\n  FiniteOrientedRibbon.ofMap (traceFlagMap K n M)\n    ((traceSignedPairing K n M).faceOrientation (traceNext K n))",
           "id": "GinibreProducts.Ribbon.traceFiniteOrientedRibbon",
           "file": "GinibreProducts/Ribbon/TracePruning.lean",
-          "sourceSha256": "9607b266c42808e0a816f5e0e349f547787ab15750172364b31e0aae0dbb83af",
+          "sourceSha256": "7d854e479e20367cbcb23f0cd3443495096a856d82a193fbee5e4867b8b55327",
           "manuscriptLabels": [
             "def:ribbon"
           ],
@@ -377,7 +377,7 @@
           "definitionSource": "def traceVertexLevel {s : ℕ} (K : ℕ) (n : Fin s → ℕ)\r\n    (M : Probability.PerfectMatching (MixedTraceSlots K n))\r\n    (h : WickQuotient.traceColorCompatible K n M) :\r\n    (traceFlagMap K n M).Vertex → Fin (K + 1) :=\r\n  Quotient.lift (traceFlagLevel K n M) (by\r\n    have hker : (traceFlagMap K n M).vertexSetoid ≤ Setoid.ker (traceFlagLevel K n M) := by\r\n      apply Setoid.eqvGen_le\r\n      rintro x y (rfl | rfl)\r\n      · exact (traceFlagLevel_r1 K n M x).symm\r\n      · exact (traceFlagLevel_r2_of_compatible K n M h x).symm\r\n    exact fun _ _ hxy => hker hxy)",
           "id": "GinibreProducts.Ribbon.traceVertexLevel",
           "file": "GinibreProducts/Ribbon/TraceLevels.lean",
-          "sourceSha256": "5cd7049afba5763f708663cea661a26783fea66871af812c75edcb7891ec61e3",
+          "sourceSha256": "ec54f54dbc0dec021e1383331151315a213419c74fcf876d3449bd89654384af",
           "manuscriptLabels": [
             "def:ribbon"
           ],
@@ -444,7 +444,7 @@
           "definitionSource": "def halfedgeSetoid : Setoid α := involutionSetoid M.r2 M.involutive2\ndef cornerSetoid : Setoid α := involutionSetoid M.r1 M.involutive1",
           "id": "GinibreProducts.Ribbon.FlagMap.halfedgeSetoid",
           "file": "GinibreProducts/Ribbon/Flags.lean",
-          "sourceSha256": "f718023701bce6d90c0626e06c727cc7af2c12e80ffbbcace5ec41f0e8895feb",
+          "sourceSha256": "5cf99a193303ed98f9edee391a84cdee16dd89bef078284c4e568a724d7eed13",
           "manuscriptLabels": [
             "def:corners"
           ],
@@ -478,7 +478,7 @@
           "definitionSource": "def sideSetoid : Setoid α := involutionSetoid M.r0 M.involutive0\ndef halfedgeSetoid : Setoid α := involutionSetoid M.r2 M.involutive2\ndef cornerSetoid : Setoid α := involutionSetoid M.r1 M.involutive1",
           "id": "GinibreProducts.Ribbon.FlagMap.sideSetoid",
           "file": "GinibreProducts/Ribbon/Flags.lean",
-          "sourceSha256": "f718023701bce6d90c0626e06c727cc7af2c12e80ffbbcace5ec41f0e8895feb",
+          "sourceSha256": "5cf99a193303ed98f9edee391a84cdee16dd89bef078284c4e568a724d7eed13",
           "manuscriptLabels": [
             "def:corners"
           ],
@@ -512,7 +512,7 @@
           "definitionSource": "def faceSetoid : Setoid α := twoMoveSetoid M.r0 M.r1\ndef sideSetoid : Setoid α := involutionSetoid M.r0 M.involutive0\ndef halfedgeSetoid : Setoid α := involutionSetoid M.r2 M.involutive2\ndef cornerSetoid : Setoid α := involutionSetoid M.r1 M.involutive1",
           "id": "GinibreProducts.Ribbon.FlagMap.faceSetoid",
           "file": "GinibreProducts/Ribbon/Flags.lean",
-          "sourceSha256": "f718023701bce6d90c0626e06c727cc7af2c12e80ffbbcace5ec41f0e8895feb",
+          "sourceSha256": "5cf99a193303ed98f9edee391a84cdee16dd89bef078284c4e568a724d7eed13",
           "manuscriptLabels": [
             "def:corners"
           ],
@@ -546,7 +546,7 @@
           "definitionSource": "def cornerSetoid : Setoid α := involutionSetoid M.r1 M.involutive1",
           "id": "GinibreProducts.Ribbon.FlagMap.cornerSetoid",
           "file": "GinibreProducts/Ribbon/Flags.lean",
-          "sourceSha256": "f718023701bce6d90c0626e06c727cc7af2c12e80ffbbcace5ec41f0e8895feb",
+          "sourceSha256": "5cf99a193303ed98f9edee391a84cdee16dd89bef078284c4e568a724d7eed13",
           "manuscriptLabels": [
             "def:corners"
           ],
@@ -607,14 +607,14 @@
           "name": "tracePeakFaceFiberEquiv",
           "qualifiedName": "GinibreProducts.Ribbon.RibbonPruningTransport.tracePeakFaceFiberEquiv",
           "kind": "def",
-          "line": 87,
+          "line": 74,
           "signature": "def tracePeakFaceFiberEquiv (h : WickQuotient.traceColorCompatible K n M)\n    (j : Fin s) :\n    {c : t.TracePeakCorners h //\n      traceFlagFaceLabel K n M ((traceFlagMap K n M).cornerFace c.val) = j} ≃\n      TraceLevelKCorner K n M h j where",
-          "sourceEndLine": 91,
+          "sourceEndLine": 78,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "definitionSource": "def tracePeakFaceFiberEquiv (h : WickQuotient.traceColorCompatible K n M)\n    (j : Fin s) :\n    {c : t.TracePeakCorners h //\n      traceFlagFaceLabel K n M ((traceFlagMap K n M).cornerFace c.val) = j} ≃\n      TraceLevelKCorner K n M h j where\n  toFun c := ⟨c.val.val,\n    (isTraceLevelKCorner_iff_faceLevel K n M h j _).mpr\n      ⟨c.property, c.val.property⟩⟩\n  invFun c :=\n    let hc := (isTraceLevelKCorner_iff_faceLevel K n M h j c.val).mp c.property\n    ⟨⟨c.val, hc.2⟩, hc.1⟩\n  left_inv _c := Subtype.ext (Subtype.ext rfl)\n  right_inv _c := Subtype.ext rfl",
           "id": "GinibreProducts.Ribbon.RibbonPruningTransport.tracePeakFaceFiberEquiv",
           "file": "GinibreProducts/Ribbon/TracePruning.lean",
-          "sourceSha256": "9607b266c42808e0a816f5e0e349f547787ab15750172364b31e0aae0dbb83af",
+          "sourceSha256": "7d854e479e20367cbcb23f0cd3443495096a856d82a193fbee5e4867b8b55327",
           "manuscriptLabels": [
             "def:corners"
           ],
@@ -743,13 +743,13 @@
           "name": "jointCumulant_eq_connected_graph_defect_sum",
           "qualifiedName": "GinibreProducts.Ribbon.jointCumulant_eq_connected_graph_defect_sum",
           "kind": "theorem",
-          "line": 110,
+          "line": 70,
           "signature": "theorem jointCumulant_eq_connected_graph_defect_sum\n    {s : ℕ} (N K : ℕ) (n : Fin s → ℕ)\n    (hs : 0 < s) (hN : 0 < N) (hK : 0 < K)\n    (hn : ∀ j : Fin s, 0 < n j) :\n    Cumulants.jointCumulant\n        (Cumulants.traceSubsetMoment N K n) Finset.univ =\n      (lambda K)⁻¹ ^ (∑ j : Fin s, n j) *\n        ∑ M : Cumulants.CompatibleTraceConnectedMatching K n,\n          (N : ℝ) ^ (-(traceGraph K n M.1.1).defect)",
-          "sourceEndLine": 118,
+          "sourceEndLine": 78,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Ribbon.jointCumulant_eq_connected_graph_defect_sum",
           "file": "GinibreProducts/Ribbon/TraceWeight.lean",
-          "sourceSha256": "3bc54df0d5e3eadbf7caf3297e7305a29f575c43e65ba4fc7e2ab970c954aa1a",
+          "sourceSha256": "3f2800ef0dc106cf42ffe959984845ecb407f39866a3f6eafb04997724008ab6",
           "manuscriptLabels": [
             "prop:wick",
             "prop:reduced-expansion"
@@ -785,7 +785,7 @@
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Ribbon.traceGraph_dimensionWeight_eq_zpow",
           "file": "GinibreProducts/Ribbon/TraceWeight.lean",
-          "sourceSha256": "3bc54df0d5e3eadbf7caf3297e7305a29f575c43e65ba4fc7e2ab970c954aa1a",
+          "sourceSha256": "3f2800ef0dc106cf42ffe959984845ecb407f39866a3f6eafb04997724008ab6",
           "manuscriptLabels": [
             "prop:wick"
           ],
@@ -842,14 +842,14 @@
           "name": "TraceRetainedMarkedCore",
           "qualifiedName": "GinibreProducts.Ribbon.TraceRetainedMarkedCore",
           "kind": "structure",
-          "line": 91,
-          "signature": "structure TraceRetainedMarkedCore {s : ℕ} (K : ℕ) (n : Fin s → ℕ)\r\n    (M : Probability.PerfectMatching (MixedTraceSlots K n))\r\n    (hK : 0 < K) (hn : ∀ j, 0 < n j) where",
-          "sourceEndLine": 93,
+          "line": 171,
+          "signature": "structure TraceRetainedMarkedCore {s : ℕ} (K : ℕ) (n : Fin s → ℕ)\n    (M : Probability.PerfectMatching (MixedTraceSlots K n))\n    (hK : 0 < K) (hn : ∀ j, 0 < n j) where",
+          "sourceEndLine": 173,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
-          "definitionSource": "structure TraceRetainedMarkedCore {s : ℕ} (K : ℕ) (n : Fin s → ℕ)\r\n    (M : Probability.PerfectMatching (MixedTraceSlots K n))\r\n    (hK : 0 < K) (hn : ∀ j, 0 < n j) where\r\n  pruning : TraceCorePruning K n M\r\n  retained : FiniteOrientedRibbon\r\n  marks : Fin s → retained.Flag\r\n  reduction : MarkedFlagSuppressionReduction pruning.core (pruning.corePeakMark hK hn)\r\n    retained marks\r\n  connected : retained.graph.Connected\r\n  min_degree : ∀ v, 2 ≤ retained.graph.degree v\r\n  degreeTwoMarked : ∀ v, retained.graph.degree v = 2 →\r\n    ∃ j : Fin s, (Quotient.mk retained.map.vertexSetoid (marks j) : retained.map.Vertex) = v\r\n  defect_eq : retained.graph.defect = (traceGraph K n M).defect",
+          "definitionSource": "structure TraceRetainedMarkedCore {s : ℕ} (K : ℕ) (n : Fin s → ℕ)\n    (M : Probability.PerfectMatching (MixedTraceSlots K n))\n    (hK : 0 < K) (hn : ∀ j, 0 < n j) where\n  pruning : TraceCorePruning K n M\n  retained : FiniteOrientedRibbon\n  marks : Fin s → retained.Flag\n  reduction : MarkedFlagSuppressionReduction pruning.core (pruning.corePeakMark hK hn)\n    retained marks\n  connected : retained.graph.Connected\n  min_degree : ∀ v, 2 ≤ retained.graph.degree v\n  degreeTwoMarked : ∀ v, retained.graph.degree v = 2 →\n    ∃ j : Fin s, (Quotient.mk retained.map.vertexSetoid (marks j) : retained.map.Vertex) = v\n  defect_eq : retained.graph.defect = (traceGraph K n M).defect",
           "id": "GinibreProducts.Ribbon.TraceRetainedMarkedCore",
           "file": "GinibreProducts/Ribbon/TraceRetainedMarkedCore.lean",
-          "sourceSha256": "9a9107ae738ef3a15c7d3e59a09141ce247a394f7092f3b537c4971ca0079991",
+          "sourceSha256": "bc0a79b1780c4deebd538c174e780442f2fa4df21e2c256f6bf19c59527883ed",
           "manuscriptLabels": [
             "def:reduction"
           ],
@@ -877,13 +877,13 @@
           "qualifiedName": "GinibreProducts.Ribbon.MarkedFlagSuppressionReduction",
           "kind": "inductive",
           "line": 31,
-          "signature": "inductive MarkedFlagSuppressionReduction {s : ℕ} :\r\n    (B : FiniteOrientedRibbon) → (Fin s → B.Flag) →\r\n      (C : FiniteOrientedRibbon) → (Fin s → C.Flag) → Prop\r\n  | refl (B : FiniteOrientedRibbon) (marks : Fin s → B.Flag) :\r\n      MarkedFlagSuppressionReduction B marks B marks\r\n  | step {B C : FiniteOrientedRibbon} {marks : Fin s → B.Flag}\r\n      {marksC : Fin s → C.Flag}\r\n      (D : B.map.LocalSuppressionData)\r\n      (E : FiniteMultigraph.SuppressionData B.graph)\r\n      (hcenter : ∀ f, D.center f ↔\r\n        (Quotient.mk B.map.vertexSetoid f : B.map.Vertex) = E.center)\r\n      (halive : ∀ j, ¬ D.center (marks j))\r\n      (tail : MarkedFlagSuppressionReduction (B.suppress D)\r\n        (fun j => ⟨marks j, halive j⟩) C marksC) :\r\n      MarkedFlagSuppressionReduction B marks C marksC\r\n\r\nnamespace MarkedFlagSuppressionReduction\r\n\r\nvariable {s : ℕ} {B C : FiniteOrientedRibbon}\r\n    {marks : Fin s → B.Flag} {marksC : Fin s → C.Flag}\r\n\r\n/-- Forgetting the restriction on marks gives the original actual reduction. -/\r\ntheorem forget (red : MarkedFlagSuppressionReduction B marks C marksC) :\r\n    FlagSuppressionReduction B C",
+          "signature": "inductive MarkedFlagSuppressionReduction {s : ℕ} :\n    (B : FiniteOrientedRibbon) → (Fin s → B.Flag) →\n      (C : FiniteOrientedRibbon) → (Fin s → C.Flag) → Prop\n  | refl (B : FiniteOrientedRibbon) (marks : Fin s → B.Flag) :\n      MarkedFlagSuppressionReduction B marks B marks\n  | step {B C : FiniteOrientedRibbon} {marks : Fin s → B.Flag}\n      {marksC : Fin s → C.Flag}\n      (D : B.map.LocalSuppressionData)\n      (E : FiniteMultigraph.SuppressionData B.graph)\n      (hcenter : ∀ f, D.center f ↔\n        (Quotient.mk B.map.vertexSetoid f : B.map.Vertex) = E.center)\n      (halive : ∀ j, ¬ D.center (marks j))\n      (tail : MarkedFlagSuppressionReduction (B.suppress D)\n        (fun j => ⟨marks j, halive j⟩) C marksC) :\n      MarkedFlagSuppressionReduction B marks C marksC\n\nnamespace MarkedFlagSuppressionReduction\n\nvariable {s : ℕ} {B C : FiniteOrientedRibbon}\n    {marks : Fin s → B.Flag} {marksC : Fin s → C.Flag}\n\n/-- Forgetting the restriction on marks gives the original actual reduction. -/\ntheorem forget (red : MarkedFlagSuppressionReduction B marks C marksC) :\n    FlagSuppressionReduction B C",
           "sourceEndLine": 54,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
-          "definitionSource": "inductive MarkedFlagSuppressionReduction {s : ℕ} :\r\n    (B : FiniteOrientedRibbon) → (Fin s → B.Flag) →\r\n      (C : FiniteOrientedRibbon) → (Fin s → C.Flag) → Prop\r\n  | refl (B : FiniteOrientedRibbon) (marks : Fin s → B.Flag) :\r\n      MarkedFlagSuppressionReduction B marks B marks\r\n  | step {B C : FiniteOrientedRibbon} {marks : Fin s → B.Flag}\r\n      {marksC : Fin s → C.Flag}\r\n      (D : B.map.LocalSuppressionData)\r\n      (E : FiniteMultigraph.SuppressionData B.graph)\r\n      (hcenter : ∀ f, D.center f ↔\r\n        (Quotient.mk B.map.vertexSetoid f : B.map.Vertex) = E.center)\r\n      (halive : ∀ j, ¬ D.center (marks j))\r\n      (tail : MarkedFlagSuppressionReduction (B.suppress D)\r\n        (fun j => ⟨marks j, halive j⟩) C marksC) :\r\n      MarkedFlagSuppressionReduction B marks C marksC\r\n\r\nnamespace MarkedFlagSuppressionReduction\r\n\r\nvariable {s : ℕ} {B C : FiniteOrientedRibbon}\r\n    {marks : Fin s → B.Flag} {marksC : Fin s → C.Flag}\r\n\r\n/-- Forgetting the restriction on marks gives the original actual reduction. -/\r\ntheorem forget (red : MarkedFlagSuppressionReduction B marks C marksC) :\r\n    FlagSuppressionReduction B C := by\r\n  induction red with\r\n  | refl B marks => exact .refl B\r\n  | step D E hcenter halive tail ih => exact .step D E hcenter ih",
+          "definitionSource": "inductive MarkedFlagSuppressionReduction {s : ℕ} :\n    (B : FiniteOrientedRibbon) → (Fin s → B.Flag) →\n      (C : FiniteOrientedRibbon) → (Fin s → C.Flag) → Prop\n  | refl (B : FiniteOrientedRibbon) (marks : Fin s → B.Flag) :\n      MarkedFlagSuppressionReduction B marks B marks\n  | step {B C : FiniteOrientedRibbon} {marks : Fin s → B.Flag}\n      {marksC : Fin s → C.Flag}\n      (D : B.map.LocalSuppressionData)\n      (E : FiniteMultigraph.SuppressionData B.graph)\n      (hcenter : ∀ f, D.center f ↔\n        (Quotient.mk B.map.vertexSetoid f : B.map.Vertex) = E.center)\n      (halive : ∀ j, ¬ D.center (marks j))\n      (tail : MarkedFlagSuppressionReduction (B.suppress D)\n        (fun j => ⟨marks j, halive j⟩) C marksC) :\n      MarkedFlagSuppressionReduction B marks C marksC\n\nnamespace MarkedFlagSuppressionReduction\n\nvariable {s : ℕ} {B C : FiniteOrientedRibbon}\n    {marks : Fin s → B.Flag} {marksC : Fin s → C.Flag}\n\n/-- Forgetting the restriction on marks gives the original actual reduction. -/\ntheorem forget (red : MarkedFlagSuppressionReduction B marks C marksC) :\n    FlagSuppressionReduction B C := by\n  induction red with\n  | refl B marks => exact .refl B\n  | step D E hcenter halive tail ih => exact .step D E hcenter ih",
           "id": "GinibreProducts.Ribbon.MarkedFlagSuppressionReduction",
           "file": "GinibreProducts/Ribbon/MarkedFlagSuppression.lean",
-          "sourceSha256": "395b656c3ee90f976bd2e5c6be44739c0350548369d5cbec1971ec085bb0509d",
+          "sourceSha256": "1c66deb81f1e1729a8d8e3dc54dbcff79725e4b6908fd00712c0f55877c81173",
           "manuscriptLabels": [
             "def:reduction"
           ],
@@ -910,13 +910,13 @@
           "name": "exists_markPreserving_suppression",
           "qualifiedName": "GinibreProducts.Ribbon.FiniteOrientedRibbon.exists_markPreserving_suppression",
           "kind": "theorem",
-          "line": 170,
-          "signature": "theorem exists_markPreserving_suppression {s : ℕ} (B : FiniteOrientedRibbon)\r\n    (marks : Fin s → B.Flag)\r\n    (hconn : B.graph.Connected)\r\n    (hmin : ∀ v : B.graph.Vertex, 2 ≤ B.graph.degree v)\r\n    (hpos : 0 < B.graph.defect) :\r\n    ∃ (C : FiniteOrientedRibbon) (marksC : Fin s → C.Flag),\r\n      MarkedFlagSuppressionReduction B marks C marksC ∧\r\n      (∀ v : C.graph.Vertex, C.graph.degree v = 2 →\r\n        ∃ j : Fin s, (Quotient.mk C.map.vertexSetoid (marksC j) : C.map.Vertex) = v)",
-          "sourceEndLine": 178,
+          "line": 158,
+          "signature": "theorem exists_markPreserving_suppression {s : ℕ} (B : FiniteOrientedRibbon)\n    (marks : Fin s → B.Flag)\n    (hs : 0 < s) (hconn : B.graph.Connected) :\n    ∃ (C : FiniteOrientedRibbon) (marksC : Fin s → C.Flag),\n      MarkedFlagSuppressionReduction B marks C marksC ∧\n      (∀ v : C.graph.Vertex, C.graph.degree v = 2 →\n        ∃ j : Fin s, (Quotient.mk C.map.vertexSetoid (marksC j) : C.map.Vertex) = v)",
+          "sourceEndLine": 164,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Ribbon.FiniteOrientedRibbon.exists_markPreserving_suppression",
           "file": "GinibreProducts/Ribbon/MarkedFlagSuppression.lean",
-          "sourceSha256": "395b656c3ee90f976bd2e5c6be44739c0350548369d5cbec1971ec085bb0509d",
+          "sourceSha256": "1c66deb81f1e1729a8d8e3dc54dbcff79725e4b6908fd00712c0f55877c81173",
           "manuscriptLabels": [
             "def:reduction"
           ],
@@ -980,7 +980,7 @@
           "definitionSource": "structure RetainedMarkedMap (E s V : ℕ) where\n  map : FlagMap (StandardFlags E)\n  marks : Fin s → StandardFlags E\n  connected : map.system.IsConnected\n  vertexCount : Nat.card map.Vertex = V\n  halfedgeCount : Nat.card map.Halfedge = 2 * E\n  minDegree : ∀ v, 2 ≤ map.toMultigraph.degree v\n  distinctMarks : ∀ i j : Fin s, i ≠ j →\n    ¬ map.faceSetoid (marks i) (marks j)\n  everyFaceMarked : ∀ f : StandardFlags E, ∃ j : Fin s,\n    map.faceSetoid f (marks j)\n  degreeTwoMarked : ∀ v, map.toMultigraph.degree v = 2 →\n    ∃ j : Fin s, (Quotient.mk map.vertexSetoid (marks j) : map.Vertex) = v",
           "id": "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap",
           "file": "GinibreProducts/Ribbon/ActualMarkedVertexMap.lean",
-          "sourceSha256": "b4ee448cb3cadd3f4b92ac9a9d9b65911eeda7d5c76936bdc3d51da226db1ac8",
+          "sourceSha256": "95fc5f8c78e061959f70fcc45d12b09ec37b8ba2e1b5674df38e90a40bb04c61",
           "manuscriptLabels": [
             "def:reduced"
           ],
@@ -1007,14 +1007,14 @@
           "name": "RetainedClasses",
           "qualifiedName": "GinibreProducts.Ribbon.ActualMapClass.RetainedClasses",
           "kind": "abbrev",
-          "line": 313,
+          "line": 271,
           "signature": "abbrev RetainedClasses (E s V : ℕ)",
-          "sourceEndLine": 313,
+          "sourceEndLine": 271,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "definitionSource": "abbrev RetainedClasses (E s V : ℕ) := Quotient (retainedIsomorphismSetoid E s V)",
           "id": "GinibreProducts.Ribbon.ActualMapClass.RetainedClasses",
           "file": "GinibreProducts/Ribbon/ActualMarkedVertexMap.lean",
-          "sourceSha256": "b4ee448cb3cadd3f4b92ac9a9d9b65911eeda7d5c76936bdc3d51da226db1ac8",
+          "sourceSha256": "95fc5f8c78e061959f70fcc45d12b09ec37b8ba2e1b5674df38e90a40bb04c61",
           "manuscriptLabels": [
             "def:reduced",
             "lem:ft-count"
@@ -1044,13 +1044,13 @@
           "name": "edge_eq_leading_iff",
           "qualifiedName": "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.edge_eq_leading_iff",
           "kind": "theorem",
-          "line": 15,
+          "line": 71,
           "signature": "theorem edge_eq_leading_iff (hdefect : V + h = E) :\n    E = 3 * h + s ↔\n      (∀ j, A.map.toMultigraph.degree (A.markVertex j) = 2) ∧\n        Function.Injective A.markVertex ∧\n        (∀ v, 3 ≤ A.map.toMultigraph.degree v → A.map.toMultigraph.degree v = 3)",
-          "sourceEndLine": 19,
+          "sourceEndLine": 75,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.edge_eq_leading_iff",
-          "file": "GinibreProducts/Ribbon/RetainedLeadingGraphs.lean",
-          "sourceSha256": "266f96584dec926e0b7b9a92dbd47d21797466f15fc9ba1c33e13578456baeca",
+          "file": "GinibreProducts/Ribbon/ActualMarkedVertexRange.lean",
+          "sourceSha256": "18f0d4b1a8f8d3a0702aa4a37efb3c2870f2238dab04d01441126cfc22bfb9bd",
           "manuscriptLabels": [
             "def:reduced",
             "lem:diagram-size",
@@ -1117,13 +1117,13 @@
           "name": "bivalentCount_le_marks",
           "qualifiedName": "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.bivalentCount_le_marks",
           "kind": "theorem",
-          "line": 105,
+          "line": 94,
           "signature": "theorem bivalentCount_le_marks : A.bivalentCount ≤ s",
-          "sourceEndLine": 105,
+          "sourceEndLine": 94,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.bivalentCount_le_marks",
           "file": "GinibreProducts/Ribbon/ActualMarkedVertexMap.lean",
-          "sourceSha256": "b4ee448cb3cadd3f4b92ac9a9d9b65911eeda7d5c76936bdc3d51da226db1ac8",
+          "sourceSha256": "95fc5f8c78e061959f70fcc45d12b09ec37b8ba2e1b5674df38e90a40bb04c61",
           "manuscriptLabels": [
             "lem:diagram-size",
             "lem:ft-count"
@@ -1153,13 +1153,13 @@
           "name": "edge_le_three_defect_add_bivalent",
           "qualifiedName": "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.edge_le_three_defect_add_bivalent",
           "kind": "theorem",
-          "line": 199,
+          "line": 163,
           "signature": "theorem edge_le_three_defect_add_bivalent :\n    (E : ℤ) ≤ 3 * ((E : ℤ) - (V : ℤ)) + (A.bivalentCount : ℤ)",
-          "sourceEndLine": 200,
+          "sourceEndLine": 164,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.edge_le_three_defect_add_bivalent",
           "file": "GinibreProducts/Ribbon/ActualMarkedVertexMap.lean",
-          "sourceSha256": "b4ee448cb3cadd3f4b92ac9a9d9b65911eeda7d5c76936bdc3d51da226db1ac8",
+          "sourceSha256": "95fc5f8c78e061959f70fcc45d12b09ec37b8ba2e1b5674df38e90a40bb04c61",
           "manuscriptLabels": [
             "lem:diagram-size",
             "lem:ft-count"
@@ -1189,13 +1189,13 @@
           "name": "vertex_le_two_defect_add_bivalent",
           "qualifiedName": "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.vertex_le_two_defect_add_bivalent",
           "kind": "theorem",
-          "line": 204,
+          "line": 168,
           "signature": "theorem vertex_le_two_defect_add_bivalent :\n    (V : ℤ) ≤ 2 * ((E : ℤ) - (V : ℤ)) + (A.bivalentCount : ℤ)",
-          "sourceEndLine": 205,
+          "sourceEndLine": 169,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.vertex_le_two_defect_add_bivalent",
           "file": "GinibreProducts/Ribbon/ActualMarkedVertexMap.lean",
-          "sourceSha256": "b4ee448cb3cadd3f4b92ac9a9d9b65911eeda7d5c76936bdc3d51da226db1ac8",
+          "sourceSha256": "95fc5f8c78e061959f70fcc45d12b09ec37b8ba2e1b5674df38e90a40bb04c61",
           "manuscriptLabels": [
             "lem:diagram-size"
           ],
@@ -1222,13 +1222,13 @@
           "name": "edge_eq_leading_iff",
           "qualifiedName": "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.edge_eq_leading_iff",
           "kind": "theorem",
-          "line": 15,
+          "line": 71,
           "signature": "theorem edge_eq_leading_iff (hdefect : V + h = E) :\n    E = 3 * h + s ↔\n      (∀ j, A.map.toMultigraph.degree (A.markVertex j) = 2) ∧\n        Function.Injective A.markVertex ∧\n        (∀ v, 3 ≤ A.map.toMultigraph.degree v → A.map.toMultigraph.degree v = 3)",
-          "sourceEndLine": 19,
+          "sourceEndLine": 75,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.edge_eq_leading_iff",
-          "file": "GinibreProducts/Ribbon/RetainedLeadingGraphs.lean",
-          "sourceSha256": "266f96584dec926e0b7b9a92dbd47d21797466f15fc9ba1c33e13578456baeca",
+          "file": "GinibreProducts/Ribbon/ActualMarkedVertexRange.lean",
+          "sourceSha256": "18f0d4b1a8f8d3a0702aa4a37efb3c2870f2238dab04d01441126cfc22bfb9bd",
           "manuscriptLabels": [
             "def:reduced",
             "lem:diagram-size",
@@ -1261,13 +1261,13 @@
           "name": "vertex_eq_leading_of_edge_eq",
           "qualifiedName": "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.vertex_eq_leading_of_edge_eq",
           "kind": "theorem",
-          "line": 25,
+          "line": 82,
           "signature": "theorem vertex_eq_leading_of_edge_eq (hdefect : V + h = E)\n    (hlead : E = 3 * h + s) : V = 2 * h + s",
-          "sourceEndLine": 26,
+          "sourceEndLine": 83,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.vertex_eq_leading_of_edge_eq",
-          "file": "GinibreProducts/Ribbon/RetainedLeadingGraphs.lean",
-          "sourceSha256": "266f96584dec926e0b7b9a92dbd47d21797466f15fc9ba1c33e13578456baeca",
+          "file": "GinibreProducts/Ribbon/ActualMarkedVertexRange.lean",
+          "sourceSha256": "18f0d4b1a8f8d3a0702aa4a37efb3c2870f2238dab04d01441126cfc22bfb9bd",
           "manuscriptLabels": [
             "lem:diagram-size"
           ],
@@ -1326,14 +1326,14 @@
           "name": "classIndex",
           "qualifiedName": "GinibreProducts.Ribbon.TraceRetainedClassFibre.classIndex",
           "kind": "def",
-          "line": 77,
+          "line": 66,
           "signature": "def classIndex (A : Matching K n h) : RetainedMapIndex s h",
-          "sourceEndLine": 77,
+          "sourceEndLine": 66,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
-          "definitionSource": "def classIndex (A : Matching K n h) : RetainedMapIndex s h :=\r\n  ⟨⟨(reduction hs hK hn hh A).edgeCount, reduction_edge_range hs hK hn hh A⟩,\r\n    Quotient.mk _ (standardMap hs hK hn hh A)⟩",
+          "definitionSource": "def classIndex (A : Matching K n h) : RetainedMapIndex s h :=\n  ⟨⟨(reduction hs hK hn A).edgeCount, reduction_edge_range hs hK hn A⟩,\n    Quotient.mk _ (standardMap hs hK hn A)⟩",
           "id": "GinibreProducts.Ribbon.TraceRetainedClassFibre.classIndex",
           "file": "GinibreProducts/Ribbon/RetainedClassFibre.lean",
-          "sourceSha256": "3d19b426878e54082cbd1dc4f41f69751ea92eec04b1ebfcdd30137f181e63fa",
+          "sourceSha256": "73e9e1103ae593743f838e50aee6cde1eb99965ab228273753a2449f859630c6",
           "manuscriptLabels": [
             "def:diagram-function"
           ],
@@ -1360,14 +1360,14 @@
           "name": "Fibre",
           "qualifiedName": "GinibreProducts.Ribbon.TraceRetainedClassFibre.Fibre",
           "kind": "abbrev",
-          "line": 84,
+          "line": 73,
           "signature": "abbrev Fibre (q : RetainedMapIndex s h)",
-          "sourceEndLine": 84,
+          "sourceEndLine": 73,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
-          "definitionSource": "abbrev Fibre (q : RetainedMapIndex s h) :=\r\n  {A : Matching K n h // classIndex hs hK hn hh A = q}",
+          "definitionSource": "abbrev Fibre (q : RetainedMapIndex s h) :=\n  {A : Matching K n h // classIndex hs hK hn A = q}",
           "id": "GinibreProducts.Ribbon.TraceRetainedClassFibre.Fibre",
           "file": "GinibreProducts/Ribbon/RetainedClassFibre.lean",
-          "sourceSha256": "3d19b426878e54082cbd1dc4f41f69751ea92eec04b1ebfcdd30137f181e63fa",
+          "sourceSha256": "73e9e1103ae593743f838e50aee6cde1eb99965ab228273753a2449f859630c6",
           "manuscriptLabels": [
             "def:diagram-function"
           ],
@@ -1394,13 +1394,13 @@
           "name": "retained_standardCharts_class_eq",
           "qualifiedName": "GinibreProducts.Ribbon.TraceRetainedMarkedCore.retained_standardCharts_class_eq",
           "kind": "theorem",
-          "line": 143,
+          "line": 173,
           "signature": "theorem retained_standardCharts_class_eq {edge vertices : ℕ}\n    (A B : ActualMapClass.RetainedMarkedMap edge s vertices)\n    (a : FlagIso D.retained.map A.map) (b : FlagIso E.retained.map B.map)\n    (ha : ∀ j, a.equiv (D.marks j) = A.marks j)\n    (hb : ∀ j, b.equiv (E.marks j) = B.marks j) :\n    (Quotient.mk (ActualMapClass.retainedIsomorphismSetoid edge s vertices) A :\n      ActualMapClass.RetainedClasses edge s vertices) = Quotient.mk _ B",
-          "sourceEndLine": 149,
+          "sourceEndLine": 179,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Ribbon.TraceRetainedMarkedCore.retained_standardCharts_class_eq",
-          "file": "GinibreProducts/Ribbon/TraceRetainedMarkedNaturality.lean",
-          "sourceSha256": "45f6d369f3d8a4c32e835d372e4525d919fe7ff0352b91e8ed635f0b08b43b46",
+          "file": "GinibreProducts/Ribbon/RetainedReductionAcceptance.lean",
+          "sourceSha256": "11cdd259d2a08a56bd19920f87de45127ed80679c82008c2b229d90dd5d9c2f7",
           "manuscriptLabels": [
             "def:diagram-function"
           ],
@@ -1463,13 +1463,13 @@
           "name": "jointCumulant_eq_connected_graph_defect_sum",
           "qualifiedName": "GinibreProducts.Ribbon.jointCumulant_eq_connected_graph_defect_sum",
           "kind": "theorem",
-          "line": 110,
+          "line": 70,
           "signature": "theorem jointCumulant_eq_connected_graph_defect_sum\n    {s : ℕ} (N K : ℕ) (n : Fin s → ℕ)\n    (hs : 0 < s) (hN : 0 < N) (hK : 0 < K)\n    (hn : ∀ j : Fin s, 0 < n j) :\n    Cumulants.jointCumulant\n        (Cumulants.traceSubsetMoment N K n) Finset.univ =\n      (lambda K)⁻¹ ^ (∑ j : Fin s, n j) *\n        ∑ M : Cumulants.CompatibleTraceConnectedMatching K n,\n          (N : ℝ) ^ (-(traceGraph K n M.1.1).defect)",
-          "sourceEndLine": 118,
+          "sourceEndLine": 78,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Ribbon.jointCumulant_eq_connected_graph_defect_sum",
           "file": "GinibreProducts/Ribbon/TraceWeight.lean",
-          "sourceSha256": "3bc54df0d5e3eadbf7caf3297e7305a29f575c43e65ba4fc7e2ab970c954aa1a",
+          "sourceSha256": "3f2800ef0dc106cf42ffe959984845ecb407f39866a3f6eafb04997724008ab6",
           "manuscriptLabels": [
             "prop:wick",
             "prop:reduced-expansion"
@@ -1499,13 +1499,13 @@
           "name": "traceGraph_dimensionWeight_tree",
           "qualifiedName": "GinibreProducts.Ribbon.traceGraph_dimensionWeight_tree",
           "kind": "theorem",
-          "line": 59,
+          "line": 45,
           "signature": "theorem traceGraph_dimensionWeight_tree\n    {s : ℕ} (N K : ℕ) (n : Fin s → ℕ)\n    (M : Probability.PerfectMatching (MixedTraceSlots K n))\n    (hN : 0 < N) (hK : 0 < K) (hn : ∀ j : Fin s, 0 < n j)\n    (htree : (traceGraph K n M).defect = -1) :\n    (N : ℝ)⁻¹ ^ (K * ∑ j : Fin s, n j) *\n        (N : ℝ) ^ WickQuotient.traceVertexCount K n M = (N : ℝ)",
-          "sourceEndLine": 65,
+          "sourceEndLine": 51,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Ribbon.traceGraph_dimensionWeight_tree",
           "file": "GinibreProducts/Ribbon/TraceWeight.lean",
-          "sourceSha256": "3bc54df0d5e3eadbf7caf3297e7305a29f575c43e65ba4fc7e2ab970c954aa1a",
+          "sourceSha256": "3f2800ef0dc106cf42ffe959984845ecb407f39866a3f6eafb04997724008ab6",
           "manuscriptLabels": [
             "prop:reduced-expansion"
           ],
@@ -1532,13 +1532,13 @@
           "name": "traceGraph_dimensionWeight_cycle",
           "qualifiedName": "GinibreProducts.Ribbon.traceGraph_dimensionWeight_cycle",
           "kind": "theorem",
-          "line": 70,
+          "line": 56,
           "signature": "theorem traceGraph_dimensionWeight_cycle\n    {s : ℕ} (N K : ℕ) (n : Fin s → ℕ)\n    (M : Probability.PerfectMatching (MixedTraceSlots K n))\n    (hN : 0 < N) (hK : 0 < K) (hn : ∀ j : Fin s, 0 < n j)\n    (hcycle : (traceGraph K n M).defect = 0) :\n    (N : ℝ)⁻¹ ^ (K * ∑ j : Fin s, n j) *\n        (N : ℝ) ^ WickQuotient.traceVertexCount K n M = 1",
-          "sourceEndLine": 76,
+          "sourceEndLine": 62,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Ribbon.traceGraph_dimensionWeight_cycle",
           "file": "GinibreProducts/Ribbon/TraceWeight.lean",
-          "sourceSha256": "3bc54df0d5e3eadbf7caf3297e7305a29f575c43e65ba4fc7e2ab970c954aa1a",
+          "sourceSha256": "3f2800ef0dc106cf42ffe959984845ecb407f39866a3f6eafb04997724008ab6",
           "manuscriptLabels": [
             "prop:reduced-expansion"
           ],
@@ -1565,13 +1565,13 @@
           "name": "connectedGraphDefectCount_eq_sum_classFibres",
           "qualifiedName": "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
           "kind": "theorem",
-          "line": 90,
-          "signature": "theorem connectedGraphDefectCount_eq_sum_classFibres :\r\n    connectedGraphDefectCount K n (h : ℤ) =\r\n      ∑ q : RetainedMapIndex s h, Nat.card (Fibre hs hK hn hh q)",
-          "sourceEndLine": 92,
+          "line": 79,
+          "signature": "theorem connectedGraphDefectCount_eq_sum_classFibres :\n    connectedGraphDefectCount K n (h : ℤ) =\n      ∑ q : RetainedMapIndex s h, Nat.card (Fibre hs hK hn q)",
+          "sourceEndLine": 81,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
           "file": "GinibreProducts/Ribbon/RetainedClassFibre.lean",
-          "sourceSha256": "3d19b426878e54082cbd1dc4f41f69751ea92eec04b1ebfcdd30137f181e63fa",
+          "sourceSha256": "73e9e1103ae593743f838e50aee6cde1eb99965ab228273753a2449f859630c6",
           "manuscriptLabels": [
             "prop:reduced-expansion",
             "thm:ft-uniform-tail"
@@ -1638,13 +1638,13 @@
           "name": "contourSeries_equation",
           "qualifiedName": "GinibreProducts.Series.TreeContour.contourSeries_equation",
           "kind": "theorem",
-          "line": 85,
-          "signature": "theorem contourSeries_equation :\n    contourSeries K = 1 + X * contourSeries K ^ (K + 1)",
-          "sourceEndLine": 86,
+          "line": 88,
+          "signature": "theorem contourSeries_equation :\r\n    contourSeries K = 1 + X * contourSeries K ^ (K + 1)",
+          "sourceEndLine": 89,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Series.TreeContour.contourSeries_equation",
           "file": "GinibreProducts/Series/ContourCounting.lean",
-          "sourceSha256": "c2413e65104c8bd0387214174f3a4c8be107922cccd57289b07f26ad765e1e9b",
+          "sourceSha256": "80ec698cff5f0a035b7d8af781fbb4919dee0a0b7beda7c9627282dc6384b8e5",
           "manuscriptLabels": [
             "lem:tree-full"
           ],
@@ -1671,13 +1671,13 @@
           "name": "ginibreContour_card_phase_independent",
           "qualifiedName": "GinibreProducts.Series.TreeContour.ginibreContour_card_phase_independent",
           "kind": "theorem",
-          "line": 238,
-          "signature": "theorem ginibreContour_card_phase_independent (K : ℕ) [NeZero K]\n    (phase phase' : ZMod (2 * K)) (m : ℕ) :\n    Nat.card (GinibreContour K phase m) = Nat.card (GinibreContour K phase' m)",
-          "sourceEndLine": 240,
+          "line": 206,
+          "signature": "theorem ginibreContour_card_phase_independent (K : ℕ) [NeZero K]\r\n    (phase phase' : ZMod (2 * K)) (m : ℕ) :\r\n    Nat.card (GinibreContour K phase m) = Nat.card (GinibreContour K phase' m)",
+          "sourceEndLine": 208,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Series.TreeContour.ginibreContour_card_phase_independent",
           "file": "GinibreProducts/Series/TreeContour.lean",
-          "sourceSha256": "cf6e7ba53061d9348fde79713c386becd31f2ddd016e7d5c2f6ac67668b125ae",
+          "sourceSha256": "53f08f3aca55e30115d9c586bbeb897d61a80f14f4db2335bb79117755fe6e49",
           "manuscriptLabels": [
             "lem:tree-full"
           ],
@@ -1704,13 +1704,13 @@
           "name": "contourCount_closed",
           "qualifiedName": "GinibreProducts.Series.TreeContour.contourCount_closed",
           "kind": "theorem",
-          "line": 107,
-          "signature": "theorem contourCount_closed (phase : ZMod (2 * K)) (n : ℕ) :\n    contourCount K phase n = Nat.choose ((K + 1) * n) n / (K * n + 1)",
-          "sourceEndLine": 108,
+          "line": 110,
+          "signature": "theorem contourCount_closed (phase : ZMod (2 * K)) (n : ℕ) :\r\n    contourCount K phase n = Nat.choose ((K + 1) * n) n / (K * n + 1)",
+          "sourceEndLine": 111,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Series.TreeContour.contourCount_closed",
           "file": "GinibreProducts/Series/ContourCounting.lean",
-          "sourceSha256": "c2413e65104c8bd0387214174f3a4c8be107922cccd57289b07f26ad765e1e9b",
+          "sourceSha256": "80ec698cff5f0a035b7d8af781fbb4919dee0a0b7beda7c9627282dc6384b8e5",
           "manuscriptLabels": [
             "lem:tree-full"
           ],
@@ -1737,13 +1737,13 @@
           "name": "fussCatalanSeries_equation_unique",
           "qualifiedName": "GinibreProducts.fussCatalanSeries_equation_unique",
           "kind": "theorem",
-          "line": 83,
+          "line": 85,
           "signature": "theorem fussCatalanSeries_equation_unique {R : Type*} [Semiring R]\n    (K : ℕ) {f g : PowerSeries R}\n    (hf : f = 1 + X * f ^ (K + 1))\n    (hg : g = 1 + X * g ^ (K + 1)) : f = g",
-          "sourceEndLine": 86,
+          "sourceEndLine": 88,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.fussCatalanSeries_equation_unique",
-          "file": "GinibreProducts/Series/FussCatalan.lean",
-          "sourceSha256": "72d454ff7004fff7af3e5b70c098b97cdc8bd52dd068ff4034e2c0f129f8d5e2",
+          "file": "GinibreProducts/Series/FussCoefficients.lean",
+          "sourceSha256": "f857ee20c253391fd14b85e43c4fb4bf7c7d41b7ed06a4ebf4d9be2d461b2c2a",
           "manuscriptLabels": [
             "lem:tree-full"
           ],
@@ -1830,7 +1830,7 @@
           "definitionSource": "inductive Passage where\n  | monotone\n  | lower\n  | upper\n  deriving DecidableEq",
           "id": "GinibreProducts.Ribbon.CornerFactors.Passage",
           "file": "GinibreProducts/Ribbon/CornerFactors.lean",
-          "sourceSha256": "880df45ab7abcb35115252995e69fa4b5ab11ab7e09a228ea9218c23bd85106b",
+          "sourceSha256": "c7461e3ed064b6cb68bf0c11d28fd6dba51010d02b27f36baa0e74bb4c34bc9a",
           "manuscriptLabels": [
             "def:corner-full"
           ],
@@ -1857,13 +1857,13 @@
           "name": "passage_lower_iff",
           "qualifiedName": "GinibreProducts.Ribbon.RibbonColoredContours.LevelData.passage_lower_iff",
           "kind": "theorem",
-          "line": 170,
+          "line": 159,
           "signature": "theorem passage_lower_iff (a : F.orientation.StartFlag) : D.passage a = .lower ↔\n    D.down (D.previous a) = true ∧ D.down a = false",
-          "sourceEndLine": 171,
+          "sourceEndLine": 160,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Ribbon.RibbonColoredContours.LevelData.passage_lower_iff",
           "file": "GinibreProducts/Ribbon/RibbonColoredContours.lean",
-          "sourceSha256": "de2ce2b03772db5275651b5722eeac10d9eca86e619728b14d09a04795fecb58",
+          "sourceSha256": "72c8650eb94d9cfd8da95a8f3612fde3e6c3b2da8d80ac9395c7c2ae53a73e5b",
           "manuscriptLabels": [
             "def:corner-full"
           ],
@@ -1890,13 +1890,13 @@
           "name": "passage_upper_iff",
           "qualifiedName": "GinibreProducts.Ribbon.RibbonColoredContours.LevelData.passage_upper_iff",
           "kind": "theorem",
-          "line": 175,
+          "line": 164,
           "signature": "theorem passage_upper_iff (a : F.orientation.StartFlag) : D.passage a = .upper ↔\n    D.down (D.previous a) = false ∧ D.down a = true",
-          "sourceEndLine": 176,
+          "sourceEndLine": 165,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Ribbon.RibbonColoredContours.LevelData.passage_upper_iff",
           "file": "GinibreProducts/Ribbon/RibbonColoredContours.lean",
-          "sourceSha256": "de2ce2b03772db5275651b5722eeac10d9eca86e619728b14d09a04795fecb58",
+          "sourceSha256": "72c8650eb94d9cfd8da95a8f3612fde3e6c3b2da8d80ac9395c7c2ae53a73e5b",
           "manuscriptLabels": [
             "def:corner-full"
           ],
@@ -1962,7 +1962,7 @@
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Ribbon.natCard_cornerContourAtPeaks",
           "file": "GinibreProducts/Ribbon/BoundaryCornerSeries.lean",
-          "sourceSha256": "529620ffb4d542ff89ebcdcc505fd553c1ddbbf074bce7764c9d8c9b135b6354",
+          "sourceSha256": "a6d67a412b92807bfe6dcc718402c2eebc58c64727c9c3a4378265f8adb3665c",
           "manuscriptLabels": [
             "lem:corner-full"
           ],
@@ -2021,13 +2021,13 @@
           "name": "planPartSeries_eq_internal",
           "qualifiedName": "GinibreProducts.Ribbon.RetainedTracePacket.planPartSeries_eq_internal",
           "kind": "theorem",
-          "line": 220,
+          "line": 221,
           "signature": "theorem planPartSeries_eq_internal (D : Plan P K) (p : (P).Pair × Bool) :\r\n    planPartSeries q D (Sum.inr p) = internalSeries (D.edgeWord p.1)",
-          "sourceEndLine": 221,
+          "sourceEndLine": 222,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Ribbon.RetainedTracePacket.planPartSeries_eq_internal",
           "file": "GinibreProducts/Ribbon/RetainedEndpointKernel.lean",
-          "sourceSha256": "b0f455b4532f59ff4aa219f36c3c6e2293710292f9d56bfce1edeaae23330be0",
+          "sourceSha256": "9adb7c04b89d2e7cc087f353df5d2cac6840ebabb9055801abf5af21e4885d40",
           "manuscriptLabels": [
             "lem:chain-piece-full"
           ],
@@ -2084,13 +2084,13 @@
           "name": "coeff_fussCatalanSeriesOver_pow_closed",
           "qualifiedName": "GinibreProducts.coeff_fussCatalanSeriesOver_pow_closed",
           "kind": "theorem",
-          "line": 121,
+          "line": 234,
           "signature": "theorem coeff_fussCatalanSeriesOver_pow_closed (R : Type*) [Field R] [CharZero R]\n    (K m ν : ℕ) (hν : 0 < ν) :\n    coeff m (fussCatalanSeriesOver R K ^ ν) =\n      (ν : R) * (Nat.choose ((K + 1) * m + ν) m : R) /\n        (((K + 1) * m + ν : ℕ) : R)",
-          "sourceEndLine": 125,
+          "sourceEndLine": 238,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.coeff_fussCatalanSeriesOver_pow_closed",
           "file": "GinibreProducts/Series/FussCoefficients.lean",
-          "sourceSha256": "28743aa3fc538408734e00c2fb8d80056206292acc4e1c8bf102a773ba77166b",
+          "sourceSha256": "f857ee20c253391fd14b85e43c4fb4bf7c7d41b7ed06a4ebf4d9be2d461b2c2a",
           "manuscriptLabels": [
             "lem:raney-powers",
             "cor:raney-reconstruction"
@@ -2156,7 +2156,7 @@
           "definitionSource": "def edgeTransfer (K : ℕ) : Matrix (EdgeState K) (EdgeState K) (BivariateSeries R) :=\r\n  let w := bivariateFussLeft K * bivariateFussRight K\r\n  fun s t =>\r\n    match s.2, t.2 with\r\n    | false, false => if t.1.val + 1 = s.1.val then w else 0\r\n    | false, true => if t.1 = s.1 then w ^ (s.1.val + 1) else 0\r\n    | true, true => if s.1.val + 1 = t.1.val then w else 0\r\n    | true, false =>\r\n      if t.1 = s.1 then (bivariateU * bivariateV) * w ^ (K - s.1.val) else 0",
           "id": "GinibreProducts.edgeTransfer",
           "file": "GinibreProducts/Series/EdgeTransfer.lean",
-          "sourceSha256": "0bb3f9772dd10534d66cc4cf0da6656f66e07a03808de7fcc406767c808d5f4a",
+          "sourceSha256": "9a46186e71df24dfe0357df5ed3357df802c7438829740071c5cb1e90e02414f",
           "manuscriptLabels": [],
           "role": "definition",
           "note": "Each nonzero entry is the product of the two corner factors at the middle color.",
@@ -2188,7 +2188,7 @@
           "definitionSource": "def edgeKernel (K : ℕ) (s t : EdgeState K) : BivariateSeries R :=\r\n  ((1 - edgeTransfer (R := R) K)⁻¹ : Matrix _ _ _) s (reverseEdgeState t)",
           "id": "GinibreProducts.edgeKernel",
           "file": "GinibreProducts/Series/EdgeTransfer.lean",
-          "sourceSha256": "0bb3f9772dd10534d66cc4cf0da6656f66e07a03808de7fcc406767c808d5f4a",
+          "sourceSha256": "9a46186e71df24dfe0357df5ed3357df802c7438829740071c5cb1e90e02414f",
           "manuscriptLabels": [],
           "role": "definition",
           "note": "Entry of the formal transfer inverse with its second outward state reversed.",
@@ -2248,13 +2248,13 @@
           "name": "sum_pathCoeff_eq_kernel",
           "qualifiedName": "GinibreProducts.Ribbon.RetainedTracePacket.sum_pathCoeff_eq_kernel",
           "kind": "theorem",
-          "line": 288,
+          "line": 289,
           "signature": "theorem sum_pathCoeff_eq_kernel (B x y : ℕ) (u v : EdgeState K)\r\n    (hB : (K + K) * (x + 1) ≤ B) :\r\n    (∑ w : BoundedEndpointPath K B u v, pathCoeff w x y) =\r\n      bivariateCoeff x y (edgeKernel (R := ℝ) K u v)",
-          "sourceEndLine": 291,
+          "sourceEndLine": 292,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Ribbon.RetainedTracePacket.sum_pathCoeff_eq_kernel",
           "file": "GinibreProducts/Ribbon/RetainedEndpointKernel.lean",
-          "sourceSha256": "b0f455b4532f59ff4aa219f36c3c6e2293710292f9d56bfce1edeaae23330be0",
+          "sourceSha256": "9adb7c04b89d2e7cc087f353df5d2cac6840ebabb9055801abf5af21e4885d40",
           "manuscriptLabels": [
             "rt-edge-exact"
           ],
@@ -2281,13 +2281,13 @@
           "name": "edgeTransfer_det_isUnit",
           "qualifiedName": "GinibreProducts.edgeTransfer_det_isUnit",
           "kind": "theorem",
-          "line": 71,
+          "line": 87,
           "signature": "theorem edgeTransfer_det_isUnit (K : ℕ) :\r\n    IsUnit (1 - edgeTransfer (R := R) K).det",
-          "sourceEndLine": 72,
+          "sourceEndLine": 88,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.edgeTransfer_det_isUnit",
           "file": "GinibreProducts/Series/EdgeTransfer.lean",
-          "sourceSha256": "0bb3f9772dd10534d66cc4cf0da6656f66e07a03808de7fcc406767c808d5f4a",
+          "sourceSha256": "9a46186e71df24dfe0357df5ed3357df802c7438829740071c5cb1e90e02414f",
           "manuscriptLabels": [
             "rt-edge-exact"
           ],
@@ -2314,13 +2314,13 @@
           "name": "edgeTransfer_constantCoeff_pow",
           "qualifiedName": "GinibreProducts.edgeTransfer_constantCoeff_pow",
           "kind": "theorem",
-          "line": 225,
+          "line": 74,
           "signature": "theorem edgeTransfer_constantCoeff_pow (K : ℕ) (s t : EdgeState K) :\r\n    PowerSeries.constantCoeff (((edgeTransfer (R := R) K) ^ (K + K)) s t) = 0",
-          "sourceEndLine": 226,
+          "sourceEndLine": 75,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.edgeTransfer_constantCoeff_pow",
           "file": "GinibreProducts/Series/EdgeTransfer.lean",
-          "sourceSha256": "0bb3f9772dd10534d66cc4cf0da6656f66e07a03808de7fcc406767c808d5f4a",
+          "sourceSha256": "9a46186e71df24dfe0357df5ed3357df802c7438829740071c5cb1e90e02414f",
           "manuscriptLabels": [
             "rt-edge-exact"
           ],
@@ -2347,13 +2347,13 @@
           "name": "bivariateCoeff_edgeKernel_eq_sum",
           "qualifiedName": "GinibreProducts.bivariateCoeff_edgeKernel_eq_sum",
           "kind": "theorem",
-          "line": 235,
+          "line": 225,
           "signature": "theorem bivariateCoeff_edgeKernel_eq_sum (K p q : ℕ) (s t : EdgeState K) :\r\n    bivariateCoeff p q (edgeKernel (R := R) K s t) =\r\n      bivariateCoeff p q\r\n        ((∑ m ∈ Finset.range ((K + K) * (p + 1)), edgeTransfer K ^ m)\r\n          s (reverseEdgeState t))",
-          "sourceEndLine": 239,
+          "sourceEndLine": 229,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.bivariateCoeff_edgeKernel_eq_sum",
           "file": "GinibreProducts/Series/EdgeTransfer.lean",
-          "sourceSha256": "0bb3f9772dd10534d66cc4cf0da6656f66e07a03808de7fcc406767c808d5f4a",
+          "sourceSha256": "9a46186e71df24dfe0357df5ed3357df802c7438829740071c5cb1e90e02414f",
           "manuscriptLabels": [
             "rt-edge-exact"
           ],
@@ -2446,7 +2446,7 @@
           "definitionSource": "abbrev EdgeState (K : ℕ) := Fin K × Bool",
           "id": "GinibreProducts.EdgeState",
           "file": "GinibreProducts/Series/EdgeTransfer.lean",
-          "sourceSha256": "0bb3f9772dd10534d66cc4cf0da6656f66e07a03808de7fcc406767c808d5f4a",
+          "sourceSha256": "9a46186e71df24dfe0357df5ed3357df802c7438829740071c5cb1e90e02414f",
           "manuscriptLabels": [],
           "role": "definition",
           "note": "An outward step is encoded by the lower of its two colors and a direction bit.",
@@ -2509,7 +2509,7 @@
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Ribbon.natCard_pointedCornerContourAtPeaks",
           "file": "GinibreProducts/Ribbon/BoundaryCornerSeries.lean",
-          "sourceSha256": "529620ffb4d542ff89ebcdcc505fd553c1ddbbf074bce7764c9d8c9b135b6354",
+          "sourceSha256": "a6d67a412b92807bfe6dcc718402c2eebc58c64727c9c3a4378265f8adb3665c",
           "manuscriptLabels": [
             "lem:local-marking",
             "cor:raney-reconstruction"
@@ -2539,13 +2539,13 @@
           "name": "weightedMarkedCorner_eq_derivative",
           "qualifiedName": "GinibreProducts.Limits.RetainedGraphIntegral.weightedMarkedCorner_eq_derivative",
           "kind": "theorem",
-          "line": 40,
+          "line": 39,
           "signature": "theorem weightedMarkedCorner_eq_derivative (X₀ : EndpointAssignment P K) (r : Fin s) (k : ℕ) :\r\n    weightedMarkedCorner q X₀ r k = rho K ^ k * coeff k\r\n      (X * derivative ℝ (sideFactor K X (fussCatalanSeriesOver ℝ K)\r\n        (retainedCorner q X₀ (diagramMark q r))))",
-          "sourceEndLine": 43,
+          "sourceEndLine": 42,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Limits.RetainedGraphIntegral.weightedMarkedCorner_eq_derivative",
           "file": "GinibreProducts/Limits/RetainedEndpointLocalCoefficients.lean",
-          "sourceSha256": "c841a57e848887a70e968a4fd7368663cedbb4d16527d7b12d84cf8761030d3a",
+          "sourceSha256": "574c257920107365ab89c1c81a0ac8b7fa8d38778a1534fe7b9e55e4000d535b",
           "manuscriptLabels": [
             "lem:local-marking"
           ],
@@ -2572,14 +2572,14 @@
           "name": "markPositionEquiv",
           "qualifiedName": "GinibreProducts.Ribbon.RetainedCornerForestDecoder.Packet.markPositionEquiv",
           "kind": "def",
-          "line": 106,
-          "signature": "def markPositionEquiv (j : Fin s) :\r\n    SignedPairing.OwnedBoundaryMark\r\n        (fun a => D.residualLength a (P.periods a)) D.incomingPhase\r\n        (fun a => a) (A.mark j) ≃\r\n      {i : Fin (D.residualLength (A.mark j) (P.periods (A.mark j)) + 1) //\r\n        D.incomingPhase (A.mark j) + (i.val : ZMod (2 * K)) = (K : ZMod (2 * K))} where",
-          "sourceEndLine": 111,
+          "line": 121,
+          "signature": "def markPositionEquiv (j : Fin s) :\r\n    SignedPairing.OwnedBoundaryMark\r\n        (fun a => D.residualLength a (P.periods a)) D.incomingPhase\r\n        (fun a => a) (A.mark j) ≃\r\n      {i : Fin (D.residualLength (A.mark j) (P.periods (A.mark j)) + 1) //\r\n        D.incomingPhase (A.mark j) + (i.val : ZMod (2 * K)) = (K : ZMod (2 * K))}",
+          "sourceEndLine": 126,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
-          "definitionSource": "def markPositionEquiv (j : Fin s) :\r\n    SignedPairing.OwnedBoundaryMark\r\n        (fun a => D.residualLength a (P.periods a)) D.incomingPhase\r\n        (fun a => a) (A.mark j) ≃\r\n      {i : Fin (D.residualLength (A.mark j) (P.periods (A.mark j)) + 1) //\r\n        D.incomingPhase (A.mark j) + (i.val : ZMod (2 * K)) = (K : ZMod (2 * K))} where\r\n  toFun x := by\r\n    rcases x with ⟨⟨a, i⟩, ha, hi⟩\r\n    change a = A.mark j at ha\r\n    subst a\r\n    exact ⟨i, hi⟩\r\n  invFun i := ⟨⟨A.mark j, i.val⟩, rfl, i.property⟩\r\n  left_inv x := by\r\n    rcases x with ⟨⟨a, i⟩, ha, hi⟩\r\n    change a = A.mark j at ha\r\n    subst a\r\n    rfl\r\n  right_inv _ := rfl",
+          "definitionSource": "def markPositionEquiv (j : Fin s) :\r\n    SignedPairing.OwnedBoundaryMark\r\n        (fun a => D.residualLength a (P.periods a)) D.incomingPhase\r\n        (fun a => a) (A.mark j) ≃\r\n      {i : Fin (D.residualLength (A.mark j) (P.periods (A.mark j)) + 1) //\r\n        D.incomingPhase (A.mark j) + (i.val : ZMod (2 * K)) = (K : ZMod (2 * K))} :=\r\n  fixedOwnedMarkEquiv (fun a => D.residualLength a (P.periods a)) D.incomingPhase (A.mark j)",
           "id": "GinibreProducts.Ribbon.RetainedCornerForestDecoder.Packet.markPositionEquiv",
           "file": "GinibreProducts/Ribbon/RetainedCornerForestDecoder.lean",
-          "sourceSha256": "b42977e403c2c47bfe24d00943060779f0cc0c83a436315050e8855a587095a5",
+          "sourceSha256": "7eb0430fe1310919b9dbdc3bf62c218bcd67a6ec10af9e8d6382946b826cd3e0",
           "manuscriptLabels": [
             "lem:local-marking"
           ],
@@ -2626,9 +2626,7 @@
       "usesKind": "manuscript-cross-references",
       "leanAnchorIds": [
         "GinibreProducts.Ribbon.TraceRetainedClassFibre.fibreEquivPacketAt",
-        "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre",
-        "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre_eq_endpointDiagramCount",
-        "GinibreProducts.Ribbon.RetainedTracePacket.natCard_packetAt"
+        "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre_eq_endpointDiagramCount"
       ],
       "leanNotes": [
         "The endpoint product counts the actual retained matching fibre. The packet bijection and local pointing counts implement the restoration choices."
@@ -2644,13 +2642,13 @@
           "qualifiedName": "GinibreProducts.Ribbon.TraceRetainedClassFibre.fibreEquivPacketAt",
           "kind": "def",
           "line": 187,
-          "signature": "def fibreEquivPacketAt :\r\n    Fibre hs hK hn hh q ≃ RetainedTracePacket.PacketAt hs hh q K n",
+          "signature": "def fibreEquivPacketAt :\n    Fibre hs hK hn q ≃ RetainedTracePacket.PacketAt hs q K n",
           "sourceEndLine": 188,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
-          "definitionSource": "def fibreEquivPacketAt :\r\n    Fibre hs hK hn hh q ≃ RetainedTracePacket.PacketAt hs hh q K n :=\r\n  (presentedMatchingEquiv hs hK hn hh q).trans\r\n    (presentedMatchingEquivPacketAt hs hK hn hh q)",
+          "definitionSource": "def fibreEquivPacketAt :\n    Fibre hs hK hn q ≃ RetainedTracePacket.PacketAt hs q K n :=\n  (presentedMatchingEquiv hs hK hn q).trans\n    (presentedMatchingEquivPacketAt hs hK hn q)",
           "id": "GinibreProducts.Ribbon.TraceRetainedClassFibre.fibreEquivPacketAt",
           "file": "GinibreProducts/Ribbon/RetainedTracePacketEquiv.lean",
-          "sourceSha256": "533cd9fec6ff0b8a46059f9b93e7861b6f77664961106678f411bf48c74cc81f",
+          "sourceSha256": "a0fc6cef756b4fc7b21864492834506cd9c8362d47af4cee9c22a801a13a0f2a",
           "manuscriptLabels": [
             "prop:reconstruction"
           ],
@@ -2661,45 +2659,6 @@
           ],
           "statementNotes": {
             "prop:reconstruction": "The endpoint product counts the actual retained matching fibre. The packet bijection and local pointing counts implement the restoration choices."
-          },
-          "retainedModule": true,
-          "verification": "source-index-only",
-          "checks": {
-            "declarationNameAndNamespace": "passed",
-            "line": "passed",
-            "sourceSignature": "passed",
-            "sourceSha256": "passed",
-            "retainedModuleMembership": "passed",
-            "sourceGraphSha256": "passed"
-          }
-        },
-        {
-          "name": "natCard_fibre",
-          "qualifiedName": "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre",
-          "kind": "theorem",
-          "line": 71,
-          "signature": "theorem natCard_fibre (hK : 0 < K) (hn : ∀ j, 0 < n j) :\n    letI := TraceRetainedClassFibre.finite_packetAt hs hK hn hh q\n    Nat.card (TraceRetainedClassFibre.Fibre hs hK hn hh q) =\n      ∑ D : RealizedPlans (K := K) hs hh q n,\n        ∑ m : RetainedCornerForestDecoder.CornerGrades (frame hs hh q D.val) n,\n          (∏ j : Fin s, m.val ((frame hs hh q D.val).mark j)) *\n            ∏ a : (ribbon q D.val).orientation.StartFlag,\n              coeff (m.val a) (CornerFactors.sideFactor K X (fussCatalanSeries K)\n                ((levels q D.val).corner a))",
-          "sourceEndLine": 79,
-          "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
-          "id": "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre",
-          "file": "GinibreProducts/Ribbon/RetainedTracePacketCounting.lean",
-          "sourceSha256": "61041f834edcc0fcc49212306f44cbde075790acec650ab29403b27bdefb55f2",
-          "manuscriptLabels": [
-            "prop:reconstruction",
-            "cor:raney-reconstruction",
-            "lem:ft-convolution"
-          ],
-          "role": "component",
-          "note": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities.",
-          "statementLabels": [
-            "prop:reconstruction",
-            "cor:raney-reconstruction",
-            "lem:ft-convolution"
-          ],
-          "statementNotes": {
-            "prop:reconstruction": "The endpoint product counts the actual retained matching fibre. The packet bijection and local pointing counts implement the restoration choices.",
-            "cor:raney-reconstruction": "The unpointed Fuss–Catalan power coefficient and the local pointing count supply the Raney factors in the finite reconstruction sum.",
-            "lem:ft-convolution": "These results count the retained fibre by local corner data and give an estimate for sums on a constrained face. The exact November face convolution also inserts its aggregated edge kernels."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -2716,51 +2675,18 @@
           "name": "natCard_fibre_eq_endpointDiagramCount",
           "qualifiedName": "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre_eq_endpointDiagramCount",
           "kind": "theorem",
-          "line": 354,
-          "signature": "theorem natCard_fibre_eq_endpointDiagramCount (hK : 0 < K) (hn : ∀ j, 0 < n j) :\r\n    (Nat.card (TraceRetainedClassFibre.Fibre hs hK hn hh q) : ℝ) =\r\n      endpointDiagramCount (K := K) q n",
-          "sourceEndLine": 356,
+          "line": 355,
+          "signature": "theorem natCard_fibre_eq_endpointDiagramCount (hK : 0 < K) (hn : ∀ j, 0 < n j) :\r\n    (Nat.card (TraceRetainedClassFibre.Fibre hs hK hn q) : ℝ) =\r\n      endpointDiagramCount (K := K) q n",
+          "sourceEndLine": 357,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre_eq_endpointDiagramCount",
           "file": "GinibreProducts/Ribbon/RetainedEndpointKernel.lean",
-          "sourceSha256": "b0f455b4532f59ff4aa219f36c3c6e2293710292f9d56bfce1edeaae23330be0",
+          "sourceSha256": "9adb7c04b89d2e7cc087f353df5d2cac6840ebabb9055801abf5af21e4885d40",
           "manuscriptLabels": [
             "prop:reconstruction"
           ],
           "role": "proof",
           "note": "The actual retained matching fibre has cardinality equal to the endpoint kernel product summed over assignments and face allocations.",
-          "statementLabels": [
-            "prop:reconstruction"
-          ],
-          "statementNotes": {
-            "prop:reconstruction": "The endpoint product counts the actual retained matching fibre. The packet bijection and local pointing counts implement the restoration choices."
-          },
-          "retainedModule": true,
-          "verification": "source-index-only",
-          "checks": {
-            "declarationNameAndNamespace": "passed",
-            "line": "passed",
-            "sourceSignature": "passed",
-            "sourceSha256": "passed",
-            "retainedModuleMembership": "passed",
-            "sourceGraphSha256": "passed"
-          }
-        },
-        {
-          "name": "natCard_packetAt",
-          "qualifiedName": "GinibreProducts.Ribbon.RetainedTracePacket.natCard_packetAt",
-          "kind": "theorem",
-          "line": 55,
-          "signature": "theorem natCard_packetAt (hK : 0 < K) (hn : ∀ j, 0 < n j) :\n    letI := TraceRetainedClassFibre.finite_packetAt hs hK hn hh q\n    Nat.card (PacketAt hs hh q K n) =\n      ∑ D : RealizedPlans (K := K) hs hh q n,\n        ∑ m : RetainedCornerForestDecoder.CornerGrades (frame hs hh q D.val) n,\n          (∏ j : Fin s, m.val ((frame hs hh q D.val).mark j)) *\n            ∏ a : (ribbon q D.val).orientation.StartFlag,\n              coeff (m.val a) (CornerFactors.sideFactor K X (fussCatalanSeries K)\n                ((levels q D.val).corner a))",
-          "sourceEndLine": 63,
-          "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
-          "id": "GinibreProducts.Ribbon.RetainedTracePacket.natCard_packetAt",
-          "file": "GinibreProducts/Ribbon/RetainedTracePacketCounting.lean",
-          "sourceSha256": "61041f834edcc0fcc49212306f44cbde075790acec650ab29403b27bdefb55f2",
-          "manuscriptLabels": [
-            "prop:reconstruction"
-          ],
-          "role": "component",
-          "note": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities.",
           "statementLabels": [
             "prop:reconstruction"
           ],
@@ -2791,8 +2717,8 @@
       ],
       "sectionId": "sec:reconstruction",
       "source": {
-        "line": 1232,
-        "endLine": 1238
+        "line": 1230,
+        "endLine": 1236
       },
       "uses": [
         "rt-raney-marked",
@@ -2802,7 +2728,6 @@
       "usesKind": "manuscript-cross-references",
       "leanAnchorIds": [
         "GinibreProducts.Ribbon.natCard_pointedCornerContourAtPeaks",
-        "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre",
         "GinibreProducts.coeff_fussCatalanSeriesOver_pow_closed"
       ],
       "leanNotes": [
@@ -2824,7 +2749,7 @@
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Ribbon.natCard_pointedCornerContourAtPeaks",
           "file": "GinibreProducts/Ribbon/BoundaryCornerSeries.lean",
-          "sourceSha256": "529620ffb4d542ff89ebcdcc505fd553c1ddbbf074bce7764c9d8c9b135b6354",
+          "sourceSha256": "a6d67a412b92807bfe6dcc718402c2eebc58c64727c9c3a4378265f8adb3665c",
           "manuscriptLabels": [
             "lem:local-marking",
             "cor:raney-reconstruction"
@@ -2851,55 +2776,16 @@
           }
         },
         {
-          "name": "natCard_fibre",
-          "qualifiedName": "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre",
-          "kind": "theorem",
-          "line": 71,
-          "signature": "theorem natCard_fibre (hK : 0 < K) (hn : ∀ j, 0 < n j) :\n    letI := TraceRetainedClassFibre.finite_packetAt hs hK hn hh q\n    Nat.card (TraceRetainedClassFibre.Fibre hs hK hn hh q) =\n      ∑ D : RealizedPlans (K := K) hs hh q n,\n        ∑ m : RetainedCornerForestDecoder.CornerGrades (frame hs hh q D.val) n,\n          (∏ j : Fin s, m.val ((frame hs hh q D.val).mark j)) *\n            ∏ a : (ribbon q D.val).orientation.StartFlag,\n              coeff (m.val a) (CornerFactors.sideFactor K X (fussCatalanSeries K)\n                ((levels q D.val).corner a))",
-          "sourceEndLine": 79,
-          "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
-          "id": "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre",
-          "file": "GinibreProducts/Ribbon/RetainedTracePacketCounting.lean",
-          "sourceSha256": "61041f834edcc0fcc49212306f44cbde075790acec650ab29403b27bdefb55f2",
-          "manuscriptLabels": [
-            "prop:reconstruction",
-            "cor:raney-reconstruction",
-            "lem:ft-convolution"
-          ],
-          "role": "component",
-          "note": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities.",
-          "statementLabels": [
-            "prop:reconstruction",
-            "cor:raney-reconstruction",
-            "lem:ft-convolution"
-          ],
-          "statementNotes": {
-            "prop:reconstruction": "The endpoint product counts the actual retained matching fibre. The packet bijection and local pointing counts implement the restoration choices.",
-            "cor:raney-reconstruction": "The unpointed Fuss–Catalan power coefficient and the local pointing count supply the Raney factors in the finite reconstruction sum.",
-            "lem:ft-convolution": "These results count the retained fibre by local corner data and give an estimate for sums on a constrained face. The exact November face convolution also inserts its aggregated edge kernels."
-          },
-          "retainedModule": true,
-          "verification": "source-index-only",
-          "checks": {
-            "declarationNameAndNamespace": "passed",
-            "line": "passed",
-            "sourceSignature": "passed",
-            "sourceSha256": "passed",
-            "retainedModuleMembership": "passed",
-            "sourceGraphSha256": "passed"
-          }
-        },
-        {
           "name": "coeff_fussCatalanSeriesOver_pow_closed",
           "qualifiedName": "GinibreProducts.coeff_fussCatalanSeriesOver_pow_closed",
           "kind": "theorem",
-          "line": 121,
+          "line": 234,
           "signature": "theorem coeff_fussCatalanSeriesOver_pow_closed (R : Type*) [Field R] [CharZero R]\n    (K m ν : ℕ) (hν : 0 < ν) :\n    coeff m (fussCatalanSeriesOver R K ^ ν) =\n      (ν : R) * (Nat.choose ((K + 1) * m + ν) m : R) /\n        (((K + 1) * m + ν : ℕ) : R)",
-          "sourceEndLine": 125,
+          "sourceEndLine": 238,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.coeff_fussCatalanSeriesOver_pow_closed",
           "file": "GinibreProducts/Series/FussCoefficients.lean",
-          "sourceSha256": "28743aa3fc538408734e00c2fb8d80056206292acc4e1c8bf102a773ba77166b",
+          "sourceSha256": "f857ee20c253391fd14b85e43c4fb4bf7c7d41b7ed06a4ebf4d9be2d461b2c2a",
           "manuscriptLabels": [
             "lem:raney-powers",
             "cor:raney-reconstruction"
@@ -2938,8 +2824,8 @@
       ],
       "sectionId": "sec:coefficients",
       "source": {
-        "line": 1255,
-        "endLine": 1274
+        "line": 1252,
+        "endLine": 1271
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -2971,7 +2857,7 @@
           "definitionSource": "def decreasingEdgeKernel (K : ℕ) (a b : Fin K) : BivariateSeries R :=\n  thetaLower (min a.val b.val + 1) (bivariateFussLeft K) (bivariateFussRight K) *\n    bivariateDividedDifference\n      (PowerSeries.X * fussCatalanSeriesOver R K ^ (max a.val b.val + 1))",
           "id": "GinibreProducts.decreasingEdgeKernel",
           "file": "GinibreProducts/Series/EdgeKernel.lean",
-          "sourceSha256": "787fd5fa46825ff97d36781a779ca1e22cc6a915474d5e00873374f9f382132c",
+          "sourceSha256": "f014606571a2a7f5baaa4d23e76b02109b686918f8e6ef84bc294944a61689c9",
           "manuscriptLabels": [
             "prop:raney-open"
           ],
@@ -2998,13 +2884,13 @@
           "name": "decreasingEdgeKernel_split",
           "qualifiedName": "GinibreProducts.decreasingEdgeKernel_split",
           "kind": "theorem",
-          "line": 61,
+          "line": 47,
           "signature": "theorem decreasingEdgeKernel_split [IsDomain R] (K : ℕ) (a b : Fin K) :\n    decreasingEdgeKernel (R := R) K a b =\n      bivariateFussLeft K ^ (max a.val b.val + 1) *\n          thetaLower (min a.val b.val + 1) (bivariateFussLeft K) (bivariateFussRight K) +\n        thetaLower (a.val + 1) (bivariateFussLeft K) (bivariateFussRight K) *\n          thetaLower (b.val + 1) (bivariateFussLeft K) (bivariateFussRight K) *\n          (bivariateV * bivariateDividedDifference (fussCatalanSeriesOver R K))",
-          "sourceEndLine": 67,
+          "sourceEndLine": 53,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.decreasingEdgeKernel_split",
           "file": "GinibreProducts/Series/EdgeKernel.lean",
-          "sourceSha256": "787fd5fa46825ff97d36781a779ca1e22cc6a915474d5e00873374f9f382132c",
+          "sourceSha256": "f014606571a2a7f5baaa4d23e76b02109b686918f8e6ef84bc294944a61689c9",
           "manuscriptLabels": [
             "prop:raney-open"
           ],
@@ -3031,13 +2917,13 @@
           "name": "bivariateCoeff_edgeKernel_singular",
           "qualifiedName": "GinibreProducts.bivariateCoeff_edgeKernel_singular",
           "kind": "theorem",
-          "line": 44,
+          "line": 30,
           "signature": "theorem bivariateCoeff_edgeKernel_singular (K p q : ℕ) :\n    bivariateCoeff p q\n        (bivariateV * bivariateDividedDifference (fussCatalanSeriesOver R K)) =\n      if q = 0 then 0 else PowerSeries.coeff (p + q) (fussCatalanSeriesOver R K)",
-          "sourceEndLine": 47,
+          "sourceEndLine": 33,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.bivariateCoeff_edgeKernel_singular",
           "file": "GinibreProducts/Series/EdgeKernel.lean",
-          "sourceSha256": "787fd5fa46825ff97d36781a779ca1e22cc6a915474d5e00873374f9f382132c",
+          "sourceSha256": "f014606571a2a7f5baaa4d23e76b02109b686918f8e6ef84bc294944a61689c9",
           "manuscriptLabels": [
             "prop:raney-open"
           ],
@@ -3064,13 +2950,13 @@
           "name": "decreasingEdgeKernel_one_sub",
           "qualifiedName": "GinibreProducts.decreasingEdgeKernel_one_sub",
           "kind": "theorem",
-          "line": 55,
+          "line": 41,
           "signature": "theorem decreasingEdgeKernel_one_sub [IsDomain R] (K : ℕ) (hK : 0 < K) :\n    decreasingEdgeKernel (R := R) K ⟨0, hK⟩ ⟨0, hK⟩ - bivariateFussLeft K =\n      bivariateV * bivariateDividedDifference (fussCatalanSeriesOver R K)",
-          "sourceEndLine": 57,
+          "sourceEndLine": 43,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.decreasingEdgeKernel_one_sub",
           "file": "GinibreProducts/Series/EdgeKernel.lean",
-          "sourceSha256": "787fd5fa46825ff97d36781a779ca1e22cc6a915474d5e00873374f9f382132c",
+          "sourceSha256": "f014606571a2a7f5baaa4d23e76b02109b686918f8e6ef84bc294944a61689c9",
           "manuscriptLabels": [
             "prop:raney-open"
           ],
@@ -3097,13 +2983,13 @@
           "name": "decreasingEdgeKernel_nonnegative",
           "qualifiedName": "GinibreProducts.decreasingEdgeKernel_nonnegative",
           "kind": "theorem",
-          "line": 82,
+          "line": 68,
           "signature": "theorem decreasingEdgeKernel_nonnegative (K : ℕ) (a b : Fin K) :\n    BivariateCoeffNonnegative (decreasingEdgeKernel (R := ℝ) K a b)",
-          "sourceEndLine": 83,
+          "sourceEndLine": 69,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.decreasingEdgeKernel_nonnegative",
           "file": "GinibreProducts/Series/EdgeKernel.lean",
-          "sourceSha256": "787fd5fa46825ff97d36781a779ca1e22cc6a915474d5e00873374f9f382132c",
+          "sourceSha256": "f014606571a2a7f5baaa4d23e76b02109b686918f8e6ef84bc294944a61689c9",
           "manuscriptLabels": [
             "prop:raney-open"
           ],
@@ -3130,13 +3016,13 @@
           "name": "edgeKernel_decreasing_eq",
           "qualifiedName": "GinibreProducts.edgeKernel_decreasing_eq",
           "kind": "theorem",
-          "line": 184,
+          "line": 270,
           "signature": "theorem edgeKernel_decreasing_eq [IsDomain R] (K : ℕ) (i j : Fin K) :\n    edgeKernel (R := R) K (i, false) (j, false) = decreasingEdgeKernel K i j",
-          "sourceEndLine": 185,
+          "sourceEndLine": 271,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.edgeKernel_decreasing_eq",
           "file": "GinibreProducts/Series/EdgeKernel.lean",
-          "sourceSha256": "787fd5fa46825ff97d36781a779ca1e22cc6a915474d5e00873374f9f382132c",
+          "sourceSha256": "f014606571a2a7f5baaa4d23e76b02109b686918f8e6ef84bc294944a61689c9",
           "manuscriptLabels": [
             "prop:raney-open"
           ],
@@ -3172,8 +3058,8 @@
       ],
       "sectionId": "sec:coefficients",
       "source": {
-        "line": 1338,
-        "endLine": 1344
+        "line": 1335,
+        "endLine": 1341
       },
       "uses": [
         "eq:raney"
@@ -3196,13 +3082,13 @@
           "name": "uniform_fuss_power_estimates",
           "qualifiedName": "GinibreProducts.uniform_fuss_power_estimates",
           "kind": "theorem",
-          "line": 253,
+          "line": 250,
           "signature": "theorem uniform_fuss_power_estimates (c0 : ℝ) :\n    ∃ C : ℝ, 0 < C ∧ ∀ (K ν m M : ℕ), 0 < K →\n      (ν : ℝ) ≤ c0 * ((K : ℝ) + 1) →\n      normalizedFussPowerCoefficient K ν m ≤ C * sideWeight m ∧\n      (∑' j : ℕ, if M < j then normalizedFussPowerCoefficient K ν j else 0) ≤\n        C * ((M : ℝ) + 1) ^ (-(1 : ℝ) / 2)",
-          "sourceEndLine": 258,
+          "sourceEndLine": 255,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.uniform_fuss_power_estimates",
           "file": "GinibreProducts/Estimates/FussBounds.lean",
-          "sourceSha256": "c495e024ee1e706a49221279bdd072213010e9a59bbb7bc648767ec802360660",
+          "sourceSha256": "391f24365e6b3cb456b8ef6756c8e345182c34bcb39b3251d1e1400273d397a2",
           "manuscriptLabels": [
             "lem:uniform-raney"
           ],
@@ -3229,13 +3115,13 @@
           "name": "normalizedFussPowerCoefficient_eq_binomial",
           "qualifiedName": "GinibreProducts.normalizedFussPowerCoefficient_eq_binomial",
           "kind": "theorem",
-          "line": 63,
+          "line": 131,
           "signature": "theorem normalizedFussPowerCoefficient_eq_binomial {K ν : ℕ}\n    (hK : 0 < K) (hν : 0 < ν) (m : ℕ) :\n    normalizedFussPowerCoefficient K ν m =\n      (ν : ℝ) / (((K + 1) * m + ν : ℕ) : ℝ) * fussBinomialMass K m ν",
-          "sourceEndLine": 66,
+          "sourceEndLine": 134,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.normalizedFussPowerCoefficient_eq_binomial",
           "file": "GinibreProducts/Estimates/FussBounds.lean",
-          "sourceSha256": "c495e024ee1e706a49221279bdd072213010e9a59bbb7bc648767ec802360660",
+          "sourceSha256": "391f24365e6b3cb456b8ef6756c8e345182c34bcb39b3251d1e1400273d397a2",
           "manuscriptLabels": [
             "lem:uniform-raney"
           ],
@@ -3271,8 +3157,8 @@
       ],
       "sectionId": "sec:coefficients",
       "source": {
-        "line": 1358,
-        "endLine": 1375
+        "line": 1355,
+        "endLine": 1372
       },
       "uses": [
         "lem:uniform-raney"
@@ -3329,13 +3215,13 @@
           "name": "marked_shifted_fuss_coefficient_relative_error_own_index",
           "qualifiedName": "GinibreProducts.marked_shifted_fuss_coefficient_relative_error_own_index",
           "kind": "theorem",
-          "line": 94,
+          "line": 227,
           "signature": "theorem marked_shifted_fuss_coefficient_relative_error_own_index {K d m t : ℕ}\n    (hK : 0 < K) (hd : 0 < d) (hdK : d ≤ K + 1) (hm : 0 < m) (ht : t ≤ 1) :\n    |(((m + t : ℕ) : ℝ) * rho K ^ (m + t) *\n          coeff (m + t) (X ^ t * fussCatalanSeriesOver ℝ K ^ d)) /\n        ((rho K ^ t * tau K ^ d) *\n          ((d : ℝ) / ((K : ℝ) + 1) *\n            Real.sqrt (((K : ℝ) + 1) /\n              (2 * Real.pi * K * (((m + t : ℕ) : ℝ)))))) - 1| ≤\n      40 / (((m + t : ℕ) : ℝ))",
-          "sourceEndLine": 102,
+          "sourceEndLine": 235,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.marked_shifted_fuss_coefficient_relative_error_own_index",
           "file": "GinibreProducts/Estimates/MarkedCornerAsymptotic.lean",
-          "sourceSha256": "0e23d331018537f08d30eb77fd8839f79213384015719350c138ab7bda4ebbff",
+          "sourceSha256": "df4ccae3179f84a6c3e7fa5cb25bd4db93b3daee12c6d14bd4689ffb48f4b515",
           "manuscriptLabels": [
             "lem:marked-coefficients"
           ],
@@ -3362,13 +3248,13 @@
           "name": "marked_sideFactor_coefficient_relative_error",
           "qualifiedName": "GinibreProducts.marked_sideFactor_coefficient_relative_error",
           "kind": "theorem",
-          "line": 160,
+          "line": 293,
           "signature": "theorem marked_sideFactor_coefficient_relative_error {K : ℕ} (hK : 0 < K)\n    (c : Ribbon.CornerFactors.Corner) (hc : Ribbon.CornerFactors.Admissible K c)\n    (n : ℕ) (hn : 2 ≤ n) :\n    |(rho K ^ n * coeff n\n        (X * derivative ℝ\n          (Ribbon.CornerFactors.sideFactor K X (fussCatalanSeriesOver ℝ K) c))) /\n        (Ribbon.CornerFactors.sideFactor K (rho K) (tau K) c *\n          ((Ribbon.CornerFactors.exposed K c : ℝ) / ((K : ℝ) + 1) *\n            Real.sqrt (((K : ℝ) + 1) / (2 * Real.pi * K * n)))) - 1| ≤\n      40 / (n : ℝ)",
-          "sourceEndLine": 169,
+          "sourceEndLine": 302,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.marked_sideFactor_coefficient_relative_error",
           "file": "GinibreProducts/Estimates/MarkedCornerAsymptotic.lean",
-          "sourceSha256": "0e23d331018537f08d30eb77fd8839f79213384015719350c138ab7bda4ebbff",
+          "sourceSha256": "df4ccae3179f84a6c3e7fa5cb25bd4db93b3daee12c6d14bd4689ffb48f4b515",
           "manuscriptLabels": [
             "lem:marked-coefficients"
           ],
@@ -3404,8 +3290,8 @@
       ],
       "sectionId": "sec:coefficients",
       "source": {
-        "line": 1386,
-        "endLine": 1396
+        "line": 1383,
+        "endLine": 1393
       },
       "uses": [
         "lem:uniform-raney",
@@ -3430,13 +3316,13 @@
           "name": "normalized_singular_coefficient_bound",
           "qualifiedName": "GinibreProducts.Estimates.FiniteFussMultiplier.normalized_singular_coefficient_bound",
           "kind": "theorem",
-          "line": 109,
+          "line": 193,
           "signature": "theorem normalized_singular_coefficient_bound (hK : 0 < K) {c0 : ℝ} {s0 : ℕ}\r\n    (hbounded : d.Bounded c0 s0) (hne : d.series ≠ 0) (x y : ℕ) :\r\n    d.normalizedSingularCoefficient x y ≤\r\n      (12 * (24 : ℝ) ^ 2) * finiteFussMultiplierConstant c0 s0 /\r\n        ((K : ℝ) + 1) * sideWeight (x + y)",
-          "sourceEndLine": 113,
+          "sourceEndLine": 197,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Estimates.FiniteFussMultiplier.normalized_singular_coefficient_bound",
           "file": "GinibreProducts/Limits/FiniteMultiplierConvolution.lean",
-          "sourceSha256": "122e6c383a697cfd2f8b1f5e15f4e47dc725d61becd16d0c99ea79ed69f2b393",
+          "sourceSha256": "92fa9c5977cf081cc4342645e54bba61deb3b153716c04cb5601b65ab39d23ed",
           "manuscriptLabels": [
             "lem:scalar-convolution"
           ],
@@ -3463,13 +3349,13 @@
           "name": "normalized_singular_convolution_uniform",
           "qualifiedName": "GinibreProducts.Estimates.FiniteFussMultiplier.normalized_singular_convolution_uniform",
           "kind": "theorem",
-          "line": 199,
+          "line": 273,
           "signature": "theorem normalized_singular_convolution_uniform (c0 : ℝ) (s0 : ℕ)\r\n    (ε : ℝ) (hε : 0 < ε) :\r\n    ∃ T : ℕ, ∀ (K : ℕ) (ι : Type u) [Fintype ι]\r\n      (d : FiniteFussMultiplier K ι), 0 < K → d.Bounded c0 s0 → d.series ≠ 0 →\r\n      ∀ x y : ℕ, T ≤ min x y →\r\n        |d.normalizedSingularCoefficient x y / bCoefficientLeading K (x + y) - 1| ≤ ε",
-          "sourceEndLine": 204,
+          "sourceEndLine": 278,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Estimates.FiniteFussMultiplier.normalized_singular_convolution_uniform",
           "file": "GinibreProducts/Limits/FiniteMultiplierConvolution.lean",
-          "sourceSha256": "122e6c383a697cfd2f8b1f5e15f4e47dc725d61becd16d0c99ea79ed69f2b393",
+          "sourceSha256": "92fa9c5977cf081cc4342645e54bba61deb3b153716c04cb5601b65ab39d23ed",
           "manuscriptLabels": [
             "lem:scalar-convolution"
           ],
@@ -3505,8 +3391,8 @@
       ],
       "sectionId": "sec:coefficients",
       "source": {
-        "line": 1425,
-        "endLine": 1443
+        "line": 1422,
+        "endLine": 1440
       },
       "uses": [
         "eq:edge-end-factors",
@@ -3544,7 +3430,7 @@
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Estimates.edgeRegular_coefficient_bound",
           "file": "GinibreProducts/Estimates/EndpointKernelRegular.lean",
-          "sourceSha256": "4711cb766e0ec83e177b626d2f526033d8b7c08daef539fbdd46b4fdbdad1ee6",
+          "sourceSha256": "a17b59acc7a44e202184057f2224d29db60309e5db519d8091fe82e28496268d",
           "manuscriptLabels": [
             "lem:aggregated-edge-estimates"
           ],
@@ -3571,13 +3457,13 @@
           "name": "edgeSingular_mul_bound",
           "qualifiedName": "GinibreProducts.Estimates.edgeSingular_mul_bound",
           "kind": "theorem",
-          "line": 175,
+          "line": 177,
           "signature": "theorem edgeSingular_mul_bound {K : ℕ} (hK : 0 < K) {ι : Type*} [Fintype ι]\n    (d : FiniteFussMultiplier K ι) {c : ℝ} {m : ℕ} (hd : d.Bounded c m)\n    (s t : EdgeState K) (p q : ℕ) :\n    bivariateWeightedTerm (rho K) (d.series * edgeSingular K s t) (p, q) ≤\n      (12 * (24 : ℝ) ^ 2) * finiteFussMultiplierConstant (c + 5) (m + 2) *\n        (d.criticalMass * (edgeEndpointMass K s * edgeEndpointMass K t)) /\n          ((K : ℝ) + 1) * sideWeight (p + q)",
-          "sourceEndLine": 181,
+          "sourceEndLine": 183,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Estimates.edgeSingular_mul_bound",
           "file": "GinibreProducts/Estimates/EndpointKernelBounds.lean",
-          "sourceSha256": "2bd1166ca3ca102022f25256c0014045128fb315e0deea90d2de7b7eb75e8127",
+          "sourceSha256": "a5637a366e3bbcd4b3bf3ba0c3ab6e2a68ea7d5034bad08603af5b82bea3353f",
           "manuscriptLabels": [
             "lem:aggregated-edge-estimates"
           ],
@@ -3604,13 +3490,13 @@
           "name": "psiCoefficientConvolution_error",
           "qualifiedName": "GinibreProducts.Limits.psiCoefficientConvolution_error",
           "kind": "theorem",
-          "line": 148,
+          "line": 364,
           "signature": "theorem psiCoefficientConvolution_error {K L M x y : ℕ}\r\n    (hK : 0 < K) (hL : 0 < L) (hML : 2 * M ≤ L)\r\n    (hx : L + M ≤ x) (hy : L + M ≤ y)\r\n    (q : ℕ × ℕ → ℝ) (W C : ℝ) (hW : 0 ≤ W) (hC : 0 ≤ C)\r\n    (hq : ∀ p, 0 ≤ q p) (hMass : (∑' p, q p) = W)\r\n    (hBound : ∀ p, q p ≤ (C * W) * (sideWeight p.1 * sideWeight p.2)) :\r\n    |psiCoefficientConvolution K q x y - W * bCoefficientPrefactor K * sideWeight (x + y)| ≤\r\n      (W * (bCoefficientPrefactor K * sideWeight (x + y))) *\r\n        (((44 + 6 * (M : ℝ)) / (L : ℝ)) +\r\n          25932 * C * ((M : ℝ) + 1) ^ (-1 / 2 : ℝ))",
-          "sourceEndLine": 157,
+          "sourceEndLine": 373,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Limits.psiCoefficientConvolution_error",
           "file": "GinibreProducts/Limits/SingularEdgeConvolution.lean",
-          "sourceSha256": "a9a64f4682b780520b1654c61a3b585880e1d128b3a5e8faedf9b2477c50d00d",
+          "sourceSha256": "3ce5281402184e61be82e0528ee2ce8cb7a2f5d5d629c20b4a112a2491be60b2",
           "manuscriptLabels": [
             "lem:aggregated-edge-estimates"
           ],
@@ -3646,8 +3532,8 @@
       ],
       "sectionId": "section-5",
       "source": {
-        "line": 1495,
-        "endLine": 1505
+        "line": 1492,
+        "endLine": 1502
       },
       "uses": [
         "lem:diagram-size",
@@ -3677,13 +3563,13 @@
           "name": "trivalent_endpointColorSum",
           "qualifiedName": "GinibreProducts.Decorations.trivalent_endpointColorSum",
           "kind": "theorem",
-          "line": 144,
+          "line": 140,
           "signature": "theorem trivalent_endpointColorSum {K c : ℕ} (hK : 0 < K) (hc : c ≤ K) :\r\n    (∑ i : Fin 2, ∑ j : Fin 2, ∑ k : Fin 2,\r\n      endpointCriticalMass K c i * endpointCriticalMass K c j * endpointCriticalMass K c k *\r\n        (sideFactor K (rho K) (tau K) (signedCorner c i j) *\r\n          sideFactor K (rho K) (tau K) (signedCorner c j k) *\r\n          sideFactor K (rho K) (tau K) (signedCorner c k i))) =\r\n      criticalVertexSignSum K c false",
-          "sourceEndLine": 150,
+          "sourceEndLine": 146,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Decorations.trivalent_endpointColorSum",
           "file": "GinibreProducts/Decorations/CriticalCornerMatrix.lean",
-          "sourceSha256": "32bf6b6cc2e4ce7c11e17b87249036e125afeeb6c5eeedf65b5c28278a230ec5",
+          "sourceSha256": "d9b127d150b63c3db29908201a8b53f8923d02622e65c22d36b8f9c22034f011",
           "manuscriptLabels": [
             "lem:agg-color-identity"
           ],
@@ -3710,13 +3596,13 @@
           "name": "markedBivalent_endpointColorSum",
           "qualifiedName": "GinibreProducts.Decorations.markedBivalent_endpointColorSum",
           "kind": "theorem",
-          "line": 168,
+          "line": 160,
           "signature": "theorem markedBivalent_endpointColorSum {K c : ℕ} (hK : 0 < K) (hc : c ≤ K) :\r\n    (∑ i : Fin 2, ∑ j : Fin 2, endpointCriticalMass K c i * endpointCriticalMass K c j *\r\n      ((exposed K (signedCorner c i j) : ℝ) *\r\n        sideFactor K (rho K) (tau K) (signedCorner c i j) *\r\n        sideFactor K (rho K) (tau K) (signedCorner c j i))) =\r\n      criticalVertexSignSum K c true",
-          "sourceEndLine": 173,
+          "sourceEndLine": 165,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Decorations.markedBivalent_endpointColorSum",
           "file": "GinibreProducts/Decorations/CriticalCornerMatrix.lean",
-          "sourceSha256": "32bf6b6cc2e4ce7c11e17b87249036e125afeeb6c5eeedf65b5c28278a230ec5",
+          "sourceSha256": "d9b127d150b63c3db29908201a8b53f8923d02622e65c22d36b8f9c22034f011",
           "manuscriptLabels": [
             "lem:agg-color-identity"
           ],
@@ -3743,13 +3629,13 @@
           "name": "retainedEndpointCriticalWeight_eq_darts",
           "qualifiedName": "GinibreProducts.Decorations.retainedEndpointCriticalWeight_eq_darts",
           "kind": "theorem",
-          "line": 174,
+          "line": 148,
           "signature": "theorem retainedEndpointCriticalWeight_eq_darts (K : ℕ)\r\n    (mark : (v : P.RotationOrbit) → Option (P.DartsAt v))\r\n    (colors : P.RotationOrbit → Fin (K + 1)) (sign : Dart → Fin 2) :\r\n    retainedEndpointCriticalWeight P K mark colors sign =\r\n      (∏ a, endpointCriticalMass K (colors (P.dartVertex a)).val (sign a)) *\r\n      (∏ a, sideFactor K (rho K) (tau K)\r\n        (signedCorner (colors (P.dartVertex a)).val (sign a) (sign (P.rotation a)))) *\r\n      ∏ v, match mark v with\r\n        | none => 1\r\n        | some a => (exposed K (signedCorner (colors v).val\r\n            (sign a.val) (sign (P.rotation a.val))) : ℝ)",
-          "sourceEndLine": 184,
+          "sourceEndLine": 158,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Decorations.retainedEndpointCriticalWeight_eq_darts",
           "file": "GinibreProducts/Decorations/EndpointGraphCriticalMass.lean",
-          "sourceSha256": "4d2745ae998548eaeffaafff95137dbd08baa03fa6465eccc8eee967724b00d6",
+          "sourceSha256": "b301e3148ac19ce43f113f7bb3994564ec62c83d3c1921df81e19e2d3f84e793",
           "manuscriptLabels": [
             "lem:agg-color-identity"
           ],
@@ -3776,13 +3662,13 @@
           "name": "retained_endpoint_critical_factors_sum",
           "qualifiedName": "GinibreProducts.Decorations.retained_endpoint_critical_factors_sum",
           "kind": "theorem",
-          "line": 259,
+          "line": 249,
           "signature": "theorem retained_endpoint_critical_factors_sum {K s h : ℕ} (hK : 0 < K)\n    (q : RetainedMapIndex s h) (htyp : q.1.val = 3 * h + s)\n    (sideRows : (presentation q).Pair × Bool ≃ (markedPresentationOrientation q).StartFlag)\n    (mass : EdgeState K → ℝ)\n    (hMass : ∀ a, mass a = endpointCriticalMass K a.sourceColor.val (outwardSignIndex a.2)) :\n    let P := presentation q\n    letI : Fintype (representative q).map.Halfedge := (representative q).map.toMultigraph.dartFintype\n    letI : Fintype P.RotationOrbit := Fintype.ofFinite _\n    letI : Fintype P.Pair := Fintype.ofFinite _\n    (∑ A : EndpointAssignment P K,\n      let C := fun (f : P.Flag) => fromOutward (A.colors (P.dartVertex f.1)).val\n        (!(A.state (P.flagMap.r1 f).1).2) (!(A.state f.1).2)\n      (∏ e : P.Pair, mass (A.state (P.pairEndpoint e false)) *\n        mass (A.state (P.pairEndpoint e true))) *\n      (∏ p : P.Pair × Bool, sideFactor K (rho K) (tau K) (C (sideRows p).val)) *\n      ∏ j, (exposed K (C (markedPresentationMarks q j)) : ℝ)) =\n      (((K : ℝ) + 1) ^ 2 / 2) ^ (2 * h + s)",
-          "sourceEndLine": 275,
+          "sourceEndLine": 265,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Decorations.retained_endpoint_critical_factors_sum",
           "file": "GinibreProducts/Decorations/EndpointAssignmentCriticalMass.lean",
-          "sourceSha256": "c4efb798b471f180d1b1d504b7cd4c1b14460c582aec7ad4b96ec393d59d5f6e",
+          "sourceSha256": "49e49957abe6ec77fe4393ef05a8fc6d90612535c5c8cd72e2110a9d0b410631",
           "manuscriptLabels": [
             "lem:agg-color-identity",
             "thm:ft-fixed-limit"
@@ -3812,13 +3698,13 @@
           "name": "criticalVertexMatrix_sq",
           "qualifiedName": "GinibreProducts.Decorations.criticalVertexMatrix_sq",
           "kind": "theorem",
-          "line": 30,
-          "signature": "theorem criticalVertexMatrix_sq {K c : ℕ} (hK : 0 < K) (hc : c ≤ K)\n    (i j : Fin 2) :\n    (criticalVertexMatrix K c ^ 2) i j =\n      (cornerSlotMatrix K c i j : ℝ) * criticalVertexMatrix K c i j",
-          "sourceEndLine": 33,
+          "line": 99,
+          "signature": "theorem criticalVertexMatrix_sq {K c : ℕ} (hK : 0 < K) (hc : c ≤ K)\r\n    (i j : Fin 2) :\r\n    (criticalVertexMatrix K c ^ 2) i j =\r\n      (cornerSlotMatrix K c i j : ℝ) * criticalVertexMatrix K c i j",
+          "sourceEndLine": 102,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Decorations.criticalVertexMatrix_sq",
           "file": "GinibreProducts/Decorations/TwoStateColorSum.lean",
-          "sourceSha256": "658c20b8da279bb0873086b24cda6b9bf7a7a330c20b982688af837c57240779",
+          "sourceSha256": "acdd98508e65a6a5cbda898d27ecf090b2e2bfecd7031ee4fdef8589678bc220",
           "manuscriptLabels": [
             "lem:agg-color-identity"
           ],
@@ -3845,13 +3731,13 @@
           "name": "criticalVertexMatrix_trace_sum",
           "qualifiedName": "GinibreProducts.Decorations.criticalVertexMatrix_trace_sum",
           "kind": "theorem",
-          "line": 51,
-          "signature": "theorem criticalVertexMatrix_trace_sum {K : ℕ} (hK : 0 < K) :\n    (∑ c : Fin (K + 1), Matrix.trace (criticalVertexMatrix K c.val ^ 3)) =\n      ((K : ℝ) + 1) ^ 2 / 2",
-          "sourceEndLine": 53,
+          "line": 120,
+          "signature": "theorem criticalVertexMatrix_trace_sum {K : ℕ} (hK : 0 < K) :\r\n    (∑ c : Fin (K + 1), Matrix.trace (criticalVertexMatrix K c.val ^ 3)) =\r\n      ((K : ℝ) + 1) ^ 2 / 2",
+          "sourceEndLine": 122,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Decorations.criticalVertexMatrix_trace_sum",
           "file": "GinibreProducts/Decorations/TwoStateColorSum.lean",
-          "sourceSha256": "658c20b8da279bb0873086b24cda6b9bf7a7a330c20b982688af837c57240779",
+          "sourceSha256": "acdd98508e65a6a5cbda898d27ecf090b2e2bfecd7031ee4fdef8589678bc220",
           "manuscriptLabels": [
             "lem:agg-color-identity"
           ],
@@ -3878,13 +3764,13 @@
           "name": "criticalGraphColorSum",
           "qualifiedName": "GinibreProducts.Decorations.criticalGraphColorSum",
           "kind": "theorem",
-          "line": 89,
-          "signature": "theorem criticalGraphColorSum {V : Type*} [Fintype V] [DecidableEq V]\n    {K : ℕ} (hK : 0 < K) (marked : V → Bool) :\n    (∑ colors : V → Fin (K + 1),\n      ∏ v, criticalVertexSignSum K (colors v).val (marked v)) =\n        (((K : ℝ) + 1) ^ 2 / 2) ^ Fintype.card V",
-          "sourceEndLine": 93,
+          "line": 155,
+          "signature": "theorem criticalGraphColorSum {V : Type*} [Fintype V] [DecidableEq V]\r\n    {K : ℕ} (hK : 0 < K) (marked : V → Bool) :\r\n    (∑ colors : V → Fin (K + 1),\r\n      ∏ v, criticalVertexSignSum K (colors v).val (marked v)) =\r\n        (((K : ℝ) + 1) ^ 2 / 2) ^ Fintype.card V",
+          "sourceEndLine": 159,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Decorations.criticalGraphColorSum",
           "file": "GinibreProducts/Decorations/TwoStateColorSum.lean",
-          "sourceSha256": "658c20b8da279bb0873086b24cda6b9bf7a7a330c20b982688af837c57240779",
+          "sourceSha256": "acdd98508e65a6a5cbda898d27ecf090b2e2bfecd7031ee4fdef8589678bc220",
           "manuscriptLabels": [
             "lem:agg-color-identity"
           ],
@@ -3920,8 +3806,8 @@
       ],
       "sectionId": "section-5",
       "source": {
-        "line": 1541,
-        "endLine": 1548
+        "line": 1538,
+        "endLine": 1545
       },
       "uses": [
         "eq:ft-face-constraints",
@@ -3947,13 +3833,13 @@
           "name": "markedCornerGraphSum_le_prod_binomial",
           "qualifiedName": "GinibreProducts.Limits.markedCornerGraphSum_le_prod_binomial",
           "kind": "theorem",
-          "line": 53,
-          "signature": "theorem markedCornerGraphSum_le_prod_binomial (d : Face → ℕ) (S : Edge × Bool ≃ FreeSide d)\n    (J : Finset Edge) (n : Face → ℕ) :\n    markedCornerGraphSum d S J n ≤\n      (44 : ℝ) ^ (2 * Fintype.card Edge + Fintype.card Face) *\n        ∏ f, Ring.multichoose (1 / 2 + ((markedCornerRegularSides S J f)ᶜ.card : ℝ) / 4) (n f)",
-          "sourceEndLine": 57,
+          "line": 251,
+          "signature": "theorem markedCornerGraphSum_le_prod_binomial (d : Face → ℕ) (S : Edge × Bool ≃ FreeSide d)\r\n    (J : Finset Edge) (n : Face → ℕ) :\r\n    markedCornerGraphSum d S J n ≤\r\n      (44 : ℝ) ^ (2 * Fintype.card Edge + Fintype.card Face) *\r\n        ∏ f, Ring.multichoose (1 / 2 + (d f : ℝ) / 4) (n f)",
+          "sourceEndLine": 255,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Limits.markedCornerGraphSum_le_prod_binomial",
-          "file": "GinibreProducts/Limits/MarkedCornerFaceBinomial.lean",
-          "sourceSha256": "b9c876f6d9bdd7462a4aad2b11f9ad1d3bdd3886463e9f58f3a5c52f9a52aa50",
+          "file": "GinibreProducts/Limits/RetainedModerateBound.lean",
+          "sourceSha256": "29076e793c21b0c7f523c24fca6c446c3e67a48f06c0fd7f6c06d49d2ceb36d4",
           "manuscriptLabels": [
             "lem:agg-uniform-colors"
           ],
@@ -4022,18 +3908,16 @@
       ],
       "sectionId": "section-5",
       "source": {
-        "line": 1570,
-        "endLine": 1576
+        "line": 1567,
+        "endLine": 1573
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
       "leanAnchorIds": [
-        "GinibreProducts.Limits.markedCornerFaceSum_le_binomial",
-        "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre"
+        "GinibreProducts.Limits.markedCornerFaceSum_le_binomial"
       ],
       "leanNotes": [
-        "The finite face-convolution estimate uses a generalized binomial majorant. The exact face sum is reconstructed from local corner data and the aggregated edge kernels.",
-        "These results count the retained fibre by local corner data and give an estimate for sums on a constrained face. The exact November face convolution also inserts its aggregated edge kernels."
+        "The finite face-convolution estimate uses a generalized binomial majorant. The exact face sum is reconstructed from local corner data and the aggregated edge kernels."
       ],
       "annotationSource": "tex",
       "proofIds": [
@@ -4045,13 +3929,13 @@
           "name": "markedCornerFaceSum_le_binomial",
           "qualifiedName": "GinibreProducts.Limits.markedCornerFaceSum_le_binomial",
           "kind": "theorem",
-          "line": 13,
-          "signature": "theorem markedCornerFaceSum_le_binomial (d n : ℕ) (R : Finset (Fin d)) :\n    singleFaceKernelSum d n (markedCornerFaceKernel R) ≤\n      (44 : ℝ) ^ (d + 1) * Ring.multichoose (1 / 2 + (Rᶜ.card : ℝ) / 4) n",
-          "sourceEndLine": 15,
+          "line": 208,
+          "signature": "theorem markedCornerFaceSum_le_binomial (d n : ℕ) (R : Finset (Fin d)) :\r\n    singleFaceKernelSum d n (markedCornerFaceKernel R) ≤\r\n      (44 : ℝ) ^ (d + 1) * Ring.multichoose (1 / 2 + (d : ℝ) / 4) n",
+          "sourceEndLine": 210,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Limits.markedCornerFaceSum_le_binomial",
-          "file": "GinibreProducts/Limits/MarkedCornerFaceBinomial.lean",
-          "sourceSha256": "b9c876f6d9bdd7462a4aad2b11f9ad1d3bdd3886463e9f58f3a5c52f9a52aa50",
+          "file": "GinibreProducts/Limits/RetainedModerateBound.lean",
+          "sourceSha256": "29076e793c21b0c7f523c24fca6c446c3e67a48f06c0fd7f6c06d49d2ceb36d4",
           "manuscriptLabels": [
             "lem:ft-convolution"
           ],
@@ -4062,45 +3946,6 @@
           ],
           "statementNotes": {
             "lem:ft-convolution": "The finite face-convolution estimate uses a generalized binomial majorant. The exact face sum is reconstructed from local corner data and the aggregated edge kernels."
-          },
-          "retainedModule": true,
-          "verification": "source-index-only",
-          "checks": {
-            "declarationNameAndNamespace": "passed",
-            "line": "passed",
-            "sourceSignature": "passed",
-            "sourceSha256": "passed",
-            "retainedModuleMembership": "passed",
-            "sourceGraphSha256": "passed"
-          }
-        },
-        {
-          "name": "natCard_fibre",
-          "qualifiedName": "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre",
-          "kind": "theorem",
-          "line": 71,
-          "signature": "theorem natCard_fibre (hK : 0 < K) (hn : ∀ j, 0 < n j) :\n    letI := TraceRetainedClassFibre.finite_packetAt hs hK hn hh q\n    Nat.card (TraceRetainedClassFibre.Fibre hs hK hn hh q) =\n      ∑ D : RealizedPlans (K := K) hs hh q n,\n        ∑ m : RetainedCornerForestDecoder.CornerGrades (frame hs hh q D.val) n,\n          (∏ j : Fin s, m.val ((frame hs hh q D.val).mark j)) *\n            ∏ a : (ribbon q D.val).orientation.StartFlag,\n              coeff (m.val a) (CornerFactors.sideFactor K X (fussCatalanSeries K)\n                ((levels q D.val).corner a))",
-          "sourceEndLine": 79,
-          "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
-          "id": "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre",
-          "file": "GinibreProducts/Ribbon/RetainedTracePacketCounting.lean",
-          "sourceSha256": "61041f834edcc0fcc49212306f44cbde075790acec650ab29403b27bdefb55f2",
-          "manuscriptLabels": [
-            "prop:reconstruction",
-            "cor:raney-reconstruction",
-            "lem:ft-convolution"
-          ],
-          "role": "component",
-          "note": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities.",
-          "statementLabels": [
-            "prop:reconstruction",
-            "cor:raney-reconstruction",
-            "lem:ft-convolution"
-          ],
-          "statementNotes": {
-            "prop:reconstruction": "The endpoint product counts the actual retained matching fibre. The packet bijection and local pointing counts implement the restoration choices.",
-            "cor:raney-reconstruction": "The unpointed Fuss–Catalan power coefficient and the local pointing count supply the Raney factors in the finite reconstruction sum.",
-            "lem:ft-convolution": "These results count the retained fibre by local corner data and give an estimate for sums on a constrained face. The exact November face convolution also inserts its aggregated edge kernels."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -4126,8 +3971,8 @@
       ],
       "sectionId": "section-5",
       "source": {
-        "line": 1623,
-        "endLine": 1630
+        "line": 1619,
+        "endLine": 1626
       },
       "uses": [
         "eq:ft-graph-integral",
@@ -4224,14 +4069,14 @@
           "name": "integral",
           "qualifiedName": "GinibreProducts.Limits.RetainedGraphIntegral.integral",
           "kind": "def",
-          "line": 67,
+          "line": 72,
           "signature": "def integral (x : Fin s → ℝ) : ℝ",
-          "sourceEndLine": 67,
+          "sourceEndLine": 72,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "definitionSource": "def integral (x : Fin s → ℝ) : ℝ :=\n  (4 * Real.pi) ^ (-(s : ℝ)) * ∫ y, integrand A x y",
           "id": "GinibreProducts.Limits.RetainedGraphIntegral.integral",
           "file": "GinibreProducts/Limits/RetainedGraphIntegral.lean",
-          "sourceSha256": "d165d843a9f1a8adf1e27d5d87bbec74770d40439f57d152669e1342f0eb8ca5",
+          "sourceSha256": "17f4fbc2e86d50fb1381832c4a9b0cd3d16fa94aeb91d2bf52106d5b60f510b7",
           "manuscriptLabels": [
             "lem:ft-side-limit"
           ],
@@ -4258,13 +4103,13 @@
           "name": "integral_scale",
           "qualifiedName": "GinibreProducts.Limits.RetainedGraphIntegral.integral_scale",
           "kind": "theorem",
-          "line": 200,
+          "line": 189,
           "signature": "theorem integral_scale {c : ℝ} (hc : 0 < c) (x : Fin s → ℝ) :\n    integral A (fun r => c * x r) =\n      c ^ (((E : ℝ) - s) / 2) * integral A x",
-          "sourceEndLine": 202,
+          "sourceEndLine": 191,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Limits.RetainedGraphIntegral.integral_scale",
           "file": "GinibreProducts/Limits/RetainedGraphIntegral.lean",
-          "sourceSha256": "d165d843a9f1a8adf1e27d5d87bbec74770d40439f57d152669e1342f0eb8ca5",
+          "sourceSha256": "17f4fbc2e86d50fb1381832c4a9b0cd3d16fa94aeb91d2bf52106d5b60f510b7",
           "manuscriptLabels": [
             "lem:ft-side-limit"
           ],
@@ -4300,8 +4145,8 @@
       ],
       "sectionId": "section-5",
       "source": {
-        "line": 1662,
-        "endLine": 1667
+        "line": 1658,
+        "endLine": 1663
       },
       "uses": [
         "eq:ft-split-side",
@@ -4336,13 +4181,13 @@
           "name": "diagramTerm_uniformlyCloseOn_endpointProfile",
           "qualifiedName": "GinibreProducts.RetainedDiagramComparison.diagramTerm_uniformlyCloseOn_endpointProfile",
           "kind": "theorem",
-          "line": 22,
-          "signature": "theorem diagramTerm_uniformlyCloseOn_endpointProfile\r\n    {K : ℕ → ℕ} (hK : sublinearFactors K) {s h : ℕ} (hs : 0 < s) (hh : 0 < h)\r\n    {ε M : ℝ} (hε : 0 < ε) (hεM : ε < M) (q : RetainedMapIndex s h) :\r\n    UniformlyCloseOn atTop (tracePowerWindow K s ε M)\r\n      (fun N n => diagramTerm hs hh q N (K N) n)\r\n      (fun N n => endpointDiagramProfile q (normalizedPowers N (K N) n))",
-          "sourceEndLine": 27,
+          "line": 99,
+          "signature": "theorem diagramTerm_uniformlyCloseOn_endpointProfile\n    {K : ℕ → ℕ} (hK : sublinearFactors K) {s h : ℕ} (hs : 0 < s) (hh : 0 < h)\n    {ε M : ℝ} (hε : 0 < ε) (hεM : ε < M) (q : RetainedMapIndex s h) :\n    UniformlyCloseOn atTop (tracePowerWindow K s ε M)\n      (fun N n => diagramTerm hs hh q N (K N) n)\n      (fun N n => endpointDiagramProfile q (normalizedPowers N (K N) n))",
+          "sourceEndLine": 104,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.RetainedDiagramComparison.diagramTerm_uniformlyCloseOn_endpointProfile",
           "file": "GinibreProducts/Main/RetainedEndpointComparison.lean",
-          "sourceSha256": "cc39feda43d34c5529d98e3920809815cb6995df9da7429b58d6862d04f06751",
+          "sourceSha256": "d26b4b09ae24b696c634bc353e791003b89ddef18b49b7d8ef35a893b8472808",
           "manuscriptLabels": [
             "thm:ft-fixed-limit"
           ],
@@ -4405,13 +4250,13 @@
           "name": "retained_endpoint_critical_factors_sum",
           "qualifiedName": "GinibreProducts.Decorations.retained_endpoint_critical_factors_sum",
           "kind": "theorem",
-          "line": 259,
+          "line": 249,
           "signature": "theorem retained_endpoint_critical_factors_sum {K s h : ℕ} (hK : 0 < K)\n    (q : RetainedMapIndex s h) (htyp : q.1.val = 3 * h + s)\n    (sideRows : (presentation q).Pair × Bool ≃ (markedPresentationOrientation q).StartFlag)\n    (mass : EdgeState K → ℝ)\n    (hMass : ∀ a, mass a = endpointCriticalMass K a.sourceColor.val (outwardSignIndex a.2)) :\n    let P := presentation q\n    letI : Fintype (representative q).map.Halfedge := (representative q).map.toMultigraph.dartFintype\n    letI : Fintype P.RotationOrbit := Fintype.ofFinite _\n    letI : Fintype P.Pair := Fintype.ofFinite _\n    (∑ A : EndpointAssignment P K,\n      let C := fun (f : P.Flag) => fromOutward (A.colors (P.dartVertex f.1)).val\n        (!(A.state (P.flagMap.r1 f).1).2) (!(A.state f.1).2)\n      (∏ e : P.Pair, mass (A.state (P.pairEndpoint e false)) *\n        mass (A.state (P.pairEndpoint e true))) *\n      (∏ p : P.Pair × Bool, sideFactor K (rho K) (tau K) (C (sideRows p).val)) *\n      ∏ j, (exposed K (C (markedPresentationMarks q j)) : ℝ)) =\n      (((K : ℝ) + 1) ^ 2 / 2) ^ (2 * h + s)",
-          "sourceEndLine": 275,
+          "sourceEndLine": 265,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Decorations.retained_endpoint_critical_factors_sum",
           "file": "GinibreProducts/Decorations/EndpointAssignmentCriticalMass.lean",
-          "sourceSha256": "c4efb798b471f180d1b1d504b7cd4c1b14460c582aec7ad4b96ec393d59d5f6e",
+          "sourceSha256": "49e49957abe6ec77fe4393ef05a8fc6d90612535c5c8cd72e2110a9d0b410631",
           "manuscriptLabels": [
             "lem:agg-color-identity",
             "thm:ft-fixed-limit"
@@ -4441,13 +4286,13 @@
           "name": "edge_eq_leading_iff",
           "qualifiedName": "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.edge_eq_leading_iff",
           "kind": "theorem",
-          "line": 15,
+          "line": 71,
           "signature": "theorem edge_eq_leading_iff (hdefect : V + h = E) :\n    E = 3 * h + s ↔\n      (∀ j, A.map.toMultigraph.degree (A.markVertex j) = 2) ∧\n        Function.Injective A.markVertex ∧\n        (∀ v, 3 ≤ A.map.toMultigraph.degree v → A.map.toMultigraph.degree v = 3)",
-          "sourceEndLine": 19,
+          "sourceEndLine": 75,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.edge_eq_leading_iff",
-          "file": "GinibreProducts/Ribbon/RetainedLeadingGraphs.lean",
-          "sourceSha256": "266f96584dec926e0b7b9a92dbd47d21797466f15fc9ba1c33e13578456baeca",
+          "file": "GinibreProducts/Ribbon/ActualMarkedVertexRange.lean",
+          "sourceSha256": "18f0d4b1a8f8d3a0702aa4a37efb3c2870f2238dab04d01441126cfc22bfb9bd",
           "manuscriptLabels": [
             "def:reduced",
             "lem:diagram-size",
@@ -4489,8 +4334,8 @@
       ],
       "sectionId": "section-5",
       "source": {
-        "line": 1699,
-        "endLine": 1709
+        "line": 1695,
+        "endLine": 1705
       },
       "uses": [
         "prop:reconstruction",
@@ -4515,14 +4360,14 @@
           "name": "RetainedClasses",
           "qualifiedName": "GinibreProducts.Ribbon.ActualMapClass.RetainedClasses",
           "kind": "abbrev",
-          "line": 313,
+          "line": 271,
           "signature": "abbrev RetainedClasses (E s V : ℕ)",
-          "sourceEndLine": 313,
+          "sourceEndLine": 271,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "definitionSource": "abbrev RetainedClasses (E s V : ℕ) := Quotient (retainedIsomorphismSetoid E s V)",
           "id": "GinibreProducts.Ribbon.ActualMapClass.RetainedClasses",
           "file": "GinibreProducts/Ribbon/ActualMarkedVertexMap.lean",
-          "sourceSha256": "b4ee448cb3cadd3f4b92ac9a9d9b65911eeda7d5c76936bdc3d51da226db1ac8",
+          "sourceSha256": "95fc5f8c78e061959f70fcc45d12b09ec37b8ba2e1b5674df38e90a40bb04c61",
           "manuscriptLabels": [
             "def:reduced",
             "lem:ft-count"
@@ -4552,13 +4397,13 @@
           "name": "bivalentCount_le_marks",
           "qualifiedName": "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.bivalentCount_le_marks",
           "kind": "theorem",
-          "line": 105,
+          "line": 94,
           "signature": "theorem bivalentCount_le_marks : A.bivalentCount ≤ s",
-          "sourceEndLine": 105,
+          "sourceEndLine": 94,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.bivalentCount_le_marks",
           "file": "GinibreProducts/Ribbon/ActualMarkedVertexMap.lean",
-          "sourceSha256": "b4ee448cb3cadd3f4b92ac9a9d9b65911eeda7d5c76936bdc3d51da226db1ac8",
+          "sourceSha256": "95fc5f8c78e061959f70fcc45d12b09ec37b8ba2e1b5674df38e90a40bb04c61",
           "manuscriptLabels": [
             "lem:diagram-size",
             "lem:ft-count"
@@ -4588,13 +4433,13 @@
           "name": "edge_le_three_defect_add_bivalent",
           "qualifiedName": "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.edge_le_three_defect_add_bivalent",
           "kind": "theorem",
-          "line": 199,
+          "line": 163,
           "signature": "theorem edge_le_three_defect_add_bivalent :\n    (E : ℤ) ≤ 3 * ((E : ℤ) - (V : ℤ)) + (A.bivalentCount : ℤ)",
-          "sourceEndLine": 200,
+          "sourceEndLine": 164,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.edge_le_three_defect_add_bivalent",
           "file": "GinibreProducts/Ribbon/ActualMarkedVertexMap.lean",
-          "sourceSha256": "b4ee448cb3cadd3f4b92ac9a9d9b65911eeda7d5c76936bdc3d51da226db1ac8",
+          "sourceSha256": "95fc5f8c78e061959f70fcc45d12b09ec37b8ba2e1b5674df38e90a40bb04c61",
           "manuscriptLabels": [
             "lem:diagram-size",
             "lem:ft-count"
@@ -4633,8 +4478,8 @@
       ],
       "sectionId": "section-5",
       "source": {
-        "line": 1726,
-        "endLine": 1755
+        "line": 1722,
+        "endLine": 1751
       },
       "uses": [
         "eq:connected-reduced",
@@ -4669,13 +4514,13 @@
           "name": "defectTerm_eq_sum_endpointDiagramCounts",
           "qualifiedName": "GinibreProducts.RetainedDiagramComparison.defectTerm_eq_sum_endpointDiagramCounts",
           "kind": "theorem",
-          "line": 46,
+          "line": 53,
           "signature": "theorem defectTerm_eq_sum_endpointDiagramCounts {s h N K : ℕ} [NeZero K] {n : Fin s → ℕ}\n    (hs : 0 < s) (hh : 0 < h) (hK : 0 < K) (hn : ∀ j, 0 < n j) :\n    defectTerm N K n (h : ℤ) =\n      ∑ q : RetainedMapIndex s h, (lambda K)⁻¹ ^ (∑ j, n j) *\n        (endpointDiagramCount (K := K) q n * (N : ℝ) ^ (-(h : ℤ)))",
-          "sourceEndLine": 50,
+          "sourceEndLine": 57,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.RetainedDiagramComparison.defectTerm_eq_sum_endpointDiagramCounts",
-          "file": "GinibreProducts/Main/RetainedEndpointDefect.lean",
-          "sourceSha256": "0b306470f0054df59495ae7d2a46db43ef76498fe66050a6d0207fe1ccd122d5",
+          "file": "GinibreProducts/Main/RetainedEndpointComparison.lean",
+          "sourceSha256": "d26b4b09ae24b696c634bc353e791003b89ddef18b49b7d8ef35a893b8472808",
           "manuscriptLabels": [
             "thm:ft-uniform-tail"
           ],
@@ -4702,13 +4547,13 @@
           "name": "retainedEndpointModerateDominated",
           "qualifiedName": "GinibreProducts.RetainedDiagramComparison.retainedEndpointModerateDominated",
           "kind": "theorem",
-          "line": 128,
-          "signature": "theorem retainedEndpointModerateDominated\r\n    {K : ℕ → ℕ} (hK : sublinearFactors K) {s : ℕ} (hs : 0 < s)\r\n    {ε M : ℝ} (hε : 0 < ε) (hεM : ε < M) :\r\n    ∃ D : ℝ, 0 ≤ D ∧ EventuallyModerateDominated K s ε M D",
-          "sourceEndLine": 131,
+          "line": 204,
+          "signature": "theorem retainedEndpointModerateDominated\n    {K : ℕ → ℕ} (hK : sublinearFactors K) {s : ℕ} (hs : 0 < s)\n    {ε M : ℝ} (hε : 0 < ε) (hεM : ε < M) :\n    ∃ D : ℝ, 0 ≤ D ∧ EventuallyModerateDominated K s ε M D",
+          "sourceEndLine": 207,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.RetainedDiagramComparison.retainedEndpointModerateDominated",
           "file": "GinibreProducts/Main/RetainedEndpointComparison.lean",
-          "sourceSha256": "cc39feda43d34c5529d98e3920809815cb6995df9da7429b58d6862d04f06751",
+          "sourceSha256": "d26b4b09ae24b696c634bc353e791003b89ddef18b49b7d8ef35a893b8472808",
           "manuscriptLabels": [
             "thm:ft-uniform-tail"
           ],
@@ -4735,13 +4580,13 @@
           "name": "connectedGraphDefectImage_high_tail_uniformly_small",
           "qualifiedName": "GinibreProducts.Ribbon.connectedGraphDefectImage_high_tail_uniformly_small",
           "kind": "theorem",
-          "line": 247,
+          "line": 340,
           "signature": "theorem connectedGraphDefectImage_high_tail_uniformly_small\r\n    {s : ℕ} {K : ℕ → ℕ} (hK : sublinearFactors K) (hs : 0 < s)\r\n    {ε M : ℝ} (hε : 0 < ε) (hεM : ε < M)\r\n    {η : ℝ} (hη : 0 < η) :\r\n    ∀ᶠ N : ℕ in atTop, ∀ n : Fin s → ℕ,\r\n      powerWindow N (K N) ε M n →\r\n        (lambda (K N))⁻¹ ^ (∑ j, n j) *\r\n          (∑ h ∈ (connectedGraphDefectImage (K N) n).filter\r\n              (fun h => ((6 * (∑ j, n j) : ℕ) : ℤ) < h),\r\n            (connectedGraphDefectCount (K N) n h : ℝ) * (N : ℝ) ^ (-h)) < η",
-          "sourceEndLine": 256,
+          "sourceEndLine": 349,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Ribbon.connectedGraphDefectImage_high_tail_uniformly_small",
           "file": "GinibreProducts/Tails/ConnectedUniformTail.lean",
-          "sourceSha256": "a470bccc5d2b1a1981b53c5f37737d12b0d05441589e380d6359b01d06852f3f",
+          "sourceSha256": "696e16e00a0b4252b25b51c4de7c5b75e6f730006d12047e339e712ea1c181e7",
           "manuscriptLabels": [
             "thm:ft-uniform-tail"
           ],
@@ -4768,13 +4613,13 @@
           "name": "uniformImageTails_of_eventuallyModerateDominated",
           "qualifiedName": "GinibreProducts.DefectTruncation.uniformImageTails_of_eventuallyModerateDominated",
           "kind": "theorem",
-          "line": 71,
-          "signature": "theorem uniformImageTails_of_eventuallyModerateDominated\r\n    {K : ℕ → ℕ} (hK : sublinearFactors K) {s : ℕ} (hs : 0 < s)\r\n    {ε M C : ℝ} (hε : 0 < ε) (hεM : ε < M) (hC : 0 ≤ C)\r\n    (hmoderate : EventuallyModerateDominated K s ε M C) :\r\n    UniformImageTails K s ε M",
-          "sourceEndLine": 75,
+          "line": 66,
+          "signature": "theorem uniformImageTails_of_eventuallyModerateDominated\n    {K : ℕ → ℕ} (hK : sublinearFactors K) {s : ℕ} (hs : 0 < s)\n    {ε M C : ℝ} (hε : 0 < ε) (hεM : ε < M) (hC : 0 ≤ C)\n    (hmoderate : EventuallyModerateDominated K s ε M C) :\n    UniformImageTails K s ε M",
+          "sourceEndLine": 70,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.DefectTruncation.uniformImageTails_of_eventuallyModerateDominated",
           "file": "GinibreProducts/Main/DefectTails.lean",
-          "sourceSha256": "9b0c0035712c5924e291cefd2b5d5406ec12825bb87593c5c9c189b136f7e900",
+          "sourceSha256": "798801edda39e693580e480c598b03c9ddcd244093c9f43e496c58eed259fb1e",
           "manuscriptLabels": [
             "thm:ft-uniform-tail"
           ],
@@ -4801,13 +4646,13 @@
           "name": "connectedGraphDefectCount_eq_sum_classFibres",
           "qualifiedName": "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
           "kind": "theorem",
-          "line": 90,
-          "signature": "theorem connectedGraphDefectCount_eq_sum_classFibres :\r\n    connectedGraphDefectCount K n (h : ℤ) =\r\n      ∑ q : RetainedMapIndex s h, Nat.card (Fibre hs hK hn hh q)",
-          "sourceEndLine": 92,
+          "line": 79,
+          "signature": "theorem connectedGraphDefectCount_eq_sum_classFibres :\n    connectedGraphDefectCount K n (h : ℤ) =\n      ∑ q : RetainedMapIndex s h, Nat.card (Fibre hs hK hn q)",
+          "sourceEndLine": 81,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
           "file": "GinibreProducts/Ribbon/RetainedClassFibre.lean",
-          "sourceSha256": "3d19b426878e54082cbd1dc4f41f69751ea92eec04b1ebfcdd30137f181e63fa",
+          "sourceSha256": "73e9e1103ae593743f838e50aee6cde1eb99965ab228273753a2449f859630c6",
           "manuscriptLabels": [
             "prop:reduced-expansion",
             "thm:ft-uniform-tail"
@@ -4854,11 +4699,12 @@
       "leanAnchorIds": [
         "GinibreProducts.ActualCycleCounts.oneFaceCycleCount",
         "GinibreProducts.ActualCycleCounts.twoFaceCycleCount",
-        "GinibreProducts.Ribbon.CycleCutPacketEquiv.oneCutFibrePacketEquiv",
-        "GinibreProducts.Ribbon.CycleCutPacketEquiv.twoFalseCutFibrePacketEquiv"
+        "GinibreProducts.ActualCycleCounts.oneFaceCycleCount_eq_diagonalLog",
+        "GinibreProducts.ActualCycleCounts.twoFaceCycleCount_eq_determinantLog",
+        "GinibreProducts.Ribbon.ActualMapClass.isEmpty_retainedMapIndex_zero_of_three_le"
       ],
       "leanNotes": [
-        "The Lean construction proves exact one- and two-cut matching equivalences and identifies their original counts with the cyclic coefficients. The trace-log identities supply the scalar factors."
+        "The exact one- and two-face counts follow from the retained marked reconstruction. The determinant-log formulas give the Möbius and annular factors."
       ],
       "annotationSource": "tex",
       "proofIds": [
@@ -4870,13 +4716,13 @@
           "name": "oneFaceCycleCount",
           "qualifiedName": "GinibreProducts.ActualCycleCounts.oneFaceCycleCount",
           "kind": "theorem",
-          "line": 71,
-          "signature": "theorem oneFaceCycleCount (K n : ℕ) (hK : 0 < K) (hn : 0 < n) :\r\n    (connectedGraphDefectCount K (fun _ : Fin 1 => n) (0 : ℤ) : ℚ) =\r\n      oneFaceCycleCoefficient K n",
-          "sourceEndLine": 73,
+          "line": 18,
+          "signature": "theorem oneFaceCycleCount (K n : ℕ) (hK : 0 < K) (hn : 0 < n) :\n    (Ribbon.connectedGraphDefectCount K (fun _ : Fin 1 => n) (0 : ℤ) : ℚ) =\n      oneFaceCycleCoefficient K n",
+          "sourceEndLine": 20,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.ActualCycleCounts.oneFaceCycleCount",
           "file": "GinibreProducts/Exceptional/ActualCycleCounts.lean",
-          "sourceSha256": "bffaaeb9be4d507c658ac9de03fa61591216e7963e55d94d5f0552fce5a986e5",
+          "sourceSha256": "dfb853be7fbbf081d7207c39a5d9bdc3c16c26e7512da1c5777c95303de3d866",
           "manuscriptLabels": [
             "lem:cycle-rooting",
             "prop:one-face-cycles"
@@ -4888,7 +4734,7 @@
             "prop:one-face-cycles"
           ],
           "statementNotes": {
-            "lem:cycle-rooting": "The Lean construction proves exact one- and two-cut matching equivalences and identifies their original counts with the cyclic coefficients. The trace-log identities supply the scalar factors.",
+            "lem:cycle-rooting": "The exact one- and two-face counts follow from the retained marked reconstruction. The determinant-log formulas give the Möbius and annular factors.",
             "prop:one-face-cycles": "The exact tree and Möbius-cycle counts, generating-function coefficient and uniform limits are formalized separately."
           },
           "retainedModule": true,
@@ -4906,13 +4752,13 @@
           "name": "twoFaceCycleCount",
           "qualifiedName": "GinibreProducts.ActualCycleCounts.twoFaceCycleCount",
           "kind": "theorem",
-          "line": 95,
-          "signature": "theorem twoFaceCycleCount (K : ℕ) (n : Fin 2 → ℕ)\r\n    (hK : 0 < K) (hn : ∀ j, 0 < n j) :\r\n    (connectedGraphDefectCount K n (0 : ℤ) : ℚ) = twoFaceCycleCoefficient K (n 0) (n 1)",
-          "sourceEndLine": 97,
+          "line": 28,
+          "signature": "theorem twoFaceCycleCount (K : ℕ) (n : Fin 2 → ℕ)\n    (hK : 0 < K) (hn : ∀ j, 0 < n j) :\n    (Ribbon.connectedGraphDefectCount K n (0 : ℤ) : ℚ) = twoFaceCycleCoefficient K (n 0) (n 1)",
+          "sourceEndLine": 30,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.ActualCycleCounts.twoFaceCycleCount",
           "file": "GinibreProducts/Exceptional/ActualCycleCounts.lean",
-          "sourceSha256": "bffaaeb9be4d507c658ac9de03fa61591216e7963e55d94d5f0552fce5a986e5",
+          "sourceSha256": "dfb853be7fbbf081d7207c39a5d9bdc3c16c26e7512da1c5777c95303de3d866",
           "manuscriptLabels": [
             "lem:cycle-rooting",
             "prop:annular-count"
@@ -4924,7 +4770,7 @@
             "prop:annular-count"
           ],
           "statementNotes": {
-            "lem:cycle-rooting": "The Lean construction proves exact one- and two-cut matching equivalences and identifies their original counts with the cyclic coefficients. The trace-log identities supply the scalar factors.",
+            "lem:cycle-rooting": "The exact one- and two-face counts follow from the retained marked reconstruction. The determinant-log formulas give the Möbius and annular factors.",
             "prop:annular-count": "The exact annular matching count, binomial evaluation and uniform profile are formalized separately."
           },
           "retainedModule": true,
@@ -4939,27 +4785,26 @@
           }
         },
         {
-          "name": "oneCutFibrePacketEquiv",
-          "qualifiedName": "GinibreProducts.Ribbon.CycleCutPacketEquiv.oneCutFibrePacketEquiv",
-          "kind": "def",
-          "line": 95,
-          "signature": "def oneCutFibrePacketEquiv (r : ℕ) : OneCutFibre (K := K) hn r ≃\n    {P : RootedPacketAt K true n // Nat.card (CycleColorBlocks.lowerSet P.word.colors) = r}",
-          "sourceEndLine": 96,
+          "name": "oneFaceCycleCount_eq_diagonalLog",
+          "qualifiedName": "GinibreProducts.ActualCycleCounts.oneFaceCycleCount_eq_diagonalLog",
+          "kind": "theorem",
+          "line": 59,
+          "signature": "theorem oneFaceCycleCount_eq_diagonalLog (K n : ℕ) (hK : 0 < K) (hn : 0 < n) :\n    (Ribbon.connectedGraphDefectCount K (fun _ : Fin 1 => n) (0 : ℤ) : ℚ) =\n      (n : ℚ) / 2 * PowerSeries.coeff n\n        (-PowerSeries.logOf (bivariateDiagonal (1 - edgeTransfer (R := ℚ) K).det))",
+          "sourceEndLine": 62,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
-          "definitionSource": "def oneCutFibrePacketEquiv (r : ℕ) : OneCutFibre (K := K) hn r ≃\n    {P : RootedPacketAt K true n // Nat.card (CycleColorBlocks.lowerSet P.word.colors) = r} :=\n  (oneCutPacketEquiv (K := K) hn).subtypeEquiv fun x => by\n    rw [oneCutPacketEquiv_lower_count (K := K) hn x]",
-          "id": "GinibreProducts.Ribbon.CycleCutPacketEquiv.oneCutFibrePacketEquiv",
-          "file": "GinibreProducts/Ribbon/CycleCutPacketEquiv.lean",
-          "sourceSha256": "eb50676ecba895b2f139ff96f50c43401b7190e752cdc87b946d68b25d60cdd4",
+          "id": "GinibreProducts.ActualCycleCounts.oneFaceCycleCount_eq_diagonalLog",
+          "file": "GinibreProducts/Exceptional/ActualCycleCounts.lean",
+          "sourceSha256": "dfb853be7fbbf081d7207c39a5d9bdc3c16c26e7512da1c5777c95303de3d866",
           "manuscriptLabels": [
             "lem:cycle-rooting"
           ],
-          "role": "definition",
-          "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+          "role": "proof",
+          "note": "The first theorem is the displayed exact count as n/2 times the diagonal logarithmic determinant coefficient of the unit-step transfer. The second computes the same count by retaining the marked bivalent vertex.",
           "statementLabels": [
             "lem:cycle-rooting"
           ],
           "statementNotes": {
-            "lem:cycle-rooting": "The Lean construction proves exact one- and two-cut matching equivalences and identifies their original counts with the cyclic coefficients. The trace-log identities supply the scalar factors."
+            "lem:cycle-rooting": "The exact one- and two-face counts follow from the retained marked reconstruction. The determinant-log formulas give the Möbius and annular factors."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -4973,27 +4818,59 @@
           }
         },
         {
-          "name": "twoFalseCutFibrePacketEquiv",
-          "qualifiedName": "GinibreProducts.Ribbon.CycleCutPacketEquiv.twoFalseCutFibrePacketEquiv",
-          "kind": "def",
-          "line": 174,
-          "signature": "def twoFalseCutFibrePacketEquiv (r : ℕ) : TwoFalseCutFibre (K := K) hn r ≃\n    {P : RootedPacketAt K false n // Nat.card (CycleColorBlocks.lowerSet P.word.colors) = r}",
-          "sourceEndLine": 175,
+          "name": "twoFaceCycleCount_eq_determinantLog",
+          "qualifiedName": "GinibreProducts.ActualCycleCounts.twoFaceCycleCount_eq_determinantLog",
+          "kind": "theorem",
+          "line": 71,
+          "signature": "theorem twoFaceCycleCount_eq_determinantLog (K : ℕ) (n : Fin 2 → ℕ)\n    (hK : 0 < K) (hn : ∀ j, 0 < n j) :\n    (Ribbon.connectedGraphDefectCount K n (0 : ℤ) : ℚ) =\n      2 * (n 0 : ℚ) * (n 1 : ℚ) * bivariateCoeff (n 0) (n 1)\n        (-PowerSeries.logOf (1 - edgeTransfer (R := ℚ) K).det)",
+          "sourceEndLine": 75,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
-          "definitionSource": "def twoFalseCutFibrePacketEquiv (r : ℕ) : TwoFalseCutFibre (K := K) hn r ≃\n    {P : RootedPacketAt K false n // Nat.card (CycleColorBlocks.lowerSet P.word.colors) = r} :=\n  (twoFalseCutPacketEquiv (K := K) hn).subtypeEquiv fun x => by\n    rw [twoFalseCutPacketEquiv_lower_count (K := K) hn x]",
-          "id": "GinibreProducts.Ribbon.CycleCutPacketEquiv.twoFalseCutFibrePacketEquiv",
-          "file": "GinibreProducts/Ribbon/CycleCutPacketEquiv.lean",
-          "sourceSha256": "eb50676ecba895b2f139ff96f50c43401b7190e752cdc87b946d68b25d60cdd4",
+          "id": "GinibreProducts.ActualCycleCounts.twoFaceCycleCount_eq_determinantLog",
+          "file": "GinibreProducts/Exceptional/ActualCycleCounts.lean",
+          "sourceSha256": "dfb853be7fbbf081d7207c39a5d9bdc3c16c26e7512da1c5777c95303de3d866",
           "manuscriptLabels": [
             "lem:cycle-rooting"
           ],
-          "role": "definition",
-          "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+          "role": "proof",
+          "note": "The first theorem is the displayed exact count as 2n₁n₂ times the logarithmic determinant coefficient of the unit-step transfer. The other two are the same-vertex and distinct-vertex marked cases.",
           "statementLabels": [
             "lem:cycle-rooting"
           ],
           "statementNotes": {
-            "lem:cycle-rooting": "The Lean construction proves exact one- and two-cut matching equivalences and identifies their original counts with the cyclic coefficients. The trace-log identities supply the scalar factors."
+            "lem:cycle-rooting": "The exact one- and two-face counts follow from the retained marked reconstruction. The determinant-log formulas give the Möbius and annular factors."
+          },
+          "retainedModule": true,
+          "verification": "source-index-only",
+          "checks": {
+            "declarationNameAndNamespace": "passed",
+            "line": "passed",
+            "sourceSignature": "passed",
+            "sourceSha256": "passed",
+            "retainedModuleMembership": "passed",
+            "sourceGraphSha256": "passed"
+          }
+        },
+        {
+          "name": "isEmpty_retainedMapIndex_zero_of_three_le",
+          "qualifiedName": "GinibreProducts.Ribbon.ActualMapClass.isEmpty_retainedMapIndex_zero_of_three_le",
+          "kind": "theorem",
+          "line": 827,
+          "signature": "theorem isEmpty_retainedMapIndex_zero_of_three_le {s : ℕ} (hs : 3 ≤ s) :\n    IsEmpty (RetainedMapIndex s 0)",
+          "sourceEndLine": 828,
+          "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
+          "id": "GinibreProducts.Ribbon.ActualMapClass.isEmpty_retainedMapIndex_zero_of_three_le",
+          "file": "GinibreProducts/Ribbon/BivalentMarkedMaps.lean",
+          "sourceSha256": "f2cf2f17db5e763530d1ac48c1e198a6eeaa7d8148ff8c5648a551bc77253763",
+          "manuscriptLabels": [
+            "lem:cycle-rooting"
+          ],
+          "role": "component",
+          "note": "There are no retained zero-defect diagrams with three or more faces.",
+          "statementLabels": [
+            "lem:cycle-rooting"
+          ],
+          "statementNotes": {
+            "lem:cycle-rooting": "The exact one- and two-face counts follow from the retained marked reconstruction. The determinant-log formulas give the Möbius and annular factors."
           },
           "retainedModule": true,
           "verification": "source-index-only",
@@ -5019,8 +4896,8 @@
       ],
       "sectionId": "sec:cycles-comparison",
       "source": {
-        "line": 1905,
-        "endLine": 1930
+        "line": 1906,
+        "endLine": 1931
       },
       "uses": [
         "eq:tree-full-coefficient",
@@ -5049,13 +4926,13 @@
           "name": "connectedGraphDefectCount_tree_formula",
           "qualifiedName": "GinibreProducts.Ribbon.connectedGraphDefectCount_tree_formula",
           "kind": "theorem",
-          "line": 195,
+          "line": 185,
           "signature": "theorem connectedGraphDefectCount_tree_formula {s : ℕ} (K : ℕ) [NeZero K]\r\n    (n : Fin s → ℕ) (hs : 0 < s) (hn : ∀ j : Fin s, 0 < n j) :\r\n    connectedGraphDefectCount K n (-1) =\r\n      if s = 1 then fussCatalanCoefficient K (∑ j : Fin s, n j) else 0",
-          "sourceEndLine": 198,
+          "sourceEndLine": 188,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Ribbon.connectedGraphDefectCount_tree_formula",
           "file": "GinibreProducts/Ribbon/TraceTreeCounting.lean",
-          "sourceSha256": "f35e3f16b4b8b54fe36b2128c3477e2031f96d7071b91b44abebedac408a8cc8",
+          "sourceSha256": "dd62c3b30a2347d5d3c25d158aeb28660df99521f1de0c2de789f5f9e2ff4474",
           "manuscriptLabels": [
             "prop:one-face-cycles"
           ],
@@ -5082,13 +4959,13 @@
           "name": "oneFaceCycleTerm_uniform_on_window",
           "qualifiedName": "GinibreProducts.oneFaceCycleTerm_uniform_on_window",
           "kind": "theorem",
-          "line": 64,
+          "line": 123,
           "signature": "theorem oneFaceCycleTerm_uniform_on_window {K : ℕ → ℕ}\n    (hK : sublinearFactors K) {ε M : ℝ} (hε : 0 < ε) :\n    ∀ η : ℝ, 0 < η → ∀ᶠ N : ℕ in atTop,\n      ∀ n : ℕ, 0 < n →\n        ε ≤ (n : ℝ) / edgeScale N (K N) →\n        (n : ℝ) / edgeScale N (K N) ≤ M →\n          |oneFaceCycleTerm (K N) n - (1 / 4 : ℝ)| < η",
-          "sourceEndLine": 70,
+          "sourceEndLine": 129,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.oneFaceCycleTerm_uniform_on_window",
           "file": "GinibreProducts/Exceptional/CycleUniform.lean",
-          "sourceSha256": "cbda23c516d873badc6e661e474b4313efb2d37d029dcaec4d606844a038d639",
+          "sourceSha256": "887e67a1b29bb40a3d7a3b02be45313eee4eec2a52a66441de6ba5b207476fc6",
           "manuscriptLabels": [
             "prop:one-face-cycles"
           ],
@@ -5115,13 +4992,13 @@
           "name": "oneFaceCycleCount",
           "qualifiedName": "GinibreProducts.ActualCycleCounts.oneFaceCycleCount",
           "kind": "theorem",
-          "line": 71,
-          "signature": "theorem oneFaceCycleCount (K n : ℕ) (hK : 0 < K) (hn : 0 < n) :\r\n    (connectedGraphDefectCount K (fun _ : Fin 1 => n) (0 : ℤ) : ℚ) =\r\n      oneFaceCycleCoefficient K n",
-          "sourceEndLine": 73,
+          "line": 18,
+          "signature": "theorem oneFaceCycleCount (K n : ℕ) (hK : 0 < K) (hn : 0 < n) :\n    (Ribbon.connectedGraphDefectCount K (fun _ : Fin 1 => n) (0 : ℤ) : ℚ) =\n      oneFaceCycleCoefficient K n",
+          "sourceEndLine": 20,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.ActualCycleCounts.oneFaceCycleCount",
           "file": "GinibreProducts/Exceptional/ActualCycleCounts.lean",
-          "sourceSha256": "bffaaeb9be4d507c658ac9de03fa61591216e7963e55d94d5f0552fce5a986e5",
+          "sourceSha256": "dfb853be7fbbf081d7207c39a5d9bdc3c16c26e7512da1c5777c95303de3d866",
           "manuscriptLabels": [
             "lem:cycle-rooting",
             "prop:one-face-cycles"
@@ -5133,7 +5010,7 @@
             "prop:one-face-cycles"
           ],
           "statementNotes": {
-            "lem:cycle-rooting": "The Lean construction proves exact one- and two-cut matching equivalences and identifies their original counts with the cyclic coefficients. The trace-log identities supply the scalar factors.",
+            "lem:cycle-rooting": "The exact one- and two-face counts follow from the retained marked reconstruction. The determinant-log formulas give the Möbius and annular factors.",
             "prop:one-face-cycles": "The exact tree and Möbius-cycle counts, generating-function coefficient and uniform limits are formalized separately."
           },
           "retainedModule": true,
@@ -5151,13 +5028,13 @@
           "name": "oneFaceTreeTerm_uniform_on_window",
           "qualifiedName": "GinibreProducts.oneFaceTreeTerm_uniform_on_window",
           "kind": "theorem",
-          "line": 155,
-          "signature": "theorem oneFaceTreeTerm_uniform_on_window {K : ℕ → ℕ}\r\n    (hK : sublinearFactors K) {ε M : ℝ} (hε : 0 < ε) :\r\n    ∀ η : ℝ, 0 < η → ∀ᶠ N : ℕ in atTop,\r\n      ∀ n : ℕ, 0 < n →\r\n        ε ≤ (n : ℝ) / edgeScale N (K N) →\r\n        (n : ℝ) / edgeScale N (K N) ≤ M →\r\n          |oneFaceTreeTerm N (K N) n -\r\n            oneFaceTreeCriticalProfile\r\n              ((n : ℝ) / edgeScale N (K N))| < η",
-          "sourceEndLine": 163,
+          "line": 161,
+          "signature": "theorem oneFaceTreeTerm_uniform_on_window {K : ℕ → ℕ}\n    (hK : sublinearFactors K) {ε M : ℝ} (hε : 0 < ε) :\n    ∀ η : ℝ, 0 < η → ∀ᶠ N : ℕ in atTop,\n      ∀ n : ℕ, 0 < n →\n        ε ≤ (n : ℝ) / edgeScale N (K N) →\n        (n : ℝ) / edgeScale N (K N) ≤ M →\n          |oneFaceTreeTerm N (K N) n -\n            oneFaceTreeCriticalProfile\n              ((n : ℝ) / edgeScale N (K N))| < η",
+          "sourceEndLine": 169,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.oneFaceTreeTerm_uniform_on_window",
           "file": "GinibreProducts/Exceptional/TreeUniform.lean",
-          "sourceSha256": "dd8d73253670b28dba5ff42d22d01a98d1a887a49d4a9909b607627befb81a6f",
+          "sourceSha256": "b5b367c7a64bddaf44af8048c199477f80c0f309507e0702b25789c461998ac2",
           "manuscriptLabels": [
             "prop:one-face-cycles"
           ],
@@ -5184,13 +5061,13 @@
           "name": "oneFaceCycleCoefficient_eq_generatingFunction",
           "qualifiedName": "GinibreProducts.oneFaceCycleCoefficient_eq_generatingFunction",
           "kind": "theorem",
-          "line": 59,
+          "line": 79,
           "signature": "theorem oneFaceCycleCoefficient_eq_generatingFunction\n    (K n : ℕ) (hn : 2 ≤ n) :\n    oneFaceCycleCoefficient K n =\n      (K : ℚ) * (K + 1 : ℚ) / 2 *\n        PowerSeries.coeff (n - 2)\n          (((1 + PowerSeries.X : PowerSeries ℚ) ^ ((K + 1) * n - 1)) *\n            (1 - PowerSeries.C (K : ℚ) * PowerSeries.X : PowerSeries ℚ)⁻¹)",
-          "sourceEndLine": 65,
+          "sourceEndLine": 85,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.oneFaceCycleCoefficient_eq_generatingFunction",
-          "file": "GinibreProducts/Exceptional/CycleGeneratingFunction.lean",
-          "sourceSha256": "1f4e0eb424542009ffbd6e74be1d8525ea351a120a4c41c8f05eebe27345d479",
+          "file": "GinibreProducts/Series/CycleOneFaceBridge.lean",
+          "sourceSha256": "f8e23cdd8c2f3f0d60b087c54b5c1f6e89ddfd1f0d9832ad149696c63bc8da2c",
           "manuscriptLabels": [
             "prop:one-face-cycles"
           ],
@@ -5226,8 +5103,8 @@
       ],
       "sectionId": "sec:cycles-comparison",
       "source": {
-        "line": 1963,
-        "endLine": 1981
+        "line": 1964,
+        "endLine": 1982
       },
       "uses": [
         "eq:annulus-rooting",
@@ -5253,13 +5130,13 @@
           "name": "twoFaceCycleTerm_uniform_on_window",
           "qualifiedName": "GinibreProducts.twoFaceCycleTerm_uniform_on_window",
           "kind": "theorem",
-          "line": 93,
+          "line": 152,
           "signature": "theorem twoFaceCycleTerm_uniform_on_window {K : ℕ → ℕ}\n    (hK : sublinearFactors K) {ε M : ℝ} (hε : 0 < ε) :\n    ∀ η : ℝ, 0 < η → ∀ᶠ N : ℕ in atTop,\n      ∀ n : Fin 2 → ℕ, powerWindow N (K N) ε M n →\n        |twoFaceCycleTerm (K N) (n 0) (n 1) -\n          twoFaceCycleCriticalProfile ((n 0 : ℝ) / edgeScale N (K N))\n            ((n 1 : ℝ) / edgeScale N (K N))| < η",
-          "sourceEndLine": 99,
+          "sourceEndLine": 158,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.twoFaceCycleTerm_uniform_on_window",
           "file": "GinibreProducts/Exceptional/CycleUniform.lean",
-          "sourceSha256": "cbda23c516d873badc6e661e474b4313efb2d37d029dcaec4d606844a038d639",
+          "sourceSha256": "887e67a1b29bb40a3d7a3b02be45313eee4eec2a52a66441de6ba5b207476fc6",
           "manuscriptLabels": [
             "prop:annular-count"
           ],
@@ -5286,13 +5163,13 @@
           "name": "twoFaceCycleCount",
           "qualifiedName": "GinibreProducts.ActualCycleCounts.twoFaceCycleCount",
           "kind": "theorem",
-          "line": 95,
-          "signature": "theorem twoFaceCycleCount (K : ℕ) (n : Fin 2 → ℕ)\r\n    (hK : 0 < K) (hn : ∀ j, 0 < n j) :\r\n    (connectedGraphDefectCount K n (0 : ℤ) : ℚ) = twoFaceCycleCoefficient K (n 0) (n 1)",
-          "sourceEndLine": 97,
+          "line": 28,
+          "signature": "theorem twoFaceCycleCount (K : ℕ) (n : Fin 2 → ℕ)\n    (hK : 0 < K) (hn : ∀ j, 0 < n j) :\n    (Ribbon.connectedGraphDefectCount K n (0 : ℤ) : ℚ) = twoFaceCycleCoefficient K (n 0) (n 1)",
+          "sourceEndLine": 30,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.ActualCycleCounts.twoFaceCycleCount",
           "file": "GinibreProducts/Exceptional/ActualCycleCounts.lean",
-          "sourceSha256": "bffaaeb9be4d507c658ac9de03fa61591216e7963e55d94d5f0552fce5a986e5",
+          "sourceSha256": "dfb853be7fbbf081d7207c39a5d9bdc3c16c26e7512da1c5777c95303de3d866",
           "manuscriptLabels": [
             "lem:cycle-rooting",
             "prop:annular-count"
@@ -5304,7 +5181,7 @@
             "prop:annular-count"
           ],
           "statementNotes": {
-            "lem:cycle-rooting": "The Lean construction proves exact one- and two-cut matching equivalences and identifies their original counts with the cyclic coefficients. The trace-log identities supply the scalar factors.",
+            "lem:cycle-rooting": "The exact one- and two-face counts follow from the retained marked reconstruction. The determinant-log formulas give the Möbius and annular factors.",
             "prop:annular-count": "The exact annular matching count, binomial evaluation and uniform profile are formalized separately."
           },
           "retainedModule": true,
@@ -5322,13 +5199,13 @@
           "name": "twoFaceCycleCoefficient_eq_closedForm",
           "qualifiedName": "GinibreProducts.twoFaceCycleCoefficient_eq_closedForm",
           "kind": "theorem",
-          "line": 99,
-          "signature": "theorem twoFaceCycleCoefficient_eq_closedForm (K n₁ n₂ : ℕ)\r\n    (hK : 0 < K) (hn₁ : 0 < n₁) (hn₂ : 0 < n₂) :\r\n    twoFaceCycleCoefficient K n₁ n₂ =\r\n      twoFaceCycleClosedForm K n₁ n₂",
-          "sourceEndLine": 102,
+          "line": 159,
+          "signature": "theorem twoFaceCycleCoefficient_eq_closedForm (K n₁ n₂ : ℕ)\n    (hK : 0 < K) (hn₁ : 0 < n₁) (hn₂ : 0 < n₂) :\n    twoFaceCycleCoefficient K n₁ n₂ =\n      twoFaceCycleClosedForm K n₁ n₂",
+          "sourceEndLine": 162,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.twoFaceCycleCoefficient_eq_closedForm",
-          "file": "GinibreProducts/Exceptional/CycleBinomial.lean",
-          "sourceSha256": "178d051410efee85a55f6500bad3a603f981a3b5c4603e8713c1b5278bc62fdb",
+          "file": "GinibreProducts/Exceptional/CycleCoefficients.lean",
+          "sourceSha256": "608c89ddaf829f976a9167795143fe699022b31920a65c35b6031d33ba640ecd",
           "manuscriptLabels": [
             "prop:annular-count"
           ],

@@ -1,5 +1,5 @@
 import GinibreProducts.Series.FussCoefficients
-import GinibreProducts.Series.CycleDiagonalDet
+
 import Mathlib.RingTheory.PowerSeries.Derivative
 import Mathlib.RingTheory.PowerSeries.Binomial
 import Mathlib.Tactic.Ring
@@ -20,6 +20,15 @@ set_option autoImplicit false
 namespace GinibreProducts
 noncomputable section
 open PowerSeries
+
+/-- The constructed tree series over rational coefficients. -/
+def cycleTreeSeries (K : ℕ) : PowerSeries ℚ :=
+  fussCatalanSeriesOver ℚ K
+
+theorem cycleTreeSeries_equation (K : ℕ) :
+    cycleTreeSeries K =
+      1 + PowerSeries.X * cycleTreeSeries K ^ (K + 1) := by
+  exact fussCatalanSeriesOver_equation ℚ K
 
 private lemma cycleTreeSeries_sub_one (K : ℕ) :
     cycleTreeSeries K - 1 =

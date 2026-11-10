@@ -1,6 +1,6 @@
 import GinibreProducts.Ribbon.PruningTransport
 import GinibreProducts.Ribbon.FlagLeafFaces
-import GinibreProducts.Ribbon.FlagLeafConstructors
+import GinibreProducts.Ribbon.FlagLeafConsequences
 import GinibreProducts.Ribbon.FlagLeafGraph
 
 /-!

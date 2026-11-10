@@ -22,49 +22,6 @@ structure RawEndpointColoring {α : Type*} (M : FlagMap α) where
   along : ∀ f, raw (M.r0 f) = !(raw f)
   strip : ∀ f, raw (M.r2 f) = raw f
 
-namespace RawEndpointColoring
-
-variable {α : Type*} (M : FlagMap α) (level : M.Vertex → ℕ)
-
-/-- Unit vertex levels give raw row/column roles canonically: the higher
-endpoint is the column endpoint. -/
-def ofUnitLevels
-    (hunit : ∀ f : α,
-      level (Quotient.mk M.vertexSetoid f) + 1 =
-          level (Quotient.mk M.vertexSetoid (M.r0 f)) ∨
-      level (Quotient.mk M.vertexSetoid (M.r0 f)) + 1 =
-          level (Quotient.mk M.vertexSetoid f)) : RawEndpointColoring M where
-  raw f := decide (level (Quotient.mk M.vertexSetoid (M.r0 f)) <
-    level (Quotient.mk M.vertexSetoid f))
-  along f := by
-    rw [M.involutive0 f]
-    rcases hunit f with h | h
-    · have hlt : level (Quotient.mk M.vertexSetoid f) <
-          level (Quotient.mk M.vertexSetoid (M.r0 f)) := by omega
-      have hn : ¬ level (Quotient.mk M.vertexSetoid (M.r0 f)) <
-          level (Quotient.mk M.vertexSetoid f) := by omega
-      simp only [hlt, hn, decide_true, decide_false, Bool.not_false]
-    · have hlt : level (Quotient.mk M.vertexSetoid (M.r0 f)) <
-          level (Quotient.mk M.vertexSetoid f) := by omega
-      have hn : ¬ level (Quotient.mk M.vertexSetoid f) <
-          level (Quotient.mk M.vertexSetoid (M.r0 f)) := by omega
-      simp only [hlt, hn, decide_true, decide_false, Bool.not_true]
-  strip f := by
-    have hsame : (Quotient.mk M.vertexSetoid (M.r2 f) : M.Vertex) =
-        Quotient.mk M.vertexSetoid f :=
-      Quotient.sound (M.vertexSetoid.symm (M.vertex_r2 f))
-    have hother : (Quotient.mk M.vertexSetoid (M.r0 (M.r2 f)) : M.Vertex) =
-        Quotient.mk M.vertexSetoid (M.r0 f) := by
-      rw [M.commute02 f]
-      exact Quotient.sound (M.vertexSetoid.symm (M.vertex_r2 (M.r0 f)))
-    change decide (level (Quotient.mk M.vertexSetoid (M.r0 (M.r2 f))) <
-        level (Quotient.mk M.vertexSetoid (M.r2 f))) =
-      decide (level (Quotient.mk M.vertexSetoid (M.r0 f)) <
-        level (Quotient.mk M.vertexSetoid f))
-    rw [hsame, hother]
-
-end RawEndpointColoring
-
 namespace FaceOrientation
 
 variable {α : Type*} {M : FlagMap α} (O : FaceOrientation M)
@@ -137,29 +94,16 @@ namespace FlagMap
 variable {α : Type*} (M : FlagMap α)
 
 /-- Crossing a strip pairs two actual side occurrences. -/
-def stripSidePartner : Equiv.Perm M.Side where
-  toFun := Quotient.map M.r2 (by
+def stripSidePartner : Equiv.Perm M.Side := by
+  let cross : M.Side → M.Side := Quotient.map M.r2 (by
     intro f g h
     change f = g ∨ M.r0 f = g at h
     rcases h with rfl | rfl
     · exact Or.inl rfl
     · exact Or.inr (M.commute02 f))
-  invFun := Quotient.map M.r2 (by
-    intro f g h
-    change f = g ∨ M.r0 f = g at h
-    rcases h with rfl | rfl
-    · exact Or.inl rfl
-    · exact Or.inr (M.commute02 f))
-  left_inv s := by
-    induction s using Quotient.inductionOn with
-    | h f =>
-        change Quotient.mk M.sideSetoid (M.r2 (M.r2 f)) = _
-        rw [M.involutive2 f]
-  right_inv s := by
-    induction s using Quotient.inductionOn with
-    | h f =>
-        change Quotient.mk M.sideSetoid (M.r2 (M.r2 f)) = _
-        rw [M.involutive2 f]
+  refine Function.Involutive.toPerm cross ?_
+  intro s
+  exact Quotient.inductionOn s fun f => congrArg (Quotient.mk M.sideSetoid) (M.involutive2 f)
 
 theorem stripSidePartner_free (s : M.Side) : M.stripSidePartner s ≠ s := by
   induction s using Quotient.inductionOn with
@@ -172,50 +116,6 @@ theorem stripSidePartner_free (s : M.Side) : M.stripSidePartner s ≠ s := by
     · have h' := congrArg M.r0 hh
       rw [M.involutive0 (M.r2 f)] at h'
       exact M.separated02 f h'.symm
-
-/-- The lower endpoint level is the matrix-factor colour of a side. -/
-def sideLevelColor (level : M.Vertex → ℕ) : M.Side → ℕ :=
-  Quotient.lift (fun f => min (level (Quotient.mk M.vertexSetoid f))
-    (level (Quotient.mk M.vertexSetoid (M.r0 f)))) (by
-    intro f g h
-    change f = g ∨ M.r0 f = g at h
-    rcases h with rfl | rfl
-    · rfl
-    · rw [M.involutive0 f]
-      exact min_comm _ _)
-
-theorem sideLevelColor_partner (level : M.Vertex → ℕ) (s : M.Side) :
-    M.sideLevelColor level (M.stripSidePartner s) = M.sideLevelColor level s := by
-  induction s using Quotient.inductionOn with
-  | h f =>
-    have hsame : (Quotient.mk M.vertexSetoid (M.r2 f) : M.Vertex) =
-        Quotient.mk M.vertexSetoid f :=
-      Quotient.sound (M.vertexSetoid.symm (M.vertex_r2 f))
-    have hother : (Quotient.mk M.vertexSetoid (M.r0 (M.r2 f)) : M.Vertex) =
-        Quotient.mk M.vertexSetoid (M.r0 f) := by
-      rw [M.commute02 f]
-      exact Quotient.sound (M.vertexSetoid.symm (M.vertex_r2 (M.r0 f)))
-    change min (level (Quotient.mk M.vertexSetoid (M.r2 f)))
-        (level (Quotient.mk M.vertexSetoid (M.r0 (M.r2 f)))) =
-      min (level (Quotient.mk M.vertexSetoid f))
-        (level (Quotient.mk M.vertexSetoid (M.r0 f)))
-    rw [hsame, hother]
-
-theorem sideLevelColor_lt {K : ℕ} (level : M.Vertex → ℕ)
-    (hbound : ∀ v, level v ≤ K)
-    (hunit : ∀ f : α,
-      level (Quotient.mk M.vertexSetoid f) + 1 =
-          level (Quotient.mk M.vertexSetoid (M.r0 f)) ∨
-      level (Quotient.mk M.vertexSetoid (M.r0 f)) + 1 =
-          level (Quotient.mk M.vertexSetoid f)) (s : M.Side) :
-    M.sideLevelColor level s < K := by
-  induction s using Quotient.inductionOn with
-  | h f =>
-    change min (level (Quotient.mk M.vertexSetoid f))
-        (level (Quotient.mk M.vertexSetoid (M.r0 f))) < K
-    have hleft := hbound (Quotient.mk M.vertexSetoid f)
-    have hright := hbound (Quotient.mk M.vertexSetoid (M.r0 f))
-    rcases hunit f with h | h <;> omega
 
 end FlagMap
 
@@ -230,24 +130,15 @@ def signedPairing : SignedPairing M.Side where
   free := M.stripSidePartner_free
   transpose s := R.raw (O.sideStartEquiv s).val
 
-/-- The recovered pairing has the same actual factor colour on both sides
-of every matrix strip. -/
-theorem signedPairing_color_preserved (level : M.Vertex → ℕ) (s : M.Side) :
-    M.sideLevelColor level ((O.signedPairing R).partner s) = M.sideLevelColor level s :=
-  M.sideLevelColor_partner level s
-
 theorem raw_eq_role_xor_transpose (f : α) :
     R.raw f = Bool.xor (O.endpoint f)
       ((O.signedPairing R).transpose (Quotient.mk M.sideSetoid f)) := by
   change R.raw f = Bool.xor (O.endpoint f)
     (R.raw (InvolutionPairColoring.start M.r0 O.endpoint f))
-  cases hb : O.endpoint f with
-  | false =>
-      rw [InvolutionPairColoring.start_of_false M.r0 O.endpoint hb]
-      cases R.raw f <;> rfl
-  | true =>
-      rw [InvolutionPairColoring.start_of_true M.r0 O.endpoint hb, R.along]
-      cases R.raw f <;> rfl
+  cases hb : O.endpoint f
+  · simp only [InvolutionPairColoring.start_of_false M.r0 O.endpoint hb, Bool.false_xor]
+  · simp only [InvolutionPairColoring.start_of_true M.r0 O.endpoint hb, R.along,
+      Bool.true_xor, Bool.not_not]
 
 theorem sideFlagEquiv_r2 (f : α) :
     O.sideFlagEquiv (M.r2 f) = (O.signedPairing R).across (O.sideFlagEquiv f) := by
@@ -262,11 +153,9 @@ theorem sideFlagEquiv_r2 (f : α) :
       Bool.xor (O.endpoint f)
         ((O.signedPairing R).transpose (Quotient.mk M.sideSetoid f)) := by
       rw [← O.raw_eq_role_xor_transpose R, ← O.raw_eq_role_xor_transpose R, R.strip]
-    cases hEndMoved : O.endpoint (M.r2 f) <;> cases hEnd : O.endpoint f <;>
-      cases hTranspose : (O.signedPairing R).transpose (Quotient.mk M.sideSetoid f) <;>
-      cases hPartnerTranspose :
-          (O.signedPairing R).transpose (Quotient.mk M.sideSetoid (M.r2 f)) <;>
-      simp_all
+    simpa only [Bool.xor_assoc, Bool.xor_self, Bool.xor_false] using
+      congrArg (fun b => Bool.xor b
+        ((O.signedPairing R).transpose (Quotient.mk M.sideSetoid (M.r2 f)))) heq
 
 /-- The constructed literal signed boundary presentation recovers all three
 actual involutions.  This is the local inverse used before checking the

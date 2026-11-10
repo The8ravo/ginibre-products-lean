@@ -123,53 +123,6 @@ theorem cornerFollowingSideEquiv_start (f : O.StartFlag) :
   rw [O.cornerFollowingSideEquiv_mk,
     InvolutionPairColoring.start_of_false M.r1 O.endpoint f.property]
 
-/-- The corner after traversing a side belongs to the next oriented side. -/
-theorem cornerFollowingSideEquiv_after_side (f : O.StartFlag) :
-    O.cornerFollowingSideEquiv (Quotient.mk M.cornerSetoid (M.r0 f.val)) =
-      Quotient.mk M.sideSetoid (O.boundaryStep f).val := by
-  rw [O.cornerFollowingSideEquiv_mk]
-  have h : O.endpoint (M.r0 f.val) = true := by
-    rw [O.along, f.property]
-    rfl
-  rw [InvolutionPairColoring.start_of_true M.r1 O.endpoint h]
-  rfl
-
-/-- Following-side ownership remains on the actual face quotient. -/
-theorem cornerFollowingSideEquiv_face (c : M.Corner) :
-    M.sideFace (O.cornerFollowingSideEquiv c) = M.cornerFace c := by
-  refine Quotient.inductionOn c ?_
-  intro f
-  change Quotient.mk M.faceSetoid
-      (InvolutionPairColoring.start M.r1 O.endpoint f) =
-    Quotient.mk M.faceSetoid f
-  cases h : O.endpoint f
-  · rw [InvolutionPairColoring.start_of_false M.r1 O.endpoint h]
-  · rw [InvolutionPairColoring.start_of_true M.r1 O.endpoint h]
-    exact Quotient.sound (M.faceSetoid.symm (M.face_r1 f))
-
-theorem cornerFollowingSide_injective :
-    Function.Injective O.cornerFollowingSideEquiv :=
-  O.cornerFollowingSideEquiv.injective
-
-/-- A prescribed side has exactly one retained corner in the ownership
-convention.  Corners with equal supporting vertices stay distinct. -/
-theorem existsUnique_corner_for_side (s : M.Side) :
-    ∃! c : M.Corner, O.cornerFollowingSideEquiv c = s := by
-  refine ⟨O.cornerFollowingSideEquiv.symm s,
-    O.cornerFollowingSideEquiv.apply_symm_apply s, ?_⟩
-  intro c hc
-  apply O.cornerFollowingSideEquiv.injective
-  simpa only [Equiv.apply_symm_apply] using hc
-
-/-- Any collection of retained corners assigned to one side has at most
-one member, independently of vertex identifications and loops. -/
-theorem retainedCornerFiber_subsingleton (s : M.Side) :
-    Subsingleton {c : M.Corner // O.cornerFollowingSideEquiv c = s} := by
-  refine ⟨?_⟩
-  intro c d
-  apply Subtype.ext
-  exact O.cornerFollowingSideEquiv.injective (c.property.trans d.property.symm)
-
 end FaceOrientation
 
 end GinibreProducts.Ribbon

@@ -30,19 +30,15 @@ lemma matchedPowers_eventually_powerWindow {K : ℕ → ℕ}
     ∀ᶠ N : ℕ in atTop, ∀ n : Fin s → ℕ,
       powerWindow N (K N) ε M n →
       powerWindow N 1 (ε / 2) (M + 1) (matchedPowers (K N) n) := by
-  have hlim := edgeScale_inv_tendsto_zero sublinearFactors_one
-  have hsmall : ∀ᶠ N : ℕ in atTop,
-      1 / edgeScale N 1 < min (ε / 2) 1 := by
-    simpa only [one_div] using
-      hlim.eventually (gt_mem_nhds (lt_min (half_pos hε) zero_lt_one))
-  filter_upwards [hsmall, eventually_gt_atTop 0] with N herr hN
+  filter_upwards [matchedPower_normalized_error_eventually_uniform hK
+    (lt_min (half_pos hε) zero_lt_one), eventually_gt_atTop 0] with N herr hN
   intro n hn j
-  have hKpos := hK.1 N hN
   have hj := hn j
-  have he := abs_lt.mp (matchedPower_normalized_error (n := n j) hN hKpos)
-  obtain ⟨hεerr, h1err⟩ := lt_min_iff.mp herr
-  refine ⟨matchedPower_pos hKpos hj.1, ?_, ?_⟩ <;>
-    simp only [matchedPowers] <;> linarith [hj.2.1, hj.2.2, he.1, he.2]
+  obtain ⟨he, he'⟩ := lt_min_iff.mp (herr (n j))
+  have hlow := (abs_lt.mp he).1
+  have hhigh := (abs_lt.mp he').2
+  refine ⟨matchedPower_pos (hK.1 N hN) hj.1, ?_, ?_⟩ <;>
+    simp only [matchedPowers] <;> linarith [hj.2.1, hj.2.2]
 
 end
 end GinibreProducts

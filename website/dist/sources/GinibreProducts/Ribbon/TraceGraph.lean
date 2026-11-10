@@ -30,13 +30,6 @@ def traceGraph {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
     (M : Probability.PerfectMatching (MixedTraceSlots K n)) : FiniteMultigraph :=
   (traceFlagMap K n M).toMultigraph
 
-/-- The graph construction applied to a matching occurring in the exact
-color-compatible Wick quotient sum. -/
-def compatibleTraceGraph {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
-    (M : {M : Probability.PerfectMatching (MixedTraceSlots K n) //
-      WickQuotient.traceColorCompatible K n M}) : FiniteMultigraph :=
-  traceGraph K n M.val
-
 /-- A graph dart retains the vertex class of its endpoint flag. -/
 @[simp] theorem traceGraph_dartVertex {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
     (M : Probability.PerfectMatching (MixedTraceSlots K n))
@@ -55,23 +48,6 @@ This operation remains fixed-point-free even for a loop. -/
       Quotient.mk (traceFlagMap K n M).halfedgeSetoid
         ((traceFlagMap K n M).r0 f) := rfl
 
-/-- The graph edges are the unordered Wick pairs of letter occurrences. -/
-def traceGraphEdgeEquiv {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
-    (M : Probability.PerfectMatching (MixedTraceSlots K n)) :
-    (traceGraph K n M).Edge ≃ (traceSignedPairing K n M).Pair :=
-  (traceFlagMap K n M).edgeEquiv.symm.trans
-    ((traceSignedPairing K n M).edgeEquiv (traceNext K n))
-
-/-- There are `2 K` side occurrences per trace power, before pairing. -/
-theorem traceFlagSideCount {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
-    (M : Probability.PerfectMatching (MixedTraceSlots K n)) :
-    Nat.card (traceFlagMap K n M).Side = 2 * K * ∑ j : Fin s, n j := by
-  have hside := (traceSignedPairing K n M).card_side (traceNext K n)
-  change Nat.card (traceFlagMap K n M).Side =
-    Nat.card (MixedTraceSlots K n) at hside
-  rw [hside, Nat.card_eq_fintype_card]
-  exact card_mixedTraceSlots K n
-
 /-- Each Wick edge glues exactly two of the original side occurrences. -/
 theorem traceGraph_edgeCount {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
     (M : Probability.PerfectMatching (MixedTraceSlots K n)) :
@@ -89,15 +65,6 @@ theorem traceGraph_edgeCount {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
   rw [hslots, hgraph] at hpairs
   simp only [Nat.mul_assoc] at hpairs
   omega
-
-/-- The two incidences of every Wick edge give the graph its dart count. -/
-theorem traceGraph_dartCount {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
-    (M : Probability.PerfectMatching (MixedTraceSlots K n)) :
-    Fintype.card (traceGraph K n M).Dart =
-      2 * K * ∑ j : Fin s, n j := by
-  rw [(traceGraph K n M).card_dart_eq_two_mul_edgeCount,
-    traceGraph_edgeCount]
-  simp only [Nat.mul_assoc]
 
 /-- In the positive-power range, the graph vertices are precisely the free
 matrix-index classes of the exact Wick label count. -/

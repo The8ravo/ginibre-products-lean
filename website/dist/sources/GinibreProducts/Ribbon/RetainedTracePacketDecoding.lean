@@ -1,9 +1,8 @@
 import GinibreProducts.Ribbon.RetainedTraceContours
 import GinibreProducts.Ribbon.RetainedTracePacket
 import GinibreProducts.Ribbon.TraceCornerRowChart
-import GinibreProducts.Ribbon.TraceWordChartTransport
-import GinibreProducts.Ribbon.BoundaryDecoderUniqueness
-import GinibreProducts.Ribbon.RetainedTraceMatching
+import GinibreProducts.Ribbon.TraceWordReconstruction
+import GinibreProducts.Ribbon.BoundaryTraceDecoder
 
 /-!
 # Encoding and decoding the retained packet
@@ -20,11 +19,11 @@ noncomputable section
 open TraceExpansion Series.TreeContour RibbonColoredContours RetainedTracePacket
 
 variable {s K h : ℕ} [NeZero K] {n : Fin s → ℕ}
-    {hs : 0 < s} {hK : 0 < K} {hn : ∀ j, 0 < n j} {hh : 0 < h}
-    {q : ActualMapClass.RetainedMapIndex s h} (A : PresentedMatching hs hK hn hh q)
+    {hs : 0 < s} {hK : 0 < K} {hn : ∀ j, 0 < n j}
+    {q : ActualMapClass.RetainedMapIndex s h} (A : PresentedMatching hs hK hn q)
 
 theorem planStartEquiv_mark (j : Fin s) :
-    A.planStartEquiv ((RetainedTracePacket.frame hs hh q A.wordPlan).mark j) =
+    A.planStartEquiv ((RetainedTracePacket.frame hs q A.wordPlan).mark j) =
       (A.core.pruning.expandedPeak hn j).1 := by
   apply Subtype.ext
   change A.subdivisionIso.equiv (RetainedTracePacket.endpointEmbedding q A.wordPlan
@@ -38,9 +37,9 @@ theorem planStartEquiv_mark (j : Fin s) :
 
 theorem planLabel_eq
     (a : (RetainedTracePacket.ribbon q A.wordPlan).orientation.StartFlag) :
-    (RetainedTracePacket.frame hs hh q A.wordPlan).label a =
+    (RetainedTracePacket.frame hs q A.wordPlan).label a =
       A.core.pruning.transport.traceExpansionLabel (A.planStartEquiv a) := by
-  let B := RetainedTracePacket.frame hs hh q A.wordPlan
+  let B := RetainedTracePacket.frame hs q A.wordPlan
   let j := B.label a
   have hab : (RetainedTracePacket.ribbon q A.wordPlan).map.faceSetoid
       a.val (B.mark j).val := by
@@ -61,7 +60,7 @@ def planMarks : SignedPairing.OwnedBoundaryMarkChoices
     (fun a => (RetainedTracePacket.levels q A.wordPlan).residualLength a (A.planPeriods a))
     (RetainedTracePacket.levels q A.wordPlan).incomingPhase
     (fun a => a)
-    (RetainedTracePacket.frame hs hh q A.wordPlan).mark := by
+    (RetainedTracePacket.frame hs q A.wordPlan).mark := by
   intro j
   let x := A.planOriginalSlots.symm (A.core.pruning.expandedPeak hn j)
   refine ⟨x, ?_, ?_⟩
@@ -73,7 +72,7 @@ def planMarks : SignedPairing.OwnedBoundaryMarkChoices
     rw [A.planOriginalSlots.apply_symm_apply] at hp
     exact hp.trans (A.core.pruning.expandedPeak_phase hn j)
 
-def packet : RetainedTracePacket.Packet hs hh q (K := K) where
+def packet : RetainedTracePacket.Packet hs q (K := K) where
   plan := A.wordPlan
   forests :=
     { periods := A.planPeriods
@@ -145,8 +144,8 @@ private theorem rowTransport {F H : FiniteOrientedRibbon} {K : ℕ} [NeZero K]
   exact ⟨D.expandedNext_naturality e hO m x, (D.expandedColor_naturality e hO m x).symm, hs, hp⟩
 
 variable {s K h : ℕ} [NeZero K] {n : Fin s → ℕ}
-    {hs : 0 < s} {hK : 0 < K} {hn : ∀ j, 0 < n j} {hh : 0 < h}
-    {q : ActualMapClass.RetainedMapIndex s h} (A : PresentedMatching hs hK hn hh q)
+    {hs : 0 < s} {hK : 0 < K} {hn : ∀ j, 0 < n j}
+    {q : ActualMapClass.RetainedMapIndex s h} (A : PresentedMatching hs hK hn q)
 
 local instance planStartFintype :
     Fintype (RetainedTracePacket.ribbon q A.wordPlan).orientation.StartFlag := Fintype.ofFinite _
@@ -207,7 +206,7 @@ theorem packet_chart_heq : HEq A.packet.forests.chart A.planWordChart := by
     rw [A.planWordChart_slots, A.packet_mark_original]
     exact A.core.pruning.expandedPeak_slots_val hn j
   exact ownedChart_heq_of_chart
-    ((RetainedTracePacket.frame hs hh q A.wordPlan).decoder
+    ((RetainedTracePacket.frame hs q A.wordPlan).decoder
       (RetainedTracePacket.levels q A.wordPlan) A.planPeriods)
     A.planContours A.planMarks A.planWordChart A.planWordChart_label hmarks
 
@@ -237,10 +236,10 @@ theorem packet_decode_eq_original :
   rw [A.planWordChart_matching] at hm
   exact hm
 
-def packetAt : RetainedTracePacket.PacketAt hs hh q K n := ⟨A.packet, A.packet_powers⟩
+def packetAt : RetainedTracePacket.PacketAt hs q K n := ⟨A.packet, A.packet_powers⟩
 
 private theorem packetAt_rawMatching_heq
-    (P : RetainedTracePacket.PacketAt hs hh q K n) :
+    (P : RetainedTracePacket.PacketAt hs q K n) :
     HEq P.matching.val.val.val P.val.matching := by
   rcases P with ⟨P, hp⟩
   subst n

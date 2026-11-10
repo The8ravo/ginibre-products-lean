@@ -1,6 +1,5 @@
 import GinibreProducts.Ribbon.TracePeakMark
 import GinibreProducts.Ribbon.FlagCorners
-import GinibreProducts.Probability.LayerCorners
 import Mathlib.Data.Fintype.Card
 import Lean.Elab.Tactic.Omega
 
@@ -85,17 +84,6 @@ theorem tracePeakCornerAtBlock_injective {s : ℕ} (K : ℕ)
   apply Fin.ext
   exact congrArg (fun x : Σ i : Fin s, Fin (n i) => x.2.val) hqr
 
-/-- A face of trace power `n j` has exactly `n j` upper-turn corner
-occurrences, independently of Wick pairing and any quotient-vertex collisions. -/
-theorem tracePeakCornerAtBlock_image_card {s : ℕ} (K : ℕ)
-    (n : Fin s → ℕ)
-    (M : Probability.PerfectMatching (MixedTraceSlots K n))
-    (j : Fin s) (hK : 0 < K) :
-    (Finset.univ.image (tracePeakCornerAtBlock K n M j hK)).card = n j := by
-  rw [Finset.card_image_of_injective _
-    (tracePeakCornerAtBlock_injective K n M j hK)]
-  simp
-
 private theorem tracePeakSideAtBlock_zero_eq_next_peakSlot {s : ℕ}
     (K : ℕ) (n : Fin s → ℕ) (j : Fin s)
     (hK : 0 < K) (hn : 0 < n j) :
@@ -129,14 +117,11 @@ private theorem tracePeakSideAtBlock_zero_eq_next_peakSlot {s : ℕ}
     change (tracePeakSideAtBlock K n j hK ⟨0, hn⟩).2.val = K
     simpa using tracePeakSideAtBlock_val K n j hK ⟨0, hn⟩
   have hrot : finRotate (traceLetters K (n j)).length u = v := by
+    letI := u.neZero
     apply Fin.ext
-    have hnowrap : u.val + 1 ≠ (traceLetters K (n j)).length := by
-      simp only [u]
-      omega
-    rw [GinibreProducts.Probability.LayerMatchings.finRotate_val_general,
-      if_neg hnowrap]
-    simp only [u, v]
-    omega
+    simp only [finRotate_apply, Fin.val_add, Fin.val_one', Nat.add_mod_mod]
+    change (K - 1 + 1) % (traceLetters K (n j)).length = K
+    rw [Nat.sub_add_cancel hK, Nat.mod_eq_of_lt hlen]
   rw [hside, hpeak, traceNext_apply]
   exact (congrArg
     (fun w : Fin (traceLetters K (n j)).length =>

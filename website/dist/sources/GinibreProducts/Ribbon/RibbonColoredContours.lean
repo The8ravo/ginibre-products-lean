@@ -5,7 +5,7 @@ import GinibreProducts.Ribbon.BoundaryCornerSeries
 import GinibreProducts.Ribbon.PruningBoundaryExpansion
 import GinibreProducts.Ribbon.TraceCorePruning
 import GinibreProducts.Ribbon.TracePruning
-import GinibreProducts.Ribbon.SignedRawColoring
+import GinibreProducts.Ribbon.SignedStartNormalization
 
 /-!
 # Independent colored contours on an arbitrary oriented ribbon
@@ -133,17 +133,6 @@ theorem corePairing_partner_val (a : F.orientation.StartFlag) :
     (D.corePairing.partner a).val =
       InvolutionPairColoring.start F.map.r0 F.orientation.endpoint (F.map.r2 a.val) :=
   F.orientation.startPairing_partner_val D.rawColoring a
-
-theorem corePairing_partner_transpose (a : F.orientation.StartFlag) :
-    D.corePairing.transpose (D.corePairing.partner a) =
-      if F.orientation.endpoint (F.map.r2 a.val) then (!(D.down a)) else D.down a := by
-  rw [corePairing, FaceOrientation.startPairing_transpose,
-    FaceOrientation.startPairing_partner_val]
-  unfold InvolutionPairColoring.start
-  split_ifs
-  · rw [D.rawColoring.along, D.rawColoring.strip]
-    rfl
-  · exact D.rawColoring.strip a.val
 
 def coreColor (a : F.orientation.StartFlag) : Fin K := D.flagColor a.val
 
@@ -362,24 +351,6 @@ def IndependentContours (m : F.orientation.StartFlag → ℕ) : Type :=
   ∀ a : F.orientation.StartFlag,
     PartialGinibreContour K (D.incomingPhase a) (D.residualLength a (m a))
 
-def lowerContour (a : F.orientation.StartFlag) (m : ℕ)
-    (T : PartialGinibreContour K (D.incomingPhase a) (D.residualLength a m))
-    (h : D.passage a = .lower) : LowerPartialContour K (D.startLevel a).val m := by
-  have hp := D.incomingPhase_lower a h
-  have hL := D.residualLength_lower a m h
-  change PartialGinibreContour K _ _
-  rw [← hp, ← hL]
-  exact T
-
-def upperContour (a : F.orientation.StartFlag) (m : ℕ)
-    (T : PartialGinibreContour K (D.incomingPhase a) (D.residualLength a m))
-    (h : D.passage a = .upper) : UpperPartialContour K (D.startLevel a).val m := by
-  have hp := D.incomingPhase_upper a h
-  have hL := D.residualLength_upper a m h
-  change PartialGinibreContour K _ _
-  rw [← hp, ← hL]
-  exact T
-
 def cornerContourEquiv (a : F.orientation.StartFlag) (m : ℕ) :
     PartialGinibreContour K (D.incomingPhase a) (D.residualLength a m) ≃
       CornerContourAtPeaks K (D.incomingPhase a) (D.corner a) (D.peaks a m) := by
@@ -394,12 +365,6 @@ def cornerContourEquiv (a : F.orientation.StartFlag) (m : ℕ) :
       simp only [CornerContourAtPeaks, corner, residualLength, peaks, h, UpperPartialAtPeaks]
       rw [D.incomingPhase_upper a h]
 
-def independentCornerContoursEquiv (m : F.orientation.StartFlag → ℕ) :
-    D.IndependentContours m ≃
-      (∀ a : F.orientation.StartFlag, CornerContourAtPeaks K (D.incomingPhase a)
-        (D.corner a) (D.peaks a (m a))) :=
-  Equiv.piCongrRight (fun a => D.cornerContourEquiv a (m a))
-
 /-- Peak occurrences retain the upper terminal as its own summand. -/
 def PeakMarks (a : F.orientation.StartFlag) (m : ℕ) : Type :=
   match D.passage a with
@@ -411,26 +376,6 @@ def PeakMarks (a : F.orientation.StartFlag) (m : ℕ) : Type :=
 instance peakMarksFintype (a : F.orientation.StartFlag) (m : ℕ) : Fintype (D.PeakMarks a m) := by
   cases h : D.passage a <;> simp only [PeakMarks, h] <;> infer_instance
 
-theorem card_peakMarks (a : F.orientation.StartFlag) (m : ℕ)
-    (T : PartialGinibreContour K (D.incomingPhase a) (D.residualLength a m)) :
-    Fintype.card (D.PeakMarks a m) = D.peaks a m := by
-  cases h : D.passage a with
-  | monotone =>
-      simp only [PeakMarks, peaks, h]
-      exact card_fullColorKMark K (D.incomingPhase a) m
-  | lower =>
-      have hi := D.corner_admissible a
-      simp only [corner, h, CornerFactors.Admissible] at hi
-      simp only [PeakMarks, peaks, h]
-      exact card_lowerPartialContour_marks K (D.startLevel a).val m hi
-        (D.lowerContour a m T h)
-  | upper =>
-      have hi := D.corner_admissible a
-      simp only [corner, h, CornerFactors.Admissible] at hi
-      simp only [PeakMarks, peaks, h]
-      exact card_upperPartialContour_marks K (D.startLevel a).val m hi.1 hi.2
-        (D.upperContour a m T h)
-
 theorem expanded_letter (m : F.orientation.StartFlag → ℕ) (T : D.IndependentContours m)
     (a : SignedPairing.BoundarySlots (fun f => D.residualLength f (m f))) :
     (SignedPairing.boundaryExpandColor (fun f => D.residualLength f (m f)) D.incomingPhase
@@ -441,27 +386,6 @@ theorem expanded_letter (m : F.orientation.StartFlag → ℕ) (T : D.Independent
         (fun f => D.residualLength f (m f)) D.incomingPhase a) :=
   SignedPairing.boundaryExpand_letter D.corePairing (fun f => D.residualLength f (m f))
     D.incomingPhase D.coreColor T (D.terminal_letter m) a
-
-omit [NeZero K] in
-theorem expanded_phase_next (m : F.orientation.StartFlag → ℕ)
-    (a : SignedPairing.BoundarySlots (fun f => D.residualLength f (m f))) :
-    SignedPairing.boundaryExpandPhase (fun f => D.residualLength f (m f)) D.incomingPhase
-        (SignedPairing.boundaryExpandNext (fun f => D.residualLength f (m f))
-          F.orientation.boundaryStep a) =
-      SignedPairing.boundaryExpandPhase (fun f => D.residualLength f (m f)) D.incomingPhase a + 1 :=
-  SignedPairing.boundaryExpandPhase_next (fun f => D.residualLength f (m f))
-    F.orientation.boundaryStep D.incomingPhase (D.phase_seam m) a
-
-theorem expanded_color_partner (m : F.orientation.StartFlag → ℕ)
-    (T : D.IndependentContours m)
-    (a : SignedPairing.BoundarySlots (fun f => D.residualLength f (m f))) :
-    SignedPairing.boundaryExpandColor (fun f => D.residualLength f (m f)) D.incomingPhase
-        D.coreColor ((SignedPairing.boundaryExpandPartialPairing D.corePairing
-          (fun f => D.residualLength f (m f)) D.incomingPhase T).partner a) =
-      SignedPairing.boundaryExpandColor (fun f => D.residualLength f (m f)) D.incomingPhase
-        D.coreColor a :=
-  SignedPairing.boundaryExpand_color_partner D.corePairing (fun f => D.residualLength f (m f))
-    D.incomingPhase D.coreColor T D.coreColor_partner a
 
 end LevelData
 

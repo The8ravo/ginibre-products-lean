@@ -75,26 +75,6 @@ theorem edgeTransfer_apply (K : ℕ) (s t : EdgeState K) :
     simp [edgeTransfer, EdgeState.sourceColor, EdgeState.targetColor, edgeTransitionCorner,
       pairFactor, upperIndicator, exposed, Fin.ext_iff, he, eq_comm]
 
-theorem edgeTransitionCorner_admissible {K : ℕ} {s t : EdgeState K}
-    (h : s.targetColor = t.sourceColor) : Admissible K (edgeTransitionCorner s t) := by
-  rcases s with ⟨i, a⟩
-  rcases t with ⟨j, b⟩
-  have hi := i.isLt
-  have hj := j.isLt
-  have hv := congrArg Fin.val h
-  cases a <;> cases b <;>
-    simp [edgeTransitionCorner, EdgeState.sourceColor, EdgeState.targetColor, Admissible] at hv ⊢ <;>
-    omega
-
-theorem edgeTransitionCorner_reverse {K : ℕ} {s t : EdgeState K}
-    (h : s.targetColor = t.sourceColor) :
-    edgeTransitionCorner (reverseEdgeState t) (reverseEdgeState s) = edgeTransitionCorner s t := by
-  unfold edgeTransitionCorner
-  rw [EdgeState.targetColor_reverse, ← h]
-  rcases s with ⟨i, a⟩
-  rcases t with ⟨j, b⟩
-  cases a <;> cases b <;> rfl
-
 /-- At each interior vertex the two slots restore trees independently. -/
 theorem edgeTransfer_apply_eq_sideFactors (K : ℕ) {s t : EdgeState K}
     (h : s.targetColor = t.sourceColor) :
@@ -167,21 +147,15 @@ private theorem edgePathWeight_cons {K m : ℕ} {s t : EdgeState K}
 private theorem edgePathWeight_sum_zero (K : ℕ) (s t : EdgeState K) :
     (∑ p : EdgePath K 0 s t, edgePathWeight (R := R) p) = if s = t then 1 else 0 := by
   classical
-  split
-  · rename_i h
-    subst t
-    let p₀ : EdgePath K 0 s s := ⟨fun _ => s, rfl, rfl, fun i => Fin.elim0 i⟩
-    rw [Finset.sum_eq_single p₀]
-    · simp [edgePathWeight]
-    · intro p _ hp
-      exact (hp (Subtype.ext (funext fun i => by
-        have hi : i = 0 := Fin.ext (by have := i.isLt; omega)
-        simpa only [hi] using p.property.1))).elim
-    · simp
-  · rename_i h
-    apply Finset.sum_eq_zero
-    intro p _
-    exact (h (p.property.1.symm.trans p.property.2.1)).elim
+  by_cases h : s = t
+  · subst t
+    letI : Unique (EdgePath K 0 s s) :=
+      ⟨⟨fun _ => s, rfl, rfl, Fin.elim0⟩, fun p =>
+        Subtype.ext (funext fun i => by simpa only [Fin.eq_zero i] using p.property.1)⟩
+    simp [edgePathWeight]
+  · letI : IsEmpty (EdgePath K 0 s t) :=
+      ⟨fun p => h (p.property.1.symm.trans p.property.2.1)⟩
+    simp [h]
 
 /-- A matrix power sums the genuine color paths, with no incompatible transitions. -/
 theorem edgeTransfer_pow_apply_eq_sum_paths (K m : ℕ) (s t : EdgeState K) :
@@ -199,16 +173,10 @@ theorem edgeTransfer_pow_apply_eq_sum_paths (K m : ℕ) (s t : EdgeState K) :
         edgeTransfer (R := R) K s k * ∑ p : EdgePath K m k t, edgePathWeight p
       change (∑ k : EdgeState K, weight k) =
         ∑ k : {k : EdgeState K // s.targetColor = k.sourceColor}, weight k.val
-      calc
-        _ = ∑ k : EdgeState K, if s.targetColor = k.sourceColor then weight k else 0 := by
-          apply Finset.sum_congr rfl
-          intro k _
-          by_cases h : s.targetColor = k.sourceColor
-          · rw [if_pos h]
-          · simp [h, weight, edgeTransfer_apply]
-        _ = ∑ k ∈ Finset.univ.filter (fun k : EdgeState K => s.targetColor = k.sourceColor),
-              weight k := (Finset.sum_filter _ _).symm
-        _ = _ := Finset.sum_subtype _ (fun _ => by simp) weight
+      rw [← Finset.sum_subtype (Finset.univ.filter (fun k => s.targetColor = k.sourceColor))
+        (fun _ => by simp) weight, Finset.sum_filter]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      by_cases h : s.targetColor = k.sourceColor <;> simp [h, weight, edgeTransfer_apply]
 
 /-- Every coefficient of the kernel is the finite sum of genuine chains,
 with the second outward endpoint reversed for reading the path. -/
@@ -218,27 +186,6 @@ theorem bivariateCoeff_edgeKernel_eq_sum_paths (K x y : ℕ) (s t : EdgeState K)
         ∑ p : EdgePath K m s (reverseEdgeState t), bivariateCoeff x y (edgePathWeight p) := by
   rw [bivariateCoeff_edgeKernel_eq_sum]
   simp only [Matrix.sum_apply, edgeTransfer_pow_apply_eq_sum_paths, bivariateCoeff, map_sum]
-
-private theorem coeff_edgeTransfer_pow_eq_zero (K m x : ℕ) (s t : EdgeState K)
-    (h : (K + K) * (x + 1) ≤ m) :
-    PowerSeries.coeff x (((edgeTransfer (R := R) K) ^ m) s t) = 0 := by
-  let T := edgeTransfer (R := R) K
-  let N := (K + K) * (x + 1)
-  have hm : m = N + (m - N) := by dsimp [N] at *; omega
-  change PowerSeries.coeff x ((T ^ m) s t) = 0
-  rw [hm, pow_add, Matrix.mul_apply, map_sum]
-  apply Finset.sum_eq_zero
-  intro k _
-  rw [PowerSeries.coeff_mul]
-  apply Finset.sum_eq_zero
-  intro ij hij
-  have hsum := Finset.mem_antidiagonal.mp hij
-  have hz : PowerSeries.coeff ij.1 ((T ^ N) s k) = 0 := by
-    dsimp [N]
-    rw [pow_mul]
-    exact coeff_matrix_pow_eq_zero_of_lt (T ^ (K + K))
-      (edgeTransfer_constantCoeff_pow K) (x + 1) ij.1 (by omega) s k
-  rw [hz, zero_mul]
 
 /-- Any larger length cutoff gives the same coefficient. -/
 theorem bivariateCoeff_edgeKernel_eq_sum_paths_of_le (K x y M : ℕ) (s t : EdgeState K)
@@ -250,43 +197,12 @@ theorem bivariateCoeff_edgeKernel_eq_sum_paths_of_le (K x y M : ℕ) (s t : Edge
   apply Finset.sum_subset (Finset.range_mono hM)
   intro m _ hm
   have h : (K + K) * (x + 1) ≤ m := by simpa using hm
-  simpa only [bivariateCoeff, map_sum, coeff_edgeTransfer_pow_eq_zero K m x s
+  simpa only [bivariateCoeff, map_sum, coeff_edgeTransfer_pow_eq_zero_of_le K m x s
       (reverseEdgeState t) h, map_zero] using
     congrArg (bivariateCoeff x y) (edgeTransfer_pow_apply_eq_sum_paths (R := R) K m s
       (reverseEdgeState t)).symm
 
 variable [PartialOrder R] [IsOrderedRing R]
-
-theorem edgePathWeight_nonnegative {K m : ℕ} {s t : EdgeState K} (p : EdgePath K m s t) :
-    BivariateCoeffNonnegative (edgePathWeight (R := R) p) := by
-  have corner (c : Corner) :
-      SeriesCoeffNonnegative (sideFactor K PowerSeries.X (fussCatalanSeriesOver R K) c) :=
-    (SeriesCoeffNonnegative.X.pow _).mul ((SeriesCoeffNonnegative.fuss K).pow _)
-  unfold edgePathWeight
-  classical
-  have h (u : Finset (Fin m)) :
-      BivariateCoeffNonnegative (∏ i ∈ u, edgeTransfer (R := R) K (p.val i.castSucc)
-        (p.val i.succ)) := by
-    induction u using Finset.induction_on with
-    | empty => simpa only [Finset.prod_empty] using BivariateCoeffNonnegative.one (R := R)
-    | insert i u hi ih =>
-        rw [Finset.prod_insert hi, edgeTransfer_apply_eq_sideFactors K (p.property.2.2 i)]
-        exact ((corner _).uMap.mul (corner _).vMap).mul ih
-  exact h _
-
-/-- Longer compatible paths have no contribution to the chosen coefficient. -/
-theorem bivariateCoeff_edgePathWeight_eq_zero_of_length {K m : ℕ} {s t : EdgeState K}
-    (p : EdgePath K m s t) (x y : ℕ) (h : (K + K) * (x + 1) ≤ m) :
-    bivariateCoeff x y (edgePathWeight (R := R) p) = 0 := by
-  classical
-  have hsum :
-      (∑ q : EdgePath K m s t, bivariateCoeff x y (edgePathWeight (R := R) q)) = 0 := by
-    simpa only [bivariateCoeff, map_sum, coeff_edgeTransfer_pow_eq_zero K m x s t h, map_zero]
-      using congrArg (bivariateCoeff x y) (edgeTransfer_pow_apply_eq_sum_paths (R := R) K m s t).symm
-  exact le_antisymm
-    (hsum ▸ Finset.single_le_sum
-      (fun q _ => edgePathWeight_nonnegative (R := R) q x y) (Finset.mem_univ p))
-    (edgePathWeight_nonnegative (R := R) p x y)
 
 end
 end GinibreProducts

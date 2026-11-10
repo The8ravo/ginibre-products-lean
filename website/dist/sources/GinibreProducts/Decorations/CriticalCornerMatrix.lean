@@ -31,11 +31,8 @@ def endpointCriticalMass (K c : ℕ) (i : Fin 2) : ℝ :=
 theorem endpointCriticalMass_nonneg {K c : ℕ} (hK : 0 < K) (hc : c ≤ K) (i : Fin 2) :
     0 ≤ endpointCriticalMass K c i := by
   have hc' : (c : ℝ) ≤ K := Nat.cast_le.mpr hc
-  unfold endpointCriticalMass
-  split
-  · exact mul_nonneg (Nat.cast_nonneg c) (pow_nonneg (tau_pos hK).le c)
-  · exact div_nonneg (div_nonneg (sub_nonneg.mpr hc') (Nat.cast_nonneg K))
-      (pow_nonneg (tau_pos hK).le _)
+  have htau := (tau_pos hK).le
+  fin_cases i <;> simp [endpointCriticalMass] <;> positivity
 
 /-- The passage at a vertex specified by two outward signs. -/
 def signedCorner (c : ℕ) (i j : Fin 2) : Corner :=
@@ -61,9 +58,8 @@ theorem endpoint_critical_tail_sum {K : ℕ} (hK : 0 < K) (i : Fin K) :
     _ = ∑ j ∈ Finset.Ico i.val K, ((j : ℝ) + 1) * tau K ^ j := by
       rw [← Fin.map_valEmbedding_Ici, Finset.sum_map]
       rfl
-    _ = ∑ j ∈ Finset.Ico i.val K, ((-f (j + 1)) - (-f j)) := by
-      simp only [hstep]
     _ = _ := by
+      simp_rw [hstep]
       rw [Finset.sum_Ico_sub (f := fun j => -f j) i.isLt.le]
       simp [f]
 
@@ -149,12 +145,8 @@ theorem trivalent_endpointColorSum {K c : ℕ} (hK : 0 < K) (hc : c ≤ K) :
           sideFactor K (rho K) (tau K) (signedCorner c k i))) =
       criticalVertexSignSum K c false := by
   simp only [criticalVertexSignSum, Bool.false_eq_true, if_false]
-  apply Finset.sum_congr rfl
-  intro i _
-  apply Finset.sum_congr rfl
-  intro j _
-  apply Finset.sum_congr rfl
-  intro k _
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+  refine Finset.sum_congr rfl fun k _ => ?_
   rw [← sideFactor_mul_sqrt_endpointCriticalMass hK hc i j,
     ← sideFactor_mul_sqrt_endpointCriticalMass hK hc j k,
     ← sideFactor_mul_sqrt_endpointCriticalMass hK hc k i]
@@ -172,10 +164,7 @@ theorem markedBivalent_endpointColorSum {K c : ℕ} (hK : 0 < K) (hc : c ≤ K) 
         sideFactor K (rho K) (tau K) (signedCorner c j i))) =
       criticalVertexSignSum K c true := by
   simp only [criticalVertexSignSum, if_true]
-  apply Finset.sum_congr rfl
-  intro i _
-  apply Finset.sum_congr rfl
-  intro j _
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   have hslot : (cornerSlotMatrix K c i j : ℝ) = exposed K (signedCorner c i j) := by
     fin_cases i <;> fin_cases j <;> simp [signedCorner, fromOutward, exposed, cornerSlotMatrix]
   rw [hslot, ← sideFactor_mul_sqrt_endpointCriticalMass hK hc i j,

@@ -1,94 +1,154 @@
-import GinibreProducts.Ribbon.FlagSuppressionReduction
+import GinibreProducts.Ribbon.PruningTransport
+import GinibreProducts.Ribbon.FlagSuppressionGraph
 import GinibreProducts.Ribbon.PruningCorners
 
-/-!
-# Actual side ownership under degree-two suppression
+set_option autoImplicit false
 
-A side of the old ribbon retracts to a side of the spliced ribbon.  At the
-removed vertex its old endpoint crosses its own old side to the retained
-endpoint.  Composing these literal quotient maps assigns every chain corner
-to its side.  Together with leaf pruning this gives the full corner ownership
-convention, including retained corners and every visit to a loop vertex.
+/-!
+Finite suppression by actual three-involution ribbon splices.  Each step
+retains its local flag data and its matching incidence splice.  The face
+quotient equivalences compose along the reduction.  Face directions are
+retained without assuming an orientation of the surface, a canonical order
+of suppression, or a reconstruction theorem.
 -/
 
-set_option autoImplicit false
+
+namespace GinibreProducts.Ribbon
+
+namespace FlagMap.LocalSuppressionData
+
+variable {α : Type} {M : FlagMap α} (D : M.LocalSuppressionData)
+
+/-- The face equivalence is induced by literal inclusion on every surviving flag. -/
+@[simp] theorem faceEquiv_mk_alive (f : D.Alive) :
+    D.faceEquiv (Quotient.mk M.faceSetoid f.val) =
+      Quotient.mk D.map.faceSetoid f := by
+  change Quotient.mk D.map.faceSetoid (D.retract f.val) = _
+  rw [D.retract_alive]
+
+/-- Prescribed face directions restrict to surviving flags.  A spliced
+side crosses three old face moves, so it still reverses endpoint roles. -/
+noncomputable def suppressedOrientation (O : FaceOrientation M) :
+    FaceOrientation D.map where
+  endpoint f := O.endpoint f.val
+  along f := by
+    classical
+    change O.endpoint (D.raw0 f.val) = !(O.endpoint f.val)
+    by_cases hc : D.center (M.r0 f.val)
+    · rw [D.raw0_of_center f.val hc]
+      simp only [O.along, O.corner, Bool.not_not]
+    · rw [D.raw0_of_not_center f.val hc]
+      exact O.along f.val
+  corner f := by
+    change O.endpoint (M.r1 f.val) = !(O.endpoint f.val)
+    exact O.corner f.val
+
+/-- The oriented occurrences after suppression are literal surviving
+oriented occurrences of the old face circuits. -/
+noncomputable def startFlagEmbedding (O : FaceOrientation M) :
+    (D.suppressedOrientation O).StartFlag ↪ O.StartFlag where
+  toFun f := ⟨f.val.val, f.property⟩
+  inj' _ _ h := Subtype.ext (Subtype.ext (congrArg (fun x : O.StartFlag => x.val) h))
+
+/-- A boundary step through the removed vertex skips exactly its old
+oriented occurrence. This identifies the actual circuit order. -/
+theorem boundaryStep_embedding_of_center (O : FaceOrientation M)
+    (f : (D.suppressedOrientation O).StartFlag)
+    (hc : D.center (M.r0 f.val.val)) :
+    D.startFlagEmbedding O ((D.suppressedOrientation O).boundaryStep f) =
+      O.boundaryStep (O.boundaryStep (D.startFlagEmbedding O f)) := by
+  apply Subtype.ext
+  change M.r1 (D.raw0 f.val.val) =
+    M.r1 (M.r0 (M.r1 (M.r0 f.val.val)))
+  rw [D.raw0_of_center _ hc]
+
+/-- A boundary step outside the removed vertex is retained literally. -/
+theorem boundaryStep_embedding_of_not_center (O : FaceOrientation M)
+    (f : (D.suppressedOrientation O).StartFlag)
+    (hc : ¬ D.center (M.r0 f.val.val)) :
+    D.startFlagEmbedding O ((D.suppressedOrientation O).boundaryStep f) =
+      O.boundaryStep (D.startFlagEmbedding O f) := by
+  apply Subtype.ext
+  change M.r1 (D.raw0 f.val.val) = M.r1 (M.r0 f.val.val)
+  rw [D.raw0_of_not_center _ hc]
+
+end FlagMap.LocalSuppressionData
+
+namespace FiniteOrientedRibbon
+
+variable (B : FiniteOrientedRibbon)
+
+/-- The result of the actual local flag splice.  The surviving flags retain
+both their endpoint roles and the full three-involution map. -/
+noncomputable def suppress (D : B.map.LocalSuppressionData) : FiniteOrientedRibbon where
+  Flag := D.Alive
+  flagFintype := D.aliveFintype
+  map := D.map
+  orientation := D.suppressedOrientation B.orientation
+
+end FiniteOrientedRibbon
+/-- A finite sequence of actual flag splices.  The incidence witness records
+that the removed orbit is one degree-two vertex; it is not used to replace
+the flag map by an abstract graph. -/
+inductive FlagSuppressionReduction : FiniteOrientedRibbon → FiniteOrientedRibbon → Prop
+  | refl (B : FiniteOrientedRibbon) : FlagSuppressionReduction B B
+  | step {B C : FiniteOrientedRibbon}
+      (D : B.map.LocalSuppressionData)
+      (E : FiniteMultigraph.SuppressionData B.graph)
+      (hcenter : ∀ f, D.center f ↔
+        (Quotient.mk B.map.vertexSetoid f : B.map.Vertex) = E.center)
+      (tail : FlagSuppressionReduction (B.suppress D) C) :
+      FlagSuppressionReduction B C
+
+namespace FlagSuppressionReduction
+
+variable {A B C : FiniteOrientedRibbon}
+
+/-- The edge-minus-vertex defect is preserved by the actual flag reduction. -/
+theorem defect_eq (red : FlagSuppressionReduction B C) :
+    C.graph.defect = B.graph.defect := by
+  induction red with
+  | refl B => rfl
+  | step D E hcenter tail ih => exact ih.trans (D.map_defect E hcenter)
+
+/-- The reduction preserves connectivity of the incidence graph. -/
+theorem connected_result (red : FlagSuppressionReduction B C)
+    (hconn : B.graph.Connected) : C.graph.Connected := by
+  induction red with
+  | refl B => exact hconn
+  | step D E hcenter tail ih => exact ih (D.map_connected E hcenter hconn)
+
+/-- Surviving vertices retain their degrees, so minimum degree two persists. -/
+theorem minDegree_two_result (red : FlagSuppressionReduction B C)
+    (hmin : ∀ v : B.graph.Vertex, 2 ≤ B.graph.degree v) :
+    ∀ v : C.graph.Vertex, 2 ≤ C.graph.degree v := by
+  induction red with
+  | refl B => exact hmin
+  | step D E hcenter tail ih =>
+      exact ih fun w => (D.map_degree E hcenter w).symm ▸ hmin _
+
+end FlagSuppressionReduction
+
+end GinibreProducts.Ribbon
 
 namespace GinibreProducts.Ribbon
 
 noncomputable section
 
-namespace FlagMap.LocalSuppressionData
-
-variable {α : Type*} {M : FlagMap α} (D : M.LocalSuppressionData)
-
-theorem retract_side_r0 (f : α) :
-    D.map.sideSetoid (D.retract f) (D.retract (M.r0 f)) := by
-  classical
-  change D.retract f = D.retract (M.r0 f) ∨
-    D.map.r0 (D.retract f) = D.retract (M.r0 f)
-  by_cases hf : D.center f
-  · apply Or.inl
-    apply Subtype.ext
-    rw [D.retract_val_of_center f hf,
-      D.retract_val_of_not_center _ (D.external f hf)]
-  · by_cases hg : D.center (M.r0 f)
-    · apply Or.inl
-      apply Subtype.ext
-      rw [D.retract_val_of_not_center f hf, D.retract_val_of_center _ hg,
-        M.involutive0]
-    · apply Or.inr
-      apply Subtype.ext
-      change D.raw0 (D.retract f).val = (D.retract (M.r0 f)).val
-      rw [D.retract_val_of_not_center f hf, D.raw0_of_not_center f hg,
-        D.retract_val_of_not_center _ hg]
-
-def sideFromOld : M.Side → D.map.Side :=
-  Quotient.lift (fun f => Quotient.mk D.map.sideSetoid (D.retract f)) (by
-    intro f g h
-    apply Quotient.sound
-    change f = g ∨ M.r0 f = g at h
-    rcases h with rfl | rfl
-    · exact D.map.sideSetoid.refl _
-    · exact D.retract_side_r0 f)
-
-@[simp] theorem sideFromOld_mk_alive (f : D.Alive) :
-    D.sideFromOld (Quotient.mk M.sideSetoid f.val) =
-      Quotient.mk D.map.sideSetoid f := by
-  change Quotient.mk D.map.sideSetoid (D.retract f.val) = _
-  rw [D.retract_alive]
-
-theorem sideFromOld_face (s : M.Side) :
-    D.map.sideFace (D.sideFromOld s) = D.faceEquiv (M.sideFace s) := by
-  induction s using Quotient.inductionOn with
-  | h f => rfl
-
-end FlagMap.LocalSuppressionData
-
-/-- The concrete side quotient maps carried through actual degree-two splices. -/
+/-- The surviving flags and face quotient map of degree-two suppression. -/
 structure RibbonSuppressionTransport (F H : FiniteOrientedRibbon) where
   inclusion : H.Flag ↪ F.Flag
   corner : ∀ f, inclusion (H.map.r1 f) = F.map.r1 (inclusion f)
   strip : ∀ f, inclusion (H.map.r2 f) = F.map.r2 (inclusion f)
   orientation : ∀ f, H.orientation.endpoint f = F.orientation.endpoint (inclusion f)
   faces : F.map.Face ≃ H.map.Face
-  sides : F.map.Side → H.map.Side
-  side_face : ∀ s, H.map.sideFace (sides s) = faces (F.map.sideFace s)
-  side_inclusion : ∀ f,
-    sides (Quotient.mk F.map.sideSetoid (inclusion f)) =
-      Quotient.mk H.map.sideSetoid f
+  face_inclusion : ∀ f,
+    faces (Quotient.mk F.map.faceSetoid (inclusion f)) =
+      Quotient.mk H.map.faceSetoid f
 
 namespace RibbonSuppressionTransport
 
 variable {F H J : FiniteOrientedRibbon}
-
-/-- The face equivalence and the literal surviving-flag inclusion belong to
-the same transport witness. -/
-theorem face_inclusion (a : RibbonSuppressionTransport F H) (f : H.Flag) :
-    a.faces (Quotient.mk F.map.faceSetoid (a.inclusion f)) =
-      Quotient.mk H.map.faceSetoid f := by
-  have h := a.side_face (Quotient.mk F.map.sideSetoid (a.inclusion f))
-  rw [a.side_inclusion] at h
-  exact h.symm
 
 def refl (F : FiniteOrientedRibbon) : RibbonSuppressionTransport F F where
   inclusion := Function.Embedding.refl _
@@ -96,39 +156,17 @@ def refl (F : FiniteOrientedRibbon) : RibbonSuppressionTransport F F where
   strip _ := rfl
   orientation _ := rfl
   faces := Equiv.refl _
-  sides := id
-  side_face _ := rfl
-  side_inclusion _ := rfl
+  face_inclusion _ := rfl
 
 def trans (a : RibbonSuppressionTransport F H) (b : RibbonSuppressionTransport H J) :
     RibbonSuppressionTransport F J where
-  inclusion :=
-    ⟨fun f => a.inclusion (b.inclusion f),
-      fun _ _ h => b.inclusion.injective (a.inclusion.injective h)⟩
-  corner f := by
-    change a.inclusion (b.inclusion (J.map.r1 f)) = F.map.r1 (a.inclusion (b.inclusion f))
-    rw [b.corner, a.corner]
-  strip f := by
-    change a.inclusion (b.inclusion (J.map.r2 f)) = F.map.r2 (a.inclusion (b.inclusion f))
-    rw [b.strip, a.strip]
-  orientation f := by
-    change J.orientation.endpoint f = F.orientation.endpoint (a.inclusion (b.inclusion f))
-    rw [b.orientation, a.orientation]
+  inclusion := b.inclusion.trans a.inclusion
+  corner f := (congrArg a.inclusion (b.corner f)).trans (a.corner _)
+  strip f := (congrArg a.inclusion (b.strip f)).trans (a.strip _)
+  orientation f := (b.orientation f).trans (a.orientation _)
   faces := a.faces.trans b.faces
-  sides := b.sides ∘ a.sides
-  side_face s := by
-    change J.map.sideFace (b.sides (a.sides s)) = b.faces (a.faces (F.map.sideFace s))
-    rw [b.side_face, a.side_face]
-  side_inclusion f := by
-    change b.sides (a.sides (Quotient.mk F.map.sideSetoid
-      (a.inclusion (b.inclusion f)))) = Quotient.mk J.map.sideSetoid f
-    rw [a.side_inclusion, b.side_inclusion]
-
-theorem sides_surjective (a : RibbonSuppressionTransport F H) :
-    Function.Surjective a.sides := by
-  intro s
-  obtain ⟨f, rfl⟩ := Quotient.exists_rep s
-  exact ⟨Quotient.mk F.map.sideSetoid (a.inclusion f), a.side_inclusion f⟩
+  face_inclusion f := (congrArg b.faces (a.face_inclusion (b.inclusion f))).trans
+    (b.face_inclusion f)
 
 end RibbonSuppressionTransport
 
@@ -141,56 +179,9 @@ def suppressionTransport (F : FiniteOrientedRibbon) (D : F.map.LocalSuppressionD
   strip _ := rfl
   orientation _ := rfl
   faces := D.faceEquiv
-  sides := D.sideFromOld
-  side_face := D.sideFromOld_face
-  side_inclusion := D.sideFromOld_mk_alive
+  face_inclusion := D.faceEquiv_mk_alive
 
 end FiniteOrientedRibbon
 
-theorem FlagSuppressionReduction.sideTransport {F H : FiniteOrientedRibbon}
-    (red : FlagSuppressionReduction F H) : Nonempty (RibbonSuppressionTransport F H) := by
-  induction red with
-  | refl F => exact ⟨RibbonSuppressionTransport.refl F⟩
-  | @step F H D E hcenter tail ih =>
-      obtain ⟨t⟩ := ih
-      exact ⟨(F.suppressionTransport D).trans t⟩
-
-namespace RibbonPruningTransport
-
-variable {F H J : FiniteOrientedRibbon} (t : RibbonPruningTransport F H)
-    (u : RibbonSuppressionTransport H J)
-
-/-- Original corners first contract their deleted trees, then follow their
-actual side through every suppressed degree-two vertex. -/
-def assignedReducedSide (c : F.map.Corner) : J.map.Side :=
-  u.sides (t.assignedSide c)
-
-theorem assignedReducedSide_face (c : F.map.Corner) :
-    J.map.sideFace (t.assignedReducedSide u c) =
-      u.faces (t.faces (F.map.cornerFace c)) := by
-  rw [assignedReducedSide, u.side_face, t.assignedSide_face]
-
-/-- One actual original retained corner for each final reduced side. -/
-def reducedRetainedCorner (s : J.map.Side) : F.map.Corner :=
-  Quotient.mk F.map.cornerSetoid
-    (t.inclusion (u.inclusion (J.orientation.sideStartEquiv s).val))
-
-theorem assignedReducedSide_retainedCorner (s : J.map.Side) :
-    t.assignedReducedSide u (t.reducedRetainedCorner u s) = s := by
-  let f := J.orientation.sideStartEquiv s
-  have hfalse : H.orientation.endpoint (u.inclusion f.val) = false := by
-    rw [← u.orientation]
-    exact f.property
-  change u.sides (H.orientation.cornerFollowingSideEquiv
-    (t.corners (Quotient.mk F.map.cornerSetoid (t.inclusion (u.inclusion f.val))))) = s
-  rw [t.corner_inclusion,
-    H.orientation.cornerFollowingSideEquiv_start ⟨u.inclusion f.val, hfalse⟩,
-    u.side_inclusion]
-  exact J.orientation.sideStartEquiv.symm_apply_apply s
-
-theorem reducedRetainedCorner_injective : Function.Injective (t.reducedRetainedCorner u) :=
-  Function.LeftInverse.injective (t.assignedReducedSide_retainedCorner u)
-
-end RibbonPruningTransport
 end
 end GinibreProducts.Ribbon

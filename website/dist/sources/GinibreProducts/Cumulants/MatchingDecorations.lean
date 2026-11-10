@@ -106,11 +106,8 @@ theorem labelledSlot_assembled_block (P : Finpartition t)
     (l : ∀ B : P.parts, FaceLabels L B.1) (B : P.parts) (x : FaceSlots S B.1) :
     labelledSlot ((faceLabelsEquiv P).symm l) (blockEmbedding P B x) =
       labelledSlot (l B) x := by
-  change (⟨x.1.1,
-    (((faceLabelsEquiv P).symm l) ⟨x.1.1, P.subset B.2 x.1.2⟩, x.2)⟩ :
-      Sigma (fun i => L i × S i)) = _
-  rw [faceLabelsEquiv_symm_apply_block]
-  rfl
+  obtain ⟨i, slot⟩ := x
+  simp only [labelledSlot, blockEmbedding, faceLabelsEquiv_symm_apply_block]
 
 variable [∀ i, Fintype (S i)] [LinearOrder (Sigma S)]
     {R : Type*} [CommMonoid R]
@@ -172,11 +169,10 @@ theorem weightedDecoratedMatchingWeight_assemble (P : Finpartition t)
     (A : ∀ B : P.parts, DecoratedMatching S L B.1) :
     weightedDecoratedMatchingWeight faceWeight edgeWeight (assembleDecoratedMatching P A) =
       ∏ B : P.parts, weightedDecoratedMatchingWeight faceWeight edgeWeight (A B) := by
-  classical
-  unfold weightedDecoratedMatchingWeight
-  change faceLabelWeight faceWeight ((faceLabelsEquiv P).symm (fun B => (A B).2)) *
-    decoratedMatchingWeight edgeWeight (assembleDecoratedMatching P A) = _
-  rw [faceLabelWeight_assemble, decoratedMatchingWeight_assemble, Finset.prod_mul_distrib]
+  simp only [weightedDecoratedMatchingWeight, decoratedMatchingWeight_assemble,
+    Finset.prod_mul_distrib]
+  rw [show (assembleDecoratedMatching P A).2 = (faceLabelsEquiv P).symm (fun B => (A B).2) from rfl,
+    faceLabelWeight_assemble]
 
 variable [∀ i, Fintype (L i)]
 
@@ -208,10 +204,7 @@ theorem weightedDecoratedMatchingMoment_eq_sum_labels_matchings
   unfold weightedDecoratedMatchingMoment weightedDecoratedMatchingWeight
   change (∑ D : PerfectMatching (FaceSlots S t) × FaceLabels L t,
     faceLabelWeight faceWeight D.2 * decoratedMatchingWeight edgeWeight D) = _
-  rw [Fintype.sum_prod_type, Finset.sum_comm]
-  apply Fintype.sum_congr
-  intro l
-  rw [Finset.mul_sum]
+  simp only [Fintype.sum_prod_type_right, Finset.mul_sum]
 
 /-- Per-face normalization and closing constraints preserve the component expansion. -/
 theorem weightedDecoratedMatchingMoment_eq_partitionSum {R : Type*} [CommSemiring R]

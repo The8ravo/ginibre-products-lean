@@ -1,5 +1,4 @@
 import GinibreProducts.Ribbon.Flags
-import GinibreProducts.Ribbon.FlagOrbits
 import GinibreProducts.Ribbon.FlagMultigraph
 import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Tactic.FinCases
@@ -33,39 +32,24 @@ variable {Dart : Type*} (P : Data Dart)
 abbrev Flag (_P : Data Dart) := Dart × Bool
 
 /-- Traverse an edge strip. A twist switches its Boolean side. -/
-def edgeMove : Equiv.Perm P.Flag where
-  toFun f := (P.partner f.1, Bool.xor f.2 (P.twist f.1))
-  invFun f := (P.partner f.1, Bool.xor f.2 (P.twist f.1))
-  left_inv := by
+def edgeMove : Equiv.Perm P.Flag :=
+  Function.Involutive.toPerm (fun f => (P.partner f.1, Bool.xor f.2 (P.twist f.1))) (by
     rintro ⟨d, b⟩
-    change (P.partner (P.partner d),
-      Bool.xor (Bool.xor b (P.twist d)) (P.twist (P.partner d))) = (d, b)
-    rw [P.partner_involutive d, P.twist_partner d]
-    cases b <;> cases P.twist d <;> rfl
-  right_inv := by
-    rintro ⟨d, b⟩
-    change (P.partner (P.partner d),
-      Bool.xor (Bool.xor b (P.twist d)) (P.twist (P.partner d))) = (d, b)
-    rw [P.partner_involutive d, P.twist_partner d]
-    cases b <;> cases P.twist d <;> rfl
+    simp only [P.partner_involutive d, P.twist_partner d, Bool.xor_assoc, Bool.xor_self,
+      Bool.xor_false])
 
 /-- Cross a vertex corner in the cyclic order. -/
-def cornerMove : Equiv.Perm P.Flag where
-  toFun f := if f.2 then (P.rotation f.1, false) else (P.rotation.symm f.1, true)
-  invFun f := if f.2 then (P.rotation f.1, false) else (P.rotation.symm f.1, true)
-  left_inv := by
-    rintro ⟨d, b⟩
-    cases b <;> simp
-  right_inv := by
-    rintro ⟨d, b⟩
-    cases b <;> simp
+def cornerMove : Equiv.Perm P.Flag :=
+  Function.Involutive.toPerm
+    (fun f => if f.2 then (P.rotation f.1, false) else (P.rotation.symm f.1, true)) (by
+      rintro ⟨d, b⟩
+      cases b <;> simp)
 
 /-- Exchange the two flags over one half-edge. -/
-def halfedgeMove : Equiv.Perm P.Flag where
-  toFun f := (f.1, !f.2)
-  invFun f := (f.1, !f.2)
-  left_inv := by rintro ⟨d, b⟩; cases b <;> rfl
-  right_inv := by rintro ⟨d, b⟩; cases b <;> rfl
+def halfedgeMove : Equiv.Perm P.Flag :=
+  Function.Involutive.toPerm (fun f => (f.1, !f.2)) (by
+    rintro ⟨d, b⟩
+    simp)
 
 @[simp] theorem edgeMove_apply (d : Dart) (b : Bool) :
     P.edgeMove (d, b) = (P.partner d, Bool.xor b (P.twist d)) := rfl
@@ -100,11 +84,8 @@ theorem halfedgeMove_free (f : P.Flag) : P.halfedgeMove f ≠ f := by
   intro h
   exact Bool.not_ne_self f.2 (congrArg Prod.snd h)
 
-theorem edge_halfedge_commute : Function.Commute P.edgeMove P.halfedgeMove := by
-  rintro ⟨d, b⟩
-  change (P.partner d, Bool.xor (!b) (P.twist d)) =
-    (P.partner d, !(Bool.xor b (P.twist d)))
-  cases b <;> cases P.twist d <;> rfl
+theorem edge_halfedge_commute : Function.Commute P.edgeMove P.halfedgeMove :=
+  fun ⟨d, b⟩ => congrArg (fun side => (P.partner d, side)) (Bool.not_xor b (P.twist d))
 
 theorem edge_halfedge_separated (f : P.Flag) :
     P.edgeMove f ≠ P.halfedgeMove f := by
@@ -151,98 +132,56 @@ abbrev RotationOrbit := Quotient P.rotationSetoid
 /-- The two flags of a half-edge represent one original dart. -/
 def halfedgeEquiv : (P.flagMap).Halfedge ≃ Dart where
   toFun := Quotient.lift Prod.fst (by
-    intro f g h
-    rcases h with h | h
+    rintro f g (h | h)
     · exact congrArg Prod.fst h
     · have hh := congrArg Prod.fst h
-      change f.1 = g.1 at hh
       exact hh)
-  invFun := fun d => Quotient.mk (P.flagMap).halfedgeSetoid (d, false)
-  left_inv := by
-    intro q
-    refine Quotient.inductionOn q ?_
-    rintro ⟨d, b⟩
+  invFun d := Quotient.mk (P.flagMap).halfedgeSetoid (d, false)
+  left_inv q := Quotient.inductionOn q fun ⟨d, b⟩ => by
     cases b
     · rfl
-    · apply Quotient.sound
-      exact Or.inr rfl
-  right_inv := by
-    intro d
-    rfl
+    · exact Quotient.sound (Or.inr rfl)
+  right_inv _ := rfl
 
 @[simp] theorem halfedgeEquiv_mk (d : Dart) (b : Bool) :
     P.halfedgeEquiv (Quotient.mk (P.flagMap).halfedgeSetoid (d, b)) = d := rfl
 
 @[simp] theorem halfedgeEquiv_flip (h : (P.flagMap).Halfedge) :
     P.halfedgeEquiv ((P.flagMap).halfedgeFlip h) =
-      P.partner (P.halfedgeEquiv h) := by
-  refine Quotient.inductionOn h ?_
-  rintro ⟨d, b⟩
-  rfl
+      P.partner (P.halfedgeEquiv h) :=
+  Quotient.inductionOn h (fun _ => rfl)
 
 private theorem vertex_relation_projects {f g : P.Flag}
     (h : (P.flagMap).vertexSetoid f g) :
     P.rotationSetoid f.1 g.1 := by
-  change Relation.EqvGen
-    (fun x y : P.Flag => P.cornerMove x = y ∨ P.halfedgeMove x = y) f g at h
-  induction h with
-  | rel a b hab =>
-      rcases hab with hab | hab
-      · subst b
-        rcases a with ⟨d, side⟩
-        cases side
-        · exact Relation.EqvGen.symm _ _
-            (Relation.EqvGen.rel _ _ (by simp))
-        · exact Relation.EqvGen.rel _ _ rfl
-      · have hh : a.1 = b.1 := by
-          have hh := congrArg Prod.fst hab
-          change a.1 = b.1 at hh
-          exact hh
-        rw [← hh]
-  | refl => exact (P.rotationSetoid).refl _
-  | symm _ _ _ ih => exact (P.rotationSetoid).symm ih
-  | trans _ _ _ _ _ ih₁ ih₂ => exact (P.rotationSetoid).trans ih₁ ih₂
+  letI : IsEquiv Dart P.rotationSetoid := P.rotationSetoid.iseqv.isEquiv
+  refine Relation.EqvGen.eqvGen_le (r' := Function.onFun P.rotationSetoid Prod.fst) ?_ h
+  rintro ⟨d, b⟩ _ (rfl | rfl)
+  · cases b
+    · exact Relation.EqvGen.symm _ _ (.rel _ _ (P.rotation.apply_symm_apply d))
+    · exact Relation.EqvGen.rel _ _ rfl
+  · exact P.rotationSetoid.refl _
 
 private theorem rotation_to_vertex_respects {d e : Dart}
-    (h : P.rotationSetoid d e) :
-    (Quotient.mk (P.flagMap).vertexSetoid (d, false) : (P.flagMap).Vertex) =
-      Quotient.mk (P.flagMap).vertexSetoid (e, false) := by
-  change Relation.EqvGen (fun x y => P.rotation x = y) d e at h
-  induction h with
-  | rel d e h =>
-      subst e
-      apply Quotient.sound
-      have h₂ := (P.flagMap).vertex_r2 (d, false)
-      have h₁ := (P.flagMap).vertex_r1 (d, true)
-      exact (P.flagMap).vertexSetoid.trans h₂ (by simpa [flagMap] using h₁)
-  | refl => rfl
-  | symm _ _ _ ih => exact ih.symm
-  | trans _ _ _ _ _ ih₁ ih₂ => exact ih₁.trans ih₂
+    (h : P.rotationSetoid d e) : (P.flagMap).vertexSetoid (d, false) (e, false) := by
+  letI : IsEquiv P.Flag (P.flagMap).vertexSetoid := (P.flagMap).vertexSetoid.iseqv.isEquiv
+  refine Relation.EqvGen.eqvGen_le
+    (r' := Function.onFun (P.flagMap).vertexSetoid (fun d => (d, false))) ?_ h
+  rintro d _ rfl
+  exact (P.flagMap).vertexSetoid.trans ((P.flagMap).vertex_r2 (d, false))
+    ((P.flagMap).vertex_r1 (d, true))
 
 /-- Vertex flag-orbits are exactly cycles of the original dart rotation. -/
 def vertexEquiv : (P.flagMap).Vertex ≃ P.RotationOrbit where
-  toFun := Quotient.lift
-    (fun f => Quotient.mk P.rotationSetoid f.1)
-    (by
-      intro f g h
-      exact Quotient.sound (P.vertex_relation_projects h))
-  invFun := Quotient.lift
-    (fun d => Quotient.mk (P.flagMap).vertexSetoid (d, false))
-    (by
-      intro d e h
-      exact P.rotation_to_vertex_respects h)
-  left_inv := by
-    intro q
-    refine Quotient.inductionOn q ?_
-    rintro ⟨d, b⟩
+  toFun := Quotient.map Prod.fst
+    (fun {f g} h => P.vertex_relation_projects (f := f) (g := g) h)
+  invFun := Quotient.map (fun d => (d, false))
+    (fun {d e} h => P.rotation_to_vertex_respects (d := d) (e := e) h)
+  left_inv q := Quotient.inductionOn q fun ⟨d, b⟩ => by
     cases b
     · rfl
     · exact Quotient.sound ((P.flagMap).vertex_r2 (d, false))
-  right_inv := by
-    intro q
-    refine Quotient.inductionOn q ?_
-    intro d
-    rfl
+  right_inv q := Quotient.inductionOn q (fun _ => rfl)
 
 @[simp] theorem vertexEquiv_mk (d : Dart) (b : Bool) :
     P.vertexEquiv (Quotient.mk (P.flagMap).vertexSetoid (d, b)) =
@@ -251,10 +190,8 @@ def vertexEquiv : (P.flagMap).Vertex ≃ P.RotationOrbit where
 /-- The old half-edge vertex map is the cycle projection of a dart. -/
 theorem vertexEquiv_halfedgeVertex (h : (P.flagMap).Halfedge) :
     P.vertexEquiv ((P.flagMap).halfedgeVertex h) =
-      Quotient.mk P.rotationSetoid (P.halfedgeEquiv h) := by
-  refine Quotient.inductionOn h ?_
-  rintro ⟨d, b⟩
-  rfl
+      Quotient.mk P.rotationSetoid (P.halfedgeEquiv h) :=
+  Quotient.inductionOn h (fun _ => rfl)
 
 /-- A pair of original darts is one edge, including loops. -/
 def pairSetoid : Setoid Dart := involutionSetoid P.partner P.partner_involutive
@@ -270,57 +207,27 @@ private theorem edge_class_eq_false (d : Dart) (b : Bool) :
 
 private theorem edge_relation_projects {f g : P.Flag}
     (h : (P.flagMap).edgeSetoid f g) : P.pairSetoid f.1 g.1 := by
-  change Relation.EqvGen
-    (fun x y : P.Flag => P.edgeMove x = y ∨ P.halfedgeMove x = y) f g at h
-  induction h with
-  | rel a b hab =>
-      rcases hab with hab | hab
-      · have hh := congrArg Prod.fst hab
-        change P.partner a.1 = b.1 at hh
-        exact Or.inr hh
-      · have hh := congrArg Prod.fst hab
-        change a.1 = b.1 at hh
-        exact Or.inl hh
-  | refl => exact (P.pairSetoid).refl _
-  | symm _ _ _ ih => exact (P.pairSetoid).symm ih
-  | trans _ _ _ _ _ ih₁ ih₂ => exact (P.pairSetoid).trans ih₁ ih₂
+  letI : IsEquiv Dart P.pairSetoid := P.pairSetoid.iseqv.isEquiv
+  refine Relation.EqvGen.eqvGen_le (r' := Function.onFun P.pairSetoid Prod.fst) ?_ h
+  rintro f _ (rfl | rfl)
+  · exact Or.inr rfl
+  · exact Or.inl rfl
 
 private theorem pair_to_edge_respects {d e : Dart} (h : P.pairSetoid d e) :
-    (Quotient.mk (P.flagMap).edgeSetoid (d, false) : (P.flagMap).Edge) =
-      Quotient.mk (P.flagMap).edgeSetoid (e, false) := by
-  rcases h with h | h
-  · subst e
-    rfl
-  · subst e
-    calc
-      (Quotient.mk (P.flagMap).edgeSetoid (d, false) : (P.flagMap).Edge) =
-          Quotient.mk (P.flagMap).edgeSetoid (P.edgeMove (d, false)) :=
-        Quotient.sound ((P.flagMap).edge_r0 (d, false))
-      _ = Quotient.mk (P.flagMap).edgeSetoid (P.partner d, false) := by
-        exact P.edge_class_eq_false (P.partner d) (Bool.xor false (P.twist d))
+    (P.flagMap).edgeSetoid (d, false) (e, false) := by
+  rcases h with rfl | rfl
+  · exact (P.flagMap).edgeSetoid.refl _
+  · exact (P.flagMap).edgeSetoid.trans ((P.flagMap).edge_r0 (d, false))
+      (Quotient.exact (P.edge_class_eq_false (P.partner d) (Bool.xor false (P.twist d))))
 
 /-- Flag-map edges are precisely partner-orbits of original darts. -/
 def edgeEquiv : (P.flagMap).Edge ≃ P.Pair where
-  toFun := Quotient.lift
-    (fun f => Quotient.mk P.pairSetoid f.1)
-    (by
-      intro f g h
-      exact Quotient.sound (P.edge_relation_projects h))
-  invFun := Quotient.lift
-    (fun d => Quotient.mk (P.flagMap).edgeSetoid (d, false))
-    (by
-      intro d e h
-      exact P.pair_to_edge_respects h)
-  left_inv := by
-    intro q
-    refine Quotient.inductionOn q ?_
-    rintro ⟨d, b⟩
-    exact (P.edge_class_eq_false d b).symm
-  right_inv := by
-    intro q
-    refine Quotient.inductionOn q ?_
-    intro d
-    rfl
+  toFun := Quotient.map Prod.fst
+    (fun {f g} h => P.edge_relation_projects (f := f) (g := g) h)
+  invFun := Quotient.map (fun d => (d, false))
+    (fun {d e} h => P.pair_to_edge_respects (d := d) (e := e) h)
+  left_inv q := Quotient.inductionOn q fun ⟨d, b⟩ => (P.edge_class_eq_false d b).symm
+  right_inv q := Quotient.inductionOn q (fun _ => rfl)
 
 @[simp] theorem edgeEquiv_mk (d : Dart) (b : Bool) :
     P.edgeEquiv (Quotient.mk (P.flagMap).edgeSetoid (d, b)) =
@@ -328,10 +235,8 @@ def edgeEquiv : (P.flagMap).Edge ≃ P.Pair where
 
 @[simp] theorem edgeEquiv_halfedgeEdge (h : (P.flagMap).Halfedge) :
     P.edgeEquiv ((P.flagMap).halfedgeEdge h) =
-      Quotient.mk P.pairSetoid (P.halfedgeEquiv h) := by
-  refine Quotient.inductionOn h ?_
-  rintro ⟨d, b⟩
-  rfl
+      Quotient.mk P.pairSetoid (P.halfedgeEquiv h) :=
+  Quotient.inductionOn h (fun _ => rfl)
 
 theorem card_vertex [Fintype Dart] :
     Nat.card (P.flagMap).Vertex = Nat.card P.RotationOrbit :=

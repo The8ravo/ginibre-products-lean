@@ -63,32 +63,6 @@ theorem cornerGapLength_pos (h : H.orientation.StartFlag) : 0 < t.cornerGapLengt
     (FirstReturn.previousRetained F.orientation.boundaryStep
       (Set.range t.startFlagEmbedding) (t.retainedStart h))).pos
 
-def gapLast (h : H.orientation.StartFlag) : Fin (t.cornerGapLength h) :=
-  ⟨t.cornerGapLength h - 1, by have := t.cornerGapLength_pos h; omega⟩
-
-theorem startGapEquiv_last (hSides : t.ContractsDeletedSides)
-    (h : H.orientation.StartFlag) :
-    t.startGapEquiv hSides ⟨h, t.gapLast h⟩ = t.startFlagEmbedding h := by
-  rw [t.startGapEquiv_apply, t.cornerGapEquiv_val]
-  have hlast : (t.gapLast h).val + 1 = t.cornerGapLength h := by
-    dsimp [gapLast]
-    have := t.cornerGapLength_pos h
-    omega
-  rw [hlast]
-  exact FirstReturn.previousRetained_hit F.orientation.boundaryStep
-    (Set.range t.startFlagEmbedding) (t.retainedStart h)
-
-theorem startGapEquiv_step_inside (hSides : t.ContractsDeletedSides)
-    (h : H.orientation.StartFlag) (i : Fin (t.cornerGapLength h))
-    (hi : i.val + 1 < t.cornerGapLength h) :
-    F.orientation.boundaryStep (t.startGapEquiv hSides ⟨h, i⟩) =
-      t.startGapEquiv hSides ⟨h, ⟨i.val + 1, hi⟩⟩ := by
-  rw [t.startGapEquiv_apply, t.startGapEquiv_apply,
-    t.cornerGapEquiv_val, t.cornerGapEquiv_val]
-  change F.orientation.boundaryStep ((F.orientation.boundaryStep^[i.val + 1]) _) =
-    (F.orientation.boundaryStep^[i.val + 1 + 1]) _
-  exact (Function.iterate_succ_apply' _ _ _).symm
-
 theorem induced_retainedStart (hreturn : t.FirstReturnCompatible)
     (h : H.orientation.StartFlag) :
     FirstReturn.induced F.orientation.boundaryStep (Set.range t.startFlagEmbedding)
@@ -110,16 +84,6 @@ theorem previousRetained_retainedStart (hreturn : t.FirstReturnCompatible)
           (t.retainedStart (H.orientation.boundaryStep h))) = _
   rw [Equiv.apply_symm_apply, t.induced_retainedStart hreturn]
 
-/-- The next original occurrence after a gap's retained side is the first
-literal slot in the next core gap, even when that gap has length one. -/
-theorem startGapEquiv_step_last (hSides : t.ContractsDeletedSides)
-    (hreturn : t.FirstReturnCompatible) (h : H.orientation.StartFlag) :
-    F.orientation.boundaryStep (t.startGapEquiv hSides ⟨h, t.gapLast h⟩) =
-      t.startGapEquiv hSides
-        ⟨H.orientation.boundaryStep h, ⟨0, t.cornerGapLength_pos _⟩⟩ := by
-  rw [t.startGapEquiv_last, t.startGapEquiv_apply, t.cornerGapEquiv_val,
-    t.previousRetained_retainedStart hreturn]
-  rfl
 
 end
 end GinibreProducts.Ribbon.RibbonPruningTransport

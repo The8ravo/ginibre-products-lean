@@ -1,0 +1,12 @@
+Axiom audit and literal theorem statement check.
+The statement check covered Theorem 1.1, both uniform moment bounds, and the two exact cycle counts.
+'GinibreProducts.mainTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.mainSupremum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.traceComparisonWithWishart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre_eq_endpointDiagramCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.RetainedDiagramComparison.defectTerm_eq_sum_endpointDiagramCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.Limits.RetainedGraphIntegral.endpointSectorDiagram_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.RetainedDiagramComparison.retainedEndpointModerateDominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.ActualCycleCounts.oneFaceCycleCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.ActualCycleCounts.twoFaceCycleCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GinibreProducts.coeff_edgeTransfer_neg_log_det_eq_trace_sum' depends on axioms: [propext, Classical.choice, Quot.sound]

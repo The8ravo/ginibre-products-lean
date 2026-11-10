@@ -42,13 +42,6 @@ def sideCoordinates : A.map.Side ≃ FreeSide (sideDimensions A) :=
     sideFace A ((sideCoordinates A).symm q) = q.1 :=
   (congrArg Sigma.fst ((sideCoordinates A).apply_symm_apply q))
 
-theorem sideDimensions_pos (r : Fin s) : 0 < sideDimensions A r := by
-  let σ : A.map.Side := Quotient.mk A.map.sideSetoid (A.marks r)
-  have hσ : sideFace A σ = r := by
-    exact A.map.markedFaceEquiv_mk_mark A.marks A.distinctMarks A.everyFaceMarked r
-  letI : Nonempty (FaceFiber A r) := ⟨⟨σ, hσ⟩⟩
-  exact Nat.card_pos
-
 private theorem sum_face_coordinates {R : Type*} [AddCommMonoid R]
     (m : A.map.Side → R) (r : Fin s) :
     (∑ σ with sideFace A σ = r, m σ) = ∑ i : Fin (sideDimensions A r),
@@ -64,51 +57,19 @@ theorem countOnFace_eq_sum_coordinates (m : A.map.Side → ℕ) (r : Fin s) :
       m ((sideCoordinates A).symm ⟨r, i⟩) :=
   sum_face_coordinates A m r
 
-theorem faceLength_eq_sum_coordinates (y : A.map.Side → ℝ) (r : Fin s) :
-    faceLength A y r = ∑ i : Fin (sideDimensions A r),
-      y ((sideCoordinates A).symm ⟨r, i⟩) :=
-  sum_face_coordinates A y r
-
 private def admissibleCoordinates (n : Fin s → ℕ) :
-    AdmissibleCounts A n ≃ AdmissibleFaceCounts (sideDimensions A) n where
-  toFun m := ⟨fun r i =>
-    let q : FreeSide (sideDimensions A) := ⟨r, i⟩
-    Fin.cast (congrArg (fun f => n f + 1) (sideCoordinates_symm_face A q))
-      (m.val ((sideCoordinates A).symm q)), fun r => by
-        change (∑ i : Fin (sideDimensions A r),
-          (m.val ((sideCoordinates A).symm ⟨r, i⟩)).val) ≤ n r
-        calc
-          _ = countOnFace A (fun σ => (m.val σ).val) r :=
-            (countOnFace_eq_sum_coordinates A (fun σ => (m.val σ).val) r).symm
-          _ ≤ n r := m.property r⟩
-  invFun m := ⟨fun σ =>
-    Fin.cast (congrArg (fun f => n f + 1) (sideCoordinates_face A σ))
-      (m.val (sideCoordinates A σ).1 (sideCoordinates A σ).2), fun r => by
-        rw [countOnFace_eq_sum_coordinates A]
-        let g : FreeSide (sideDimensions A) → ℕ := fun q => (m.val q.1 q.2).val
-        change (∑ i : Fin (sideDimensions A r),
-          g ((sideCoordinates A) ((sideCoordinates A).symm ⟨r, i⟩))) ≤ n r
-        calc
-          _ = ∑ i : Fin (sideDimensions A r), g ⟨r, i⟩ := by
-            apply Finset.sum_congr rfl
-            intro i _
-            exact congrArg g ((sideCoordinates A).apply_symm_apply ⟨r, i⟩)
-          _ ≤ _ := m.property r⟩
-  left_inv m := by
-    apply Subtype.ext
-    funext σ
-    apply Fin.ext
-    change (m.val ((sideCoordinates A).symm ((sideCoordinates A) σ))).val =
-      (m.val σ).val
-    rw [Equiv.symm_apply_apply]
-  right_inv m := by
-    apply Subtype.ext
-    funext r i
-    apply Fin.ext
-    let q : FreeSide (sideDimensions A) := ⟨r, i⟩
-    change (m.val ((sideCoordinates A) ((sideCoordinates A).symm q)).1
-      ((sideCoordinates A) ((sideCoordinates A).symm q)).2).val = (m.val r i).val
-    rw [Equiv.apply_symm_apply]
+    AdmissibleCounts A n ≃ AdmissibleFaceCounts (sideDimensions A) n := by
+  let e : (∀ σ : A.map.Side, Fin (n (sideFace A σ) + 1)) ≃
+      (∀ r : Fin s, Fin (sideDimensions A r) → Fin (n r + 1)) :=
+    ((sideCoordinates A).piCongr' (fun q =>
+      finCongr (congrArg (fun f => n f + 1) (sideCoordinates_symm_face A q)))).trans
+      (Equiv.piCurry fun r _ => Fin (n r + 1))
+  refine e.subtypeEquiv fun m => ?_
+  have hc (r : Fin s) (i : Fin (sideDimensions A r)) :
+      (e m r i).val = (m ((sideCoordinates A).symm ⟨r, i⟩)).val := rfl
+  change (∀ r, countOnFace A (fun σ => (m σ).val) r ≤ n r) ↔
+    ∀ r, (∑ i, (e m r i).val) ≤ n r
+  simp only [countOnFace_eq_sum_coordinates, hc]
 
 /-- The additional coordinate on each face is exactly its marked-corner count. -/
 def literalCoordinates (n : Fin s → ℕ) :
@@ -180,12 +141,6 @@ theorem countOnEdge_eq_sum_coordinates (m : A.map.Side → ℕ) (e : A.map.Edge)
       m ((sideCoordinates A).symm (retainedIncidence A (e, false))) +
       m ((sideCoordinates A).symm (retainedIncidence A (e, true))) :=
   sum_edge_coordinates A m e
-
-theorem edgeLength_eq_sum_coordinates (y : A.map.Side → ℝ) (e : A.map.Edge) :
-    edgeLength A y e =
-      y ((sideCoordinates A).symm (retainedIncidence A (e, false))) +
-      y ((sideCoordinates A).symm (retainedIncidence A (e, true))) :=
-  sum_edge_coordinates A y e
 
 end
 end GinibreProducts.Limits.RetainedGraphIntegral

@@ -1,6 +1,6 @@
 [
   {
-    "file": "GinibreProducts/Main/TraceMomentBound.lean",
+    "file": "GinibreProducts/Main/Theorem.lean",
     "name": "traceComparisonWithWishart",
     "labels": [
       "thm:main"
@@ -15,7 +15,7 @@
     }
   },
   {
-    "file": "GinibreProducts/Main/TraceMomentBound.lean",
+    "file": "GinibreProducts/Main/Theorem.lean",
     "name": "mixedTraceMoments_uniformlyBounded",
     "labels": [
       "thm:main"
@@ -120,7 +120,7 @@
     }
   },
   {
-    "file": "GinibreProducts/Series/FussCatalan.lean",
+    "file": "GinibreProducts/Series/FussCoefficients.lean",
     "name": "fussCatalanSeries_equation",
     "labels": [],
     "role": "supporting-lemma",
@@ -168,7 +168,7 @@
     }
   },
   {
-    "file": "GinibreProducts/Main/ActualTreeComparison.lean",
+    "file": "GinibreProducts/Main/ExceptionalComparisons.lean",
     "name": "defectTerm_neg_one_uniformlyCloseOn_profile",
     "labels": [],
     "role": "related-formal-component",
@@ -268,7 +268,7 @@
     }
   },
   {
-    "file": "GinibreProducts/Main/RetainedEndpointDefect.lean",
+    "file": "GinibreProducts/Main/RetainedEndpointComparison.lean",
     "name": "defectTerm_eq_sum_endpointDiagramCounts",
     "labels": [
       "thm:ft-uniform-tail"
@@ -298,7 +298,7 @@
     }
   },
   {
-    "file": "GinibreProducts/Limits/MarkedCornerFaceBinomial.lean",
+    "file": "GinibreProducts/Limits/RetainedModerateBound.lean",
     "name": "markedCornerFaceSum_le_binomial",
     "labels": [
       "lem:ft-convolution"
@@ -328,7 +328,7 @@
     }
   },
   {
-    "file": "GinibreProducts/Limits/MarkedCornerFaceBinomial.lean",
+    "file": "GinibreProducts/Limits/RetainedModerateBound.lean",
     "name": "markedCornerGraphSum_le_prod_binomial",
     "labels": [
       "lem:agg-uniform-colors"
@@ -401,7 +401,7 @@
       "prop:one-face-cycles"
     ],
     "statementNotes": {
-      "lem:cycle-rooting": "The Lean construction proves exact one- and two-cut matching equivalences and identifies their original counts with the cyclic coefficients. The trace-log identities supply the scalar factors.",
+      "lem:cycle-rooting": "The exact one- and two-face counts follow from the retained marked reconstruction. The determinant-log formulas give the Möbius and annular factors.",
       "prop:one-face-cycles": "The exact tree and Möbius-cycle counts, generating-function coefficient and uniform limits are formalized separately."
     }
   },
@@ -434,7 +434,7 @@
       "prop:annular-count"
     ],
     "statementNotes": {
-      "lem:cycle-rooting": "The Lean construction proves exact one- and two-cut matching equivalences and identifies their original counts with the cyclic coefficients. The trace-log identities supply the scalar factors.",
+      "lem:cycle-rooting": "The exact one- and two-face counts follow from the retained marked reconstruction. The determinant-log formulas give the Möbius and annular factors.",
       "prop:annular-count": "The exact annular matching count, binomial evaluation and uniform profile are formalized separately."
     }
   },
@@ -454,7 +454,7 @@
     }
   },
   {
-    "file": "GinibreProducts/Exceptional/CycleGeneratingFunction.lean",
+    "file": "GinibreProducts/Series/CycleOneFaceBridge.lean",
     "name": "oneFaceCycleCoefficient_eq_generatingFunction",
     "labels": [
       "prop:one-face-cycles"
@@ -478,7 +478,7 @@
     "statementNotes": {}
   },
   {
-    "file": "GinibreProducts/Exceptional/CycleBinomial.lean",
+    "file": "GinibreProducts/Exceptional/CycleCoefficients.lean",
     "name": "twoFaceCycleCoefficient_eq_closedForm",
     "labels": [
       "prop:annular-count"
@@ -667,7 +667,7 @@
     "statementNotes": {}
   },
   {
-    "file": "GinibreProducts/Series/FussCatalan.lean",
+    "file": "GinibreProducts/Series/FussCoefficients.lean",
     "name": "fussCatalanSeries",
     "labels": [],
     "role": "definition",
@@ -676,7 +676,7 @@
     "statementNotes": {}
   },
   {
-    "file": "GinibreProducts/Series/FussCatalan.lean",
+    "file": "GinibreProducts/Series/FussCoefficients.lean",
     "name": "fussCatalanSeriesOver",
     "labels": [],
     "role": "definition",
@@ -793,33 +793,6 @@
     "statementNotes": {}
   },
   {
-    "file": "GinibreProducts/Series/GenericCycleLog.lean",
-    "name": "genericCycleTraceLog",
-    "labels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Series/CycleEndToEnd.lean",
-    "name": "cycleBivariateOperator",
-    "labels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Series/MatrixTraceLog.lean",
-    "name": "genericCycleTraceLog_eq_neg_logOf_det_one_sub",
-    "labels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
     "file": "GinibreProducts/Exceptional/CycleCoefficients.lean",
     "name": "twoFaceCycleCoefficient",
     "labels": [],
@@ -919,7 +892,7 @@
     "statementNotes": {}
   },
   {
-    "file": "GinibreProducts/Series/FussCatalan.lean",
+    "file": "GinibreProducts/Series/FussCoefficients.lean",
     "name": "constantCoeff_fussCatalanSeries",
     "labels": [],
     "role": "component",
@@ -928,7 +901,7 @@
     "statementNotes": {}
   },
   {
-    "file": "GinibreProducts/Series/FussCatalan.lean",
+    "file": "GinibreProducts/Series/FussCoefficients.lean",
     "name": "existsUnique_fussCatalanSeries",
     "labels": [],
     "role": "component",
@@ -937,7 +910,7 @@
     "statementNotes": {}
   },
   {
-    "file": "GinibreProducts/Series/FussCatalan.lean",
+    "file": "GinibreProducts/Series/FussCoefficients.lean",
     "name": "fussCatalanSeriesOver_equation",
     "labels": [],
     "role": "component",
@@ -955,7 +928,7 @@
     "statementNotes": {}
   },
   {
-    "file": "GinibreProducts/Series/FussCatalan.lean",
+    "file": "GinibreProducts/Series/FussCoefficients.lean",
     "name": "coeff_fussCatalanSeriesOver",
     "labels": [],
     "role": "component",
@@ -1108,81 +1081,6 @@
     "statementNotes": {}
   },
   {
-    "file": "GinibreProducts/Ribbon/CycleCutPacketEquiv.lean",
-    "name": "oneCutFibrePacketEquiv",
-    "labels": [
-      "lem:cycle-rooting"
-    ],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "statementLabels": [
-      "lem:cycle-rooting"
-    ],
-    "statementNotes": {
-      "lem:cycle-rooting": "The Lean construction proves exact one- and two-cut matching equivalences and identifies their original counts with the cyclic coefficients. The trace-log identities supply the scalar factors."
-    }
-  },
-  {
-    "file": "GinibreProducts/Series/CycleEndToEnd.lean",
-    "name": "oneFaceCycleFromTrace_cycleDiagonalOperator",
-    "labels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Series/MatrixTraceLog.lean",
-    "name": "oneFaceCycleFromTrace_eq_neg_logOf_det_one_sub",
-    "labels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Ribbon/CycleCutPacketEquiv.lean",
-    "name": "twoFalseCutFibrePacketEquiv",
-    "labels": [
-      "lem:cycle-rooting"
-    ],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "statementLabels": [
-      "lem:cycle-rooting"
-    ],
-    "statementNotes": {
-      "lem:cycle-rooting": "The Lean construction proves exact one- and two-cut matching equivalences and identifies their original counts with the cyclic coefficients. The trace-log identities supply the scalar factors."
-    }
-  },
-  {
-    "file": "GinibreProducts/Ribbon/TraceCycleReflection.lean",
-    "name": "traceTwoFaceOrientationEquiv",
-    "labels": [],
-    "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Series/CycleEndToEnd.lean",
-    "name": "twoFaceCycleFromTrace_cycleBivariateOperator",
-    "labels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Series/MatrixTraceLog.lean",
-    "name": "twoFaceCycleFromTrace_eq_neg_logOf_det_one_sub",
-    "labels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
     "file": "GinibreProducts/Series/CycleOneFaceBridge.lean",
     "name": "oneFaceCycleCoefficient_eq_diagonalLog",
     "labels": [],
@@ -1201,7 +1099,7 @@
     "statementNotes": {}
   },
   {
-    "file": "GinibreProducts/Exceptional/TreeScale.lean",
+    "file": "GinibreProducts/Exceptional/TreeUniform.lean",
     "name": "tree_prefactor_eq_critical_scale",
     "labels": [],
     "role": "component",
@@ -1219,7 +1117,7 @@
     "statementNotes": {}
   },
   {
-    "file": "GinibreProducts/Main/ActualCycleComparison.lean",
+    "file": "GinibreProducts/Main/ExceptionalComparisons.lean",
     "name": "defectTerm_zero_uniformlyCloseOn_profile",
     "labels": [],
     "role": "component",
@@ -1228,7 +1126,7 @@
     "statementNotes": {}
   },
   {
-    "file": "GinibreProducts/Exceptional/CycleBinomial.lean",
+    "file": "GinibreProducts/Exceptional/CycleCoefficients.lean",
     "name": "twoFaceCycle_binomial_telescope",
     "labels": [],
     "role": "component",
@@ -1447,7 +1345,7 @@
     }
   },
   {
-    "file": "GinibreProducts/Series/FussCatalan.lean",
+    "file": "GinibreProducts/Series/FussCoefficients.lean",
     "name": "fussCatalanSeries_equation_unique",
     "labels": [
       "lem:tree-full"
@@ -1781,7 +1679,7 @@
     }
   },
   {
-    "file": "GinibreProducts/Ribbon/TraceRetainedMarkedNaturality.lean",
+    "file": "GinibreProducts/Ribbon/RetainedReductionAcceptance.lean",
     "name": "exists_markedComparison",
     "labels": [],
     "role": "component",
@@ -1790,7 +1688,7 @@
     "statementNotes": {}
   },
   {
-    "file": "GinibreProducts/Ribbon/TraceRetainedMarkedNaturality.lean",
+    "file": "GinibreProducts/Ribbon/RetainedReductionAcceptance.lean",
     "name": "retained_standardCharts_class_eq",
     "labels": [
       "def:diagram-function"
@@ -1955,7 +1853,7 @@
     }
   },
   {
-    "file": "GinibreProducts/Ribbon/RetainedLeadingGraphs.lean",
+    "file": "GinibreProducts/Ribbon/ActualMarkedVertexRange.lean",
     "name": "edge_eq_leading_iff",
     "labels": [
       "def:reduced",
@@ -1976,7 +1874,7 @@
     }
   },
   {
-    "file": "GinibreProducts/Ribbon/RetainedLeadingGraphs.lean",
+    "file": "GinibreProducts/Ribbon/ActualMarkedVertexRange.lean",
     "name": "vertex_eq_leading_of_edge_eq",
     "labels": [
       "lem:diagram-size"
@@ -2084,27 +1982,6 @@
     }
   },
   {
-    "file": "GinibreProducts/Ribbon/RetainedTracePacketCounting.lean",
-    "name": "natCard_fibre",
-    "labels": [
-      "prop:reconstruction",
-      "cor:raney-reconstruction",
-      "lem:ft-convolution"
-    ],
-    "role": "component",
-    "note": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities.",
-    "statementLabels": [
-      "prop:reconstruction",
-      "cor:raney-reconstruction",
-      "lem:ft-convolution"
-    ],
-    "statementNotes": {
-      "prop:reconstruction": "The endpoint product counts the actual retained matching fibre. The packet bijection and local pointing counts implement the restoration choices.",
-      "cor:raney-reconstruction": "The unpointed Fuss–Catalan power coefficient and the local pointing count supply the Raney factors in the finite reconstruction sum.",
-      "lem:ft-convolution": "These results count the retained fibre by local corner data and give an estimate for sums on a constrained face. The exact November face convolution also inserts its aggregated edge kernels."
-    }
-  },
-  {
     "file": "GinibreProducts/Ribbon/RetainedEndpointKernel.lean",
     "name": "natCard_fibre_eq_endpointDiagramCount",
     "labels": [
@@ -2112,21 +1989,6 @@
     ],
     "role": "proof",
     "note": "The actual retained matching fibre has cardinality equal to the endpoint kernel product summed over assignments and face allocations.",
-    "statementLabels": [
-      "prop:reconstruction"
-    ],
-    "statementNotes": {
-      "prop:reconstruction": "The endpoint product counts the actual retained matching fibre. The packet bijection and local pointing counts implement the restoration choices."
-    }
-  },
-  {
-    "file": "GinibreProducts/Ribbon/RetainedTracePacketCounting.lean",
-    "name": "natCard_packetAt",
-    "labels": [
-      "prop:reconstruction"
-    ],
-    "role": "component",
-    "note": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities.",
     "statementLabels": [
       "prop:reconstruction"
     ],
@@ -2409,6 +2271,105 @@
     "labels": [],
     "role": "proof",
     "note": "For two increasing endpoints, the first upper turn gives the entire kernel.",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Exceptional/ActualCycleCounts.lean",
+    "name": "oneFaceCycleCount_eq_diagonalLog",
+    "labels": [
+      "lem:cycle-rooting"
+    ],
+    "role": "proof",
+    "note": "The first theorem is the displayed exact count as n/2 times the diagonal logarithmic determinant coefficient of the unit-step transfer. The second computes the same count by retaining the marked bivalent vertex.",
+    "statementLabels": [
+      "lem:cycle-rooting"
+    ],
+    "statementNotes": {
+      "lem:cycle-rooting": "The exact one- and two-face counts follow from the retained marked reconstruction. The determinant-log formulas give the Möbius and annular factors."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/BivalentOneFaceEndpoint.lean",
+    "name": "endpointDiagramCount_oneFace_eq_trace",
+    "labels": [],
+    "role": "component",
+    "note": "The first theorem is the displayed exact count as n/2 times the diagonal logarithmic determinant coefficient of the unit-step transfer. The second computes the same count by retaining the marked bivalent vertex.",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Exceptional/ActualCycleCounts.lean",
+    "name": "twoFaceCycleCount_eq_determinantLog",
+    "labels": [
+      "lem:cycle-rooting"
+    ],
+    "role": "proof",
+    "note": "The first theorem is the displayed exact count as 2n₁n₂ times the logarithmic determinant coefficient of the unit-step transfer. The other two are the same-vertex and distinct-vertex marked cases.",
+    "statementLabels": [
+      "lem:cycle-rooting"
+    ],
+    "statementNotes": {
+      "lem:cycle-rooting": "The exact one- and two-face counts follow from the retained marked reconstruction. The determinant-log formulas give the Möbius and annular factors."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/AnnulusEndpointEvaluation.lean",
+    "name": "loopEndpointCount_eq_trace",
+    "labels": [],
+    "role": "component",
+    "note": "The first theorem is the displayed exact count as 2n₁n₂ times the logarithmic determinant coefficient of the unit-step transfer. The other two are the same-vertex and distinct-vertex marked cases.",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Ribbon/AnnulusEndpointEvaluation.lean",
+    "name": "twoVertexEndpointCount_eq_trace",
+    "labels": [],
+    "role": "component",
+    "note": "The first theorem is the displayed exact count as 2n₁n₂ times the logarithmic determinant coefficient of the unit-step transfer. The other two are the same-vertex and distinct-vertex marked cases.",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Ribbon/BivalentMarkedMaps.lean",
+    "name": "retainedMapIndexZeroOneEquiv",
+    "labels": [],
+    "role": "component",
+    "note": "The exact count proof uses retained marked reconstruction. It does not need the former auxiliary cut-packet type.",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Ribbon/BivalentMarkedMaps.lean",
+    "name": "retainedMapIndexZeroTwoEquiv",
+    "labels": [],
+    "role": "component",
+    "note": "The exact count proof reindexes the four annular marked classes by two bits.",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Ribbon/BivalentMarkedMaps.lean",
+    "name": "isEmpty_retainedMapIndex_zero_of_three_le",
+    "labels": [
+      "lem:cycle-rooting"
+    ],
+    "role": "component",
+    "note": "There are no retained zero-defect diagrams with three or more faces.",
+    "statementLabels": [
+      "lem:cycle-rooting"
+    ],
+    "statementNotes": {
+      "lem:cycle-rooting": "The exact one- and two-face counts follow from the retained marked reconstruction. The determinant-log formulas give the Möbius and annular factors."
+    }
+  },
+  {
+    "file": "GinibreProducts/Series/CycleEndpointCoefficients.lean",
+    "name": "coeff_edgeTransfer_neg_log_det_eq_trace_sum",
+    "labels": [],
+    "role": "proof",
+    "note": "For each outer degree n, the coefficient of −log det(I − T) equals the sum of the coefficients of the trace powers of T, weighted by 1/r and cut off at 2Kn.",
     "statementLabels": [],
     "statementNotes": {}
   }

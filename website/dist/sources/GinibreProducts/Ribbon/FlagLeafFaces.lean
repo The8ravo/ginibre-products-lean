@@ -1,4 +1,5 @@
 import GinibreProducts.Ribbon.FlagLeafPruning
+import Mathlib.Data.Setoid.Basic
 
 /-!
 # Face and corner transport under actual leaf removal
@@ -43,17 +44,13 @@ theorem old_face_raw1 (f : D.Alive) : M.faceSetoid f.val (D.raw1 f.val) := by
 
 /-- Inclusion of surviving flags preserves actual face paths. -/
 theorem old_face_of_new_face {f g : D.Alive}
-    (h : D.map.faceSetoid f g) : M.faceSetoid f.val g.val := by
-  change Relation.EqvGen
-    (fun f g : D.Alive => D.map.r0 f = g ∨ D.map.r1 f = g) f g at h
-  induction h with
-  | rel f g h =>
+    (h : D.map.faceSetoid f g) : M.faceSetoid f.val g.val :=
+  Setoid.eqvGen_le (r := fun f g : D.Alive => D.map.r0 f = g ∨ D.map.r1 f = g)
+    (s := Setoid.comap Subtype.val M.faceSetoid)
+    (fun f _ h => by
       rcases h with rfl | rfl
       · exact M.face_r0 f.val
-      · exact D.old_face_raw1 f
-  | refl f => exact M.faceSetoid.refl _
-  | symm f g _ ih => exact M.faceSetoid.symm ih
-  | trans f g h _ _ hfg hgh => exact M.faceSetoid.trans hfg hgh
+      · exact D.old_face_raw1 f) h
 
 /-- An old corner either collapses to one flag or becomes a new corner.
 This is stronger than the corresponding assertion about face paths. -/
@@ -110,7 +107,6 @@ theorem retract_face_r1 (f : α) :
     D.map.r1 (D.retract f) = D.retract (M.r1 f) at h
   rcases h with h | h
   · rw [← h]
-    exact D.map.faceSetoid.refl _
   · rw [← h]
     exact D.map.face_r1 _
 
@@ -144,23 +140,18 @@ theorem retract_face_r0 (f : α) :
     D.map.r0 (D.retract f) = D.retract (M.r0 f) at h
   rcases h with h | h
   · rw [← h]
-    exact D.map.faceSetoid.refl _
   · rw [← h]
     exact D.map.face_r0 _
 
 /-- The retraction sends every old face path to a new face path. -/
 theorem new_face_of_old_face {f g : α} (h : M.faceSetoid f g) :
-    D.map.faceSetoid (D.retract f) (D.retract g) := by
-  change Relation.EqvGen
-    (fun f g : α => M.r0 f = g ∨ M.r1 f = g) f g at h
-  induction h with
-  | rel f g h =>
+    D.map.faceSetoid (D.retract f) (D.retract g) :=
+  Setoid.eqvGen_le (r := fun f g : α => M.r0 f = g ∨ M.r1 f = g)
+    (s := Setoid.comap D.retract D.map.faceSetoid)
+    (fun f _ h => by
       rcases h with rfl | rfl
       · exact D.retract_face_r0 f
-      · exact D.retract_face_r1 f
-  | refl f => exact D.map.faceSetoid.refl _
-  | symm f g _ ih => exact D.map.faceSetoid.symm ih
-  | trans f g h _ _ hfg hgh => exact D.map.faceSetoid.trans hfg hgh
+      · exact D.retract_face_r1 f) h
 
 /-- Inclusion of surviving flags induces a map from new faces to old faces. -/
 noncomputable def faceToOld : D.map.Face → M.Face :=
@@ -219,12 +210,6 @@ noncomputable def cornerFromOld : M.Corner → D.map.Corner :=
       Quotient.mk D.map.cornerSetoid f := by
   rw [D.cornerFromOld_mk, D.retract_alive f]
 
-theorem cornerFromOld_surjective : Function.Surjective D.cornerFromOld := by
-  intro q
-  induction q using Quotient.inductionOn with
-  | h f =>
-    exact ⟨Quotient.mk M.cornerSetoid f.val, D.cornerFromOld_mk_alive f⟩
-
 /-- The transported corner lies on the corresponding preserved face. -/
 theorem cornerFace_cornerFromOld (q : M.Corner) :
     D.map.cornerFace (D.cornerFromOld q) = D.faceEquiv (M.cornerFace q) := by
@@ -252,187 +237,5 @@ noncomputable def attachmentCorner : D.map.Corner :=
   apply Subtype.ext
   change D.raw1 (D.retract D.b).val = D.x
   rw [D.retract_val_b, D.raw1_y]
-
-/-- Exactly the three old corners touching the removed edge merge at the
-new attachment corner.  This counts occurrences, even on a repeated face. -/
-theorem cornerFromOld_eq_attachment_iff (q : M.Corner) :
-    D.cornerFromOld q = D.attachmentCorner ↔
-      q = Quotient.mk M.cornerSetoid D.c ∨
-      q = Quotient.mk M.cornerSetoid D.a ∨
-      q = Quotient.mk M.cornerSetoid D.b := by
-  induction q using Quotient.inductionOn with
-  | h f =>
-    constructor
-    · intro h
-      by_cases hf : D.removed f
-      · rcases hf with rfl | rfl | rfl | rfl
-        · exact Or.inl rfl
-        · exact Or.inl (Quotient.sound (Or.inr D.r1_tip))
-        · exact Or.inr (Or.inl rfl)
-        · exact Or.inr (Or.inr rfl)
-      · have hr := Quotient.exact h
-        change D.retract f = ⟨D.x, D.x_alive⟩ ∨
-          D.map.r1 (D.retract f) = ⟨D.x, D.x_alive⟩ at hr
-        rcases hr with hr | hr
-        · have heq : f = D.x := by
-            have hv := congrArg Subtype.val hr
-            rw [D.retract_val_of_alive hf] at hv
-            exact hv
-          subst f
-          exact Or.inr (Or.inl (Quotient.sound (Or.inr D.r1_x)))
-        · have heq : f = D.y := by
-            have hv := congrArg Subtype.val hr
-            change D.raw1 (D.retract f).val = D.x at hv
-            rw [D.retract_val_of_alive hf] at hv
-            have hh := congrArg D.raw1 hv
-            rw [D.raw1_involutive, D.raw1_x] at hh
-            exact hh
-          subst f
-          exact Or.inr (Or.inr (Quotient.sound (Or.inr D.r1_y)))
-    · intro h
-      rcases h with h | h | h
-      · rw [h]
-        exact D.cornerFromOld_c
-      · rw [h]
-        exact D.cornerFromOld_a
-      · rw [h]
-        exact D.cornerFromOld_b
-
-theorem old_corner_c_ne_a :
-    (Quotient.mk M.cornerSetoid D.c : M.Corner) ≠
-      Quotient.mk M.cornerSetoid D.a := by
-  intro h
-  have hr := Quotient.exact h
-  change D.c = D.a ∨ M.r1 D.c = D.a at hr
-  rcases hr with hr | hr
-  · exact D.a_ne_c hr.symm
-  · rw [D.r1_c] at hr
-    exact D.a_ne_tip hr.symm
-
-theorem old_corner_c_ne_b :
-    (Quotient.mk M.cornerSetoid D.c : M.Corner) ≠
-      Quotient.mk M.cornerSetoid D.b := by
-  intro h
-  have hr := Quotient.exact h
-  change D.c = D.b ∨ M.r1 D.c = D.b at hr
-  rcases hr with hr | hr
-  · exact D.b_ne_c hr.symm
-  · rw [D.r1_c] at hr
-    exact D.b_ne_tip hr.symm
-
-theorem old_corner_a_ne_b :
-    (Quotient.mk M.cornerSetoid D.a : M.Corner) ≠
-      Quotient.mk M.cornerSetoid D.b := by
-  intro h
-  have hr := Quotient.exact h
-  change D.a = D.b ∨ M.r1 D.a = D.b at hr
-  rcases hr with hr | hr
-  · exact D.b_ne_a hr.symm
-  · exact D.x_ne_b hr
-
-/-- Away from the merged corner, a representative survives and the old
-corner involution is retained at that representative. -/
-theorem cornerFromOld_ne_attachment_conditions (f : α)
-    (h : D.cornerFromOld (Quotient.mk M.cornerSetoid f) ≠ D.attachmentCorner) :
-    ¬ D.removed f ∧ f ≠ D.x ∧ f ≠ D.y := by
-  have hnot : ¬ ((Quotient.mk M.cornerSetoid f : M.Corner) =
-      Quotient.mk M.cornerSetoid D.c ∨
-    Quotient.mk M.cornerSetoid f = Quotient.mk M.cornerSetoid D.a ∨
-    Quotient.mk M.cornerSetoid f = Quotient.mk M.cornerSetoid D.b) := by
-    intro hh
-    exact h ((D.cornerFromOld_eq_attachment_iff _).mpr hh)
-  refine ⟨?_, ?_, ?_⟩
-  · intro hf
-    rcases hf with rfl | rfl | rfl | rfl
-    · exact hnot (Or.inl rfl)
-    · exact hnot (Or.inl (Quotient.sound (Or.inr D.r1_tip)))
-    · exact hnot (Or.inr (Or.inl rfl))
-    · exact hnot (Or.inr (Or.inr rfl))
-  · intro hf
-    subst f
-    exact hnot (Or.inr (Or.inl (Quotient.sound (Or.inr D.r1_x))))
-  · intro hf
-    subst f
-    exact hnot (Or.inr (Or.inr (Quotient.sound (Or.inr D.r1_y))))
-
-/-- Each corner other than the attachment has exactly one old preimage. -/
-theorem cornerFromOld_injective_off_attachment {q q' : M.Corner}
-    (hq : D.cornerFromOld q ≠ D.attachmentCorner)
-    (hq' : D.cornerFromOld q' ≠ D.attachmentCorner)
-    (h : D.cornerFromOld q = D.cornerFromOld q') : q = q' := by
-  induction q using Quotient.inductionOn with
-  | h f =>
-    induction q' using Quotient.inductionOn with
-    | h g =>
-      obtain ⟨hf, hfx, hfy⟩ := D.cornerFromOld_ne_attachment_conditions f hq
-      obtain ⟨hg, _, _⟩ := D.cornerFromOld_ne_attachment_conditions g hq'
-      have hr := Quotient.exact h
-      change D.retract f = D.retract g ∨
-        D.map.r1 (D.retract f) = D.retract g at hr
-      apply Quotient.sound
-      change f = g ∨ M.r1 f = g
-      rcases hr with hr | hr
-      · apply Or.inl
-        have hv := congrArg Subtype.val hr
-        rw [D.retract_val_of_alive hf, D.retract_val_of_alive hg] at hv
-        exact hv
-      · apply Or.inr
-        have hv := congrArg Subtype.val hr
-        change D.raw1 (D.retract f).val = (D.retract g).val at hv
-        rw [D.retract_val_of_alive hf, D.retract_val_of_alive hg,
-          D.raw1_eq_r1_of_ne hf hfx hfy] at hv
-        exact hv
-
-/-- Equality after corner transport identifies precisely the three old
-attachment corners and makes no other identification. -/
-theorem cornerFromOld_eq_iff (q q' : M.Corner) :
-    D.cornerFromOld q = D.cornerFromOld q' ↔ q = q' ∨
-      ((q = Quotient.mk M.cornerSetoid D.c ∨
-        q = Quotient.mk M.cornerSetoid D.a ∨
-        q = Quotient.mk M.cornerSetoid D.b) ∧
-       (q' = Quotient.mk M.cornerSetoid D.c ∨
-        q' = Quotient.mk M.cornerSetoid D.a ∨
-        q' = Quotient.mk M.cornerSetoid D.b)) := by
-  constructor
-  · intro h
-    by_cases hq : D.cornerFromOld q = D.attachmentCorner
-    · exact Or.inr ⟨(D.cornerFromOld_eq_attachment_iff q).mp hq,
-        (D.cornerFromOld_eq_attachment_iff q').mp (h.symm.trans hq)⟩
-    · have hq' : D.cornerFromOld q' ≠ D.attachmentCorner := by
-        intro hh
-        exact hq (h.trans hh)
-      exact Or.inl (D.cornerFromOld_injective_off_attachment hq hq' h)
-  · intro h
-    rcases h with rfl | ⟨hq, hq'⟩
-    · rfl
-    · exact ((D.cornerFromOld_eq_attachment_iff q).mpr hq).trans
-        ((D.cornerFromOld_eq_attachment_iff q').mpr hq').symm
-
-/-- Side occurrences also transport; a removed side retracts to a flag. -/
-noncomputable def sideFromOld : M.Side → D.map.Side :=
-  Quotient.lift (fun f => Quotient.mk D.map.sideSetoid (D.retract f)) (by
-    intro f g h
-    apply Quotient.sound
-    change f = g ∨ M.r0 f = g at h
-    rcases h with rfl | rfl
-    · exact D.map.sideSetoid.refl _
-    · exact D.retract_side_r0 f)
-
-@[simp] theorem sideFromOld_mk_alive (f : D.Alive) :
-    D.sideFromOld (Quotient.mk M.sideSetoid f.val) =
-      Quotient.mk D.map.sideSetoid f := by
-  change Quotient.mk D.map.sideSetoid (D.retract f.val) = _
-  rw [D.retract_alive f]
-
-theorem sideFromOld_surjective : Function.Surjective D.sideFromOld := by
-  intro q
-  induction q using Quotient.inductionOn with
-  | h f =>
-    exact ⟨Quotient.mk M.sideSetoid f.val, D.sideFromOld_mk_alive f⟩
-
-theorem sideFace_sideFromOld (q : M.Side) :
-    D.map.sideFace (D.sideFromOld q) = D.faceEquiv (M.sideFace q) := by
-  induction q using Quotient.inductionOn with
-  | h f => rfl
 
 end GinibreProducts.Ribbon.FlagMap.LocalLeafData

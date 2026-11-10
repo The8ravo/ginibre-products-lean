@@ -1,4 +1,4 @@
-import GinibreProducts.Ribbon.FlagIsoIncidence
+import GinibreProducts.Ribbon.FlagIsoDegree
 
 /-!
 # Relabelling actual signed polygon maps

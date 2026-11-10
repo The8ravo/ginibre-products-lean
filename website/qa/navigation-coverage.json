@@ -1,27 +1,27 @@
 {
   "status": "passed",
   "scope": "Exact navigation/source/document audit; not a Lean compilation certificate",
-  "sourceSha256": "82efdace9961b8b28cd1be20ed4637bb4d9aff1bc0e9104e142cf555d8926097",
+  "sourceSha256": "1f1ee5a2cba0c6943e11be3e91ecc4853085a526b3dd1aa4a91192ae3333e3a4",
   "originalRecoveredByteExactly": true,
   "originalSha256": "fbe91cd42a91c3ca656d7bb04a3c9bec1c3f55311386a3a9ee179d02a2e1945c",
   "mathematicalContentChanged": false,
   "baselineScope": "Author manuscript; unchanged by the annotation step",
   "historicalMainTheoremUnchanged": false,
   "symbolCount": 25,
-  "symbolsWithInlineLinks": 16,
-  "glossaryOnlySymbols": 9,
-  "inlineSymbolLinkCount": 263,
-  "equationCount": 43,
-  "numberedEquationCount": 43,
+  "symbolsWithInlineLinks": 17,
+  "glossaryOnlySymbols": 8,
+  "inlineSymbolLinkCount": 272,
+  "equationCount": 44,
+  "numberedEquationCount": 44,
   "unlabeledDisplayCount": 0,
   "equationRoles": {
     "definition": 7,
-    "component": 21,
-    "identity": 14,
+    "component": 19,
+    "identity": 17,
     "proof": 1
   },
-  "checkedUniqueDeclarations": 139,
-  "checkedSourceFiles": 59,
+  "checkedUniqueDeclarations": 134,
+  "checkedSourceFiles": 49,
   "targetHashesAndSignaturesChecked": true,
   "unlinkedResearchItems": [
     {
@@ -106,8 +106,8 @@
         728,
         761,
         762,
-        1999,
-        2027
+        2000,
+        2028
       ]
     },
     {
@@ -140,9 +140,9 @@
         639,
         656,
         967,
-        1950,
-        2011,
-        2039
+        1951,
+        2012,
+        2040
       ]
     },
     {
@@ -169,9 +169,9 @@
       "sourceLines": [
         593,
         603,
-        1688,
-        1690,
-        1692
+        1684,
+        1686,
+        1688
       ]
     },
     {
@@ -204,27 +204,27 @@
         635,
         639,
         671,
-        1658,
-        1660,
-        1663,
-        1665,
-        1676,
+        1654,
+        1656,
+        1659,
+        1661,
+        1672,
+        1678,
+        1680,
         1682,
-        1684,
-        1686,
-        1692,
-        1727,
-        1741,
-        1749,
-        1779,
-        1801,
-        1926,
-        1960,
-        1980,
-        2005,
-        2011,
-        2019,
-        2025
+        1688,
+        1723,
+        1737,
+        1745,
+        1775,
+        1797,
+        1927,
+        1961,
+        1981,
+        2006,
+        2012,
+        2020,
+        2026
       ]
     },
     {
@@ -253,7 +253,7 @@
         601,
         864,
         866,
-        2011
+        2012
       ]
     },
     {
@@ -302,7 +302,7 @@
       "occurrenceCount": 2,
       "sourceLines": [
         603,
-        2005
+        2006
       ]
     },
     {
@@ -405,11 +405,11 @@
         866,
         1147,
         1190,
-        1464,
-        1496,
-        1663,
-        1665,
-        1729
+        1461,
+        1493,
+        1659,
+        1661,
+        1725
       ]
     },
     {
@@ -420,7 +420,7 @@
         "GinibreProducts.Ribbon.TraceRetainedClassFibre.Fibre",
         "GinibreProducts.Ribbon.TraceRetainedClassFibre.classIndex",
         "GinibreProducts.Ribbon.TraceRetainedClassFibre.fibreEquivPacketAt",
-        "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre"
+        "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre_eq_endpointDiagramCount"
       ],
       "scopeLabels": [
         "def:diagram-function"
@@ -434,7 +434,7 @@
         "GinibreProducts.Ribbon.TraceRetainedClassFibre.Fibre",
         "GinibreProducts.Ribbon.TraceRetainedClassFibre.classIndex",
         "GinibreProducts.Ribbon.TraceRetainedClassFibre.fibreEquivPacketAt",
-        "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre"
+        "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre_eq_endpointDiagramCount"
       ],
       "occurrenceCount": 7,
       "sourceLines": [
@@ -442,9 +442,9 @@
         866,
         886,
         1192,
-        1235,
-        1665,
-        1729
+        1233,
+        1661,
+        1725
       ]
     },
     {
@@ -520,20 +520,20 @@
         1063,
         1076,
         1160,
+        1216,
         1218,
         1220,
-        1222,
-        1250,
-        1287,
-        1289,
-        1355,
-        1470,
-        1471,
+        1247,
+        1284,
+        1286,
+        1352,
+        1467,
+        1468,
         1820,
-        1900,
-        1902,
-        1944,
-        1946
+        1901,
+        1903,
+        1945,
+        1947
       ]
     },
     {
@@ -584,19 +584,19 @@
         886,
         965,
         967,
-        1250,
-        1544,
-        1665,
-        1729,
-        1781,
-        1799,
-        1801,
-        1810,
-        1918,
+        1247,
+        1541,
+        1661,
+        1725,
+        1777,
+        1795,
+        1797,
+        1806,
         1919,
-        1928,
-        1958,
-        1974
+        1920,
+        1929,
+        1959,
+        1975
       ]
     },
     {
@@ -624,7 +624,7 @@
       "occurrenceCount": 2,
       "sourceLines": [
         965,
-        1250
+        1247
       ]
     },
     {
@@ -653,29 +653,36 @@
     },
     {
       "id": "cycle-trace-log",
-      "tex": "\\mathcal L_K(u,v)",
+      "tex": "L_K(u,v)",
       "title": "Formal two-variable cyclic trace logarithm",
       "qualifiedNames": [
-        "GinibreProducts.genericCycleTraceLog",
-        "GinibreProducts.cycleBivariateOperator",
-        "GinibreProducts.genericCycleTraceLog_eq_neg_logOf_det_one_sub"
+        "GinibreProducts.edgeTransfer",
+        "GinibreProducts.coeff_edgeTransfer_neg_log_det_eq_trace_sum"
       ],
       "scopeLabels": [
         "eq:cycle-log"
       ],
-      "note": "The exact object is genericCycleTraceLog (cycleBivariateOperator K), with u the outer variable and v in the coefficient power-series ring. The first name defines the finite coefficientwise trace sum, the second supplies D_K B_K, and the third proves the determinant-log identity under zero outer constant coefficients. cycleTraceLog alone is the univariate rational specialization, so it is not by itself the exact two-variable definition.",
+      "note": "For each outer degree n, the coefficient of −log det(I − T) equals the sum of the coefficients of the trace powers of T, weighted by 1/r and cut off at 2Kn.",
       "role": "definition",
       "match": [
-        "\\mathcal L_K(u,v)",
-        "\\mathcal L_K"
+        "L_K(u,v)",
+        "L_K"
       ],
       "leanAnchorIds": [
-        "GinibreProducts.genericCycleTraceLog",
-        "GinibreProducts.cycleBivariateOperator",
-        "GinibreProducts.genericCycleTraceLog_eq_neg_logOf_det_one_sub"
+        "GinibreProducts.edgeTransfer",
+        "GinibreProducts.coeff_edgeTransfer_neg_log_det_eq_trace_sum"
       ],
-      "occurrenceCount": 0,
-      "sourceLines": []
+      "occurrenceCount": 9,
+      "sourceLines": [
+        1812,
+        1818,
+        1833,
+        1834,
+        1894,
+        1943,
+        1991,
+        1993
+      ]
     },
     {
       "id": "model-product-matrix",
@@ -706,8 +713,8 @@
         654,
         656,
         658,
-        2031,
-        2039
+        2032,
+        2040
       ]
     },
     {
@@ -754,33 +761,33 @@
         1121,
         1125,
         1186,
-        1253,
-        1258,
-        1259,
-        1268,
-        1285,
-        1287,
-        1289,
+        1250,
+        1255,
+        1256,
+        1265,
+        1282,
+        1284,
+        1286,
+        1290,
+        1292,
         1293,
         1295,
-        1296,
-        1298,
+        1297,
         1300,
-        1303,
-        1305,
-        1307,
-        1311,
-        1318,
-        1319,
-        1328,
-        1336,
-        1386,
-        1390,
-        1394,
-        1428,
-        1432,
-        1440,
-        1532,
+        1302,
+        1304,
+        1308,
+        1315,
+        1316,
+        1325,
+        1333,
+        1383,
+        1387,
+        1391,
+        1425,
+        1429,
+        1437,
+        1529,
         1822
       ]
     },
@@ -806,13 +813,13 @@
       ],
       "occurrenceCount": 8,
       "sourceLines": [
-        1224,
-        1236,
-        1268,
-        1336,
-        1341,
-        1353,
-        1394
+        1222,
+        1234,
+        1265,
+        1333,
+        1338,
+        1350,
+        1391
       ]
     }
   ],
@@ -1055,7 +1062,7 @@
         "GinibreProducts.marked_sideFactor_coefficient_atom_bound"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1364
+      "annotationLine": 1361
     },
     {
       "label": "eq:marked-asym",
@@ -1073,7 +1080,7 @@
         "GinibreProducts.marked_sideFactor_coefficient_relative_error"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1372
+      "annotationLine": 1369
     },
     {
       "label": "eq:ft-graph-integral",
@@ -1093,7 +1100,7 @@
         "GinibreProducts.Limits.RetainedGraphIntegral.side_card"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1598
+      "annotationLine": 1594
     },
     {
       "label": "eq:ft-moderate-tail",
@@ -1115,7 +1122,7 @@
         "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1736
+      "annotationLine": 1732
     },
     {
       "label": "eq:ft-large-tail",
@@ -1137,7 +1144,7 @@
         "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1744
+      "annotationLine": 1740
     },
     {
       "label": "eq:ft-summable-tail",
@@ -1159,7 +1166,7 @@
         "GinibreProducts.DefectTruncation.imageTail_eq_ge_succ"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1752
+      "annotationLine": 1748
     },
     {
       "label": "eq:ft-distance-identity",
@@ -1179,26 +1186,22 @@
         "GinibreProducts.Ribbon.traceGraph_defect"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1788
+      "annotationLine": 1784
     },
     {
       "label": "eq:mobius-rooting",
       "qualifiedNames": [
-        "GinibreProducts.ActualCycleCounts.oneFaceCycleCount",
-        "GinibreProducts.Ribbon.CycleCutPacketEquiv.oneCutFibrePacketEquiv",
-        "GinibreProducts.oneFaceCycleFromTrace_cycleDiagonalOperator",
-        "GinibreProducts.oneFaceCycleFromTrace_eq_neg_logOf_det_one_sub"
+        "GinibreProducts.ActualCycleCounts.oneFaceCycleCount_eq_diagonalLog",
+        "GinibreProducts.Ribbon.RetainedTracePacket.endpointDiagramCount_oneFace_eq_trace"
       ],
-      "role": "component",
-      "note": "Composed original-count identity: actual one-cut fibre/packet equivalence and packet counting supply ActualCycleCounts.oneFaceCycleCount; the algebraic trace theorem identifies that coefficient with oneFaceCycleFromTrace of cycleDiagonalOperator, and the matrix trace-log theorem gives n/2 times the logarithm coefficient. No single declaration with exactly the paper's C=trace-log display is exported. The packet equivalence has both inverse laws; oneFaceCycleFromTrace by itself is only a coefficient definition.",
+      "role": "identity",
+      "note": "The first theorem is the displayed exact count as n/2 times the diagonal logarithmic determinant coefficient of the unit-step transfer. The second computes the same count by retaining the marked bivalent vertex.",
       "id": "eq:mobius-rooting",
       "equationId": "eq:mobius-rooting",
       "number": "6.3",
       "leanAnchorIds": [
-        "GinibreProducts.ActualCycleCounts.oneFaceCycleCount",
-        "GinibreProducts.Ribbon.CycleCutPacketEquiv.oneCutFibrePacketEquiv",
-        "GinibreProducts.oneFaceCycleFromTrace_cycleDiagonalOperator",
-        "GinibreProducts.oneFaceCycleFromTrace_eq_neg_logOf_det_one_sub"
+        "GinibreProducts.ActualCycleCounts.oneFaceCycleCount_eq_diagonalLog",
+        "GinibreProducts.Ribbon.RetainedTracePacket.endpointDiagramCount_oneFace_eq_trace"
       ],
       "sourceKind": "equation",
       "annotationLine": 1837
@@ -1206,23 +1209,19 @@
     {
       "label": "eq:annulus-rooting",
       "qualifiedNames": [
-        "GinibreProducts.ActualCycleCounts.twoFaceCycleCount",
-        "GinibreProducts.Ribbon.CycleCutPacketEquiv.twoFalseCutFibrePacketEquiv",
-        "GinibreProducts.Ribbon.traceTwoFaceOrientationEquiv",
-        "GinibreProducts.twoFaceCycleFromTrace_cycleBivariateOperator",
-        "GinibreProducts.twoFaceCycleFromTrace_eq_neg_logOf_det_one_sub"
+        "GinibreProducts.ActualCycleCounts.twoFaceCycleCount_eq_determinantLog",
+        "GinibreProducts.Ribbon.RetainedTracePacket.loopEndpointCount_eq_trace",
+        "GinibreProducts.Ribbon.RetainedTracePacket.twoVertexEndpointCount_eq_trace"
       ],
-      "role": "component",
-      "note": "Composed original-count identity. The actual false-role cut/packet equivalence retains original cut occurrences; the Boolean original-matching orientation equivalence gives factor two; the bivariate trace and determinant-log bridges give the displayed 2n1n2 coefficient. The algebraic definition twoFaceCycleFromTrace alone does not prove the original count.",
+      "role": "identity",
+      "note": "The first theorem is the displayed exact count as 2n₁n₂ times the logarithmic determinant coefficient of the unit-step transfer. The other two are the same-vertex and distinct-vertex marked cases.",
       "id": "eq:annulus-rooting",
       "equationId": "eq:annulus-rooting",
       "number": "6.4",
       "leanAnchorIds": [
-        "GinibreProducts.ActualCycleCounts.twoFaceCycleCount",
-        "GinibreProducts.Ribbon.CycleCutPacketEquiv.twoFalseCutFibrePacketEquiv",
-        "GinibreProducts.Ribbon.traceTwoFaceOrientationEquiv",
-        "GinibreProducts.twoFaceCycleFromTrace_cycleBivariateOperator",
-        "GinibreProducts.twoFaceCycleFromTrace_eq_neg_logOf_det_one_sub"
+        "GinibreProducts.ActualCycleCounts.twoFaceCycleCount_eq_determinantLog",
+        "GinibreProducts.Ribbon.RetainedTracePacket.loopEndpointCount_eq_trace",
+        "GinibreProducts.Ribbon.RetainedTracePacket.twoVertexEndpointCount_eq_trace"
       ],
       "sourceKind": "equation",
       "annotationLine": 1838
@@ -1245,7 +1244,7 @@
         "GinibreProducts.fussCatalanCoefficient_closed"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1912
+      "annotationLine": 1913
     },
     {
       "label": "eq:mobius-count-final",
@@ -1267,7 +1266,7 @@
         "GinibreProducts.oneFaceCycleCoefficient_eq_diagonalLog"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1913
+      "annotationLine": 1914
     },
     {
       "label": "eq:tree-stirling-final",
@@ -1289,7 +1288,7 @@
         "GinibreProducts.tree_prefactor_eq_critical_scale"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1922
+      "annotationLine": 1923
     },
     {
       "label": "eq:mobius-limit-final",
@@ -1311,7 +1310,7 @@
         "GinibreProducts.ActualCycleComparison.defectTerm_zero_uniformlyCloseOn_profile"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1923
+      "annotationLine": 1924
     },
     {
       "label": "eq:annular-exact-final",
@@ -1333,7 +1332,7 @@
         "GinibreProducts.twoFaceCycle_binomial_telescope"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1969
+      "annotationLine": 1970
     },
     {
       "label": "eq:annular-asymptotic-final",
@@ -1355,7 +1354,7 @@
         "GinibreProducts.twoFaceCycleTerm_uniform_on_window"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1977
+      "annotationLine": 1978
     },
     {
       "label": "eq:power-matching",
@@ -1472,7 +1471,6 @@
       "title": "Exact reconstruction count",
       "qualifiedNames": [
         "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre_eq_endpointDiagramCount",
-        "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre",
         "GinibreProducts.Ribbon.TraceRetainedClassFibre.fibreEquivPacketAt",
         "GinibreProducts.Ribbon.natCard_pointedCornerContourAtPeaks"
       ],
@@ -1481,7 +1479,6 @@
       "number": "3.10",
       "leanAnchorIds": [
         "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre_eq_endpointDiagramCount",
-        "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre",
         "GinibreProducts.Ribbon.TraceRetainedClassFibre.fibreEquivPacketAt",
         "GinibreProducts.Ribbon.natCard_pointedCornerContourAtPeaks"
       ],
@@ -1507,7 +1504,7 @@
         "GinibreProducts.Limits.RetainedGraphIntegral.weightedMarkedCorner_eq_derivative"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1227
+      "annotationLine": 1225
     },
     {
       "label": "eq:raney-open-kernel",
@@ -1528,7 +1525,7 @@
         "GinibreProducts.decreasingEdgeKernel_symm"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1262
+      "annotationLine": 1259
     },
     {
       "label": "eq:raney-open-split",
@@ -1549,7 +1546,7 @@
         "GinibreProducts.decreasingEdgeKernel_one_sub"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1263
+      "annotationLine": 1260
     },
     {
       "label": "eq:raney-open-divided",
@@ -1572,7 +1569,7 @@
         "GinibreProducts.coeff_fussCatalanSeriesOver_pow_closed"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1271
+      "annotationLine": 1268
     },
     {
       "label": "eq:agg-B",
@@ -1589,7 +1586,7 @@
         "GinibreProducts.Decorations.criticalVertexMatrix"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1482
+      "annotationLine": 1479
     },
     {
       "label": "eq:agg-marked-square",
@@ -1608,7 +1605,7 @@
         "GinibreProducts.Decorations.cornerSlotMatrix"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1490
+      "annotationLine": 1487
     },
     {
       "label": "eq:agg-critical-color-sum",
@@ -1629,7 +1626,7 @@
         "GinibreProducts.Decorations.criticalVertexMatrix_sq"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1501
+      "annotationLine": 1498
     },
     {
       "label": "eq:ft-count",
@@ -1648,7 +1645,7 @@
         "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.bivalentCount_le_marks"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1705
+      "annotationLine": 1701
     },
     {
       "label": "eq:edge-one-increasing",
@@ -1665,7 +1662,7 @@
         "GinibreProducts.edgeKernel_increasing_decreasing"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1322
+      "annotationLine": 1319
     },
     {
       "label": "eq:edge-two-increasing",
@@ -1682,7 +1679,23 @@
         "GinibreProducts.edgeKernel_increasing_increasing"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1323
+      "annotationLine": 1320
+    },
+    {
+      "label": "eq:cycle-log",
+      "qualifiedNames": [
+        "GinibreProducts.coeff_edgeTransfer_neg_log_det_eq_trace_sum"
+      ],
+      "role": "identity",
+      "note": "For each outer degree n, the coefficient of −log det(I − T) equals the sum of the coefficients of the trace powers of T, weighted by 1/r and cut off at 2Kn.",
+      "id": "eq:cycle-log",
+      "equationId": "eq:cycle-log",
+      "number": "6.1",
+      "leanAnchorIds": [
+        "GinibreProducts.coeff_edgeTransfer_neg_log_det_eq_trace_sum"
+      ],
+      "sourceKind": "equation",
+      "annotationLine": 1815
     }
   ]
 }

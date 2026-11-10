@@ -7,10 +7,8 @@ import Lean.Elab.Tactic.Omega
 # Periodic plane-tree contours and changes of starting corner
 
 A nonempty plane-tree contour can be encoded by a noncrossing matching of
-its cyclic side occurrences.  This file records this finite encoding and
-proves that changing its starting corner preserves every occurrence, including
-an independently marked corner.  Compatibility with a periodic colored word
-is transported at the same time.
+its cyclic side occurrences. Changing its starting corner transports the
+compatibility condition with a periodic colored word.
 
 `GinibreContour` uses the literal triangular color word, with opposite arrows
 on paired sides.  Its zero-period member is the single trivial tree.
@@ -125,36 +123,6 @@ def periodicRotateEquiv (q : ZMod L →+ ZMod P)
       PeriodicContour q word reverse (phase + q t) :=
   Equiv.subtypeEquiv (rotateEquiv t)
     (fun T => (compatible_rotate_iff q word reverse phase t T).symm)
-
-/-- A specified corner occurrence is transported with the tree.  The map on
-marks is a bijection of positions, regardless of which positions have the
-same supporting vertex. -/
-def markedPeriodicRotateEquiv (q : ZMod L →+ ZMod P)
-    (word : ZMod P → Label) (reverse : Label → Label)
-    (phase : ZMod P) (t : ZMod L) :
-    (PeriodicContour q word reverse phase × ZMod L) ≃
-      (PeriodicContour q word reverse (phase + q t) × ZMod L) where
-  toFun x := (periodicRotateEquiv q word reverse phase t x.1, x.2 - t)
-  invFun y := ((periodicRotateEquiv q word reverse phase t).symm y.1, y.2 + t)
-  left_inv x := by simp
-  right_inv y := by simp
-
-@[simp] theorem markedPeriodicRotateEquiv_mark (q : ZMod L →+ ZMod P)
-    (word : ZMod P → Label) (reverse : Label → Label)
-    (phase : ZMod P) (t : ZMod L)
-    (x : PeriodicContour q word reverse phase × ZMod L) :
-    (markedPeriodicRotateEquiv q word reverse phase t x).2 = x.2 - t := rfl
-
-/-- The transported mark is the same occurrence in the periodic color word.
-In particular a color-`K` corner mark remains a color-`K` corner mark. -/
-theorem markedPeriodicRotateEquiv_phase (q : ZMod L →+ ZMod P)
-    (word : ZMod P → Label) (reverse : Label → Label)
-    (phase : ZMod P) (t : ZMod L)
-    (x : PeriodicContour q word reverse phase × ZMod L) :
-    (phase + q t) + q (markedPeriodicRotateEquiv q word reverse phase t x).2 =
-      phase + q x.2 := by
-  rw [markedPeriodicRotateEquiv_mark, map_sub]
-  abel
 
 /-- Every phase can be reached when the contour consists of whole periods. -/
 noncomputable def changePhaseEquiv (q : ZMod L →+ ZMod P)

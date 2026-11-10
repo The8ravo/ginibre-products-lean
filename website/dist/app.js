@@ -878,7 +878,11 @@
   }
   function renderVerification(record) {
     state.verification = record;
-    const verified = record.status === 'verified' && record.sourceClosureFreshlyBuilt === true;
+    const fresh = record.status === 'verified' && record.sourceClosureFreshlyBuilt === true;
+    const incremental = record.status === 'incrementally-verified' && record.sourceClosureFreshlyBuilt === false &&
+      record.compilerExitCode === 0 && record.warningsAsErrors === true && record.warningCount === 0 &&
+      record.literalStatementChecksPassed === true && record.modulesVerified === state.modules.length;
+    const verified = fresh || incremental;
     const previouslyVerified = record.status === 'previously-verified' && record.sourceClosureFreshlyBuilt === false && record.mainProofSourceClosureUnchanged === true;
     const statusClass = verified ? 'verified' : previouslyVerified ? 'prior' : 'pending';
     const host = $('verification-content');
@@ -887,10 +891,14 @@
     const symbol = node('span', 'verification-symbol');
     symbol.append(icon(verified ? 'check' : 'clock'));
     const description = node('div');
-    description.append(node('h2', '', verified ? 'Build verified' : previouslyVerified ? 'Previous verification retained' : 'Final verification pending'));
+    description.append(node('h2', '', incremental ? 'Incremental build verified' : fresh ? 'Build verified' : previouslyVerified ? 'Previous verification retained' : 'Final verification pending'));
     const currentIndex = state.modules.length ? `The current source index contains ${number(state.modules.length)} modules. ` : '';
     const mainClosure = Number.isFinite(record.mainProofModules) ? `${number(record.mainProofModules)}-module main proof source closure` : 'main proof source closure';
-    description.append(node('p', '', verified ? 'The published verification record reports a successful check of the current source closure.' : previouslyVerified ? `${currentIndex}The ${mainClosure} for trace comparison is unchanged. New declarations were checked separately. The counts below refer to the previous full build.` : currentIndex + 'Fresh verification is pending. The build counts and check date below belong to a prior record.'));
+    description.append(node('p', '', incremental
+      ? 'Lean checked the current source closure without warnings, reusing previously checked modules after matching their source, dependency, and compiled object hashes.'
+      : fresh ? 'The published verification record reports a successful check of the current source closure.'
+      : previouslyVerified ? `${currentIndex}The ${mainClosure} for trace comparison is unchanged. New declarations were checked separately. The counts below refer to the previous full build.`
+      : currentIndex + 'Fresh verification is pending. The build counts and check date below belong to a prior record.'));
     status.append(symbol, description);
     host.append(status);
     const table = node('dl', 'verification-table');
@@ -900,11 +908,12 @@
       ...(previouslyVerified ? [['Main proof source closure unchanged', Number.isFinite(record.mainProofModules) ? `Yes (${number(record.mainProofModules)} modules)` : 'Yes']] : []),
       [buildLabel('Compiler exit code'), record.compilerExitCode === null || record.compilerExitCode === undefined ? 'Not recorded' : String(record.compilerExitCode)],
       [buildLabel('Modules verified'), Number.isFinite(record.modulesVerified) ? number(record.modulesVerified) : 'Not recorded'],
+      ...(incremental ? [['Modules reused in the final check', number(record.modulesReused)], ['Warnings', number(record.warningCount)]] : []),
       [buildLabel('Audited closed targets'), Number.isFinite(record.auditedClosedTargets) ? number(record.auditedClosedTargets) : Array.isArray(record.auditedClosedTargets) ? number(record.auditedClosedTargets.length) : 'Not recorded'],
       [buildLabel('Recorded check'), utcDate(record.checkedUtc)],
       ['Lean version', state.proof?.stats?.leanVersion || 'Not recorded'],
       ['Source closure freshly built', yesNo(record.sourceClosureFreshlyBuilt)],
-      ['Mathlib tracked tree clean', yesNo(record.mathlibTrackedTreeClean)],
+      ...(!incremental ? [['Mathlib tracked tree clean', yesNo(record.mathlibTrackedTreeClean)]] : []),
       ['Mathlib revision', record.mathlibRevision || state.proof?.stats?.mathlibRevision || 'Not recorded'],
     ];
     for (const [label, value] of rows) {
@@ -942,15 +951,15 @@
       downloads.append(link);
     }
     host.append(downloads);
-    $('sidebar-status').textContent = verified ? 'Build verified' : previouslyVerified ? 'Previously verified' : 'Verification pending';
+    $('sidebar-status').textContent = incremental ? 'Incremental build verified' : fresh ? 'Build verified' : previouslyVerified ? 'Previously verified' : 'Verification pending';
     $('sidebar-verification').querySelector('.status-dot').className = 'status-dot ' + statusClass;
   }
 
   function repositorySource(path, line) {
     const base = safeUrl(state.proof?.repository?.url || $('repository-link').href);
     if (!base || !path) return null;
-    const branch = state.proof?.repository?.branch || 'main';
-    const url = new URL(base.href.replace(/\/$/, '') + '/blob/' + encodeURIComponent(branch) + '/' + path.split('/').map(encodeURIComponent).join('/'));
+    const ref = state.proof?.repository?.commit || state.proof?.repository?.branch || 'main';
+    const url = new URL(base.href.replace(/\/$/, '') + '/blob/' + encodeURIComponent(ref) + '/' + path.split('/').map(encodeURIComponent).join('/'));
     if (line) url.hash = 'L' + line;
     return url.href;
   }

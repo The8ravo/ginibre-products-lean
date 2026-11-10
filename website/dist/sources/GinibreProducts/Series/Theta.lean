@@ -42,11 +42,6 @@ theorem thetaLower_symm : thetaLower n f g = thetaLower n g f := by
   simp only [thetaLower_geom]
   exact geom_sum₂_comm g f n
 
-theorem thetaLower_one_right_eq_geom :
-    thetaLower n f 1 = ∑ j ∈ range n, f ^ j := by
-  rw [thetaLower_symm]
-  simp [thetaLower]
-
 /-- First-order recurrence with the new pure power at the left endpoint. -/
 theorem thetaLower_succ_left :
     thetaLower (n + 1) f g = g ^ n + f * thetaLower n f g := by
@@ -85,10 +80,6 @@ theorem sub_mul_thetaLower :
   rw [thetaLower_geom, mul_comm]
   have h := geom_sum₂_mul g f n
   linear_combination -h
-
-theorem thetaLower_mul_sub :
-    thetaLower n f g * (f - g) = f ^ n - g ^ n := by
-  rw [mul_comm, sub_mul_thetaLower]
 
 /-- The continuant recurrence of the constant tridiagonal part. -/
 theorem thetaLower_recurrence :
@@ -138,12 +129,6 @@ theorem chainContinuant_self :
 theorem chainContinuant_map_eq_one_of_left {S : Type*} [CommRing S]
     (φ : R →+* S) (hf : φ f = 1) : φ (chainContinuant n f g) = 1 := by
   rw [chainContinuant_map, hf, chainContinuant_one_left]
-
-/-- In particular the constant-coefficient homomorphism maps the continuant to
-one whenever both tree series have constant coefficient one. -/
-theorem chainContinuant_map_eq_one {S : Type*} [CommRing S] (φ : R →+* S)
-    (hf : φ f = 1) (hg : φ g = 1) : φ (chainContinuant n f g) = 1 := by
-  rw [chainContinuant_map, hf, hg, chainContinuant_one_one]
 
 theorem chainContinuant_recurrence :
     chainContinuant (n + 2) f g =

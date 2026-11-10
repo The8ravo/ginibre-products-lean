@@ -19,8 +19,8 @@ open TraceExpansion ColorChain SignedPairing
 open RetainedTracePacket
 
 variable {s K h : ℕ} {n : Fin s → ℕ}
-    {hs : 0 < s} {hK : 0 < K} {hn : ∀ j, 0 < n j} {hh : 0 < h}
-    {q : ActualMapClass.RetainedMapIndex s h} (A : PresentedMatching hs hK hn hh q)
+    {hs : 0 < s} {hK : 0 < K} {hn : ∀ j, 0 < n j}
+    {q : ActualMapClass.RetainedMapIndex s h} (A : PresentedMatching hs hK hn q)
 
 /-- This is the restriction of the same original individual trace roles. -/
 def subdivisionRaw : RawEndpointColoring A.core.pruning.core.map :=
@@ -36,22 +36,18 @@ private def subdivisionReducedRaw : RawEndpointColoring A.core.retained.map wher
 
 /-- A directed core start is carried by the existing marked flag chart. -/
 def subdivisionStartEquiv :
-    (markedPresentationOrientation q).StartFlag ≃ A.core.retained.orientation.StartFlag where
-  toFun a := ⟨A.pullFlag a.val, (A.pullFlag_endpoint a.val).trans a.property⟩
-  invFun a := ⟨A.coreIso.equiv a.val, (A.coreIso_endpoint a.val).trans a.property⟩
-  left_inv a := Subtype.ext (A.coreIso.equiv.apply_symm_apply a.val)
-  right_inv a := Subtype.ext (A.coreIso.equiv.symm_apply_apply a.val)
+    (markedPresentationOrientation q).StartFlag ≃ A.core.retained.orientation.StartFlag :=
+  A.coreIso.equiv.symm.subtypeEquiv fun f => by
+    change (_ = false) ↔ A.core.retained.orientation.endpoint (A.pullFlag f) = false
+    rw [A.pullFlag_endpoint]
 
 @[simp] theorem subdivisionStartEquiv_val (a : (markedPresentationOrientation q).StartFlag) :
     (A.subdivisionStartEquiv a).val = A.pullFlag a.val := rfl
 
 theorem subdivisionStartEquiv_next (a : (markedPresentationOrientation q).StartFlag) :
     A.subdivisionStartEquiv ((markedPresentationOrientation q).boundaryStep a) =
-      A.core.retained.orientation.boundaryStep (A.subdivisionStartEquiv a) := by
-  apply Subtype.ext
-  change A.pullFlag ((presentation q).flagMap.r1 ((presentation q).flagMap.r0 a.val)) = _
-  rw [A.pullFlag_r1, A.pullFlag_r0]
-  rfl
+      A.core.retained.orientation.boundaryStep (A.subdivisionStartEquiv a) :=
+  Subtype.ext (A.coreIso.symm.map_faceStep a.val)
 
 private theorem subdivisionStartEquiv_partner
     (a : (markedPresentationOrientation q).StartFlag) :
@@ -143,16 +139,8 @@ private theorem subdivisionSlotEquiv_next
   rcases x with ⟨a, i⟩
   by_cases hi : i.val + 1 < A.wordPlan.sideLength (markedPresentationOrientation q) a
   · rw [edgeSubdivisionNext_interior _ _ _ a i hi]
-    have hi' : i.val + 1 < A.core.partialTransport.returnWidth (A.subdivisionStartEquiv a) := by
-      rw [← A.subdivision_sideLength]
-      exact hi
-    change A.subdivisionSlotEquiv ⟨a, ⟨i.val + 1, hi⟩⟩ =
-      edgeSubdivisionNext _ A.core.partialTransport.returnWidth_pos A.core.retained.orientation.boundaryStep
-        ⟨A.subdivisionStartEquiv a, ⟨i.val, by
-          rw [← A.subdivision_sideLength]
-          exact i.isLt⟩⟩
-    rw [edgeSubdivisionNext_interior _ _ _ _ _ hi']
-    apply edgeSubdivisionSlot_ext <;> rfl
+    rw [A.subdivisionSlotEquiv_apply, A.subdivisionSlotEquiv_apply,
+      edgeSubdivisionNext_interior _ _ _ _ _ (by simpa only [← A.subdivision_sideLength] using hi)]
   · have he : (⟨a, i⟩ : EdgeSubdivisionSlots
         (A.wordPlan.sideLength (markedPresentationOrientation q))) =
         edgeSubdivisionLast _ (A.wordPlan.sidePositive (markedPresentationOrientation q)) a := by
@@ -202,51 +190,25 @@ private def subdivisionCoordinateIso :
               A.core.retained.orientation.boundaryStep)) where
   equiv := Equiv.prodCongr A.subdivisionSlotEquiv (Equiv.refl Bool)
   map0 f := rfl
-  map1 f := by
-    rcases f with ⟨x, b⟩
-    cases b with
-    | false =>
-        change (A.subdivisionSlotEquiv ((edgeSubdivisionNext _
-          (A.wordPlan.sidePositive (markedPresentationOrientation q))
-          (markedPresentationOrientation q).boundaryStep).symm x), true) = _
-        rw [A.subdivisionSlotEquiv_next_symm]
-        rfl
-    | true =>
-        change (A.subdivisionSlotEquiv (edgeSubdivisionNext _
-          (A.wordPlan.sidePositive (markedPresentationOrientation q))
-          (markedPresentationOrientation q).boundaryStep x), false) = _
-        rw [A.subdivisionSlotEquiv_next]
-        rfl
-  map2 f := by
-    rcases f with ⟨x, b⟩
-    change (A.subdivisionSlotEquiv
-      ((((markedPresentationOrientation q).startPairing
-        (RetainedTracePacket.auxiliaryRaw q A.wordPlan)).edgeSubdivisionPairing _
-          (A.wordPlan.pairLength (markedPresentationOrientation q)
-            (RetainedTracePacket.auxiliaryRaw q A.wordPlan))
-          (A.wordPlan.sigma (markedPresentationOrientation q))).across (x, b)).1,
-      ((((markedPresentationOrientation q).startPairing
-        (RetainedTracePacket.auxiliaryRaw q A.wordPlan)).edgeSubdivisionPairing _
-          (A.wordPlan.pairLength (markedPresentationOrientation q)
-            (RetainedTracePacket.auxiliaryRaw q A.wordPlan))
-          (A.wordPlan.sigma (markedPresentationOrientation q))).across (x, b)).2) = _
-    rw [SignedPairing.edgeSubdivisionPairing_across _ _ _ _
-      (A.wordPlan.sigmaSigns (markedPresentationOrientation q)
-        (RetainedTracePacket.auxiliaryRaw q A.wordPlan))]
-    change (A.subdivisionSlotEquiv _, Bool.xor b _) =
-      ((A.core.retained.orientation.startPairing A.subdivisionReducedRaw).edgeSubdivisionPairing
-        A.core.partialTransport.returnWidth
-        (A.core.partialTransport.extractedWidth_partner A.core.partialHistory.isSuppression
-          A.subdivisionRaw A.subdivisionReducedRaw)
-        (A.core.partialTransport.intervalPairing A.core.partialHistory.isSuppression.firstReturnCompatible
-          A.core.partialHistory.isSuppression.everyStartArrives A.subdivisionRaw).transpose).across
-            (A.subdivisionSlotEquiv x, b)
-    rw [SignedPairing.edgeSubdivisionPairing_across _ _ _ _
+  map1 := by
+    rintro ⟨x, b⟩
+    cases b
+    · exact Prod.ext (A.subdivisionSlotEquiv_next_symm x) rfl
+    · exact Prod.ext (A.subdivisionSlotEquiv_next x) rfl
+  map2 := by
+    rintro ⟨x, b⟩
+    let O := markedPresentationOrientation q
+    let R := RetainedTracePacket.auxiliaryRaw q A.wordPlan
+    let Q := (O.startPairing R).edgeSubdivisionPairing (A.wordPlan.sideLength O)
+      (A.wordPlan.pairLength O R) (A.wordPlan.sigma O)
+    change (Equiv.prodCongr A.subdivisionSlotEquiv (Equiv.refl Bool)) (Q.across (x, b)) = _
+    rw [show Q.across (x, b) = _ from
+      SignedPairing.edgeSubdivisionPairing_across _ _ _ _ (A.wordPlan.sigmaSigns O R) x b]
+    simp only [SignedPairing.flagMap, SignedPairing.edgeSubdivisionPairing_across _ _ _ _
       (A.core.partialTransport.extractedSigns A.core.partialHistory.isSuppression
         A.subdivisionRaw A.subdivisionReducedRaw)]
-    apply Prod.ext
-    · exact A.subdivisionSlotEquiv_mate x
-    · exact congrArg (Bool.xor b) (A.subdivisionStartEquiv_holonomy x.1)
+    exact Prod.ext (A.subdivisionSlotEquiv_mate x)
+      (congrArg (Bool.xor b) (A.subdivisionStartEquiv_holonomy x.1))
 
 /-- The explicit interval data of the certified extracted subdivision.
 Only the move proofs use pairing equality; the flag chart has no casts. -/
@@ -308,15 +270,10 @@ private theorem subdivision_sideHeight (a : (markedPresentationOrientation q).St
   have he := A.wordPlan_dartHeight_eq_outwardWord a.val.1 a.val.2 i hi
   change A.wordPlan.sideHeight (markedPresentationOrientation q) a i =
     (A.core.outwardChainWord (A.subdivisionStartEquiv a).val).extend i at he
-  have he' : A.wordPlan.sideHeight (markedPresentationOrientation q) a i =
-      (A.core.openLevelWord (A.core.retained.orientation.normalizedStart
-        (A.subdivisionStartEquiv a).val)).extend i := by
-    simpa only [TraceRetainedMarkedCore.outwardChainWord, (A.subdivisionStartEquiv a).property,
-      Bool.false_eq_true, if_false] using he
-  have hn : A.core.retained.orientation.normalizedStart (A.subdivisionStartEquiv a).val =
-      A.subdivisionStartEquiv a :=
-    A.core.retained.orientation.normalizedStart_start (A.subdivisionStartEquiv a)
-  exact he'.trans (congrArg (fun b => (A.core.openLevelWord b).extend i) hn)
+  simp only [TraceRetainedMarkedCore.outwardChainWord, (A.subdivisionStartEquiv a).property,
+    Bool.false_eq_true, if_false] at he
+  exact he.trans (congrArg (fun b => (A.core.openLevelWord b).extend i) 
+    (A.core.retained.orientation.normalizedStart_start (A.subdivisionStartEquiv a)))
 
 /-- Every vertex level, including all internal occurrences, is original. -/
 theorem subdivisionIso_level (f : (RetainedTracePacket.ribbon q A.wordPlan).Flag) :

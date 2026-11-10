@@ -12,15 +12,12 @@ private theorem twoMove_map {α β : Type*}
     (hp : ∀ x, f (p x) = u (f x)) (hq : ∀ x, f (q x) = v (f x))
     {x y : α} (h : twoMoveSetoid p q x y) :
     twoMoveSetoid u v (f x) (f y) := by
-  change Relation.EqvGen (fun a b => p a = b ∨ q a = b) x y at h
-  induction h with
-  | rel x y h =>
-      rcases h with rfl | rfl
-      · exact Relation.EqvGen.rel _ _ (Or.inl (hp x).symm)
-      · exact Relation.EqvGen.rel _ _ (Or.inr (hq x).symm)
-  | refl x => exact Relation.EqvGen.refl (f x)
-  | symm x y _ ih => exact Relation.EqvGen.symm _ _ ih
-  | trans x y z _ _ hxy hyz => exact Relation.EqvGen.trans _ _ _ hxy hyz
+  letI : IsEquiv β (twoMoveSetoid u v).r := (twoMoveSetoid u v).iseqv.isEquiv
+  refine Relation.EqvGen.eqvGen_le (r := fun a b => p a = b ∨ q a = b)
+    (r' := Function.onFun (twoMoveSetoid u v).r f) ?_ h
+  rintro a _ (rfl | rfl)
+  · exact Relation.EqvGen.rel _ _ (Or.inl (hp a).symm)
+  · exact Relation.EqvGen.rel _ _ (Or.inr (hq a).symm)
 
 private theorem inverse_commute {α β : Type*} (e : α ≃ β)
     (p : α → α) (q : β → β) (h : ∀ x, e (p x) = q (e x)) (y : β) :
@@ -49,18 +46,7 @@ private def involutionEquiv {α β : Type*}
   Quotient.congr e (by
     intro f g
     change (f = g ∨ p f = g) ↔ (e f = e g ∨ q (e f) = e g)
-    constructor
-    · intro h
-      rcases h with h | h
-      · exact Or.inl (congrArg e h)
-      · exact Or.inr ((he f).symm.trans (congrArg e h))
-    · intro h
-      rcases h with h | h
-      · exact Or.inl (e.injective h)
-      · apply Or.inr
-        apply e.injective
-        rw [he]
-        exact h)
+    simp only [← he, e.injective.eq_iff])
 
 /-- An equivalence preserving endpoint, corner, and strip moves. -/
 structure FlagIso {α β : Type*} (M : FlagMap α) (N : FlagMap β) where
@@ -138,44 +124,26 @@ def cornerEquiv : M.Corner ≃ N.Corner :=
       Quotient.mk N.cornerSetoid (e.equiv f) := rfl
 
 theorem sideFace_compat (s : M.Side) :
-    e.faceEquiv (M.sideFace s) = N.sideFace (e.sideEquiv s) := by
-  induction s using Quotient.inductionOn with
-  | h f => rfl
+    e.faceEquiv (M.sideFace s) = N.sideFace (e.sideEquiv s) :=
+  Quotient.inductionOn s (fun _ => rfl)
 
 theorem sideEdge_compat (s : M.Side) :
-    e.edgeEquiv (M.sideEdge s) = N.sideEdge (e.sideEquiv s) := by
-  induction s using Quotient.inductionOn with
-  | h f => rfl
-
-theorem cornerVertex_compat (c : M.Corner) :
-    e.vertexEquiv (M.cornerVertex c) = N.cornerVertex (e.cornerEquiv c) := by
-  induction c using Quotient.inductionOn with
-  | h f => rfl
+    e.edgeEquiv (M.sideEdge s) = N.sideEdge (e.sideEquiv s) :=
+  Quotient.inductionOn s (fun _ => rfl)
 
 theorem cornerFace_compat (c : M.Corner) :
-    e.faceEquiv (M.cornerFace c) = N.cornerFace (e.cornerEquiv c) := by
-  induction c using Quotient.inductionOn with
-  | h f => rfl
+    e.faceEquiv (M.cornerFace c) = N.cornerFace (e.cornerEquiv c) :=
+  Quotient.inductionOn c (fun _ => rfl)
 
 theorem halfedgeVertex_compat (d : M.Halfedge) :
     e.vertexEquiv (M.halfedgeVertex d) =
-      N.halfedgeVertex (e.halfedgeEquiv d) := by
-  induction d using Quotient.inductionOn with
-  | h f => rfl
-
-theorem halfedgeEdge_compat (d : M.Halfedge) :
-    e.edgeEquiv (M.halfedgeEdge d) = N.halfedgeEdge (e.halfedgeEquiv d) := by
-  induction d using Quotient.inductionOn with
-  | h f => rfl
+      N.halfedgeVertex (e.halfedgeEquiv d) :=
+  Quotient.inductionOn d (fun _ => rfl)
 
 theorem halfedgeFlip_compat (d : M.Halfedge) :
     e.halfedgeEquiv (M.halfedgeFlip d) =
-      N.halfedgeFlip (e.halfedgeEquiv d) := by
-  induction d using Quotient.inductionOn with
-  | h f =>
-      change Quotient.mk N.halfedgeSetoid (e.equiv (M.r0 f)) =
-        Quotient.mk N.halfedgeSetoid (N.r0 (e.equiv f))
-      rw [e.map0]
+      N.halfedgeFlip (e.halfedgeEquiv d) :=
+  Quotient.inductionOn d (fun f => congrArg (Quotient.mk N.halfedgeSetoid) (e.map0 f))
 
 /-- The directed face step is preserved as an actual flag occurrence. -/
 theorem map_faceStep (f : α) :
@@ -195,20 +163,6 @@ theorem isConnected_map (hM : M.system.IsConnected) : N.system.IsConnected := by
   have h := e.connected_map (hM (e.equiv.symm f) (e.equiv.symm g))
   simpa only [Equiv.apply_symm_apply] using h
 
-theorem connected_iff {f g : α} :
-    N.system.Connected (e.equiv f) (e.equiv g) ↔ M.system.Connected f g := by
-  constructor
-  · intro h
-    have h' := e.symm.connected_map h
-    change M.system.Connected (e.equiv.symm (e.equiv f))
-      (e.equiv.symm (e.equiv g)) at h'
-    simpa only [Equiv.symm_apply_apply] using h'
-  · exact e.connected_map
-
-theorem isConnected_iff : N.system.IsConnected ↔ M.system.IsConnected :=
-  ⟨e.symm.isConnected_map, e.isConnected_map⟩
-
 end FlagIso
 
 end GinibreProducts.Ribbon
-

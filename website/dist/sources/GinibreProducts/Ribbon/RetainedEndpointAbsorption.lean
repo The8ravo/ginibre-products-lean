@@ -74,14 +74,5 @@ theorem endpointDiagramCount_eq_absorbed :
     PowerSeries.coeff_map, Nat.coe_castRingHom, endpointEdgeSeries, attachedEndpointEdgeSeries] at hh ⊢
   convert hh using 1 <;> congr
 
-/-- The original Wick fibre has the exact endpoint count with its marked
-corners separate from both sides of every edge. -/
-theorem natCard_fibre_eq_absorbedEndpointDiagramCount [NeZero K]
-    (hs : 0 < s) (hh : 0 < h) (hK : 0 < K) (hn : ∀ r, 0 < n r) :
-    (Nat.card (TraceRetainedClassFibre.Fibre hs hK hn hh q) : ℝ) =
-      absorbedEndpointDiagramCount (K := K) q n :=
-  (natCard_fibre_eq_endpointDiagramCount q hs hh n hK hn).trans
-    (endpointDiagramCount_eq_absorbed (K := K) q n)
-
 end
 end GinibreProducts.Ribbon.RetainedTracePacket

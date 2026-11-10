@@ -1,13 +1,69 @@
 import GinibreProducts.Ribbon.RibbonPruning
 import GinibreProducts.Ribbon.FlagLeafConsequences
-import GinibreProducts.Ribbon.TreeGraph
 
 /-! A ribbon tree has one face. Deleting a leaf preserves the face quotient.
 On the last edge the face and edge quotients agree. -/
 
 set_option autoImplicit false
+open scoped BigOperators
 
 namespace GinibreProducts.Ribbon
+
+namespace FiniteMultigraph
+
+variable (G : FiniteMultigraph)
+
+private theorem vertexCard_eq_edgeCount_add_one_of_defect_eq_neg_one
+    (hdefect : G.defect = -1) :
+    Fintype.card G.Vertex = G.edgeCount + 1 := by
+  unfold defect at hdefect
+  omega
+
+private theorem degree_pos_of_connected_of_one_lt_vertexCard
+    (hconn : G.Connected) (hcard : 1 < Fintype.card G.Vertex)
+    (v : G.Vertex) : 0 < G.degree v := by
+  obtain ⟨w, hw⟩ := Fintype.exists_ne_of_one_lt_card hcard v
+  rcases Relation.ReflTransGen.cases_head (hconn.2 v w) with heq | ⟨_, ⟨d, hd, _⟩, _⟩
+  · exact (hw heq.symm).elim
+  · exact Finset.card_pos.mpr ⟨d, by simp [hd]⟩
+
+/-- A nontrivial connected tree has a leaf. -/
+theorem exists_degree_one_of_connected_of_defect_eq_neg_one
+    (hconn : G.Connected) (hdefect : G.defect = -1)
+    (hedge : 0 < G.edgeCount) : ∃ v : G.Vertex, G.degree v = 1 := by
+  have hcard := G.vertexCard_eq_edgeCount_add_one_of_defect_eq_neg_one hdefect
+  by_contra! hleaf
+  have hsum := Finset.card_nsmul_le_sum Finset.univ G.degree 2 (fun v _ => by
+    have := G.degree_pos_of_connected_of_one_lt_vertexCard hconn (by omega) v
+    have := hleaf v
+    omega)
+  simp [G.handshaking] at hsum
+  omega
+
+/-- A tree with at least two edges has a vertex of degree at least two. -/
+theorem exists_degree_ge_two_of_defect_eq_neg_one
+    (hdefect : G.defect = -1) (hedge : 2 ≤ G.edgeCount) :
+    ∃ v : G.Vertex, 2 ≤ G.degree v := by
+  have hcard := G.vertexCard_eq_edgeCount_add_one_of_defect_eq_neg_one hdefect
+  by_contra! hhigh
+  have hsum := Finset.sum_le_card_nsmul Finset.univ G.degree 1 (fun v _ => by
+    have := hhigh v
+    omega)
+  simp [G.handshaking] at hsum
+  omega
+
+private theorem degree_eq_one_of_connected_of_edgeCount_eq_one_of_defect_eq_neg_one
+    (hconn : G.Connected) (hedge : G.edgeCount = 1)
+    (hdefect : G.defect = -1) (v : G.Vertex) : G.degree v = 1 := by
+  have hcard := G.vertexCard_eq_edgeCount_add_one_of_defect_eq_neg_one hdefect
+  have hmin (w : G.Vertex) : 1 ≤ G.degree w :=
+    G.degree_pos_of_connected_of_one_lt_vertexCard hconn (by omega) w
+  have hsum : (∑ _ : G.Vertex, (1 : ℕ)) = ∑ w, G.degree w := by
+    simp [G.handshaking, hcard, hedge]
+  exact ((Finset.sum_eq_sum_iff_of_le (fun w _ => hmin w)).mp hsum v
+    (Finset.mem_univ v)).symm
+
+end FiniteMultigraph
 
 namespace FlagMap
 
@@ -24,7 +80,7 @@ end FlagMap
 
 namespace FiniteOrientedRibbon
 
-theorem edgeCount_pos_of_connected (F : FiniteOrientedRibbon)
+private theorem edgeCount_pos_of_connected (F : FiniteOrientedRibbon)
     (hconn : F.graph.Connected) : 0 < F.graph.edgeCount := by
   obtain ⟨v⟩ := hconn.1
   obtain ⟨f, _⟩ := Quotient.exists_rep v
@@ -47,9 +103,8 @@ theorem tree_faceEquiv_punit (F : FiniteOrientedRibbon)
       change Nat.card (Quotient F.map.faceSetoid) = 1
       rw [hquot]
       exact F.map.natCard_edge_eq_edgeCount.trans hone
-    obtain ⟨hsub, ⟨f⟩⟩ := Nat.card_eq_one_iff_unique.mp hcard
-    letI : Subsingleton F.map.Face := hsub
-    letI : Unique F.map.Face := uniqueOfSubsingleton f
+    obtain ⟨f, hf⟩ := Nat.card_eq_one_iff_exists.mp hcard
+    letI : Unique F.map.Face := ⟨⟨f⟩, hf⟩
     exact ⟨Equiv.equivPUnit _⟩
   · have htwo : 2 ≤ F.graph.edgeCount := by omega
     obtain ⟨v, hv⟩ :=

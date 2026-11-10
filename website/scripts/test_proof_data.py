@@ -5,7 +5,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from build_proof_data import build, certificate_matches, publish_verification_downloads
+from build_proof_data import (INCREMENTAL_AUDIT_TARGETS, build, certificate_matches,
+                              incremental_certificate_matches, publish_verification_downloads)
 from generate_paper import lean_declarations
 import json
 
@@ -31,8 +32,10 @@ end GinibreProducts
             source = root / "GinibreProducts/Main.lean"
             source.write_text(text, encoding="utf-8")
             output = root / "generated"
-            build(root, output)
+            commit = "0123456789abcdef" * 2 + "01234567"
+            build(root, output, repository_commit=commit)
             data = json.loads((output / "proof-data.json").read_text(encoding="utf-8"))
+            self.assertEqual(data["repository"]["commit"], commit)
             declarations = next(m for m in data["modules"] if m["name"] == "GinibreProducts.Main")["declarations"]
             self.assertEqual([d["name"] for d in declarations], [
                 "GinibreProducts.mainTheorem", "GinibreProducts.mainSupremum",
@@ -115,6 +118,33 @@ class CertificateTests(unittest.TestCase):
     def test_additional_axiom_cannot_match(self):
         self.receipt["permittedAxioms"].append("sorryAx")
         self.assertFalse(certificate_matches(self.root, self.receipt, self.modules))
+
+    def incremental_receipt(self):
+        audit = self.root / self.receipt["auditLog"]
+        audit.write_text("\n".join(f"'{target}' depends on axioms: [propext]"
+                                   for target in sorted(INCREMENTAL_AUDIT_TARGETS)), encoding="utf-8")
+        return {**self.receipt, "status": "incrementally-verified", "sourceClosureFreshlyBuilt": False,
+                "modulesReused": 1, "warningsAsErrors": True, "warningCount": 0,
+                "literalStatementChecksPassed": True,
+                "auditLogSha256": hashlib.sha256(audit.read_bytes()).hexdigest()}
+
+    def test_strict_incremental_record_matches_current_source_only(self):
+        receipt = self.incremental_receipt()
+        self.assertTrue(incremental_certificate_matches(self.root, receipt, self.modules))
+        self.assertFalse(certificate_matches(self.root, receipt, self.modules))
+        stale = [{**self.modules[0], "sha256": "0" * 64}]
+        self.assertFalse(incremental_certificate_matches(self.root, receipt, stale))
+        for key, invalid in (("warningsAsErrors", False), ("warningCount", 1),
+                             ("literalStatementChecksPassed", False), ("modulesReused", 0)):
+            with self.subTest(key=key):
+                self.assertFalse(incremental_certificate_matches(self.root, {**receipt, key: invalid}, self.modules))
+
+    def test_incremental_audit_rejects_extra_axiom_even_with_matching_hash(self):
+        receipt = self.incremental_receipt()
+        audit = self.root / receipt["auditLog"]
+        audit.write_text(audit.read_text(encoding="utf-8").replace("[propext]", "[sorryAx]", 1), encoding="utf-8")
+        receipt["auditLogSha256"] = hashlib.sha256(audit.read_bytes()).hexdigest()
+        self.assertFalse(incremental_certificate_matches(self.root, receipt, self.modules))
 
 
 class VerificationDownloadTests(unittest.TestCase):

@@ -28,10 +28,9 @@ theorem integerLatticeQuadrature_box_eq_sum {ι P : Type*} [Fintype ι] [Decidab
   let point (m : Grid) : Lattice := by
     refine ⟨coord m, ⟨⟨fun q => div_nonneg (Nat.cast_nonneg _) hbR.le, ?_⟩, ?_⟩⟩
     · intro q
-      apply (div_le_iff₀ hbR).mpr
-      have hm : ((m q : ℕ) : ℝ) ≤ (Nat.floor ((b : ℝ) * L) : ℝ) :=
-        Nat.cast_le.mpr (Nat.le_of_lt_succ (m q).isLt)
-      simpa only [mul_comm] using hm.trans (Nat.floor_le (mul_nonneg hbR.le hL))
+      exact (div_le_iff₀ hbR).2 (by
+        simpa only [mul_comm] using (Nat.le_floor_iff (mul_nonneg hbR.le hL)).1
+          (Nat.le_of_lt_succ (m q).isLt))
     · apply BoxIntegral.unitPartition.mem_smul_span_iff.mpr
       intro q
       refine ⟨(m q : ℕ), ?_⟩
@@ -123,8 +122,7 @@ private def admissibleEquivGrid (n : Fin s → ℕ) (B : ℕ)
     (hB : ∀ r, n r ≤ B) :
     AdmissibleCounts A n ≃ {m : A.map.Side → Fin (B + 1) // gridAdmissible A n m} where
   toFun m :=
-    ⟨fun σ => ⟨(m.val σ).val, Nat.lt_succ_of_le
-      ((Nat.le_of_lt_succ (m.val σ).isLt).trans (hB (sideFace A σ)))⟩, m.property⟩
+    ⟨fun σ => (m.val σ).castLE (Nat.succ_le_succ (hB (sideFace A σ))), m.property⟩
   invFun m := by
     let u : ∀ σ : A.map.Side, Fin (n (sideFace A σ) + 1) := fun σ =>
       ⟨(m.val σ).val, Nat.lt_succ_of_le
@@ -134,16 +132,8 @@ private def admissibleEquivGrid (n : Fin s → ℕ) (B : ℕ)
             Finset.mem_filter.mpr ⟨Finset.mem_univ σ, rfl⟩)).trans
           (m.property (sideFace A σ)))⟩
     exact ⟨u, m.property⟩
-  left_inv m := by
-    apply Subtype.ext
-    funext σ
-    apply Fin.ext
-    rfl
-  right_inv m := by
-    apply Subtype.ext
-    funext σ
-    apply Fin.ext
-    rfl
+  left_inv _ := Subtype.ext (funext fun _ => Fin.ext rfl)
+  right_inv _ := Subtype.ext (funext fun _ => Fin.ext rfl)
 
 private theorem sum_admissible_eq_sum_grid (n : Fin s → ℕ) (B : ℕ)
     (hB : ∀ r, n r ≤ B) {a : ℝ} (ha : 0 < a)
@@ -154,19 +144,16 @@ private theorem sum_admissible_eq_sum_grid (n : Fin s → ℕ) (B : ℕ)
   classical
   let G : (A.map.Side → Fin (B + 1)) → ℝ := fun m =>
     F (fun σ => ((m σ).val : ℝ) / a)
-  have hzero : (∑ m : {m : A.map.Side → Fin (B + 1) // ¬gridAdmissible A n m},
-      G m.val) = 0 := by
-    apply Finset.sum_eq_zero
-    intro m _
-    by_contra hne
-    apply m.property
-    intro r
-    have h := hF _ hne r
-    rw [faceLength_countCoord] at h
-    exact Nat.cast_le.mp ((div_le_div_iff_of_pos_right ha).mp h)
-  have hsplit := Fintype.sum_subtype_add_sum_subtype (gridAdmissible A n) G
-  rw [hzero, add_zero] at hsplit
-  exact ((admissibleEquivGrid A n B hB).sum_comp (fun m => G m.val)).trans hsplit
+  refine ((admissibleEquivGrid A n B hB).sum_comp (fun m => G m.val)).trans ?_
+  symm
+  refine Finset.sum_congr_set {m | gridAdmissible A n m} G (fun m => G m.val)
+    (fun _ _ => rfl) ?_
+  intro m hm
+  by_contra hne
+  apply hm
+  intro r
+  have h := hF _ hne r
+  rwa [faceLength_countCoord, div_le_div_iff_of_pos_right ha, Nat.cast_le] at h
 
 /-- Sampling a kernel supported on the face constraints is the exact finite
 sum on the integer lattice. Its normalizing factor uses every actual side. -/

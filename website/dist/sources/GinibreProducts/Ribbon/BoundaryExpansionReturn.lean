@@ -1,5 +1,5 @@
 import GinibreProducts.Ribbon.BoundaryExpansion
-import GinibreProducts.Ribbon.FirstArrival
+import GinibreProducts.Ribbon.FirstReturn
 import Mathlib.SetTheory.Cardinal.Finite
 
 /-!
@@ -150,20 +150,11 @@ theorem boundaryExpandArrivalFibre_card
   rw [← Nat.card_congr (boundaryExpandArrivalFibreEquiv ℓ next a)]
   simp
 
-private theorem nextHit_of_next_arrival {β : Type*} {p : β → β}
-    {A : Set β} {x y : β} (h : Arrival p A (p x) y) : NextHit p A x y := by
-  by_cases hx : p x ∈ A
-  · have heq := h.end_eq_of_mem hx
-    rw [heq]
-    exact .step x hx
-  · exact .skip x hx (h.nextHit_of_not_mem hx)
-
 /-- The first positive retained hit after the last side of block `a` is the
 last side of block `next a`, even when that next block has zero interior. -/
 theorem boundaryExpand_nextHit (ℓ : α → ℕ) (next : Equiv.Perm α) (a : α) :
     NextHit (boundaryExpandNext ℓ next) (boundaryRetainedSet ℓ)
       (boundaryLastEmbedding ℓ a) (boundaryLastEmbedding ℓ (next a)) := by
-  apply nextHit_of_next_arrival
   change Arrival (boundaryExpandNext ℓ next) (boundaryRetainedSet ℓ)
     (boundaryExpandNext ℓ next ⟨a, Fin.last (ℓ a)⟩)
     (boundaryLastEmbedding ℓ (next a))

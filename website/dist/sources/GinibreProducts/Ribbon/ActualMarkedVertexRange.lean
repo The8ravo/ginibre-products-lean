@@ -59,16 +59,6 @@ theorem edge_range (hdefect : V + h = E) (hpos : 0 < h) :
   have hb := A.bivalentCount_le_marks
   omega
 
-theorem vertex_bound_with_bivalent (hdefect : V + h = E) :
-    V ≤ 2 * h + A.bivalentCount := by
-  have hv := A.vertex_le_two_defect_add_bivalent
-  omega
-
-theorem vertex_bound (hdefect : V + h = E) : V ≤ 2 * h + s := by
-  have hv := A.vertex_bound_with_bivalent hdefect
-  have hb := A.bivalentCount_le_marks
-  omega
-
 theorem trivalent_higher_iff (hdefect : V + h = E) :
     (∀ v, 3 ≤ A.map.toMultigraph.degree v → A.map.toMultigraph.degree v = 3) ↔
       E = 3 * h + A.bivalentCount := by
@@ -76,15 +66,24 @@ theorem trivalent_higher_iff (hdefect : V + h = E) :
   rw [A.trivalent_higher_iff_edge_eq, hz]
   constructor <;> intro he <;> omega
 
-end RetainedMarkedMap
+/-- Saturating the edge bound forces one distinct bivalent vertex for
+each face mark and degree three at every other vertex, and conversely. -/
+theorem edge_eq_leading_iff (hdefect : V + h = E) :
+    E = 3 * h + s ↔
+      (∀ j, A.map.toMultigraph.degree (A.markVertex j) = 2) ∧
+        Function.Injective A.markVertex ∧
+        (∀ v, 3 ≤ A.map.toMultigraph.degree v → A.map.toMultigraph.degree v = 3) := by
+  rw [← and_assoc, ← A.bivalentCount_eq_marks_iff, A.trivalent_higher_iff hdefect]
+  have := A.bivalentCount_le_marks
+  have := A.edge_le_three_defect_add_bivalent
+  omega
 
-theorem card_retainedClasses_eq_zero_of_not_edge_range
-    {E s V h : ℕ} (hdefect : V + h = E) (hpos : 0 < h)
-    (hout : ¬ (h + 1 ≤ E ∧ E ≤ 3 * h + s)) :
-    Nat.card (RetainedClasses E s V) = 0 := by
-  apply Finite.card_eq_zero_iff.mpr
-  exact ⟨fun q => Quotient.inductionOn q
-    (fun A => hout (A.edge_range hdefect hpos))⟩
+omit A in
+theorem vertex_eq_leading_of_edge_eq (hdefect : V + h = E)
+    (hlead : E = 3 * h + s) : V = 2 * h + s := by
+  omega
+
+end RetainedMarkedMap
 
 /-- Actual retained map classes at fixed positive defect, indexed by their
 actual edge counts.  All three counts `s`, `h`, and `E` are intrinsic. -/

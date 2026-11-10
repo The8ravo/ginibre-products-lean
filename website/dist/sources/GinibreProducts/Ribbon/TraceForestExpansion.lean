@@ -1,5 +1,5 @@
-import GinibreProducts.Ribbon.TraceExpansionLetters
-import GinibreProducts.Ribbon.PruningContourPairing
+import GinibreProducts.Ribbon.TraceOwnedExpansionMarks
+import GinibreProducts.Ribbon.PruningPartialContour
 import GinibreProducts.Ribbon.TraceCorePruning
 import GinibreProducts.Ribbon.TracePruningWordChart
 import GinibreProducts.Series.PartialContourGluing

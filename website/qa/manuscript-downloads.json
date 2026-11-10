@@ -1,9 +1,9 @@
 {
   "status": "passed",
-  "texSha256": "82efdace9961b8b28cd1be20ed4637bb4d9aff1bc0e9104e142cf555d8926097",
-  "archiveSha256": "d4a6c58adead7ec8548b7454f3a85dbcd66bb535aff242313a25b6ea065034e8",
+  "texSha256": "1f1ee5a2cba0c6943e11be3e91ecc4853085a526b3dd1aa4a91192ae3333e3a4",
+  "archiveSha256": "0be13b4682e01a720e6d42fd7f6a626396067238333826938507c2cb84ee4a67",
   "members": {
-    "product RMT.tex": "82efdace9961b8b28cd1be20ed4637bb4d9aff1bc0e9104e142cf555d8926097",
+    "product RMT.tex": "1f1ee5a2cba0c6943e11be3e91ecc4853085a526b3dd1aa4a91192ae3333e3a4",
     "figures/color-path.pdf": "38e2a5cca0dc8da4504d5818f52c0cfa0b6482bc3848bd7a4c35b4ecc65f75d8",
     "figures/color-path.svg": "a4d92c53cab2f08bbd2001b3f74a9d6bf7f6c0d8c800a044910f4c3f8e1082ca",
     "figures/corner-factors.pdf": "bcefe24c9a60d3fd8be2969457293a574d12893b4fb7dbd89e92c840ea8daabb",

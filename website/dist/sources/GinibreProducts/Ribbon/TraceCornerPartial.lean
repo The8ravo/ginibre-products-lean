@@ -1,7 +1,7 @@
 import GinibreProducts.Ribbon.TraceBoundaryPhases
 import GinibreProducts.Ribbon.TracePruning
 import GinibreProducts.Ribbon.PruningPartialContour
-import GinibreProducts.Ribbon.SignedRawColoring
+import GinibreProducts.Ribbon.SignedStartNormalization
 
 /-!
 # Literal colored partial contours in actual trace corner fibres

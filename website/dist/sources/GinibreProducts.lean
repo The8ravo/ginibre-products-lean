@@ -1,1 +1,1 @@
-import GinibreProducts.Main.TraceMomentBound
+import GinibreProducts.Main.Theorem

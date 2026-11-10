@@ -21,20 +21,6 @@ def decreasingEdgeKernel (K : ℕ) (a b : Fin K) : BivariateSeries R :=
     bivariateDividedDifference
       (PowerSeries.X * fussCatalanSeriesOver R K ^ (max a.val b.val + 1))
 
-/-- The block matrix has one additional upper-turn weight after color reversal. -/
-theorem bivariateFussChain_eq_decreasingEdgeKernel [IsDomain R] (K : ℕ) (a b : Fin K) :
-    bivariateFussChain (R := R) K a b =
-      (bivariateU * bivariateV) * decreasingEdgeKernel K a b := by
-  rw [bivariateFussChain_entry, decreasingEdgeKernel, mul_assoc]
-
-/-- Coefficient shift relating the decreasing edge kernel to the block matrix. -/
-theorem bivariateCoeff_decreasingEdgeKernel [IsDomain R] (K : ℕ) (a b : Fin K)
-    (p q : ℕ) :
-    bivariateCoeff p q (decreasingEdgeKernel (R := R) K a b) =
-      bivariateCoeff (p + 1) (q + 1) (bivariateFussChain K a b) := by
-  rw [bivariateFussChain_eq_decreasingEdgeKernel, mul_assoc]
-  simp [bivariateCoeff, bivariateU, bivariateV, PowerSeries.coeff_C_mul]
-
 theorem decreasingEdgeKernel_symm (K : ℕ) (a b : Fin K) :
     decreasingEdgeKernel (R := R) K a b = decreasingEdgeKernel K b a := by
   simp only [decreasingEdgeKernel, min_comm, max_comm]
@@ -146,38 +132,138 @@ private theorem chainTridiagonal_mul_of_endpoint_rows
     · simp only [if_neg hij, mul_zero, Matrix.diagonal_apply_ne _ hij] at hh ⊢
       linear_combination hd + hh
 
-/-- The tridiagonal system identifies the decreasing block without any
-division by the two formal variables. -/
-private theorem bivariateFussChain_eq_of_edgeKernel_rows {R : Type*} [CommRing R]
-    (K : ℕ) (D : Matrix (Fin K) (Fin K) (BivariateSeries R))
-    (hD : let f := bivariateFussLeft (R := R) K
-      let g := bivariateFussRight (R := R) K
-      chainTridiagonal K f g * D = Matrix.diagonal fun i : Fin K => (f * g) ^ (i.val + 1)) :
-    bivariateFussChain (R := R) K = (bivariateU (R := R) * bivariateV) • D := by
+-- After clearing both divided differences, the two factors satisfy the same
+-- second-order recurrence. Their Wronskian gives the inhomogeneous diagonal.
+private theorem scaledKernel_row (f g u v : A) (a b : ℕ) :
+    let T (n : ℕ) := f ^ n - g ^ n
+    let L (n : ℕ) := u * f ^ n - v * g ^ n
+    let C (i j : ℕ) := T (min i j) * L (max i j)
+    (f + g) * C (a + 1) (b + 1) - f * g * C a (b + 1) - C (a + 2) (b + 1) =
+      if a = b then (f - g) * (u - v) * (f * g) ^ (a + 1) else 0 := by
+  let T (n : ℕ) := f ^ n - g ^ n
+  let L (n : ℕ) := u * f ^ n - v * g ^ n
+  let C (i j : ℕ) := T (min i j) * L (max i j)
+  change (f + g) * C (a + 1) (b + 1) - f * g * C a (b + 1) - C (a + 2) (b + 1) = _
+  have hT : (f + g) * T (a + 1) - f * g * T a = T (a + 2) := by
+    simp only [T, show a + 2 = (a + 1) + 1 from rfl, pow_succ']
+    ring
+  have hL : (f + g) * L (a + 1) - f * g * L a = L (a + 2) := by
+    simp only [L, show a + 2 = (a + 1) + 1 from rfl, pow_succ']
+    ring
+  rcases lt_trichotomy a b with hab | hab | hba
+  · have h0 : a ≤ b + 1 := by omega
+    have h1 : a + 1 ≤ b + 1 := by omega
+    have h2 : a + 2 ≤ b + 1 := by omega
+    simp only [C, min_eq_left h0, max_eq_right h0, min_eq_left h1, max_eq_right h1,
+      min_eq_left h2, max_eq_right h2, if_neg hab.ne]
+    linear_combination L (b + 1) * hT
+  · subst b
+    have hW : T (a + 2) * L (a + 1) - T (a + 1) * L (a + 2) =
+        (f - g) * (u - v) * (f * g) ^ (a + 1) := by
+      simp only [T, L, mul_pow, show a + 2 = (a + 1) + 1 from rfl, pow_succ']
+      ring
+    simp only [C, min_self, max_self, min_eq_left (show a ≤ a + 1 by omega),
+      max_eq_right (show a ≤ a + 1 by omega), min_eq_right (show a + 1 ≤ a + 2 by omega),
+      max_eq_left (show a + 1 ≤ a + 2 by omega), if_true]
+    linear_combination L (a + 1) * hT + hW
+  · have h0 : b + 1 ≤ a := by omega
+    have h1 : b + 1 ≤ a + 1 := by omega
+    have h2 : b + 1 ≤ a + 2 := by omega
+    simp only [C, min_eq_right h0, max_eq_left h0, min_eq_right h1, max_eq_left h1,
+      min_eq_right h2, max_eq_left h2, if_neg hba.ne.symm]
+    linear_combination T (b + 1) * hL
+
+private theorem decreasingEdgeKernel_rows [IsDomain R] (K : ℕ) :
+    let f := bivariateFussLeft (R := R) K
+    let g := bivariateFussRight (R := R) K
+    let D : Matrix (Fin K) (Fin K) (BivariateSeries R) := decreasingEdgeKernel K
+    chainTridiagonal K f g * D =
+      Matrix.diagonal (fun i : Fin K => (f * g) ^ (i.val + 1)) := by
   classical
   let f := bivariateFussLeft (R := R) K
   let g := bivariateFussRight (R := R) K
-  let q := bivariateU (R := R) * bivariateV
-  let H := chainTridiagonal K f g
-  let I := chainFormalContinuantInverse K f g • chainGreenNumerator K f g
-  have hconst : PowerSeries.constantCoeff (chainContinuant K f g) = 1 :=
-    chainContinuant_map_eq_one_of_left f g K PowerSeries.constantCoeff
-      (constantCoeff_bivariateFussLeft K)
-  have hinv : I * H = 1 :=
-    mul_eq_one_comm.mp (chainTridiagonal_mul_greenInverse K f g _
-      (PowerSeries.invOfUnit_mul _ _ hconst))
-  change H * D = Matrix.diagonal (fun i : Fin K => (f * g) ^ (i.val + 1)) at hD
-  have hscale : H * (q • D) = chainScaleMatrix K q (f * g) := by
-    rw [Matrix.mul_smul, hD, chainScaleMatrix]
+  let u := bivariateU (R := R)
+  let v := bivariateV (R := R)
+  let w := f * g
+  let c := (f - g) * (u - v)
+  let T (n : ℕ) := f ^ n - g ^ n
+  let L (n : ℕ) := u * f ^ n - v * g ^ n
+  let C (i j : ℕ) := T (min i j) * L (max i j)
+  let D : Matrix (Fin K) (Fin K) (BivariateSeries R) := decreasingEdgeKernel K
+  let P : Matrix (Fin K) (Fin K) (BivariateSeries R) :=
+    fun i j => C (i.val + 1) (j.val + 1)
+  let Q := Matrix.diagonal (fun i : Fin K => w ^ (i.val + 1))
+  change chainTridiagonal K f g * D = Q
+  have hscale : c • D = P := by
     apply Matrix.ext
     intro i j
-    by_cases hij : i = j <;> simp [hij]
-  calc
-    bivariateFussChain (R := R) K = I * chainScaleMatrix K q (f * g) :=
-      chainFormalMatrix_greenFormula K f g _ _ constantCoeff_bivariateU
-        (bivariateFussLeft_tree K) (bivariateFussRight_tree K)
-    _ = q • D := by rw [← hscale, ← mul_assoc, hinv, one_mul]
-
+    have hdiff (n : ℕ) :
+        (u - v) * bivariateDividedDifference
+          (PowerSeries.X * fussCatalanSeriesOver R K ^ n) = L n := by
+      have h := bivariateDividedDifference_identity (PowerSeries.X * fussCatalanSeriesOver R K ^ n)
+      rw [map_mul, map_mul, map_pow, map_pow, bivariateUMap_X, bivariateVMap_X] at h
+      exact h
+    let m := min i.val j.val + 1
+    let n := max i.val j.val + 1
+    let E := bivariateDividedDifference (PowerSeries.X * fussCatalanSeriesOver R K ^ n)
+    change c * (thetaLower m f g * E) = C (i.val + 1) (j.val + 1)
+    have hm : min (i.val + 1) (j.val + 1) = m := by dsimp [m]; omega
+    have hn : max (i.val + 1) (j.val + 1) = n := by dsimp [n]; omega
+    calc
+      _ = ((f - g) * thetaLower m f g) * ((u - v) * E) := by dsimp [c]; ring
+      _ = _ := by
+        rw [sub_mul_thetaLower, show (u - v) * E = L n from hdiff n]
+        simp only [C, T, hm, hn]
+  have hlast : L (K + 1) = w * L K := by
+    have hf := bivariateFussLeft_tree (R := R) K
+    have hg := bivariateFussRight_tree (R := R) K
+    change u * f ^ (K + 1) = f - 1 at hf
+    change v * g ^ (K + 1) = g - 1 at hg
+    dsimp only [L, w]
+    simp only [pow_succ] at hf hg ⊢
+    linear_combination (1 - g) * hf + (f - 1) * hg
+  have hP : chainTridiagonal K f g * P = c • Q := by
+    apply Matrix.ext
+    intro i j
+    have hi := i.isLt
+    have hj := j.isLt
+    rw [chainTridiagonal_mul_apply]
+    have hprev :
+        (if i.val = 0 then 0 else w * C (i.val - 1 + 1) (j.val + 1)) =
+          w * C i.val (j.val + 1) := by
+      by_cases h : i.val = 0
+      · simp [h, C, T]
+      · rw [if_neg h, show i.val - 1 + 1 = i.val by omega]
+    change chainDiagonal K i.val f g * C (i.val + 1) (j.val + 1) -
+      (if i.val = 0 then 0 else w * C (i.val - 1 + 1) (j.val + 1)) -
+      (if i.val + 1 < K then C (i.val + 1 + 1) (j.val + 1) else 0) =
+        c * Q i j
+    rw [hprev]
+    have hdiag : c * Q i j = if i.val = j.val then c * w ^ (i.val + 1) else 0 := by
+      simp only [Q, Matrix.diagonal_apply, Fin.ext_iff, mul_ite, mul_zero]
+    rw [hdiag]
+    have hrow := scaledKernel_row f g u v i.val j.val
+    change (f + g) * C (i.val + 1) (j.val + 1) - w * C i.val (j.val + 1) -
+      C (i.val + 2) (j.val + 1) =
+        if i.val = j.val then c * w ^ (i.val + 1) else 0 at hrow
+    by_cases h : i.val + 1 < K
+    · rw [if_pos h, chainDiagonal, if_neg (by omega)]
+      exact hrow
+    · have he : i.val + 1 = K := by omega
+      have hs : C (i.val + 2) (j.val + 1) = w * C (i.val + 1) (j.val + 1) := by
+        rw [show i.val + 2 = K + 1 by omega, he]
+        simp only [C, min_eq_right (show j.val + 1 ≤ K + 1 by omega),
+          max_eq_left (show j.val + 1 ≤ K + 1 by omega),
+          min_eq_right (show j.val + 1 ≤ K by omega),
+          max_eq_left (show j.val + 1 ≤ K by omega), hlast, mul_left_comm]
+      rw [hs] at hrow
+      rw [if_neg h, chainDiagonal, if_pos he]
+      linear_combination hrow
+  rw [← hscale, Matrix.mul_smul] at hP
+  apply Matrix.ext
+  intro i j
+  apply mul_left_cancel₀ (mul_ne_zero (bivariateFuss_sub_ne_zero K) bivariateU_sub_V_ne_zero)
+  exact congrFun (congrFun hP i) j
 
 /-- The transfer inverse for two decreasing outward states is the divided
 difference kernel of the manuscript. -/
@@ -185,25 +271,32 @@ theorem edgeKernel_decreasing_eq [IsDomain R] (K : ℕ) (i j : Fin K) :
     edgeKernel (R := R) K (i, false) (j, false) = decreasingEdgeKernel K i j := by
   let f := bivariateFussLeft (R := R) K
   let g := bivariateFussRight (R := R) K
-  let q := bivariateU (R := R) * bivariateV
+  let H := chainTridiagonal K f g
   let D : Matrix (Fin K) (Fin K) (BivariateSeries R) :=
     fun a b => edgeKernel (R := R) K (a, false) (b, false)
-  let U : Matrix (Fin K) (Fin K) (BivariateSeries R) :=
-    fun a b => edgeKernel (R := R) K (a, true) (b, false)
-  have hrows := chainTridiagonal_mul_of_endpoint_rows K f g q
-    (chainBlock_scalar_of_tree_equations K f g _ _
-      (bivariateFussLeft_tree K) (bivariateFussRight_tree K)) D U
-    (fun a b => edgeKernel_decreasing_step K a b)
-    (fun a b => edgeKernel_increasing_step K a b)
-  have hm := congrArg (fun M : Matrix (Fin K) (Fin K) (BivariateSeries R) => M i j)
-    (bivariateFussChain_eq_of_edgeKernel_rows K D hrows)
-  change bivariateFussChain (R := R) K i j = q * D i j at hm
-  rw [bivariateFussChain_eq_decreasingEdgeKernel] at hm
-  have hv : bivariateV (R := R) ≠ 0 := by
-    intro h
-    have hc := congrArg PowerSeries.constantCoeff h
-    simp [bivariateV] at hc
-  exact mul_left_cancel₀ (mul_ne_zero PowerSeries.X_ne_zero hv) hm.symm
+  have hrows : H * D = Matrix.diagonal (fun a : Fin K => (f * g) ^ (a.val + 1)) :=
+    chainTridiagonal_mul_of_endpoint_rows K f g (bivariateU * bivariateV)
+      (chainBlock_scalar_of_tree_equations K f g _ _
+        (bivariateFussLeft_tree K) (bivariateFussRight_tree K)) D
+      (fun a b => edgeKernel (R := R) K (a, true) (b, false))
+      (fun a b => edgeKernel_decreasing_step K a b)
+      (fun a b => edgeKernel_increasing_step K a b)
+  have hdet : IsUnit H.det := by
+    change IsUnit (chainTridiagonal K f g).det
+    rw [chainTridiagonal_det]
+    apply PowerSeries.isUnit_iff_constantCoeff.mpr
+    rw [chainContinuant_map_eq_one_of_left f g K PowerSeries.constantCoeff
+      (constantCoeff_bivariateFussLeft K)]
+    exact isUnit_one
+  let E : Matrix (Fin K) (Fin K) (BivariateSeries R) := decreasingEdgeKernel K
+  have hE : H * E = Matrix.diagonal (fun a : Fin K => (f * g) ^ (a.val + 1)) :=
+    decreasingEdgeKernel_rows (R := R) K
+  have hDE : D = E := by
+    calc
+      D = H⁻¹ * (H * D) := (Matrix.nonsing_inv_mul_cancel_left H D hdet).symm
+      _ = H⁻¹ * (H * E) := congrArg (H⁻¹ * ·) (hrows.trans hE.symm)
+      _ = E := Matrix.nonsing_inv_mul_cancel_left H E hdet
+  exact congrFun (congrFun hDE i) j
 
 /-- Each pair of side degrees at the two `1-` endpoints has one Fuss--Catalan
 coefficient, at the sum of the degrees. -/

@@ -18,50 +18,30 @@ noncomputable section
 open TraceExpansion
 
 private theorem beforeCorner_injective {s : ℕ} (K : ℕ) (n : Fin s → ℕ) :
-    Function.Injective (beforeCorner K n) := by
-  rintro ⟨j, a⟩ ⟨k, b⟩ h
-  change (⟨j, a.castSucc⟩ : ExtendedTraceCorners K n) =
-    ⟨k, b.castSucc⟩ at h
-  have hj : j = k := congrArg Sigma.fst h
-  subst k
-  have hab : a.castSucc = b.castSucc :=
-    eq_of_heq (Sigma.mk.inj_iff.mp h).2
-  have hab' : a = b := (Fin.castSucc_injective _) hab
-  subst b
-  rfl
+    Function.Injective (beforeCorner K n) :=
+  Function.Injective.sigma_map (β₁ := fun j => Fin (traceLetters K (n j)).length)
+    (β₂ := fun j => Fin ((traceLetters K (n j)).length + 1))
+    (f₂ := fun _ => Fin.castSucc) Function.injective_id (fun _ => Fin.castSucc_injective _)
 
 private theorem afterCorner_injective {s : ℕ} (K : ℕ) (n : Fin s → ℕ) :
-    Function.Injective (afterCorner K n) := by
-  rintro ⟨j, a⟩ ⟨k, b⟩ h
-  change (⟨j, a.succ⟩ : ExtendedTraceCorners K n) =
-    ⟨k, b.succ⟩ at h
-  have hj : j = k := congrArg Sigma.fst h
-  subst k
-  have hab : a.succ = b.succ :=
-    eq_of_heq (Sigma.mk.inj_iff.mp h).2
-  have hab' : a = b := (Fin.succ_injective _) hab
-  subst b
-  rfl
+    Function.Injective (afterCorner K n) :=
+  Function.Injective.sigma_map (β₁ := fun j => Fin (traceLetters K (n j)).length)
+    (β₂ := fun j => Fin ((traceLetters K (n j)).length + 1))
+    (f₂ := fun _ => Fin.succ) Function.injective_id (fun _ => Fin.succ_injective _)
 
 private theorem after_before_next_of_eq {s : ℕ} (K : ℕ)
     (n : Fin s → ℕ) (t u : MixedTraceSlots K n)
     (h : afterCorner K n t = beforeCorner K n u) :
     traceNext K n t = u := by
+  have hj : t.1 = u.1 := congrArg (fun c : ExtendedTraceCorners K n => c.1) h
+  have hv : t.2.val + 1 = u.2.val :=
+    congrArg (fun c : ExtendedTraceCorners K n => c.2.val) h
+  have hlt : t.2.val + 1 < (traceLetters K (n t.1)).length := by
+    rw [hv, hj]
+    exact u.2.isLt
   rcases t with ⟨j, a⟩
-  rcases u with ⟨k, b⟩
-  have hj : j = k := congrArg Sigma.fst h
-  subst k
-  have hab : a.succ = b.castSucc :=
-    eq_of_heq (Sigma.mk.inj_iff.mp h).2
-  have hval : a.val + 1 = b.val := by
-    have hv := congrArg Fin.val hab
-    simpa only [Fin.val_succ, Fin.val_castSucc] using hv
-  have hlt : a.val + 1 < (traceLetters K (n j)).length := by
-    have hb := b.isLt
-    omega
-  have hstep :=
-    afterCorner_eq_beforeCorner_traceNext_of_not_last K n j a hlt
-  exact beforeCorner_injective K n (hstep.symm.trans h)
+  exact beforeCorner_injective K n
+    ((afterCorner_eq_beforeCorner_traceNext_of_not_last K n j a hlt).symm.trans h)
 
 /-- Two flags at the same literal extended corner have the same vertex
 class.  The nontrivial case is the after flag of one side and the before flag
@@ -132,17 +112,6 @@ private theorem cornerVertexClass_corner {s : ℕ} (K : ℕ)
   exact traceFlagCorner_fiber_vertex K n M _ f
     (flagOfCorner_corner K n hpos _)
 
-private theorem afterCorner_ne_start {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
-    (t : MixedTraceSlots K n) (j : Fin s) :
-    afterCorner K n t ≠ startCorner K n j := by
-  rcases t with ⟨k, a⟩
-  intro h
-  have hk : k = j := congrArg Sigma.fst h
-  subst k
-  have ha : a.succ = (0 : Fin ((traceLetters K (n j)).length + 1)) :=
-    eq_of_heq (Sigma.mk.inj_iff.mp h).2
-  exact (Fin.succ_ne_zero a) ha
-
 private theorem cornerVertexClass_closing {s : ℕ} (K : ℕ)
     (n : Fin s → ℕ)
     (M : Probability.PerfectMatching (MixedTraceSlots K n))
@@ -150,35 +119,16 @@ private theorem cornerVertexClass_closing {s : ℕ} (K : ℕ)
     (j : Fin s) :
     cornerVertexClass K n M hpos (finalCorner K n j) =
       cornerVertexClass K n M hpos (startCorner K n j) := by
-  let first := traceFaceMark K n j (hpos j)
-  let last : MixedTraceSlots K n := (traceNext K n).symm first.1
-  have hn : traceNext K n last = first.1 :=
-    (traceNext K n).apply_symm_apply first.1
-  have hs : beforeCorner K n first.1 = startCorner K n j := rfl
-  have hl : afterCorner K n last = finalCorner K n j := by
-    rcases traceNext_corner_eq_or_closure K n last with heq | ⟨k, _, hf, hk⟩
-    · have hbad : afterCorner K n last = startCorner K n j := by
-        calc
-          afterCorner K n last = beforeCorner K n (traceNext K n last) := heq
-          _ = startCorner K n j := by rw [hn]; exact hs
-      exact False.elim (afterCorner_ne_start K n last j hbad)
-    · have hkj : k = j := by
-        have hstart : startCorner K n k = startCorner K n j := by
-          calc
-            startCorner K n k = beforeCorner K n (traceNext K n last) := hk.symm
-            _ = startCorner K n j := by rw [hn]; exact hs
-        exact congrArg Sigma.fst hstart
-      subst k
-      exact hf
-  rw [← hl, ← hs]
-  simp only [← traceFlagCorner_end, ← traceFlagCorner_start]
-  rw [cornerVertexClass_corner, cornerVertexClass_corner]
-  have hr1 : (traceFlagMap K n M).r1 (last, true) = first := by
-    simp only [traceFlagMap_r1, SignedPairing.around_end, hn]
-    rfl
-  have hfirst : (first.1, false) = first := rfl
+  let m := (traceLetters K (n j)).length
+  have hm : 0 < m := hpos j
+  let u : Fin m := ⟨m - 1, by omega⟩
+  have hu : u.val + 1 = m := by dsimp [u]; omega
+  obtain ⟨hf, hs⟩ := lastSlot_corners K n j u hu
+  rw [← hf, ← hs, ← traceFlagCorner_end, ← traceFlagCorner_start,
+    cornerVertexClass_corner, cornerVertexClass_corner]
   exact Quotient.sound (by
-    simpa only [hr1, hfirst] using (traceFlagMap K n M).vertex_r1 (last, true))
+    simpa only [traceFlagMap_r1, SignedPairing.around_end] using
+      (traceFlagMap K n M).vertex_r1 (toLex ⟨j, u⟩, true))
 
 private theorem cornerVertexClass_generator {s : ℕ} (K : ℕ)
     (n : Fin s → ℕ)
@@ -203,13 +153,9 @@ def signedVertexToTraceFlagVertex {s : ℕ} (K : ℕ)
     Quotient (signedTraceVertexSetoid K n M) →
       (traceFlagMap K n M).Vertex :=
   Quotient.lift (cornerVertexClass K n M hpos) (by
-    intro c d h
-    change Relation.EqvGen (signedTraceVertexRelation K n M) c d at h
-    induction h with
-    | rel c d h => exact cornerVertexClass_generator K n M hpos h
-    | refl => rfl
-    | symm _ _ _ ih => exact ih.symm
-    | trans _ _ _ _ _ ih₁ ih₂ => exact ih₁.trans ih₂)
+    have hker : signedTraceVertexSetoid K n M ≤ Setoid.ker (cornerVertexClass K n M hpos) :=
+      Setoid.eqvGen_le fun _ _ h => cornerVertexClass_generator K n M hpos h
+    exact fun _ _ h => hker h)
 
 @[simp] theorem signedVertexToTraceFlagVertex_corner {s : ℕ}
     (K : ℕ) (n : Fin s → ℕ)
@@ -280,15 +226,6 @@ theorem traceFlagVertex_card_eq_traceVertexCount_of_pos {s : ℕ} (K : ℕ)
       WickQuotient.traceVertexCount K n M :=
   traceFlagVertex_card_eq_traceVertexCount K n M
     (traceWordLength_pos_of_pos K n hK hn)
-
-theorem natCard_traceFlagVertex_eq_traceVertexCount {s : ℕ} (K : ℕ)
-    (n : Fin s → ℕ)
-    (M : Probability.PerfectMatching (MixedTraceSlots K n))
-    (hpos : ∀ j : Fin s, 0 < (traceLetters K (n j)).length) :
-    Nat.card (traceFlagMap K n M).Vertex =
-      WickQuotient.traceVertexCount K n M := by
-  rw [Nat.card_eq_fintype_card]
-  exact traceFlagVertex_card_eq_traceVertexCount K n M hpos
 
 end
 end GinibreProducts.Ribbon

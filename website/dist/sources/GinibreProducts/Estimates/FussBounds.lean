@@ -1,7 +1,8 @@
 import GinibreProducts.Series.FussCoefficients
 import GinibreProducts.Series.CriticalMass
-import GinibreProducts.Estimates.FussBinomial
-import GinibreProducts.Estimates.SideWeightTail
+import GinibreProducts.Estimates.Stirling
+import Mathlib.Tactic.LinearCombination
+import GinibreProducts.Estimates.Convolution
 
 /-!
 # Uniform normalized Fuss--Catalan coefficients
@@ -18,6 +19,76 @@ open scoped BigOperators
 namespace GinibreProducts
 noncomputable section
 
+/-- The binomial atom at its saddle has exactly the critical normalization. -/
+lemma fussBinomial_power_identity {K n : ℕ} (hK : 0 < K) :
+    (1 / ((K : ℝ) + 1)) ^ n *
+      ((K : ℝ) / ((K : ℝ) + 1)) ^ (K * n) =
+    (lambda K)⁻¹ ^ n := by
+  have hk : (K : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.ne_of_gt hK)
+  have hk1 : (K : ℝ) + 1 ≠ 0 := by positivity
+  have hscalar : (1 / ((K : ℝ) + 1)) *
+      ((K : ℝ) / ((K : ℝ) + 1)) ^ K = (lambda K)⁻¹ := by
+    unfold lambda
+    rw [inv_div, div_pow, pow_succ ((K : ℝ) + 1) K]
+    field_simp [hk, hk1]
+  rw [pow_mul, ← mul_pow, hscalar]
+/-- The atom with `(K+1)m+ν` trials and exactly `m` successes. -/
+def fussBinomialMass (K m ν : ℕ) : ℝ :=
+  (Nat.choose ((K + 1) * m + ν) m : ℝ) *
+    (1 / ((K : ℝ) + 1)) ^ m *
+    ((K : ℝ) / ((K : ℝ) + 1)) ^ (K * m + ν)
+
+lemma fussBinomialMass_nonneg (K m ν : ℕ) : 0 ≤ fussBinomialMass K m ν := by
+  unfold fussBinomialMass
+  positivity
+
+/-- The adjacent-binomial identity for the shifted atom, without division by
+an atom that may vanish. -/
+theorem fussBinomialMass_succ_mul (K m j : ℕ) :
+    fussBinomialMass K m (j + 1) *
+        (((K : ℝ) + 1) * ((K : ℝ) * m + j + 1)) =
+      fussBinomialMass K m j * ((K : ℝ) * (((K : ℝ) + 1) * m + j + 1)) := by
+  have hsub : (K + 1) * m + j + 1 - m = K * m + j + 1 := by
+    simp only [Nat.add_mul, Nat.one_mul]
+    omega
+  have hchoose := Nat.choose_mul_succ_eq ((K + 1) * m + j) m
+  rw [hsub] at hchoose
+  have hchooseR : (Nat.choose ((K + 1) * m + j) m : ℝ) *
+      (((K : ℝ) + 1) * m + j + 1) =
+      (Nat.choose ((K + 1) * m + j + 1) m : ℝ) * ((K : ℝ) * m + j + 1) := by
+    exact_mod_cast hchoose
+  let q : ℝ := (K : ℝ) / ((K : ℝ) + 1)
+  have hq : q * ((K : ℝ) + 1) = K := div_mul_cancel₀ _ (by positivity)
+  simp only [fussBinomialMass, ← Nat.add_assoc, pow_succ]
+  linear_combination ((1 / ((K : ℝ) + 1)) ^ m * q ^ (K * m + j)) *
+    (((Nat.choose ((K + 1) * m + j + 1) m : ℝ) * ((K : ℝ) * m + j + 1)) * hq -
+      (K : ℝ) * hchooseR)
+
+/-- Adding one failure past the saddle cannot increase the atom. -/
+theorem fussBinomialMass_succ_le (K m ν : ℕ) (hK : 0 < K) :
+    fussBinomialMass K m (ν + 1) ≤ fussBinomialMass K m ν := by
+  have hK' : (0 : ℝ) < K := Nat.cast_pos.mpr hK
+  apply (mul_le_mul_iff_of_pos_right
+    (show 0 < ((K : ℝ) + 1) * ((K : ℝ) * m + ν + 1) by positivity)).mp
+  rw [fussBinomialMass_succ_mul]
+  apply mul_le_mul_of_nonneg_left _ (fussBinomialMass_nonneg K m ν)
+  nlinarith only [Nat.cast_nonneg (α := ℝ) ν]
+
+/-- Every right-shifted binomial atom is bounded by its saddle atom. -/
+theorem fussBinomialMass_le_zero (K m ν : ℕ) (hK : 0 < K) :
+    fussBinomialMass K m ν ≤ fussBinomialMass K m 0 :=
+  (antitone_nat_of_succ_le fun j => fussBinomialMass_succ_le K m j hK) (Nat.zero_le ν)
+
+/-- At zero shift the atom is the binomial coefficient times `rho^m`. -/
+theorem fussBinomialMass_zero_eq {K m : ℕ} (hK : 0 < K) :
+    fussBinomialMass K m 0 =
+      (rho K) ^ m * (Nat.choose ((K + 1) * m) m : ℝ) := by
+  unfold fussBinomialMass
+  simp only [Nat.add_zero]
+  rw [mul_assoc, fussBinomial_power_identity hK]
+  unfold rho
+  ring
+
 /-- A coefficient of the genuine formal tree series, normalized by its
 critical argument and critical value. -/
 def normalizedFussPowerCoefficient (K ν m : ℕ) : ℝ :=
@@ -29,9 +100,7 @@ def fussPowerBoundConstant (c0 : ℝ) : ℝ :=
   1 + 2 * (|c0| + 1) * Real.exp 1 * Real.sqrt (2 / Real.pi)
 
 lemma one_le_fussPowerBoundConstant (c0 : ℝ) : 1 ≤ fussPowerBoundConstant c0 := by
-  unfold fussPowerBoundConstant
-  have h : 0 ≤ 2 * (|c0| + 1) * Real.exp 1 * Real.sqrt (2 / Real.pi) := by positivity
-  linarith
+  exact le_add_of_nonneg_right (by positivity)
 
 lemma fussPowerBoundConstant_pos (c0 : ℝ) : 0 < fussPowerBoundConstant c0 :=
   lt_of_lt_of_le zero_lt_one (one_le_fussPowerBoundConstant c0)
@@ -43,11 +112,10 @@ private lemma fussBound_one_le_tau {K : ℕ} (hK : 0 < K) : 1 ≤ tau K := by
 
 lemma normalizedFussPowerCoefficient_nonneg {K : ℕ} (hK : 0 < K) (ν m : ℕ) :
     0 ≤ normalizedFussPowerCoefficient K ν m := by
-  unfold normalizedFussPowerCoefficient
-  rw [coeff_fussCatalanSeriesOver_pow]
-  exact mul_nonneg
-    (mul_nonneg (inv_nonneg.mpr (pow_nonneg (tau_pos hK).le _))
-      (pow_nonneg (rho_pos hK).le _)) (Nat.cast_nonneg _)
+  rw [normalizedFussPowerCoefficient, coeff_fussCatalanSeriesOver_pow]
+  have := tau_pos hK
+  have := rho_pos hK
+  positivity
 
 @[simp] theorem normalizedFussPowerCoefficient_zero_index (K ν : ℕ) :
     normalizedFussPowerCoefficient K ν 0 = (tau K ^ ν)⁻¹ := by
@@ -74,81 +142,24 @@ theorem normalizedFussPowerCoefficient_eq_binomial {K ν : ℕ}
       _ = _ := by
         rw [pow_add, ← mul_assoc, fussBinomial_power_identity hK]
         rfl
-  unfold normalizedFussPowerCoefficient
-  rw [coeff_fussCatalanSeriesOver_pow_closed ℝ K m ν hν]
-  calc
-    _ = (ν : ℝ) / (((K + 1) * m + ν : ℕ) : ℝ) *
-        ((tau K ^ ν)⁻¹ * rho K ^ m *
-          (Nat.choose ((K + 1) * m + ν) m : ℝ)) := by ring
-    _ = _ := by rw [hnorm]; unfold fussBinomialMass; ring
+  rw [normalizedFussPowerCoefficient, coeff_fussCatalanSeriesOver_pow_closed ℝ K m ν hν,
+    hnorm, fussBinomialMass]
+  ring
 
 /-- The centered binomial mass has a uniform square-root upper bound. -/
 theorem fussBinomialMass_zero_upper {K m : ℕ} (hK : 0 < K) (hm : 0 < m) :
     fussBinomialMass K m 0 ≤
       Real.exp 1 * Real.sqrt (2 / Real.pi) *
         ((m : ℝ) + 1) ^ (-(1 : ℝ) / 2) := by
-  have hk : (1 : ℝ) ≤ K := by exact_mod_cast hK
-  have hmR : (1 : ℝ) ≤ m := by exact_mod_cast hm
-  have hkp : (0 : ℝ) < K := Nat.cast_pos.mpr hK
-  have hmp : (0 : ℝ) < m := Nat.cast_pos.mpr hm
-  have hcorr : binomialStirlingCorrection K m ≤ Real.exp 1 := by
-    apply (binomialStirlingCorrection_exp_bounds hK hm).2.trans
-    apply Real.exp_le_exp.mpr
-    apply (div_le_iff₀ (by positivity : 0 < 12 * (m : ℝ))).mpr
-    nlinarith
-  have hratio : ((K : ℝ) + 1) / (K : ℝ) ≤ 2 :=
-    (div_le_iff₀ hkp).mpr (by linarith)
-  have hfrac : ((K : ℝ) + 1) / (2 * Real.pi * K * m) ≤
-      (2 / Real.pi) / ((m : ℝ) + 1) := by
-    have hfirst : ((K : ℝ) + 1) / (2 * Real.pi * K * m) ≤
-        1 / (Real.pi * m) := by
-      calc
-        _ = (((K : ℝ) + 1) / K) / (2 * Real.pi * m) := by
-          field_simp
-        _ ≤ 2 / (2 * Real.pi * m) :=
-          div_le_div_of_nonneg_right hratio (by positivity)
-        _ = _ := by field_simp
-    apply hfirst.trans
-    apply (div_le_div_iff₀ (by positivity : 0 < Real.pi * (m : ℝ))
-      (by positivity : 0 < (m : ℝ) + 1)).mpr
-    have heq : (2 / Real.pi) * (Real.pi * (m : ℝ)) = 2 * m := by
-      field_simp [Real.pi_ne_zero]
-    rw [one_mul, heq]
-    linarith
-  have hsqrt : Real.sqrt (((K : ℝ) + 1) / (2 * Real.pi * K * m)) ≤
-      Real.sqrt (2 / Real.pi) * ((m : ℝ) + 1) ^ (-(1 : ℝ) / 2) := by
-    apply (Real.sqrt_le_sqrt hfrac).trans_eq
-    rw [Real.sqrt_div (by positivity : 0 ≤ 2 / Real.pi), div_eq_mul_inv]
-    congr 1
-    rw [Real.sqrt_eq_rpow, ← Real.rpow_neg (by positivity : 0 ≤ (m : ℝ) + 1)]
-    congr 1
-    ring
-  have hmass : fussBinomialMass K m 0 =
-      Real.sqrt (((K : ℝ) + 1) / (2 * Real.pi * K * m)) *
-        binomialStirlingCorrection K m := by
-    rw [fussBinomialMass_zero_eq hK,
-      choose_eq_stirlingMain_mul_correction hK hm, binomialStirlingMain_eq hK hm]
-    have hl : lambda K ≠ 0 := (lambda_pos hK).ne'
-    unfold rho
-    rw [inv_pow]
-    field_simp
-  rw [hmass]
-  calc
-    _ ≤ Real.sqrt (((K : ℝ) + 1) / (2 * Real.pi * K * m)) * Real.exp 1 :=
-      mul_le_mul_of_nonneg_left hcorr (Real.sqrt_nonneg _)
-    _ ≤ (Real.sqrt (2 / Real.pi) *
-        ((m : ℝ) + 1) ^ (-(1 : ℝ) / 2)) * Real.exp 1 :=
-      mul_le_mul_of_nonneg_right hsqrt (Real.exp_pos 1).le
-    _ = _ := by ring
+  simpa only [fussBinomialMass_zero_eq hK, rho, inv_pow, div_eq_mul_inv, mul_comm] using
+    choose_normalized_upper hK hm
 
 private lemma fuss_lagrange_prefactor_upper (c0 : ℝ) {K ν m : ℕ}
     (hm : 0 < m) (hν : (ν : ℝ) ≤ c0 * ((K : ℝ) + 1)) :
     (ν : ℝ) / (((K + 1) * m + ν : ℕ) : ℝ) ≤
       (2 * (|c0| + 1)) / ((m : ℝ) + 1) := by
-  have hA : 0 ≤ |c0| + 1 := by positivity
-  have hν' : (ν : ℝ) ≤ (|c0| + 1) * ((K : ℝ) + 1) := by
-    apply hν.trans
-    exact mul_le_mul_of_nonneg_right (by linarith [le_abs_self c0]) (by positivity)
+  have hν' := hν.trans (mul_le_mul_of_nonneg_right
+    (show c0 ≤ |c0| + 1 by linarith [le_abs_self c0]) (by positivity : 0 ≤ (K : ℝ) + 1))
   have hmR : (1 : ℝ) ≤ m := by exact_mod_cast hm
   have hd : 0 < (((K + 1) * m + ν : ℕ) : ℝ) := by positivity
   apply (div_le_div_iff₀ hd (by positivity : 0 < (m : ℝ) + 1)).mpr
@@ -161,7 +172,7 @@ private lemma fuss_lagrange_prefactor_upper (c0 : ℝ) {K ν m : ℕ}
       apply mul_le_mul_of_nonneg_left (by linarith)
       positivity
     _ ≤ (2 * (|c0| + 1)) * (((K : ℝ) + 1) * m + ν) := by
-      nlinarith [mul_nonneg hA (Nat.cast_nonneg (α := ℝ) ν)]
+      nlinarith [mul_nonneg (by positivity : 0 ≤ |c0| + 1) (Nat.cast_nonneg (α := ℝ) ν)]
 
 /-- Uniform coefficient upper bound, including zero index and zero power. -/
 theorem normalizedFussPowerCoefficient_bound (c0 : ℝ) {K ν m : ℕ}
@@ -193,20 +204,15 @@ theorem normalizedFussPowerCoefficient_bound (c0 : ℝ) {K ν m : ℕ}
                 (((m + 1 : ℕ) : ℝ) + 1) ^ (-(1 : ℝ) / 2)) =
             (2 * (|c0| + 1) * Real.exp 1 * Real.sqrt (2 / Real.pi)) *
               sideWeight (m + 1) := by
-        let x : ℝ := ((m + 1 : ℕ) : ℝ) + 1
-        have hx : 0 < x := by dsimp [x]; positivity
-        have hpow : x⁻¹ * x ^ (-(1 : ℝ) / 2) = x ^ (-(3 : ℝ) / 2) := by
-          rw [← Real.rpow_neg_one, ← Real.rpow_add hx]
-          congr 1
-          ring
-        unfold sideWeight
-        change (2 * (|c0| + 1)) / x *
-          (Real.exp 1 * Real.sqrt (2 / Real.pi) * x ^ (-(1 : ℝ) / 2)) =
-          (2 * (|c0| + 1) * Real.exp 1 * Real.sqrt (2 / Real.pi)) * x ^ (-(3 : ℝ) / 2)
+        let x := (((m + 1 : ℕ) : ℝ) + 1)
+        have hx : x ≠ 0 := by positivity
+        have hpow : x ^ (-(1 : ℝ) / 2) / x = x ^ (-(3 : ℝ) / 2) := by
+          rw [show -(3 : ℝ) / 2 = -(1 : ℝ) / 2 - (1 : ℕ) by norm_num,
+            Real.rpow_sub_natCast hx, pow_one]
         calc
           _ = (2 * (|c0| + 1) * Real.exp 1 * Real.sqrt (2 / Real.pi)) *
-              (x⁻¹ * x ^ (-(1 : ℝ) / 2)) := by ring
-          _ = _ := by rw [hpow]
+              (x ^ (-(1 : ℝ) / 2) / x) := by dsimp [x]; ring
+          _ = _ := by simp only [hpow, sideWeight, x]
       rw [heq]
       unfold fussPowerBoundConstant
       nlinarith [sideWeight_nonneg (m + 1)]
@@ -224,29 +230,20 @@ theorem normalizedFussPowerCoefficient_tail_bound (c0 : ℝ) {K ν : ℕ}
     (hK : 0 < K) (hν : (ν : ℝ) ≤ c0 * ((K : ℝ) + 1)) (M : ℕ) :
     (∑' m : ℕ, if M < m then normalizedFussPowerCoefficient K ν m else 0) ≤
       (2 * fussPowerBoundConstant c0) * ((M : ℝ) + 1) ^ (-(1 : ℝ) / 2) := by
-  let q := normalizedFussPowerCoefficient K ν
-  let w : ℕ → ℝ := fun m => if M < m then sideWeight m else 0
-  have hw : Summable w := Summable.of_nonneg_of_le
-    (fun m => by dsimp [w]; split <;> simp [sideWeight_nonneg])
-    (fun m => by dsimp [w]; split <;> simp [sideWeight_nonneg]) summable_sideWeight
-  have hq : Summable q := summable_normalizedFussPowerCoefficient c0 hK hν
-  have htail : Summable (fun m => if M < m then q m else 0) :=
-    Summable.of_nonneg_of_le
-      (fun m => by dsimp [q]; split <;> simp [normalizedFussPowerCoefficient_nonneg hK])
-      (fun m => by dsimp [q]; split <;> simp [normalizedFussPowerCoefficient_nonneg hK]) hq
+  let C := fussPowerBoundConstant c0
+  have htail (f : ℕ → ℝ) (hf : Summable f) : Summable (fun m => if M < m then f m else 0) :=
+    (hf.indicator {m | M < m}).congr fun m => by
+      by_cases h : M < m <;> simp [h]
+  have hq := htail _ (summable_normalizedFussPowerCoefficient c0 hK hν)
+  have hw := (htail _ summable_sideWeight).mul_left C
   calc
-    _ ≤ ∑' m : ℕ, fussPowerBoundConstant c0 * w m := by
-      apply htail.tsum_le_tsum _ (hw.mul_left (fussPowerBoundConstant c0))
-      intro m
-      by_cases h : M < m
-      · simpa only [if_pos h, w, q] using normalizedFussPowerCoefficient_bound c0 hK hν
-      · simp [h, w]
-    _ = fussPowerBoundConstant c0 * ∑' m : ℕ, w m := tsum_mul_left
-    _ ≤ fussPowerBoundConstant c0 *
-        (2 * ((M : ℝ) + 1) ^ (-(1 : ℝ) / 2)) := by
-      apply mul_le_mul_of_nonneg_left _ (fussPowerBoundConstant_pos c0).le
-      exact sideWeight_tail_le M
-    _ = _ := by ring
+    _ ≤ ∑' m : ℕ, C * (if M < m then sideWeight m else 0) := by
+      refine hq.tsum_le_tsum (fun m => ?_) hw
+      by_cases h : M < m <;> simp [h, C, normalizedFussPowerCoefficient_bound c0 hK hν]
+    _ ≤ C * (2 * ((M : ℝ) + 1) ^ (-(1 : ℝ) / 2)) := by
+      rw [tsum_mul_left]
+      exact mul_le_mul_of_nonneg_left (sideWeight_tail_le M) (fussPowerBoundConstant_pos c0).le
+    _ = _ := by dsimp [C]; ring
 
 /-- The manuscript's two estimates share one constant depending only on `c0`.
 Neither the constant nor its quantifiers depend on `K`, `ν`, `m`, or `M`. -/
@@ -299,21 +296,11 @@ theorem rho_shifted_FussK_coefficient_bound {K : ℕ} (hK : 0 < K) (m : ℕ) :
     _ = _ := by ring
 private lemma fuss_sideWeight_le_succ (m : ℕ) :
     sideWeight m ≤ (2 : ℝ) ^ ((3 : ℝ) / 2) * sideWeight (m + 1) := by
-  have hpos : 0 < (m : ℝ) + 1 := by positivity
   have harg : ((m + 1 : ℕ) : ℝ) + 1 ≤ 2 * ((m : ℝ) + 1) := by
     push_cast
     linarith [Nat.cast_nonneg (α := ℝ) m]
-  have hbound := Real.rpow_le_rpow_of_nonpos
-    (by positivity : 0 < ((m + 1 : ℕ) : ℝ) + 1) harg
-    (by norm_num : -(3 : ℝ) / 2 ≤ 0)
-  rw [Real.mul_rpow (by norm_num : (0 : ℝ) ≤ 2) hpos.le] at hbound
-  have htwo : (2 : ℝ) ^ ((3 : ℝ) / 2) * (2 : ℝ) ^ (-(3 : ℝ) / 2) = 1 := by
-    rw [← Real.rpow_add (by norm_num : (0 : ℝ) < 2)]
-    norm_num
-  have hmul := mul_le_mul_of_nonneg_left hbound
-    (Real.rpow_nonneg (by norm_num : (0 : ℝ) ≤ 2) ((3 : ℝ) / 2))
-  unfold sideWeight
-  simpa only [← mul_assoc, htwo, one_mul] using hmul
+  simpa only [sideWeight, neg_div, neg_neg] using
+    Estimates.rpow_le_scaled_of_mul_bound (p := -(3 : ℝ) / 2) (by norm_num) (by norm_num) harg
 
 /-- In the coefficient's own index, the singular factor has the manuscript's
 `(m+1)^(-3/2)/(K+1)` majorant. -/

@@ -236,7 +236,7 @@
         "GinibreProducts.Ribbon.TraceRetainedClassFibre.Fibre",
         "GinibreProducts.Ribbon.TraceRetainedClassFibre.classIndex",
         "GinibreProducts.Ribbon.TraceRetainedClassFibre.fibreEquivPacketAt",
-        "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre"
+        "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre_eq_endpointDiagramCount"
       ],
       "scopeLabels": [
         "def:diagram-function"
@@ -353,21 +353,20 @@
     },
     {
       "id": "cycle-trace-log",
-      "tex": "\\mathcal L_K(u,v)",
+      "tex": "L_K(u,v)",
       "title": "Formal two-variable cyclic trace logarithm",
       "qualifiedNames": [
-        "GinibreProducts.genericCycleTraceLog",
-        "GinibreProducts.cycleBivariateOperator",
-        "GinibreProducts.genericCycleTraceLog_eq_neg_logOf_det_one_sub"
+        "GinibreProducts.edgeTransfer",
+        "GinibreProducts.coeff_edgeTransfer_neg_log_det_eq_trace_sum"
       ],
       "scopeLabels": [
         "eq:cycle-log"
       ],
-      "note": "The exact object is genericCycleTraceLog (cycleBivariateOperator K), with u the outer variable and v in the coefficient power-series ring. The first name defines the finite coefficientwise trace sum, the second supplies D_K B_K, and the third proves the determinant-log identity under zero outer constant coefficients. cycleTraceLog alone is the univariate rational specialization, so it is not by itself the exact two-variable definition.",
+      "note": "For each outer degree n, the coefficient of −log det(I − T) equals the sum of the coefficients of the trace powers of T, weighted by 1/r and cut off at 2Kn.",
       "role": "definition",
       "match": [
-        "\\mathcal L_K(u,v)",
-        "\\mathcal L_K"
+        "L_K(u,v)",
+        "L_K"
       ]
     },
     {
@@ -621,25 +620,21 @@
     {
       "label": "eq:mobius-rooting",
       "qualifiedNames": [
-        "GinibreProducts.ActualCycleCounts.oneFaceCycleCount",
-        "GinibreProducts.Ribbon.CycleCutPacketEquiv.oneCutFibrePacketEquiv",
-        "GinibreProducts.oneFaceCycleFromTrace_cycleDiagonalOperator",
-        "GinibreProducts.oneFaceCycleFromTrace_eq_neg_logOf_det_one_sub"
+        "GinibreProducts.ActualCycleCounts.oneFaceCycleCount_eq_diagonalLog",
+        "GinibreProducts.Ribbon.RetainedTracePacket.endpointDiagramCount_oneFace_eq_trace"
       ],
-      "role": "component",
-      "note": "Composed original-count identity: actual one-cut fibre/packet equivalence and packet counting supply ActualCycleCounts.oneFaceCycleCount; the algebraic trace theorem identifies that coefficient with oneFaceCycleFromTrace of cycleDiagonalOperator, and the matrix trace-log theorem gives n/2 times the logarithm coefficient. No single declaration with exactly the paper's C=trace-log display is exported. The packet equivalence has both inverse laws; oneFaceCycleFromTrace by itself is only a coefficient definition."
+      "role": "identity",
+      "note": "The first theorem is the displayed exact count as n/2 times the diagonal logarithmic determinant coefficient of the unit-step transfer. The second computes the same count by retaining the marked bivalent vertex."
     },
     {
       "label": "eq:annulus-rooting",
       "qualifiedNames": [
-        "GinibreProducts.ActualCycleCounts.twoFaceCycleCount",
-        "GinibreProducts.Ribbon.CycleCutPacketEquiv.twoFalseCutFibrePacketEquiv",
-        "GinibreProducts.Ribbon.traceTwoFaceOrientationEquiv",
-        "GinibreProducts.twoFaceCycleFromTrace_cycleBivariateOperator",
-        "GinibreProducts.twoFaceCycleFromTrace_eq_neg_logOf_det_one_sub"
+        "GinibreProducts.ActualCycleCounts.twoFaceCycleCount_eq_determinantLog",
+        "GinibreProducts.Ribbon.RetainedTracePacket.loopEndpointCount_eq_trace",
+        "GinibreProducts.Ribbon.RetainedTracePacket.twoVertexEndpointCount_eq_trace"
       ],
-      "role": "component",
-      "note": "Composed original-count identity. The actual false-role cut/packet equivalence retains original cut occurrences; the Boolean original-matching orientation equivalence gives factor two; the bivariate trace and determinant-log bridges give the displayed 2n1n2 coefficient. The algebraic definition twoFaceCycleFromTrace alone does not prove the original count."
+      "role": "identity",
+      "note": "The first theorem is the displayed exact count as 2n₁n₂ times the logarithmic determinant coefficient of the unit-step transfer. The other two are the same-vertex and distinct-vertex marked cases."
     },
     {
       "label": "eq:tree-count-final",
@@ -769,7 +764,6 @@
       "title": "Exact reconstruction count",
       "qualifiedNames": [
         "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre_eq_endpointDiagramCount",
-        "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre",
         "GinibreProducts.Ribbon.TraceRetainedClassFibre.fibreEquivPacketAt",
         "GinibreProducts.Ribbon.natCard_pointedCornerContourAtPeaks"
       ]
@@ -876,6 +870,14 @@
       "qualifiedNames": [
         "GinibreProducts.edgeKernel_increasing_increasing"
       ]
+    },
+    {
+      "label": "eq:cycle-log",
+      "qualifiedNames": [
+        "GinibreProducts.coeff_edgeTransfer_neg_log_det_eq_trace_sum"
+      ],
+      "role": "identity",
+      "note": "For each outer degree n, the coefficient of −log det(I − T) equals the sum of the coefficients of the trace powers of T, weighted by 1/r and cut off at 2Kn."
     }
   ]
 }

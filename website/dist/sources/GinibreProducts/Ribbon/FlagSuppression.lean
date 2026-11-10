@@ -1,5 +1,139 @@
+import GinibreProducts.Ribbon.Core
+import Mathlib.Data.Fintype.Sum
 import GinibreProducts.Ribbon.FlagDegreeOne
-import GinibreProducts.Ribbon.Suppression
+
+set_option autoImplicit false
+
+/-! The two darts removed at a degree-two vertex, and the cardinality
+identities for the surviving vertices and darts. -/
+
+
+namespace GinibreProducts.Ribbon
+namespace FiniteMultigraph
+
+/-- Data for a legal single degree-two suppression.  The external hypotheses
+exclude the connected component consisting of one isolated loop. -/
+structure SuppressionData (G : FiniteMultigraph) where
+  center : G.Vertex
+  left : G.Dart
+  right : G.Dart
+  distinct : left ≠ right
+  incident : ∀ d, G.vertex d = center ↔ d = left ∨ d = right
+  left_external : G.vertex (G.edgeFlip left) ≠ center
+  right_external : G.vertex (G.edgeFlip right) ≠ center
+
+/-- In a connected graph with another vertex, a degree-two vertex cannot
+carry a loop: its two incidences would exhaust its degree and isolate it. -/
+theorem external_of_degree_two_connected (G : FiniteMultigraph) (v : G.Vertex)
+    (hdegree : G.degree v = 2) (hconn : G.Connected)
+    (hother : ∃ w : G.Vertex, w ≠ v) :
+    ∀ d : G.Dart, G.vertex d = v → G.vertex (G.edgeFlip d) ≠ v := by
+  classical
+  intro d hd hfd
+  let t := Finset.univ.filter fun e : G.Dart => G.vertex e = v
+  have ht : t.card = 2 := hdegree
+  have hpair : ({d, G.edgeFlip d} : Finset G.Dart) = t :=
+    Finset.eq_of_subset_of_card_le
+      (by simp [Finset.insert_subset_iff, t, hd, hfd])
+      (by simp [ht, (G.fixedpointfree d).symm])
+  have hclosed : ∀ x : G.Vertex, G.Adjacent v x → x = v := by
+    rintro x ⟨e, he, rfl⟩
+    have hemem : e ∈ t := by simp [t, he]
+    rw [← hpair] at hemem
+    rcases Finset.mem_insert.mp hemem with rfl | h
+    · exact hfd
+    · rw [Finset.mem_singleton.mp h, G.edgeFlip_edgeFlip]
+      exact hd
+  obtain ⟨w, hw⟩ := hother
+  apply hw
+  have hpath := hconn.2 v w
+  clear hw
+  induction hpath with
+  | refl => rfl
+  | @tail x y _ hxy ih => exact hclosed y (ih ▸ hxy)
+
+/-- The suppression data can be extracted from the actual degree-two fiber. -/
+theorem exists_suppressionData_of_degree_two (G : FiniteMultigraph)
+    (v : G.Vertex) (hdegree : G.degree v = 2)
+    (hexternal : ∀ d : G.Dart, G.vertex d = v →
+      G.vertex (G.edgeFlip d) ≠ v) :
+    ∃ D : SuppressionData G, D.center = v := by
+  classical
+  obtain ⟨a, b, hab, hfiber⟩ := Finset.card_eq_two.mp hdegree
+  have hi : ∀ d : G.Dart, G.vertex d = v ↔ d = a ∨ d = b := by
+    intro d
+    have hm := Finset.ext_iff.mp hfiber d
+    simpa only [Finset.mem_filter, Finset.mem_univ, true_and,
+      Finset.mem_insert, Finset.mem_singleton] using hm
+  refine ⟨{
+    center := v
+    left := a
+    right := b
+    distinct := hab
+    incident := hi
+    left_external := hexternal a ((hi a).mpr (Or.inl rfl))
+    right_external := hexternal b ((hi b).mpr (Or.inr rfl)) }, rfl⟩
+
+/-- Any degree-two vertex in a connected graph with a vertex of degree at
+least three admits the faithful suppression operation above. -/
+theorem exists_suppressionData_of_degree_two_connected_high
+    (G : FiniteMultigraph) (v : G.Vertex) (hdegree : G.degree v = 2)
+    (hconn : G.Connected) (hhigh : ∃ w : G.Vertex, 3 ≤ G.degree w) :
+    ∃ D : SuppressionData G, D.center = v := by
+  apply G.exists_suppressionData_of_degree_two v hdegree
+  apply G.external_of_degree_two_connected v hdegree hconn
+  obtain ⟨w, hw⟩ := hhigh
+  refine ⟨w, ?_⟩
+  intro heq
+  rw [heq, hdegree] at hw
+  omega
+
+/-- Removing the chosen vertex removes exactly one vertex. -/
+theorem card_vertex_ne_add_one (G : FiniteMultigraph) (v : G.Vertex) :
+    Fintype.card {w : G.Vertex // w ≠ v} + 1 = Fintype.card G.Vertex := by
+  classical
+  simpa [Fintype.card_sum, Fintype.card_subtype_eq, Nat.add_comm] using
+    Fintype.card_congr (Equiv.sumCompl (fun w : G.Vertex => w = v))
+
+/-- The incident fiber of a vertex with two specified, distinct darts has size two. -/
+theorem card_incident_eq_two (G : FiniteMultigraph) (v : G.Vertex)
+    (a b : G.Dart) (hab : a ≠ b)
+    (hincident : ∀ d : G.Dart, G.vertex d = v ↔ d = a ∨ d = b) :
+    Fintype.card {d : G.Dart // G.vertex d = v} = 2 := by
+  classical
+  rw [Fintype.card_congr (Equiv.subtypeEquivRight hincident)]
+  exact Fintype.card_subtype_eq_or_eq_of_ne hab
+
+/-- Removing all incidences at a degree-two vertex removes exactly two darts. -/
+theorem card_dart_vertex_ne_add_two (G : FiniteMultigraph) (v : G.Vertex)
+    (a b : G.Dart) (hab : a ≠ b)
+    (hincident : ∀ d : G.Dart, G.vertex d = v ↔ d = a ∨ d = b) :
+    Fintype.card {d : G.Dart // G.vertex d ≠ v} + 2 = Fintype.card G.Dart := by
+  classical
+  simpa [Fintype.card_sum, G.card_incident_eq_two v a b hab hincident, Nat.add_comm] using
+    Fintype.card_congr (Equiv.sumCompl (fun d : G.Dart => G.vertex d = v))
+
+/-- A fixed-point-free edge involution converts a loss of two darts to one edge. -/
+theorem edgeCount_add_one_of_card_dart_add_two (G H : FiniteMultigraph)
+    (hD : Fintype.card H.Dart + 2 = Fintype.card G.Dart) :
+    H.edgeCount + 1 = G.edgeCount := by
+  have hG := G.card_dart_eq_two_mul_edgeCount
+  have hH := H.card_dart_eq_two_mul_edgeCount
+  omega
+
+/-- Losing one vertex and two darts preserves the edge--vertex defect. -/
+theorem defect_eq_of_card_vertex_add_one_of_card_dart_add_two (G H : FiniteMultigraph)
+    (hV : Fintype.card H.Vertex + 1 = Fintype.card G.Vertex)
+    (hD : Fintype.card H.Dart + 2 = Fintype.card G.Dart) :
+    H.defect = G.defect := by
+  have hE := G.edgeCount_add_one_of_card_dart_add_two H hD
+  unfold defect
+  omega
+
+end FiniteMultigraph
+end GinibreProducts.Ribbon
+
+section
 
 /-!
 Faithful flag-map suppression. `LocalSuppressionData` records the local
@@ -7,7 +141,6 @@ square algebra at the vertex being removed. The retained involutions and
 explicit inverse face quotient maps are constructed from these hypotheses.
 -/
 
-set_option autoImplicit false
 
 namespace GinibreProducts.Ribbon.FlagMap
 
@@ -184,16 +317,10 @@ theorem old_face_retract (f : α) : M.faceSetoid f (D.retract f).val := by
 
 theorem old_face_of_new_face {f g : D.Alive}
     (h : D.map.faceSetoid f g) : M.faceSetoid f.val g.val := by
-  change Relation.EqvGen
-    (fun f g : D.Alive => D.map.r0 f = g ∨ D.map.r1 f = g) f g at h
-  induction h with
-  | rel f g h =>
-      rcases h with rfl | rfl
-      · exact D.old_face_raw0 f.val
-      · exact M.face_r1 f.val
-  | refl f => exact M.faceSetoid.refl _
-  | symm f g _ ih => exact M.faceSetoid.symm ih
-  | trans f g h _ _ hfg hgh => exact M.faceSetoid.trans hfg hgh
+  refine Setoid.eqvGen_le (s := Setoid.comap Subtype.val M.faceSetoid) ?_ h
+  rintro a b (rfl | rfl)
+  · exact D.old_face_raw0 a.val
+  · exact M.face_r1 a.val
 
 /-- An old edge step either remains an edge step or retracts to one flag. -/
 theorem retract_face_r0 (f : α) :
@@ -245,16 +372,10 @@ theorem retract_face_r1 (f : α) :
 
 theorem new_face_of_old_face {f g : α} (h : M.faceSetoid f g) :
     D.map.faceSetoid (D.retract f) (D.retract g) := by
-  change Relation.EqvGen
-    (fun f g : α => M.r0 f = g ∨ M.r1 f = g) f g at h
-  induction h with
-  | rel f g h =>
-      rcases h with rfl | rfl
-      · exact D.retract_face_r0 f
-      · exact D.retract_face_r1 f
-  | refl f => exact D.map.faceSetoid.refl _
-  | symm f g _ ih => exact D.map.faceSetoid.symm ih
-  | trans f g h _ _ hfg hgh => exact D.map.faceSetoid.trans hfg hgh
+  refine Setoid.eqvGen_le (s := Setoid.comap D.retract D.map.faceSetoid) ?_ h
+  rintro a b (rfl | rfl)
+  · exact D.retract_face_r0 a
+  · exact D.retract_face_r1 a
 
 /-- Inclusion of surviving flags induces a map from new to old faces. -/
 noncomputable def faceToOld : D.map.Face → M.Face :=
@@ -312,80 +433,6 @@ theorem r1_ne_r2_of_degree_two (c : α)
   rw [hdegree] at hd1
   omega
 
-theorem commute12_of_degree_two (c : α)
-    (hdegree : M.toMultigraph.degree
-      (Quotient.mk M.vertexSetoid c) = 2) :
-    M.r1 (M.r2 c) = M.r2 (M.r1 c) := by
-  classical
-  letI : DecidableEq M.toMultigraph.Dart := M.toMultigraph.dartDecidableEq
-  have hsep := M.r1_ne_r2_of_degree_two c hdegree
-  let d0 : M.toMultigraph.Dart := Quotient.mk M.halfedgeSetoid c
-  let d1 : M.toMultigraph.Dart := Quotient.mk M.halfedgeSetoid (M.r1 c)
-  let S : Finset M.toMultigraph.Dart := Finset.univ.filter fun d =>
-    M.toMultigraph.vertex d = Quotient.mk M.vertexSetoid c
-  change S.card = 2 at hdegree
-  have hd0 : d0 ∈ S := Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
-  have hd1 : d1 ∈ S := by
-    apply Finset.mem_filter.mpr
-    refine ⟨Finset.mem_univ _, ?_⟩
-    change (Quotient.mk M.vertexSetoid (M.r1 c) : M.Vertex) =
-      Quotient.mk M.vertexSetoid c
-    exact Quotient.sound (M.vertexSetoid.symm (M.vertex_r1 c))
-  have hne : d0 ≠ d1 := by
-    intro hh
-    rcases (M.halfedge_mk_eq_iff c (M.r1 c)).mp hh with hh | hh
-    · exact M.free1 c hh.symm
-    · exact hsep hh.symm
-  have hd2 : (Quotient.mk M.halfedgeSetoid (M.r1 (M.r2 c)) :
-      M.toMultigraph.Dart) ∈ S := by
-    apply Finset.mem_filter.mpr
-    refine ⟨Finset.mem_univ _, ?_⟩
-    change (Quotient.mk M.vertexSetoid (M.r1 (M.r2 c)) : M.Vertex) =
-      Quotient.mk M.vertexSetoid c
-    apply Quotient.sound
-    exact M.vertexSetoid.trans
-      (M.vertexSetoid.symm (M.vertex_r1 (M.r2 c)))
-      (M.vertexSetoid.symm (M.vertex_r2 c))
-  have hd2pair :
-      (Quotient.mk M.halfedgeSetoid (M.r1 (M.r2 c)) : M.toMultigraph.Dart) = d0 ∨
-        (Quotient.mk M.halfedgeSetoid (M.r1 (M.r2 c)) : M.toMultigraph.Dart) = d1 := by
-    by_cases h0 :
-        (Quotient.mk M.halfedgeSetoid (M.r1 (M.r2 c)) : M.toMultigraph.Dart) = d0
-    · exact Or.inl h0
-    by_cases h1 :
-        (Quotient.mk M.halfedgeSetoid (M.r1 (M.r2 c)) : M.toMultigraph.Dart) = d1
-    · exact Or.inr h1
-    have hthree : 2 < S.card := Finset.two_lt_card_iff.mpr
-      ⟨d0, d1, Quotient.mk M.halfedgeSetoid (M.r1 (M.r2 c)),
-        hd0, hd1, hd2, hne, (fun h => h0 (Eq.symm h)),
-        (fun h => h1 (Eq.symm h))⟩
-    omega
-  rcases hd2pair with hh | hh
-  · rcases (M.halfedge_mk_eq_iff (M.r1 (M.r2 c)) c).mp hh with hh | hh
-    · have hs : M.r2 c = M.r1 c := by
-        have h' := congrArg M.r1 hh
-        rw [M.involutive1] at h'
-        exact h'
-      exact (hsep hs.symm).elim
-    · have hs : M.r1 (M.r2 c) = M.r2 c := by
-        have h' := congrArg M.r2 hh
-        rw [M.involutive2] at h'
-        exact h'
-      exact (M.free1 (M.r2 c) hs).elim
-  · rcases (M.halfedge_mk_eq_iff (M.r1 (M.r2 c)) (M.r1 c)).mp hh
-      with hh | hh
-    · exact (M.free2 c (M.r1.injective hh)).elim
-    · calc
-        M.r1 (M.r2 c) = M.r2 (M.r2 (M.r1 (M.r2 c))) :=
-          (M.involutive2 _).symm
-        _ = M.r2 (M.r1 c) := congrArg M.r2 hh
-
-end GinibreProducts.Ribbon.FlagMap
-
-namespace GinibreProducts.Ribbon.FlagMap
-
-variable {α : Type} (M : FlagMap α) [Fintype α]
-
 /-- The two actual halfedges at a degree-two vertex, with the second chosen by
 crossing one polygon corner from the first. -/
 theorem incident_iff_pair_of_degree_two (c : α)
@@ -395,34 +442,43 @@ theorem incident_iff_pair_of_degree_two (c : α)
       d = Quotient.mk M.halfedgeSetoid c ∨
       d = Quotient.mk M.halfedgeSetoid (M.r1 c) := by
   classical
-  let d0 : M.toMultigraph.Dart := Quotient.mk M.halfedgeSetoid c
-  let d1 : M.toMultigraph.Dart := Quotient.mk M.halfedgeSetoid (M.r1 c)
+  let d₀ : M.toMultigraph.Dart := Quotient.mk M.halfedgeSetoid c
+  let d₁ : M.toMultigraph.Dart := Quotient.mk M.halfedgeSetoid (M.r1 c)
   let S : Finset M.toMultigraph.Dart := Finset.univ.filter fun e =>
     M.toMultigraph.vertex e = Quotient.mk M.vertexSetoid c
-  have hd0 : d0 ∈ S := Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
-  have hd1 : d1 ∈ S := by
-    apply Finset.mem_filter.mpr
-    refine ⟨Finset.mem_univ _, ?_⟩
-    exact Quotient.sound (M.vertexSetoid.symm (M.vertex_r1 c))
-  have hne : d0 ≠ d1 := by
+  have hvertex : M.toMultigraph.vertex d₁ = Quotient.mk M.vertexSetoid c :=
+    Quotient.sound (M.vertexSetoid.symm (M.vertex_r1 c))
+  have hne : d₀ ≠ d₁ := by
     intro h
     rcases (M.halfedge_mk_eq_iff c (M.r1 c)).mp h with h | h
     · exact M.free1 c h.symm
     · exact M.r1_ne_r2_of_degree_two c hdegree h.symm
-  have hsub : ({d0, d1} : Finset M.toMultigraph.Dart) ⊆ S := by
-    intro e he
-    rcases Finset.mem_insert.mp he with he | he
-    · simpa only [he] using hd0
-    · simpa only [Finset.mem_singleton.mp he] using hd1
-  have hpair : ({d0, d1} : Finset M.toMultigraph.Dart).card = 2 := by
-    simp [hne]
-  have hcard : S.card = 2 := hdegree
-  have hS : S = {d0, d1} :=
-    (Finset.eq_of_subset_of_card_le hsub (by omega)).symm
-  have hmem : d ∈ S ↔ d = d0 ∨ d = d1 := by
-    rw [hS]
-    simp only [Finset.mem_insert, Finset.mem_singleton]
-  simpa only [S, Finset.mem_filter, Finset.mem_univ, true_and, d0, d1] using hmem
+  have hsub : ({d₀, d₁} : Finset M.toMultigraph.Dart) ⊆ S := by
+    simp [Finset.insert_subset_iff, S, d₀, hvertex]
+  change S.card = 2 at hdegree
+  have hS : S = {d₀, d₁} :=
+    (Finset.eq_of_subset_of_card_le hsub (by simp [hne, hdegree])).symm
+  simpa only [S, d₀, d₁, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert,
+    Finset.mem_singleton] using Iff.of_eq (congrArg (d ∈ ·) hS)
+
+theorem commute12_of_degree_two (c : α)
+    (hdegree : M.toMultigraph.degree
+      (Quotient.mk M.vertexSetoid c) = 2) :
+    M.r1 (M.r2 c) = M.r2 (M.r1 c) := by
+  have hvertex : M.toMultigraph.vertex (Quotient.mk M.halfedgeSetoid (M.r1 (M.r2 c))) =
+      Quotient.mk M.vertexSetoid c :=
+    Quotient.sound (M.vertexSetoid.symm
+      (M.vertexSetoid.trans (M.vertex_r2 c) (M.vertex_r1 (M.r2 c))))
+  rcases (M.incident_iff_pair_of_degree_two c hdegree _).mp hvertex with h | h
+  · rcases (M.halfedge_mk_eq_iff _ _).mp h with h | h
+    · have he : M.r2 c = M.r1 c := by
+        simpa only [M.involutive1 (M.r2 c)] using congrArg M.r1 h
+      exact (M.r1_ne_r2_of_degree_two c hdegree he.symm).elim
+    · exact (M.free1 (M.r2 c) (by
+        simpa only [M.involutive2 (M.r1 (M.r2 c))] using congrArg M.r2 h)).elim
+  · rcases (M.halfedge_mk_eq_iff _ _).mp h with h | h
+    · exact (M.free2 c (M.r1.injective h)).elim
+    · simpa only [M.involutive2 (M.r1 (M.r2 c))] using congrArg M.r2 h
 
 /-- Connectivity and a surviving high-degree vertex rule out center loops,
 so every center flag leaves the vertex under `r0`. -/
@@ -488,15 +544,10 @@ variable {α : Type*} (M : FlagMap α)
 
 theorem system_connected_of_face {f g : α} (h : M.faceSetoid f g) :
     M.system.Connected f g := by
-  change Relation.EqvGen (fun f g => M.r0 f = g ∨ M.r1 f = g) f g at h
-  induction h with
-  | rel f g h =>
-      rcases h with rfl | rfl
-      · exact M.system.connected_generator 0 f
-      · exact M.system.connected_generator 1 f
-  | refl f => exact M.system.connected_refl f
-  | symm f g _ ih => exact M.system.connected_symm ih
-  | trans f g h _ _ hfg hgh => exact M.system.connected_trans hfg hgh
+  refine Setoid.eqvGen_le (s := Relation.EqvGen.setoid M.system.Step) ?_ h
+  rintro a b (rfl | rfl)
+  · exact M.system.connected_generator 0 a
+  · exact M.system.connected_generator 1 a
 
 namespace LocalSuppressionData
 
@@ -515,19 +566,15 @@ theorem retract_r2 (f : α) : D.map.r2 (D.retract f) = D.retract (M.r2 f) := by
 
 theorem retract_system_connected {f g : α} (h : M.system.Connected f g) :
     D.map.system.Connected (D.retract f) (D.retract g) := by
-  change Relation.EqvGen M.system.Step f g at h
-  induction h with
-  | rel f g h =>
-      rcases h with ⟨i, rfl⟩
-      refine Fin.cases ?_ (Fin.cases ?_ (fun _ => ?_)) i
-      · exact D.map.system_connected_of_face (D.retract_face_r0 f)
-      · exact D.map.system_connected_of_face (D.retract_face_r1 f)
-      · change D.map.system.Connected (D.retract f) (D.retract (M.r2 f))
-        rw [← D.retract_r2 f]
-        exact D.map.system.connected_generator 2 (D.retract f)
-  | refl f => exact D.map.system.connected_refl _
-  | symm f g _ ih => exact D.map.system.connected_symm ih
-  | trans f g h _ _ hfg hgh => exact D.map.system.connected_trans hfg hgh
+  refine Setoid.eqvGen_le
+    (s := Setoid.comap D.retract (Relation.EqvGen.setoid D.map.system.Step)) ?_ h
+  rintro a b ⟨i, rfl⟩
+  refine Fin.cases ?_ (Fin.cases ?_ (fun _ => ?_)) i
+  · exact D.map.system_connected_of_face (D.retract_face_r0 a)
+  · exact D.map.system_connected_of_face (D.retract_face_r1 a)
+  · change D.map.system.Connected (D.retract a) (D.retract (M.r2 a))
+    rw [← D.retract_r2 a]
+    exact D.map.system.connected_generator 2 (D.retract a)
 
 theorem map_system_connected (hM : M.system.IsConnected) : D.map.system.IsConnected := by
   intro f g
@@ -535,9 +582,7 @@ theorem map_system_connected (hM : M.system.IsConnected) : D.map.system.IsConnec
   rw [D.retract_alive f, D.retract_alive g] at h
   exact h
 
-theorem alive_nonempty [Nonempty α] : Nonempty D.Alive := by
-  obtain ⟨f⟩ := ‹Nonempty α›
-  exact ⟨D.retract f⟩
-
 end LocalSuppressionData
 end GinibreProducts.Ribbon.FlagMap
+
+end

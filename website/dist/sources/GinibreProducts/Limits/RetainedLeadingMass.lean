@@ -27,11 +27,9 @@ private theorem markedCornerPrefactor_sq {K : ℕ} (hK : 0 < K) :
 private theorem marked_factor_cancellation {K : ℕ} (hK : 0 < K) :
     bCoefficientPrefactor K * markedCornerPrefactor K * (((K : ℝ) + 1) ^ 2 / 2) =
       (4 * Real.pi)⁻¹ := by
-  have hleft : 0 ≤ bCoefficientPrefactor K * markedCornerPrefactor K *
-      (((K : ℝ) + 1) ^ 2 / 2) := by
-    exact mul_nonneg (mul_nonneg (bCoefficientPrefactor_pos hK).le
-      (markedCornerPrefactor_pos hK).le) (by positivity)
-  apply (sq_eq_sq₀ hleft (by positivity)).mp
+  have hb := bCoefficientPrefactor_pos hK
+  have hm := markedCornerPrefactor_pos hK
+  apply (sq_eq_sq₀ (by positivity) (by positivity)).mp
   rw [mul_pow, mul_pow, bCoefficientPrefactor_sq hK, markedCornerPrefactor_sq hK]
   have hk : (K : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hK.ne'
   have hk1 : (K : ℝ) + 1 ≠ 0 := by positivity
@@ -43,12 +41,6 @@ There is one factor per edge, marked corner, and vertex, respectively. -/
 def retainedLeadingMass (K E s V : ℕ) : ℝ :=
   bCoefficientPrefactor K ^ E * markedCornerPrefactor K ^ s *
     (((K : ℝ) + 1) ^ 2 / 2) ^ V
-
-theorem retainedLeadingMass_nonneg {K : ℕ} (hK : 0 < K) (E s V : ℕ) :
-    0 ≤ retainedLeadingMass K E s V := by
-  unfold retainedLeadingMass
-  exact mul_nonneg (mul_nonneg (pow_nonneg (bCoefficientPrefactor_pos hK).le _)
-    (pow_nonneg (markedCornerPrefactor_pos hK).le _)) (by positivity)
 
 private theorem retainedLeadingMass_eq {K : ℕ} (hK : 0 < K) (h s : ℕ) :
     retainedLeadingMass K (3 * h + s) s (2 * h + s) =
@@ -63,18 +55,6 @@ private theorem retainedLeadingMass_eq {K : ℕ} (hK : 0 < K) (h s : ℕ) :
     _ = _ := by
       rw [marked_factor_cancellation hK, Real.rpow_neg (by positivity), Real.rpow_natCast, inv_pow]
 
-/-- The coefficient constant for the typical retained graph, before dividing
-by the matrix dimension. -/
-theorem retained_leading_cancellation {K : ℕ} (hK : 0 < K) (h s : ℕ) :
-    alpha K ^ (3 * (h : ℝ) / 2) * retainedLeadingMass K (3 * h + s) s (2 * h + s) =
-      (4 * Real.pi) ^ (-(s : ℝ)) * (8 * Real.pi ^ (3 / 2 : ℝ)) ^ (-(h : ℝ)) := by
-  rw [retainedLeadingMass_eq hK]
-  calc
-    _ = (4 * Real.pi) ^ (-(s : ℝ)) *
-        (bCoefficientPrefactor K ^ (3 * h) * (((K : ℝ) + 1) ^ 2 / 2) ^ (2 * h) *
-          alpha K ^ (3 * (h : ℝ) / 2)) := by ring
-    _ = _ := by rw [trivalent_cancellation_rpow hK]
-
 /-- The complete dimension and edge-scale normalization of the typical term. -/
 theorem retained_leading_dimensional_cancellation {N K E s V h : ℕ}
     (hN : 0 < N) (hK : 0 < K) (hE : E = 3 * h + s) (hV : V = 2 * h + s) :
@@ -83,15 +63,10 @@ theorem retained_leading_dimensional_cancellation {N K E s V h : ℕ}
       (4 * Real.pi) ^ (-(s : ℝ)) * (8 * Real.pi ^ (3 / 2 : ℝ)) ^ (-(h : ℝ)) := by
   subst E
   subst V
-  have hexp : (((3 * h + s : ℕ) : ℝ) - s) / 2 = 3 * (h : ℝ) / 2 := by
-    push_cast
-    ring
+  have hexp : (((3 * h + s : ℕ) : ℝ) - s) / 2 = 3 * (h : ℝ) / 2 := by push_cast; ring
   rw [hexp, retainedLeadingMass_eq hK]
-  calc
-    _ = (4 * Real.pi) ^ (-(s : ℝ)) *
-        ((N : ℝ) ^ (-(h : ℝ)) * edgeScale N K ^ (3 * (h : ℝ) / 2) *
-          bCoefficientPrefactor K ^ (3 * h) * (((K : ℝ) + 1) ^ 2 / 2) ^ (2 * h)) := by ring
-    _ = _ := by rw [trivalent_dimensional_cancellation_rpow hN hK]
+  linear_combination (4 * Real.pi) ^ (-(s : ℝ)) *
+    trivalent_dimensional_cancellation_rpow hN hK h
 
 private theorem marked_corner_factor_eq {K d n : ℕ} (hK : 0 < K) (hn : 0 < n) :
     (d : ℝ) / ((K : ℝ) + 1) *
@@ -99,12 +74,8 @@ private theorem marked_corner_factor_eq {K d n : ℕ} (hK : 0 < K) (hn : 0 < n) 
       (d : ℝ) * markedCornerPrefactor K * (n : ℝ) ^ (-1 / 2 : ℝ) := by
   have hk : (0 : ℝ) < K := Nat.cast_pos.mpr hK
   have hn' : (0 : ℝ) < n := Nat.cast_pos.mpr hn
-  have hleft : 0 ≤ (d : ℝ) / ((K : ℝ) + 1) *
-      Real.sqrt (((K : ℝ) + 1) / (2 * Real.pi * K * (n : ℝ))) := by positivity
-  have hright : 0 ≤ (d : ℝ) * markedCornerPrefactor K * (n : ℝ) ^ (-1 / 2 : ℝ) :=
-    mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (markedCornerPrefactor_pos hK).le)
-      (Real.rpow_nonneg hn'.le _)
-  apply (sq_eq_sq₀ hleft hright).mp
+  have hm := markedCornerPrefactor_pos hK
+  apply (sq_eq_sq₀ (by positivity) (by positivity)).mp
   have hnPow : ((n : ℝ) ^ (-1 / 2 : ℝ)) ^ 2 = (n : ℝ)⁻¹ := by
     rw [← Real.rpow_natCast, ← Real.rpow_mul hn'.le]
     norm_num [Real.rpow_neg_one]
@@ -146,22 +117,16 @@ theorem marked_sideFactor_prefactor_regularized_relative_error {K : ℕ} (hK : 0
     change (1 : ℝ) ≤ (n : ℝ)
     exact_mod_cast (show 1 ≤ n by omega)
   have hy : 0 < x + 1 := by positivity
-  have hr1 : 1 ≤ r := by
-    have h : 1 ≤ 1 + 1 / x := le_add_of_nonneg_right (by positivity)
-    simpa only [r, Real.sqrt_one] using Real.sqrt_le_sqrt h
-  have hr_le : r ≤ 1 + 1 / x := by
-    have hz : 0 ≤ 1 / x := by positivity
-    apply Real.sqrt_le_iff.mpr
-    exact ⟨by linarith, by nlinarith only [hz, sq_nonneg (1 / x)]⟩
+  have hx1' : 1 ≤ 1 + 1 / x := le_add_of_nonneg_right (by positivity)
+  have hr1 : 1 ≤ r := Real.one_le_sqrt.mpr hx1'
+  have hr_le : r ≤ 1 + 1 / x := Real.sqrt_le_self_iff.mpr (Or.inr hx1')
   have hr2 : r ≤ 2 := by linarith [div_le_one hx |>.2 hx1]
   have hroot : r * Real.sqrt x = Real.sqrt (x + 1) := by
     rw [← Real.sqrt_mul (by positivity : 0 ≤ 1 + 1 / x)]
     congr 1
-    calc
-      (1 + 1 / x) * x = x + x / x := by ring
-      _ = _ := by rw [div_self hx.ne']
+    field_simp [hx.ne']
   have hweight : x ^ (-1 / 2 : ℝ) = r * (x + 1) ^ (-1 / 2 : ℝ) := by
-    rw [show (-1 / 2 : ℝ) = -(1 / 2 : ℝ) by ring, Real.rpow_neg hx.le, Real.rpow_neg hy.le,
+    rw [neg_div, Real.rpow_neg hx.le, Real.rpow_neg hy.le,
       ← Real.sqrt_eq_rpow, ← Real.sqrt_eq_rpow, ← hroot]
     field_simp [(lt_of_lt_of_le zero_lt_one hr1).ne', (Real.sqrt_pos.2 hx).ne']
   let A := rho K ^ n * coeff n
@@ -174,15 +139,13 @@ theorem marked_sideFactor_prefactor_regularized_relative_error {K : ℕ} (hK : 0
       marked_sideFactor_prefactor_relative_error hK c hc n hn
   have hratio : A / B = r * Q := by
     have hdenom : M * x ^ (-1 / 2 : ℝ) = B * r := by dsimp [B]; rw [hweight]; ring
-    have hQ' : Q = A / B / r := by
-      dsimp [Q]
-      rw [hdenom, div_div]
-    rw [hQ', mul_comm r, div_mul_cancel₀ _ (lt_of_lt_of_le zero_lt_one hr1).ne']
+    change A / B = r * (A / (M * x ^ (-1 / 2 : ℝ)))
+    rw [hdenom, ← div_div A B r, mul_comm r, div_mul_cancel₀ _ (zero_lt_one.trans_le hr1).ne']
   have hrerr : |r - 1| ≤ 1 / x := by rw [abs_of_nonneg (sub_nonneg.mpr hr1)]; linarith
   have h := calc
-    |A / B - 1| = |r * (Q - 1) + (r - 1)| := by rw [hratio]; congr 1; ring
-    _ ≤ |r * (Q - 1)| + |r - 1| := abs_add_le _ _
-    _ = r * |Q - 1| + |r - 1| := by rw [abs_mul, abs_of_nonneg (by linarith)]
+    |A / B - 1| ≤ |r * Q - r| + |r - 1| := by rw [hratio]; exact abs_sub_le _ _ _
+    _ = r * |Q - 1| + |r - 1| := by
+      rw [show r * Q - r = r * (Q - 1) by ring, abs_mul, abs_of_nonneg (by linarith : 0 ≤ r)]
     _ ≤ 2 * (40 / x) + 1 / x :=
       add_le_add (mul_le_mul hr2 hQ (abs_nonneg _) (by norm_num)) hrerr
     _ = 81 / x := by ring
@@ -208,13 +171,9 @@ theorem marked_sideFactor_uniform_bound {K : ℕ} (hK : 0 < K)
   by_cases hm : c.passage = .monotone
   · have ht : upperIndicator c = 0 := by simp [upperIndicator, hm]
     have hd : exposed K c = 1 := by simp [exposed, hm]
-    calc
-      _ ≤ (8 * C) * critical * (((K : ℝ) + 1)⁻¹ * W) := by
-        simpa only [ht, Nat.cast_zero, ite_self, zero_add, hd, Nat.cast_one, one_div] using hbound
-      _ ≤ _ := by
-        rw [if_pos hm, mul_assoc ((24 : ℝ) * C * critical)]
-        gcongr
-        norm_num
+    simp only [ht, Nat.cast_zero, ite_self, zero_add, hd, Nat.cast_one, one_div] at hbound
+    rw [if_pos hm, mul_assoc ((24 : ℝ) * C * critical)]
+    exact hbound.trans (by gcongr; norm_num)
   · have hslots : exposed K c ≤ K + 1 := by
       cases c with
       | mk i p => cases p <;> simp only [Admissible, exposed] at * <;> omega
@@ -227,10 +186,9 @@ theorem marked_sideFactor_uniform_bound {K : ℕ} (hK : 0 < K)
       by_cases hn : n = 1
       · subst n
         simp only [W, Nat.cast_one, one_add_one_eq_two]
-        rw [show (-(1 : ℝ) / 2) = -(1 / 2 : ℝ) by ring,
-          Real.rpow_neg (by norm_num), ← Real.sqrt_eq_rpow, ← div_eq_mul_inv]
+        rw [neg_div, Real.rpow_neg (by norm_num), ← Real.sqrt_eq_rpow, ← div_eq_mul_inv]
         exact (show (upperIndicator c : ℝ) ≤ 1 by exact_mod_cast hturn).trans
-          ((one_le_div (by positivity)).2 ((Real.sqrt_le_iff).mpr ⟨by norm_num, by norm_num⟩))
+          ((one_le_div (by positivity)).2 (Real.sqrt_le_self_iff.mpr (Or.inr (by norm_num))))
       · rw [if_neg hn]
         exact mul_nonneg (by norm_num) hW
     calc

@@ -86,13 +86,8 @@ theorem upperPartialSpineWord (K i : ℕ) [NeZero K] (hi : i ≤ K) :
     simp only [Fin.val_rev]
     omega
 
-def finIntervalEmbedding {L M : ℕ} (start : ℕ) (hb : start + M ≤ L) : Fin M ↪ Fin L where
-  toFun a := ⟨start + a.val, by have := a.isLt; omega⟩
-  inj' a b h := by
-    apply Fin.ext
-    have hv := congrArg Fin.val h
-    change start + a.val = start + b.val at hv
-    omega
+def finIntervalEmbedding {L M : ℕ} (start : ℕ) (hb : start + M ≤ L) : Fin M ↪ Fin L :=
+  (Fin.natAddEmb start).trans (Fin.castLEEmb hb)
 
 @[simp] theorem finIntervalEmbedding_val {L M : ℕ} (start : ℕ)
     (hb : start + M ≤ L) (a : Fin M) :
@@ -226,12 +221,7 @@ theorem partialReversedMate_strictMono (W : PartialSpineWord K r phase beta)
     (T : PartialGinibreContour K phase (2 * r + 2 * K * m)) :
     StrictMono (partialReversedMate T) := by
   intro a b hab
-  have hrev : (Fin.rev b).val < (Fin.rev a).val := by
-    have ha := a.isLt
-    have hb := b.isLt
-    simp only [Fin.val_rev]
-    change a.val < b.val at hab
-    omega
+  have hrev : (Fin.rev b).val < (Fin.rev a).val := Fin.rev_lt_rev.mpr hab
   have ha := (Fin.rev a).isLt
   have hmate := le_partialSpineMate W T (Fin.rev b)
   exact (T.1.partner_mem_openInterval
@@ -250,38 +240,19 @@ def partialGapLength (T : PartialGinibreContour K phase (2 * r + 2 * K * m))
 theorem partialGapStart_le_end (W : PartialSpineWord K r phase beta)
     (T : PartialGinibreContour K phase (2 * r + 2 * K * m)) (j : Fin (r + 1)) :
     partialGapStart T j ≤ partialGapEnd T j := by
-  by_cases hr : r = 0
-  · subst r
-    have hj : j = 0 := by
-      apply Fin.ext
-      change j.val = 0
-      have h := j.isLt
-      omega
+  cases r with
+  | zero =>
+    have := Fin.eq_zero j
     subst j
     simp [partialGapStart, partialGapEnd]
-  · letI : NeZero r := ⟨hr⟩
-    by_cases hj0 : j.val = 0
-    · have hj : j = 0 := Fin.ext hj0
-      subst j
-      simp only [partialGapStart, partialGapEnd, Fin.cons_zero, Fin.snoc_apply_zero]
-      exact le_partialSpineMate W T (Fin.rev 0)
-    · let prev : Fin r := ⟨j.val - 1, by have := j.isLt; omega⟩
-      have hjprev : j = prev.succ := by apply Fin.ext; dsimp [prev]; omega
-      rw [show partialGapStart T j = partialReversedMate T prev + 1 by
-        simp only [partialGapStart, hjprev, Fin.cons_succ]]
-      by_cases hjr : j.val < r
-      · let curr : Fin r := ⟨j.val, hjr⟩
-        have hjcurr : j = curr.castSucc := by apply Fin.ext; rfl
-        rw [show partialGapEnd T j = partialReversedMate T curr by
-          simp only [partialGapEnd, hjcurr, Fin.snoc_castSucc]]
-        have hlt : prev < curr := by change j.val - 1 < j.val; omega
-        have h := partialReversedMate_strictMono W T hlt
-        omega
-      · have hjlast : j = Fin.last r := by apply Fin.ext; have := j.isLt; simp; omega
-        simp only [partialGapEnd, hjlast, Fin.snoc_last]
-        have h := (T.1.partner (partialOpening K r m (Fin.rev prev))).isLt
-        change partialReversedMate T prev < 2 * r + 2 * K * m at h
-        omega
+  | succ r =>
+    refine Fin.cases ?_ (fun p => ?_) j
+    · exact le_partialSpineMate W T (Fin.rev 0)
+    · refine Fin.lastCases ?_ (fun a => ?_) p
+      · rw [partialGapStart, Fin.cons_succ, partialGapEnd, Fin.succ_last, Fin.snoc_last]
+        exact (T.1.partner (partialOpening K (r + 1) m (Fin.rev (Fin.last r)))).isLt
+      · rw [partialGapStart, Fin.cons_succ, partialGapEnd, Fin.succ_castSucc, Fin.snoc_castSucc]
+        exact partialReversedMate_strictMono W T Fin.castSucc_lt_succ
 
 theorem partialGapEnd_le_length
     (T : PartialGinibreContour K phase (2 * r + 2 * K * m)) (j : Fin (r + 1)) :
@@ -336,22 +307,11 @@ theorem period_mul_partialGapPeriods (W : PartialSpineWord K r phase beta)
 theorem sum_partialGapLength (W : PartialSpineWord K r phase beta)
     (T : PartialGinibreContour K phase (2 * r + 2 * K * m)) :
     (∑ j, partialGapLength T j) = 2 * K * m := by
-  have hs : (∑ j, partialGapLength T j) + (∑ j, partialGapStart T j) =
-      ∑ j, partialGapEnd T j := by
-    rw [← Finset.sum_add_distrib]
-    apply Finset.sum_congr rfl
-    intro j hj
-    rw [Nat.add_comm]
-    exact partialGapStart_add_length W T j
-  have hstart : (∑ j, partialGapStart T j) =
-      r + ((∑ a : Fin r, partialReversedMate T a) + r) := by
-    simp only [partialGapStart, Fin.sum_univ_succ, Fin.cons_zero, Fin.cons_succ,
-      Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ,
-      Fintype.card_fin, nsmul_eq_mul, Nat.mul_one, Nat.cast_id]
-  have hend : (∑ j, partialGapEnd T j) =
-      (∑ a : Fin r, partialReversedMate T a) + (2 * r + 2 * K * m) := by
-    simp only [partialGapEnd, Fin.sum_univ_castSucc, Fin.snoc_castSucc, Fin.snoc_last]
-  rw [hstart, hend] at hs
+  simp only [partialGapLength]
+  rw [Finset.sum_tsub_distrib _ (fun j _ => partialGapStart_le_end W T j)]
+  unfold partialGapStart partialGapEnd
+  rw [Fin.sum_cons, Fin.sum_snoc, Finset.sum_add_distrib]
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.mul_one, Nat.cast_id]
   omega
 
 theorem sum_partialGapPeriods (W : PartialSpineWord K r phase beta)
@@ -368,82 +328,40 @@ theorem partialGap_closed (W : PartialSpineWord K r phase beta)
     (hlo : partialGapStart T j ≤ x.val) (hhi : x.val < partialGapEnd T j) :
     partialGapStart T j ≤ (T.1.partner x).val ∧
       (T.1.partner x).val < partialGapEnd T j := by
-  by_cases hr : r = 0
-  · subst r
-    have hj : j = 0 := by
-      apply Fin.ext
-      change j.val = 0
-      have h := j.isLt
-      omega
+  revert hlo hhi
+  cases r with
+  | zero =>
+    have := Fin.eq_zero j
     subst j
-    simp only [partialGapStart, partialGapEnd, Fin.cons_zero] at *
-    exact ⟨Nat.zero_le _, (T.1.partner x).isLt⟩
-  · letI : NeZero r := ⟨hr⟩
-    by_cases hj0 : j.val = 0
-    · have hj : j = 0 := Fin.ext hj0
-      subst j
-      simp only [partialGapStart, partialGapEnd, Fin.cons_zero, Fin.snoc_apply_zero] at *
-      have ha : (partialOpening K r m (Fin.rev (0 : Fin r))).val = r - 1 := by
-        simp only [partialOpening_val, Fin.val_rev, Fin.val_zero]
+    exact fun _ _ => ⟨Nat.zero_le _, (T.1.partner x).isLt⟩
+  | succ r =>
+    refine Fin.cases ?_ (fun p => ?_) j
+    · simp only [partialGapStart, partialGapEnd, Fin.cons_zero, Fin.snoc_apply_zero]
+      intro hlo hhi
       have h := T.1.partner_mem_openInterval
-        (a := partialOpening K r m (Fin.rev (0 : Fin r)))
-        (by rw [ha]; have := NeZero.pos r; omega) hhi
-      rw [ha] at h
-      change r - 1 < (T.1.partner x).val ∧
-        (T.1.partner x).val < partialReversedMate T 0 at h
-      constructor <;> omega
-    · let prev : Fin r := ⟨j.val - 1, by have := j.isLt; omega⟩
-      have hjprev : j = prev.succ := by apply Fin.ext; dsimp [prev]; omega
-      have hs : partialGapStart T j = partialReversedMate T prev + 1 := by
-        simp only [partialGapStart, hjprev, Fin.cons_succ]
-      by_cases hjr : j.val < r
-      · let curr : Fin r := ⟨j.val, hjr⟩
-        have hjcurr : j = curr.castSucc := by apply Fin.ext; rfl
-        have he : partialGapEnd T j = partialReversedMate T curr := by
-          simp only [partialGapEnd, hjcurr, Fin.snoc_castSucc]
-        have hab : (partialOpening K r m (Fin.rev prev)).val =
-            (partialOpening K r m (Fin.rev curr)).val + 1 := by
-          simp only [partialOpening_val, Fin.val_rev]
-          dsimp [prev, curr]
-          have := j.isLt
+        (a := partialOpening K (r + 1) m (Fin.rev 0))
+        (by simpa only [partialOpening_val, Fin.rev_zero, Fin.val_last] using Nat.lt_of_succ_le hlo)
+        hhi
+      exact ⟨by simpa only [partialOpening_val, Fin.rev_zero, Fin.val_last] using
+        Nat.succ_le_of_lt h.1, h.2⟩
+    · refine Fin.lastCases ?_ (fun a => ?_) p
+      · rw [partialGapStart, Fin.cons_succ, partialGapEnd, Fin.succ_last, Fin.snoc_last]
+        intro hlo _
+        exact ⟨T.1.partner_mem_tail
+          (a := partialOpening K (r + 1) m (Fin.rev (Fin.last r))) (by simp) hlo,
+          (T.1.partner x).isLt⟩
+      · rw [partialGapStart, Fin.cons_succ, partialGapEnd, Fin.succ_castSucc, Fin.snoc_castSucc]
+        intro hlo hhi
+        have hab : (Fin.rev a.castSucc).val = (Fin.rev a.succ).val + 1 := by
+          have := a.isLt
+          simp only [Fin.val_rev, Fin.val_castSucc, Fin.val_succ]
           omega
-        have hbp : (partialOpening K r m (Fin.rev prev)).val <
-            (T.1.partner (partialOpening K r m (Fin.rev prev))).val := by
-          have h := le_partialSpineMate W T (Fin.rev prev)
-          have hi := (Fin.rev prev).isLt
-          change (Fin.rev prev).val < partialSpineMate T (Fin.rev prev)
-          omega
-        rw [hs] at hlo
-        rw [he] at hhi
-        rw [hs, he]
-        have hleft : (T.1.partner (partialOpening K r m (Fin.rev prev))).val < x.val := by
-          change partialReversedMate T prev < x.val
-          omega
-        have hright : x.val < (T.1.partner (partialOpening K r m (Fin.rev curr))).val := hhi
-        have h := T.1.partner_mem_between_mates
-          (a := partialOpening K r m (Fin.rev curr))
-          (b := partialOpening K r m (Fin.rev prev)) (x := x) hab hbp hleft hright
-        change partialReversedMate T prev < (T.1.partner x).val ∧
-          (T.1.partner x).val < partialReversedMate T curr at h
-        omega
-      · have hjlast : j = Fin.last r := by apply Fin.ext; have := j.isLt; simp; omega
-        have he : partialGapEnd T j = 2 * r + 2 * K * m := by
-          simp only [partialGapEnd, hjlast, Fin.snoc_last]
-        have hprev : Fin.rev prev = 0 := by
-          apply Fin.ext
-          simp only [Fin.val_rev, Fin.val_zero]
-          dsimp [prev]
-          have := j.isLt
-          omega
-        rw [hs] at hlo
-        rw [he] at hhi
-        rw [hs, he]
-        have h := T.1.partner_mem_tail
-          (a := partialOpening K r m (Fin.rev prev))
-          (by rw [hprev]; rfl) (by change partialReversedMate T prev < x.val; omega)
-        have hp := (T.1.partner x).isLt
-        change partialReversedMate T prev < (T.1.partner x).val at h
-        omega
+        have hbp := (Fin.rev a.castSucc).isLt.trans_le
+          (le_partialSpineMate W T (Fin.rev a.castSucc))
+        exact T.1.partner_mem_between_mates
+          (a := partialOpening K (r + 1) m (Fin.rev a.succ))
+          (b := partialOpening K (r + 1) m (Fin.rev a.castSucc))
+          hab hbp hlo hhi
 
 theorem partialGap_phase (W : PartialSpineWord K r phase beta)
     (T : PartialGinibreContour K phase (2 * r + 2 * K * m)) (j : Fin (r + 1)) :
@@ -453,98 +371,6 @@ theorem partialGap_phase (W : PartialSpineWord K r phase beta)
     apply ZMod.val_injective (2 * K)
     simpa only [ZMod.val_natCast] using partialGapStart_mod W T j
   rw [hs, Nat.cast_add, ← add_assoc, W.phase_add]
-
-theorem cutPartialChild_bound (W : PartialSpineWord K r phase beta)
-    (T : PartialGinibreContour K phase (2 * r + 2 * K * m)) (j : Fin (r + 1))
-    (q : ℕ) (hq : partialGapPeriods T j = q + 1) :
-    partialGapStart T j + 2 * K * (q + 1) ≤ 2 * r + 2 * K * m := by
-  have hlen : 2 * K * (q + 1) = partialGapLength T j := by
-    simpa only [hq] using period_mul_partialGapPeriods W T j
-  rw [hlen, partialGapStart_add_length W T j]
-  exact partialGapEnd_le_length T j
-
-theorem cutPartialChild_closed (W : PartialSpineWord K r phase beta)
-    (T : PartialGinibreContour K phase (2 * r + 2 * K * m)) (j : Fin (r + 1))
-    (q : ℕ) (hq : partialGapPeriods T j = q + 1)
-    (a : Fin (2 * K * (q + 1))) :
-    partialGapStart T j ≤
-      (T.1.partner (finIntervalEmbedding (partialGapStart T j)
-        (cutPartialChild_bound W T j q hq) a)).val ∧
-    (T.1.partner (finIntervalEmbedding (partialGapStart T j)
-      (cutPartialChild_bound W T j q hq) a)).val <
-      partialGapStart T j + 2 * K * (q + 1) := by
-  have hlen : 2 * K * (q + 1) = partialGapLength T j := by
-    simpa only [hq] using period_mul_partialGapPeriods W T j
-  have hend : partialGapStart T j + 2 * K * (q + 1) = partialGapEnd T j := by
-    rw [hlen, partialGapStart_add_length W T j]
-  have h := partialGap_closed W T j
-    (x := finIntervalEmbedding (partialGapStart T j) (cutPartialChild_bound W T j q hq) a)
-    (by simp only [finIntervalEmbedding_val]; omega)
-    (by change partialGapStart T j + a.val < partialGapEnd T j
-        have ha := a.isLt
-        omega)
-  exact ⟨h.1, by have hhi := h.2; omega⟩
-
-noncomputable def cutPartialChildPositive (W : PartialSpineWord K r phase beta)
-    (T : PartialGinibreContour K phase (2 * r + 2 * K * m)) (j : Fin (r + 1))
-    (q : ℕ) (hq : partialGapPeriods T j = q + 1) :
-    NonemptyGinibreContour K (q + 1) (beta + (j.val : ZMod (2 * K))) := by
-  let hb := cutPartialChild_bound W T j q hq
-  let hc := cutPartialChild_closed W T j q hq
-  let U := restrictLinearInterval T.1 (partialGapStart T j) hb hc
-  refine ⟨U.toContour, ?_⟩
-  intro a
-  obtain ⟨x, rfl⟩ := (contourFinEquiv (2 * K * (q + 1))).surjective a
-  rw [LinearMatching.toContour_partner]
-  simp only [periodMap_apply_val, contourFinEquiv_val]
-  have h := T.2 (finIntervalEmbedding (partialGapStart T j) hb x)
-  have hp := restrictLinearInterval_partner_image T.1 (partialGapStart T j) hb hc x
-  rw [← hp] at h
-  simpa only [finIntervalEmbedding_val, Nat.cast_add, ← add_assoc, partialGap_phase W T j] using h
-
-theorem cutPartialChildPositive_partner_image (W : PartialSpineWord K r phase beta)
-    (T : PartialGinibreContour K phase (2 * r + 2 * K * m)) (j : Fin (r + 1))
-    (q : ℕ) (hq : partialGapPeriods T j = q + 1) (a : Fin (2 * K * (q + 1))) :
-    finIntervalEmbedding (partialGapStart T j) (cutPartialChild_bound W T j q hq)
-      ((cutPartialChildPositive W T j q hq).1.toLinear.partner a) =
-      T.1.partner (finIntervalEmbedding (partialGapStart T j)
-        (cutPartialChild_bound W T j q hq) a) := by
-  change finIntervalEmbedding (partialGapStart T j) (cutPartialChild_bound W T j q hq)
-    (((restrictLinearInterval T.1 (partialGapStart T j) (cutPartialChild_bound W T j q hq)
-      (cutPartialChild_closed W T j q hq)).toContour).toLinear.partner a) = _
-  rw [LinearMatching.toContour_toLinear]
-  exact restrictLinearInterval_partner_image T.1 _ _ _ a
-
-/-- An independent size argument makes the zero/positive split transparent
-without eliminating an equation on a computed interval expression. -/
-noncomputable def partialChildBySize (K : ℕ) [NeZero K] (phase : ZMod (2 * K))
-    (d : ℕ) (child : ∀ q, d = q + 1 → NonemptyGinibreContour K (q + 1) phase) :
-    GinibreContour K phase d :=
-  match d with
-  | 0 => PUnit.unit
-  | q + 1 => child q rfl
-
-theorem partialChildBySize_heq_positive (K : ℕ) [NeZero K]
-    (phase : ZMod (2 * K)) (d : ℕ)
-    (child : ∀ q, d = q + 1 → NonemptyGinibreContour K (q + 1) phase)
-    (q : ℕ) (h : d = q + 1) : HEq (partialChildBySize K phase d child) (child q h) := by
-  subst d
-  rfl
-
-noncomputable def cutPartialChild (W : PartialSpineWord K r phase beta)
-    (T : PartialGinibreContour K phase (2 * r + 2 * K * m)) (j : Fin (r + 1)) :
-    GinibreContour K (beta + (j.val : ZMod (2 * K))) (partialGapPeriods T j) :=
-  partialChildBySize K _ (partialGapPeriods T j) (cutPartialChildPositive W T j)
-
-abbrev RawPartialContourForest (K r : ℕ) [NeZero K]
-    (beta : ZMod (2 * K)) (m : ℕ) :=
-  Sigma fun d : {d : Fin (r + 1) → ℕ // (∑ j, d j) = m} =>
-    (j : Fin (r + 1)) → GinibreContour K (beta + (j.val : ZMod (2 * K))) (d.val j)
-
-noncomputable def partialSpineCut (W : PartialSpineWord K r phase beta)
-    (T : PartialGinibreContour K phase (2 * r + 2 * K * m)) :
-    RawPartialContourForest K r beta m :=
-  ⟨⟨partialGapPeriods T, sum_partialGapPeriods W T⟩, cutPartialChild W T⟩
 
 def emptyPartialGinibreContour (K : ℕ) [NeZero K] (phase : ZMod (2 * K)) :
     PartialGinibreContour K phase 0 :=
@@ -587,5 +413,63 @@ noncomputable def partialFullContourEquiv (K : ℕ) [NeZero K]
     · intro T
       apply Subtype.ext
       exact Contour.toLinear_toContour T.1
+
+@[simp] theorem partialFullContourEquiv_symm_val (K : ℕ) [NeZero K]
+    (phase : ZMod (2 * K)) (d : ℕ) (T : GinibreContour K phase d) :
+    ((partialFullContourEquiv K phase d).symm T).val = ginibreChildLinear K phase d T := by
+  cases d <;> rfl
+
+private theorem cutPartialChild_bound (W : PartialSpineWord K r phase beta)
+    (T : PartialGinibreContour K phase (2 * r + 2 * K * m)) (j : Fin (r + 1)) :
+    partialGapStart T j + 2 * K * partialGapPeriods T j ≤ 2 * r + 2 * K * m := by
+  rw [period_mul_partialGapPeriods W T, partialGapStart_add_length W T]
+  exact partialGapEnd_le_length T j
+
+private theorem cutPartialChild_closed (W : PartialSpineWord K r phase beta)
+    (T : PartialGinibreContour K phase (2 * r + 2 * K * m)) (j : Fin (r + 1))
+    (a : Fin (2 * K * partialGapPeriods T j)) :
+    partialGapStart T j ≤
+      (T.1.partner (finIntervalEmbedding (partialGapStart T j)
+        (cutPartialChild_bound W T j) a)).val ∧
+    (T.1.partner (finIntervalEmbedding (partialGapStart T j)
+      (cutPartialChild_bound W T j) a)).val <
+      partialGapStart T j + 2 * K * partialGapPeriods T j := by
+  have hend : partialGapStart T j + 2 * K * partialGapPeriods T j = partialGapEnd T j := by
+    rw [period_mul_partialGapPeriods W T, partialGapStart_add_length W T]
+  have h := partialGap_closed W T j
+    (x := finIntervalEmbedding (partialGapStart T j) (cutPartialChild_bound W T j) a)
+    (Nat.le_add_right _ _) (by rw [← hend, finIntervalEmbedding_val]; exact Nat.add_lt_add_left a.isLt _)
+  exact ⟨h.1, h.2.trans_eq hend.symm⟩
+
+noncomputable def cutPartialChild (W : PartialSpineWord K r phase beta)
+    (T : PartialGinibreContour K phase (2 * r + 2 * K * m)) (j : Fin (r + 1)) :
+    GinibreContour K (beta + (j.val : ZMod (2 * K))) (partialGapPeriods T j) := by
+  let hb := cutPartialChild_bound W T j
+  let hc := cutPartialChild_closed W T j
+  refine partialFullContourEquiv K _ _ ⟨restrictLinearInterval T.1 (partialGapStart T j) hb hc, ?_⟩
+  intro x
+  have h := T.2 (finIntervalEmbedding (partialGapStart T j) hb x)
+  rw [← restrictLinearInterval_partner_image T.1 (partialGapStart T j) hb hc x] at h
+  simpa only [finIntervalEmbedding_val, Nat.cast_add, ← add_assoc, partialGap_phase W T j] using h
+
+theorem cutPartialChild_partner_image (W : PartialSpineWord K r phase beta)
+    (T : PartialGinibreContour K phase (2 * r + 2 * K * m)) (j : Fin (r + 1))
+    (a : Fin (2 * K * partialGapPeriods T j)) :
+    finIntervalEmbedding (partialGapStart T j) (cutPartialChild_bound W T j)
+      ((ginibreChildLinear K _ _ (cutPartialChild W T j)).partner a) =
+      T.1.partner (finIntervalEmbedding (partialGapStart T j) (cutPartialChild_bound W T j) a) := by
+  simpa only [← partialFullContourEquiv_symm_val, cutPartialChild, Equiv.symm_apply_apply] using
+    restrictLinearInterval_partner_image T.1 (partialGapStart T j)
+      (cutPartialChild_bound W T j) (cutPartialChild_closed W T j) a
+
+abbrev RawPartialContourForest (K r : ℕ) [NeZero K]
+    (beta : ZMod (2 * K)) (m : ℕ) :=
+  Sigma fun d : {d : Fin (r + 1) → ℕ // (∑ j, d j) = m} =>
+    (j : Fin (r + 1)) → GinibreContour K (beta + (j.val : ZMod (2 * K))) (d.val j)
+
+noncomputable def partialSpineCut (W : PartialSpineWord K r phase beta)
+    (T : PartialGinibreContour K phase (2 * r + 2 * K * m)) :
+    RawPartialContourForest K r beta m :=
+  ⟨⟨partialGapPeriods T, sum_partialGapPeriods W T⟩, cutPartialChild W T⟩
 
 end GinibreProducts.Series.TreeContour

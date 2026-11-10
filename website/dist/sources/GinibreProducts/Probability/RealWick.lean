@@ -90,25 +90,6 @@ def realCoordinateMatchingWeight
     if t < M.partner t then
       (if c t = c (M.partner t) then 1 else 0) else 1
 
-/-- Checking equality at the selected slot checks equality at both slots
-of every pair, including pairs with either orientation in a trace word. -/
-private theorem matchingConstraints_iff_lower
-    {Coord Slot : Type*} [LinearOrder Slot] (c : Slot → Coord)
-    (M : PerfectMatching Slot) :
-    (∀ t, c t = c (M.partner t)) ↔
-      ∀ t, t < M.partner t → c t = c (M.partner t) := by
-  constructor
-  · intro h t _
-    exact h t
-  · intro h t
-    by_cases ht : t < M.partner t
-    · exact h t ht
-    · have hrev : M.partner t < t :=
-        lt_of_le_of_ne (le_of_not_gt ht) (M.no_fixed t)
-      have hc := h (M.partner t) (by simpa only [M.involutive t] using hrev)
-      rw [M.involutive t] at hc
-      exact hc.symm
-
 /-- The order-selected Wick product is precisely the indicator that every
 paired coordinate label agrees. This is the equality constraint used when
 summing matrix indices. -/
@@ -118,20 +99,16 @@ theorem realCoordinateMatchingWeight_eq_indicator
     realCoordinateMatchingWeight c M =
       if ∀ t, c t = c (M.partner t) then (1 : ℝ) else 0 := by
   classical
-  let p : Slot → Prop := fun t => t < M.partner t → c t = c (M.partner t)
-  have hterm (t : Slot) :
-      (if t < M.partner t then
-        (if c t = c (M.partner t) then (1 : ℝ) else 0) else 1) =
-        if p t then (1 : ℝ) else 0 := by
-    by_cases ht : t < M.partner t <;> simp [p, ht]
-  have hprod : realCoordinateMatchingWeight c M =
-      ∏ t : Slot, if p t then (1 : ℝ) else 0 := by
-    unfold realCoordinateMatchingWeight
-    exact Finset.prod_congr rfl (fun t _ => hterm t)
-  rw [hprod, Fintype.prod_boole]
-  have hp : (∀ t, p t) ↔ ∀ t, c t = c (M.partner t) :=
-    (matchingConstraints_iff_lower c M).symm
-  simp only [hp]
+  unfold realCoordinateMatchingWeight
+  by_cases hall : ∀ t, c t = c (M.partner t)
+  · rw [if_pos hall]
+    exact Finset.prod_eq_one fun t _ => by rw [if_pos (hall t), ite_self]
+  · rw [if_neg hall]
+    obtain ⟨t, ht⟩ := not_forall.mp hall
+    rcases lt_or_gt_of_ne (Ne.symm (M.no_fixed t)) with hlt | hgt
+    · exact Finset.prod_eq_zero (Finset.mem_univ t) (by simp [hlt, ht])
+    · exact Finset.prod_eq_zero (Finset.mem_univ (M.partner t)) (by
+        simp [M.involutive t, hgt, Ne.symm ht])
 
 private theorem fibrePartner_val {Coord Slot : Type*} (c : Slot → Coord)
     (F : ∀ a, PerfectMatching {t : Slot // c t = a})
@@ -234,12 +211,6 @@ theorem integral_coordinateProduct_eq_sum_matchings
   rw [← Nat.cast_prod, ← hcard, Fintype.card_subtype]
   simp only [eq_comm, Finset.sum_boole]
 
-theorem integrable_coordinate_sq
-    {Coord : Type*} [Fintype Coord] (c : Coord) :
-    Integrable (fun w : FiniteGaussianSample Coord => w c ^ 2)
-      (finiteGaussianLaw Coord) := by
-  simpa [Fin.prod_univ_two, pow_two] using (integrable_coordinateProduct (fun _ : Fin 2 => c))
-
 /-- An exact second-moment check on the actual Gaussian probability space. -/
 @[simp] theorem integral_coordinate_sq
     {Coord : Type*} [Fintype Coord] (c : Coord) :
@@ -277,11 +248,6 @@ theorem integrable_model_coordinateProduct
 @[simp] theorem integral_rawMatrix_sq (N K : ℕ) (a : Fin K) (i j : Fin N) :
     (∫ ω : Sample N K, rawMatrix N K a ω i j ^ 2 ∂gaussianMeasure N K) = 1 :=
   Probability.integral_coordinate_sq (a, i, j)
-
-theorem integrable_rawMatrix_sq (N K : ℕ) (a : Fin K) (i j : Fin N) :
-    Integrable (fun ω : Sample N K => rawMatrix N K a ω i j ^ 2)
-      (gaussianMeasure N K) :=
-  Probability.integrable_coordinate_sq (a, i, j)
 
 end
 end GinibreProducts

@@ -1,7 +1,7 @@
 import GinibreProducts.Limits.RetainedEndpointLocalCoefficients
-import GinibreProducts.Limits.RetainedGraphLatticeComparison
+import GinibreProducts.Limits.RetainedGraphRiemann
 import GinibreProducts.Decorations.EndpointColorEnvelope
-import GinibreProducts.Decorations.CriticalTreeBounds
+import GinibreProducts.Series.ChainCriticalMass
 
 /-! Uniform coefficient bounds after the retained endpoint color sum. -/
 
@@ -32,26 +32,15 @@ private def cornerDartOnSide : ((P).Pair × Bool) ≃ (A).map.Halfedge :=
   (pairSideRows q).trans ((markedPresentationOrientation q).cornerStartEquiv.symm.trans
     (P).cornerEquiv)
 
-private theorem cornerDartOnSide_apply (p : ((P).Pair × Bool)) :
-    cornerDartOnSide q p = (P).cornerDart (pairSideRows q p).val := rfl
-
 private def markIndicator : (A).map.Halfedge → Bool :=
   (P).markedCornerIndicator (markedPresentationMarks q)
 
 private theorem markIndicator_true (p : ((P).Pair × Bool)) :
     markIndicator q (cornerDartOnSide q p) = true ↔ p ∈ Set.range (diagramMark q) := by
-  rw [cornerDartOnSide_apply]
-  have h := (P).markedCornerIndicator_startFlag (retainedMark q) (pairSideRows q p)
   change (P).markedCornerIndicator (fun j => (retainedMark q j).val)
-    ((P).cornerDart (pairSideRows q p).val) = true ↔
-    p ∈ Set.range (diagramMark q)
-  rw [h]
-  constructor
-  · rintro ⟨j, hj⟩
-    refine ⟨j, ?_⟩
-    simp only [diagramMark, hj, Equiv.symm_apply_apply]
-  · rintro ⟨j, rfl⟩
-    exact ⟨j, (Equiv.apply_symm_apply _ _).symm⟩
+    ((P).cornerDart (pairSideRows q p).val) = true ↔ p ∈ Set.range (diagramMark q)
+  rw [(P).markedCornerIndicator_startFlag (retainedMark q) (pairSideRows q p)]
+  simp only [Set.mem_range, diagramMark, Equiv.symm_apply_eq]
 
 private def cornerMass (X₀ : EndpointAssignment P K) (p : ((P).Pair × Bool)) : ℝ :=
   sideFactor K (rho K) (tau K) (retainedCorner q X₀ p)
@@ -142,34 +131,42 @@ private theorem cornerProd_bound (hK : 0 < K) (X₀ : EndpointAssignment P K) :
 private def unmarkedCornerMass (X₀ : EndpointAssignment P K) (p : ((P).Pair × Bool)) : ℝ :=
   if p ∈ Set.range (diagramMark q) then 1 else cornerMass q X₀ p
 
+theorem prod_marked_mul_unmarked (W : (P).Pair × Bool → ℝ) :
+    (∏ r, W (diagramMark q r)) *
+      (∏ p, if p ∈ Set.range (diagramMark q) then 1 else W p) = ∏ p, W p := by
+  classical
+  have hset : Finset.univ.filter (fun p => p ∈ Set.range (diagramMark q)) =
+      Finset.univ.image (diagramMark q) := by
+    ext p
+    simp [Set.mem_range]
+  have hprod : (∏ r, W (diagramMark q r)) =
+      ∏ p ∈ Finset.univ.filter (fun p => p ∈ Set.range (diagramMark q)), W p := by
+    rw [hset, Finset.prod_image (diagramMark_injective q).injOn]
+  rw [hprod]
+  simpa only [Finset.prod_filter, ite_not] using
+    Finset.prod_filter_mul_prod_filter_not Finset.univ (fun p => p ∈ Set.range (diagramMark q)) W
+
 private theorem cornerProd_split (X₀ : EndpointAssignment P K) :
     (∏ r, cornerMass q X₀ (diagramMark q r) * cornerGain q X₀ (diagramMark q r)) *
       (∏ e : (P).Pair, unmarkedCornerMass q X₀ (e, false) * unmarkedCornerMass q X₀ (e, true)) =
     ∏ p : ((P).Pair × Bool), cornerMass q X₀ p * cornerGain q X₀ p := by
   classical
   let W := fun p : ((P).Pair × Bool) => cornerMass q X₀ p * cornerGain q X₀ p
-  have hm : (∏ r, W (diagramMark q r)) =
-      ∏ p : ((P).Pair × Bool), if p ∈ Set.range (diagramMark q) then W p else 1 := by
-    calc
-      _ = ∏ p : Set.range (diagramMark q), W p.val :=
-        Fintype.prod_equiv (Equiv.ofInjective (diagramMark q) (diagramMark_injective q)) _ _
-          (fun _ => rfl)
-      _ = ∏ p ∈ Finset.univ.filter (fun p => p ∈ Set.range (diagramMark q)), W p :=
-        (Finset.prod_subtype _ (by simp) W).symm
-      _ = _ := Finset.prod_filter _ _
-  have hu : (∏ e : (P).Pair, unmarkedCornerMass q X₀ (e, false) *
-      unmarkedCornerMass q X₀ (e, true)) = ∏ p : ((P).Pair × Bool), unmarkedCornerMass q X₀ p := by
+  have hU (p : (P).Pair × Bool) :
+      unmarkedCornerMass q X₀ p = if p ∈ Set.range (diagramMark q) then 1 else W p := by
+    by_cases hp : p ∈ Set.range (diagramMark q)
+    · simp [unmarkedCornerMass, hp]
+    · simp only [unmarkedCornerMass, cornerGain, W, hp, false_and, if_false, mul_one]
+  have hu : (∏ e : (P).Pair, unmarkedCornerMass q X₀ (e, false) * unmarkedCornerMass q X₀ (e, true)) =
+      ∏ p : (P).Pair × Bool, unmarkedCornerMass q X₀ p := by
     rw [Fintype.prod_prod_type]
     simp only [Fintype.prod_bool, mul_comm]
-  change (∏ r, W (diagramMark q r)) * _ = ∏ p : ((P).Pair × Bool), W p
-  rw [hm, hu, ← Finset.prod_mul_distrib]
-  apply Finset.prod_congr rfl
-  intro p _
-  by_cases hp : p ∈ Set.range (diagramMark q)
-  · simp only [unmarkedCornerMass, if_pos hp, mul_one]
-  · simp only [W, unmarkedCornerMass, cornerGain, hp, false_and, if_false, mul_one, one_mul]
+  change (∏ r, W (diagramMark q r)) * _ = ∏ p, W p
+  rw [hu]
+  simp_rw [hU]
+  exact prod_marked_mul_unmarked q W
 
-private theorem sideKernelWeight_eq {n : Fin s → ℕ} (J : Finset (A).map.Edge)
+theorem sideKernelWeight_eq {n : Fin s → ℕ} (J : Finset (A).map.Edge)
     (m : LiteralSideCounts d n) (e : (P).Pair) :
     markedCornerEdgeWeight (retainedIncidence A) J m (pairToActualEdge q e) =
       if pairToActualEdge q e ∈ J then

@@ -73,32 +73,6 @@ theorem suppressionSquare_iff_mk (c : α)
   rw [M.suppressionSquare_iff_vertex c hc f]
   exact ⟨fun h => (Quotient.sound h).symm, fun h => M.vertexSetoid.symm (Quotient.exact h)⟩
 
-private theorem commute_at_r1 (f : α) (h : M.r1 (M.r2 f) = M.r2 (M.r1 f)) :
-    M.r1 (M.r2 (M.r1 f)) = M.r2 (M.r1 (M.r1 f)) := by
-  rw [← h, M.involutive1, M.involutive1]
-
-private theorem commute_at_r2 (f : α) (h : M.r1 (M.r2 f) = M.r2 (M.r1 f)) :
-    M.r1 (M.r2 (M.r2 f)) = M.r2 (M.r1 (M.r2 f)) := by
-  rw [M.involutive2, h, M.involutive2]
-
-private theorem separated_at_r1 (f : α)
-    (hc : M.r1 (M.r2 f) = M.r2 (M.r1 f)) (hs : M.r1 f ≠ M.r2 f) :
-    M.r1 (M.r1 f) ≠ M.r2 (M.r1 f) := by
-  intro h
-  apply hs
-  have hh := congrArg M.r1 h
-  rw [← hc, M.involutive1, M.involutive1] at hh
-  exact hh
-
-private theorem separated_at_r2 (f : α)
-    (hc : M.r1 (M.r2 f) = M.r2 (M.r1 f)) (hs : M.r1 f ≠ M.r2 f) :
-    M.r1 (M.r2 f) ≠ M.r2 (M.r2 f) := by
-  intro h
-  apply hs
-  have hh := congrArg M.r2 h
-  rw [hc, M.involutive2, M.involutive2] at hh
-  exact hh
-
 /-- Four different original side occurrences make every opposite flag
 external to the square. -/
 theorem suppressionSquare_external_of_label {β : Type*} (label : α → β)
@@ -108,42 +82,6 @@ theorem suppressionSquare_external_of_label {β : Type*} (label : α → β)
     ∀ f, M.SuppressionSquare c f → ¬ M.SuppressionSquare c (M.r0 f) := by
   intro f hf hg
   exact M.free0 f (hinj (M.r0 f) hg f hf (h0 f))
-
-/-- The whole alternating square is removed. Its external opposite flags
-are supplied in their actual original positions. -/
-def squareSuppressionData (c : α)
-    (hc : M.r1 (M.r2 c) = M.r2 (M.r1 c)) (hs : M.r1 c ≠ M.r2 c)
-    (he : ∀ f, M.SuppressionSquare c f → ¬ M.SuppressionSquare c (M.r0 f)) :
-    M.LocalSuppressionData where
-  center := M.SuppressionSquare c
-  stable1 f := by
-    constructor
-    · intro h
-      have hh := M.suppressionSquare_r1 c (M.r1 f) h
-      rw [M.involutive1 f] at hh
-      exact hh
-    · exact M.suppressionSquare_r1 c f
-  stable2 f := by
-    constructor
-    · intro h
-      have hh := M.suppressionSquare_r2 c hc (M.r2 f) h
-      rw [M.involutive2 f] at hh
-      exact hh
-    · exact M.suppressionSquare_r2 c hc f
-  external := he
-  commute12 f hf := by
-    rcases hf with rfl | rfl | rfl | rfl
-    · exact hc
-    · exact M.commute_at_r1 c hc
-    · exact M.commute_at_r2 c hc
-    · exact M.commute_at_r1 (M.r2 c) (M.commute_at_r2 c hc)
-  separated12 f hf := by
-    rcases hf with rfl | rfl | rfl | rfl
-    · exact hs
-    · exact M.separated_at_r1 c hc hs
-    · exact M.separated_at_r2 c hc hs
-    · exact M.separated_at_r1 (M.r2 c) (M.commute_at_r2 c hc)
-        (M.separated_at_r2 c hc hs)
 
 end
 
@@ -182,12 +120,6 @@ noncomputable def squareSuppressionIncidence : FiniteMultigraph.SuppressionData 
   left_external h := he c (Or.inl rfl) ((M.suppressionSquare_iff_mk c hc (M.r0 c)).mpr h)
   right_external h := he (M.r1 c) (Or.inr (Or.inl rfl))
     ((M.suppressionSquare_iff_mk c hc (M.r0 (M.r1 c))).mpr h)
-
-theorem squareSuppressionIncidence_center (f : α) :
-    (M.squareSuppressionData c hc hs he).center f ↔
-      (Quotient.mk M.vertexSetoid f : M.Vertex) =
-        (M.squareSuppressionIncidence c hc hs he).center :=
-  M.suppressionSquare_iff_mk c hc f
 
 include hc hs he in
 theorem squareSuppression_degree :

@@ -190,17 +190,6 @@ def traceLevelKCornerEquiv {s : ℕ}
         obtain ⟨q, hq⟩ := (isTraceLevelKCorner_iff_exists_block K n M h j hK c).mp hc
         exact ⟨q, Subtype.ext hq⟩)
 
-/-- Each power of the Gram word contributes one upper-turn corner occurrence,
-even if distinct occurrences support the same graph vertex. -/
-theorem card_traceLevelKCorner {s : ℕ}
-    (K : ℕ) (n : Fin s → ℕ)
-    (M : Probability.PerfectMatching (MixedTraceSlots K n))
-    (h : WickQuotient.traceColorCompatible K n M)
-    (j : Fin s) (hK : 0 < K) :
-    Nat.card (TraceLevelKCorner K n M h j) = n j := by
-  rw [Nat.card_congr (traceLevelKCornerEquiv K n M h j hK).symm]
-  simp
-
 /-- Under the occurrence-counting equivalence, block zero is precisely the
 upper-turn mark used in the manuscript. -/
 theorem traceLevelKCornerEquiv_zero_eq_tracePeakMark {s : ℕ}

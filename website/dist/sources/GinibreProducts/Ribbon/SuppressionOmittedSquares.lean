@@ -29,19 +29,4 @@ theorem IsSuppression.commute12_of_not_range
         exact hf ⟨x, congrArg Subtype.val hx⟩
       exact congrArg Subtype.val (ih g hg)
 
-theorem IsSuppression.separated12_of_not_range
-    {t : RibbonSuppressionTransport F H} (ht : t.IsSuppression)
-    (f : F.Flag) (hf : f ∉ Set.range t.inclusion) : F.map.r1 f ≠ F.map.r2 f := by
-  induction ht with
-  | refl F => exact (hf ⟨f, rfl⟩).elim
-  | suppress F D tail _ ih =>
-    by_cases hc : D.center f
-    · exact D.separated12 f hc
-    · let g : D.Alive := ⟨f, hc⟩
-      have hg : g ∉ Set.range tail.inclusion := by
-        rintro ⟨x, hx⟩
-        exact hf ⟨x, congrArg Subtype.val hx⟩
-      intro he
-      exact ih g hg (Subtype.ext he)
-
 end GinibreProducts.Ribbon.RibbonSuppressionTransport

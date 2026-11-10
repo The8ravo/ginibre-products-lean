@@ -260,24 +260,37 @@ lemma choose_normalized_eq_stirlingCorrection {K n : ℕ} (hK : 0 < K) (hn : 0 <
   rw [← binomialStirlingMain_eq hK hn, choose_eq_stirlingMain_mul_correction hK hn]
   exact mul_div_cancel_left₀ _ (binomialStirlingMain_pos hK hn).ne'
 
-/-- The uniform binomial Stirling estimate used by the two-face asymptotic.
-The bound is pointwise for all positive `K,n`, including moving `K`. -/
-theorem choose_uniform_stirling_relative_error {K n : ℕ} (hK : 0 < K) (hn : 0 < n) :
-    |(((K + 1) * n).choose n : ℝ) /
-      (lambda K ^ n * Real.sqrt (((K : ℝ) + 1) / (2 * Real.pi * K * n))) - 1| ≤
-        1 / (3 * (n : ℝ)) := by
-  rw [choose_normalized_eq_stirlingCorrection hK hn]
-  exact binomialStirlingCorrection_error hK hn
-
-theorem choose_uniform_stirling_exp_bounds {K n : ℕ} (hK : 0 < K) (hn : 0 < n) :
-    Real.exp (-(1 / (6 * (n : ℝ)))) ≤
-      (((K + 1) * n).choose n : ℝ) /
-        (lambda K ^ n * Real.sqrt (((K : ℝ) + 1) / (2 * Real.pi * K * n))) ∧
-    (((K + 1) * n).choose n : ℝ) /
-        (lambda K ^ n * Real.sqrt (((K : ℝ) + 1) / (2 * Real.pi * K * n))) ≤
-      Real.exp (1 / (12 * (n : ℝ))) := by
-  rw [choose_normalized_eq_stirlingCorrection hK hn]
-  exact binomialStirlingCorrection_exp_bounds hK hn
+/-- The normalized saddle atom has a square-root bound uniform in the factor count. -/
+theorem choose_normalized_upper {K n : ℕ} (hK : 0 < K) (hn : 0 < n) :
+    (((K + 1) * n).choose n : ℝ) / lambda K ^ n ≤
+      Real.exp 1 * Real.sqrt (2 / Real.pi) * ((n : ℝ) + 1) ^ (-(1 : ℝ) / 2) := by
+  have hk : (1 : ℝ) ≤ K := by exact_mod_cast hK
+  have hnr : (1 : ℝ) ≤ n := by exact_mod_cast hn
+  have hkp : (0 : ℝ) < K := Nat.cast_pos.mpr hK
+  have hnp : (0 : ℝ) < n := Nat.cast_pos.mpr hn
+  have hcorr : binomialStirlingCorrection K n ≤ Real.exp 1 :=
+    (binomialStirlingCorrection_exp_bounds hK hn).2.trans
+      (Real.exp_le_exp.mpr ((div_le_one (by positivity)).2 (by linarith)))
+  have hfrac : ((K : ℝ) + 1) / (2 * Real.pi * K * n) ≤
+      (2 / Real.pi) / ((n : ℝ) + 1) := by
+    apply (div_le_div_iff₀ (by positivity) (by positivity)).2
+    rw [show (2 / Real.pi) * (2 * Real.pi * (K : ℝ) * n) = (2 * K) * (2 * n) by
+      field_simp [Real.pi_ne_zero]]
+    exact mul_le_mul (by linarith) (by linarith) (by positivity) (by positivity)
+  let z := Real.sqrt (((K : ℝ) + 1) / (2 * Real.pi * K * n))
+  have hz : 0 < z := by dsimp [z]; positivity
+  have hnorm := choose_normalized_eq_stirlingCorrection hK hn
+  rw [div_mul_eq_div_div] at hnorm
+  rw [(div_eq_iff hz.ne').mp hnorm]
+  have hzbound : z ≤ Real.sqrt (2 / Real.pi) * ((n : ℝ) + 1) ^ (-(1 : ℝ) / 2) := by
+    apply (Real.sqrt_le_sqrt hfrac).trans_eq
+    rw [Real.sqrt_div (by positivity : 0 ≤ 2 / Real.pi), div_eq_mul_inv]
+    congr 1
+    rw [Real.sqrt_eq_rpow, ← Real.rpow_neg (by positivity : 0 ≤ (n : ℝ) + 1)]
+    congr 1
+    ring
+  rw [mul_assoc]
+  exact mul_le_mul hcorr hzbound hz.le (Real.exp_pos 1).le
 
 end
 end GinibreProducts

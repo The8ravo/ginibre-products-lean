@@ -1,6 +1,9 @@
 import GinibreProducts.Estimates.FiniteFussMultiplier
 import GinibreProducts.Limits.SingularEdgeConvolution
-import GinibreProducts.Decorations.BivariateCoefficientConvolution
+import GinibreProducts.Series.ChainCriticalMass
+import GinibreProducts.Estimates.Convolution
+import GinibreProducts.Limits.SingularProductAsymptotic
+import Mathlib.Algebra.BigOperators.NatAntidiagonal
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-!
@@ -17,36 +20,131 @@ set_option autoImplicit false
 open scoped BigOperators Topology
 open Filter
 
-namespace GinibreProducts.Limits
+namespace GinibreProducts.Decorations
 noncomputable section
 
-/-- The common modulus for the raw `(p+q)^(-3/2)` asymptotic. -/
-private def finiteMultiplierModulus (C : ℝ) (m : ℕ) : ℝ :=
-  28 / ((m : ℝ) + 1) + 25932 * C * ((m : ℝ) + 1) ^ (-1 / 2 : ℝ)
+/-- Multiplication of actual weighted coefficients is a finite convolution.
+The critical powers split exactly because the two index sums are fixed. -/
+theorem bivariateWeightedTerm_mul_antidiagonal (r : ℝ)
+    (A B : BivariateSeries ℝ) (x y : ℕ) :
+    bivariateWeightedTerm r (A * B) (x, y) =
+      ∑ p ∈ Finset.antidiagonal x, ∑ q ∈ Finset.antidiagonal y,
+        bivariateWeightedTerm r A (p.1, q.1) *
+          bivariateWeightedTerm r B (p.2, q.2) := by
+  simp only [bivariateWeightedTerm, bivariateCoeff, PowerSeries.coeff_mul,
+    map_sum, Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro p hp
+  apply Finset.sum_congr rfl
+  intro q hq
+  have hp' := Finset.mem_antidiagonal.mp hp
+  have hq' := Finset.mem_antidiagonal.mp hq
+  have hpow : x + y = (p.1 + q.1) + (p.2 + q.2) := by omega
+  rw [hpow, pow_add]
+  ring
 
-private theorem finiteMultiplierModulus_tendsto_zero (C : ℝ) :
-    Tendsto (finiteMultiplierModulus C) atTop (𝓝 0) := by
-  unfold finiteMultiplierModulus
-  have hTop : Tendsto (fun m : ℕ => (m : ℝ) + 1) atTop atTop :=
-    tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop
-  have hInv := tendsto_inv_atTop_zero.comp hTop
-  have hRpow : Tendsto (fun m : ℕ => ((m : ℝ) + 1) ^ (-1 / 2 : ℝ)) atTop (𝓝 0) := by
-    simpa only [Function.comp_def, neg_div] using
-      (tendsto_rpow_neg_atTop (by norm_num : (0 : ℝ) < 1 / 2)).comp
-        hTop
-  have hFirst : Tendsto (fun m : ℕ => 28 / ((m : ℝ) + 1)) atTop (𝓝 0) := by
-    simpa only [div_eq_mul_inv, mul_zero, Function.comp_def] using hInv.const_mul 28
-  simpa only [zero_add, mul_zero] using hFirst.add (hRpow.const_mul (25932 * C))
+theorem bivariateWeightedTerm_mul_range (r : ℝ)
+    (A B : BivariateSeries ℝ) (x y : ℕ) :
+    bivariateWeightedTerm r (A * B) (x, y) =
+      ∑ i ∈ Finset.range (x + 1), ∑ j ∈ Finset.range (y + 1),
+        bivariateWeightedTerm r A (i, j) *
+          bivariateWeightedTerm r B (x - i, y - j) := by
+  simp_rw [bivariateWeightedTerm_mul_antidiagonal,
+    Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
 
-private theorem finiteMultiplier_cutoff_ratio_le (m : ℕ) :
-    (44 + 6 * (m : ℝ)) / ((2 * (m + 1) ^ 2 : ℕ) : ℝ) ≤ 25 / ((m : ℝ) + 1) := by
-  have hDen : (0 : ℝ) < ((2 * (m + 1) ^ 2 : ℕ) : ℝ) := by positivity
-  apply (div_le_div_iff₀ hDen (by positivity : 0 < (m : ℝ) + 1)).mpr
-  push_cast
-  nlinarith [Nat.cast_nonneg (α := ℝ) m, sq_nonneg (m : ℝ)]
+/-- The rectangle of two side allocations is contained in the three-factor
+one-dimensional convolution.  Two uses of the proved constant 24 suffice. -/
+theorem double_sideWeight_convolution_le (x y : ℕ) :
+    (∑ i ∈ Finset.range (x + 1), ∑ j ∈ Finset.range (y + 1),
+      sideWeight i * sideWeight j * sideWeight ((x - i) + (y - j))) ≤
+        (24 : ℝ) ^ 2 * sideWeight (x + y) := by
+  have hprefix (n m : ℕ) (hm : m ≤ n) :
+      (∑ i ∈ Finset.range (m + 1), sideWeight i * sideWeight (n - i)) ≤
+        24 * sideWeight n :=
+    (Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono (by omega))
+      (fun _ _ _ => mul_nonneg (sideWeight_nonneg _) (sideWeight_nonneg _))).trans
+      (sideWeight_convolution_le_twenty_four n)
+  calc
+    _ = ∑ i ∈ Finset.range (x + 1), sideWeight i *
+        ∑ j ∈ Finset.range (y + 1), sideWeight j * sideWeight (x + y - i - j) := by
+      refine Finset.sum_congr rfl fun i hi => ?_
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun j hj => ?_
+      simp only [Finset.mem_range] at hi hj
+      rw [show (x - i) + (y - j) = x + y - i - j by omega, mul_assoc]
+    _ ≤ ∑ i ∈ Finset.range (x + 1), sideWeight i * (24 * sideWeight (x + y - i)) := by
+      refine Finset.sum_le_sum fun i hi => mul_le_mul_of_nonneg_left (hprefix _ _ ?_)
+        (sideWeight_nonneg i)
+      have := Finset.mem_range.mp hi
+      omega
+    _ = 24 * (∑ i ∈ Finset.range (x + 1), sideWeight i * sideWeight (x + y - i)) := by
+      simp_rw [mul_left_comm (sideWeight _) (24 : ℝ), ← Finset.mul_sum]
+    _ ≤ 24 * (24 * sideWeight (x + y)) :=
+      mul_le_mul_of_nonneg_left (hprefix (x + y) x (Nat.le_add_right _ _)) (by norm_num)
+    _ = _ := by ring
+
+/-- A two-side regular envelope convolved with a total-length envelope
+keeps the latter decay.  The amplitude `a` can be the exact finite mass. -/
+theorem bivariateWeightedTerm_mul_le_total_sideWeight (r : ℝ)
+    (A B : BivariateSeries ℝ) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hA : ∀ x y, bivariateWeightedTerm r A (x, y) ≤
+      a * sideWeight x * sideWeight y)
+    (hB0 : ∀ x y, 0 ≤ bivariateWeightedTerm r B (x, y))
+    (hB : ∀ x y, bivariateWeightedTerm r B (x, y) ≤ b * sideWeight (x + y))
+    (x y : ℕ) :
+    bivariateWeightedTerm r (A * B) (x, y) ≤
+      (24 : ℝ) ^ 2 * a * b * sideWeight (x + y) := by
+  rw [bivariateWeightedTerm_mul_range]
+  calc
+    _ ≤ ∑ i ∈ Finset.range (x + 1), ∑ j ∈ Finset.range (y + 1),
+        (a * sideWeight i * sideWeight j) * (b * sideWeight ((x - i) + (y - j))) := by
+      refine Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => ?_
+      exact mul_le_mul (hA i j) (hB (x - i) (y - j))
+        (hB0 _ _) (mul_nonneg (mul_nonneg ha (sideWeight_nonneg _)) (sideWeight_nonneg _))
+    _ = (a * b) * (∑ i ∈ Finset.range (x + 1), ∑ j ∈ Finset.range (y + 1),
+        sideWeight i * sideWeight j * sideWeight ((x - i) + (y - j))) := by
+      simp only [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+      ring
+    _ ≤ (a * b) * ((24 : ℝ) ^ 2 * sideWeight (x + y)) :=
+      mul_le_mul_of_nonneg_left (double_sideWeight_convolution_le x y) (mul_nonneg ha hb)
+    _ = _ := by ring
+
+/-- The exact singular prefactor is no larger than the inverse color count. -/
+theorem bCoefficientPrefactor_le_inverse_colorCount {K : ℕ} (hK : 0 < K) :
+    bCoefficientPrefactor K ≤ 1 / ((K : ℝ) + 1) := by
+  apply (sq_le_sq₀ (bCoefficientPrefactor_pos hK).le (by positivity)).mp
+  rw [bCoefficientPrefactor_sq hK, div_pow, one_pow]
+  apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr
+  have hpi : (1 : ℝ) ≤ 2 * Real.pi := by linarith [Real.two_le_pi]
+  nlinarith [mul_le_mul_of_nonneg_right hpi (show 0 ≤ ((K : ℝ) + 1) ^ 3 by positivity),
+    sq_nonneg ((K : ℝ) + 1)]
+
+theorem bivariateFussPsi_weightedTerm_bound {K : ℕ} (hK : 0 < K) (x y : ℕ) :
+    bivariateWeightedTerm (rho K) (bivariateFussPsi K) (x, y) ≤
+      (12 / ((K : ℝ) + 1)) * sideWeight (x + y) := by
+  refine (Limits.normalizedPsiCoefficient_le hK x y).trans ?_
+  rw [← mul_one_div]
+  exact mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_left (bCoefficientPrefactor_le_inverse_colorCount hK) (by norm_num))
+    (sideWeight_nonneg _)
+
+/-- Applying the actual singular series to a finite factor preserves its
+own amplitude and supplies one inverse power of the color count. -/
+theorem bivariateWeightedTerm_mul_fussPsi_bound {K : ℕ} (hK : 0 < K)
+    (A : BivariateSeries ℝ) {a : ℝ} (ha : 0 ≤ a)
+    (hA : ∀ x y, bivariateWeightedTerm (rho K) A (x, y) ≤
+      a * sideWeight x * sideWeight y) (x y : ℕ) :
+    bivariateWeightedTerm (rho K) (A * bivariateFussPsi K) (x, y) ≤
+      (12 * (24 : ℝ) ^ 2) * a / ((K : ℝ) + 1) * sideWeight (x + y) := by
+  have h := bivariateWeightedTerm_mul_le_total_sideWeight (rho K) A
+    (bivariateFussPsi K) ha (by positivity : 0 ≤ 12 / ((K : ℝ) + 1)) hA
+    (Limits.normalizedPsiCoefficient_nonneg hK) (bivariateFussPsi_weightedTerm_bound hK) x y
+  convert h using 1
+  ring
 
 end
-end GinibreProducts.Limits
+end GinibreProducts.Decorations
 
 namespace GinibreProducts.Estimates.FiniteFussMultiplier
 noncomputable section
@@ -67,11 +165,8 @@ theorem singular_coefficient_bound (hK : 0 < K) {c0 : ℝ} {s0 : ℕ}
     bivariateWeightedTerm (rho K) (d.series * bivariateFussPsi K) (x, y) ≤
       (12 * (24 : ℝ) ^ 2) * finiteFussMultiplierConstant c0 s0 * d.criticalMass /
         ((K : ℝ) + 1) * sideWeight (x + y) := by
-  have hC : 0 ≤ finiteFussMultiplierConstant c0 s0 := by
-    unfold finiteFussMultiplierConstant
-    positivity
   have h := bivariateWeightedTerm_mul_fussPsi_bound hK d.series
-    (mul_nonneg hC (d.criticalMass_nonneg hK))
+    (mul_nonneg (finiteFussMultiplierConstant_pos c0 s0).le (d.criticalMass_nonneg hK))
     (fun x y => d.coefficient_bound hK hbounded (x, y)) x y
   exact h.trans_eq (by ring)
 
@@ -86,23 +181,12 @@ theorem singular_coefficient_error {L M x y : ℕ}
       (d.criticalMass * (bCoefficientPrefactor K * sideWeight (x + y))) *
         (((44 + 6 * (M : ℝ)) / (L : ℝ)) +
           25932 * finiteFussMultiplierConstant c0 s0 * ((M : ℝ) + 1) ^ (-1 / 2 : ℝ)) := by
-  let q : ℕ × ℕ → ℝ := bivariateWeightedTerm (rho K) d.series
-  have hC : 0 ≤ finiteFussMultiplierConstant c0 s0 := by
-    unfold finiteFussMultiplierConstant
-    positivity
-  have hBound (p : ℕ × ℕ) : q p ≤
-      (finiteFussMultiplierConstant c0 s0 * d.criticalMass) *
-        (sideWeight p.1 * sideWeight p.2) := by
-    exact (d.coefficient_bound hK hbounded p).trans_eq (by ring)
-  have h := psiCoefficientConvolution_error hK hL hML hx hy q d.criticalMass
-    (finiteFussMultiplierConstant c0 s0) (d.criticalMass_nonneg hK) hC
-    (fun p => d.coefficient_nonneg hK p) (d.total_mass hK) hBound
-  have hExact : psiCoefficientConvolution K q x y =
-      bivariateWeightedTerm (rho K) (d.series * bivariateFussPsi K) (x, y) := by
-    exact (bivariateWeightedTerm_mul_range
-      (rho K) d.series (bivariateFussPsi K) x y).symm
-  rw [hExact] at h
-  exact h
+  rw [bivariateWeightedTerm_mul_range]
+  exact psiCoefficientConvolution_error hK hL hML hx hy
+    (bivariateWeightedTerm (rho K) d.series) d.criticalMass (finiteFussMultiplierConstant c0 s0)
+    (d.criticalMass_nonneg hK) (finiteFussMultiplierConstant_pos c0 s0).le
+    (d.coefficient_nonneg hK) (d.total_mass hK)
+    (fun p => by simpa only [mul_assoc] using d.coefficient_bound hK hbounded p)
 
 /-- The author's normalized all-index convolution bound. The only
 nonvanishing assumption is that the represented series is nonzero. -/
@@ -126,10 +210,9 @@ theorem normalized_singular_coefficient_error {L M x y : ℕ}
         (((44 + 6 * (M : ℝ)) / (L : ℝ)) +
           25932 * finiteFussMultiplierConstant c0 s0 * ((M : ℝ) + 1) ^ (-1 / 2 : ℝ)) := by
   have hW : 0 < d.criticalMass := d.criticalMass_pos_of_series_ne_zero hK hne
-  have h := d.singular_coefficient_error hK hL hML hx hy hbounded
   rw [normalizedSingularCoefficient, div_sub' hW.ne', abs_div, abs_of_pos hW, div_le_iff₀ hW]
   rw [← mul_assoc d.criticalMass]
-  exact h.trans_eq (by ring)
+  exact (d.singular_coefficient_error hK hL hML hx hy hbounded).trans_eq (by ring)
 
 /-- The leading term is exactly the paper's prefactor times
 `(x+y)^(-3/2)`, rather than a constant-factor comparison. -/
@@ -143,45 +226,36 @@ theorem normalized_singular_raw_relative_error {L M x y : ℕ}
         3 / ((x + y : ℕ) : ℝ) := by
   have hn : 0 < x + y := by omega
   have hB : 0 < bCoefficientLeading K (x + y) := bCoefficientLeading_pos hK hn
-  have hP : 0 ≤ bCoefficientPrefactor K := (bCoefficientPrefactor_pos hK).le
+  let B := bCoefficientPrefactor K * sideWeight (x + y)
+  let E := bCoefficientLeading K (x + y)
   let D : ℝ := ((44 + 6 * (M : ℝ)) / (L : ℝ)) +
     25932 * finiteFussMultiplierConstant c0 s0 * ((M : ℝ) + 1) ^ (-1 / 2 : ℝ)
-  have hD : 0 ≤ D := by
-    have hC : 0 ≤ finiteFussMultiplierConstant c0 s0 := by
-      unfold finiteFussMultiplierConstant
-      positivity
-    dsimp [D]
-    positivity
-  have hSafe : bCoefficientPrefactor K * sideWeight (x + y) ≤
-      bCoefficientLeading K (x + y) := by
+  let δ : ℝ := 3 / ((x + y : ℕ) : ℝ)
+  have hP : 0 ≤ bCoefficientPrefactor K := (bCoefficientPrefactor_pos hK).le
+  have hSafe : B ≤ E := by
+    dsimp [B, E, sideWeight]
     rw [bCoefficientLeading_eq_prefactor hK hn]
     apply mul_le_mul_of_nonneg_left _ hP
     exact Real.rpow_le_rpow_of_nonpos (Nat.cast_pos.mpr hn) (by push_cast; linarith)
       (by norm_num)
-  have hFirst : |d.normalizedSingularCoefficient x y -
-      bCoefficientPrefactor K * sideWeight (x + y)| ≤
-      D * bCoefficientLeading K (x + y) := by
-    have h := d.normalized_singular_coefficient_error hK hL hML hx hy hbounded hne
-    exact h.trans ((mul_le_mul_of_nonneg_right hSafe hD).trans_eq (by ring))
-  have hSecond : |bCoefficientPrefactor K * sideWeight (x + y) -
-      bCoefficientLeading K (x + y)| ≤
-      (3 / ((x + y : ℕ) : ℝ)) * bCoefficientLeading K (x + y) := by
-    have h3 : 0 ≤ 3 / ((x + y : ℕ) : ℝ) := by positivity
-    calc
-      _ = bCoefficientPrefactor K *
-          |sideWeight (x + y) - ((x + y : ℕ) : ℝ) ^ (-3 / 2 : ℝ)| := by
-        rw [bCoefficientLeading_eq_prefactor hK hn, ← mul_sub, abs_mul, abs_of_nonneg hP]
-      _ ≤ bCoefficientPrefactor K *
-          ((3 / ((x + y : ℕ) : ℝ)) * sideWeight (x + y)) := by
-        apply mul_le_mul_of_nonneg_left _ hP
-        simpa only [abs_sub_comm] using raw_singularWeight_error hn
-      _ = (3 / ((x + y : ℕ) : ℝ)) *
-          (bCoefficientPrefactor K * sideWeight (x + y)) := by ring
-      _ ≤ _ := mul_le_mul_of_nonneg_left hSafe h3
+  have hShift : |B - E| ≤ δ * B := by
+    dsimp only [B, E, δ]
+    rw [bCoefficientLeading_eq_prefactor hK hn, ← mul_sub, abs_mul, abs_of_nonneg hP,
+      abs_sub_comm, mul_left_comm (3 / ((x + y : ℕ) : ℝ))]
+    exact mul_le_mul_of_nonneg_left (raw_singularWeight_error hn) hP
+  have hD : 0 ≤ D + δ := by
+    have := (finiteFussMultiplierConstant_pos c0 s0).le
+    dsimp [D, δ]
+    positivity
   rw [div_sub' hB.ne', mul_one, abs_div, abs_of_pos hB, div_le_iff₀ hB]
-  simpa only [D, add_mul] using
-    (abs_sub_le (d.normalizedSingularCoefficient x y) (bCoefficientPrefactor K * sideWeight (x + y))
-      (bCoefficientLeading K (x + y))).trans (add_le_add hFirst hSecond)
+  change |d.normalizedSingularCoefficient x y - E| ≤ (D + δ) * E
+  have hNear : |d.normalizedSingularCoefficient x y - B| ≤ B * D :=
+    d.normalized_singular_coefficient_error hK hL hML hx hy hbounded hne
+  calc
+    _ ≤ |d.normalizedSingularCoefficient x y - B| + |B - E| := abs_sub_le _ _ _
+    _ ≤ B * D + δ * B := add_le_add hNear hShift
+    _ = (D + δ) * B := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left hSafe hD
 
 end
 end GinibreProducts.Estimates.FiniteFussMultiplier
@@ -203,31 +277,31 @@ theorem normalized_singular_convolution_uniform (c0 : ℝ) (s0 : ℕ)
       ∀ x y : ℕ, T ≤ min x y →
         |d.normalizedSingularCoefficient x y / bCoefficientLeading K (x + y) - 1| ≤ ε := by
   let C : ℝ := finiteFussMultiplierConstant c0 s0
-  have hMod := finiteMultiplierModulus_tendsto_zero C
-  obtain ⟨m, hm⟩ := (hMod.eventually (Iio_mem_nhds hε)).exists
-  let L : ℕ := 2 * (m + 1) ^ 2
-  have hL : 0 < L := by dsimp [L]; positivity
-  have hML : 2 * m ≤ L := by dsimp [L]; nlinarith [Nat.zero_le m, Nat.zero_le (m ^ 2)]
-  refine ⟨L + m, ?_⟩
+  have hTop : Tendsto (fun m : ℕ => (m : ℝ) + 1) atTop atTop :=
+    tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop
+  have hTail : Tendsto (fun m : ℕ => 25932 * C * ((m : ℝ) + 1) ^ (-1 / 2 : ℝ)) atTop (𝓝 0) := by
+    simpa only [Function.comp_def, neg_div, mul_zero] using
+      ((tendsto_rpow_neg_atTop (by norm_num : (0 : ℝ) < 1 / 2)).comp hTop).const_mul (25932 * C)
+  obtain ⟨M, hM⟩ := (hTail.eventually (Iio_mem_nhds (half_pos hε))).exists
+  have hCut : Tendsto (fun l : ℕ => (47 + 6 * (M : ℝ)) / (l : ℝ)) atTop (𝓝 0) := by
+    simpa only [div_eq_mul_inv, mul_zero, Function.comp_def] using
+      (tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop).const_mul (47 + 6 * (M : ℝ))
+  obtain ⟨L, hLM, hL⟩ := ((eventually_ge_atTop (2 * M + 1)).and
+    (hCut.eventually (Iio_mem_nhds (half_pos hε)))).exists
+  refine ⟨L + M, ?_⟩
   intro K ι _ d hK hbounded hne x y hxy
-  have hx : L + m ≤ x := (le_min_iff.mp hxy).1
-  have hy : L + m ≤ y := (le_min_iff.mp hxy).2
-  have hn : 0 < x + y := by omega
-  have hmn : m + 1 ≤ x + y := by omega
-  have hmnR : (m : ℝ) + 1 ≤ ((x + y : ℕ) : ℝ) := by exact_mod_cast hmn
-  have hExtra : 3 / ((x + y : ℕ) : ℝ) ≤ 3 / ((m : ℝ) + 1) :=
-    div_le_div_of_nonneg_left (by norm_num) (by positivity) hmnR
-  have h := d.normalized_singular_raw_relative_error hK hL hML hx hy hbounded hne
-  calc
-    _ ≤ (((44 + 6 * (m : ℝ)) / (L : ℝ)) +
-        25932 * C * ((m : ℝ) + 1) ^ (-1 / 2 : ℝ)) +
-        3 / ((x + y : ℕ) : ℝ) := h
-    _ ≤ (25 / ((m : ℝ) + 1) +
-        25932 * C * ((m : ℝ) + 1) ^ (-1 / 2 : ℝ)) +
-        3 / ((m : ℝ) + 1) := by
-      exact add_le_add (add_le_add (finiteMultiplier_cutoff_ratio_le m) (le_refl _)) hExtra
-    _ = finiteMultiplierModulus C m := by unfold finiteMultiplierModulus; ring
-    _ ≤ ε := hm.le
+  have hL0 : 0 < L := by omega
+  obtain ⟨hx, hy⟩ := le_min_iff.mp hxy
+  have hSum : L ≤ x + y := by omega
+  have hExtra : 3 / ((x + y : ℕ) : ℝ) ≤ 3 / (L : ℝ) :=
+    div_le_div_of_nonneg_left (by norm_num) (by positivity) (by exact_mod_cast hSum)
+  have h := d.normalized_singular_raw_relative_error hK hL0 (by omega) hx hy hbounded hne
+  have hCutSmall : (44 + 6 * (M : ℝ)) / (L : ℝ) + 3 / (L : ℝ) < ε / 2 := by
+    rw [← add_div, show (44 + 6 * (M : ℝ)) + 3 = 47 + 6 * (M : ℝ) by ring]
+    exact hL
+  change 25932 * C * ((M : ℝ) + 1) ^ (-1 / 2 : ℝ) < ε / 2 at hM
+  dsimp [C] at hM
+  linarith only [h, hExtra, hCutSmall, hM]
 
 end
 end GinibreProducts.Estimates.FiniteFussMultiplier

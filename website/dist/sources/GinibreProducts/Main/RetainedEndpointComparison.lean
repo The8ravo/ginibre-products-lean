@@ -1,16 +1,93 @@
-import GinibreProducts.Main.RetainedEndpointDefect
-import GinibreProducts.Main.ActualTreeComparison
-import GinibreProducts.Main.ActualCycleComparison
-import GinibreProducts.Exceptional.ActualCycleCounts
+import GinibreProducts.Main.DefectTails
+import GinibreProducts.Ribbon.RetainedEndpointKernel
+import GinibreProducts.Limits.RetainedEndpointSector
+import GinibreProducts.Main.ExceptionalComparisons
 import GinibreProducts.Limits.RetainedEndpointDiagramLimit
 import GinibreProducts.Limits.RetainedModerateBound
-import GinibreProducts.Limits.RetainedModerateWindow
-import GinibreProducts.Limits.MarkedCornerFaceBinomial
 import GinibreProducts.Tails.RetainedMapBound
+
+set_option autoImplicit false
+
+section
+
+/-! The exact normalized positive Wick terms in the endpoint representation. -/
+
+open scoped BigOperators
+
+namespace GinibreProducts.RetainedDiagramComparison
+noncomputable section
+
+open Ribbon.ActualMapClass Ribbon.RetainedTracePacket
+open Ribbon.TraceRetainedClassFibre DefectTruncation
+
+/-- The normalized contribution of one retained marked diagram. -/
+def diagramTerm {s h : ℕ} (hs : 0 < s) (_hh : 0 < h)
+    (q : RetainedMapIndex s h) (N K : ℕ) (n : Fin s → ℕ) : ℝ :=
+  if hK : 0 < K then
+    if hn : ∀ j, 0 < n j then
+      (lambda K)⁻¹ ^ (∑ j, n j) *
+        ((Nat.card (Fibre hs hK hn q) : ℝ) * (N : ℝ) ^ (-(h : ℤ)))
+    else 0
+  else 0
+
+/-- The original positive defect splits by actual retained marked diagrams. -/
+theorem defectTerm_eq_sum_diagramTerms {s h N K : ℕ} {n : Fin s → ℕ}
+    (hs : 0 < s) (hh : 0 < h) (hK : 0 < K) (hn : ∀ j, 0 < n j) :
+    defectTerm N K n (h : ℤ) = ∑ q : RetainedMapIndex s h, diagramTerm hs hh q N K n := by
+  simp only [defectTerm, connectedGraphDefectCount_eq_sum_classFibres hs hK hn,
+    Nat.cast_sum, diagramTerm, dif_pos hK, dif_pos hn, Finset.sum_mul, Finset.mul_sum]
+
+/-- The count of an actual retained marked diagram is given by the
+endpoint-assignment coefficients, with its original normalization. -/
+theorem diagramTerm_eq_endpointDiagramCount {s h N K : ℕ} [NeZero K] {n : Fin s → ℕ}
+    (hs : 0 < s) (hh : 0 < h) (hK : 0 < K) (hn : ∀ j, 0 < n j)
+    (q : RetainedMapIndex s h) :
+    diagramTerm hs hh q N K n =
+      (lambda K)⁻¹ ^ (∑ j, n j) *
+        (endpointDiagramCount (K := K) q n * (N : ℝ) ^ (-(h : ℤ))) := by
+  simp only [diagramTerm, dif_pos hK, dif_pos hn]
+  rw [natCard_fibre_eq_endpointDiagramCount q hs n hK hn]
+
+/-- Every positive defect in the connected expansion is a sum of the
+endpoint-assignment coefficients of the retained diagrams. -/
+theorem defectTerm_eq_sum_endpointDiagramCounts {s h N K : ℕ} [NeZero K] {n : Fin s → ℕ}
+    (hs : 0 < s) (hh : 0 < h) (hK : 0 < K) (hn : ∀ j, 0 < n j) :
+    defectTerm N K n (h : ℤ) =
+      ∑ q : RetainedMapIndex s h, (lambda K)⁻¹ ^ (∑ j, n j) *
+        (endpointDiagramCount (K := K) q n * (N : ℝ) ^ (-(h : ℤ))) := by
+  rw [defectTerm_eq_sum_diagramTerms hs hh hK hn]
+  exact Finset.sum_congr rfl fun q _ => diagramTerm_eq_endpointDiagramCount hs hh hK hn q
+
+open Estimates Limits.RetainedGraphIntegral
+
+local instance actualEdgeFintype {s h : ℕ} (q : RetainedMapIndex s h) :
+    Fintype (representative q).map.Edge := Fintype.ofFinite _
+
+theorem diagramTerm_eq_endpointSectors {s h N K : ℕ} [NeZero K] {n : Fin s → ℕ}
+    (hs : 0 < s) (hh : 0 < h) (hK : 0 < K) (hn : ∀ j, 0 < n j)
+    (q : RetainedMapIndex s h) :
+    diagramTerm hs hh q N K n = (N : ℝ) ^ (-(h : ℝ)) *
+      ∑ J : Finset (representative q).map.Edge,
+        ∑ m : LiteralSideCounts (sideDimensions (representative q)) n,
+          endpointSectorCoefficient q K J n m := by
+  have hp : (N : ℝ) ^ (-(h : ℤ)) = (N : ℝ) ^ (-(h : ℝ)) := by
+    rw [← Real.rpow_intCast, Int.cast_neg, Int.cast_natCast]
+  rw [diagramTerm_eq_endpointDiagramCount hs hh hK hn q, hp, ← mul_assoc,
+    endpointDiagramCount_eq_absorbed]
+  change (rho K ^ (∑ j, n j) * absorbedEndpointDiagramCount (K := K) q n) * _ = _
+  rw [weighted_absorbedEndpointDiagramCount_eq_sectors]
+  exact mul_comm _ _
+
+end
+
+end GinibreProducts.RetainedDiagramComparison
+
+end
+
+section
 
 /-! Trace comparison from the retained diagram count and its endpoint kernel. -/
 
-set_option autoImplicit false
 open Filter
 open scoped BigOperators
 
@@ -77,8 +154,7 @@ theorem fixedDefect_matched_bounds
     exact ActualTreeComparison.defectTerm_neg_one_matched_bounds hK hr hε
   by_cases hcycle : h = 0
   · subst h
-    exact ActualCycleComparison.defectTerm_zero_matched_bounds
-      ActualCycleCounts.oneFaceCycleCount ActualCycleCounts.twoFaceCycleCount hK hr hε
+    exact ActualCycleComparison.defectTerm_zero_matched_bounds hK hr hε
   have hpos : 0 < h.toNat := by omega
   have hcast : (h.toNat : ℤ) = h := by omega
   simpa only [hcast] using
@@ -148,41 +224,30 @@ theorem retainedEndpointModerateDominated
   have hRange := Finset.mem_Icc.mp q.1.property
   have hE : 0 < E := by dsimp [E]; omega
   have hSize : E ≤ 3 * h + s := hRange.2
-  let c (J : Finset A.map.Edge) (r : Fin s) : ℝ :=
-    1 / 2 + ((markedCornerRegularSides S J r)ᶜ.card : ℝ) / 4
+  let c (_ : Finset A.map.Edge) (r : Fin s) : ℝ := 1 / 2 + (d r : ℝ) / 4
   let a (J : Finset A.map.Edge) : ℝ :=
     (N : ℝ) ^ (-(h : ℤ)) * ∑ m : LiteralSideCounts d n, endpointSectorCoefficient q (K N) J n m
   have hModes : Fintype.card (Finset A.map.Edge) ≤ 2 ^ E := by
     rw [Fintype.card_finset, edge_card A]
   have hExp (J : Finset A.map.Edge) : ∑ r, c J r ≤ 3 / 2 * (h : ℝ) + s := by
-    have hExponent := markedCornerGraph_binomial_exponent_sum_le d S J
+    have hExponent := markedCornerGraph_binomial_exponent_sum_le d S
     rw [Fintype.card_fin, edge_card A] at hExponent
     have hSize' : (E : ℝ) ≤ 3 * (h : ℝ) + s := by exact_mod_cast hSize
     exact hExponent.trans (by dsimp [E] at hSize' ⊢; linarith)
   have hMode (J : Finset A.map.Edge) : a J ≤
       B ^ E * (((K N : ℝ) + 1) / (N : ℝ)) ^ h *
         ∏ r, Ring.multichoose (c J r) (n r) := by
-    unfold a B
-    apply normalizedMode_le_of_faceEnvelope hE hC_nonneg
-    · intro r
-      exact multichoose_nonneg (by dsimp [c]; positivity) _
-    calc
-      _ ≤ ∑ m : LiteralSideCounts d n,
-        C ^ E * ((K N : ℝ) + 1) ^ h * markedCornerGraphTerm d S J n m :=
-          Finset.sum_le_sum fun m _ => (hbound q (hK.1 N hN) J n m).trans <|
-            mul_le_mul_of_nonneg_right
-              (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hC₀.le (le_max_right 1 C₀) _) (by positivity))
-              (markedCornerGraphTerm_nonneg _ _ _ _ _)
-      _ = C ^ E * ((K N : ℝ) + 1) ^ h * markedCornerGraphSum d S J n := by
-        rw [markedCornerGraphSum, Finset.mul_sum]
-      _ ≤ _ := by
-        have hbin := markedCornerGraphSum_le_prod_binomial d S J n
-        rw [Fintype.card_fin, edge_card A] at hbin
-        calc
-          _ ≤ (C ^ E * ((K N : ℝ) + 1) ^ h) *
-            ((44 : ℝ) ^ (2 * E + s) * ∏ r, Ring.multichoose (c J r) (n r)) :=
-              mul_le_mul_of_nonneg_left hbin (by positivity)
-          _ = _ := by ring
+    apply normalizedMode_le_of_faceEnvelope hE hC_nonneg _ (fun r => multichoose_nonneg (by positivity) _)
+    have hsum : (∑ m : LiteralSideCounts d n, endpointSectorCoefficient q (K N) J n m) ≤
+        C ^ E * ((K N : ℝ) + 1) ^ h * markedCornerGraphSum d S J n := by
+      rw [markedCornerGraphSum, Finset.mul_sum]
+      refine Finset.sum_le_sum fun m _ => (hbound q (hK.1 N hN) J n m).trans ?_
+      have := markedCornerGraphTerm_nonneg d S J n m
+      gcongr
+      exact le_max_right 1 C₀
+    have hbin := markedCornerGraphSum_le_prod_binomial d S J n
+    rw [Fintype.card_fin, edge_card A] at hbin
+    simpa only [mul_assoc] using hsum.trans (mul_le_mul_of_nonneg_left hbin (by positivity))
   have hp : (N : ℝ) ^ (-(h : ℝ)) = (N : ℝ) ^ (-(h : ℤ)) := by
     rw [← Real.rpow_intCast, Int.cast_neg, Int.cast_natCast]
   rw [diagramTerm_eq_endpointSectors hs hh (hK.1 N hN) (fun j => (hn j).1) q,
@@ -213,3 +278,5 @@ theorem retainedEndpointConnected_eventuallyBoundedOn
     (retainedEndpointUniformImageTails hK hs hε hεM)
 
 end GinibreProducts.RetainedDiagramComparison
+
+end

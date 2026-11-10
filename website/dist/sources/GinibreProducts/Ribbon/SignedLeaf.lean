@@ -63,18 +63,6 @@ theorem adjacent_pair_of_leaf (f : P.Flag)
       obtain ⟨hpair, hsign⟩ := (P.leaf_corner_end_iff next a).mp h
       exact ⟨Or.inl hpair, hsign⟩
 
-/-- A leaf pair can always be presented at the ending flag of its first side. -/
-theorem exists_end_leaf_of_leaf (f : P.Flag)
-    (h : (P.flagMap next).r1 f = (P.flagMap next).r2 f) :
-    ∃ a, P.partner a = next a ∧ P.transpose a ≠ P.transpose (P.partner a) := by
-  obtain ⟨hpair, hsign⟩ := P.adjacent_pair_of_leaf next f h
-  rcases hpair with hpair | hpair
-  · exact ⟨f.1, hpair, hsign⟩
-  · refine ⟨P.partner f.1, ?_, ?_⟩
-    · rw [P.involutive f.1, hpair, next.apply_symm_apply]
-    · rw [P.involutive f.1]
-      exact fun h => hsign h.symm
-
 /-- The side occurrences remaining after deleting one matched pair. -/
 abbrev SurvivingSide (a : α) := {s : α // s ≠ a ∧ s ≠ P.partner a}
 

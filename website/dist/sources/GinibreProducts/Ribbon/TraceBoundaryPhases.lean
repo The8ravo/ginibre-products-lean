@@ -1,7 +1,6 @@
 import GinibreProducts.Ribbon.FaceOrientation
 import GinibreProducts.Ribbon.TraceLevels
 import GinibreProducts.Probability.TraceSlotLayers
-import GinibreProducts.Probability.TraceLetterLookup
 
 /-!
 # Literal phases on every actual trace boundary
@@ -43,12 +42,6 @@ private theorem tracePhase_finRotate_of_dvd {L P : ℕ} [NeZero L]
     (tracePhase_natCast_finRotate u)
   simpa only [map_add, map_natCast, map_one] using hh
 
-/-- A complete labelled face consists of whole Gram periods. -/
-theorem traceSlotPhase_wordLength_zero {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
-    (j : Fin s) :
-    ((traceLetters K (n j)).length : ZMod (2 * K)) = 0 := by
-  rw [length_traceLetters, Nat.cast_mul, ZMod.natCast_self, zero_mul]
-
 /-- Actual boundary successor advances the phase even at the last side.
 The existing side supplies the nonemptiness of its own face fiber. -/
 theorem traceSlotPhase_traceNext {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
@@ -62,17 +55,6 @@ theorem traceSlotPhase_traceNext {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
   change ((finRotate (traceLetters K (n j)).length u).val : ZMod (2 * K)) =
     (u.val : ZMod (2 * K)) + 1
   exact tracePhase_finRotate_of_dvd hdiv u
-
-/-- Any number of actual successor steps retains its full occurrence index. -/
-theorem traceSlotPhase_traceNext_iterate {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
-    (hK : 0 < K) (t : MixedTraceSlots K n) (m : ℕ) :
-    traceSlotPhase K n ((traceNext K n)^[m] t) =
-      traceSlotPhase K n t + (m : ZMod (2 * K)) := by
-  induction m with
-  | zero => simp
-  | succ m ih =>
-      rw [Function.iterate_succ_apply', traceSlotPhase_traceNext K n hK, ih]
-      simp only [Nat.cast_succ, add_assoc]
 
 /-- The phase reads the factor color and transpose Boolean of the actual
 letter, for an arbitrary labelled trace face and arbitrary trace power. -/
@@ -292,21 +274,6 @@ def traceBoundaryEndLevel {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
     traceBoundaryEndLevel K n M h
         ((traceSignedPairing K n M).startFlagEquiv (traceNext K n) t) =
       traceFlagLevelNat K n M (t, true) := rfl
-
-/-- Crossing the actual face corner preserves its quotient vertex, including
-the closing corner of the original trace polygon. -/
-theorem traceBoundaryStartLevel_boundaryStep {s : ℕ}
-    (K : ℕ) (n : Fin s → ℕ)
-    (M : Probability.PerfectMatching (MixedTraceSlots K n))
-    (h : WickQuotient.traceColorCompatible K n M) (f : TraceBoundaryStartFlag K n M) :
-    traceBoundaryStartLevel K n M h
-        (((traceSignedPairing K n M).faceOrientation (traceNext K n)).boundaryStep f) =
-      traceBoundaryEndLevel K n M h f := by
-  unfold traceBoundaryStartLevel traceBoundaryEndLevel
-  apply congrArg (fun v : (traceFlagMap K n M).Vertex =>
-    (traceVertexLevel K n M h v).val)
-  exact Quotient.sound ((traceFlagMap K n M).vertexSetoid.symm
-    ((traceFlagMap K n M).vertex_r1 ((traceFlagMap K n M).r0 f.val)))
 
 theorem traceBoundaryPhase_eq_signed_startLevel {s : ℕ}
     (K : ℕ) (n : Fin s → ℕ)

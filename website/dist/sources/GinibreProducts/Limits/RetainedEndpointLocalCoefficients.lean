@@ -1,7 +1,6 @@
 import GinibreProducts.Limits.RetainedEndpointSector
 import GinibreProducts.Estimates.EndpointKernelRegular
-import GinibreProducts.Estimates.EndpointShiftedEstimate
-import GinibreProducts.Estimates.EndpointMassBridge
+import GinibreProducts.Estimates.EndpointKernelBounds
 import GinibreProducts.Limits.RetainedLeadingMass
 import GinibreProducts.Ribbon.EndpointCornerAdmissibility
 
@@ -136,22 +135,23 @@ theorem markedEndpointLeading_pos (hK : 0 < K) (X : EndpointAssignment P K)
   have hd : 0 < exposed K c := by
     rcases c with ⟨j, p⟩
     cases p <;> simp [exposed]
-  have hc : 0 < sideFactor K (rho K) (tau K) c :=
-    mul_pos (pow_pos (rho_pos hK) _) (pow_pos (tau_pos hK) _)
-  exact mul_pos hc (mul_pos (mul_pos (Nat.cast_pos.mpr hd) (markedCornerPrefactor_pos hK))
-    (Real.rpow_pos_of_pos (by positivity) _))
+  have hr := rho_pos hK
+  have ht := tau_pos hK
+  have hp := markedCornerPrefactor_pos hK
+  unfold markedEndpointLeading sideFactor
+  change rho K ^ upperIndicator c * tau K ^ exposed K c * _ > 0
+  positivity
 
 theorem weightedMarkedCorner_relative (hK : 0 < K) (X : EndpointAssignment P K)
     (r : Fin s) (k : ℕ) (hk : 2 ≤ k) :
     |weightedMarkedCorner q X r k - markedEndpointLeading q X r k| ≤
       (81 / (k : ℝ)) * markedEndpointLeading q X r k := by
-  let c := retainedCorner q X (diagramMark q r)
-  let lead := markedEndpointLeading q X r k
-  have hlead : 0 < lead := markedEndpointLeading_pos q hK X r k
-  have he := marked_sideFactor_prefactor_regularized_relative_error hK c
-    (retainedCorner_admissible q X _) k hk
+  have hlead := markedEndpointLeading_pos q hK X r k
+  let m := diagramMark q r
+  have he := marked_sideFactor_prefactor_regularized_relative_error hK (retainedCorner q X m)
+    (retainedCorner_admissible q X m) k hk
   rw [← weightedMarkedCorner_eq_derivative q X r k] at he
-  change |weightedMarkedCorner q X r k / lead - 1| ≤ 81 / (k : ℝ) at he
+  change |weightedMarkedCorner q X r k / markedEndpointLeading q X r k - 1| ≤ _ at he
   rw [← div_self hlead.ne', ← sub_div, abs_div, abs_of_pos hlead] at he
   exact (div_le_iff₀ hlead).mp he
 
@@ -191,68 +191,47 @@ theorem attachedModeCoefficient_bound (hK : 0 < K) (X : EndpointAssignment P K)
         (if (X.state ((P).pairEndpoint e true)).2 then 1 else (K : ℝ) + 1)) /
           ((K : ℝ) + 1) *
         if regular then sideWeight p * sideWeight r else sideWeight (p + r) := by
-  let C₀ := singularModeBoundConstant
-  let C₁ := regularModeBoundConstant
-  have hF₀ := finiteFussMultiplierConstant_pos 6 3
-  have hF₁ := finiteFussMultiplierConstant_pos 5 3
   let u := X.state ((P).pairEndpoint e false)
   let v := X.state ((P).pairEndpoint e true)
   let d := attachedCornerMultiplier q X e
   let U : ℝ := if u.2 then 1 else (K : ℝ) + 1
   let V : ℝ := if v.2 then 1 else (K : ℝ) + 1
+  let W := if regular then sideWeight p * sideWeight r else sideWeight (p + r)
+  let C := if regular then regularModeBoundConstant else singularModeBoundConstant
   have hU : 0 ≤ U := by dsimp [U]; split_ifs <;> positivity
   have hV : 0 ≤ V := by dsimp [V]; split_ifs <;> positivity
-  have hd : 0 ≤ d.criticalMass := d.criticalMass_nonneg hK
+  have hp := sideWeight_nonneg p
+  have hr := sideWeight_nonneg r
+  have hpr := sideWeight_nonneg (p + r)
+  have hW : 0 ≤ W := by dsimp [W]; split_ifs <;> positivity
+  have hd := d.criticalMass_nonneg hK
+  have hC : C ≤ attachedModeCoefficientBoundConstant := by
+    cases regular
+    · exact le_max_left _ _
+    · exact le_max_right _ _
+  change _ ≤ attachedModeCoefficientBoundConstant * (d.criticalMass * U * V) / ((K : ℝ) + 1) * W
+  refine le_trans ?_ (show C * (d.criticalMass * U * V) / ((K : ℝ) + 1) * W ≤ _ by gcongr)
   have hb := attachedCornerMultiplier_bounded q X e
   rw [attachedModeSeries_eq_multiplier]
   change bivariateWeightedTerm (rho K) (d.series *
     (if regular then edgeRegular K u v else edgeSingular K u v)) (p, r) ≤ _
   cases regular
-  · simp only [Bool.false_eq_true, if_false]
-    change _ ≤ max C₀ C₁ * (d.criticalMass * U * V) / ((K : ℝ) + 1) * sideWeight (p + r)
+  · simp only [Bool.false_eq_true, if_false, C, W, singularModeBoundConstant]
+    have hF := finiteFussMultiplierConstant_pos 6 3
     have hUV : edgeEndpointMass K u * edgeEndpointMass K v ≤
         (Real.exp 2 * U) * (Real.exp 2 * V) :=
       mul_le_mul (edgeEndpointMass_bound hK u) (edgeEndpointMass_bound hK v)
-        (edgeEndpointMass_nonneg hK v) (mul_nonneg (Real.exp_pos _).le hU)
-    calc
-      _ ≤ (12 * (24 : ℝ) ^ 2) * finiteFussMultiplierConstant 6 3 *
-          (d.criticalMass * (edgeEndpointMass K u * edgeEndpointMass K v)) /
-            ((K : ℝ) + 1) * sideWeight (p + r) := by
-        simpa only [show (1 : ℝ) + 5 = 6 by norm_num] using edgeSingular_mul_bound hK d hb u v p r
-      _ ≤ (12 * (24 : ℝ) ^ 2) * finiteFussMultiplierConstant 6 3 *
-          (d.criticalMass * ((Real.exp 2 * U) * (Real.exp 2 * V))) /
-            ((K : ℝ) + 1) * sideWeight (p + r) := by
-        gcongr
-        exact sideWeight_nonneg _
-      _ = C₀ * (d.criticalMass * U * V) / ((K : ℝ) + 1) * sideWeight (p + r) := by
-        dsimp [C₀, singularModeBoundConstant]
-        ring
-      _ ≤ _ := by
-        have := sideWeight_nonneg (p + r)
-        gcongr
-        exact le_max_left _ _
-  · simp only [if_true]
-    change _ ≤ max C₀ C₁ * (d.criticalMass * U * V) / ((K : ℝ) + 1) *
-      (sideWeight p * sideWeight r)
-    calc
-      _ ≤ finiteFussMultiplierConstant 5 3 *
-          (d.criticalMass * bivariateWeightedMass (rho K) (edgeRegular K u v)) *
-          sideWeight p * sideWeight r := by
-        simpa only [show (1 : ℝ) + 4 = 5 by norm_num] using edgeRegular_coefficient_bound hK u v d hb p r
-      _ ≤ finiteFussMultiplierConstant 5 3 *
-          (d.criticalMass * ((2 * Real.exp 4) * U * V / ((K : ℝ) + 1))) *
-          sideWeight p * sideWeight r := by
-        have := sideWeight_nonneg p
-        have := sideWeight_nonneg r
-        gcongr
-        exact edgeRegular_criticalMass_bound hK u v
-      _ = C₁ * (d.criticalMass * U * V) / ((K : ℝ) + 1) *
-          (sideWeight p * sideWeight r) := by dsimp [C₁, regularModeBoundConstant]; ring
-      _ ≤ _ := by
-        have := sideWeight_nonneg p
-        have := sideWeight_nonneg r
-        gcongr
-        exact le_max_right _ _
+        (edgeEndpointMass_nonneg hK v) (by positivity)
+    have hbound := edgeSingular_mul_bound hK d hb u v p r
+    norm_num at hbound
+    linear_combination hbound + (12 * (24 : ℝ) ^ 2 * finiteFussMultiplierConstant 6 3 *
+      d.criticalMass / ((K : ℝ) + 1) * sideWeight (p + r)) * hUV
+  · simp only [if_true, C, W, regularModeBoundConstant]
+    have hF := finiteFussMultiplierConstant_pos 5 3
+    have hbound := edgeRegular_coefficient_bound hK u v d hb p r
+    norm_num at hbound
+    linear_combination hbound + (finiteFussMultiplierConstant 5 3 * d.criticalMass *
+      sideWeight p * sideWeight r) * (edgeRegular_criticalMass_bound hK u v)
 
 def singularEndpointLeading (X : EndpointAssignment P K) (e : (P).Pair) (p r : ℕ) : ℝ :=
   (attachedCornerMultiplier q X e).criticalMass *
@@ -272,13 +251,51 @@ theorem attachedSingularCoefficient_relative (ε : ℝ) (hε : 0 < ε) :
       (e : (P).Pair) (p r : ℕ), T ≤ min p r →
       |bivariateWeightedTerm (rho K) (attachedModeSeries q X false e) (p, r) -
         singularEndpointLeading q X e p r| ≤ ε * singularEndpointLeading q X e p r := by
-  obtain ⟨T, hT⟩ := edgeSingular_mul_uniform_shifted 1 1 ε hε
-  refine ⟨T, ?_⟩
+  obtain ⟨T, hT⟩ := edgeSingular_mul_uniform.{0} 1 1 (ε / 4) (by positivity)
+  obtain ⟨S, hS⟩ := exists_nat_ge (max 3 (6 / ε))
+  refine ⟨max T S, ?_⟩
   intro K hK X e p r hpr
-  simpa only [attachedModeSeries_eq_multiplier, Bool.false_eq_true, if_false,
-    singularEndpointLeading] using
-    hT K Unit (attachedCornerMultiplier q X e) hK (attachedCornerMultiplier_bounded q X e)
-      (X.state ((P).pairEndpoint e false)) (X.state ((P).pairEndpoint e true)) p r hpr
+  let n := p + r
+  have hp : S ≤ p := (le_max_right T S).trans (hpr.trans (min_le_left _ _))
+  have hcut : max 3 (6 / ε) ≤ (n : ℝ) :=
+    hS.trans (Nat.cast_le.mpr (by dsimp [n]; omega))
+  have h3 := (le_max_left (3 : ℝ) (6 / ε)).trans hcut
+  have hpos : (0 : ℝ) < n := by linarith
+  have hn : 0 < n := Nat.cast_pos.mp hpos
+  have hsmall : 3 / (n : ℝ) ≤ ε / 2 := by
+    apply (div_le_iff₀ hpos).mpr
+    linarith [(div_le_iff₀ hε).mp ((le_max_right (3 : ℝ) (6 / ε)).trans hcut)]
+  have hone : 3 / (n : ℝ) ≤ 1 := (div_le_one hpos).mpr h3
+  let d := attachedCornerMultiplier q X e
+  let u := X.state ((P).pairEndpoint e false)
+  let v := X.state ((P).pairEndpoint e true)
+  let W := d.criticalMass * (edgeEndpointMass K u * edgeEndpointMass K v)
+  let x := bivariateWeightedTerm (rho K) (attachedModeSeries q X false e) (p, r)
+  let a := W * bCoefficientLeading K n
+  let b := singularEndpointLeading q X e p r
+  have hraw : |x - a| ≤ (ε / 4) * a := by
+    simpa only [x, a, n, W, d, u, v, attachedModeSeries_eq_multiplier,
+      Bool.false_eq_true, if_false] using
+      hT K Unit d hK (attachedCornerMultiplier_bounded q X e) u v p r
+        ((le_max_left T S).trans hpr)
+  have hP : 0 ≤ W * bCoefficientPrefactor K := mul_nonneg
+    (mul_nonneg (d.criticalMass_nonneg hK)
+      (mul_nonneg (edgeEndpointMass_nonneg hK u) (edgeEndpointMass_nonneg hK v)))
+    (bCoefficientPrefactor_pos hK).le
+  have hshift : |a - b| ≤ (3 / (n : ℝ)) * b := by
+    change |W * bCoefficientLeading K n - W * (bCoefficientPrefactor K * sideWeight n)| ≤
+      (3 / (n : ℝ)) * (W * (bCoefficientPrefactor K * sideWeight n))
+    rw [bCoefficientLeading_eq_prefactor hK hn, ← mul_assoc, ← mul_assoc, ← mul_sub,
+      abs_mul, abs_of_nonneg hP]
+    simpa only [mul_assoc, mul_left_comm, mul_comm] using
+      mul_le_mul_of_nonneg_left (Limits.raw_singularWeight_error hn) hP
+  have hb : 0 ≤ b := singularEndpointLeading_nonneg q hK X e p r
+  have hcomp : a ≤ 2 * b := by
+    have hle := hshift.trans ((mul_le_mul_of_nonneg_right hone hb).trans_eq (one_mul _))
+    linarith [le_abs_self (a - b)]
+  change |x - b| ≤ ε * b
+  refine (abs_sub_le x a b).trans ?_
+  linear_combination hraw + (ε / 4) * hcomp + hshift + b * hsmall
 
 end
 end GinibreProducts.Limits.RetainedGraphIntegral

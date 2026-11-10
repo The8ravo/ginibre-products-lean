@@ -13,43 +13,6 @@ open scoped BigOperators
 
 namespace GinibreProducts.Series.TreeContour
 
-/-- Read a child of known positive size in the positive contour type. -/
-private def ginibreContourPositive {K d : ℕ} [NeZero K] {phase : ZMod (2 * K)}
-    (T : GinibreContour K phase d) (q : ℕ) (h : d = q + 1) :
-    NonemptyGinibreContour K (q + 1) phase := by
-  subst d
-  exact T
-
-private theorem ginibreContourPositive_heq {K d : ℕ} [NeZero K]
-    {phase : ZMod (2 * K)} (T : GinibreContour K phase d)
-    (q : ℕ) (h : d = q + 1) : HEq (ginibreContourPositive T q h) T := by
-  cases h
-  rfl
-
-private theorem ginibreContour_heq_zero {K d e : ℕ} [NeZero K]
-    {phase : ZMod (2 * K)} (T : GinibreContour K phase d)
-    (U : GinibreContour K phase e) (hd : d = 0) (he : e = 0) : HEq T U := by
-  subst d
-  subst e
-  change PUnit at T U
-  cases T
-  cases U
-  rfl
-
-private theorem ginibreChildLinear_partner_positive_val (K : ℕ) [NeZero K]
-    (phase : ZMod (2 * K)) (d : ℕ) (T : GinibreContour K phase d)
-    (q : ℕ) (h : d = q + 1) (a : Fin (2 * K * d)) :
-    ((ginibreChildLinear K phase d T).partner a).val =
-      ((ginibreContourPositive T q h).1.partner
-        (a.val : ZMod (2 * K * (q + 1)))).val := by
-  cases d with
-  | zero => omega
-  | succ d =>
-    have hq : q = d := by omega
-    subst q
-    cases h
-    rfl
-
 def castLinearMatching {L M : ℕ} (h : L = M) (T : LinearMatching L) : LinearMatching M := h ▸ T
 
 @[simp] theorem castLinearMatching_partner {L M : ℕ} (h : L = M)
@@ -210,19 +173,6 @@ theorem gluePartialContour_reversedMate (W : PartialSpineWord K r phase beta)
   rw [partialGapPeriods, gluePartialContour_gapLength]
   exact Nat.mul_div_cancel_left (d j) (NeZero.pos (2 * K))
 
-theorem cutPartialChild_heq_positive (W : PartialSpineWord K r phase beta)
-    (T : PartialGinibreContour K phase (2 * r + 2 * K * m)) (j : Fin (r + 1))
-    (q : ℕ) (hq : partialGapPeriods T j = q + 1) :
-    HEq (cutPartialChild W T j) (cutPartialChildPositive W T j q hq) :=
-  partialChildBySize_heq_positive K _ _ _ q hq
-
-theorem positive_cutPartialChild (W : PartialSpineWord K r phase beta)
-    (T : PartialGinibreContour K phase (2 * r + 2 * K * m)) (j : Fin (r + 1))
-    (q : ℕ) (hq : partialGapPeriods T j = q + 1) :
-    ginibreContourPositive (cutPartialChild W T j) q hq = cutPartialChildPositive W T j q hq := by
-  exact eq_of_heq ((ginibreContourPositive_heq _ q hq).trans
-    (cutPartialChild_heq_positive W T j q hq))
-
 theorem partialCutLinear_partner_parent (W : PartialSpineWord K r phase beta)
     (T : PartialGinibreContour K phase (2 * r + 2 * K * m)) (j : Fin (r + 1))
     (x : Fin (2 * K * partialGapPeriods T j)) :
@@ -232,33 +182,8 @@ theorem partialCutLinear_partner_parent (W : PartialSpineWord K r phase beta)
       partialGapStart T j +
         ((ginibreChildLinear K (beta + (j.val : ZMod (2 * K)))
           (partialGapPeriods T j) (cutPartialChild W T j)).partner x).val := by
-  by_cases hz : partialGapPeriods T j = 0
-  · have hx := x.isLt
-    have hzero : 2 * K * partialGapPeriods T j = 0 := by
-      rw [hz, Nat.mul_zero]
-    omega
-  · obtain ⟨q, hq⟩ := Nat.exists_eq_succ_of_ne_zero hz
-    let a : Fin (2 * K * (q + 1)) := ⟨x.val, by simpa only [hq] using x.isLt⟩
-    have hi := congrArg Fin.val (cutPartialChildPositive_partner_image W T j q hq a)
-    have hl := ginibreChildLinear_partner_positive_val K (beta + (j.val : ZMod (2 * K)))
-      (partialGapPeriods T j) (cutPartialChild W T j) q hq x
-    rw [positive_cutPartialChild W T j q hq] at hl
-    rw [hl]
-    change _ = partialGapStart T j +
-      ((cutPartialChildPositive W T j q hq).1.partner
-        (x.val : ZMod (2 * K * (q + 1)))).val
-    have he : finIntervalEmbedding (partialGapStart T j)
-        (cutPartialChild_bound W T j q hq) a =
-      finIntervalEmbedding (partialGapStart T j)
-        (by rw [period_mul_partialGapPeriods W T, partialGapStart_add_length W T]
-            exact partialGapEnd_le_length T j) x := by
-      apply Fin.ext
-      rfl
-    rw [he] at hi
-    change partialGapStart T j +
-      ((cutPartialChildPositive W T j q hq).1.partner
-        (x.val : ZMod (2 * K * (q + 1)))).val = _ at hi
-    exact hi.symm
+  simpa only [finIntervalEmbedding_val] using
+    (congrArg Fin.val (cutPartialChild_partner_image W T j x)).symm
 
 theorem partialGapStart_eq_spineChildStart (W : PartialSpineWord K r phase beta)
     (T : PartialGinibreContour K phase (2 * r + 2 * K * m)) (j : Fin (r + 1)) :
@@ -348,69 +273,45 @@ theorem partialSpineGlue_partialSpineCut (W : PartialSpineWord K r phase beta)
     partialSpineSlotEquiv_val]
   exact (partialCut_partner_slot W T s).symm
 
-theorem gluePartialContour_cutChildPositive (W : PartialSpineWord K r phase beta)
-    (d : Fin (r + 1) → ℕ)
-    (T : ∀ j, GinibreContour K (beta + (j.val : ZMod (2 * K))) (d j))
-    (j : Fin (r + 1)) (q : ℕ) (hd : d j = q + 1) :
-    cutPartialChildPositive W (gluePartialContour W d T) j q
-      ((gluePartialContour_gapPeriods W d T j).trans hd) =
-      ginibreContourPositive (T j) q hd := by
+private theorem ginibreContour_heq_of_linear_partner {k d e : ℕ} [NeZero k]
+    {p : ZMod (2 * k)} (h : d = e)
+    (U : GinibreContour k p d) (V : GinibreContour k p e)
+    (hpartner : ∀ a : Fin (2 * k * d), ((ginibreChildLinear k p d U).partner a).val =
+      ((ginibreChildLinear k p e V).partner (Fin.cast (congrArg (2 * k * ·) h) a)).val) :
+    HEq U V := by
+  subst e
+  apply heq_of_eq
+  apply (partialFullContourEquiv k p d).symm.injective
   apply Subtype.ext
-  apply Contour.ext
+  apply LinearMatching.ext
   funext a
-  obtain ⟨x, rfl⟩ := (contourFinEquiv (2 * K * (q + 1))).surjective a
-  apply ZMod.val_injective _
-  let hp := (gluePartialContour_gapPeriods W d T j).trans hd
-  change ((cutPartialChildPositive W (gluePartialContour W d T) j q hp).1.partner
-      (contourFinEquiv (2 * K * (q + 1)) x)).val =
-    ((ginibreContourPositive (T j) q hd).1.partner
-      (contourFinEquiv (2 * K * (q + 1)) x)).val
-  have hi := congrArg Fin.val (cutPartialChildPositive_partner_image W
-    (gluePartialContour W d T) j q hp x)
-  let y : Fin (partialChildLengths K r d j) := ⟨x.val, by
-    dsimp [partialChildLengths]
-    rw [hd]
-    exact x.isLt⟩
-  have he : finIntervalEmbedding (partialGapStart (gluePartialContour W d T) j)
-      (cutPartialChild_bound W (gluePartialContour W d T) j q hp) x =
-        partialSpineSlotEquiv K r d (.inr (.inr ⟨j, y⟩)) := by
-    apply Fin.ext
-    simp only [finIntervalEmbedding_val, partialSpineSlotEquiv_val, spineSlotPosition,
-      gluePartialContour_gapStart, y]
-  rw [he] at hi
-  change partialGapStart (gluePartialContour W d T) j +
-      ((cutPartialChildPositive W (gluePartialContour W d T) j q hp).1.toLinear.partner x).val =
-    ((gluePartialLinear K r beta d T).partner
-      (partialSpineSlotEquiv K r d (.inr (.inr ⟨j, y⟩)))).val at hi
-  rw [gluePartialLinear_partner_slot, partialSpineSlotEquiv_val,
-    gluePartialContour_gapStart] at hi
-  have hl : ((partialSpineChildren K r beta d T j).partner y).val =
-      ((ginibreContourPositive (T j) q hd).1.partner
-        (contourFinEquiv (2 * K * (q + 1)) x)).val := by
-    change ((partialSpineChildren K r beta d T j).partner y).val =
-      ((ginibreContourPositive (T j) q hd).1.partner
-        (x.val : ZMod (2 * K * (q + 1)))).val
-    simpa only [partialSpineChildren, y] using
-      ginibreChildLinear_partner_positive_val K (beta + (j.val : ZMod (2 * K)))
-        (d j) (T j) q hd y
-  change spineChildStart (partialChildLengths K r d) j +
-      ((cutPartialChildPositive W (gluePartialContour W d T) j q hp).1.partner
-        (contourFinEquiv (2 * K * (q + 1)) x)).val =
-    spineChildStart (partialChildLengths K r d) j +
-      ((partialSpineChildren K r beta d T j).partner y).val at hi
-  omega
+  exact Fin.ext (by simpa only [partialFullContourEquiv_symm_val, Fin.cast_eq_self] using hpartner a)
 
 theorem gluePartialContour_cutChild_heq (W : PartialSpineWord K r phase beta)
     (d : Fin (r + 1) → ℕ)
     (T : ∀ j, GinibreContour K (beta + (j.val : ZMod (2 * K))) (d j)) (j : Fin (r + 1)) :
     HEq (cutPartialChild W (gluePartialContour W d T) j) (T j) := by
-  by_cases hz : d j = 0
-  · exact ginibreContour_heq_zero _ _ ((gluePartialContour_gapPeriods W d T j).trans hz) hz
-  · obtain ⟨q, hq⟩ := Nat.exists_eq_succ_of_ne_zero hz
-    exact (cutPartialChild_heq_positive W (gluePartialContour W d T) j q
-      ((gluePartialContour_gapPeriods W d T j).trans hq)).trans
-      ((heq_of_eq (gluePartialContour_cutChildPositive W d T j q hq)).trans
-        (ginibreContourPositive_heq (T j) q hq))
+  let P := gluePartialContour W d T
+  have hd : partialGapPeriods P j = d j := gluePartialContour_gapPeriods W d T j
+  refine ginibreContour_heq_of_linear_partner hd (cutPartialChild W P j) (T j) ?_
+  intro x
+  let y : Fin (partialChildLengths K r d j) := Fin.cast (congrArg (2 * K * ·) hd) x
+  have he : finIntervalEmbedding (partialGapStart P j)
+      (by rw [period_mul_partialGapPeriods W P, partialGapStart_add_length W P]
+          exact partialGapEnd_le_length P j) x =
+      partialSpineSlotEquiv K r d (.inr (.inr ⟨j, y⟩)) := by
+    apply Fin.ext
+    simp only [finIntervalEmbedding_val, partialSpineSlotEquiv_val, spineSlotPosition,
+      P, gluePartialContour_gapStart, y, Fin.val_cast]
+  have hi := partialCutLinear_partner_parent W P j x
+  rw [he] at hi
+  change ((gluePartialLinear K r beta d T).partner
+    (partialSpineSlotEquiv K r d (.inr (.inr ⟨j, y⟩)))).val = _ at hi
+  rw [gluePartialLinear_partner_slot, partialSpineSlotEquiv_val] at hi
+  change spineChildStart (partialChildLengths K r d) j +
+    ((partialSpineChildren K r beta d T j).partner y).val = partialGapStart P j + _ at hi
+  rw [show partialGapStart P j = _ from gluePartialContour_gapStart W d T j] at hi
+  exact Nat.add_left_cancel hi.symm
 
 theorem partialSpineCut_partialSpineGlue (W : PartialSpineWord K r phase beta)
     (F : RawPartialContourForest K r beta m) : partialSpineCut W (partialSpineGlue W F) = F := by

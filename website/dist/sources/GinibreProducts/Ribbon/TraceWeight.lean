@@ -41,20 +41,6 @@ theorem traceGraph_dimensionWeight_eq_zpow
   congr 1
   omega
 
-/-- The normalization times the endpoint-label count of one Wick matching has
-literal trace factor `lambda ^ (-p)` and dimension exponent `-h`. Incompatible
-matchings are separately zero in the exact Wick sum. -/
-theorem traceGraph_normalizedWeight_eq_zpow
-    {s : ℕ} (N K : ℕ) (n : Fin s → ℕ)
-    (M : Probability.PerfectMatching (MixedTraceSlots K n))
-    (hN : 0 < N) (hK : 0 < K) (hn : ∀ j : Fin s, 0 < n j) :
-    ((lambda K)⁻¹ ^ (∑ j : Fin s, n j) *
-        (N : ℝ)⁻¹ ^ (K * ∑ j : Fin s, n j)) *
-        (N : ℝ) ^ WickQuotient.traceVertexCount K n M =
-      (lambda K)⁻¹ ^ (∑ j : Fin s, n j) *
-        (N : ℝ) ^ (-(traceGraph K n M).defect) := by
-  rw [mul_assoc, traceGraph_dimensionWeight_eq_zpow N K n M hN hK hn]
-
 /-- For a tree defect `h = -1`, the dimension factor is precisely `N`. -/
 theorem traceGraph_dimensionWeight_tree
     {s : ℕ} (N K : ℕ) (n : Fin s → ℕ)
@@ -75,32 +61,6 @@ theorem traceGraph_dimensionWeight_cycle
     (N : ℝ)⁻¹ ^ (K * ∑ j : Fin s, n j) *
         (N : ℝ) ^ WickQuotient.traceVertexCount K n M = 1 := by
   rw [traceGraph_dimensionWeight_eq_zpow N K n M hN hK hn, hcycle]
-  simp
-
-/-- The full normalized tree term carries one positive factor of `N`. -/
-theorem traceGraph_normalizedWeight_tree
-    {s : ℕ} (N K : ℕ) (n : Fin s → ℕ)
-    (M : Probability.PerfectMatching (MixedTraceSlots K n))
-    (hN : 0 < N) (hK : 0 < K) (hn : ∀ j : Fin s, 0 < n j)
-    (htree : (traceGraph K n M).defect = -1) :
-    ((lambda K)⁻¹ ^ (∑ j : Fin s, n j) *
-        (N : ℝ)⁻¹ ^ (K * ∑ j : Fin s, n j)) *
-        (N : ℝ) ^ WickQuotient.traceVertexCount K n M =
-      (lambda K)⁻¹ ^ (∑ j : Fin s, n j) * (N : ℝ) := by
-  rw [traceGraph_normalizedWeight_eq_zpow N K n M hN hK hn, htree]
-  norm_num
-
-/-- The full normalized unicyclic term is exactly `lambda ^ (-p)`. -/
-theorem traceGraph_normalizedWeight_cycle
-    {s : ℕ} (N K : ℕ) (n : Fin s → ℕ)
-    (M : Probability.PerfectMatching (MixedTraceSlots K n))
-    (hN : 0 < N) (hK : 0 < K) (hn : ∀ j : Fin s, 0 < n j)
-    (hcycle : (traceGraph K n M).defect = 0) :
-    ((lambda K)⁻¹ ^ (∑ j : Fin s, n j) *
-        (N : ℝ)⁻¹ ^ (K * ∑ j : Fin s, n j)) *
-        (N : ℝ) ^ WickQuotient.traceVertexCount K n M =
-      (lambda K)⁻¹ ^ (∑ j : Fin s, n j) := by
-  rw [traceGraph_normalizedWeight_eq_zpow N K n M hN hK hn, hcycle]
   simp
 
 /-- The exact connected cumulant expressed as a sum over actual connected,
@@ -223,57 +183,6 @@ theorem jointCumulant_eq_grouped_graph_defect_sum
           (connectedGraphDefectCount K n h : ℝ) * (N : ℝ) ^ (-h) := by
   rw [jointCumulant_eq_connected_graph_defect_sum N K n hs hN hK hn,
     connectedGraph_dimensionSum_grouped]
-
-/-- Separate the exact tree (`h = -1`) and cycle (`h = 0`) coefficients.
-Every remaining summand comes from an actually occurring defect other than
-these two values; its positivity follows separately from connectedness. -/
-theorem jointCumulant_eq_tree_cycle_and_other_defects
-    {s : ℕ} (N K : ℕ) (n : Fin s → ℕ)
-    (hs : 0 < s) (hN : 0 < N) (hK : 0 < K)
-    (hn : ∀ j : Fin s, 0 < n j) :
-    Cumulants.jointCumulant
-        (Cumulants.traceSubsetMoment N K n) Finset.univ =
-      (lambda K)⁻¹ ^ (∑ j : Fin s, n j) *
-        ((connectedGraphDefectCount K n (-1) : ℝ) * (N : ℝ) +
-          (connectedGraphDefectCount K n 0 : ℝ) +
-          ∑ h ∈ (connectedGraphDefectImage K n).filter
-              (fun h => h ≠ -1 ∧ h ≠ 0),
-            (connectedGraphDefectCount K n h : ℝ) * (N : ℝ) ^ (-h)) := by
-  classical
-  let S : Finset ℤ := insert (-1) (insert 0 (connectedGraphDefectImage K n))
-  let F : ℤ → ℝ := fun h =>
-    (connectedGraphDefectCount K n h : ℝ) * (N : ℝ) ^ (-h)
-  have hcover (M : Cumulants.CompatibleTraceConnectedMatching K n) :
-      (traceGraph K n M.1.1).defect ∈ S := by
-    exact Finset.mem_insert_of_mem
-      (Finset.mem_insert_of_mem (connectedGraphDefect_mem_image K n M))
-  have htree : (-1 : ℤ) ∈ S := by simp [S]
-  have hcycle : (0 : ℤ) ∈ S.erase (-1) := by simp [S]
-  have hrest : (S.erase (-1)).erase 0 =
-      (connectedGraphDefectImage K n).filter
-        (fun h => h ≠ -1 ∧ h ≠ 0) := by
-    ext h
-    simp only [Finset.mem_erase, Finset.mem_filter, Finset.mem_insert, S]
-    tauto
-  have hsum : (∑ h ∈ S, F h) =
-      F (-1) + F 0 +
-        ∑ h ∈ (connectedGraphDefectImage K n).filter
-            (fun h => h ≠ -1 ∧ h ≠ 0), F h := by
-    calc
-      ∑ h ∈ S, F h = F (-1) + ∑ h ∈ S.erase (-1), F h :=
-        (Finset.add_sum_erase S F htree).symm
-      _ = F (-1) + (F 0 + ∑ h ∈ (S.erase (-1)).erase 0, F h) := by
-        rw [← Finset.add_sum_erase (S.erase (-1)) F hcycle]
-      _ = _ := by rw [hrest, add_assoc]
-  calc
-    Cumulants.jointCumulant
-        (Cumulants.traceSubsetMoment N K n) Finset.univ =
-      (lambda K)⁻¹ ^ (∑ j : Fin s, n j) * ∑ h ∈ S, F h := by
-        rw [jointCumulant_eq_connected_graph_defect_sum N K n hs hN hK hn]
-        rw [connectedGraph_dimensionSum_grouped_on N K n S hcover]
-    _ = _ := by
-      rw [hsum]
-      simp [F, add_assoc]
 
 end
 

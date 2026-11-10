@@ -1,7 +1,12 @@
 import GinibreProducts.Ribbon.ActualMarkedVertexMap
 import GinibreProducts.Ribbon.MarkedFaceOrientation
-import GinibreProducts.Estimates.GraphIntegral
-import GinibreProducts.Estimates.SimplexScaling
+import Mathlib.MeasureTheory.Integral.Bochner.Set
+import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import GinibreProducts.Ribbon.OrientedPresentation
 
 /-!+# The integral on a map with its marked vertices retained
@@ -97,10 +102,6 @@ theorem integral_eq_setIntegral (x : Fin s → ℝ) :
     (∫ y, (domain A x).indicator (density A x) y) = _
   rw [MeasureTheory.integral_indicator (measurable_domain A x)]
 
-theorem faceLength_nonneg {y : A.map.Side → ℝ} (hy : ∀ σ, 0 ≤ y σ)
-    (r : Fin s) : 0 ≤ faceLength A y r :=
-  Finset.sum_nonneg (fun σ _ => hy σ)
-
 theorem edgeLength_nonneg {y : A.map.Side → ℝ} (hy : ∀ σ, 0 ≤ y σ)
     (e : A.map.Edge) : 0 ≤ edgeLength A y e :=
   Finset.sum_nonneg (fun σ _ => hy σ)
@@ -108,10 +109,6 @@ theorem edgeLength_nonneg {y : A.map.Side → ℝ} (hy : ∀ σ, 0 ≤ y σ)
 theorem cornerLength_pos {x : Fin s → ℝ} {y : A.map.Side → ℝ}
     (hy : y ∈ domain A x) (r : Fin s) : 0 < cornerLength A x y r :=
   sub_pos.mpr (hy.2 r)
-
-theorem positive_face_totals {x : Fin s → ℝ} {y : A.map.Side → ℝ}
-    (hy : y ∈ domain A x) (r : Fin s) : 0 < x r :=
-  lt_of_le_of_lt (faceLength_nonneg A hy.1 r) (hy.2 r)
 
 theorem density_nonneg {x : Fin s → ℝ} {y : A.map.Side → ℝ}
     (hy : y ∈ domain A x) : 0 ≤ density A x y := by
@@ -129,14 +126,6 @@ theorem integrand_nonneg (x : Fin s → ℝ) (y : A.map.Side → ℝ) :
 theorem integral_nonneg (x : Fin s → ℝ) : 0 ≤ integral A x := by
   exact mul_nonneg (Real.rpow_nonneg (by positivity) _)
     (MeasureTheory.integral_nonneg (integrand_nonneg A x))
-
-theorem integral_eq_zero_of_nonpositive_face {x : Fin s → ℝ}
-    (r : Fin s) (hr : x r ≤ 0) : integral A x = 0 := by
-  have hdom : domain A x = ∅ := by
-    apply Set.eq_empty_iff_forall_notMem.mpr
-    intro y hy
-    exact (not_lt_of_ge hr) (positive_face_totals A hy r)
-  simp [integral, integrand, hdom]
 
 theorem faceLength_scale (c : ℝ) (y : A.map.Side → ℝ) (r : Fin s) :
     faceLength A (fun σ => c * y σ) r = c * faceLength A y r := by

@@ -1,6 +1,5 @@
 import GinibreProducts.Ribbon.SignedTreeNoncrossing
-import GinibreProducts.Probability.LayerCorners
-import GinibreProducts.Probability.TraceLetterLookup
+import GinibreProducts.Probability.TraceSlotLayers
 import GinibreProducts.Ribbon.TraceConnected
 import GinibreProducts.Ribbon.TraceWeight
 import GinibreProducts.Series.ContourCounting
@@ -37,13 +36,9 @@ private theorem oneTraceSlotEquivZMod_traceNext (t : OneTraceSlots K n) :
   rcases t with ⟨j, u⟩
   change ((finRotate (traceLetters K n).length u).val : ZMod (2 * K * n)) =
     (u.val : ZMod (2 * K * n)) + 1
-  rw [LayerMatchings.finRotate_val_general]
-  split
-  · rename_i h
-    have hc := congrArg (fun m : ℕ => (m : ZMod (2 * K * n)))
-      ((length_traceLetters K n).symm.trans h.symm)
-    simpa only [ZMod.natCast_self, Nat.cast_add, Nat.cast_one, Nat.cast_zero] using hc
-  · rw [Nat.cast_add, Nat.cast_one]
+  letI : NeZero (traceLetters K n).length := u.neZero
+  simp only [finRotate_apply, Fin.val_add, Fin.val_one', length_traceLetters,
+    ZMod.natCast_mod, Nat.cast_add, Nat.cast_one]
 
 private theorem slotLetter_oneTrace_eq_ginibreLetter (t : OneTraceSlots K n) :
     slotLetter K (fun _ : Fin 1 => n) t =
@@ -165,11 +160,6 @@ theorem connectedGraphDefectCount_oneTrace_tree :
   cases n with
   | zero => exact (NeZero.ne 0 rfl).elim
   | succ n => exact Nat.card_eq_fintype_card (α := GinibreContour K 0 (n + 1))
-
-theorem connectedGraphDefectCount_oneTrace_tree_closed :
-    connectedGraphDefectCount K (fun _ : Fin 1 => n) (-1) =
-      Nat.choose ((K + 1) * n) n / (K * n + 1) := by
-  rw [connectedGraphDefectCount_oneTrace_tree, fussCatalanCoefficient_closed]
 
 /-- A connected tree matching has one boundary circuit. -/
 theorem connectedGraphDefectCount_neg_one_eq_zero_of_two_le {s : ℕ}

@@ -25,8 +25,8 @@ local instance retainedHalfedgeFintype {s h : ℕ} (q : ActualMapClass.RetainedM
 namespace PresentedMatching
 
 variable {s K h : ℕ} [NeZero K] {n : Fin s → ℕ}
-    {hs : 0 < s} {hK : 0 < K} {hn : ∀ j, 0 < n j} {hh : 0 < h}
-    {q : ActualMapClass.RetainedMapIndex s h} (A : PresentedMatching hs hK hn hh q)
+    {hs : 0 < s} {hK : 0 < K} {hn : ∀ j, 0 < n j}
+    {q : ActualMapClass.RetainedMapIndex s h} (A : PresentedMatching hs hK hn q)
 
 theorem packetAt_traceChart : A.packetAt.traceChart = A.planWordChart :=
   eq_of_heq ((RetainedTracePacket.PacketAt.traceChart_heq A.packetAt).trans
@@ -102,26 +102,26 @@ theorem packetAt_originalFlag
 end PresentedMatching
 
 variable {s K h : ℕ} [NeZero K] {n : Fin s → ℕ}
-    (hs : 0 < s) (hK : 0 < K) (hn : ∀ j, 0 < n j) (hh : 0 < h)
+    (hs : 0 < s) (hK : 0 < K) (hn : ∀ j, 0 < n j)
     (q : ActualMapClass.RetainedMapIndex s h)
 
 /-- The reverse map retains the exact decoded original matching. -/
-def presentedFromPacketAt (P : RetainedTracePacket.PacketAt hs hh q K n) :
-    PresentedMatching hs hK hn hh q :=
-  presentedMatchingEquiv hs hK hn hh q (P.classFibre hn)
+def presentedFromPacketAt (P : RetainedTracePacket.PacketAt hs q K n) :
+    PresentedMatching hs hK hn q :=
+  presentedMatchingEquiv hs hK hn q (P.classFibre hn)
 
 theorem presentedFromPacketAt_original
-    (P : RetainedTracePacket.PacketAt hs hh q K n) :
-    (presentedFromPacketAt hs hK hn hh q P).original = P.matching := by
+    (P : RetainedTracePacket.PacketAt hs q K n) :
+    (presentedFromPacketAt hs hK hn q P).original = P.matching := by
   rcases P with ⟨P, hp⟩
   subst n
   rfl
 
 theorem presentedFromPacketAt_packetAt
-    (A : PresentedMatching hs hK hn hh q) :
-    presentedFromPacketAt hs hK hn hh q A.packetAt = A := by
-  apply PresentedMatching.ext hs hK hn hh
-  exact (presentedFromPacketAt_original hs hK hn hh q A.packetAt).trans A.packetAt_matching
+    (A : PresentedMatching hs hK hn q) :
+    presentedFromPacketAt hs hK hn q A.packetAt = A := by
+  apply PresentedMatching.ext hs hK hn
+  exact (presentedFromPacketAt_original hs hK hn q A.packetAt).trans A.packetAt_matching
 
 omit [NeZero K] in
 private theorem planFlagCongr_eq
@@ -137,12 +137,12 @@ private theorem planFlagCongr_eq
 /-- Every actual unit word, partial matching and chosen occurrence is
 recovered when the independently decoded packet is extracted again. -/
 theorem packetAt_presentedFromPacketAt
-    (P : RetainedTracePacket.PacketAt hs hh q K n) :
-    (presentedFromPacketAt hs hK hn hh q P).packetAt = P := by
+    (P : RetainedTracePacket.PacketAt hs q K n) :
+    (presentedFromPacketAt hs hK hn q P).packetAt = P := by
   rcases P with ⟨P, hp⟩
   subst n
   let A := P.presented (q := q)
-  let R : RetainedTracePacket.PacketAt hs hh q K P.powers := ⟨P, rfl⟩
+  let R : RetainedTracePacket.PacketAt hs q K P.powers := ⟨P, rfl⟩
   change A.packetAt = R
   have hplan : A.packet.plan = R.val.plan := P.presented_wordPlan (q := q)
   apply RetainedTracePacket.PacketAt.ext_of_plan_matching_retained
@@ -177,32 +177,21 @@ theorem packetAt_presentedFromPacketAt
 /-- The actual original marked-class fibre is exactly the independent
 unit-word, contour and marked-occurrence packet carrier. -/
 def presentedMatchingEquivPacketAt :
-    PresentedMatching hs hK hn hh q ≃ RetainedTracePacket.PacketAt hs hh q K n where
+    PresentedMatching hs hK hn q ≃ RetainedTracePacket.PacketAt hs q K n where
   toFun A := A.packetAt
-  invFun P := presentedFromPacketAt hs hK hn hh q P
-  left_inv := presentedFromPacketAt_packetAt hs hK hn hh q
-  right_inv := packetAt_presentedFromPacketAt hs hK hn hh q
+  invFun P := presentedFromPacketAt hs hK hn q P
+  left_inv := presentedFromPacketAt_packetAt hs hK hn q
+  right_inv := packetAt_presentedFromPacketAt hs hK hn q
 
 /-- Literal original matching fibre, with retained bivalent marked vertices. -/
 def fibreEquivPacketAt :
-    Fibre hs hK hn hh q ≃ RetainedTracePacket.PacketAt hs hh q K n :=
-  (presentedMatchingEquiv hs hK hn hh q).trans
-    (presentedMatchingEquivPacketAt hs hK hn hh q)
-
-theorem fibreEquivPacketAt_matching (A : Fibre hs hK hn hh q) :
-    (fibreEquivPacketAt hs hK hn hh q A).matching = A.val := by
-  change (presentedMatchingEquiv hs hK hn hh q A).packetAt.matching = A.val
-  exact (presentedMatchingEquiv hs hK hn hh q A).packetAt_matching
+    Fibre hs hK hn q ≃ RetainedTracePacket.PacketAt hs q K n :=
+  (presentedMatchingEquiv hs hK hn q).trans
+    (presentedMatchingEquivPacketAt hs hK hn q)
 
 include hK hn in
-theorem finite_packetAt : Finite (RetainedTracePacket.PacketAt hs hh q K n) :=
-  Finite.of_equiv (Fibre hs hK hn hh q) (fibreEquivPacketAt hs hK hn hh q)
-
-/-- The direct packet count is the actual original matching-fibre count. -/
-theorem card_fibre_eq_card_packetAt :
-    Nat.card (Fibre hs hK hn hh q) =
-      Nat.card (RetainedTracePacket.PacketAt hs hh q K n) :=
-  Nat.card_congr (fibreEquivPacketAt hs hK hn hh q)
+theorem finite_packetAt : Finite (RetainedTracePacket.PacketAt hs q K n) :=
+  Finite.of_equiv (Fibre hs hK hn q) (fibreEquivPacketAt hs hK hn q)
 
 end
 end GinibreProducts.Ribbon.TraceRetainedClassFibre

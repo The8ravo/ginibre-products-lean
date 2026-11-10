@@ -31,31 +31,26 @@ private theorem imageTail_le_interval_add_high {s : ℕ} (H N K : ℕ)
         imageTail (6 * (∑ j, n j)) N K n := by
   classical
   let p := 6 * ∑ j, n j
-  let support := connectedGraphDefectImage K n
-  let S := support.filter (fun h => (H : ℤ) < h)
+  let S := (connectedGraphDefectImage K n).filter (fun h => (H : ℤ) < h)
   let W := defectTerm N K n
-  let cast : ℕ ↪ ℤ := Nat.castEmbedding
-  have htail (J : ℕ) : imageTail J N K n = ∑ h ∈ support.filter (fun h => (J : ℤ) < h), W h := by
-    simp only [imageTail, Finset.mul_sum, support, W, defectTerm]
-  have hlow : S.filter (fun h => h ≤ (p : ℤ)) ⊆ (Finset.Ioc H p).map cast := by
-    intro h hh
-    obtain ⟨hm, hp⟩ := Finset.mem_filter.mp hh
-    have hH := (Finset.mem_filter.mp hm).2
-    refine Finset.mem_map.mpr ⟨h.toNat, Finset.mem_Ioc.mpr ⟨by omega, by omega⟩, ?_⟩
-    change (h.toNat : ℤ) = h
-    omega
-  have hhigh : S.filter (fun h => ¬ h ≤ (p : ℤ)) ⊆ support.filter (fun h => (p : ℤ) < h) := by
-    intro h hh
-    obtain ⟨hm, hp⟩ := Finset.mem_filter.mp hh
-    exact Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp hm).1, lt_of_not_ge hp⟩
-  have hsplit := (Finset.sum_filter_add_sum_filter_not S (fun h => h ≤ (p : ℤ)) W).symm
   change imageTail H N K n ≤ (∑ h ∈ Finset.Ioc H p, W (h : ℤ)) + imageTail p N K n
-  rw [htail H, htail p, show support.filter (fun h => (H : ℤ) < h) = S from rfl, hsplit]
+  simp only [imageTail, Finset.mul_sum]
+  change (∑ h ∈ S, W h) ≤ (∑ h ∈ Finset.Ioc H p, W (h : ℤ)) +
+    ∑ h ∈ (connectedGraphDefectImage K n).filter (fun h => (p : ℤ) < h), W h
+  rw [← Finset.sum_filter_add_sum_filter_not S (fun h => h ≤ (p : ℤ)) W]
+  have hn h : 0 ≤ W h := defectTerm_nonneg N K n h hK
   apply add_le_add
-  · simpa only [Finset.sum_map, cast, Nat.castEmbedding_apply] using
-      (Finset.sum_le_sum_of_subset_of_nonneg (f := W) hlow
-        (fun h _ _ => defectTerm_nonneg N K n h hK))
-  · exact Finset.sum_le_sum_of_subset_of_nonneg hhigh (fun h _ _ => defectTerm_nonneg N K n h hK)
+  · change _ ≤ ∑ h ∈ Finset.Ioc H p, W ((Nat.castEmbedding : ℕ ↪ ℤ) h)
+    rw [← Finset.sum_map]
+    refine Finset.sum_le_sum_of_subset_of_nonneg ?_ fun h _ _ => hn h
+    intro h hh
+    simp only [S, Finset.mem_filter, Finset.mem_map, Finset.mem_Ioc,
+      Nat.castEmbedding_apply] at hh ⊢
+    exact ⟨h.toNat, ⟨by omega, by omega⟩, by omega⟩
+  · refine Finset.sum_le_sum_of_subset_of_nonneg ?_ fun h _ _ => hn h
+    intro h
+    simp only [S, Finset.mem_filter, not_le]
+    tauto
 
 /-- The remaining concrete analytic input: a single constant controls every
 actual moderate coefficient, uniformly in dimension and admissible powers. -/
@@ -74,24 +69,21 @@ theorem uniformImageTails_of_eventuallyModerateDominated
     (hmoderate : EventuallyModerateDominated K s ε M C) :
     UniformImageTails K s ε M := by
   intro η hη
-  obtain ⟨H, hH, hsmall⟩ := moderateMajorant_finite_tail hC s (half_pos hη)
+  obtain ⟨H, _, hsmall⟩ := moderateMajorant_finite_tail hC s (half_pos hη)
   have hhigh := connectedGraphDefectImage_high_tail_uniformly_small
     hK hs hε hεM (half_pos hη)
   refine ⟨H, fun J hHJ => ?_⟩
   filter_upwards [hmoderate, hhigh, eventually_gt_atTop 0] with N hdom hhigh hN
   intro n hn
   let p := 6 * ∑ j, n j
-  have hlow : (∑ h ∈ Finset.Ioc H p, defectTerm N (K N) n (h : ℤ)) < η / 2 := by
-    apply lt_of_le_of_lt (Finset.sum_le_sum ?_) (hsmall _ (fun _ hh => (Finset.mem_Ioc.mp hh).1.le))
+  have hlow : (∑ h ∈ Finset.Ioc J p, defectTerm N (K N) n (h : ℤ)) < η / 2 := by
+    apply lt_of_le_of_lt (Finset.sum_le_sum ?_)
+      (hsmall _ fun _ hh => hHJ.trans (Finset.mem_Ioc.mp hh).1.le)
     intro h hh
     obtain ⟨hlo, hhi⟩ := Finset.mem_Ioc.mp hh
-    have hpos : (1 : ℤ) ≤ (h : ℤ) := by omega
-    have hupper : (h : ℤ) ≤ ((6 * (∑ j, n j) : ℕ) : ℤ) := by exact_mod_cast hhi
-    simpa only [Int.toNat_natCast] using hdom n hn (h : ℤ) hpos hupper
-  have hhigh' : imageTail p N (K N) n < η / 2 := hhigh n hn
-  have hKn := hK.1 N hN
-  exact ((imageTail_antitone N (K N) n hKn hHJ).trans
-    (imageTail_le_interval_add_high H N (K N) n hKn)).trans_lt (by linarith)
+    simpa only [Int.toNat_natCast] using hdom n hn (h : ℤ) (by omega) (by exact_mod_cast hhi)
+  have hlarge : imageTail p N (K N) n < η / 2 := hhigh n hn
+  exact (imageTail_le_interval_add_high J N (K N) n (hK.1 N hN)).trans_lt (by linarith)
 
 end
 end GinibreProducts.DefectTruncation

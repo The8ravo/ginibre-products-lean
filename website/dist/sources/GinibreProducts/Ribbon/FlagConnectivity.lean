@@ -47,8 +47,4 @@ theorem system_connected_of_toMultigraph_connected
     M₀.vertexComponent (Quotient.mk M₀.vertexSetoid g)
   simpa only [Function.onFun, Relation.reflTransGen_eq_self] using h
 
-theorem toMultigraph_connected_iff [Nonempty α₀] :
-    M₀.toMultigraph.Connected ↔ M₀.system.IsConnected :=
-  ⟨M₀.system_connected_of_toMultigraph_connected, M₀.toMultigraph_connected⟩
-
 end GinibreProducts.Ribbon.FlagMap

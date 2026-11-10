@@ -1,14 +1,83 @@
-import GinibreProducts.Decorations.CubicMass
+import Mathlib.Data.Real.Basic
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Trace
 
-/-! The two-state critical vertex matrix in decreasing, increasing order. -/
+/-! The two-state vertex matrix and its exact color-and-sign sum. -/
 
 set_option autoImplicit false
 
 namespace GinibreProducts.Decorations
 
 open scoped BigOperators
+
+/-- Sum of the first `n` natural numbers, viewed in the reals. -/
+theorem sum_range_cast (n : ℕ) :
+    (∑ c ∈ Finset.range n, (c : ℝ)) = (n : ℝ) * ((n : ℝ) - 1) / 2 := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+      rw [Finset.sum_range_succ, ih]
+      push_cast
+      ring
+
+/-- The polynomial convolution that enters the color sum. -/
+theorem sum_color_product (K : ℕ) :
+    (∑ c ∈ Finset.range (K + 1), (c : ℝ) * ((K : ℝ) - c)) =
+      (K : ℝ) * ((K : ℝ) - 1) * ((K : ℝ) + 1) / 6 := by
+  induction K with
+  | zero => simp
+  | succ K ih =>
+      rw [Finset.sum_range_succ]
+      simp only [sub_self, mul_zero, add_zero, Nat.cast_succ]
+      have step (c : ℕ) :
+          (c : ℝ) * ((K : ℝ) + 1 - c) = (c : ℝ) * ((K : ℝ) - c) + c := by
+        ring
+      simp_rw [step]
+      rw [Finset.sum_add_distrib, ih, sum_range_cast]
+      push_cast
+      ring
+
+/-- The summed local weight after the eight first-step sign cases are combined. -/
+noncomputable def cubicVertexColorWeight (K c : ℕ) : ℝ :=
+  1 + 3 * (c : ℝ) * ((K : ℝ) - c) / (K : ℝ)
+
+/-- Exact one-vertex color mass for every positive number of factors. -/
+theorem cubic_vertex_color_mass (K : ℕ) (hK : 0 < K) :
+    (∑ c ∈ Finset.range (K + 1), cubicVertexColorWeight K c) =
+      ((K : ℝ) + 1) ^ 2 / 2 := by
+  have hk : (K : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hK)
+  simp_rw [cubicVertexColorWeight, show ∀ c : ℕ,
+    3 * (c : ℝ) * ((K : ℝ) - c) / (K : ℝ) =
+      (3 / (K : ℝ)) * ((c : ℝ) * ((K : ℝ) - c)) by intro; ring]
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum, sum_color_product]
+  simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one, Nat.cast_add, Nat.cast_one]
+  field_simp
+  ring
+
+/-- The same local identity with the colors represented by a finite type. -/
+theorem cubic_vertex_color_mass_fin (K : ℕ) (hK : 0 < K) :
+    (∑ c : Fin (K + 1), cubicVertexColorWeight K c.val) =
+      ((K : ℝ) + 1) ^ 2 / 2 := by
+  simpa only [Fin.sum_univ_eq_sum_range] using cubic_vertex_color_mass K hK
+
+/-- Independent local color choices multiply the one-vertex mass.
+
+This is the algebraic factorization step of `critical-level-sum`. It does not
+assert that a graph decoration is equivalent to an independent color choice.
+-/
+theorem cubic_color_mass {V : Type*} [Fintype V] [DecidableEq V]
+    (K : ℕ) (hK : 0 < K) :
+    (∑ colors : V → Fin (K + 1),
+      ∏ v : V, cubicVertexColorWeight K (colors v).val) =
+      (((K : ℝ) + 1) ^ 2 / 2) ^ Fintype.card V := by
+  rw [← Fintype.prod_sum (fun (_v : V) (c : Fin (K + 1)) => cubicVertexColorWeight K c.val)]
+  simp only [cubic_vertex_color_mass_fin K hK, Finset.prod_const, Finset.card_univ]
 
 /-- The critical corner weight, with half of each adjacent endpoint weight. -/
 noncomputable def criticalVertexMatrix (K c : ℕ) : Matrix (Fin 2) (Fin 2) ℝ :=
@@ -51,12 +120,9 @@ theorem criticalVertexMatrix_trace_cube {K c : ℕ} (hK : 0 < K) (hc : c ≤ K) 
 theorem criticalVertexMatrix_trace_sum {K : ℕ} (hK : 0 < K) :
     (∑ c : Fin (K + 1), Matrix.trace (criticalVertexMatrix K c.val ^ 3)) =
       ((K : ℝ) + 1) ^ 2 / 2 := by
-  calc
-    _ = ∑ c : Fin (K + 1), cubicVertexColorWeight K c.val := by
-      apply Finset.sum_congr rfl
-      intro c _
-      exact criticalVertexMatrix_trace_cube hK (Nat.le_of_lt_succ c.isLt)
-    _ = _ := cubic_vertex_color_mass_fin K hK
+  have h (c : Fin (K + 1)) :=
+    criticalVertexMatrix_trace_cube hK (Nat.le_of_lt_succ c.isLt)
+  simpa only [h] using cubic_vertex_color_mass_fin K hK
 
 /-- The sum over outward signs at one typical vertex. Its unique mark, if
 present, belongs to the first corner in the cyclic order. -/
@@ -91,14 +157,10 @@ theorem criticalGraphColorSum {V : Type*} [Fintype V] [DecidableEq V]
     (∑ colors : V → Fin (K + 1),
       ∏ v, criticalVertexSignSum K (colors v).val (marked v)) =
         (((K : ℝ) + 1) ^ 2 / 2) ^ Fintype.card V := by
-  calc
-    _ = ∑ colors : V → Fin (K + 1), ∏ v, cubicVertexColorWeight K (colors v).val := by
-      apply Finset.sum_congr rfl
-      intro colors _
-      apply Finset.prod_congr rfl
-      intro v _
-      have hc : (colors v).val ≤ K := Nat.le_of_lt_succ (colors v).isLt
-      rw [criticalVertexSignSum_eq_trace hK hc, criticalVertexMatrix_trace_cube hK hc]
-    _ = _ := cubic_color_mass K hK
+  have h (c : Fin (K + 1)) (b : Bool) :
+      criticalVertexSignSum K c.val b = cubicVertexColorWeight K c.val :=
+    (criticalVertexSignSum_eq_trace hK (Nat.le_of_lt_succ c.isLt) b).trans
+      (criticalVertexMatrix_trace_cube hK (Nat.le_of_lt_succ c.isLt))
+  simpa only [h] using cubic_color_mass (V := V) K hK
 
 end GinibreProducts.Decorations

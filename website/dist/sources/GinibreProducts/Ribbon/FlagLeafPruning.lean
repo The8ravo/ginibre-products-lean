@@ -401,32 +401,5 @@ noncomputable def faceOrientation (O : GinibreProducts.Ribbon.FaceOrientation M)
   along := D.map_r0_orientation O.endpoint O.along
   corner := D.map_r1_orientation O.endpoint O.along O.corner
 
-theorem removed_iff_mem_edgeFlags [DecidableEq α] (f : α) :
-    D.removed f ↔ f ∈ M.edgeFlags D.c := by
-  simp only [removed, FlagMap.edgeFlags, Finset.mem_insert, Finset.mem_singleton]
-  rw [M.commute02 D.c]
-  simp only [a, b, tip, or_left_comm]
-
-theorem card_alive_lt [Fintype α] : Fintype.card D.Alive < Fintype.card α := by
-  exact Fintype.card_subtype_lt (x := D.c) (by
-    intro h
-    exact h (Or.inl rfl))
-
-/-- Leaf removal deletes exactly the four flags of one edge strip. -/
-theorem card_alive_add_four [Fintype α] :
-    Fintype.card D.Alive + 4 = Fintype.card α := by
-  classical
-  have hfilter : (Finset.univ.filter D.removed) = M.edgeFlags D.c := by
-    ext f
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and,
-      D.removed_iff_mem_edgeFlags]
-  have hremoved : Fintype.card {f : α // D.removed f} = 4 := by
-    rw [Fintype.card_subtype, hfilter, M.card_edgeFlags]
-  have hle : 4 ≤ Fintype.card α := by
-    simpa only [hremoved] using Fintype.card_subtype_le D.removed
-  change Fintype.card {f : α // ¬ D.removed f} + 4 = Fintype.card α
-  rw [Fintype.card_subtype_compl, hremoved]
-  exact Nat.sub_add_cancel hle
-
 end LocalLeafData
 end GinibreProducts.Ribbon.FlagMap

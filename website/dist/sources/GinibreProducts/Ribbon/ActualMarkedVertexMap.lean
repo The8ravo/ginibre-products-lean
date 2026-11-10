@@ -74,17 +74,6 @@ private theorem degree_sum_int :
     _ = 2 * (A.map.toMultigraph.edgeCount : ℤ) := by exact_mod_cast A.map.toMultigraph.handshaking
     _ = _ := congrArg (fun n : ℕ => (2 : ℤ) * n) A.edgeCount_eq
 
-private theorem sum_degree_sub_two :
-    (∑ v : A.map.toMultigraph.Vertex, ((A.map.toMultigraph.degree v : ℤ) - 2)) =
-      2 * ((E : ℤ) - V) := by
-  rw [Finset.sum_sub_distrib, A.degree_sum_int]
-  simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, A.vertexCount_eq]
-  omega
-
-private theorem degree_sub_two_nonneg (v : A.map.toMultigraph.Vertex) :
-    0 ≤ (A.map.toMultigraph.degree v : ℤ) - 2 :=
-  sub_nonneg.mpr (by exact_mod_cast A.minDegree v)
-
 private noncomputable def markedVertices : Finset A.map.toMultigraph.Vertex := by
   classical
   exact Finset.univ.image A.markVertex
@@ -143,31 +132,6 @@ theorem unmarked_minDegree_three (v : A.map.Vertex)
   obtain ⟨j, hj⟩ := A.degreeTwoMarked v (by omega)
   exact hunmarked j hj
 
-theorem defect_nonneg : 0 ≤ (E : ℤ) - (V : ℤ) := by
-  have h : 0 ≤ ∑ v : A.map.toMultigraph.Vertex, ((A.map.toMultigraph.degree v : ℤ) - 2) :=
-    Finset.sum_nonneg fun v _ => A.degree_sub_two_nonneg v
-  rw [A.sum_degree_sub_two] at h
-  omega
-
-theorem defect_eq_zero_iff :
-    (E : ℤ) - (V : ℤ) = 0 ↔ ∀ v, A.map.toMultigraph.degree v = 2 := by
-  have h := Finset.sum_eq_zero_iff_of_nonneg
-    (s := (Finset.univ : Finset A.map.toMultigraph.Vertex)) (fun v _ => A.degree_sub_two_nonneg v)
-  rw [A.sum_degree_sub_two] at h
-  constructor
-  · intro hz v
-    have := h.mp (by omega) v (Finset.mem_univ v)
-    omega
-  · intro htwo
-    have := h.mpr (fun v _ => by simp [htwo v])
-    omega
-
-/-- Positive defect is the sector with some vertex of degree greater than two. -/
-theorem defect_pos_of_not_all_degree_two
-    (hnoncycle : ¬ ∀ v, A.map.toMultigraph.degree v = 2) :
-    0 < (E : ℤ) - (V : ℤ) :=
-  lt_of_le_of_ne A.defect_nonneg (fun h => hnoncycle (A.defect_eq_zero_iff.mp h.symm))
-
 /-- The deficit counts the excess of the higher vertex degrees over three. -/
 theorem deficit_identity :
     3 * ((E : ℤ) - (V : ℤ)) + (A.bivalentCount : ℤ) - E =
@@ -209,12 +173,6 @@ theorem vertex_le_two_defect_add_bivalent :
 theorem edge_le_three_defect_add_marks :
     (E : ℤ) ≤ 3 * ((E : ℤ) - (V : ℤ)) + s := by
   have := A.edge_le_three_defect_add_bivalent
-  have := A.bivalentCount_le_marks
-  omega
-
-theorem vertex_le_two_defect_add_marks :
-    (V : ℤ) ≤ 2 * ((E : ℤ) - (V : ℤ)) + s := by
-  have := A.vertex_le_two_defect_add_bivalent
   have := A.bivalentCount_le_marks
   omega
 

@@ -94,13 +94,13 @@ local instance retainedDartFintype {s h : ℕ} (q : ActualMapClass.RetainedMapIn
     Fintype (representative q).map.Halfedge :=
   (representative q).map.toMultigraph.dartFintype
 
-variable {s h K : ℕ} [NeZero K] {hs : 0 < s} {hh : 0 < h}
-    {q : ActualMapClass.RetainedMapIndex s h} (P : Packet hs hh q K)
+variable {s h K : ℕ} [NeZero K] {hs : 0 < s}
+    {q : ActualMapClass.RetainedMapIndex s h} (P : Packet hs q K)
 
 /-- The accepted original matching with its unique marked presentation chart. -/
 def presented  :
-    TraceRetainedClassFibre.PresentedMatching hs (NeZero.pos K) P.powers_pos hh q :=
-  TraceRetainedClassFibre.presentedMatchingEquiv hs (NeZero.pos K) P.powers_pos hh q
+    TraceRetainedClassFibre.PresentedMatching hs (NeZero.pos K) P.powers_pos q :=
+  TraceRetainedClassFibre.presentedMatchingEquiv hs (NeZero.pos K) P.powers_pos q
     (P.classFibre)
 
 @[simp] theorem presented_original  :
@@ -136,7 +136,7 @@ theorem exists_presentedHistoryComparison  :
   refine ⟨{ leaf := e, inclusion := he, endpoint := hO, endpoints := ?_ }⟩
   intro f
   rw [hsquare, P.suppression.inclusion]
-  apply ((recovery hs hh q P.plan).inclusion_eq _).trans
+  apply ((recovery hs q P.plan).inclusion_eq _).trans
   apply congrArg (RetainedTracePacket.endpointEmbedding q P.plan)
   change (r.trans P.canonicalIso).equiv (A.pullFlag f) = f
   rw [← hd, A.coreIso_pullFlag]
@@ -211,7 +211,7 @@ theorem presented_subdivision_original
     (P.presented_wordPlan) (markedPresentationOrientation q) (auxiliaryRaw q P.plan)
     (P.presentedSubdivisionIso) (P.presentedSubdivisionIso_endpoints)
     ((ribbon q (P.presented).wordPlan).map.system_connected_of_toMultigraph_connected
-      (frame hs hh q (P.presented).wordPlan).connected)
+      (frame hs q (P.presented).wordPlan).connected)
     (markedPresentationMarks q ⟨0, hs⟩)
   have h := P.presentedToPlan_original ((P.presented).subdivisionIso.equiv f)
   change _ = P.forests.expansionIso.equiv

@@ -17,14 +17,6 @@ noncomputable section
 
 open Series.TreeContour
 
-private theorem contourNaturality_pairing_ext {α : Type*} {P Q : SignedPairing α}
-    (hp : P.partner = Q.partner) (ht : P.transpose = Q.transpose) : P = Q := by
-  cases P
-  cases Q
-  cases hp
-  cases ht
-  rfl
-
 /-- Transport a literal partial matching through phase and finite-bound
 equalities. Its position is unchanged. -/
 def partialContourEquiv {K : ℕ} [NeZero K]
@@ -45,32 +37,12 @@ theorem partialContourEquiv_partner {K : ℕ} [NeZero K]
   subst L'
   rfl
 
-theorem partialContourEquiv_partner_val {K : ℕ} [NeZero K]
-    {phase phase' : ZMod (2 * K)} {L L' : ℕ}
-    (hp : phase = phase') (hL : L = L')
-    (T : PartialGinibreContour K phase L) (i : Fin L) :
-    ((partialContourEquiv hp hL T).val.partner (Fin.cast hL i)).val =
-      (T.val.partner i).val := by
-  subst phase'
-  subst L'
-  rfl
-
 theorem partialContourEquiv_transpose {K : ℕ} [NeZero K]
     {phase phase' : ZMod (2 * K)} {L L' : ℕ}
     (hp : phase = phase') (hL : L = L')
     (T : PartialGinibreContour K phase L) (i : Fin L) :
     (SignedPairing.partialContourPairing (partialContourEquiv hp hL T)).transpose
         (Fin.cast hL i) = (SignedPairing.partialContourPairing T).transpose i := by
-  subst phase'
-  subst L'
-  rfl
-
-theorem partialContourEquiv_pairing {K : ℕ} [NeZero K]
-    {phase phase' : ZMod (2 * K)} {L L' : ℕ}
-    (hp : phase = phase') (hL : L = L')
-    (T : PartialGinibreContour K phase L) :
-    (SignedPairing.partialContourPairing T).relabel (finCongr hL) =
-      SignedPairing.partialContourPairing (partialContourEquiv hp hL T) := by
   subst phase'
   subst L'
   rfl
@@ -96,12 +68,6 @@ def pullback (e : FlagIso F.map H.map) : LevelData F K where
         (D.level (e.vertexEquiv (Quotient.mk _ f))).val)
     rw [e.vertexEquiv_mk, e.vertexEquiv_mk, e.map0]
     exact D.raw_eq_level (e.equiv f)
-
-theorem pullback_level (e : FlagIso F.map H.map) (v : F.map.Vertex) :
-    (D.pullback e).level v = D.level (e.vertexEquiv v) := rfl
-
-theorem pullback_raw (e : FlagIso F.map H.map) (f : F.Flag) :
-    (D.pullback e).rawColoring.raw f = D.rawColoring.raw (e.equiv f) := rfl
 
 theorem pullback_flagLevel (e : FlagIso F.map H.map) (f : F.Flag) :
     (D.pullback e).flagLevel f = D.flagLevel (e.equiv f) := rfl
@@ -146,21 +112,12 @@ theorem pullback_previous (a : F.orientation.StartFlag) :
 theorem pullback_startLevel (a : F.orientation.StartFlag) :
     (D.pullback e).startLevel a = D.startLevel (D.startEquiv e hO a) := rfl
 
-theorem pullback_endLevel (a : F.orientation.StartFlag) :
-    (D.pullback e).endLevel a = D.endLevel (D.startEquiv e hO a) :=
-  D.pullback_otherLevel e a.val
-
 theorem pullback_down (a : F.orientation.StartFlag) :
     (D.pullback e).down a = D.down (D.startEquiv e hO a) := rfl
 
 theorem pullback_passage (a : F.orientation.StartFlag) :
     (D.pullback e).passage a = D.passage (D.startEquiv e hO a) := by
   simp only [passage, D.pullback_down e hO, D.pullback_previous e hO]; rfl
-
-theorem pullback_corner (a : F.orientation.StartFlag) :
-    (D.pullback e).corner a = D.corner (D.startEquiv e hO a) := by
-  unfold corner
-  rw [D.pullback_startLevel e hO, D.pullback_passage e hO]
 
 theorem pullback_outgoingPhase (a : F.orientation.StartFlag) :
     (D.pullback e).outgoingPhase a = D.outgoingPhase (D.startEquiv e hO a) := by
@@ -174,11 +131,6 @@ theorem pullback_residualLength (a : F.orientation.StartFlag) (m : ℕ) :
     (D.pullback e).residualLength a m = D.residualLength (D.startEquiv e hO a) m := by
   unfold residualLength
   rw [D.pullback_passage e hO, D.pullback_startLevel e hO]
-
-theorem pullback_peaks (a : F.orientation.StartFlag) (m : ℕ) :
-    (D.pullback e).peaks a m = D.peaks (D.startEquiv e hO a) m := by
-  unfold peaks
-  rw [D.pullback_passage e hO]
 
 theorem pullback_coreColor (a : F.orientation.StartFlag) :
     (D.pullback e).coreColor a = D.coreColor (D.startEquiv e hO a) :=
@@ -200,20 +152,6 @@ theorem pullback_corePairing_partner (a : F.orientation.StartFlag) :
 theorem pullback_corePairing_transpose (a : F.orientation.StartFlag) :
     (D.pullback e).corePairing.transpose a = D.corePairing.transpose (D.startEquiv e hO a) := by
   simpa only [corePairing_transpose] using D.pullback_down e hO a
-
-/-- Both individual signs and the actual strip partner are transported. -/
-theorem pullback_corePairing_relabel :
-    ((D.pullback e).corePairing).relabel (D.startEquiv e hO) = D.corePairing := by
-  apply contourNaturality_pairing_ext
-  · apply Equiv.ext
-    intro b
-    obtain ⟨a, rfl⟩ := (D.startEquiv e hO).surjective b
-    rw [SignedPairing.relabel_partner]
-    exact D.pullback_corePairing_partner e hO a
-  · funext b
-    obtain ⟨a, rfl⟩ := (D.startEquiv e hO).surjective b
-    rw [SignedPairing.relabel_transpose]
-    exact D.pullback_corePairing_transpose e hO a
 
 section Contours
 
@@ -369,24 +307,6 @@ theorem expandedPairing_transpose (m : H.orientation.StartFlag → ℕ)
       SignedPairing.boundaryExpand_transpose_interior, D.expandedSlotEquiv_interior e hO m] using
       (D.independentContoursEquiv_transpose e hO m T a i).symm
 
-/-- No local matching or retained terminal is replaced: the entire expanded
-signed pairing is relabelled by the literal block-coordinate chart. -/
-theorem expandedPairing_relabel (m : H.orientation.StartFlag → ℕ)
-    (T : (D.pullback e).IndependentContours (fun a => m (D.startEquiv e hO a))) :
-    ((D.pullback e).expandedPairing (fun a => m (D.startEquiv e hO a)) T).relabel
-        (D.expandedSlotEquiv e hO m) =
-      D.expandedPairing m (D.independentContoursEquiv e hO m T) := by
-  apply contourNaturality_pairing_ext
-  · apply Equiv.ext
-    intro b
-    obtain ⟨x, rfl⟩ := (D.expandedSlotEquiv e hO m).surjective b
-    rw [SignedPairing.relabel_partner]
-    exact D.expandedPairing_partner e hO m T x
-  · funext b
-    obtain ⟨x, rfl⟩ := (D.expandedSlotEquiv e hO m).surjective b
-    rw [SignedPairing.relabel_transpose]
-    exact D.expandedPairing_transpose e hO m T x
-
 omit [NeZero K] in
 theorem expandedNext_naturality (m : H.orientation.StartFlag → ℕ)
     (x : SignedPairing.BoundarySlots
@@ -408,34 +328,6 @@ theorem expandedNext_naturality (m : H.orientation.StartFlag → ℕ)
       D.expandedSlotEquiv_succ, D.expandedSlotEquiv_interior,
       SignedPairing.boundaryExpandNext_apply_interior]
 
-omit [NeZero K] in
-theorem expandedNext_relabel (m : H.orientation.StartFlag → ℕ) :
-    (D.expandedSlotEquiv e hO m).permCongr
-        (SignedPairing.boundaryExpandNext
-          (fun a => (D.pullback e).residualLength a (m (D.startEquiv e hO a)))
-          F.orientation.boundaryStep) =
-      SignedPairing.boundaryExpandNext (fun b => D.residualLength b (m b))
-        H.orientation.boundaryStep := by
-  apply Equiv.ext
-  intro b
-  obtain ⟨x, rfl⟩ := (D.expandedSlotEquiv e hO m).surjective b
-  rw [Equiv.permCongr_apply, Equiv.symm_apply_apply]
-  exact D.expandedNext_naturality e hO m x
-
-omit [NeZero K] in
-theorem expandedPhase_naturality (m : H.orientation.StartFlag → ℕ)
-    (x : SignedPairing.BoundarySlots
-      (fun a => (D.pullback e).residualLength a (m (D.startEquiv e hO a)))) :
-    SignedPairing.boundaryExpandPhase (fun b => D.residualLength b (m b)) D.incomingPhase
-        (D.expandedSlotEquiv e hO m x) =
-      SignedPairing.boundaryExpandPhase
-        (fun a => (D.pullback e).residualLength a (m (D.startEquiv e hO a)))
-        (D.pullback e).incomingPhase x := by
-  rcases x with ⟨a, j⟩
-  change D.incomingPhase (D.startEquiv e hO a) + (j.val : ZMod (2 * K)) =
-    (D.pullback e).incomingPhase a + (j.val : ZMod (2 * K))
-  rw [D.pullback_incomingPhase e hO]
-
 theorem expandedColor_naturality (m : H.orientation.StartFlag → ℕ)
     (x : SignedPairing.BoundarySlots
       (fun a => (D.pullback e).residualLength a (m (D.startEquiv e hO a)))) :
@@ -453,25 +345,6 @@ theorem expandedColor_naturality (m : H.orientation.StartFlag → ℕ)
       (D.incomingPhase (D.startEquiv e hO a) + (i.val : ZMod (2 * K)))).1 =
       (ginibreLetter K ((D.pullback e).incomingPhase a + (i.val : ZMod (2 * K)))).1
     rw [D.pullback_incomingPhase e hO]
-
-/-- The expanded comparison preserves all three literal flag moves. -/
-def expandedFlagIso (m : H.orientation.StartFlag → ℕ)
-    (T : (D.pullback e).IndependentContours (fun a => m (D.startEquiv e hO a))) :
-    FlagIso
-      (((D.pullback e).expandedPairing (fun a => m (D.startEquiv e hO a)) T).flagMap
-        (SignedPairing.boundaryExpandNext
-          (fun a => (D.pullback e).residualLength a (m (D.startEquiv e hO a)))
-          F.orientation.boundaryStep))
-      ((D.expandedPairing m (D.independentContoursEquiv e hO m T)).flagMap
-        (SignedPairing.boundaryExpandNext (fun b => D.residualLength b (m b))
-          H.orientation.boundaryStep)) := by
-  have q := ((D.pullback e).expandedPairing (fun a => m (D.startEquiv e hO a)) T).relabelFlagIso
-    (D.expandedSlotEquiv e hO m)
-    (SignedPairing.boundaryExpandNext
-      (fun a => (D.pullback e).residualLength a (m (D.startEquiv e hO a)))
-      F.orientation.boundaryStep)
-  rw [D.expandedPairing_relabel, D.expandedNext_relabel] at q
-  exact q
 
 end Contours
 end LevelData

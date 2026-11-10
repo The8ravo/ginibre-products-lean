@@ -113,14 +113,6 @@ theorem traceSubsetIntegrand_eq_sum_faceLabels {s : ℕ} (N K : ℕ) (n : Fin s 
   exact (Fintype.prod_sigma (fun x : FaceSlots (TraceFaceSlots K n) t =>
     ω (traceSubsetCoordinates N K n labels x))).symm
 
-/-- The selected order gives exactly one real covariance factor per matching edge. -/
-theorem decoratedMatchingWeight_traceEdgeWeight {s : ℕ} (N K : ℕ) (n : Fin s → ℕ)
-    (t : Finset (Fin s)) (M : PerfectMatching (FaceSlots (TraceFaceSlots K n) t))
-    (labels : FaceLabels (TraceFaceLabels N K n) t) :
-    decoratedMatchingWeight (traceEdgeWeight N K n) (M, labels) =
-      realCoordinateMatchingWeight (traceSubsetCoordinates N K n labels) M := by
-  rfl
-
 /-- Every labelled summand is integrable on the actual Gaussian sample space. -/
 theorem integrable_traceSubset_labelledTerm {s : ℕ} (N K : ℕ) (n : Fin s → ℕ)
     (t : Finset (Fin s)) (labels : FaceLabels (TraceFaceLabels N K n) t) :
@@ -130,15 +122,6 @@ theorem integrable_traceSubset_labelledTerm {s : ℕ} (N K : ℕ) (n : Fin s →
           ω (traceSubsetCoordinates N K n labels x)) (gaussianMeasure N K) := by
   exact (integrable_model_coordinateProduct N K
     (traceSubsetCoordinates N K n labels)).const_mul _
-
-/-- Products of any selected actual traces are integrable, including the empty product. -/
-theorem integrable_traceSubsetIntegrand {s : ℕ} (N K : ℕ) (n : Fin s → ℕ)
-    (t : Finset (Fin s)) :
-    Integrable (fun ω : Sample N K => ∏ j : t, normalizedTrace N K (n j.1) ω)
-      (gaussianMeasure N K) := by
-  simp_rw [traceSubsetIntegrand_eq_sum_faceLabels]
-  exact integrable_finsetSum _ (fun labels _ =>
-    integrable_traceSubset_labelledTerm N K n t labels)
 
 /-- The actual trace expectation equals the explicit finite decorated matching sum. -/
 theorem traceSubsetMoment_eq_traceDecoratedMoment {s : ℕ} (N K : ℕ)
@@ -168,10 +151,6 @@ theorem traceSubsetMoment_eq_partitionSum {s : ℕ} (N K : ℕ) (n : Fin s → �
     traceSubsetMoment N K n ∅ = 1 :=
   (traceSubsetMoment_eq_partitionSum N K n ∅).trans (partitionSum_empty _)
 
-theorem traceSubsetMoment_satisfies_relation {s : ℕ} (N K : ℕ) (n : Fin s → ℕ) :
-    SatisfiesMomentCumulantRelation (traceSubsetMoment N K n) (traceConnectedSum N K n) :=
-  traceSubsetMoment_eq_partitionSum N K n
-
 /-- Actual trace cumulants are precisely the actual connected decorated Wick sums. -/
 theorem jointCumulant_traceSubsetMoment_eq_connectedSum {s : ℕ} (N K : ℕ)
     (n : Fin s → ℕ) (t : Finset (Fin s)) (ht : t.Nonempty) :
@@ -182,10 +161,7 @@ theorem jointCumulant_traceSubsetMoment_eq_connectedSum {s : ℕ} (N K : ℕ)
 theorem traceSubsetMoment_univ_eq_mixedTraceMoment {s : ℕ} (N K : ℕ)
     (n : Fin s → ℕ) :
     traceSubsetMoment N K n Finset.univ = mixedTraceMoment N K n := by
-  unfold traceSubsetMoment mixedTraceMoment mixedTraceIntegrand
-  apply integral_congr_ae
-  exact Filter.Eventually.of_forall fun ω => by
-    exact Finset.prod_coe_sort Finset.univ (fun j => normalizedTrace N K (n j) ω)
+  simp [traceSubsetMoment, mixedTraceMoment, mixedTraceIntegrand]
 
 end
 end GinibreProducts.Cumulants

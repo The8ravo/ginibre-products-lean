@@ -176,6 +176,27 @@ verifyRecord('pending', true);
 verifyRecord('verified', false);
 verifyRecord('verified', true);
 
+context.record = {
+  status: 'incrementally-verified', sourceClosureFreshlyBuilt: false, compilerExitCode: 0,
+  modulesVerified: proof.modules.length, modulesReused: proof.modules.length - 1,
+  warningsAsErrors: true, warningCount: 0, literalStatementChecksPassed: true,
+  certificateUrl: 'downloads/verification.json', buildLogUrl: 'downloads/verification-build.log',
+};
+vm.runInContext('renderVerification(record)', context);
+const incrementalPanel = elements.get('verification-content');
+assert.ok(incrementalPanel.textContent.includes('Incremental build verified'));
+assert.ok(walk(incrementalPanel).some((element) => element.href?.endsWith('/downloads/verification.json')));
+context.record.warningCount = 1;
+vm.runInContext('renderVerification(record)', context);
+assert.ok(incrementalPanel.textContent.includes('Final verification pending'));
+
+vm.runInContext(between('  function repositorySource(', '  function resolveSource('), context);
+const sourceCommit = 'a'.repeat(40);
+context.state.proof = { repository: { ...proof.repository, commit: sourceCommit } };
+const sourceLink = vm.runInContext("repositorySource('GinibreProducts/Main/Theorem.lean', 85)", context);
+assert.ok(sourceLink.endsWith(`/blob/${sourceCommit}/GinibreProducts/Main/Theorem.lean#L85`));
+context.state.proof = proof;
+
 // A source-continuity record retains the prior evidence without claiming a new build.
 const indexedModules = context.state.modules;
 context.state.modules = Array.from({ length: 578 }, () => ({}));

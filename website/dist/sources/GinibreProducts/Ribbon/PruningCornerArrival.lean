@@ -1,7 +1,7 @@
 import GinibreProducts.Ribbon.PruningFirstReturn
 import GinibreProducts.Ribbon.PruningCornerComponents
 import GinibreProducts.Ribbon.FaceCircuits
-import GinibreProducts.Ribbon.FirstArrival
+import GinibreProducts.Ribbon.FirstReturn
 
 /-!
 # Original corners reach their retained occurrences
@@ -47,27 +47,6 @@ theorem exists_boundary_hit (f : F.orientation.StartFlag) :
   obtain ⟨n, hn⟩ := F.orientation.boundaryStep_reaches_of_face f
     (t.startFlagEmbedding g) hface
   exact ⟨n, g, hn.symm⟩
-
-/-- A prefix of deleted original starts has one constant transported
-corner.  Its endpoint is an actual old occurrence, not a color phase. -/
-theorem corners_eq_iterate_of_avoids (hSides : t.ContractsDeletedSides)
-    (f : F.orientation.StartFlag) (n : ℕ)
-    (havoid : ∀ i : ℕ, i < n →
-      (F.orientation.boundaryStep^[i]) f ∉ Set.range t.startFlagEmbedding) :
-    t.corners (Quotient.mk F.map.cornerSetoid f.val) =
-      t.corners (Quotient.mk F.map.cornerSetoid
-        ((F.orientation.boundaryStep^[n]) f).val) := by
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-      have hprefix := ih (fun i hi => havoid i (by omega))
-      have hdeleted : ¬ ∃ g,
-          t.inclusion g = ((F.orientation.boundaryStep^[n]) f).val := by
-        intro h
-        exact havoid n (by omega)
-          ((t.mem_range_startFlagEmbedding_iff _).mpr h)
-      rw [Function.iterate_succ_apply']
-      exact hprefix.trans (t.corners_boundaryStep_of_deleted hSides _ hdeleted)
 
 /-- The transported corner is constant until the first actual retained
 start.  This identifies the corner map, including a zero-length arrival. -/

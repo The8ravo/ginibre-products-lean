@@ -1,6 +1,5 @@
 import GinibreProducts.Ribbon.EdgeSubdivisionOrder
-import GinibreProducts.Ribbon.EdgeSubdivisionLevels
-import GinibreProducts.Ribbon.SuppressionSideNaturality
+import GinibreProducts.Ribbon.EdgeSubdivisionEndpointColors
 import GinibreProducts.Ribbon.MarkedFlagIsoUniqueness
 
 /-! Recover colored subdivision coordinates from the endpoint chart. -/
@@ -13,27 +12,16 @@ noncomputable section
 open ColorChain SignedPairing
 attribute [local instance] Classical.propDecidable
 
-private theorem iterate_conjugate {α β : Type*} (e : α ≃ β)
-    (p : α → α) (q : β → β) (he : ∀ x, e (p x) = q (e x))
-    (x : α) (m : ℕ) : e ((p^[m]) x) = (q^[m]) (e x) := by
-  induction m with
-  | zero => rfl
-  | succ m ih =>
-    rw [Function.iterate_succ_apply', he, ih, Function.iterate_succ_apply']
-
-private theorem first_conjugate {α β : Type*} (e : α ≃ β)
-    (p : α → α) (q : β → β) (he : ∀ x, e (p x) = q (e x))
+private theorem first_conjugate {α β : Type*} {e : α → β}
+    {p : α → α} {q : β → β} (he : Function.Semiconj e p q)
     (U : Set α) (V : Set β) (hset : ∀ x, x ∈ U ↔ e x ∈ V)
     {x : α} {m : ℕ} (h : FirstReturn.IsFirst p U x m) :
     FirstReturn.IsFirst q V (e x) m := by
   refine ⟨h.pos, ?_, ?_⟩
-  · rw [← iterate_conjugate e p q he]
+  · rw [← he.iterate_right m x]
     exact (hset _).mp h.hit
   · intro i hi him hin
-    apply h.avoid i hi him
-    apply (hset _).mpr
-    rw [iterate_conjugate e p q he]
-    exact hin
+    exact h.avoid i hi him ((hset _).mpr (by rwa [he.iterate_right i x]))
 
 namespace EdgeSubdivisionColors.Plan
 
@@ -106,24 +94,18 @@ theorem coordinates_of_endpointIso (D E : Plan Q K) (O : FaceOrientation Q.flagM
         I.equiv (⟨a, i⟩, b) = (⟨a, Fin.cast (hL a) i⟩, b) := by
   let p := edgeSubdivisionNext (D.sideLength O) (D.sidePositive O) O.boundaryStep
   let q := edgeSubdivisionNext (E.sideLength O) (E.sidePositive O) O.boundaryStep
-  let e : EdgeSubdivisionSlots (D.sideLength O) ≃ EdgeSubdivisionSlots (E.sideLength O) :=
-    ((O.startPairing S).edgeSubdivisionPairing (D.sideLength O) (D.pairLength O S)
-      (D.sigma O)).startFlagEquiv p |>.trans
-        ((I.orientedStartEquiv (D.subdivision O S).orientation
-          (E.subdivision O S).orientation hO).trans
-            (((O.startPairing S).edgeSubdivisionPairing (E.sideLength O) (E.pairLength O S)
-              (E.sigma O)).startFlagEquiv q).symm)
+  let e (x : EdgeSubdivisionSlots (D.sideLength O)) := (I.equiv (x, false)).1
   have hflag (x : EdgeSubdivisionSlots (D.sideLength O)) :
-      I.equiv (x, false) = (e x, false) := by
-    apply Prod.ext
-    · rfl
-    · exact hO (x, false)
-  have hnext (x : EdgeSubdivisionSlots (D.sideLength O)) : e (p x) = q (e x) := by
-    have h : I.equiv (p x, false) = (q (e x), false) := by
-      change I.equiv ((D.subdivision O S).map.r1 ((D.subdivision O S).map.r0 (x, false))) = _
-      rw [I.map1, I.map0, hflag]
-      rfl
-    exact (congrArg Prod.fst (hflag (p x))).symm.trans (congrArg Prod.fst h)
+      I.equiv (x, false) = (e x, false) := Prod.ext rfl (hO (x, false))
+  have hinj : Function.Injective e := by
+    intro x y h
+    have h' : I.equiv (x, false) = I.equiv (y, false) := by rw [hflag x, hflag y, h]
+    exact congrArg Prod.fst (I.equiv.injective h')
+  have hnext : Function.Semiconj e p q := by
+    intro x
+    have h := I.map_faceStep (x, false)
+    rw [hflag x] at h
+    exact congrArg Prod.fst h
   have hfirst (a : O.StartFlag) :
       e (edgeSubdivisionFirst (D.sideLength O) (D.sidePositive O) a) =
         edgeSubdivisionFirst (E.sideLength O) (E.sidePositive O) a := by
@@ -134,7 +116,7 @@ theorem coordinates_of_endpointIso (D E : Plan Q K) (O : FaceOrientation Q.flagM
       edgeSubdivisionFlagEmbedding (E.sideLength O) (E.sidePositive O)
         (c.equiv (c.equiv.symm (a, false))) at h
     rw [c.equiv.apply_symm_apply] at h
-    exact (congrArg Prod.fst (hflag _)).symm.trans (congrArg Prod.fst h)
+    exact congrArg Prod.fst h
   have hset (x : EdgeSubdivisionSlots (D.sideLength O)) :
       x ∈ Set.range (edgeSubdivisionFirstEmbedding (D.sideLength O) (D.sidePositive O)) ↔
       e x ∈ Set.range (edgeSubdivisionFirstEmbedding (E.sideLength O) (E.sidePositive O)) := by
@@ -142,9 +124,9 @@ theorem coordinates_of_endpointIso (D E : Plan Q K) (O : FaceOrientation Q.flagM
     · rintro ⟨a, rfl⟩
       exact ⟨a, (hfirst a).symm⟩
     · rintro ⟨a, ha⟩
-      exact ⟨a, e.injective ((hfirst a).trans ha)⟩
+      exact ⟨a, hinj ((hfirst a).trans ha)⟩
   have hL (a : O.StartFlag) : D.sideLength O a = E.sideLength O a := by
-    have h := first_conjugate e p q hnext _ _ hset
+    have h := first_conjugate hnext _ _ hset
       (edgeSubdivision_firstReturn (D.sideLength O) (D.sidePositive O) O.boundaryStep a)
     rw [hfirst] at h
     exact h.unique
@@ -152,8 +134,8 @@ theorem coordinates_of_endpointIso (D E : Plan Q K) (O : FaceOrientation Q.flagM
   have hcoord (a : O.StartFlag) (i : Fin (D.sideLength O a)) :
       e ⟨a, i⟩ = ⟨a, Fin.cast (hL a) i⟩ := by
     have hi : i.val < E.sideLength O a := by rw [← hL a]; exact i.isLt
-    have h := iterate_conjugate e p q hnext
-      (edgeSubdivisionFirst (D.sideLength O) (D.sidePositive O) a) i.val
+    have h := hnext.iterate_right i.val
+      (edgeSubdivisionFirst (D.sideLength O) (D.sidePositive O) a)
     rw [edgeSubdivisionNext_iterate_lt (D.sideLength O) (D.sidePositive O)
       O.boundaryStep a i.val i.isLt, hfirst,
       edgeSubdivisionNext_iterate_lt (E.sideLength O) (E.sidePositive O)

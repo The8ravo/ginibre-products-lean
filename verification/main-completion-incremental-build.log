@@ -1,0 +1,36 @@
+Strict incremental Lean check of the current source closure.
+Pinned mathlib: 520045ab14e26149ee970e2e617ca04b09bde5d6
+Completed 254/254 local modules with warnings treated as errors.
+The final resume reused 225 hash-validated objects and compiled 29 modules.
+Completed GinibreProducts.Model.WindowSupremum [226/254; 225 reused]
+Completed GinibreProducts.Exceptional.TreeUniform [227/254; 225 reused]
+Completed GinibreProducts.Exceptional.CycleUniform [228/254; 225 reused]
+Completed GinibreProducts.Ribbon.BivalentLoopEndpointChart [229/254; 225 reused]
+Completed GinibreProducts.Probability.LayerEndpointBridge [230/254; 225 reused]
+Completed GinibreProducts.Ribbon.AnnulusEndpointEvaluation [231/254; 225 reused]
+Completed GinibreProducts.Ribbon.BivalentOneFaceEndpoint [232/254; 225 reused]
+Completed GinibreProducts.Series.EdgeTransferDeterminant [233/254; 225 reused]
+Completed GinibreProducts.Ribbon.SignedTreeNoncrossing [234/254; 225 reused]
+Completed GinibreProducts.Ribbon.TwoVertexEndpointTransport [235/254; 225 reused]
+Completed GinibreProducts.Decorations.EndpointAssignmentCriticalMass [236/254; 225 reused]
+Completed GinibreProducts.Series.CycleEndpointCoefficients [237/254; 225 reused]
+Completed GinibreProducts.Limits.RetainedEndpointEnvelope [238/254; 225 reused]
+Completed GinibreProducts.Exceptional.ActualCycleCounts [239/254; 225 reused]
+Completed GinibreProducts.Main.DefectTruncation [240/254; 225 reused]
+Completed GinibreProducts.Limits.RetainedFixedDiagramLimit [241/254; 225 reused]
+Completed GinibreProducts.Tails.SignedMapEnumeration [242/254; 225 reused]
+Completed GinibreProducts.Ribbon.TraceTreeCounting [243/254; 225 reused]
+Completed GinibreProducts.Tails.ConnectedUniformTail [244/254; 225 reused]
+Completed GinibreProducts.Tails.RetainedMapBound [245/254; 225 reused]
+Completed GinibreProducts.Limits.RetainedModerateBound [246/254; 225 reused]
+Completed GinibreProducts.Limits.RetainedEndpointDiagramLimit [247/254; 225 reused]
+Completed GinibreProducts.Main.DefectTails [248/254; 225 reused]
+Completed GinibreProducts.Main.ExceptionalComparisons [249/254; 225 reused]
+Completed GinibreProducts.Main.RetainedEndpointComparison [250/254; 225 reused]
+Completed GinibreProducts.Main.Theorem [251/254; 225 reused]
+Completed GinibreProducts [252/254; 225 reused]
+Completed Audit.MainCompletion [253/254; 225 reused]
+Completed Audit [254/254; 225 reused]
+Verified 254 local modules, including the root audit closure.
+Warnings: 0
+Compiler exit code: 0

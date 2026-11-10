@@ -113,12 +113,6 @@ def gatedKernel (η τ : ℝ) (x : Fin s → ℝ) (y : A.map.Side → ℝ) : ℝ
     ((∏ r, (max η (cornerLength A x y r) + max 0 τ) ^ (-1 / 2 : ℝ)) *
       ∏ e, (max η (edgeLength A y e) + max 0 τ) ^ (-3 / 2 : ℝ))
 
-private theorem sideEdge_surjective : Function.Surjective A.map.sideEdge := by
-  intro e
-  refine Quotient.inductionOn e ?_
-  intro f
-  exact ⟨Quotient.mk A.map.sideSetoid f, rfl⟩
-
 theorem gatedKernel_eq_cutoffGate_mul_shiftedDensity {η τ : ℝ}
     (hη : 0 < η) (hτ : 0 ≤ τ) (x : Fin s → ℝ) (y : A.map.Side → ℝ) :
     gatedKernel A η τ x y = cutoffGate A η x y * shiftedDensity A τ x y := by
@@ -126,12 +120,10 @@ theorem gatedKernel_eq_cutoffGate_mul_shiftedDensity {η τ : ℝ}
   · simp [gatedKernel, h]
   obtain ⟨hy, hq⟩ := cutoffGate_lengths A hη h
   have he (e : A.map.Edge) : η ≤ edgeLength A y e := by
-    obtain ⟨σ, hσ⟩ := sideEdge_surjective A e
-    have hmem : σ ∈ Finset.univ.filter (fun a => A.map.sideEdge a = e) :=
-      Finset.mem_filter.mpr ⟨Finset.mem_univ _, hσ⟩
-    have hle : y σ ≤ edgeLength A y e :=
-      Finset.single_le_sum (f := y) (fun a _ => (hη.trans (hy a)).le) hmem
-    exact (hy σ).le.trans hle
+    refine Quotient.inductionOn e fun f => ?_
+    let σ : A.map.Side := Quotient.mk A.map.sideSetoid f
+    exact (hy σ).le.trans (Finset.single_le_sum (f := y) (fun a _ => (hη.trans (hy a)).le)
+      (Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩))
   simp only [gatedKernel, shiftedDensity, max_eq_right hτ,
     max_eq_right (hq _).le, max_eq_right (he _)]
 
@@ -163,51 +155,32 @@ theorem gatedKernel_support_box {η M : ℝ} (hη : 0 < η) (hM : 0 ≤ M)
   have hg := (mul_ne_zero_iff.mp hne).1
   have hy := (cutoffGate_lengths A hη hg).1
   refine ⟨fun σ => (hη.trans (hy σ)).le, fun σ => ?_⟩
-  have hmem : σ ∈ Finset.univ.filter (fun a => sideFace A a = sideFace A σ) :=
-    Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
   have hl : y σ ≤ faceLength A y (sideFace A σ) :=
-    Finset.single_le_sum (f := y) (fun a _ => (hη.trans (hy a)).le) hmem
+    Finset.single_le_sum (f := y) (fun a _ => (hη.trans (hy a)).le) (by simp)
   exact hl.trans ((gatedKernel_faceLength_le A hη hne _).trans
     ((hx _).trans (by dsimp; linarith)))
-
-private theorem continuous_cornerLength_joint (r : Fin s) :
-    Continuous (fun p : (Fin s → ℝ) × (A.map.Side → ℝ) => cornerLength A p.1 p.2 r) :=
-  ((continuous_apply r).comp continuous_fst).sub
-    ((continuous_faceLength A r).comp continuous_snd)
-
-private theorem continuous_edgeLength (e : A.map.Edge) :
-    Continuous (fun y : A.map.Side → ℝ => edgeLength A y e) := by
-  unfold edgeLength
-  fun_prop
 
 theorem continuous_gatedKernel {η : ℝ} (hη : 0 < η) :
     Continuous (fun p : ℝ × ((Fin s → ℝ) × (A.map.Side → ℝ)) =>
       gatedKernel A η p.1 p.2.1 p.2.2) := by
-  have hq (r : Fin s) : Continuous
-      (fun p : ℝ × ((Fin s → ℝ) × (A.map.Side → ℝ)) =>
-        cornerLength A p.2.1 p.2.2 r) :=
-    (continuous_cornerLength_joint A r).comp continuous_snd
-  have he (e : A.map.Edge) : Continuous
-      (fun p : ℝ × ((Fin s → ℝ) × (A.map.Side → ℝ)) =>
-        edgeLength A p.2.2 e) :=
-    (continuous_edgeLength A e).comp (continuous_snd.comp continuous_snd)
-  have hτ : Continuous
-      (fun p : ℝ × ((Fin s → ℝ) × (A.map.Side → ℝ)) => max 0 p.1) :=
-    continuous_const.max continuous_fst
+  let P := ℝ × ((Fin s → ℝ) × (A.map.Side → ℝ))
+  have hq (r : Fin s) :
+      Continuous (fun p : P => cornerLength A p.2.1 p.2.2 r) := by
+    unfold cornerLength faceLength
+    fun_prop
+  have he (e : A.map.Edge) : Continuous (fun p : P => edgeLength A p.2.2 e) := by
+    unfold edgeLength
+    fun_prop
+  have hpow (f : P → ℝ) (hf : Continuous f) (q : ℝ) :
+      Continuous (fun p => (max η (f p) + max 0 p.1) ^ q) :=
+    ((continuous_const.max hf).add (continuous_const.max continuous_fst)).rpow_const fun _ =>
+      .inl (ne_of_gt (add_pos_of_pos_of_nonneg (hη.trans_le (le_max_left _ _)) (le_max_left _ _)))
   unfold gatedKernel cutoffGate
-  refine (Continuous.mul ?_ ?_)
-  · exact (continuous_finsetProd _ fun σ _ => (continuous_sideCutoff η).comp
+  refine .mul ?_ ((continuous_finsetProd _ fun r _ => hpow _ (hq r) _).mul
+    (continuous_finsetProd _ fun e _ => hpow _ (he e) _))
+  exact (continuous_finsetProd _ fun σ _ => (continuous_sideCutoff η).comp
       ((continuous_apply σ).comp (continuous_snd.comp continuous_snd))).mul
-      (continuous_finsetProd _ fun r _ => (continuous_sideCutoff η).comp (hq r))
-  · apply Continuous.mul <;> apply continuous_finsetProd
-    · intro r _
-      exact ((continuous_const.max (hq r)).add hτ).rpow_const fun p =>
-        Or.inl (ne_of_gt (add_pos_of_pos_of_nonneg
-          (hη.trans_le (le_max_left _ _)) (le_max_left _ _)))
-    · intro e _
-      exact ((continuous_const.max (he e)).add hτ).rpow_const fun p =>
-        Or.inl (ne_of_gt (add_pos_of_pos_of_nonneg
-          (hη.trans_le (le_max_left _ _)) (le_max_left _ _)))
+    (continuous_finsetProd _ fun r _ => (continuous_sideCutoff η).comp (hq r))
 
 /-- The cutoff integral before multiplication by the manuscript's constant. -/
 def cutoffIntegral (η L : ℝ) (x : Fin s → ℝ) : ℝ :=

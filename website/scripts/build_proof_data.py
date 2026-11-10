@@ -75,18 +75,33 @@ def canonical_imports(path: Path) -> list[str]:
 DECL = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?P<mods>(?:(?:private|protected|noncomputable|unsafe|partial)\s+)*)(?P<kind>theorem|lemma|def|abbrev|structure|class|inductive|instance)\s+(?P<name>[\w'.?!]+)")
 
 
-def certificate_matches(project: Path, receipt: dict, modules: list[dict]) -> bool:
-    """Accept a build record only for this exact current source closure."""
-    if not (receipt.get("status") == "verified"
-            and receipt.get("compilerExitCode") == 0
+MATHLIB_REVISION = "520045ab14e26149ee970e2e617ca04b09bde5d6"
+PERMITTED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+VERIFICATION_TOOLS = {"CheckProject.ps1", "CheckLean.ps1", "lean-toolchain", "lakefile.toml",
+                      "lake-manifest.json", "verification/VerifyAxiomAudit.ps1", "verification/CheckMainClosure.ps1",
+                      "verification/BuildLean.py"}
+INCREMENTAL_AUDIT_TARGETS = {
+    "GinibreProducts.mainTheorem", "GinibreProducts.mainSupremum",
+    "GinibreProducts.traceComparisonWithWishart",
+    "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre_eq_endpointDiagramCount",
+    "GinibreProducts.RetainedDiagramComparison.defectTerm_eq_sum_endpointDiagramCounts",
+    "GinibreProducts.Limits.RetainedGraphIntegral.endpointSectorDiagram_limit",
+    "GinibreProducts.RetainedDiagramComparison.retainedEndpointModerateDominated",
+    "GinibreProducts.ActualCycleCounts.oneFaceCycleCount",
+    "GinibreProducts.ActualCycleCounts.twoFaceCycleCount",
+    "GinibreProducts.coeff_edgeTransfer_neg_log_det_eq_trace_sum",
+}
+AXIOM_REPORT = re.compile(r"^'([^']+)' depends on axioms: \[([^\]]*)\]", re.MULTILINE)
+
+
+def record_matches(project: Path, receipt: dict, modules: list[dict]) -> bool:
+    if not (receipt.get("compilerExitCode") == 0
             and receipt.get("mainTheoremProved") is True
             and receipt.get("mainSupremumProved") is True
-            and receipt.get("sourceClosureFreshlyBuilt") is True
             and receipt.get("auditedClosedTargets") == 2
             and receipt.get("modulesVerified") == len(modules)
-            and receipt.get("mathlibTrackedTreeClean") is True
-            and receipt.get("mathlibRevision") == "520045ab14e26149ee970e2e617ca04b09bde5d6"
-            and set(receipt.get("permittedAxioms", [])) == {"propext", "Classical.choice", "Quot.sound"}):
+            and receipt.get("mathlibRevision") == MATHLIB_REVISION
+            and set(receipt.get("permittedAxioms", [])) == PERMITTED_AXIOMS):
         return False
     artifacts = receipt.get("artifacts", [])
     expected = {module["name"]: module for module in modules}
@@ -97,10 +112,7 @@ def certificate_matches(project: Path, receipt: dict, modules: list[dict]) -> bo
         if entry.get("source") != module["path"] or entry.get("sourceSha256", "").lower() != module["sha256"]:
             return False
     tools = receipt.get("tools", [])
-    expected_tools = {"CheckProject.ps1", "CheckLean.ps1", "lean-toolchain", "lakefile.toml",
-                      "lake-manifest.json", "verification/VerifyAxiomAudit.ps1", "verification/CheckMainClosure.ps1",
-                      "verification/BuildLean.py"}
-    if len(tools) != len(expected_tools) or {entry.get("path") for entry in tools} != expected_tools:
+    if len(tools) != len(VERIFICATION_TOOLS) or {entry.get("path") for entry in tools} != VERIFICATION_TOOLS:
         return False
     for entry in tools:
         path = project / entry["path"]
@@ -108,7 +120,7 @@ def certificate_matches(project: Path, receipt: dict, modules: list[dict]) -> bo
             return False
     for path_key, hash_key in (("buildLog", "buildLogSha256"), ("auditLog", "auditLogSha256")):
         relative = receipt.get(path_key)
-        if not relative or relative.startswith(("/", "\\")) or ".." in Path(relative).parts:
+        if not relative or Path(relative).is_absolute() or Path(relative).drive or ".." in Path(relative).parts:
             return False
         path = project / relative
         if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != receipt.get(hash_key, "").lower():
@@ -116,9 +128,35 @@ def certificate_matches(project: Path, receipt: dict, modules: list[dict]) -> bo
     return True
 
 
+def certificate_matches(project: Path, receipt: dict, modules: list[dict]) -> bool:
+    """Accept a fresh build record for the current source closure."""
+    return (receipt.get("status") == "verified"
+            and receipt.get("sourceClosureFreshlyBuilt") is True
+            and receipt.get("mathlibTrackedTreeClean") is True
+            and record_matches(project, receipt, modules))
+
+
+def incremental_certificate_matches(project: Path, receipt: dict, modules: list[dict]) -> bool:
+    """Accept a strict incremental build record for the current source closure."""
+    reused = receipt.get("modulesReused")
+    if not (receipt.get("status") == "incrementally-verified"
+            and receipt.get("sourceClosureFreshlyBuilt") is False
+            and receipt.get("warningsAsErrors") is True
+            and receipt.get("warningCount") == 0
+            and receipt.get("literalStatementChecksPassed") is True
+            and type(reused) is int and 0 < reused <= len(modules)
+            and record_matches(project, receipt, modules)):
+        return False
+    reports = AXIOM_REPORT.findall((project / receipt["auditLog"]).read_text(encoding="utf-8-sig"))
+    return (len(reports) == len(INCREMENTAL_AUDIT_TARGETS)
+            and {name for name, _ in reports} == INCREMENTAL_AUDIT_TARGETS
+            and all({axiom.strip() for axiom in axioms.split(",")} <= PERMITTED_AXIOMS
+                    for _, axioms in reports))
+
+
 def publish_verification_downloads(project: Path, output: Path, receipt_path: Path,
                                    receipt: dict, fresh: bool) -> None:
-    """Publish fresh records, or remove only the two generated stale downloads."""
+    """Publish matching records, or remove only the two generated stale downloads."""
     downloads = output / "downloads"
     downloads.mkdir(parents=True, exist_ok=True)
     certificate = downloads / "verification.json"
@@ -131,7 +169,9 @@ def publish_verification_downloads(project: Path, output: Path, receipt_path: Pa
         build_log.unlink(missing_ok=True)
 
 
-def build(project: Path, output: Path) -> dict:
+def build(project: Path, output: Path, repository_commit: str | None = None) -> dict:
+    if repository_commit is not None and not re.fullmatch(r"[0-9a-fA-F]{40}", repository_commit):
+        raise ValueError("Expected a 40-hex-digit GitHub commit")
     available = {p.relative_to(project).with_suffix("").as_posix().replace("/", "."): p
                  for folder in (project / "GinibreProducts", project / "Audit")
                  for p in folder.rglob("*.lean")}
@@ -218,19 +258,27 @@ def build(project: Path, output: Path) -> dict:
               "mainDeclarations": main, "modules": modules,
               "stats": {"modules": len(modules), "declarations": sum(len(m["declarations"]) for m in modules),
                         "declarationCountKind": "named source declarations", "leanVersion": "4.32.1",
-                        "mathlibRevision": "520045ab14e26149ee970e2e617ca04b09bde5d6"}}
+                        "mathlibRevision": MATHLIB_REVISION}}
+    if repository_commit is not None:
+        result["repository"]["commit"] = repository_commit.lower()
     output.mkdir(parents=True, exist_ok=True)
     (output / "proof-data.json").write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
     receipt_path = project / "verification" / "main-completion-verified.json"
     receipt = json.loads(receipt_path.read_text(encoding="utf-8-sig")) if receipt_path.exists() else {"status": "pending"}
-    fresh = certificate_matches(project, receipt, modules)
+    matched = certificate_matches(project, receipt, modules)
+    incremental_path = project / "verification" / "main-completion-incremental-verified.json"
+    if not matched and incremental_path.is_file():
+        incremental = json.loads(incremental_path.read_text(encoding="utf-8-sig"))
+        if incremental_certificate_matches(project, incremental, modules):
+            receipt_path, receipt, matched = incremental_path, incremental, True
     summary = {k: receipt[k] for k in ("status", "checkedUtc", "compilerExitCode", "modulesVerified", "auditedClosedTargets",
-                                        "permittedAxioms", "mathlibRevision", "mathlibTrackedTreeClean", "sourceClosureFreshlyBuilt") if k in receipt}
-    if not fresh:
+                                        "permittedAxioms", "mathlibRevision", "mathlibTrackedTreeClean", "sourceClosureFreshlyBuilt",
+                                        "modulesReused", "warningsAsErrors", "warningCount", "literalStatementChecksPassed") if k in receipt}
+    if not matched:
         summary.update(status="pending", sourceClosureFreshlyBuilt=False)
     summary.update(certificateUrl="downloads/verification.json", buildLogUrl="downloads/verification-build.log")
     (output / "verification.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    publish_verification_downloads(project, output, receipt_path, receipt, fresh)
+    publish_verification_downloads(project, output, receipt_path, receipt, matched)
     return {"modules": len(modules), "declarations": result["stats"]["declarations"], "verification": summary["status"]}
 
 
@@ -238,5 +286,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--project", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--repository-commit")
     args = parser.parse_args()
-    print(json.dumps(build(args.project.resolve(), args.output.resolve())))
+    print(json.dumps(build(args.project.resolve(), args.output.resolve(), args.repository_commit)))
