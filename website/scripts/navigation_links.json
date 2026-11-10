@@ -1,40 +1,56 @@
 {
   "schemaVersion": 1,
   "siteUrl": "https://ginibre-products-paper.zouguangyi2001.chatgpt.site/",
-  "scope": "Reviewed source correspondences; component links retain the conversions and assumptions in their notes",
+  "scope": "Reviewed correspondences to Lean source. Component links describe the proof representation or remaining comparison.",
+  "unlinkedResearchItems": [
+    {
+      "id": "goe-edge-limit",
+      "scopeLabels": [
+        "thm:leading-singular-values"
+      ],
+      "title": "Joint GOE edge limit",
+      "note": "Lean proves the trace comparison. The point-process deduction and the cited Wishart edge limit are presented in the manuscript."
+    },
+    {
+      "id": "direct-outward-kernel-analysis",
+      "scopeLabels": [
+        "prop:reconstruction",
+        "lem:aggregated-edge-estimates",
+        "thm:ft-fixed-limit"
+      ],
+      "title": "Direct endpoint reconstruction and estimates",
+      "note": "Exact local identities are indexed separately. The complete outward-state reconstruction and analytic proof are not the source of the historical Lean comparison theorem."
+    }
+  ],
   "symbols": [
     {
       "id": "model-raw-gaussian-matrix",
-      "tex": "G_a",
+      "tex": "\\mathbf G_j",
       "title": "Independent standard real Gaussian matrix",
       "qualifiedNames": [
         "GinibreProducts.rawMatrix",
         "GinibreProducts.gaussianMeasure"
       ],
       "scopeLabels": [
-        "normalizations"
+        "eq:normalization"
       ],
       "note": "Model/Definitions.lean:21–34. rawMatrix uses zero-based a : Fin K; gaussianMeasure is the product of gaussianReal 0 1 over layer,row,column coordinates.",
       "role": "definition",
-      "match": [
-        "G_a"
-      ]
+      "match": []
     },
     {
       "id": "model-scaled-matrix",
-      "tex": "X_a",
+      "tex": "X_j",
       "title": "Scaled Ginibre factor",
       "qualifiedNames": [
         "GinibreProducts.scaledMatrix"
       ],
       "scopeLabels": [
-        "normalizations"
+        "eq:normalization"
       ],
       "note": "Model/Definitions.lean:36–37. Entrywise multiplication by (sqrt N)⁻¹; paper layers 1,…,K become Fin K.",
       "role": "definition",
-      "match": [
-        "X_a"
-      ]
+      "match": []
     },
     {
       "id": "model-gram-matrix",
@@ -44,7 +60,7 @@
         "GinibreProducts.gramMatrix"
       ],
       "scopeLabels": [
-        "normalizations"
+        "eq:normalization"
       ],
       "note": "Model/Definitions.lean:39–44. gramMatrix is productMatrix multiplied by its transpose. Unfolding the ordered product gives the displayed factors X_1 ... X_K X_K^T ... X_1^T, without an additional manuscript product-matrix symbol.",
       "role": "definition",
@@ -60,7 +76,7 @@
         "GinibreProducts.lambda"
       ],
       "scopeLabels": [
-        "normalizations"
+        "eq:normalization"
       ],
       "note": "Model/Definitions.lean:46–47. ((K+1)^(K+1))/K^K over ℝ; the theorem uses positive K.",
       "role": "definition",
@@ -78,7 +94,7 @@
         "GinibreProducts.alpha"
       ],
       "scopeLabels": [
-        "normalizations"
+        "eq:normalization"
       ],
       "note": "Model/Definitions.lean:51–52. Real exponent 1/3; no change of normalization.",
       "role": "definition",
@@ -97,8 +113,7 @@
         "GinibreProducts.factorRatio_edgeScale_bounds"
       ],
       "scopeLabels": [
-        "normalizations",
-        "same-edge-coordinate"
+        "eq:normalization"
       ],
       "note": "Model/Definitions.lean:53. Lean retains both arguments N,K rather than suppressing the sequence K=K_N. The paper's a_N, with K possibly K_N, is edgeScale N K=alpha K*N^(2/3). The two-sided local scale bound requires N>0 and K>0. This scope prevents a link to an unrelated generic a.",
       "role": "definition",
@@ -114,7 +129,7 @@
         "GinibreProducts.normalizedTrace"
       ],
       "scopeLabels": [
-        "normalizations"
+        "eq:normalization"
       ],
       "note": "Model/Definitions.lean:59–60. Uses the unnormalized Matrix.trace and (lambda K)⁻¹^n.",
       "role": "definition",
@@ -133,8 +148,7 @@
         "GinibreProducts.lambda_one"
       ],
       "scopeLabels": [
-        "normalizations",
-        "main-theorem"
+        "eq:normalization"
       ],
       "note": "There is no separate Wishart-matrix definition: specialize gramMatrix to K=1, giving N⁻¹GGᵀ. lambda_one supplies 4.",
       "role": "definition",
@@ -150,7 +164,7 @@
         "GinibreProducts.matchRatio"
       ],
       "scopeLabels": [
-        "same-edge-coordinate"
+        "eq:power-matching"
       ],
       "note": "Model/Definitions.lean:54. Direct definition is alpha 1 / alpha K; the displayed elementary closed form is not a separate definition in Lean.",
       "role": "definition",
@@ -168,95 +182,11 @@
         "GinibreProducts.matchedPower_eq_int_floor"
       ],
       "scopeLabels": [
-        "same-edge-coordinate",
-        "main-limit"
+        "eq:power-matching"
       ],
       "note": "Model/Definitions.lean:55–57 and Model/Scales.lean:79–83. Lean uses natural floor; the integer-floor equality is proved for positive K.",
       "role": "definition",
       "match": []
-    },
-    {
-      "id": "model-mixed-trace-moment",
-      "tex": "\\mathbb E\\prod_{j=1}^s T_{N,K}(n_j)",
-      "title": "Actual mixed normalized trace expectation",
-      "qualifiedNames": [
-        "GinibreProducts.mixedTraceMoment",
-        "GinibreProducts.mixedTraceIntegrand"
-      ],
-      "scopeLabels": [
-        "main-limit",
-        "normalized-surface-cumulant-expansion"
-      ],
-      "note": "Model/Definitions.lean:62–66. This is an actual integral over gaussianMeasure, not a diagram-defined replacement.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "model-window-error-supremum",
-      "tex": "\\sup_n\\left|\\mathbb E\\prod_jT_{N,K}(n_j)-\\mathbb E\\prod_jT_{N,1}(\\lfloor c_Kn_j\\rfloor)\\right|",
-      "title": "Uniform compact-window error",
-      "qualifiedNames": [
-        "GinibreProducts.uniformErrorSup",
-        "GinibreProducts.admissiblePowers",
-        "GinibreProducts.traceMomentError"
-      ],
-      "scopeLabels": [
-        "main-limit"
-      ],
-      "note": "Model/WindowSupremum.lean:18–50. Supremum is a finite maximum with zero inserted for empty windows; eventual nonemptiness is proved separately.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "ribbon-trace-word",
-      "tex": "(t,1,+),\\ldots,(t,K,+),(t,K,-),\\ldots,(t,1,-)",
-      "title": "Ordered Gram trace word",
-      "qualifiedNames": [
-        "GinibreProducts.TraceExpansion.gramLetters",
-        "GinibreProducts.TraceExpansion.traceLetters",
-        "GinibreProducts.TraceExpansion.letterCoordinate"
-      ],
-      "scopeLabels": [
-        "one-Q-trace-word"
-      ],
-      "note": "Probability/TraceExpansion.lean:247–266. Layer a is zero-based, false is the ascending/untransposed letter, true is transposed; traceLetters repeats the full Gram word.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "ribbon-wick-gluings",
-      "tex": "\\mathscr R_K(n)",
-      "title": "Color-compatible original Wick gluings",
-      "qualifiedNames": [
-        "GinibreProducts.WickQuotient.traceColorCompatible",
-        "GinibreProducts.Ribbon.traceFlagMap"
-      ],
-      "scopeLabels": [
-        "exact-wick-formula",
-        "factorization-moment"
-      ],
-      "note": "Probability/WickQuotient.lean:224–226,310–315 and Ribbon/TraceGluing.lean:50–55. The formal carrier is the subtype of all real perfect matchings satisfying traceColorCompatible; there is no single declaration named for this carrier. traceFlagMap realizes its ribbon data.",
-      "role": "definition",
-      "match": [
-        "\\mathscr R_K(n)"
-      ]
-    },
-    {
-      "id": "ribbon-connected-wick-gluings",
-      "tex": "\\mathscr R_K^{\\mathrm{conn}}(n)",
-      "title": "Connected color-compatible Wick gluings",
-      "qualifiedNames": [
-        "GinibreProducts.Cumulants.CompatibleTraceConnectedMatching"
-      ],
-      "scopeLabels": [
-        "connected-wick-cumulant",
-        "connected-cumulant-expansion"
-      ],
-      "note": "Cumulants/ConnectedQuotient.lean:60–64. This subtype imposes both connectedness and factor-color compatibility.",
-      "role": "definition",
-      "match": [
-        "\\mathscr R_K^{\\mathrm{conn}}(n)"
-      ]
     },
     {
       "id": "ribbon-original-gluing",
@@ -267,62 +197,9 @@
         "GinibreProducts.Ribbon.traceGraph"
       ],
       "scopeLabels": [
-        "factorization-moment",
-        "topological-index"
+        "def:ribbon"
       ],
       "note": "Ribbon/TraceGluing.lean:52–55 and Ribbon/TraceGraph.lean:26–38. traceFlagMap retains the embedded graph's edge gluing data, including twists and face-side incidence; traceGraph is only its incidence multigraph.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "ribbon-side-occurrence",
-      "tex": "\\sigma",
-      "title": "An edge-side occurrence",
-      "qualifiedNames": [
-        "GinibreProducts.Ribbon.FlagMap.Side",
-        "GinibreProducts.Ribbon.FlagMap.sideFace"
-      ],
-      "scopeLabels": [
-        "ribbon-boundary-data-definition",
-        "reduced-diagram-definition"
-      ],
-      "note": "A side is an r0-orbit, and sideFace records its face. The two sides remain distinct even on one face. In the reconstruction product the same face variable is used for every corner or side on that face.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "ribbon-corner-occurrence",
-      "tex": "\\text{corner}",
-      "title": "A boundary corner occurrence",
-      "qualifiedNames": [
-        "GinibreProducts.Ribbon.FlagMap.Corner",
-        "GinibreProducts.Ribbon.FlagMap.cornerVertex",
-        "GinibreProducts.Ribbon.FlagMap.cornerFace"
-      ],
-      "scopeLabels": [
-        "ribbon-boundary-data-definition",
-        "corner-passage-definition",
-        "corner-tree-table"
-      ],
-      "note": "Ribbon/Flags.lean:66–73,156–164. A corner is an r1-orbit with both a vertex and a face; it is not identified with the vertex.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "ribbon-original-peak-mark",
-      "tex": "\\text{marked point}",
-      "title": "Original color-K corner mark",
-      "qualifiedNames": [
-        "GinibreProducts.Ribbon.tracePeakMark",
-        "GinibreProducts.Ribbon.TraceReducedCore.peakCorner",
-        "GinibreProducts.Ribbon.TraceCorePruning.corePeakCorner"
-      ],
-      "scopeLabels": [
-        "ribbon-boundary-data-definition",
-        "marked-reduction-fibre-definition",
-        "reduced-diagram-definition"
-      ],
-      "note": "Ribbon/TracePeakMark.lean:53–58 selects the end flag of the first word's last ascending factor; TraceReducedCore.peakCorner takes the associated corner orbit. TraceCorePruning.corePeakCorner is the transported pruned corner before the marked degree-two support is suppressed.",
       "role": "definition",
       "match": []
     },
@@ -337,32 +214,15 @@
         "GinibreProducts.Ribbon.TraceRetainedMarkedCore.exists_markedComparison"
       ],
       "scopeLabels": [
-        "reduced-diagram-definition"
+        "def:reduced"
       ],
-      "note": "RetainedMarkedMap is the actual finite flag-map model for (Gamma,zeta): minimum degree two, every degree-two vertex supporting a face mark, and every face carrying its indexed oriented corner flag. marks retains the corner occurrence; markVertex records its supporting vertex. Several marks may have one supporting vertex. RetainedClasses is the quotient preserving the actual flag map and all indexed marks. These objects include the marked degree-two vertices in both E and V. This type/quotient also permits the all-degree-two sector; the manuscript's noncycle restriction is the positive-defect condition supplied separately. TraceRetainedMarkedCore constructs this actual marked graph from an original matching; its canonical comparison theorem identifies arbitrary pruning/suppression choices and arbitrary standard charts in the genuine retained-class quotient.",
+      "note": "RetainedMarkedMap stores the reduced ribbon graph, together with its marked corners and their supports.",
       "role": "definition",
       "match": []
     },
     {
-      "id": "ribbon-reduced-marked-side",
-      "tex": "\\zeta_r",
-      "title": "Retained marked corner",
-      "qualifiedNames": [
-        "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap",
-        "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.markVertex"
-      ],
-      "scopeLabels": [
-        "reduced-diagram-definition"
-      ],
-      "note": "An actual retained marked corner zeta_r, including its boundary visit and supporting vertex. Every marked degree-two support remains in Gamma. Distinct face marks may share a vertex; their corner occurrences stay distinct.",
-      "role": "definition",
-      "match": [
-        "\\zeta_r"
-      ]
-    },
-    {
       "id": "ribbon-marked-reduced-class",
-      "tex": "[(\\Gamma,\\zeta)]",
+      "tex": "(\\Gamma,\\zeta)",
       "title": "Marked reduced ribbon-map isomorphism class",
       "qualifiedNames": [
         "GinibreProducts.Ribbon.ActualMapClass.RetainedClasses",
@@ -370,18 +230,17 @@
         "GinibreProducts.Ribbon.TraceRetainedMarkedCore.retained_standardCharts_class_eq"
       ],
       "scopeLabels": [
-        "reduced-diagram-definition",
-        "marked-reduced-cumulant-expansion"
+        "def:reduced"
       ],
-      "note": "RetainedMarkedMap is the actual finite flag-map model for (Gamma,zeta): minimum degree two, every degree-two vertex supporting a face mark, and every face carrying its indexed oriented corner flag. marks retains the corner occurrence; markVertex records its supporting vertex. Several marks may have one supporting vertex. RetainedClasses is the quotient preserving the actual flag map and all indexed marks. These objects include the marked degree-two vertices in both E and V. This type/quotient also permits the all-degree-two sector; the manuscript's noncycle restriction is the positive-defect condition supplied separately. TraceRetainedMarkedCore constructs this actual marked graph from an original matching; its canonical comparison theorem identifies arbitrary pruning/suppression choices and arbitrary standard charts in the genuine retained-class quotient.",
+      "note": "RetainedClasses is the isomorphism-class carrier for diagrams with their marked corners.",
       "role": "definition",
       "match": [
-        "[(\\Gamma,\\zeta)]"
+        "(\\Gamma,\\zeta)"
       ]
     },
     {
       "id": "ribbon-reconstruction-fibre",
-      "tex": "\\mathfrak F_{K,\\Gamma,\\zeta}(n)",
+      "tex": "F_{K,\\Gamma,\\zeta}(\\boldsymbol n)",
       "title": "Diagram function of a marked reduced ribbon graph",
       "qualifiedNames": [
         "GinibreProducts.Ribbon.TraceRetainedClassFibre.Fibre",
@@ -390,45 +249,12 @@
         "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre"
       ],
       "scopeLabels": [
-        "marked-reduction-fibre-definition"
+        "def:diagram-function"
       ],
-      "note": "Nat.card of the actual original matching fibre defines the diagram function for the retained marked graph, including its marked degree-two vertices. A genuine two-sided equivalence and independent local coefficient count reconstruct this fibre while keeping every marked corner.",
+      "note": "The diagram function counts the finite fibre of the retained marked reduction.",
       "role": "definition",
       "match": [
-        "\\mathfrak F_{K,\\Gamma,\\zeta}(n)",
-        "\\mathfrak F_{K,\\Gamma,\\zeta}"
-      ]
-    },
-    {
-      "id": "ribbon-topological-defect",
-      "tex": "h",
-      "title": "Edge minus vertex index",
-      "qualifiedNames": [
-        "GinibreProducts.Ribbon.FiniteMultigraph.defect",
-        "GinibreProducts.Ribbon.ReducedDegreeData.defect"
-      ],
-      "scopeLabels": [
-        "topological-index"
-      ],
-      "note": "Ribbon/Multigraph.lean:120–121 and Ribbon/DegreeBounds.lean:29–30. The direct definition is edgeCount minus the cardinality of Vertex, as an integer: the manuscript |E|-|V|. These are not standalone definitions of surface genus or crosscap number.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "ribbon-degree",
-      "tex": "\\deg_\\Gamma(v)",
-      "title": "Incidence degree in the reduced graph",
-      "qualifiedNames": [
-        "GinibreProducts.Ribbon.FiniteMultigraph.degree"
-      ],
-      "scopeLabels": [
-        "reduced-graph-lemma"
-      ],
-      "note": "Ribbon/Multigraph.lean:80–81. Counts darts at v; loops have two incidences.",
-      "role": "definition",
-      "match": [
-        "\\deg_\\Gamma(v)",
-        "\\deg_S(v)"
+        "F_{K,\\Gamma,\\zeta}"
       ]
     },
     {
@@ -439,8 +265,7 @@
         "GinibreProducts.Cumulants.jointCumulant"
       ],
       "scopeLabels": [
-        "cumulant-convention",
-        "connected-cumulant-expansion"
+        "eq:cumulant-definition"
       ],
       "note": "Cumulants/Finite.lean:139–143. Lean defines cumulants by recursive inversion of the partition relation; this definition is not the paper's literal signed Möbius-sum display.",
       "role": "definition",
@@ -450,331 +275,37 @@
     },
     {
       "id": "trees-fuss-series",
-      "tex": "F_K(z)",
+      "tex": "G_K(z)",
       "title": "Fuss–Catalan tree series",
       "qualifiedNames": [
         "GinibreProducts.fussCatalanSeries",
         "GinibreProducts.fussCatalanSeriesOver"
       ],
       "scopeLabels": [
-        "tree-pruning-preimages",
-        "Fuss-Catalan-coefficients"
+        "lem:tree-full"
       ],
-      "note": "Series/FussCatalan.lean:43–45,131–149. Constructed first over ℕ, then mapped to the needed coefficient ring.",
+      "note": "The manuscript now writes G_K for the Fuss–Catalan tree series. Its Lean definition retains the name fussCatalanSeries.",
       "role": "definition",
       "match": [
-        "F_K(z)"
+        "G_K(z)",
+        "G_K(u)",
+        "G_K(v)",
+        "G_K"
       ]
     },
     {
       "id": "local-corner-factor",
-      "tex": "z^{t_\\sigma}F_K(z)^{d_\\sigma}",
+      "tex": "z^{t_\\sigma}G_K(z)^{d_\\sigma}",
       "title": "Single-side corner factor",
       "qualifiedNames": [
         "GinibreProducts.Ribbon.CornerFactors.sideFactor"
       ],
       "scopeLabels": [
-        "corner-tree-table",
-        "unmarked-reconstruction-product"
+        "lem:corner-full"
       ],
-      "note": "Ribbon/CornerFactors.lean:196–214. Substitute f=F_K(z); this definition includes the color-K mark at an upper turn and the tree slots.",
+      "note": "The corner factor uses the local turn indicator and tree-slot count; the formal contour cardinality gives its coefficients.",
       "role": "definition",
       "match": []
-    },
-    {
-      "id": "local-piece-factor",
-      "tex": "(uv)^t(F_K(u)F_K(v))^d",
-      "title": "Two-side chain-piece factor",
-      "qualifiedNames": [
-        "GinibreProducts.Ribbon.CornerFactors.pieceFactor",
-        "GinibreProducts.Ribbon.CornerFactors.upperCount",
-        "GinibreProducts.Ribbon.CornerFactors.exposedCount"
-      ],
-      "scopeLabels": [
-        "tree-generating-function-over-a-piece"
-      ],
-      "note": "Ribbon/CornerFactors.lean:49–53,221–240. Product over the actual assigned corner-occurrence list, equal to the displayed count expression.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "local-block-entry",
-      "tex": "B_{ik}(u,v)",
-      "title": "Literal block interior generating factor",
-      "qualifiedNames": [
-        "GinibreProducts.Decorations.literalBlockKernel"
-      ],
-      "scopeLabels": [
-        "block-preimage-series"
-      ],
-      "note": "Decorations/TerminalColorIndex.lean:90–101. Sum over upper colors strictly above both actual lower colors, with endpoints excluded; substitute f=F_K(u),g=F_K(v).",
-      "role": "definition",
-      "match": [
-        "B_{ik}(u,v)",
-        "B_{ik}"
-      ]
-    },
-    {
-      "id": "local-block-matrix",
-      "tex": "\\mathsf B_K",
-      "title": "Block matrix in actual lower colors",
-      "qualifiedNames": [
-        "GinibreProducts.Decorations.literalBlockKernel",
-        "GinibreProducts.chainBlockMatrix",
-        "GinibreProducts.Decorations.lowerColorChainEquiv",
-        "GinibreProducts.chainBlockEntry",
-        "GinibreProducts.Decorations.literalBlockKernel_eq_chainBlockMatrix"
-      ],
-      "scopeLabels": [
-        "block-preimage-series"
-      ],
-      "note": "chainBlockMatrix uses reversed index a=K−i−1. literalBlockKernel_eq_chainBlockMatrix is the bridge; do not present chainBlockMatrix as having the paper's i,k indexing unchanged. Substitute q=u*v and p=f*g. In Lean zero-based distance indices the entry is q*p^(max a b+1)*thetaLower(min a b+1) p 1. The terminal-color equivalence supplies the reversal from the paper's original lower-color indices.",
-      "role": "definition",
-      "match": [
-        "\\mathsf B_K"
-      ]
-    },
-    {
-      "id": "local-lower-turn-matrix",
-      "tex": "\\mathsf D_K(u,v)",
-      "title": "Diagonal joining lower-turn factor",
-      "qualifiedNames": [
-        "GinibreProducts.chainTurningMatrix",
-        "GinibreProducts.Decorations.literalLowerTurn_eq_chainTurningMatrix"
-      ],
-      "scopeLabels": [
-        "lower-turning-generating-matrix"
-      ],
-      "note": "chainTurningMatrix diagonal at reversed index a is (fg)^(K−a); lowerColorChainEquiv turns this into the paper's (fg)^(i+1).",
-      "role": "definition",
-      "match": [
-        "\\mathsf D_K(u,v)",
-        "\\mathsf D_K"
-      ]
-    },
-    {
-      "id": "local-chain-matrix",
-      "tex": "\\mathsf M_K(u,v)",
-      "title": "Sum of nonempty block chains",
-      "qualifiedNames": [
-        "GinibreProducts.bivariateFussChain",
-        "GinibreProducts.matrixFormalBlockChain",
-        "GinibreProducts.Decorations.lowerColorChainEquiv"
-      ],
-      "scopeLabels": [
-        "chain-matrix-definition",
-        "chain-matrix-geometric-series",
-        "decorated-edge-preimage-series"
-      ],
-      "note": "Series/BivariateChain.lean:271–275. The formal geometric series uses reversed lower indices; exterior lower-turn corners remain outside the middle chain.",
-      "role": "definition",
-      "match": [
-        "\\mathsf M_K(u,v)",
-        "\\mathsf M_K"
-      ]
-    },
-    {
-      "id": "local-end-data",
-      "tex": "\\delta_x,\\delta_y",
-      "title": "Finite outward end-chain records",
-      "qualifiedNames": [
-        "GinibreProducts.Decorations.EndChainData",
-        "GinibreProducts.Decorations.DirectionalEndData"
-      ],
-      "scopeLabels": [
-        "end-chain-encoding-preimages",
-        "end-chain-factors"
-      ],
-      "note": "Decorations/EndChainMass.lean:28–35 and MixedEdgeWeights.lean:23–29. Data specify decreasing or increasing colors, with an outward decreasing step represented by true. Edge gluing data remain in the fixed embedded graph, rather than an extra copy inside EndChainData.",
-      "role": "definition",
-      "match": [
-        "\\delta_x,\\delta_y"
-      ]
-    },
-    {
-      "id": "local-terminal-lower-colors",
-      "tex": "i_x,i_y",
-      "title": "Terminal lower colors of the two ends",
-      "qualifiedNames": [
-        "GinibreProducts.Decorations.endChainTerminalColor",
-        "GinibreProducts.Decorations.endChainTerminalFin",
-        "GinibreProducts.Decorations.lowerColorChainEquiv"
-      ],
-      "scopeLabels": [
-        "end-chain-encoding-preimages",
-        "decorated-edge-preimage-series"
-      ],
-      "note": "SideFiniteFactors.lean:34–44 and TerminalColorIndex.lean:143–145. Actual lower color must be reversed before it is used as a chain-matrix index.",
-      "role": "definition",
-      "match": [
-        "i_x,i_y"
-      ]
-    },
-    {
-      "id": "local-end-factors",
-      "tex": "L_{\\delta_x},R_{\\delta_y}",
-      "title": "Corner products of the two outward end chains",
-      "qualifiedNames": [
-        "GinibreProducts.Decorations.endChainCorners",
-        "GinibreProducts.Ribbon.CornerFactors.pieceFactor"
-      ],
-      "scopeLabels": [
-        "end-chain-factors",
-        "decorated-edge-preimage-series"
-      ],
-      "note": "These formal factors are pieceFactor applied to endChainCorners and f=F_K(u),g=F_K(v). Do not substitute endChainWeight/rawEndWeight: those later objects are critical scalar masses and may include endpoint amplitudes.",
-      "role": "definition",
-      "match": [
-        "L_{\\delta_x},R_{\\delta_y}"
-      ]
-    },
-    {
-      "id": "local-edge-data",
-      "tex": "\\delta_e",
-      "title": "Direct-word or pair-of-ends edge data",
-      "qualifiedNames": [
-        "GinibreProducts.Decorations.MixedEdgeData",
-        "GinibreProducts.Decorations.DirectChainData",
-        "GinibreProducts.Decorations.BlockData"
-      ],
-      "scopeLabels": [
-        "compatible-decoration-definition",
-        "decorated-edge-preimage-series"
-      ],
-      "note": "MixedEdgeWeights.lean:27–33. The direct/block Boolean is stored separately (true means direct); BlockData contains two directional ends, while the middle chain is summed.",
-      "role": "definition",
-      "match": [
-        "\\delta_e"
-      ]
-    },
-    {
-      "id": "local-decorations",
-      "tex": "\\operatorname{Dec}_K(\\Gamma)",
-      "title": "Compatible finite graph decorations",
-      "qualifiedNames": [
-        "GinibreProducts.Decorations.MixedGraphDecoration",
-        "GinibreProducts.Decorations.MixedGraphEdgeData"
-      ],
-      "scopeLabels": [
-        "compatible-decoration-definition"
-      ],
-      "note": "Finite compatible chain data. The generic graph-decoration carrier does not impose a minimum vertex degree. The direct construction retains the specified corner marks separately.",
-      "role": "definition",
-      "match": [
-        "\\operatorname{Dec}_K(\\Gamma)"
-      ]
-    },
-    {
-      "id": "local-exposed-corner-count",
-      "tex": "d_\\sigma",
-      "title": "Tree attachment count in a corner",
-      "qualifiedNames": [
-        "GinibreProducts.Ribbon.CornerFactors.exposed"
-      ],
-      "scopeLabels": [
-        "corner-tree-table",
-        "unmarked-reconstruction-product"
-      ],
-      "note": "The number d_sigma is 1, i+1, or K-i+1 according to the corner passage in the three-row table.",
-      "role": "definition",
-      "match": [
-        "d_\\sigma"
-      ]
-    },
-    {
-      "id": "local-upper-path-indicator",
-      "tex": "t_\\sigma",
-      "title": "Upper-turn indicator",
-      "qualifiedNames": [
-        "GinibreProducts.Ribbon.CornerFactors.upperIndicator"
-      ],
-      "scopeLabels": [
-        "corner-tree-table",
-        "unmarked-reconstruction-product"
-      ],
-      "note": "CornerFactors.lean:44–47. Equals one precisely for an upper passage; not an index for a Q factor.",
-      "role": "definition",
-      "match": [
-        "t_\\sigma"
-      ]
-    },
-    {
-      "id": "local-unmarked-reconstruction-series",
-      "tex": "H_{\\delta,\\zeta}(\\mathbf z)",
-      "title": "Reconstruction series with prescribed corner marks",
-      "qualifiedNames": [
-        "GinibreProducts.Ribbon.RetainedCornerForestDecoder.natCard_packetAt",
-        "GinibreProducts.Ribbon.natCard_pointedCorner_eq_coeff_derivative",
-        "GinibreProducts.Ribbon.natCard_fixedCornerPointings"
-      ],
-      "scopeLabels": [
-        "unmarked-reconstruction-product"
-      ],
-      "note": "For a fixed independently restored edge plan, corner grades sum to the face powers and every mark stays in its prescribed retained corner. The exact finite count is the product of its local corner coefficients and marked-corner grades.",
-      "role": "component",
-      "match": [
-        "H_{\\delta,\\zeta}(\\mathbf z)",
-        "H_{\\delta,\\zeta}"
-      ]
-    },
-    {
-      "id": "series-fuss-catalan",
-      "tex": "F_K",
-      "title": "Fuss–Catalan tree series",
-      "qualifiedNames": [
-        "GinibreProducts.fussCatalanSeriesOver",
-        "GinibreProducts.fussCatalanSeries",
-        "GinibreProducts.Series.TreeContour.contourSeries_eq_fussCatalanSeries"
-      ],
-      "scopeLabels": [
-        "uniform-analysis-section",
-        "chain-kernel-analysis",
-        "uniform-fuss-estimates",
-        "fixed-diagram-limit-subsection"
-      ],
-      "note": "The formal power series over a coefficient semiring is fussCatalanSeriesOver R K; fussCatalanSeries has natural coefficients. The contour-count identity identifies this canonical series with the actual colored attached-tree enumeration. The formal definition itself is not an analytic evaluation theorem.",
-      "role": "definition",
-      "match": [
-        "F_K"
-      ]
-    },
-    {
-      "id": "series-fuss-in-u",
-      "tex": "F_K(u)",
-      "title": "Tree series in the first formal variable",
-      "qualifiedNames": [
-        "GinibreProducts.bivariateFussLeft",
-        "GinibreProducts.bivariateUMap"
-      ],
-      "scopeLabels": [
-        "chain-kernel-analysis",
-        "chain-matrix-inverse",
-        "positive-kernel-split"
-      ],
-      "note": "bivariateFussLeft is the embedding of the one-variable Fuss series into the outer u variable of PowerSeries (PowerSeries R). The paper temporarily calls this f; do not attach a global link to the generic letter f.",
-      "role": "definition",
-      "match": [
-        "F_K(u)"
-      ]
-    },
-    {
-      "id": "series-fuss-in-v",
-      "tex": "F_K(v)",
-      "title": "Tree series in the second formal variable",
-      "qualifiedNames": [
-        "GinibreProducts.bivariateFussRight",
-        "GinibreProducts.bivariateVMap"
-      ],
-      "scopeLabels": [
-        "chain-kernel-analysis",
-        "chain-matrix-inverse",
-        "positive-kernel-split"
-      ],
-      "note": "bivariateFussRight embeds the canonical series in the coefficient-ring v variable. The paper temporarily calls it g; this mapping is for the full F_K(v) expression, not for every occurrence of a generic g.",
-      "role": "definition",
-      "match": [
-        "F_K(v)"
-      ]
     },
     {
       "id": "series-critical-radius",
@@ -786,12 +317,7 @@
         "GinibreProducts.rho_mul_tau_pow_K"
       ],
       "scopeLabels": [
-        "uniform-analysis-section",
-        "chain-kernel-analysis",
-        "positive-kernel-split",
-        "uniform-fuss-estimates",
-        "chain-coefficient-bounds",
-        "fixed-diagram-limit-subsection"
+        "eq:normalization"
       ],
       "note": "rho K is defined as (lambda K)^(-1), with lambda K=(K+1)^(K+1)/K^K. Analytic identities and positivity in this section use K>0; the generic Lean definition alone also has values at K=0 that are outside the paper's regime.",
       "role": "definition",
@@ -809,383 +335,13 @@
         "GinibreProducts.tsum_fussCatalanSeriesOver_pow_critical"
       ],
       "scopeLabels": [
-        "uniform-analysis-section",
-        "chain-kernel-analysis",
-        "positive-kernel-split",
-        "uniform-fuss-estimates",
-        "chain-coefficient-bounds",
-        "fixed-diagram-limit-subsection"
+        "lem:tree-full"
       ],
       "note": "tau K=(K+1)/K is a scalar definition. The linked tsum theorems separately prove that it is the convergent critical coefficient sum of F_K, and that powers have critical mass tau^nu; the equality F_K(rho_K)=tau_K is not merely definitional.",
       "role": "definition",
       "match": [
         "\\tau_K"
       ]
-    },
-    {
-      "id": "series-theta",
-      "tex": "\\Theta_\\ell",
-      "title": "Finite divided-difference polynomial",
-      "qualifiedNames": [
-        "GinibreProducts.thetaLower",
-        "GinibreProducts.sub_mul_thetaLower",
-        "GinibreProducts.thetaLower_self"
-      ],
-      "scopeLabels": [
-        "chain-kernel-analysis",
-        "chain-matrix-inverse",
-        "positive-kernel-split"
-      ],
-      "note": "Paper Theta_ell(f,g) is thetaLower (ell+1) f g. Paper Theta_{-1}=0 corresponds to thetaLower 0. The finite sum remains defined at f=g; thetaLower_self gives (ell+1)*f^ell without division.",
-      "role": "definition",
-      "match": [
-        "\\Theta_\\ell",
-        "\\Theta_m",
-        "\\Theta_K",
-        "\\Theta_{K-1}",
-        "\\Theta_{a-1}",
-        "\\Theta_{b-1}"
-      ]
-    },
-    {
-      "id": "series-chain-matrix",
-      "tex": "\\mathsf M_K",
-      "title": "Actual coefficientwise block-chain matrix",
-      "qualifiedNames": [
-        "GinibreProducts.bivariateFussChain",
-        "GinibreProducts.chainFormalMatrix",
-        "GinibreProducts.matrixFormalBlockChain_eq_mul_inverse"
-      ],
-      "scopeLabels": [
-        "uniform-analysis-section",
-        "chain-coefficient-bounds",
-        "chain-kernel-analysis",
-        "chain-matrix-inverse",
-        "edge-split-subsection"
-      ],
-      "note": "The actual series is constructed by coefficientwise finite geometric sums and is then proved equal to B*(1-D*B)^(-1). Manuscript entries have original lower colors 0<=i,j<K. Set one-based a=K-i,b=K-j; the Lean Fin K values are a-1,b-1. The reversed entries used only in the matrix proof are widehat M_ab=M_(K-a,K-b). This is a formal series matrix, not a matrix of finite critical masses.",
-      "role": "definition",
-      "match": [
-        "\\mathsf M_K"
-      ]
-    },
-    {
-      "id": "series-reversed-chain-entry",
-      "tex": "\\widehat M_{ab}",
-      "title": "Chain entry in distance-from-top indices",
-      "qualifiedNames": [
-        "GinibreProducts.bivariateFussChain",
-        "GinibreProducts.bivariateFussChain_entry",
-        "GinibreProducts.Decorations.lowerColorChainEquiv_one_based"
-      ],
-      "scopeLabels": [
-        "chain-matrix-inverse",
-        "chain-matrix-entry",
-        "positive-kernel-split",
-        "chain-coefficient-bounds"
-      ],
-      "note": "For Lean a,b : Fin K, the paper's one-based indices are a.val+1,b.val+1. The displayed entry theorem uses a coefficientwise divided difference of z*F_K(z)^r. A continuity theorem for analytic numerical evaluation is not its type.",
-      "role": "definition",
-      "match": [
-        "\\widehat M_{ab}"
-      ]
-    },
-    {
-      "id": "series-turning-matrix",
-      "tex": "\\mathsf D_K",
-      "title": "Diagonal lower-turn generating matrix",
-      "qualifiedNames": [
-        "GinibreProducts.chainTurningMatrix",
-        "GinibreProducts.Decorations.lowerColorChainEquiv_turning_exponent"
-      ],
-      "scopeLabels": [
-        "chain-kernel-analysis",
-        "chain-matrix-inverse",
-        "matrix-determinant"
-      ],
-      "note": "The Lean diagonal entry is p^(K-a.val), with p=f*g. For paper distance a=a.val+1 this is (fg)^(K+1-a); in the original lower color i it is (fg)^(i+1).",
-      "role": "definition",
-      "match": [
-        "\\mathsf D_K"
-      ]
-    },
-    {
-      "id": "series-chain-continuant",
-      "tex": "\\Theta_K-fg\\Theta_{K-1}",
-      "title": "Chain determinant polynomial",
-      "qualifiedNames": [
-        "GinibreProducts.chainContinuant",
-        "GinibreProducts.chainTridiagonal_det",
-        "GinibreProducts.chainContinuant_self"
-      ],
-      "scopeLabels": [
-        "chain-matrix-inverse",
-        "matrix-determinant",
-        "tridiagonal-H"
-      ],
-      "note": "chainContinuant K f g is exactly thetaLower(K+1) f g-f*g*thetaLower K f g. Its diagonal value is f^K*((K+1)-K*f), which remains meaningful when f=g; it should not be interpreted as division by f-g.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "series-b-generating-series",
-      "tex": "zF_K(z)^K",
-      "title": "Generating series for singular coefficients",
-      "qualifiedNames": [
-        "GinibreProducts.fussCatalanBSeries"
-      ],
-      "scopeLabels": [
-        "chain-kernel-analysis",
-        "critical-coefficient",
-        "uniform-fuss-estimates"
-      ],
-      "note": "fussCatalanBSeries K is X*fussCatalanSeriesOver R K^K. Its constant coefficient is zero. The source definition represents this formal product; this symbol link does not separately claim that a displayed inverse identity was used as its definition.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "series-b-coefficients",
-      "tex": "b_{K,m}",
-      "title": "Singular chain coefficient",
-      "qualifiedNames": [
-        "GinibreProducts.fussCatalanBCoefficient",
-        "GinibreProducts.fussCatalanBCoefficient_zero",
-        "GinibreProducts.fussCatalanBCoefficient_closed"
-      ],
-      "scopeLabels": [
-        "critical-coefficient",
-        "uniform-fuss-estimates",
-        "B-coefficient",
-        "B-upper-bound",
-        "B-asymptotic",
-        "chain-coefficient-bounds"
-      ],
-      "note": "The coefficient of z^m in z*F_K(z)^K, with b_{K,0}=0. The closed formula theorem requires positive K,m and uses natural-number subtraction in ((K+1)*m-1), whose denominator is proved nonzero in that regime.",
-      "role": "definition",
-      "match": [
-        "b_{K,m}",
-        "b_{K,x+y}",
-        "b_{K,p+q}",
-        "b_{K,n-r-s}"
-      ]
-    },
-    {
-      "id": "series-bivariate-coefficient",
-      "tex": "[u^p v^q]",
-      "title": "Coefficient in the two independent formal variables",
-      "qualifiedNames": [
-        "GinibreProducts.bivariateCoeff"
-      ],
-      "scopeLabels": [
-        "critical-coefficient",
-        "singular-entry-bound",
-        "regular-entry-bound",
-        "singular-entry-asymptotic",
-        "chain-coefficient-bounds",
-        "chain-multiplier-convolution"
-      ],
-      "note": "bivariateCoeff x y A means coeff y (coeff x A) in PowerSeries (PowerSeries R): x is the outer u degree and y is the inner v degree. Restrict this link to the bivariate extraction operator; the multivariate [mathbf z^m] notation has a different interface. The manuscript degrees p,q, and r,s in the normalized multiplier array, use exactly those same outer and inner degrees.",
-      "role": "definition",
-      "match": [
-        "[u^xv^y]",
-        "[u^{m_u}v^{m_v}]",
-        "[u^p v^q]",
-        "[u^r v^s]"
-      ]
-    },
-    {
-      "id": "series-regular-kernel",
-      "tex": "\\widehat M^{\\mathrm{reg}}_{ab}",
-      "title": "Bare regular chain-kernel part",
-      "qualifiedNames": [
-        "GinibreProducts.bivariateFussRegular",
-        "GinibreProducts.bivariateFussRegular_nonnegative"
-      ],
-      "scopeLabels": [
-        "positive-kernel-split",
-        "positive-kernel-decomposition",
-        "regular-entry-mass",
-        "regular-entry-bound",
-        "edge-split-subsection",
-        "chain-coefficient-bounds",
-        "uniform-analysis-section"
-      ],
-      "note": "The bare definition is uv*f^r*Theta_(m-1). Paper a,b equal Lean Fin values plus one. This must not be confused with LiteralBlockEdgeData.regularSeries, which also includes mandatory actual end and retained-corner prefixes. In Proposition 4.1, the original-color matrix part M^{reg}_{ij} is this bare term with one-based a=K-i,b=K-j and Lean Fin values a-1,b-1. The widehat notation later denotes the same entries in the reversed one-based coordinates.",
-      "role": "definition",
-      "match": [
-        "\\widehat M^{\\mathrm{reg}}_{ab}",
-        "\\mathsf M_K^{\\mathrm{reg}}"
-      ]
-    },
-    {
-      "id": "series-singular-kernel",
-      "tex": "\\widehat M^{\\mathrm{sing}}_{ab}",
-      "title": "Bare singular chain-kernel part",
-      "qualifiedNames": [
-        "GinibreProducts.bivariateFussChain_split",
-        "GinibreProducts.bivariateFussSingular_nonnegative"
-      ],
-      "scopeLabels": [
-        "positive-kernel-split",
-        "positive-kernel-decomposition",
-        "singular-entry-bound",
-        "singular-entry-asymptotic",
-        "edge-split-subsection",
-        "chain-coefficient-bounds",
-        "uniform-analysis-section"
-      ],
-      "note": "In the original public API this bare term is the expression bivariateFussMultiplier K a b * bivariateFussPsi K, identified in the exact split and nonnegativity statements. There is no separate bare singular-series definition under this paper name. Do not replace it with the prefixed LiteralBlockEdgeData.singularSeries. In Proposition 4.1, the original-color matrix part M^{sing}_{ij} is this bare term with one-based a=K-i,b=K-j and Lean Fin values a-1,b-1. The widehat notation later denotes the same entries in the reversed one-based coordinates.",
-      "role": "component",
-      "match": [
-        "\\widehat M^{\\mathrm{sing}}_{ab}",
-        "\\mathsf M_K^{\\mathrm{sing}}"
-      ]
-    },
-    {
-      "id": "series-normalized-fuss-coefficient",
-      "tex": "\\tau_K^{-\\nu}\\rho_K^m[z^m]F_K(z)^\\nu",
-      "title": "Critical-normalized Fuss power coefficient",
-      "qualifiedNames": [
-        "GinibreProducts.normalizedFussPowerCoefficient",
-        "GinibreProducts.tsum_normalizedFussPowerCoefficient"
-      ],
-      "scopeLabels": [
-        "uniform-fuss-estimates",
-        "uniform-F-power",
-        "uniform-F-tail"
-      ],
-      "note": "The real coefficient normalization is exactly the source definition. The total-mass theorem separately proves that it sums to one when K>0, including nu=0. The uniform bounds require nu<=c0*(K+1).",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "series-fuss-estimate-constant",
-      "tex": "C(c_0)",
-      "title": "Constant for uniform Fuss power estimates",
-      "qualifiedNames": [
-        "GinibreProducts.fussPowerBoundConstant",
-        "GinibreProducts.uniform_fuss_power_estimates"
-      ],
-      "scopeLabels": [
-        "uniform-fuss-estimates",
-        "uniform-F-power",
-        "uniform-F-tail"
-      ],
-      "note": "fussPowerBoundConstant c0=1+2*(abs c0+1)*exp(1)*sqrt(2/pi) is a concrete witness; uniform_fuss_power_estimates uses twice this value as a common coefficient-and-tail constant. The paper's C is not uniquely defined. Do not turn every generic C elsewhere into a link to this witness.",
-      "role": "definition",
-      "match": [
-        "C(c_0)"
-      ]
-    },
-    {
-      "id": "series-fixed-regular-series",
-      "tex": "H^J_{K,\\Gamma,\\zeta}",
-      "title": "Fixed regular-edge sector",
-      "qualifiedNames": [
-        "GinibreProducts.bivariateFussChain_split",
-        "GinibreProducts.Ribbon.CornerFactors.sideFactor",
-        "GinibreProducts.Ribbon.natCard_pointedCornerContourAtPeaks"
-      ],
-      "scopeLabels": [
-        "edge-split-subsection",
-        "split-marked-coefficients",
-        "decoration-sum-bound",
-        "decoration-coefficient-bound"
-      ],
-      "note": "Component mapping: singular/regular edge splitting and local marked-corner coefficients. All retained marks remain fixed; this does not use the old grouped side-mark count.",
-      "role": "component",
-      "match": [
-        "H^J_{K,\\Gamma,\\zeta}",
-        "H^{\\varnothing}_{K,\\Gamma,\\zeta}"
-      ]
-    },
-    {
-      "id": "series-decoration-leading-weight",
-      "tex": "W_\\delta",
-      "title": "Local decoration weight with marked corner exponents",
-      "qualifiedNames": [
-        "GinibreProducts.Decorations.markedRetainedGraphWeight",
-        "GinibreProducts.Decorations.markedRetainedGraphWeight_eq_indexedCorners",
-        "GinibreProducts.Decorations.markedRetainedGraphMass_eq_prod_vertex",
-        "GinibreProducts.Decorations.markedRetainedGraphMass_leading",
-        "GinibreProducts.Decorations.markedBivalentColorMass_sum"
-      ],
-      "scopeLabels": [
-        "fixed-diagram-limit-subsection",
-        "decoration-sum-bound",
-        "critical-level-sum",
-        "fixed-diagram-limit"
-      ],
-      "note": "For leading graphs, the marks have distinct degree-two supports and the formal weight records one prescribed corner at each such vertex. The indexed-corner multiplier and finite decoration sum give (K+1)^2/2 at marked bivalent and unmarked trivalent vertices. For shared mark supports and the general coefficient envelope, these are local components only.",
-      "role": "component",
-      "match": [
-        "W_\\delta"
-      ]
-    },
-    {
-      "id": "series-singular-side-weight",
-      "tex": "(x_i+1)^{-3/4}",
-      "title": "Singular side weight in face convolutions",
-      "qualifiedNames": [
-        "GinibreProducts.singularSideWeight",
-        "GinibreProducts.sideWeight_add_le"
-      ],
-      "scopeLabels": [
-        "side-convolution-bound",
-        "side-convolution-estimate",
-        "moving-fiber-riemann"
-      ],
-      "note": "singularSideWeight n=(n+1)^(-3/4). sideWeight_add_le supplies the split of one sum-length edge weight into the two singular side weights. This is a discrete +1-shifted weight, not the raw continuum kernel y^(-3/4).",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "series-face-growth-target",
-      "tex": "\\sqrt{c+1}\\left[e\\left(1+\\frac n{c+1}\\right)\\right]^c",
-      "title": "Growth factor in the face convolution estimate",
-      "qualifiedNames": [
-        "GinibreProducts.faceGrowthTarget"
-      ],
-      "scopeLabels": [
-        "side-convolution-bound",
-        "side-convolution-estimate"
-      ],
-      "note": "faceGrowthTarget singular n sets c=(singular:Real)/4 and is exactly this expression. The separate factor C^(ell_1+ell_2) is bounded by the source's concrete 1024^(singular+regular); c is not an independent parameter in this definition.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "limits-side-lengths",
-      "tex": "y_\\sigma,\\quad y_e^u,y_e^v",
-      "title": "Side occurrences and their lengths",
-      "qualifiedNames": [
-        "GinibreProducts.Limits.RetainedGraphIntegral.sideFace",
-        "GinibreProducts.Limits.RetainedGraphIntegral.side_card"
-      ],
-      "scopeLabels": [
-        "graph-integral-definition",
-        "graph-integral",
-        "moving-fiber-riemann"
-      ],
-      "note": "Exact direct retained-map integral on all 2|E| side coordinates, with residual marked-corner lengths to power -1/2 and normalization (4 pi)^(-s). This definition and its scaling identity assert neither integrability nor the coefficient limit.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "limits-free-side-measure",
-      "tex": "dy",
-      "title": "Lebesgue measure on all side coordinates",
-      "qualifiedNames": [
-        "GinibreProducts.Limits.RetainedGraphIntegral.integral",
-        "GinibreProducts.Limits.RetainedGraphIntegral.side_card"
-      ],
-      "scopeLabels": [
-        "graph-integral-definition",
-        "graph-integral"
-      ],
-      "note": "Exact direct retained-map integral on all 2|E| side coordinates, with residual marked-corner lengths to power -1/2 and normalization (4 pi)^(-s). This definition and its scaling identity assert neither integrability nor the coefficient limit.",
-      "role": "definition",
-      "match": []
     },
     {
       "id": "limits-graph-integral",
@@ -1196,356 +352,13 @@
         "GinibreProducts.Limits.RetainedGraphIntegral.integral_eq_setIntegral"
       ],
       "scopeLabels": [
-        "graph-integral",
-        "moving-fiber-riemann",
-        "fixed-diagram-limit"
+        "eq:ft-graph-integral"
       ],
       "note": "Exact direct retained-map integral on all 2|E| side coordinates, with residual marked-corner lengths to power -1/2 and normalization (4 pi)^(-s). This definition and its scaling identity assert neither integrability nor the coefficient limit.",
       "role": "definition",
       "match": [
         "I_{\\Gamma,\\zeta}(x)",
         "I_{\\Gamma,\\zeta}"
-      ]
-    },
-    {
-      "id": "limits-leading-decoration-mass",
-      "tex": "\\sum_{\\delta:\\,\\text{all edges have blocks}}W_\\delta",
-      "title": "Total leading decoration mass",
-      "qualifiedNames": [
-        "GinibreProducts.Decorations.markedRetainedGraphWeight_eq_indexedCorners",
-        "GinibreProducts.Decorations.markedRetainedGraphMass_eq_prod_vertex",
-        "GinibreProducts.Decorations.markedRetainedGraphMass_leading",
-        "GinibreProducts.Decorations.markedBivalentColorMass_sum"
-      ],
-      "scopeLabels": [
-        "critical-level-sum",
-        "fixed-diagram-limit"
-      ],
-      "note": "For leading graphs, the marks have distinct degree-two supports and the formal weight records one prescribed corner at each such vertex. The indexed-corner multiplier and finite decoration sum give (K+1)^2/2 at marked bivalent and unmarked trivalent vertices. For shared mark supports and the general coefficient envelope, these are local components only.",
-      "role": "component",
-      "match": []
-    },
-    {
-      "id": "limits-fixed-regular-coefficient",
-      "tex": "\\rho_K^p[\\mathbf z^n]H^J_{K,\\Gamma,\\zeta}(\\mathbf z)",
-      "title": "Normalized coefficient with fixed regular-edge set",
-      "qualifiedNames": [
-        "GinibreProducts.side_convolution_estimate",
-        "GinibreProducts.normalizedFussPowerCoefficient_bound"
-      ],
-      "scopeLabels": [
-        "decoration-coefficient-bound",
-        "one-diagram-bound",
-        "split-marked-coefficients"
-      ],
-      "note": "Components for the direct marked-corner bound: the generic convolution estimate and actual retained-graph size inequality. The manuscript additionally uses the marked-corner exponent 1/2 on every face and the bivalent color gain; the old minimum-degree-three marked-side graph bound is not presented as the full result.",
-      "role": "component",
-      "match": []
-    },
-    {
-      "id": "limits-full-normalized-graph-sector",
-      "tex": "\\lambda_K^{-p}\\mathfrak F_{K,\\Gamma,\\zeta}(n)",
-      "title": "Complete normalized graph sector",
-      "qualifiedNames": [
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.Fibre",
-        "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre"
-      ],
-      "scopeLabels": [
-        "fixed-diagram-limit"
-      ],
-      "note": "Normalization of the genuine retained matching fibre and its independent local count. The new individual graph asymptotic is a separate analytic statement.",
-      "role": "component",
-      "match": []
-    },
-    {
-      "id": "limits-trivalent-profile",
-      "tex": "\\frac{I_{\\Gamma,\\zeta}(x)}{(8\\pi^{3/2})^h}",
-      "title": "Leading retained-graph profile",
-      "qualifiedNames": [
-        "GinibreProducts.Limits.RetainedGraphIntegral.integral",
-        "GinibreProducts.Decorations.markedRetainedGraphMass_leading",
-        "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.edge_eq_leading_iff"
-      ],
-      "scopeLabels": [
-        "fixed-diagram-limit"
-      ],
-      "note": "On the actual retained marked graph, |E|=3h+s is equivalent to distinct marked bivalent supports and degree three at every other vertex. The individual graph coefficient limit also uses analytic components beyond this structural criterion.",
-      "role": "component",
-      "match": []
-    },
-    {
-      "id": "limits-normalized-defect-sector",
-      "tex": "N^{-h}\\lambda_K^{-p}\\sum_{\\substack{[(\\Gamma,\\zeta)]\\\\|E(\\Gamma)|-|V(\\Gamma)|=h}}\\mathfrak F_{K,\\Gamma,\\zeta}(n)",
-      "title": "Normalized sum at a positive defect",
-      "qualifiedNames": [
-        "GinibreProducts.DefectTruncation.defectTerm",
-        "GinibreProducts.Limits.ActualFixedGraphComparison.fixedLiteralDefectSector",
-        "GinibreProducts.Limits.ActualFixedGraphComparison.defectTerm_eq_fixedLiteralDefectSector_of_count",
-        "GinibreProducts.Ribbon.TracePositiveClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
-        "GinibreProducts.ActualPositiveCounts.positiveDefectCounts",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.sum_retainedFibres_eq_sum_fullySuppressedFibres"
-      ],
-      "scopeLabels": [
-        "moderate-defect-bound",
-        "large-defect-tail",
-        "all-graph-tail"
-      ],
-      "note": "fixedLiteralDefectSector is the normalized auxiliary-S class sum, with edge counts h+1 through 3h. defectTerm_eq_fixedLiteralDefectSector_of_count and concrete positiveDefectCounts identify it with the original count. The manuscript transfers this aggregate to retained-Gamma fibres by the exact aggregate partition. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres identifies the original positive-defect count with the actual retained-Gamma fibre sum. sum_retainedFibres_eq_sum_fullySuppressedFibres identifies its total with the fully contracted-S total by two exact partitions of the same original matching carrier. Thus these aggregate bounds do not require a fibrewise secondary projection.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "limits-defect-support",
-      "tex": "\\{h:\\text{a connected Wick gluing has defect }h\\}",
-      "title": "Actual finite support of graph defects",
-      "qualifiedNames": [
-        "GinibreProducts.Ribbon.connectedGraphDefectImage",
-        "GinibreProducts.Ribbon.connectedGraphDefectCount_pos_iff_mem_image"
-      ],
-      "scopeLabels": [
-        "large-defect-tail",
-        "all-graph-tail"
-      ],
-      "note": "The support is the finite image of original connected compatible matchings under integer graph defect. It controls the same original total before or after any of the manuscript's finite partitions.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "limits-fixed-cutoff-tail",
-      "tex": "\\sum_{h\\geq H}N^{-h}\\lambda_K^{-p}\\sum_{\\substack{[(\\Gamma,\\zeta)]\\\\|E(\\Gamma)|-|V(\\Gamma)|=h}}\\mathfrak F_{K,\\Gamma,\\zeta}(n)",
-      "title": "Normalized tail from a fixed defect cutoff",
-      "qualifiedNames": [
-        "GinibreProducts.DefectTruncation.imageTail",
-        "GinibreProducts.DefectTruncation.imageTail_eq_ge_succ",
-        "GinibreProducts.DefectTruncation.defectCount_eq_zero_of_not_mem_image",
-        "GinibreProducts.Ribbon.TracePositiveClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.sum_retainedFibres_eq_sum_fullySuppressedFibres"
-      ],
-      "scopeLabels": [
-        "all-graph-tail"
-      ],
-      "note": "imageTail H is STRICTLY h>H on the actual finite defect image (DefectTruncation.lean:43–46). The paper's h≥H tail for natural H≥1 is imageTail (H−1). imageTail_eq_ge_succ gives h>H iff h≥H+1; counts outside the actual image are zero, so the finite image formula represents the full displayed sum. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres identifies the original positive-defect count with the actual retained-Gamma fibre sum. sum_retainedFibres_eq_sum_fullySuppressedFibres identifies its total with the fully contracted-S total by two exact partitions of the same original matching carrier. Thus these aggregate bounds do not require a fibrewise secondary projection.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "limits-high-defect-tail",
-      "tex": "\\sum_{h>6p}N^{-h}\\lambda_K^{-p}\\sum_{\\substack{[(\\Gamma,\\zeta)]\\\\|E(\\Gamma)|-|V(\\Gamma)|=h}}\\mathfrak F_{K,\\Gamma,\\zeta}(n)",
-      "title": "Complete high-defect tail",
-      "qualifiedNames": [
-        "GinibreProducts.DefectTruncation.imageTail",
-        "GinibreProducts.Ribbon.connectedGraphDefectImage_high_tail_uniformly_small",
-        "GinibreProducts.Ribbon.connectedGraphDefectCount_eq_zero_of_edgeCount_lt",
-        "GinibreProducts.Ribbon.TracePositiveClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.sum_retainedFibres_eq_sum_fullySuppressedFibres"
-      ],
-      "scopeLabels": [
-        "large-defect-tail",
-        "all-graph-tail"
-      ],
-      "note": "Use imageTail (6*Σj n j) with p=Σj n j. connectedGraphDefectImage_high_tail_uniformly_small states eventual uniform ε-smallness over the full power window, not literally a Tendsto of a supremum. The support theorem h≤Kp identifies the finite expression with the entire actual high tail. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres identifies the original positive-defect count with the actual retained-Gamma fibre sum. sum_retainedFibres_eq_sum_fullySuppressedFibres identifies its total with the fully contracted-S total by two exact partitions of the same original matching carrier. Thus these aggregate bounds do not require a fibrewise secondary projection.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "limits-moderate-tail",
-      "tex": "\\sum_{H<h\\leq6p}N^{-h}\\lambda_K^{-p}\\sum_{\\substack{[(\\Gamma,\\zeta)]\\\\|E(\\Gamma)|-|V(\\Gamma)|=h}}\\mathfrak F_{K,\\Gamma,\\zeta}(n)",
-      "title": "Moderate part of the defect tail",
-      "qualifiedNames": [
-        "GinibreProducts.DefectTruncation.moderateImageTail",
-        "GinibreProducts.DefectTruncation.imageTail_eq_moderate_add_filteredHigh",
-        "GinibreProducts.Ribbon.TracePositiveClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.sum_retainedFibres_eq_sum_fullySuppressedFibres"
-      ],
-      "scopeLabels": [
-        "moderate-defect-bound",
-        "all-graph-tail"
-      ],
-      "note": "Definition in Main/DefectTails.lean:26–30 keeps the strict lower cutoff H<h and integer upper cutoff h≤6p. The splitting theorem is exact but retains H<h in the high part too; replacing that high part by imageTail (6p) is a subsequent inequality. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres identifies the original positive-defect count with the actual retained-Gamma fibre sum. sum_retainedFibres_eq_sum_fullySuppressedFibres identifies its total with the fully contracted-S total by two exact partitions of the same original matching carrier. Thus these aggregate bounds do not require a fibrewise secondary projection.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "limits-uniform-tail-property",
-      "tex": "\\lim_{H\\to\\infty}\\limsup_{N\\to\\infty}\\sup_{n/a_N\\in U}\\sum_{h\\geq H}N^{-h}\\lambda_K^{-p}\\sum_{\\substack{[(\\Gamma,\\zeta)]\\\\|E(\\Gamma)|-|V(\\Gamma)|=h}}\\mathfrak F_{K,\\Gamma,\\zeta}(n)=0",
-      "title": "Uniform smallness after a fixed cutoff",
-      "qualifiedNames": [
-        "GinibreProducts.DefectTruncation.UniformImageTails",
-        "GinibreProducts.Ribbon.TracePositiveClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.sum_retainedFibres_eq_sum_fullySuppressedFibres"
-      ],
-      "scopeLabels": [
-        "all-graph-tail"
-      ],
-      "note": "The formal property is ∀η>0 ∃H₀ ∀H≥H₀, eventually N, ∀n in powerWindow, imageTail H<η (DefectTruncation.lean:222–225). It uses strict tails and an ε,M rectangle containing U, so the paper's inclusive cutoff needs the shift noted under imageTail. This is a quantifier-form encoding of the nonnegative iterated-tail limit, not a definition of its written limsup/sup expression. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres identifies the original positive-defect count with the actual retained-Gamma fibre sum. sum_retainedFibres_eq_sum_fullySuppressedFibres identifies its total with the fully contracted-S total by two exact partitions of the same original matching carrier. Thus these aggregate bounds do not require a fibrewise secondary projection.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "limits-moderate-majorant",
-      "tex": "C^h(h+1)^{-h/2+3s/2+2}",
-      "title": "Summable moderate-defect majorant",
-      "qualifiedNames": [
-        "GinibreProducts.Tails.moderateMajorant"
-      ],
-      "scopeLabels": [
-        "moderate-defect-bound",
-        "all-graph-tail"
-      ],
-      "note": "Exact real-valued definition for natural s,h in Tails/ModerateTail.lean:23–24. The formal eventual domination converts positive integer defects to h.toNat. C may be instantiated by actualModerateSectorConstant(1/(6sM),literalSectorConstant s M,s), which depends only on the fixed face count and upper window.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "limits-factorial-majorant",
-      "tex": "M_h",
-      "title": "Factorial high-defect majorant",
-      "qualifiedNames": [
-        "GinibreProducts.Tails.factorialMajorant",
-        "GinibreProducts.Tails.factorialBase"
-      ],
-      "scopeLabels": [
-        "large-defect-tail",
-        "all-graph-bound"
-      ],
-      "note": "FactorialTail.lean:30–37 defines ρ_K^p*(N⁻¹)^h*[(K+1)p(p−1)]^(p+h)/(p+h)!. Here h,p,K,N are natural; this matches the paper's M_h for h≥0 and N>0. It is an upper bound for the actual count, not that count's exact value.",
-      "role": "definition",
-      "match": [
-        "M_h"
-      ]
-    },
-    {
-      "id": "limits-matching-row-polynomial",
-      "tex": "P_p(z)",
-      "title": "Perfect-matching row polynomial",
-      "qualifiedNames": [
-        "GinibreProducts.Tails.matchingRowPolynomial",
-        "GinibreProducts.Tails.matchingPolynomial",
-        "GinibreProducts.Tails.matchingRowPolynomial_eq_matchingPolynomial"
-      ],
-      "scopeLabels": [
-        "matching-defect-identity",
-        "large-defect-tail",
-        "all-graph-bound"
-      ],
-      "note": "matchingRowPolynomial is the sum over matchings with exponent p−alternatingCycleCount; matchingPolynomial is the explicit product. matchingWeights includes j=0, whose factor is 1, and lists factors in reverse order (MatchingPolynomial.lean:158–172). The row-to-product theorem requires a slot type of cardinal 2p; do not present the explicit product definition alone as the counting identity.",
-      "role": "definition",
-      "match": [
-        "P_p(z)"
-      ]
-    },
-    {
-      "id": "limits-matching-distance",
-      "tex": "d(\\eta,\\eta')",
-      "title": "Loss of alternating components",
-      "qualifiedNames": [
-        "GinibreProducts.Tails.alternatingCycleCount",
-        "GinibreProducts.Tails.matchingTransitionPolynomial"
-      ],
-      "scopeLabels": [
-        "matching-defect-identity",
-        "large-defect-tail"
-      ],
-      "note": "There is no separate scalar declaration named matchingDistance in this pipeline: the value is p−alternatingCycleCount η η′, as used in matchingTransitionPolynomial. alternatingCycleCount counts components of the relation generated by both matching edges (AlternatingCycles.lean:31–49), including common pairs as one two-edge cycle. It is not the cycle count of the composed involutions.",
-      "role": "component",
-      "match": [
-        "d(\\eta,\\eta')"
-      ]
-    },
-    {
-      "id": "limits-boundary-matchings",
-      "tex": "\\eta_0,\\quad\\eta_{K+1}",
-      "title": "Lower and upper boundary matchings",
-      "qualifiedNames": [
-        "GinibreProducts.Probability.LayerMatchings.lowerBoundaryMatching",
-        "GinibreProducts.Probability.LayerMatchings.upperBoundaryMatching",
-        "GinibreProducts.Probability.LayerMatchings.actualFiniteMatchingChain"
-      ],
-      "scopeLabels": [
-        "matching-defect-identity",
-        "large-defect-tail"
-      ],
-      "note": "LayerMatchings.lean:92–121 uses Bool false for + and true for − on matching slots, so lower.partner(t,true)=(γt,false) and upper.partner(t,false)=(t,true). actualFiniteMatchingChain transports actual trace factors to Fin p through signedFactorLabelsEquiv and includes these two boundaries; K interior matchings give K+1 transitions.",
-      "role": "definition",
-      "match": [
-        "\\eta_0,\\quad\\eta_{K+1}"
-      ]
-    },
-    {
-      "id": "limits-local-sign-counts",
-      "tex": "a_v,\\quad b_v",
-      "title": "Decreasing first steps and adjacent decreasing pairs",
-      "qualifiedNames": [
-        "GinibreProducts.Decorations.minusCount",
-        "GinibreProducts.Decorations.adjacentMinusCount"
-      ],
-      "scopeLabels": [
-        "decoration-color-exponent"
-      ],
-      "note": "Use the incidence type P.DartsAt v and its vertexRotation. true denotes a decreasing first step in these sign functions (ColorBounds.lean:26–37). a_v is minusCount and b_v is adjacentMinusCount; the Bool convention here describes end-chain direction and is separate from graph-side incidence.",
-      "role": "definition",
-      "match": [
-        "a_v,\\quad b_v"
-      ]
-    },
-    {
-      "id": "one-face-tree-count",
-      "tex": "\\#\\{\\Upsilon\\in\\mathscr R_K^{\\mathrm{conn}}(n):h(\\Upsilon)=-1\\}",
-      "title": "Original one-face tree count",
-      "qualifiedNames": [
-        "GinibreProducts.Ribbon.connectedGraphDefectCount",
-        "GinibreProducts.Ribbon.connectedGraphDefectCount_oneTrace_tree",
-        "GinibreProducts.Ribbon.connectedGraphDefectCount_oneTrace_tree_closed"
-      ],
-      "scopeLabels": [
-        "exceptional-diagram-subsection",
-        "one-face"
-      ],
-      "note": "The first declaration defines the original matching count; the other declarations prove its Fuss–Catalan and explicit binomial evaluations for positive K,n. The count is not defined by its closed formula.",
-      "role": "definition",
-      "match": [
-        "\\#\\{\\Upsilon\\in\\mathscr R_K^{\\mathrm{conn}}(n):h(\\Upsilon)=-1\\}"
-      ]
-    },
-    {
-      "id": "one-face-cycle-count",
-      "tex": "\\#\\{\\Upsilon\\in\\mathscr R_K^{\\mathrm{conn}}(n):h(\\Upsilon)=0\\}",
-      "title": "Original one-face cycle count",
-      "qualifiedNames": [
-        "GinibreProducts.Ribbon.connectedGraphDefectCount",
-        "GinibreProducts.ActualCycleCounts.oneFaceCycleCount"
-      ],
-      "scopeLabels": [
-        "exceptional-diagram-subsection",
-        "one-face"
-      ],
-      "note": "The actual original matching count has s=1,h=0. ActualCycleCounts.lean:22–32 proves equality, after casting the natural count to rationals, with the independently defined oneFaceCycleCoefficient for K,n>0.",
-      "role": "definition",
-      "match": [
-        "\\#\\{\\Upsilon\\in\\mathscr R_K^{\\mathrm{conn}}(n):h(\\Upsilon)=0\\}"
-      ]
-    },
-    {
-      "id": "two-face-cycle-count",
-      "tex": "\\#\\{\\Upsilon\\in\\mathscr R_K^{\\mathrm{conn}}(n_1,n_2):h(\\Upsilon)=0\\}",
-      "title": "Original two-face cycle count",
-      "qualifiedNames": [
-        "GinibreProducts.Ribbon.connectedGraphDefectCount",
-        "GinibreProducts.ActualCycleCounts.twoFaceCycleCount"
-      ],
-      "scopeLabels": [
-        "exceptional-diagram-subsection",
-        "two-faces"
-      ],
-      "note": "The actual count has s=2,h=0 and labeled faces. ActualCycleCounts.lean:34–45 proves equality with twoFaceCycleCoefficient for positive K and positive powers; its orientation factor two is derived from original matchings.",
-      "role": "definition",
-      "match": [
-        "\\#\\{\\Upsilon\\in\\mathscr R_K^{\\mathrm{conn}}(n_1,n_2):h(\\Upsilon)=0\\}"
       ]
     },
     {
@@ -1558,9 +371,7 @@
         "GinibreProducts.genericCycleTraceLog_eq_neg_logOf_det_one_sub"
       ],
       "scopeLabels": [
-        "exceptional-diagram-subsection",
-        "one-face",
-        "two-faces"
+        "eq:cycle-log"
       ],
       "note": "The exact object is genericCycleTraceLog (cycleBivariateOperator K), with u the outer variable and v in the coefficient power-series ring. The first name defines the finite coefficientwise trace sum, the second supplies D_K B_K, and the third proves the determinant-log identity under zero outer constant coefficients. cycleTraceLog alone is the univariate rational specialization, so it is not by itself the exact two-variable definition.",
       "role": "definition",
@@ -1570,411 +381,73 @@
       ]
     },
     {
-      "id": "cycle-trace-log-diagonal",
-      "tex": "\\mathcal L_K(z,z)",
-      "title": "Diagonal cyclic trace logarithm",
+      "id": "model-product-matrix",
+      "tex": "P_N",
+      "title": "Ordered Ginibre product",
       "qualifiedNames": [
-        "GinibreProducts.cycleTraceLog",
-        "GinibreProducts.cycleDiagonalOperator",
-        "GinibreProducts.cycleTraceLog_eq_neg_logOf_det_one_sub"
+        "GinibreProducts.productMatrix"
       ],
       "scopeLabels": [
-        "exceptional-diagram-subsection",
-        "one-face"
+        "eq:normalization"
       ],
-      "note": "The diagonal formal operator has both face variables specialized to z. cycleTraceLog (cycleDiagonalOperator K) is the univariate formal trace sum; the determinant identity is proved, not part of the definition.",
       "role": "definition",
       "match": [
-        "\\mathcal L_K(z,z)"
-      ]
+        "P_N"
+      ],
+      "note": "productMatrix is the ordered product of the independent scaled matrices."
     },
     {
-      "id": "cycle-block-operator",
-      "tex": "\\mathsf D_K\\mathsf B_K",
-      "title": "Lower-turn followed by block operator",
+      "id": "local-edge-transfer",
+      "tex": "\\mathcal T",
+      "title": "Outward-state transition matrix",
       "qualifiedNames": [
-        "GinibreProducts.cycleBlockOperator",
-        "GinibreProducts.cycleBivariateOperator",
-        "GinibreProducts.cycleDiagonalOperator"
+        "GinibreProducts.edgeTransfer"
       ],
       "scopeLabels": [
-        "exceptional-diagram-subsection",
-        "one-face",
-        "two-faces"
+        "rt-transfer"
       ],
-      "note": "CycleEndToEnd.lean:25–27 defines chainTurningMatrix times chainBlockMatrix. cycleBivariateOperator is its independent-variable specialization, and cycleDiagonalOperator its equal-variable specialization. Matrix multiplication order agrees with the paper. The paper uses lower colors i=0,...,K-1. Lean's reversed chain coordinates are a=K-i-1; the operators agree after the corresponding simultaneous row/column permutation (conjugation). This product notation is also used in open chains, so it is not linked automatically to a specifically cyclic specialization.",
+      "role": "definition",
+      "match": [],
+      "note": "Transfer between successive color steps, weighted by the two internal corner factors."
+    },
+    {
+      "id": "local-edge-kernel",
+      "tex": "\\mathcal E_{s,t}",
+      "title": "Edge kernel",
+      "qualifiedNames": [
+        "GinibreProducts.edgeKernel"
+      ],
+      "scopeLabels": [
+        "rt-edge-kernel"
+      ],
+      "role": "definition",
+      "match": [
+        "\\mathcal E"
+      ],
+      "note": "The second outward state is reversed when reading the chain from its first endpoint."
+    },
+    {
+      "id": "series-raney-number",
+      "tex": "R_K(m,d)",
+      "title": "Raney coefficient",
+      "qualifiedNames": [
+        "GinibreProducts.coeff_fussCatalanSeriesOver_pow_closed"
+      ],
+      "scopeLabels": [
+        "eq:raney"
+      ],
       "role": "component",
-      "match": []
-    },
-    {
-      "id": "cycle-lower-turn-number",
-      "tex": "r",
-      "title": "Number of lower turns on the remaining cycle",
-      "qualifiedNames": [
-        "GinibreProducts.Ribbon.TraceCorePruning.cycleLowerCount",
-        "GinibreProducts.Ribbon.TraceCycleFiniteCuts.turns"
-      ],
-      "scopeLabels": [
-        "exceptional-diagram-subsection"
-      ],
-      "note": "TraceCycleBlocks.lean:37 counts lower vertices of the cycle remaining after tree removal; TraceCycleFiniteCuts.lean:28–29 extracts that count from the original matching. This local r is not the Laurent index ell in Proposition 6.2. The correspondence is restricted to the exceptional-cycle construction, since r has unrelated uses elsewhere.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "one-face-cycle-trace-coefficient",
-      "tex": "\\frac n2[z^n]\\mathcal L_K(z,z)",
-      "title": "One-face marked trace-log coefficient",
-      "qualifiedNames": [
-        "GinibreProducts.oneFaceCycleFromTrace",
-        "GinibreProducts.oneFaceCutWeight"
-      ],
-      "scopeLabels": [
-        "exceptional-diagram-subsection",
-        "one-face"
-      ],
-      "note": "CycleLog.lean:64–65 defines the algebraic trace coefficient, and oneFaceCutWeight gives n/(2r) per cut chain. These definitions do not assert equality to original Wick matchings; that requires ActualCycleCounts.oneFaceCycleCount and its actual cut-packet suppliers.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "two-face-cycle-trace-coefficient",
-      "tex": "2n_1n_2[u^{n_1}v^{n_2}]\\mathcal L_K(u,v)",
-      "title": "Two-face marked trace-log coefficient",
-      "qualifiedNames": [
-        "GinibreProducts.twoFaceCycleFromTrace",
-        "GinibreProducts.twoVariableCycleTraceLogCoefficient",
-        "GinibreProducts.twoFaceCutWeight"
-      ],
-      "scopeLabels": [
-        "exceptional-diagram-subsection",
-        "two-faces"
-      ],
-      "note": "CycleLog.lean:87–98 defines the finite bivariate trace coefficient and mark factor 2n1n2. This is an algebraic coefficient definition; the original-count equality is proved separately. The Boolean orientation equivalence derives the factor two.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "one-face-tree-explicit-coefficient",
-      "tex": "\\frac{1}{Kn+1}\\binom{(K+1)n}{n}",
-      "title": "Explicit Fuss–Catalan tree coefficient",
-      "qualifiedNames": [
-        "GinibreProducts.oneFaceTreeCoefficient",
-        "GinibreProducts.fussCatalanCoefficient",
-        "GinibreProducts.oneFaceTreeCoefficient_eq_fussCatalan"
-      ],
-      "scopeLabels": [
-        "exceptional-diagram-subsection",
-        "one-face"
-      ],
-      "note": "oneFaceTreeCoefficient is real-valued binomial/(Kn+1), while fussCatalanCoefficient is the natural recursively counted coefficient. Their equality after casting is a theorem. The original-count equality remains a separate tree-count theorem. This entry is for the displayed coefficient expression, not an invented paper symbol.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "one-face-cycle-explicit-coefficient",
-      "tex": "\\frac{K(K+1)}{2}[t^{n-2}]\\frac{(1+t)^{(K+1)n-1}}{1-Kt}",
-      "title": "Explicit one-face cycle coefficient",
-      "qualifiedNames": [
-        "GinibreProducts.oneFaceCycleCoefficient",
-        "GinibreProducts.oneFaceCycleCoefficient_eq_generatingFunction",
-        "GinibreProducts.oneFaceCycleCoefficient_one"
-      ],
-      "scopeLabels": [
-        "exceptional-diagram-subsection",
-        "one-face"
-      ],
-      "note": "CycleCoefficients.lean:22–25 defines a rational finite binomial sum independently of geometry. The generating-function identity is stated for n>=2 because Lean natural subtraction does not implement negative-degree coefficient extraction. The n=1 zero case is the separate oneFaceCycleCoefficient_one theorem. This entry links the RHS expression only, not C by definition.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "two-face-cycle-explicit-coefficient",
-      "tex": "2\\sum_{\\ell=1}^{\\min\\{n_1,Kn_2\\}}\\ell\\binom{(K+1)n_1}{n_1-\\ell}\\binom{(K+1)n_2}{n_2+\\ell}",
-      "title": "Explicit two-face cycle coefficient",
-      "qualifiedNames": [
-        "GinibreProducts.twoFaceCycleCoefficient"
-      ],
-      "scopeLabels": [
-        "exceptional-diagram-subsection",
-        "two-faces"
-      ],
-      "note": "CycleCoefficients.lean:46–50 defines precisely this rational finite sum, including min(n1,K*n2), independently of original matchings. The original-count identity is ActualCycleCounts.twoFaceCycleCount.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "two-face-cycle-closed-form",
-      "tex": "\\frac{2Kn_1n_2}{(K+1)(n_1+n_2)}\\binom{(K+1)n_1}{n_1}\\binom{(K+1)n_2}{n_2}",
-      "title": "Closed two-face cycle coefficient",
-      "qualifiedNames": [
-        "GinibreProducts.twoFaceCycleClosedForm",
-        "GinibreProducts.twoFaceCycleCoefficient_eq_closedForm"
-      ],
-      "scopeLabels": [
-        "exceptional-diagram-subsection",
-        "two-faces"
-      ],
-      "note": "The first name defines the rational closed expression; the second proves equality with the cutoff sum for K,n1,n2>0 by telescoping. Equality with original counts additionally uses ActualCycleCounts.twoFaceCycleCount.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "one-face-tree-normalized-term",
-      "tex": "N\\lambda_K^{-n}\\#\\{\\Upsilon\\in\\mathscr R_K^{\\mathrm{conn}}(n):h(\\Upsilon)=-1\\}",
-      "title": "Normalized one-face tree contribution",
-      "qualifiedNames": [
-        "GinibreProducts.oneFaceTreeTerm",
-        "GinibreProducts.ActualTreeComparison.defectTerm_neg_one_eq_oneFaceTreeTerm"
-      ],
-      "scopeLabels": [
-        "exceptional-diagram-subsection",
-        "one-face"
-      ],
-      "note": "oneFaceTreeTerm is defined using the explicit tree coefficient. The second theorem identifies it with the actual original defect-minus-one term for s=1 and proves zero for several positive faces. This is a composed identification, not a change to the count definition.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "one-face-cycle-normalized-term",
-      "tex": "\\lambda_K^{-n}\\#\\{\\Upsilon\\in\\mathscr R_K^{\\mathrm{conn}}(n):h(\\Upsilon)=0\\}",
-      "title": "Normalized one-face cycle contribution",
-      "qualifiedNames": [
-        "GinibreProducts.oneFaceCycleTerm",
-        "GinibreProducts.ActualCycleCounts.oneFaceCycleCount",
-        "GinibreProducts.ActualCycleComparison.defectTerm_zero_eq_oneFaceCycleTerm"
-      ],
-      "scopeLabels": [
-        "exceptional-diagram-subsection",
-        "one-face"
-      ],
-      "note": "oneFaceCycleTerm is the normalized explicit rational coefficient. ActualCycleCounts supplies its original-count identity. The ActualCycleComparison transfer theorem has an explicit hOne parameter, supplied by that count theorem.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "two-face-cycle-normalized-term",
-      "tex": "\\lambda_K^{-n_1-n_2}\\#\\{\\Upsilon\\in\\mathscr R_K^{\\mathrm{conn}}(n_1,n_2):h(\\Upsilon)=0\\}",
-      "title": "Normalized two-face cycle contribution",
-      "qualifiedNames": [
-        "GinibreProducts.twoFaceCycleTerm",
-        "GinibreProducts.twoFaceCycleClosedTerm",
-        "GinibreProducts.ActualCycleCounts.twoFaceCycleCount"
-      ],
-      "scopeLabels": [
-        "exceptional-diagram-subsection",
-        "two-faces"
-      ],
-      "note": "The first two definitions normalize the explicit finite sum and the closed form, respectively. twoFaceCycleTerm_eq_closed identifies them for positive arguments. Their identification with the original matching count uses ActualCycleCounts.twoFaceCycleCount.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "one-face-tree-critical-profile",
-      "tex": "\\frac{1}{2\\sqrt\\pi\\,x^{3/2}}",
-      "title": "Universal one-face tree profile",
-      "qualifiedNames": [
-        "GinibreProducts.oneFaceTreeCriticalProfile",
-        "GinibreProducts.ActualTreeComparison.treeCriticalProfile"
-      ],
-      "scopeLabels": [
-        "exceptional-diagram-subsection",
-        "one-face"
-      ],
-      "note": "TreeUniform.lean:22–23 defines the scalar profile exactly. ActualTreeComparison.treeCriticalProfile extends it to positive face vectors by using the sum only when s=1, and zero otherwise.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "one-face-cycle-critical-profile",
-      "tex": "\\frac14",
-      "title": "Universal one-face cycle profile",
-      "qualifiedNames": [
-        "GinibreProducts.ActualCycleComparison.cycleCriticalProfile"
-      ],
-      "scopeLabels": [
-        "exceptional-diagram-subsection",
-        "one-face"
-      ],
-      "note": "The s=1 branch of cycleCriticalProfile is exactly 1/4; the s=2 branch uses twoFaceCycleCriticalProfile and all other branches are zero. There is no separate named scalar oneFaceCycleCriticalProfile declaration.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "two-face-cycle-critical-profile",
-      "tex": "\\frac{\\sqrt{n_1n_2}}{\\pi(n_1+n_2)}",
-      "title": "Universal two-face cycle profile",
-      "qualifiedNames": [
-        "GinibreProducts.twoFaceCycleCriticalProfile",
-        "GinibreProducts.twoFaceCycleCriticalProfile_scale",
-        "GinibreProducts.ActualCycleComparison.cycleCriticalProfile"
-      ],
-      "scopeLabels": [
-        "exceptional-diagram-subsection",
-        "two-faces"
-      ],
-      "note": "CycleClosedAsymptotic.lean:26–27 defines sqrt(x*y)/(pi*(x+y)); applied to n1,n2 it is the paper's displayed profile. Its scale invariance identifies the same expression at n1/a_N,n2/a_N. The two-face real orientation multiplicity is already included.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "one-face-cycle-binomial-law",
-      "tex": "Y_{K,n}",
-      "title": "Binomial law used for the one-face cycle coefficient",
-      "qualifiedNames": [
-        "GinibreProducts.cycleBinomialLaw",
-        "GinibreProducts.cycleTrials",
-        "GinibreProducts.cycleSuccessProb"
-      ],
-      "scopeLabels": [
-        "exceptional-diagram-subsection",
-        "one-face"
-      ],
-      "note": "BinomialCDF.lean:19–32 defines the law on natural outcomes with trials (K+1)n-1 and success probability 1/(K+1). Lean formalizes the distribution measure rather than introducing a random variable named Y.",
-      "role": "definition",
       "match": [
-        "Y_{K,n}"
-      ]
-    },
-    {
-      "id": "one-face-cycle-binomial-cdf",
-      "tex": "\\mathbb P\\{Y_{K,n}\\leq n-2\\}",
-      "title": "Measured lower binomial tail",
-      "qualifiedNames": [
-        "GinibreProducts.cycleBinomialCDF",
-        "GinibreProducts.cycleBinomialCDF_eq_sum",
-        "GinibreProducts.oneFaceCycleCoefficient_eq_half_binomialCDF"
+        "R_K(m,d)",
+        "R_K(p+q,1)",
+        "R_K(n_r-T_r,D_r)"
       ],
-      "scopeLabels": [
-        "exceptional-diagram-subsection",
-        "one-face"
-      ],
-      "note": "cycleBinomialCDF uses the natural event Iio(n-1), which is empty at n=1 and otherwise exactly outcomes 0,...,n-2. The half-CDF identity is for the explicit coefficient; original counts also require ActualCycleCounts.oneFaceCycleCount.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "two-face-binomial-product",
-      "tex": "A_\\ell",
-      "title": "Zero-extended product in the two-face telescoping proof",
-      "qualifiedNames": [
-        "GinibreProducts.twoFaceCycleBinomialTermNat",
-        "GinibreProducts.twoFaceCycleBinomial_ratio"
-      ],
-      "scopeLabels": [
-        "exceptional-diagram-subsection",
-        "two-faces"
-      ],
-      "note": "The natural summand is explicitly zero when ell>n1; otherwise it is the displayed product. Its second binomial automatically vanishes when ell>K*n2. This avoids saturated natural subtraction outside the intended support. The ratio theorem includes support boundaries.",
-      "role": "definition",
-      "match": [
-        "A_\\ell"
-      ]
-    },
-    {
-      "id": "exceptional-stirling-relative-error",
-      "tex": "1+O(n^{-1})",
-      "title": "Factor-uniform relative Stirling correction",
-      "qualifiedNames": [
-        "GinibreProducts.choose_uniform_stirling_relative_error",
-        "GinibreProducts.oneFaceTreeTerm_pointwise_bound"
-      ],
-      "scopeLabels": [
-        "one-face",
-        "two-faces"
-      ],
-      "note": "choose_uniform_stirling_relative_error gives the explicit binomial relative-error bound 1/(3n) for every positive K,n. The tree expression also needs its Kn+1 denominator correction. This entry concerns the exceptional Stirling formulas; unrelated O(n^-1) terms are not linked to it.",
-      "role": "component",
-      "match": []
-    },
-    {
-      "id": "normalized-power-vector",
-      "tex": "x=(x_j)_{j=1}^s",
-      "title": "Normalized vector of powers",
-      "qualifiedNames": [
-        "GinibreProducts.ProfileComparison.normalizedPowers"
-      ],
-      "scopeLabels": [
-        "wishart-section",
-        "wishart-comparison-subsection"
-      ],
-      "note": "normalizedPowers N K n is j |-> (n j)/edgeScale N K, exactly n/a_N. This definition is also used by the actual exceptional profile comparison theorems.",
-      "role": "definition",
-      "match": []
-    },
-    {
-      "id": "matched-power-vector",
-      "tex": "\\widehat n",
-      "title": "Matched integer powers",
-      "qualifiedNames": [
-        "GinibreProducts.matchedPowers",
-        "GinibreProducts.matchedPower"
-      ],
-      "scopeLabels": [
-        "wishart-section",
-        "wishart-comparison-subsection"
-      ],
-      "note": "matchedPower K n is the natural floor of matchRatio K*n, and matchedPowers applies it coordinatewise. For positive paper arguments and eventual windows this is the displayed floor. No new matched-power definition is introduced in Section 6.",
-      "role": "definition",
-      "match": [
-        "\\widehat n"
-      ]
-    },
-    {
-      "id": "matched-normalized-power-vector",
-      "tex": "\\widehat x",
-      "title": "Normalized matched power vector",
-      "qualifiedNames": [
-        "GinibreProducts.ProfileComparison.normalizedPowers",
-        "GinibreProducts.matchedPowers",
-        "GinibreProducts.ProfileComparison.normalizedPowers_matched_eventually_dist_lt"
-      ],
-      "scopeLabels": [
-        "wishart-section",
-        "wishart-comparison-subsection"
-      ],
-      "note": "This is normalizedPowers N 1 (matchedPowers K n), a composition of two definitions, not a separate named Lean definition. The third theorem supplies the uniform vanishing floor error in the maximum metric.",
-      "role": "definition",
-      "match": [
-        "\\widehat x"
-      ]
-    },
-    {
-      "id": "moving-power-window",
-      "tex": "[\\varepsilon,M]^s",
-      "title": "Positive compact normalized-power window",
-      "qualifiedNames": [
-        "GinibreProducts.powerWindow",
-        "GinibreProducts.tracePowerWindow",
-        "GinibreProducts.ProfileComparison.timeBox"
-      ],
-      "scopeLabels": [
-        "wishart-section",
-        "wishart-comparison-subsection"
-      ],
-      "note": "powerWindow imposes positive integer powers and epsilon<=n_j/edgeScale<=M. tracePowerWindow packages this moving integer set; timeBox is the corresponding compact box of real coordinates. A real box alone is not the integer admissible set.",
-      "role": "component",
-      "match": []
-    },
-    {
-      "id": "ribbon-retained-bivalent-count",
-      "tex": "b",
-      "title": "Retained degree-two vertices",
-      "qualifiedNames": [
-        "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.bivalentCount",
-        "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.bivalentCount_le_marks"
-      ],
-      "scopeLabels": [
-        "reduced-graph-lemma"
-      ],
-      "note": "The actual retained-map degree theorems prove b<=s, the upper bounds V<=2h+b and E<=3h+b, the deficit identity, and the higher-vertex trivalence criterion. The positive-defect theorem assumes that not every vertex has degree two, matching the manuscript's excluded cycle sector. The displayed lower bounds follow from existence of a higher vertex and E-V=h. The old minimum-degree-three DegreeBounds theorems apply to auxiliary S.",
-      "role": "definition",
-      "match": []
+      "note": "Coefficient of degree m in the d-th power of the Fuss–Catalan function."
     }
   ],
   "equations": [
     {
-      "label": "normalizations",
+      "label": "eq:normalization",
       "qualifiedNames": [
         "GinibreProducts.lambda",
         "GinibreProducts.alpha",
@@ -1985,64 +458,7 @@
       "note": "Exact four definitions at Model/Definitions.lean:46–60. Lean writes inverse-to-natural-power for lambda^(−n)."
     },
     {
-      "label": "navigation-model-matrices",
-      "qualifiedNames": [
-        "GinibreProducts.rawMatrix",
-        "GinibreProducts.scaledMatrix",
-        "GinibreProducts.productMatrix",
-        "GinibreProducts.gramMatrix"
-      ],
-      "role": "definition",
-      "note": "The definitions give Gaussian entries, N^(-1/2) scaling, the increasing ordered product, and its product with its transpose. The manuscript now writes these factors directly in Q_N instead of introducing a separate product-matrix symbol. This is definition unfolding; factor indices are zero based in Lean and order/normalization are unchanged.",
-      "targetId": "paper-display-007",
-      "targetTexSha256": "fbde59a268aba525d577606648a0c9164d5357f65e908d278b62f2a7b4ac4d58"
-    },
-    {
-      "label": "navigation-wishart-model",
-      "qualifiedNames": [
-        "GinibreProducts.gramMatrix",
-        "GinibreProducts.normalizedTrace",
-        "GinibreProducts.lambda_one"
-      ],
-      "role": "definition",
-      "note": "The matrix and trace definitions are specialized at K=1. lambda_one gives the spectral edge 4; the entry scaling gives N^(-1) G Gᵀ.",
-      "targetId": "paper-display-013",
-      "targetTexSha256": "1855345874800cc4831c69def530b8fb796891a6e207a848eb8ba4e2713fd9b9"
-    },
-    {
-      "label": "navigation-match-ratio",
-      "qualifiedNames": [
-        "GinibreProducts.matchRatio"
-      ],
-      "role": "definition",
-      "note": "matchRatio is defined as alpha(1)/alpha(K). The expanded elementary expression is a mathematical simplification; this link is to the ratio definition, not a separate theorem displaying that simplification.",
-      "targetId": "paper-display-016",
-      "targetTexSha256": "07cd73583e50eeff2c64317b50b0ac90ba65c6261270affa4d02b4c40861ffaf"
-    },
-    {
-      "label": "same-edge-coordinate",
-      "qualifiedNames": [
-        "GinibreProducts.matchedPower_normalized_error",
-        "GinibreProducts.matchedPower_eq_int_floor",
-        "GinibreProducts.edgeScale_matchRatio"
-      ],
-      "role": "identity",
-      "note": "Model/Scales.lean:79–122 gives the stronger uniform error bound <1/edgeScale N 1, plus natural/integer floor agreement. Its substitution edgeScale N 1=alpha 1*N^(2/3) gives the paper's O(N^(−2/3))."
-    },
-    {
-      "label": "main-limit",
-      "qualifiedNames": [
-        "GinibreProducts.mainSupremum",
-        "GinibreProducts.mainTheoremStatement_iff_mainSupremumStatement",
-        "GinibreProducts.mainTheorem",
-        "GinibreProducts.MainSupremumStatement",
-        "GinibreProducts.CumulantTransfer.uniformlyCloseOn_moments_of_cumulants"
-      ],
-      "role": "proof",
-      "note": "mainSupremum is the closed proof of the finite-supremum formulation; mainTheorem is its equivalent epsilon/eventually formulation. The common dimension threshold precedes every admissible power vector. The proposition definition is a specification; moment/cumulant transfer is a conditional algebraic component whose exact-count inputs are supplied in Main/Theorem.lean."
-    },
-    {
-      "label": "one-Q-trace-word",
+      "label": "eq:polygon-word",
       "qualifiedNames": [
         "GinibreProducts.TraceExpansion.gramLetters",
         "GinibreProducts.TraceExpansion.traceLetters",
@@ -2053,29 +469,25 @@
       "note": "Probability/TraceExpansion.lean:249–301. Paper color labels a=1,…,K become a.val=0,…,K−1; false is untransposed and true is transposed. gramLetters_prod proves this is PPᵀ."
     },
     {
-      "label": "navigation-entry-covariance",
+      "label": "eq:real-cov",
       "qualifiedNames": [
         "GinibreProducts.integral_model_coordinateProduct_eq_sum_matchings",
         "GinibreProducts.scaledMatrix"
       ],
       "role": "component",
-      "note": "The general model-coordinate Wick theorem supplies the two-slot Kronecker covariance, and scaledMatrix supplies N^(-1). These are components of the displayed four-index formula, not a dedicated theorem with that literal conclusion.",
-      "targetId": "paper-display-037",
-      "targetTexSha256": "f2f655f9590c2e61ef7a25f8f4526b38b70e1da82bd6b5964e7da3e4947675b8"
+      "note": "The general model-coordinate Wick theorem supplies the two-slot Kronecker covariance, and scaledMatrix supplies N^(-1). These are components of the displayed four-index formula, not a dedicated theorem with that literal conclusion."
     },
     {
-      "label": "navigation-joint-cumulant-definition",
+      "label": "eq:cumulant-definition",
       "qualifiedNames": [
         "GinibreProducts.Cumulants.jointCumulant",
         "GinibreProducts.Cumulants.jointCumulant_satisfies_relation"
       ],
       "role": "component",
-      "note": "Lean defines joint cumulants by recursive partition inversion and proves their inverse moment relation. These links support the same cumulant convention; they do not literally state the displayed signed Möbius sum.",
-      "targetId": "paper-display-053",
-      "targetTexSha256": "260d920e1be8e5481be597bba02d6e095acbaa9d1a9585342f36f7428c08bb0b"
+      "note": "Lean defines joint cumulants by recursive partition inversion and proves their inverse moment relation. These links support the same cumulant convention; they do not literally state the displayed signed Möbius sum."
     },
     {
-      "label": "factorization-moment",
+      "label": "eq:wick-moment",
       "qualifiedNames": [
         "GinibreProducts.WickQuotient.mixedTraceMoment_eq_compatible_quotient_sum",
         "GinibreProducts.WickQuotient.traceNormalization_eq",
@@ -2085,7 +497,7 @@
       "note": "The paper formula is unnormalized. mixedTraceMoment_eq_sum_matchings and mixedTraceMoment_eq_compatible_quotient_sum retain the explicit spectral factor lambda(K)^(-sum n). Multiplying by the corresponding positive power of lambda recovers the displayed trace-moment identity. These are normalized components of the paper formula."
     },
     {
-      "label": "connected-cumulant-expansion",
+      "label": "eq:wick-connected",
       "qualifiedNames": [
         "GinibreProducts.Cumulants.jointCumulant_traceSubsetMoment_univ_eq_compatible_connected_quotient_sum",
         "GinibreProducts.Ribbon.traceGraph_dimensionWeight_eq_zpow"
@@ -2094,7 +506,7 @@
       "note": "The paper formula is for unnormalized traces. The connected Gaussian-cumulant and graph-weight identities retain spectral normalization. The linked scaling and dimension-weight components give the displayed connected expansion after restoring the lambda factor."
     },
     {
-      "label": "cumulant-convention",
+      "label": "eq:moment-cumulant",
       "qualifiedNames": [
         "GinibreProducts.Cumulants.jointCumulant_partitionSum_nonempty",
         "GinibreProducts.Cumulants.partitionSum",
@@ -2104,44 +516,7 @@
       "note": "Cumulants/Finite.lean:168–173 proves the finite inverse partition identity for any nonempty selected set. The trace-specific theorem uses actual normalized-trace expectations. No explicit Möbius formula is needed for this inverse relation."
     },
     {
-      "label": "topological-index",
-      "qualifiedNames": [
-        "GinibreProducts.Ribbon.FiniteMultigraph.defect",
-        "GinibreProducts.Ribbon.traceGraph_defect",
-        "GinibreProducts.Ribbon.TraceReducedCore"
-      ],
-      "role": "component",
-      "note": "The direct definition and preservation concern |E|-|V|, with the scalar source parameters equal to the two cardinalities. The project proves the combinatorial Euler inequality separately; these links do not by themselves assert the paper's topological surface classification or the formula h=s−χ as an independently named surface theorem."
-    },
-    {
-      "label": "navigation-reduced-size-bounds",
-      "qualifiedNames": [
-        "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.bivalentCount_le_marks",
-        "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.defect_pos_of_not_all_degree_two",
-        "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.vertex_le_two_defect_add_bivalent",
-        "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.edge_le_three_defect_add_bivalent",
-        "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.deficit_identity",
-        "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.trivalent_higher_iff_edge_eq"
-      ],
-      "role": "component",
-      "note": "The actual retained-map degree theorems prove b<=s, the upper bounds V<=2h+b and E<=3h+b, the deficit identity, and the higher-vertex trivalence criterion. The positive-defect theorem assumes that not every vertex has degree two, matching the manuscript's excluded cycle sector. The displayed lower bounds follow from existence of a higher vertex and E-V=h. The old minimum-degree-three DegreeBounds theorems apply to auxiliary S.",
-      "targetId": "paper-display-087",
-      "targetTexSha256": "923fc2bbb391308417dd80e02c749a13486c0f2af9e53417cec37185b6dd16ca"
-    },
-    {
-      "label": "normalized-surface-cumulant-expansion",
-      "qualifiedNames": [
-        "GinibreProducts.Ribbon.jointCumulant_eq_grouped_graph_defect_sum",
-        "GinibreProducts.Ribbon.connectedGraphDefectCount",
-        "GinibreProducts.Ribbon.jointCumulant_eq_tree_cycle_positive_defects",
-        "GinibreProducts.Ribbon.TracePositiveClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres"
-      ],
-      "role": "component",
-      "note": "COMPOSED identity. The existing cumulant theorem splits the original tree/cycle cardinalities and positive defects. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres partitions each positive defect into genuine retained marked-map classes. Its fibres retain the entire original matching and actual corner marks. TraceRetainedMarkedCore preserves E-V, giving the written matrix-size weight. The matching support is finite. No single listed declaration literally states the entire tree/cycle/class-sum display."
-    },
-    {
-      "label": "fuss-catalan-tree-equation",
+      "label": "eq:tree-full-recursion",
       "qualifiedNames": [
         "GinibreProducts.fussCatalanSeries_equation",
         "GinibreProducts.constantCoeff_fussCatalanSeries",
@@ -2152,7 +527,7 @@
       "note": "The stable labeled equation defines the formal tree series by F=1+z F^(K+1) and constant coefficient one. The linked algebraic results give the equation, initial coefficient and uniqueness; the actual phased contour interpretation is supplied by the separate fuss-catalan-tree-series statement mapping."
     },
     {
-      "label": "Fuss-Catalan-coefficients",
+      "label": "eq:tree-full-coefficient",
       "qualifiedNames": [
         "GinibreProducts.fussCatalanCoefficient_closed",
         "GinibreProducts.fussCatalanCoefficient_weighted",
@@ -2162,7 +537,7 @@
       "note": "The closed theorem is Nat.choose ((K+1)*m) m divided in ℕ by K*m+1; the weighted identity proves exact divisibility. Casting therefore gives the paper's rational/real quotient, including m=0."
     },
     {
-      "label": "corner-tree-table",
+      "label": "eq:corner-full",
       "qualifiedNames": [
         "GinibreProducts.Ribbon.CornerFactors.Admissible",
         "GinibreProducts.Ribbon.CornerFactors.exposed",
@@ -2174,7 +549,7 @@
       "note": "Ribbon/CornerFactors.lean:31–42,204–214 gives the exact three ranges and three factors. Substitute f=F_K(z); the numbers of tree slots are 1,i+1,K−i+1, respectively. The table heading now says corners; its three mathematical entries are unchanged."
     },
     {
-      "label": "tree-generating-function-over-a-piece",
+      "label": "eq:chain-piece-full",
       "qualifiedNames": [
         "GinibreProducts.Ribbon.CornerFactors.pieceFactor_eq_counts",
         "GinibreProducts.Ribbon.CornerFactors.pieceFactor_eq_sidePieceFactors"
@@ -2183,297 +558,25 @@
       "note": "The product over the assigned occurrence list equals (uv)^(upperCount)*(fg)^(exposedCount), and factors into two independent single-side products."
     },
     {
-      "label": "block-preimage-series",
+      "label": "eq:marked-bound",
       "qualifiedNames": [
-        "GinibreProducts.Decorations.literalBlockKernel",
-        "GinibreProducts.Ribbon.CornerFactors.block_factor",
-        "GinibreProducts.Decorations.literalBlockKernel_eq_chainBlockMatrix"
-      ],
-      "role": "identity",
-      "note": "literalBlockKernel sums actual upper colors with max{i,k}<j≤K; block_factor gives uv(fg)^(K+j−i−k−1). The chainBlockMatrix bridge explicitly reverses both lower indices by i↦K−i−1."
-    },
-    {
-      "label": "lower-turning-generating-matrix",
-      "qualifiedNames": [
-        "GinibreProducts.chainTurningMatrix",
-        "GinibreProducts.Decorations.literalLowerTurn_eq_chainTurningMatrix"
-      ],
-      "role": "identity",
-      "note": "At the Lean Fin index with value K-i-1, the diagonal exponent K-(K-i-1) is i+1. This gives exactly the manuscript diagonal entry (F_K(u)F_K(v))^(i+1) of the turning matrix. No separate D_i alias is introduced."
-    },
-    {
-      "label": "navigation-block-sequence-weight",
-      "qualifiedNames": [
-        "GinibreProducts.Decorations.LiteralMiddleChainSeries.sum_middleChoices_pieceFactor"
+        "GinibreProducts.marked_corner_coefficient_atom_bound",
+        "GinibreProducts.marked_sideFactor_coefficient_atom_bound"
       ],
       "role": "component",
-      "note": "The theorem sums independent intermediate colors and gives B(DB)^n at reversed endpoints, with n=L-1. Each displayed factor (F_K(u)F_K(v))^(i_j+1) is the corresponding diagonal entry of D_K. It supplies the summed matrix-product step, as a component of the displayed fixed-color product.",
-      "targetId": "paper-display-173",
-      "targetTexSha256": "0f45661dfab0a270bef11a48af325a0e079848237cfdb81e31238d84b06d226b"
+      "note": "Uniform marked-corner coefficients: the upper bound includes its possible degree-one atom and keeps d/(K+1); the asymptotic has explicit relative error at most 40/m for m>=2, uniformly in K, shift and corner exponent."
     },
     {
-      "label": "chain-matrix-geometric-series",
+      "label": "eq:marked-asym",
       "qualifiedNames": [
-        "GinibreProducts.matrixFormalBlockChain",
-        "GinibreProducts.matrixFormalBlockChain_eq_mul_inverse",
-        "GinibreProducts.bivariateFussChain",
-        "GinibreProducts.Decorations.LiteralMiddleChainSeries.bivariateCoeff_prefix_fussChain"
-      ],
-      "role": "identity",
-      "note": "The stable labeled identity uses the coefficientwise finite geometric construction and its equality to B(1-DB)^(-1), under the zero constant-block hypothesis. The formal algebra and the literal nonempty block enumeration are separate components. Lean uses reversed lower-color indices; both exterior lower-turn corners remain outside the middle chain."
-    },
-    {
-      "label": "end-chain-factors",
-      "qualifiedNames": [
-        "GinibreProducts.Ribbon.CornerFactors.decreasingEnd_factor",
-        "GinibreProducts.Ribbon.CornerFactors.increasingEnd_factor",
-        "GinibreProducts.Decorations.endChainCorners"
-      ],
-      "role": "identity",
-      "note": "CornerFactors.lean:267–278 gives (fg)^c for i<c and uv(fg)^(K+j−c) for c<j≤K, i<j. The assigned end corners include the terminal lower turn and omit the retained vertex; do not use critical scalar endChainWeight as the formal series."
-    },
-    {
-      "label": "decorated-edge-preimage-series",
-      "qualifiedNames": [
-        "GinibreProducts.Decorations.LiteralBlockEdgeData.withKernel",
-        "GinibreProducts.Decorations.LiteralBlockEdgeData.fullSeries",
-        "GinibreProducts.Decorations.LiteralDirectEdgeData.series",
-        "GinibreProducts.Decorations.LiteralOpenChainCoding.endpointWordsDataEquiv"
+        "GinibreProducts.marked_shifted_fuss_coefficient_relative_error_own_index",
+        "GinibreProducts.marked_sideFactor_coefficient_relative_error"
       ],
       "role": "component",
-      "note": "The exact direct/block carrier split is formalized, and fullSeries supplies the unsplit middle chain. Important convention: the formal edge series also absorbs one assigned retained-corner factor on each side; paper G_delta_e excludes those factors. Thus these links are components of the G/H system, not a literal declaration of the displayed G alone."
+      "note": "Uniform marked-corner coefficients: the upper bound includes its possible degree-one atom and keeps d/(K+1); the asymptotic has explicit relative error at most 40/m for m>=2, uniformly in K, shift and corner exponent."
     },
     {
-      "label": "unmarked-reconstruction-product",
-      "qualifiedNames": [
-        "GinibreProducts.Ribbon.RetainedCornerForestDecoder.natCard_packetAt",
-        "GinibreProducts.Ribbon.natCard_pointedCorner_eq_coeff_derivative",
-        "GinibreProducts.Ribbon.natCard_fixedCornerPointings"
-      ],
-      "role": "component",
-      "note": "For a fixed independently restored edge plan, corner grades sum to the face powers and every mark stays in its prescribed retained corner. The exact finite count is the product of its local corner coefficients and marked-corner grades."
-    },
-    {
-      "label": "exact-marked-coefficients",
-      "qualifiedNames": [
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.fibreEquivPacketAt",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.card_fibre_eq_card_packetAt",
-        "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre",
-        "GinibreProducts.Ribbon.RetainedTracePacket.natCard_packetAt",
-        "GinibreProducts.Ribbon.natCard_pointedCorner_eq_coeff_derivative"
-      ],
-      "role": "component",
-      "note": "The genuine retained matching fibre is equivalent to independent edge unit words, corner forests and original marked occurrences, with both inverse identities. Its cardinality is the finite sum of the locally pointed corner coefficients. The displayed end/block form composes this count with the local chain-series identities."
-    },
-    {
-      "label": "edge-scale-relation",
-      "qualifiedNames": [
-        "GinibreProducts.factorRatio_edgeScale_bounds"
-      ],
-      "role": "component",
-      "note": "Direct two-sided inequality with a_N=edgeScale N K, assuming positive N,K. The source proves the exact sqrt(2) and 4 constants."
-    },
-    {
-      "label": "chain-matrix-entry",
-      "qualifiedNames": [
-        "GinibreProducts.bivariateFussChain_entry",
-        "GinibreProducts.bivariateDividedDifference_identity",
-        "GinibreProducts.matrixFormalBlockChain_eq_mul_inverse"
-      ],
-      "role": "identity",
-      "note": "Actual coefficientwise formal chain entry. Paper one-based a,b correspond to Lean a.val+1,b.val+1. The quotient is represented by bivariateDividedDifference of X*F^r; this does not assert numerical analytic continuity at u=v."
-    },
-    {
-      "label": "matrix-determinant",
-      "qualifiedNames": [
-        "GinibreProducts.chainResolvent_det_difference",
-        "GinibreProducts.chainResolvent_det",
-        "GinibreProducts.cycleBivariateOperator_det",
-        "GinibreProducts.cycleDiagonal_chainDet"
-      ],
-      "role": "component",
-      "note": "The quotient formula is proved in cross-multiplied form under tree equations and nonzero uv,fg. The continuant theorem gives the denominator determinant, the bivariate-operator theorem specializes the actual independent formal variables over Q, and the diagonal theorem separately gives F^K*((K+1)-K*F). None of these is an analytic continuity theorem; do not cancel f-g after setting f=g."
-    },
-    {
-      "label": "tridiagonal-H",
-      "qualifiedNames": [
-        "GinibreProducts.chainTridiagonal",
-        "GinibreProducts.chainDiagonal",
-        "GinibreProducts.chainTridiagonal_mul_block",
-        "GinibreProducts.chainTridiagonal_det"
-      ],
-      "role": "definition",
-      "note": "chainTridiagonal gives the displayed entries, including K=1 and the modified last diagonal. The multiplication and determinant identities connect it to diag(uv(fg)^a) times the inverse of the reversed chain matrix, as now displayed explicitly. The identity is used under the stated tree-series/nonzero hypotheses; reconstruction-series H_delta is unrelated."
-    },
-    {
-      "label": "critical-coefficient",
-      "qualifiedNames": [
-        "GinibreProducts.bivariateFussPsi_coeff",
-        "GinibreProducts.Limits.normalizedPsiCoefficient_eq"
-      ],
-      "role": "identity",
-      "note": "The displayed unnamed formal divided difference is bivariateFussPsi K. Its leading v factor is essential: for natural x,y, its coefficient is b_(K,x+y) when y>=1 and is zero on y=0. The normalized theorem multiplies by rho^(x+y); no analytic quotient at u=v is claimed."
-    },
-    {
-      "label": "positive-kernel-decomposition",
-      "qualifiedNames": [
-        "GinibreProducts.bivariateFussChain_split",
-        "GinibreProducts.bivariateFussRegular_nonnegative",
-        "GinibreProducts.bivariateFussSingular_nonnegative"
-      ],
-      "role": "identity",
-      "note": "Exact split of the actual formal chain plus nonnegativity of each separate piece. This is the bare kernel; prefixed literal-edge splitting is a distinct later identity."
-    },
-    {
-      "label": "singular-endpoint-mass",
-      "qualifiedNames": [
-        "GinibreProducts.chainMultiplier_critical",
-        "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier"
-      ],
-      "role": "identity",
-      "note": "The polynomial substitution theorem evaluates the explicit finite multiplier uv*f*g*Theta_(a-1)*Theta_(b-1) at rho,rho as rho_K^2*a*b*tau_K^(a+b), converting the paper one-based indices to Lean zero-based indices. The weighted-mass theorem proves that this value is the actual jointly summable coefficient mass. It is not a finite critical mass for the full singular chain."
-    },
-    {
-      "label": "regular-entry-mass",
-      "qualifiedNames": [
-        "GinibreProducts.chainRegular_critical",
-        "GinibreProducts.regularMassMatrix",
-        "GinibreProducts.bivariateWeightedMass_bivariateFussRegular"
-      ],
-      "role": "identity",
-      "note": "Actual regular critical mass. For zero-based a,b the exponent is a.val+b.val+1, which equals the paper's one-based a+b-1. The pair-indexed critical sum is proved, not assumed."
-    },
-    {
-      "label": "uniform-F-power",
-      "qualifiedNames": [
-        "GinibreProducts.normalizedFussPowerCoefficient_bound",
-        "GinibreProducts.uniform_fuss_power_estimates"
-      ],
-      "role": "component",
-      "note": "Uniform in positive K and natural nu,m with nu<=c0*(K+1), including zero degree and zero power. The common existential constant depends only on c0."
-    },
-    {
-      "label": "uniform-F-tail",
-      "qualifiedNames": [
-        "GinibreProducts.normalizedFussPowerCoefficient_tail_bound",
-        "GinibreProducts.uniform_fuss_power_estimates"
-      ],
-      "role": "component",
-      "note": "Literal tail over m>M, represented by an indicator inside a tsum. The combined theorem supplies one constant for coefficient and tail bounds; there is no hidden K-dependent threshold."
-    },
-    {
-      "label": "B-coefficient",
-      "qualifiedNames": [
-        "GinibreProducts.fussCatalanBCoefficient_closed",
-        "GinibreProducts.fussCatalanBCoefficient_succ"
-      ],
-      "role": "identity",
-      "note": "Exact positive-index formula; the successor identity connects b_{K,m+1} to [z^m]F_K^K. K,m>0 are required by the rational closed formula."
-    },
-    {
-      "label": "B-upper-bound",
-      "qualifiedNames": [
-        "GinibreProducts.rho_shifted_FussK_coefficient_bound_succWeight",
-        "GinibreProducts.Limits.normalizedBCoefficient_le_prefactor_sideWeight",
-        "GinibreProducts.Decorations.bCoefficientPrefactor_le_inverse_colorCount"
-      ],
-      "role": "component",
-      "note": "The shifted Fuss theorem uses source index m for the paper coefficient m+1 and gives the successor weight. Alternatively, the direct normalized-B majorant and sqrt(K)/(sqrt(2*pi)*(K+1)^(3/2)) <= 1/(K+1) give the same all-index form. Keep the coefficient shift explicit."
-    },
-    {
-      "label": "B-asymptotic",
-      "qualifiedNames": [
-        "GinibreProducts.normalizedBCoefficient_relative_error",
-        "GinibreProducts.bCoefficientLeading_eq_prefactor"
-      ],
-      "role": "component",
-      "note": "Relative error is explicitly at most 2/m for positive K,m. The prefactor-identity theorem identifies bCoefficientLeading with sqrt(K)/(sqrt(2*pi)*(K+1)^(3/2))*m^(-3/2), exactly the expanded constant in the manuscript, establishing its K-uniform O(1/m) normalization."
-    },
-    {
-      "label": "singular-entry-bound",
-      "qualifiedNames": [
-        "GinibreProducts.Decorations.bivariateWeightedTerm_mul_fussPsi_bound",
-        "GinibreProducts.bivariateFussMultiplier_coefficient_bound_all",
-        "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier"
-      ],
-      "role": "component",
-      "note": "The original public API proves the bare estimate by applying the generic convolution bound to bivariateFussMultiplier with amplitude chainCoefficientEnvelopeConstant*rho_K^2*a*b*tau_K^(a+b), in paper one-based indices. There is no exported wrapper with the exact bare manuscript statement. LiteralSingularEdge includes mandatory actual end/corner prefixes and is not an empty-prefix specialization; no isolated audit wrapper is linked. The revised displayed formula uses original lower colors i,j: set a=K-i,b=K-j (Lean Fin values a-1,b-1). The identity rho_K^2*tau_K^(2K)=1/(K+1)^2 gives the displayed powers and prefactors. Its degree names p,q correspond to source x,y. The decorated-edge lemma reuses this bound after division by the two end-chain critical values and substitution i=i_x,j=i_y; its former separate displayed bound has been removed by the author."
-    },
-    {
-      "label": "regular-entry-bound",
-      "qualifiedNames": [
-        "GinibreProducts.bivariateFussRegular_coefficient_bound_all",
-        "GinibreProducts.Decorations.LiteralBlockEdgeData.regularSeries_weightedCoefficient_bound"
-      ],
-      "role": "component",
-      "note": "The first theorem directly proves the bare all-index bound with exact regularMassMatrix = rho_K^2*min(a,b)*tau_K^(a+b-1) in paper one-based indices. The second supplies an extension with actual finite ends and one retained corner on each side. It is a component, not an exact end-only G_delta theorem. The revised displayed formula uses original lower colors i,j: set a=K-i,b=K-j (Lean Fin values a-1,b-1). The identity rho_K^2*tau_K^(2K)=1/(K+1)^2 gives the displayed powers and prefactors. Its degree names p,q correspond to source x,y."
-    },
-    {
-      "label": "singular-entry-asymptotic",
-      "qualifiedNames": [
-        "GinibreProducts.Limits.psiCoefficientConvolution_error",
-        "GinibreProducts.bivariateFussMultiplier_coefficient_bound_all",
-        "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier",
-        "GinibreProducts.Decorations.bivariateWeightedTerm_mul_range",
-        "GinibreProducts.Limits.raw_singularWeight_error"
-      ],
-      "role": "component",
-      "note": "Specialize the generic q/W/C error theorem to weighted coefficients of the explicit finite multiplier uv*f*g*Theta_(a-1)*Theta_(b-1), with W=rho_K^2*a*b*tau_K^(a+b) and C=chainCoefficientEnvelopeConstant. Taking L=2(M+1)^2 and x,y>=L+M gives a common error tending to zero independently of K,a,b. raw_singularWeight_error converts the shifted weight to the positive raw power. These are composed components, not a packaged bare limit theorem. The revised displayed formula uses original lower colors i,j: set a=K-i,b=K-j (Lean Fin values a-1,b-1). The identity rho_K^2*tau_K^(2K)=1/(K+1)^2 gives the displayed powers and prefactors. Its degree names p,q correspond to source x,y."
-    },
-    {
-      "label": "split-marked-coefficients",
-      "qualifiedNames": [
-        "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre",
-        "GinibreProducts.bivariateFussChain_split",
-        "GinibreProducts.bivariateFussRegular_nonnegative",
-        "GinibreProducts.bivariateFussSingular_nonnegative"
-      ],
-      "role": "component",
-      "note": "The retained fibre is counted by independent restored plans and locally pointed corners. The positive singular/regular split is then applied edge by edge; this link composes the direct count with the local kernel identities."
-    },
-    {
-      "label": "decoration-coefficient-bound",
-      "qualifiedNames": [
-        "GinibreProducts.Decorations.retainedGraphMass_eq_prod_localDecorationMass",
-        "GinibreProducts.Decorations.retainedGraphWeight_eq_prod_vertex",
-        "GinibreProducts.Decorations.localDecorationMass_trivalent"
-      ],
-      "role": "component",
-      "note": "Local components for the direct retained graph: arbitrary-degree vertex factorization and the trivalent local mass. The marked bivalent contribution includes the marked corner exponent d, and its extra 1/(K+1) gain repairs the mixed-sign degree-two case. The old minimum-degree-three graph envelope is not asserted as a proof of that new bivalent step."
-    },
-    {
-      "label": "critical-level-sum",
-      "qualifiedNames": [
-        "GinibreProducts.Decorations.markedRetainedGraphWeight_eq_indexedCorners",
-        "GinibreProducts.Decorations.markedRetainedGraphMass_eq_prod_vertex",
-        "GinibreProducts.Decorations.markedRetainedGraphMass_leading",
-        "GinibreProducts.Decorations.markedBivalentColorMass_sum"
-      ],
-      "role": "component",
-      "note": "For leading graphs, the marks have distinct degree-two supports and the formal weight records one prescribed corner at each such vertex. The indexed-corner multiplier and finite decoration sum give (K+1)^2/2 at marked bivalent and unmarked trivalent vertices. For shared mark supports and the general coefficient envelope, these are local components only."
-    },
-    {
-      "label": "side-convolution-estimate",
-      "qualifiedNames": [
-        "GinibreProducts.side_convolution_estimate",
-        "GinibreProducts.nat_mul_mixedFaceConvolution_le",
-        "GinibreProducts.faceGrowthTarget"
-      ],
-      "role": "component",
-      "note": "Related unpointed convolution components. The new formula also convolves one marked-corner factor of exponent -1/2 and uses c=ell_1/4+1/2; the old displayed convolution theorem does not state this additional factor."
-    },
-    {
-      "label": "decoration-color-exponent",
-      "qualifiedNames": [
-        "GinibreProducts.Decorations.global_minus_adjacent_bound",
-        "GinibreProducts.Decorations.graphSignEnvelope_eq_zpow",
-        "GinibreProducts.Decorations.summed_graphSignEnvelope_le_pow"
-      ],
-      "role": "component",
-      "note": "The linked sign/run bounds give the degree-at-least-three vertex step. At a marked mixed-sign degree-two vertex the new proof separately uses d=1 and the factor 1/(K+1) from its pointed corner; that additional compensation is not the old graph envelope theorem."
-    },
-    {
-      "label": "graph-integral",
+      "label": "eq:ft-graph-integral",
       "qualifiedNames": [
         "GinibreProducts.Limits.RetainedGraphIntegral.integral",
         "GinibreProducts.Limits.RetainedGraphIntegral.integral_eq_setIntegral",
@@ -2483,43 +586,7 @@
       "note": "Exact direct retained-map integral on all 2|E| side coordinates, with residual marked-corner lengths to power -1/2 and normalization (4 pi)^(-s). This definition and its scaling identity assert neither integrability nor the coefficient limit."
     },
     {
-      "label": "nonleading-graph-bound",
-      "qualifiedNames": [
-        "GinibreProducts.side_convolution_estimate",
-        "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.edge_le_three_defect_add_bivalent"
-      ],
-      "role": "component",
-      "note": "Components for the direct marked-corner bound: the generic convolution estimate and actual retained-graph size inequality. The manuscript additionally uses the marked-corner exponent 1/2 on every face and the bivalent color gain; the old minimum-degree-three marked-side graph bound is not presented as the full result."
-    },
-    {
-      "label": "trivalent-cancellation",
-      "qualifiedNames": [
-        "GinibreProducts.trivalent_cancellation_rpow",
-        "GinibreProducts.trivalent_dimensional_cancellation_rpow"
-      ],
-      "role": "component",
-      "note": "The existing declarations prove the trivalent normalization identity. The new display also includes the elementary marked-bivalent/edge constant identity 1/(4 pi); that additional scalar cancellation is not asserted to be the old theorem."
-    },
-    {
-      "label": "one-diagram-bound",
-      "qualifiedNames": [
-        "GinibreProducts.side_convolution_estimate",
-        "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.edge_le_three_defect_add_bivalent"
-      ],
-      "role": "component",
-      "note": "Components for the direct marked-corner bound: the generic convolution estimate and actual retained-graph size inequality. The manuscript additionally uses the marked-corner exponent 1/2 on every face and the bivalent color gain; the old minimum-degree-three marked-side graph bound is not presented as the full result."
-    },
-    {
-      "label": "real-map-count",
-      "qualifiedNames": [
-        "GinibreProducts.Ribbon.ActualMapClass.RetainedClasses",
-        "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.bivalentCount_le_marks"
-      ],
-      "role": "component",
-      "note": "RetainedClasses is the actual isomorphism-class carrier, and bivalentCount_le_marks gives the degree-two restriction. The new q^{h+s} count for these marked-corner classes is not the old minimum-degree-three map-count theorem."
-    },
-    {
-      "label": "moderate-defect-bound",
+      "label": "eq:ft-moderate-tail",
       "qualifiedNames": [
         "GinibreProducts.Limits.ActualFixedDefect.eventuallyModerateDominated_of_counts",
         "GinibreProducts.ActualPositiveCounts.positiveDefectCounts",
@@ -2532,7 +599,7 @@
       "note": "The result is the inequality encoded by EventuallyModerateDominated, instantiated with the concrete unweighted count supplier. h is positive integer in that predicate, converted to h.toNat for moderateMajorant; n/a in U is enclosed by a fixed ε,M rectangle. The bound has one explicit C(s,M) before all N,n,h≤6p. Do not advertise the of_counts theorem by itself as unconditional. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres identifies the original positive-defect count with the actual retained-Gamma fibre sum. sum_retainedFibres_eq_sum_fullySuppressedFibres identifies its total with the fully contracted-S total by two exact partitions of the same original matching carrier. Thus these aggregate bounds do not require a fibrewise secondary projection."
     },
     {
-      "label": "large-defect-tail",
+      "label": "eq:ft-large-tail",
       "qualifiedNames": [
         "GinibreProducts.Ribbon.connectedGraphDefectImage_high_tail_uniformly_small",
         "GinibreProducts.Ribbon.connectedGraphDefectImage_le_edgeCount",
@@ -2545,7 +612,7 @@
       "note": "The actual theorem states eventual uniform ε-smallness for all n in powerWindow of the finite image sum over h>6Σn, rather than literally Tendsto of the written supremum. Nonnegative terms and the support bound h≤Kp identify it with the full displayed high tail. No extra reconstruction-count hypothesis is needed for this high-tail theorem. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres identifies the original positive-defect count with the actual retained-Gamma fibre sum. sum_retainedFibres_eq_sum_fullySuppressedFibres identifies its total with the fully contracted-S total by two exact partitions of the same original matching carrier. Thus these aggregate bounds do not require a fibrewise secondary projection."
     },
     {
-      "label": "all-graph-tail",
+      "label": "eq:ft-summable-tail",
       "qualifiedNames": [
         "GinibreProducts.Limits.ActualFixedDefect.uniformImageTails_of_counts",
         "GinibreProducts.ActualPositiveCounts.positiveDefectCounts",
@@ -2559,7 +626,7 @@
       "note": "COMPOSED quantifier-form tail result, instantiated with concrete positiveDefectCounts. UniformImageTails is ∀η>0 ∃H₀ ∀H≥H₀, eventually N, ∀n in the fixed rectangle, imageTail H<η. Since imageTail is h>H, the paper h≥H tail uses the cutoff H−1 for H≥1. Monotonicity/nonnegativity and an ε,M box containing U yield the displayed iterated limsup/sup conclusion; it is not an exact finite-sum identity. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres identifies the original positive-defect count with the actual retained-Gamma fibre sum. sum_retainedFibres_eq_sum_fullySuppressedFibres identifies its total with the fully contracted-S total by two exact partitions of the same original matching carrier. Thus these aggregate bounds do not require a fibrewise secondary projection."
     },
     {
-      "label": "matching-defect-identity",
+      "label": "eq:ft-distance-identity",
       "qualifiedNames": [
         "GinibreProducts.Probability.LayerMatchings.actual_finite_sum_distance_eq_defect",
         "GinibreProducts.Probability.LayerMatchings.actual_finite_sum_distance_eq_add",
@@ -2569,7 +636,7 @@
       "note": "Exact identity for the actual color-compatible trace matching after transporting factors to Fin p: p=Σj n j and h=Kp−traceVertexCount. The first theorem writes the integer defect expression; the second assumes its equality to natural h and gives Σd=p+h. traceGraph_defect connects that integer to the original ribbon graph defect. There are K+1 distances between K interior matchings plus both boundaries."
     },
     {
-      "label": "one-face-cycle-series",
+      "label": "eq:mobius-rooting",
       "qualifiedNames": [
         "GinibreProducts.ActualCycleCounts.oneFaceCycleCount",
         "GinibreProducts.Ribbon.CycleCutPacketEquiv.oneCutFibrePacketEquiv",
@@ -2580,7 +647,7 @@
       "note": "Composed original-count identity: actual one-cut fibre/packet equivalence and packet counting supply ActualCycleCounts.oneFaceCycleCount; the algebraic trace theorem identifies that coefficient with oneFaceCycleFromTrace of cycleDiagonalOperator, and the matrix trace-log theorem gives n/2 times the logarithm coefficient. No single declaration with exactly the paper's C=trace-log display is exported. The packet equivalence has both inverse laws; oneFaceCycleFromTrace by itself is only a coefficient definition."
     },
     {
-      "label": "two-face-cycle-series",
+      "label": "eq:annulus-rooting",
       "qualifiedNames": [
         "GinibreProducts.ActualCycleCounts.twoFaceCycleCount",
         "GinibreProducts.Ribbon.CycleCutPacketEquiv.twoFalseCutFibrePacketEquiv",
@@ -2592,7 +659,7 @@
       "note": "Composed original-count identity. The actual false-role cut/packet equivalence retains original cut occurrences; the Boolean original-matching orientation equivalence gives factor two; the bivariate trace and determinant-log bridges give the displayed 2n1n2 coefficient. The algebraic definition twoFaceCycleFromTrace alone does not prove the original count."
     },
     {
-      "label": "one-face-tree-exact",
+      "label": "eq:tree-count-final",
       "qualifiedNames": [
         "GinibreProducts.Ribbon.connectedGraphDefectCount_oneTrace_tree",
         "GinibreProducts.Ribbon.connectedGraphDefectCount_tree_formula",
@@ -2602,7 +669,7 @@
       "note": "connectedGraphDefectCount_oneTrace_tree identifies the original one-face count at h=-1 with fussCatalanCoefficient K n, the coefficient [z^n]F_K(z). Positive K,n supply NeZero instances. tree_formula also proves zero for several positive faces; the binomial evaluation is referenced separately in the text."
     },
     {
-      "label": "one-face-cycle-exact",
+      "label": "eq:mobius-count-final",
       "qualifiedNames": [
         "GinibreProducts.ActualCycleCounts.oneFaceCycleCount",
         "GinibreProducts.oneFaceCycleCoefficient_eq_generatingFunction",
@@ -2613,7 +680,7 @@
       "note": "Compose the original-count identity with the formal generating-function evaluation for n>=2; use oneFaceCycleCoefficient_one for the paper's n=1 negative-degree-zero convention. The diagonal-log theorem is the algebraic derivation component. A link only to oneFaceCycleCoefficient's definition would omit the original-count supplier."
     },
     {
-      "label": "one-face-tree-limit",
+      "label": "eq:tree-stirling-final",
       "qualifiedNames": [
         "GinibreProducts.ActualTreeComparison.defectTerm_neg_one_uniformlyCloseOn_profile",
         "GinibreProducts.oneFaceTreeTerm_uniform_on_window",
@@ -2624,7 +691,7 @@
       "note": "The actual-sector theorem already incorporates the unconditional original tree count. The explicit coefficient limit and error theorem are components, while tree_prefactor_eq_critical_scale checks alpha_K and the factor 1/(2 sqrt(pi)). The formal window statements use positive sublinearFactors K and thresholds independent of the power n. This is not merely a fixed-K Stirling limit."
     },
     {
-      "label": "one-face-cycle-limit",
+      "label": "eq:mobius-limit-final",
       "qualifiedNames": [
         "GinibreProducts.ActualCycleCounts.oneFaceCycleCount",
         "GinibreProducts.oneFaceCycleTerm_uniform_on_window",
@@ -2635,7 +702,7 @@
       "note": "The original-count identity and the uniform coefficient limit give the quarter profile. The count parameters in the general comparison theorem are supplied in Main/Theorem.lean. uniform_cycle_binomial_half proves qualitative uniform convergence; this link does not claim the separate Berry–Esseen O(n^(-1/2)) rate."
     },
     {
-      "label": "two-faces-exact",
+      "label": "eq:annular-exact-final",
       "qualifiedNames": [
         "GinibreProducts.ActualCycleCounts.twoFaceCycleCount",
         "GinibreProducts.twoFaceCycleCoefficient",
@@ -2646,7 +713,7 @@
       "note": "ActualCycleCounts.twoFaceCycleCount identifies the original s=2,h=0 matching cardinality with the independent twoFaceCycleCoefficient. twoFaceCycleCoefficient_eq_closedForm gives the displayed binomial formula, with its factor two. The telescoping theorem supplies the equality from the coefficient's finite cutoff sum; the definition alone is not an original-count proof."
     },
     {
-      "label": "two-faces-asymptotic",
+      "label": "eq:annular-asymptotic-final",
       "qualifiedNames": [
         "GinibreProducts.ActualCycleCounts.twoFaceCycleCount",
         "GinibreProducts.twoFaceCycleCoefficient_eq_closedForm",
@@ -2657,95 +724,175 @@
       "note": "The relative-error theorem proves the explicit normalized closed form divided by the positive profile differs from 1 by at most 1/(3n1)+1/(3n2)+1/(9n1n2), for every positive K,n1,n2. Compose with original-count and sum/closed-form identities. The all-K pointwise estimate is stronger than the paper's compact-ratio restriction; the moving-window theorem is the limit component."
     },
     {
-      "label": "cumulant-comparison",
+      "label": "eq:power-matching",
       "qualifiedNames": [
-        "GinibreProducts.Cumulants.jointCumulant_traceSubsetMoment_eq_connectedSum",
-        "GinibreProducts.DefectTruncation.fullConnected_uniformlyCloseOn_of_truncations",
-        "GinibreProducts.ExactCountReduction.fixedDefect_matched_bounds_of_counts",
-        "GinibreProducts.Limits.ActualFixedDefect.uniformImageTails_of_counts",
-        "GinibreProducts.ActualPositiveCounts.positiveDefectCounts"
+        "GinibreProducts.matchRatio"
       ],
-      "role": "component",
-      "note": "The source proves this cumulant comparison through composition: actual cumulants equal connected sums, finite-cutoff comparison plus actual tails compares those sums, and fixedDefect_matched_bounds_of_counts supplies sectors. The last two are supplier components; fixedDefect_matched_bounds_of_counts still takes the one/two-face exact count hypotheses, filled by ActualCycleCounts.oneFaceCycleCount/twoFaceCycleCount, and positiveDefectCounts fills the positive-defect count structure. There is no separately exported closed declaration with exactly this standalone cumulant-limit statement. Do not present the conditional assembly lemma as an unconditional original-count theorem."
+      "role": "definition",
+      "note": "matchRatio uses the ratio of the two alpha constants. The scalar formula is the result of substituting their definitions."
     },
     {
-      "label": "decorated-edge-leading-asymptotic",
+      "label": "eq:main-comparison",
       "qualifiedNames": [
-        "GinibreProducts.Limits.psiCoefficientConvolution_error",
-        "GinibreProducts.Decorations.bivariateWeightedTerm_mul_range",
-        "GinibreProducts.uniform_fuss_power_estimates",
-        "GinibreProducts.bivariateWeightedMass_bivariateFussMultiplier",
-        "GinibreProducts.Limits.raw_singularWeight_error"
+        "GinibreProducts.traceComparisonWithWishart",
+        "GinibreProducts.mainSupremum"
       ],
-      "role": "component",
-      "note": "COMPOSED uniform asymptotic for the singular part only, with two end-only prefixes and reversed indices a=K-i_x,b=K-i_y. Finite-prefix coefficient/tail bounds and the generic normalized convolution error give a common relative modulus; the raw-weight conversion removes the +1 shift. Only the finite endpoint multiplier and end factors have critical masses. This does not assert a uniform relative approximation of full G_delta by its singular part or a finite critical value for full G_delta."
+      "role": "proof",
+      "note": "The first conclusion of traceComparisonWithWishart is the finite-window supremum limit. mainSupremum proves that conclusion separately."
     },
     {
-      "label": "decorated-edge-remainder-bound",
-      "qualifiedNames": [
-        "GinibreProducts.bivariateFussRegular_coefficient_bound_all",
-        "GinibreProducts.uniform_fuss_power_estimates",
-        "GinibreProducts.Decorations.bivariateWeightedTerm_mul_range"
-      ],
+      "label": "eq:connected-reduced",
+      "note": "The connected cumulant is grouped by excess, then the positive-excess carrier is partitioned into exact retained matching fibres.",
       "role": "component",
-      "note": "COMPOSED product coefficient bound with the exact finite critical mass of the remainder. For block data, convolve the bare regular kernel with the two end-only finite Fuss prefixes. For a direct chain, use its finite monomial-times-Fuss series, bounded shifts and O(K) exponents. Specialized regularSeries bounds include retained corners and are not presented as literal equalities for G_delta."
+      "title": "Connected expansion by diagram",
+      "qualifiedNames": [
+        "GinibreProducts.Ribbon.jointCumulant_eq_connected_graph_defect_sum",
+        "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres"
+      ]
     },
     {
-      "label": "decorated-edge-positive-split",
+      "label": "eq:raney",
+      "note": "The closed coefficient theorem for a positive power of the Fuss–Catalan series gives this coefficient over a characteristic-zero field.",
+      "role": "identity",
+      "title": "Raney number",
       "qualifiedNames": [
-        "GinibreProducts.Decorations.LiteralOpenChainCounting.cast_natCard_middleForestFamily",
-        "GinibreProducts.Ribbon.CornerFactors.decreasingEnd_factor",
-        "GinibreProducts.Ribbon.CornerFactors.increasingEnd_factor",
-        "GinibreProducts.bivariateFussChain_split",
-        "GinibreProducts.bivariateFussRegular_nonnegative",
-        "GinibreProducts.bivariateFussSingular_nonnegative"
-      ],
-      "role": "component",
-      "note": "COMPOSED reconstruction identity: specialize arbitrary admissible finite before/after corner lists to the two end chains, then multiply the positive bare-chain split by those factors. Exterior lower colors use reversed one-based chain indices K-i_x,K-i_y. The manuscript G_delta omits retained-vertex corners, so specialized literal-edge series carrying extra retained corners are not direct matches."
+        "GinibreProducts.coeff_fussCatalanSeriesOver_pow_closed"
+      ]
     },
     {
-      "label": "pointed-corner-upper-bound",
+      "label": "rt-transfer",
+      "note": "The nonzero entries are the two corner factors at the common color of consecutive steps.",
+      "role": "definition",
+      "title": "Outward-state transition matrix",
       "qualifiedNames": [
-        "GinibreProducts.marked_corner_coefficient_atom_bound",
-        "GinibreProducts.marked_sideFactor_coefficient_atom_bound"
-      ],
-      "role": "component",
-      "note": "Uniform marked-corner coefficients: the upper bound includes its possible degree-one atom and keeps d/(K+1); the asymptotic has explicit relative error at most 40/m for m>=2, uniformly in K, shift and corner exponent."
+        "GinibreProducts.edgeTransfer"
+      ]
     },
     {
-      "label": "pointed-corner-asymptotic",
+      "label": "rt-edge-kernel",
+      "note": "Lean gives the formal inverse, its reversed endpoint index and its coefficientwise finite geometric expansion.",
+      "role": "definition",
+      "title": "Edge transfer inverse",
       "qualifiedNames": [
-        "GinibreProducts.marked_shifted_fuss_coefficient_relative_error_own_index",
-        "GinibreProducts.marked_sideFactor_coefficient_relative_error"
-      ],
-      "role": "component",
-      "note": "Uniform marked-corner coefficients: the upper bound includes its possible degree-one atom and keeps d/(K+1); the asymptotic has explicit relative error at most 40/m for m>=2, uniformly in K, shift and corner exponent."
-    }
-  ],
-  "unlinkedResearchItems": [
-    {
-      "id": "one-face-cycle-berry-esseen-rate",
-      "tex": "O(n^{-1/2})",
-      "title": "Paper's Berry–Esseen rate (no exact Lean rate counterpart)",
-      "qualifiedNames": [],
-      "scopeLabels": [
-        "exceptional-diagram-subsection",
-        "one-face"
-      ],
-      "note": "Section 6, in the one-face cycle proof. Do not attach a proof-equivalence link to this rate: the inspected formal supplier uniform_cycle_binomial_half proves factor-uniform qualitative convergence using paired atoms and a window radius, not this O(n^-1/2) rate. A related-component link may go in explanatory prose to uniform_cycle_binomial_half; it must be labeled qualitative convergence, not a formalization of this rate."
+        "GinibreProducts.edgeKernel",
+        "GinibreProducts.edgeTransfer_det_isUnit",
+        "GinibreProducts.bivariateCoeff_edgeKernel_eq_sum"
+      ]
     },
     {
-      "id": "direct-retained-graph-global-formulas",
-      "tex": "\\mathfrak F_{K,\\Gamma,\\zeta}(n)",
-      "title": "Direct retained-graph analytic estimates",
-      "qualifiedNames": [],
-      "scopeLabels": [
-        "moving-fiber-riemann",
-        "fixed-diagram-limit",
-        "one-pattern-bound",
-        "side-convolution-bound"
-      ],
-      "note": "The genuine matching-fibre reconstruction equivalence, independent locally pointed coefficient count, marked critical mass and direct integral definition are formalized. The new per-graph coefficient envelope, moving Riemann limit and individual retained-graph asymptotic remain linked through their proved local analytic components; the unconditional main theorem is separately proved."
+      "label": "rt-prop313",
+      "note": "The formal fibre is equivalent to restoration packets. Its count is a finite sum of locally pointed coefficients. The endpoint-assignment kernel product is the manuscript representation.",
+      "role": "component",
+      "title": "Exact reconstruction count",
+      "qualifiedNames": [
+        "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre",
+        "GinibreProducts.Ribbon.TraceRetainedClassFibre.fibreEquivPacketAt",
+        "GinibreProducts.Ribbon.natCard_pointedCorner_eq_coeff_derivative"
+      ]
+    },
+    {
+      "label": "rt-raney-marked",
+      "note": "The marked coefficient theorem gives the displayed Raney multiplier after writing the degree as the forced-turn count plus the remaining degree.",
+      "role": "component",
+      "title": "Marking a corner in the Raney coefficient",
+      "qualifiedNames": [
+        "GinibreProducts.Ribbon.coeff_marked_raney",
+        "GinibreProducts.coeff_fussCatalanSeriesOver_pow_closed",
+        "GinibreProducts.Ribbon.natCard_pointedCorner_eq_coeff_derivative"
+      ]
+    },
+    {
+      "label": "eq:raney-open-kernel",
+      "note": "The closed expression and its symmetry use a formal divided difference. Fin K indices represent the colors one higher.",
+      "role": "identity",
+      "title": "Kernel for two decreasing states",
+      "qualifiedNames": [
+        "GinibreProducts.edgeKernel_decreasing_eq",
+        "GinibreProducts.decreasingEdgeKernel",
+        "GinibreProducts.decreasingEdgeKernel_symm"
+      ]
+    },
+    {
+      "label": "eq:raney-open-split",
+      "note": "The exact split has one product of powers and one product times the common divided difference.",
+      "role": "identity",
+      "title": "Split decreasing edge kernel",
+      "qualifiedNames": [
+        "GinibreProducts.edgeKernel_decreasing_eq",
+        "GinibreProducts.decreasingEdgeKernel_split",
+        "GinibreProducts.decreasingEdgeKernel_one_sub"
+      ]
+    },
+    {
+      "label": "eq:raney-open-divided",
+      "note": "The singular series coefficient is zero on q=0 and is the Fuss–Catalan coefficient of degree p+q otherwise. The Raney theorem evaluates that coefficient.",
+      "role": "identity",
+      "title": "Raney coefficient of the singular series",
+      "qualifiedNames": [
+        "GinibreProducts.bivariateCoeff_edgeKernel_base",
+        "GinibreProducts.bivariateCoeff_edgeKernel_singular",
+        "GinibreProducts.decreasingEdgeKernel_one_sub",
+        "GinibreProducts.coeff_fussCatalanSeriesOver_pow_closed"
+      ]
+    },
+    {
+      "label": "eq:agg-B",
+      "note": "The matrix is stated in decreasing, increasing order, exactly as in the manuscript.",
+      "role": "definition",
+      "title": "Two-state critical vertex matrix",
+      "qualifiedNames": [
+        "GinibreProducts.Decorations.criticalVertexMatrix"
+      ]
+    },
+    {
+      "label": "eq:agg-marked-square",
+      "note": "The entrywise slot multiplier gives the same entries as the square of the critical matrix.",
+      "role": "identity",
+      "title": "Marking squares the critical matrix",
+      "qualifiedNames": [
+        "GinibreProducts.Decorations.criticalVertexMatrix_sq",
+        "GinibreProducts.Decorations.cornerSlotMatrix"
+      ]
+    },
+    {
+      "label": "eq:agg-critical-color-sum",
+      "note": "The two-state matrix trace sum gives the common local value. The factored sum theorem evaluates its product over typical vertices.",
+      "role": "component",
+      "title": "Color sum for a typical diagram",
+      "qualifiedNames": [
+        "GinibreProducts.Decorations.criticalGraphColorSum",
+        "GinibreProducts.Decorations.criticalVertexMatrix_trace_sum",
+        "GinibreProducts.Decorations.criticalVertexMatrix_sq",
+        "GinibreProducts.Decorations.markedRetainedGraphMass_leading"
+      ]
+    },
+    {
+      "label": "eq:ft-count",
+      "note": "The linked carrier and inequality specify the counted classes. The November enumeration with marked bivalent vertices is not a conclusion of these two declarations.",
+      "role": "component",
+      "title": "Number of marked diagram classes",
+      "qualifiedNames": [
+        "GinibreProducts.Ribbon.ActualMapClass.RetainedClasses",
+        "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.bivalentCount_le_marks"
+      ]
+    },
+    {
+      "label": "eq:edge-one-increasing",
+      "note": "An increasing Fin K index is its source color. A decreasing Fin K index is one less than its source color.",
+      "role": "identity",
+      "title": "One increasing endpoint",
+      "qualifiedNames": [
+        "GinibreProducts.edgeKernel_increasing_decreasing"
+      ]
+    },
+    {
+      "label": "eq:edge-two-increasing",
+      "note": "The finite upper-turn sum uses the same order of colors as the manuscript.",
+      "role": "identity",
+      "title": "Two increasing endpoints",
+      "qualifiedNames": [
+        "GinibreProducts.edgeKernel_increasing_increasing"
+      ]
     }
   ]
 }

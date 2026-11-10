@@ -56,11 +56,14 @@ def audit(paper_path, source, lean_root, proof_data_path, output):
     statements = []
     for statement in paper["statements"]:
         ids = statement["leanAnchorIds"]
-        if not ids or not statement["leanNotes"] or statement["annotationSource"] != "tex":
-            raise ValueError("Missing explicit reviewed correspondence: " + statement["id"])
         refs = [r["qualifiedName"] for r in paper["explicitLeanReferences"] if r["statementId"] == statement["id"]]
         if ids != list(dict.fromkeys(refs)):
             raise ValueError("Statement links differ from explicit manuscript annotations")
+        if not ids:
+            statements.append({**statement, "correspondenceStatus": "unmapped", "anchors": []})
+            continue
+        if not statement["leanNotes"] or statement["annotationSource"] != "tex":
+            raise ValueError("Missing reviewed correspondence note: " + statement["id"])
         anchors = [checked[name] for name in ids]
         if statement["kind"] == "definition":
             status = "definition-representation"
@@ -74,17 +77,18 @@ def audit(paper_path, source, lean_root, proof_data_path, output):
     expected = [node["id"] for node in baseline_parser.nodes if node["kind"] == "statement"]
     if [statement["id"] for statement in statements] != expected:
         raise ValueError("Coverage omits or duplicates an approved revised statement")
+    unmapped = [statement["id"] for statement in statements if not statement["anchors"]]
     report = {"schemaVersion": 1, "status": "passed",
               "scope": "All numbered manuscript correspondences checked against exact source declarations, lines, signatures and hashes; formal compilation evidence is separate",
               "manuscript": {**paper["metadata"]["source"], "originalSha256": revision["approvedBaselineSha256"],
                              "recoveredOriginalSha256": hashlib.sha256(recovered).hexdigest(),
                              "originalRecoveredByteExactly": True, "mathematicalContentChanged": False,
-                             "baselineScope": "Approved illustrated revision; unchanged by the navigation annotation step",
-                             "historicalMainTheoremUnchanged": True},
+                             "baselineScope": "Author manuscript; unchanged by the navigation annotation step",
+                             "historicalMainTheoremUnchanged": revision["historicalMainTheoremUnchanged"]},
               "paperSha256": hashlib.sha256(paper_bytes).hexdigest(),
               "proofDataSha256": hashlib.sha256(proof_data_path.read_bytes()).hexdigest(),
-              "statementCount": len(statements), "mappedStatementCount": len(statements),
-              "unmappedStatements": [], "explicitReferenceCount": len(paper["explicitLeanReferences"]),
+              "statementCount": len(statements), "mappedStatementCount": len(statements) - len(unmapped),
+              "unmappedStatements": unmapped, "explicitReferenceCount": len(paper["explicitLeanReferences"]),
               "selectedAnchorCount": len(checked), "retainedModuleCount": len(modules),
               "sourceFileCount": len(cache), "lineAndHashChecks": "passed",
               "statements": statements}

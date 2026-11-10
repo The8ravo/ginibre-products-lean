@@ -28,18 +28,35 @@ PREAMBLE = r"""
 def math_ranges(parser):
     ranges = [(node["_start"], node["_end"]) for node in parser.nodes
               if node["kind"] in {"equation", "display"}]
+    # Keep display formulas and figure captions navigable without changing
+    # embedded TikZ source or scanning the same formula twice.
+    excluded = list(ranges)
+    for node in parser.nodes:
+        if node["kind"] == "figure":
+            first = node["captionOffset"]
+            last = first + len(node["caption"])
+            excluded.extend(((node["_start"], first), (last, node["_end"])))
     body_start, body_end = parser.document_range
     text = parser.text
     position = body_start
-    while True:
-        start = text.find(r"\(", position, body_end)
-        if start < 0:
-            break
-        stop = text.find(r"\)", start + 2, body_end)
-        if stop < 0:
+    visible = []
+    for start, stop in sorted(excluded):
+        if position < start:
+            visible.append((position, start))
+        position = max(position, stop)
+    visible.append((position, body_end))
+    token = re.compile(r"\\(?:[A-Za-z]+|.)|\$")
+    for first, last in visible:
+        opening = None
+        for match in token.finditer(text, first, last):
+            delimiter = match.group()
+            if opening is None and delimiter in {r"\(", "$"}:
+                opening = (match.end(), r"\)" if delimiter == r"\(" else "$")
+            elif opening and delimiter == opening[1]:
+                ranges.append((opening[0], match.start()))
+                opening = None
+        if opening:
             raise ValueError("Unclosed inline formula")
-        ranges.append((start + 2, stop))
-        position = stop + 2
     return sorted(set(ranges))
 
 

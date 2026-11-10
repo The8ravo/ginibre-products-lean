@@ -14,13 +14,8 @@
   "sourceClosureFreshlyBuilt": false,
   "mainProofSourceClosureUnchanged": true,
   "mainProofModules": 539,
-  "currentSourceModules": 578,
-  "previousSourceCommit": "55b5e674d74559e944772841db882e3443129f85",
-  "priorCertificateUrl": "downloads/previous-verification.json",
-  "priorBuildLogUrl": "downloads/previous-verification-build.log",
-  "certificateUrl": "downloads/previous-verification.json",
-  "buildLogUrl": "downloads/previous-verification-build.log",
-  "verificationPolicy": "previous-verification-retained-author-declined-rerun",
+  "currentSourceModules": 583,
   "fullRerunCompleted": false,
-  "repeatRunCancelled": true
+  "priorCertificateUrl": "downloads/previous-verification.json",
+  "priorBuildLogUrl": "downloads/previous-verification-build.log"
 }

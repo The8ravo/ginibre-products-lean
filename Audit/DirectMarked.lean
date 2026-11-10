@@ -1,34 +1,8 @@
-import GinibreProducts.Decorations.BivalentLocalCoordinates
-import GinibreProducts.Decorations.MarkedBivalentMass
 import GinibreProducts.Decorations.MarkedGraphCriticalMass
-import GinibreProducts.Ribbon.FixedCornerPointings
 import GinibreProducts.Ribbon.PointedCornerDerivative
 import GinibreProducts.Ribbon.RetainedLeadingGraphs
-import GinibreProducts.Ribbon.RetainedReductionAcceptance
-import GinibreProducts.Ribbon.VertexRotationDegree
-import GinibreProducts.Estimates.MarkedCornerCoefficients
-import GinibreProducts.Estimates.MarkedFussAsymptotic
 import GinibreProducts.Estimates.MarkedCornerAsymptotic
 import GinibreProducts.Limits.RetainedGraphIntegral
-import GinibreProducts.Ribbon.RetainedCornerForestDecoder
-import GinibreProducts.Ribbon.RetainedCornerForestHistory
-import GinibreProducts.Ribbon.RetainedEdgeSubdivisionRecovery
-import GinibreProducts.Ribbon.RetainedTracePresentation
-import GinibreProducts.Ribbon.RetainedCornerForestCounting
-import GinibreProducts.Ribbon.RetainedTraceSubdivisionBase
-import GinibreProducts.Ribbon.RetainedTraceSuppressionWords
-import GinibreProducts.Ribbon.RetainedTraceSideCharts
-import GinibreProducts.Ribbon.RetainedTraceWordPlan
-import GinibreProducts.Ribbon.RetainedTraceSubdivision
-import GinibreProducts.Ribbon.RetainedTraceContours
-import GinibreProducts.Ribbon.RetainedTracePacket
-import GinibreProducts.Ribbon.RetainedTracePacketAcceptance
-import GinibreProducts.Ribbon.RetainedTracePacketEncoding
-import GinibreProducts.Ribbon.RetainedTraceMatching
-import GinibreProducts.Ribbon.RetainedTracePacketExtensionality
-import GinibreProducts.Ribbon.RetainedTracePacketDecoding
-import GinibreProducts.Ribbon.RetainedTracePlanRecovery
-import GinibreProducts.Ribbon.RetainedTracePacketEquiv
 import GinibreProducts.Ribbon.RetainedTracePacketCounting
 
 /-! Direct marked-corner interfaces. The two closed main targets are audited separately. -/
@@ -58,8 +32,6 @@ import GinibreProducts.Ribbon.RetainedTracePacketCounting
 #print axioms GinibreProducts.Decorations.markedRetainedGraphMass_leading
 #print axioms GinibreProducts.coeff_pointed_shifted_fuss
 #print axioms GinibreProducts.times_normalizedFussPowerCoefficient_bound
-#print axioms GinibreProducts.marked_corner_coefficient_bound
-#print axioms GinibreProducts.marked_sideFactor_coefficient_bound
 #print axioms GinibreProducts.marked_corner_coefficient_atom_bound
 #print axioms GinibreProducts.marked_sideFactor_coefficient_atom_bound
 #print axioms GinibreProducts.pointedFussPowerCoefficient_relative_error
@@ -166,7 +138,6 @@ import GinibreProducts.Ribbon.RetainedTracePacketCounting
 #print axioms GinibreProducts.Ribbon.TraceRetainedClassFibre.presentedMatchingEquiv
 #print axioms GinibreProducts.Ribbon.TraceRetainedClassFibre.presentedMatchingEquivPacketAt
 #print axioms GinibreProducts.Ribbon.TraceRetainedMarkedCore.openLevelWord_unitSteps
-#print axioms GinibreProducts.Ribbon.TraceRetainedMarkedCore.outwardCode_decode
 #print axioms GinibreProducts.Ribbon.FixedCornerPointings
 #print axioms GinibreProducts.Decorations.markedBivalentColorMass
 #print axioms GinibreProducts.Limits.RetainedGraphIntegral.sideFace

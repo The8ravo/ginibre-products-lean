@@ -77,7 +77,7 @@ def package(source):
         if path.is_file() and path.suffix in {".pdf", ".svg"}:
             members["figures/" + path.name] = path.read_bytes()
     sources = SITE / "scripts/figure_sources"
-    if sources.is_dir():
+    if input_paths(raw) and sources.is_dir():
         for path in sorted(sources.iterdir()):
             if path.is_file():
                 members["figures/source/" + path.name] = path.read_bytes()
@@ -94,7 +94,7 @@ def package(source):
         "with a current LaTeX installation including TikZ.\n"
         "The external vector PDF figures are in figures/.\n"
         + fallback +
-        "The website uses matching SVG artwork. Source code is in figures/source/.\n"
+        "The website uses matching SVG artwork.\n"
         "The website PDF is compiled from the matching author manuscript.\n"
         "This archive contains the exact current online TeX, with reversible\n"
         "Lean navigation annotations added to the author source.\n"

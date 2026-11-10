@@ -9,6 +9,8 @@ The public closed proofs are:
 
 - `GinibreProducts.mainTheorem`, in `GinibreProducts/Main/Theorem.lean`.
 - `GinibreProducts.mainSupremum`, in the same file.
+- `GinibreProducts.traceComparisonWithWishart`, in `GinibreProducts/Main/TraceMomentBound.lean`.
+  It includes the uniform mixed-moment bounds stated in the November manuscript.
 
 The comparison concerns actual real-Gaussian matrix expectations, defined
 as Bochner integrals. It covers every positive factor sequence K_N=o(N),
@@ -81,48 +83,21 @@ lists the verified project's import order.
 
 ## Manuscript and Lean alignment
 
-The manuscript reconstructs each marked reduced ribbon graph `Γ` directly.
-Marked bivalent vertices remain in the graph. A specified marked corner
-contributes `z C'(z)`, and the leading graphs satisfy `|E| = 3h + s`.
-There is no auxiliary fully contracted graph or grouped diagram function
-in the paper. Its main theorem is unchanged.
+The November manuscript uses a transfer matrix on adjacent colors to reconstruct
+the chains between retained vertices. The marked corners remain in the diagram.
+The private reader, PDF, and TeX download use this author revision.
 
-The direct retained-`Γ` packet interface proves a bijection between the
-original matching fibre and independent chain, tree and prescribed-corner
-marked-position data. Both inverse laws preserve the original matching;
-`Ribbon.RetainedTracePacket.natCard_fibre` gives the finite-support
-raw-plan count. Local interfaces also prove fixed-corner pointing,
-marked-corner coefficient estimates, the bivalent critical-mass identity
-and the leading-graph degree criterion.
+Theorem 1.1 is available as `GinibreProducts.traceComparisonWithWishart`,
+including both uniform moment bounds. It uses the historical trace-comparison
+proof. The latest Lean additions establish the edge transfer, the Raney
+coefficient at a marked corner, and the leading two-state color sum. The
+complete endpoint-assignment proof of reconstruction and the fixed-diagram
+limit in the new representation are not closed in Lean. Theorem 1.2 (joint GOE
+edge limit and Tracy–Widom law) has no closed Lean proof in this project.
 
-The paper's compact endpoint-decoration/`M`-matrix reindexing and its
-individual-`Γ` asymptotic are not claimed as literal consequences of this
-raw-plan count. The closed Lean main proof still uses internal regrouping
-through `Ribbon/MarkedReductionPushforward.lean`. Its two target types are
-unchanged. The current revision report records each correspondence's
-precise formal scope.
-
-Two unused ribbon modules were removed. The current audit closure has
-578 modules; the main proof's 539-module source closure is unchanged.
-The marked-vertex and direct-marked audit files now request 43 and 141
-targets; these are not newly completed audit totals.
-
-The last completed verification checked 580 modules at 2026-10-19T01:58:51.9130578Z,
-with zero checkpoint reuse and zero warnings. At the author's request,
-the repeat run was cancelled before completion. Static source checks
-confirm that every retained mathematical module matches that verified
-version; the two audit files changed only imports and print requests.
-
-All 37 numbered
-manuscript statements have reviewed correspondence notes that distinguish
-proofs, supporting components, definitions and specifications. The
-stronger Berry–Esseen rate in the one-face paper proof remains outside
-the literal formal scope; the uniform limit needed there is proved.
-
-Current evidence is in `website/qa/author-update-2026-10-18.json` and
-`website/qa/source-continuity.json`. The earlier verification receipt
-remains historical; no fresh verification of the 578-module closure
-is claimed.
+The old main proof's 539 mathematical modules match the historical full build
+byte for byte. New and edited Lean files were checked against pinned imports
+from the historical build. The full project was not rebuilt for this revision.
 
 ## Proof organization
 
@@ -138,5 +113,4 @@ is claimed.
 The root project contains the required proof closure. `development` retains
 additional development sources and historical checks; its exploratory files
 are not part of the root build. Historical checkpoint receipts describe their
-own dates. `STATUS.md` and the current source-continuity and revision reports
-give current status.
+own dates. `STATUS.md` gives current status.

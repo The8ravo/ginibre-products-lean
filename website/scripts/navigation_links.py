@@ -9,7 +9,7 @@ import re
 
 SYMBOL_COMMAND = re.compile(r"\\leansymbol(?![A-Za-z])")
 SYMBOL_ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
-EQUATION_ID = re.compile(r"[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)*\Z")
+EQUATION_ID = re.compile(r"[A-Za-z0-9]+(?:[-_:][A-Za-z0-9]+)*\Z")
 
 
 def braced(text: str, start: int):

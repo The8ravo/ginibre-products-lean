@@ -9,7 +9,7 @@ import re
 import sys
 
 sys.dont_write_bytecode = True
-from generate_paper import DEFAULT_LEAN, DEFAULT_TEX, SCRIPT_DIR, SITE_DIR, PaperParser, selected_lean_anchors
+from generate_paper import DEFAULT_LEAN, DEFAULT_TEX, SCRIPT_DIR, SITE_DIR, PaperParser, selected_lean_anchors, statement_keys
 from navigation_links import strip_navigation_annotations
 
 PREAMBLE = r"""
@@ -42,9 +42,10 @@ def annotate(source, lean_root, output, config):
     for node in parser.nodes:
         if node["kind"] != "statement":
             continue
-        linked = [a for a in anchors if set(a["statementLabels"]) & set(node["labels"])]
+        linked = [a for a in anchors if set(a["statementLabels"]) & statement_keys(node)]
         if not linked:
-            raise ValueError("No reviewed Lean mapping for " + node["id"])
+            inventory.append({"id": node["id"], "number": node["number"], "references": []})
+            continue
         lines = ["", "% BEGIN LEAN REFERENCES " + node["id"]]
         for anchor in linked:
             lines.append(r"\leanref{" + anchor["qualifiedName"] + "}")

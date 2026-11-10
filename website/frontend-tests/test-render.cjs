@@ -13,7 +13,7 @@ const proof = JSON.parse(fs.readFileSync(path.join(dist, 'proof-data.json'), 'ut
 const approvedSource = fs.readFileSync(path.resolve(__dirname, '../scripts/manuscript-baseline.tex'), 'utf8');
 const sourceBody = approvedSource.split('\\begin{document}')[1]?.split('\\end{document}')[0];
 assert.ok(sourceBody, 'The approved revised baseline has a complete document');
-const sourceStatementCount = [...sourceBody.matchAll(/\\begin\s*\{(?:theorem|proposition|lemma|definition)\}/g)].length;
+const sourceStatementCount = [...sourceBody.matchAll(/\\begin\s*\{(?:theorem|proposition|lemma|definition|corollary|remark)\}/g)].length;
 const sourceFigureCount = [...sourceBody.matchAll(/\\begin\s*\{figure\*?\}/g)].length;
 assert.equal(paper.statements.length, sourceStatementCount, 'Every approved numbered statement is present');
 assert.equal(paper.sections.length, [...sourceBody.matchAll(/\\section\*?\s*\{/g)].length, 'Every approved section is present');
@@ -22,7 +22,7 @@ const sourceAppendixCount = [...appendixBody.matchAll(/\\section\*?\s*\{/g)].len
 assert.deepEqual(paper.sections.filter((section) => section.appendix).map((section) => section.number),
   Array.from({ length: sourceAppendixCount }, (_, index) => String.fromCharCode(65 + index)),
   'Appendix numbering follows the current author source');
-const manuscript = (paper.abstractHtml || '') + paper.sections.map((section) => section.html).join('\n');
+const manuscript = (paper.abstractHtml || '') + (paper.frontMatterHtml || '') + paper.sections.map((section) => section.html).join('\n');
 const htmlIds = [...manuscript.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
 const modulesByPath = new Map(proof.modules.map((module) => [module.path, module]));
 for (const statement of paper.statements) {
@@ -120,11 +120,12 @@ for (const statement of paper.statements) {
     if (anchor.sourceSha256 && module.sha256) assert.equal(anchor.sourceSha256.toLowerCase(), module.sha256.toLowerCase(), `${statement.id}: paper and source index agree on the file hash`);
     return anchor;
   });
-  assert.ok(expected.length, `${statement.id}: a numbered statement must have a Lean correspondence`);
   const all = walk(elements.get(statement.id));
   const group = all.filter((el) => hasClass(el, 'statement-correspondence'));
-  assert.equal(group.length, 1, `${statement.id}: exactly one correspondence group`);
-  assert.ok(group[0].attributes['aria-label'].includes(String(statement.number)), `${statement.id}: accessible numbered group`);
+  if (expected.length) {
+    assert.equal(group.length, 1, `${statement.id}: exactly one correspondence group`);
+    assert.ok(group[0].attributes['aria-label'].includes(String(statement.number)), `${statement.id}: accessible numbered group`);
+  }
   const buttons = all.filter((el) => el.dataset.leanDeclaration);
   assert.deepEqual(buttons.map((el) => el.dataset.leanDeclaration), expected.map((anchor) => anchor.qualifiedName || anchor.name || anchor.id), `${statement.id}: all exact names remain visible and ordered`);
   const rows = all.filter((el) => hasClass(el, 'correspondence-item'));
@@ -198,9 +199,9 @@ function verifyPreviousRecord(unchanged, fresh = false) {
   assert.equal(links.some((el) => el.href.endsWith('/downloads/previous-verification-build.log')), inherited);
   if (inherited) {
     assert.ok(root.textContent.includes('Previous verification retained'));
-    assert.ok(root.textContent.includes('No new Lean build was run, as requested'));
+    assert.ok(root.textContent.includes('New declarations were checked separately'));
     assert.ok(root.textContent.includes('current source index contains 578 modules'));
-    assert.ok(root.textContent.includes('539-module main proof source closure is unchanged'));
+    assert.ok(root.textContent.includes('539-module main proof source closure for trace comparison is unchanged'));
     const terms = root.querySelector('.verification-table').children;
     const rows = new Map(Array.from({ length: terms.length / 2 }, (_, i) => [terms[2 * i].textContent, terms[2 * i + 1].textContent]));
     assert.equal(rows.get('Current modules indexed'), '578');
@@ -239,7 +240,7 @@ for (const entry of paper.toc) {
   const heading = node('h2'); heading.id = entry.id;
   elements.set(entry.id, heading);
 }
-const statement = paper.statements.find((item) => item.id === 'all-graph-bound');
+const statement = paper.statements.find((item) => item.id === 'thm:ft-uniform-tail');
 assert.ok(statement, 'The reported deep-link regression target exists');
 const target = elements.get(statement.id);
 target.closest = () => ({ dataset: { paperSection: statement.sectionId } });
@@ -264,7 +265,7 @@ Object.assign(context, {
   },
 });
 Object.assign(context.state, { paper, view: 'paper', paperScroll: 0, tocNavigation: null, tocSettledAt: 0 });
-context.location.hash = '#all-graph-bound';
+context.location.hash = '#' + encodeURIComponent(statement.id);
 vm.runInContext(between('  function observeSections(', '  function renderExplorer('), context);
 vm.runInContext('observeSections(); handleRoute()', context);
 while (frames.length) frames.shift()();

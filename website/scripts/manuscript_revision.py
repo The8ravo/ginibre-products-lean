@@ -18,8 +18,12 @@ def approved_baseline(script_dir):
     from generate_paper import PaperParser
     parser = PaperParser(raw.decode("utf-8-sig"))
     parser.parse()
-    theorem = parser.bindings["main-theorem"]
+    theorem = parser.bindings[receipt.get("mainTheoremLabel", "main-theorem")]
     canonical = re.sub(r"\s+", " ", parser.text[theorem["_start"]:theorem["_end"]]).strip()
-    if hashlib.sha256(canonical.encode("utf-8")).hexdigest() != HISTORICAL_MAIN_SHA256:
-        raise ValueError("The main theorem differs from the historical manuscript")
+    canonical_hash = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+    expected_hash = receipt.get("approvedCanonicalMainTheoremSha256", HISTORICAL_MAIN_SHA256)
+    if canonical_hash != expected_hash:
+        raise ValueError("The main theorem differs from the approved manuscript")
+    if receipt["historicalMainTheoremUnchanged"] != (canonical_hash == HISTORICAL_MAIN_SHA256):
+        raise ValueError("The main theorem continuity flag does not match the approved text")
     return raw, receipt, parser

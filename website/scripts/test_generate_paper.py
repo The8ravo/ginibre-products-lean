@@ -15,7 +15,7 @@ from unittest.mock import patch
 from urllib.parse import unquote
 
 sys.dont_write_bytecode = True
-from generate_paper import DEFAULT_LEAN, DEFAULT_TEX, PaperParser, SCRIPT_DIR, SITE_DIR, discover_default_inputs, generate, lean_declarations, load_figure_manifest, strip_comments
+from generate_paper import DEFAULT_LEAN, DEFAULT_TEX, PaperParser, SCRIPT_DIR, SITE_DIR, STATEMENTS, discover_default_inputs, generate, lean_declarations, load_figure_manifest, strip_comments
 from annotate_manuscript import remove_annotations
 from validate_math import resolve_node
 from navigation_links import unwrap_symbols
@@ -381,7 +381,7 @@ class ActualManuscriptTests(unittest.TestCase):
         d = self.paper["diagnostics"]
         source = self.parser.text[slice(*self.parser.document_range)]
         inventory = {env: len(re.findall(r"\\begin\s*\{" + env + r"\}", source))
-                     for env in ("definition", "lemma", "proof", "proposition", "theorem")}
+                     for env in sorted(STATEMENTS | {"proof"})}
         sections = len(re.findall(r"\\section\*?\s*\{", source))
         statements = sum(count for env, count in inventory.items() if env != "proof")
         source_labels = re.findall(r"\\label\s*\{([^{}]+)\}", self.parser.text)
@@ -396,15 +396,16 @@ class ActualManuscriptTests(unittest.TestCase):
         self.assertEqual(d["unsupported"], [])
         self.assertEqual([entry["key"] for entry in self.paper["bibliography"]],
                          re.findall(r"\\bibitem\s*(?:\[[^\]]+\])?\s*\{([^{}]+)\}", source))
-        self.assertIn("liu2025edge", [entry["key"] for entry in self.paper["bibliography"]])
+        self.assertIn("LZ25", [entry["key"] for entry in self.paper["bibliography"]])
 
     def test_exact_shared_numbering(self):
         self.assertEqual({key: (label["number"], label["kind"], label["id"], label["display"])
                           for key, label in self.paper["labels"].items()},
                          {key: (label["number"], label["kind"], label["id"], label["display"])
                           for key, label in self.baseline.label_map.items()})
-        self.assertEqual(self.paper["labels"]["main-theorem"]["number"], "1.1")
-        self.assertEqual(self.paper["labels"]["main-limit"]["number"], "1.3")
+        self.assertEqual(self.paper["labels"]["thm:main"]["number"], "1.1")
+        self.assertEqual(self.paper["labels"]["thm:leading-singular-values"]["number"], "1.2")
+        self.assertEqual(self.paper["labels"]["eq:main-comparison"]["number"], "1.3")
         appendix_sections = [section for section in self.paper["sections"] if section.get("appendix")]
         baseline_appendices = [node for node in self.baseline.nodes
                                if node["kind"] == "heading" and node["level"] == 1 and node["appendix"]]
@@ -437,18 +438,24 @@ class ActualManuscriptTests(unittest.TestCase):
         for env in math_environments:
             wrappers = sum(n["aligned"] for n in self.parser.nodes if n["kind"] in {"equation", "display"}) if env == "aligned" else 0
             self.assertEqual(html.unescape(article).count(r"\begin{" + env + "}"), source_math.count(r"\begin{" + env + "}") + wrappers, env)
-        source_inline = len(re.findall(re.escape(r"\("), self.parser.text[self.parser.document_range[0]:self.parser.document_range[1]]))
+        start, end = self.parser.document_range
+        prose = self.parser.text[start:end]
+        figures = [n for n in self.parser.nodes if n["kind"] == "figure"]
+        for figure in reversed(figures):
+            prose = prose[:figure["_start"] - start] + figure["caption"] + prose[figure["_end"] - start:]
+        source_inline = len(re.findall(re.escape(r"\("), prose)) + len(re.findall(r"(?<!\\)\$", prose)) // 2
         self.assertEqual(article.count('<span class="math">'), source_inline)
 
     def test_final_main_proof_and_bibliography_are_retained(self):
-        main = next(x for x in self.paper["statements"] if x["id"] == "main-theorem")
-        self.assertEqual(len(main["proofIds"]), 1)
-        proof = next(x for x in self.paper["proofs"] if x["id"] == main["proofIds"][0])
-        parsed_proof = next(n for n in self.parser.nodes if n["id"] == proof["id"])
-        self.assertEqual(proof["source"]["line"], parsed_proof["source"]["line"])
-        owning_sections = [section for section in self.paper["sections"] if 'id="' + proof["id"] + '"' in section["html"]]
-        self.assertEqual(len(owning_sections), 1)
-        self.assertIn(self.parser.render(parsed_proof), owning_sections[0]["html"])
+        for label in ("thm:main", "thm:leading-singular-values"):
+            main = next(x for x in self.paper["statements"] if x["id"] == label)
+            self.assertEqual(len(main["proofIds"]), 1)
+            proof = next(x for x in self.paper["proofs"] if x["id"] == main["proofIds"][0])
+            parsed_proof = next(n for n in self.parser.nodes if n["id"] == proof["id"])
+            self.assertEqual(proof["source"]["line"], parsed_proof["source"]["line"])
+            owning_sections = [section for section in self.paper["sections"] if 'id="' + proof["id"] + '"' in section["html"]]
+            self.assertEqual(len(owning_sections), 1)
+            self.assertIn(self.parser.render(parsed_proof), owning_sections[0]["html"])
         self.assertIn('id="references"', self.paper["articleHtml"])
         self.assertIn("arxiv.org/abs/2508.17838v2", self.paper["articleHtml"])
 
@@ -468,24 +475,25 @@ class ActualManuscriptTests(unittest.TestCase):
             declaration = lean_declarations(path)[anchor["name"]]
             self.assertEqual(anchor["qualifiedName"], declaration["qualifiedName"])
             self.assertEqual(anchor["sourceEndLine"], declaration["sourceEndLine"])
-        main = next(x for x in self.paper["leanAnchors"] if x["name"] == "MainTheoremStatement")
-        self.assertEqual(main["kind"], "def")
-        self.assertEqual(main["role"], "specification")
         proofs = {x["qualifiedName"]: x for x in self.paper["leanAnchors"] if x["role"] == "proof"}
-        for name in ("GinibreProducts.mainTheorem", "GinibreProducts.mainSupremum"):
+        targets = ("GinibreProducts.traceComparisonWithWishart", "GinibreProducts.mixedTraceMoments_uniformlyBounded",
+                   "GinibreProducts.mainTheorem", "GinibreProducts.mainSupremum")
+        for name in targets:
             self.assertIn(name, proofs)
             self.assertEqual(proofs[name]["kind"], "theorem")
-            self.assertEqual(proofs[name]["file"], "GinibreProducts/Main/Theorem.lean")
-            self.assertIn("main-theorem", proofs[name]["manuscriptLabels"])
-        main_statement = next(x for x in self.paper["statements"] if x["id"] == "main-theorem")
-        self.assertEqual(main_statement["leanAnchorIds"][:2], ["GinibreProducts.mainTheorem", "GinibreProducts.mainSupremum"])
+            self.assertIn("thm:main", proofs[name]["manuscriptLabels"])
+        main_statement = next(x for x in self.paper["statements"] if x["id"] == "thm:main")
+        self.assertEqual(main_statement["leanAnchorIds"][:len(targets)], list(targets))
 
-    def test_every_numbered_statement_has_reviewed_explicit_correspondence(self):
+    def test_numbered_statements_keep_their_reviewed_correspondences(self):
         anchors = {a["qualifiedName"]: a for a in self.paper["leanAnchors"]}
         modules = {m["path"] for m in json.loads((SITE_DIR / "dist/proof-data.json").read_text(encoding="utf-8"))["modules"]}
         self.assertEqual(len(self.paper["statements"]), sum(n["kind"] == "statement" for n in self.baseline.nodes))
+        self.assertTrue(any(statement["leanAnchorIds"] for statement in self.paper["statements"]))
         for statement in self.paper["statements"]:
-            self.assertTrue(statement["leanAnchorIds"], statement["id"])
+            if not statement["leanAnchorIds"]:
+                self.assertEqual(statement["leanNotes"], [], statement["id"])
+                continue
             self.assertTrue(statement["leanNotes"], statement["id"])
             if self.parser.lean_annotations:
                 self.assertEqual(statement["annotationSource"], "tex")
@@ -508,18 +516,12 @@ class ActualManuscriptTests(unittest.TestCase):
         self.assertEqual([n["tex"] for n in original.nodes if n["kind"] in {"equation", "display"}],
                          [unwrap_symbols(n["tex"]) for n in self.parser.nodes if n["kind"] in {"equation", "display"}])
 
-    def test_main_theorem_is_equivalent_to_the_historical_original(self):
-        theorem = self.baseline.bindings["main-theorem"]
-        canonical = re.sub(r"\s+", " ", unwrap_symbols(self.baseline.text[theorem["_start"]:theorem["_end"]])).strip()
-        # Historical d097... manuscript, restricted to the unchanged main theorem.
-        self.assertEqual(hashlib.sha256(canonical.encode("utf-8")).hexdigest(),
-                         "e5fc6192b7124767454334dfc1aef974b8d8b33c2e1c1eef71be037e6778dab5")
-
     def test_all_source_figures_have_one_local_asset_caption_and_real_reference_target(self):
         figures = self.paper["figures"]
         parsed = [node for node in self.parser.nodes if node["kind"] == "figure"]
-        expected_labels = {"fig:" + slug for slug in ("trace-word", "wick-gluing", "polygon-gluing", "ribbon-corners", "reduction",
-                                                     "marked-reduced", "fuss-catalan", "corner-factors", "chain-decoration")}
+        expected_labels = {"fig:" + slug for slug in ("trace-word", "wick-data", "ribbon-corners", "reduction",
+                                                     "first-path-full", "corner-slots-full", "color-path", "vertex-matrix",
+                                                     "ft-polytope", "cycle-root-factors")}
         self.assertEqual({label for figure in figures for label in figure["labels"]}, expected_labels)
         self.assertEqual(self.paper["diagnostics"]["figureCount"], self.paper["diagnostics"]["sourceFigureCount"])
         self.assertEqual([item["id"] for item in figures], [item["id"] for item in parsed])

@@ -52,9 +52,9 @@ def discover_default_inputs(site_dir: Path = SITE_DIR, home_dir: Path | None = N
 
 
 DEFAULT_TEX, DEFAULT_LEAN, DEFAULT_LAYOUT = discover_default_inputs()
-STATEMENTS = {"theorem", "proposition", "lemma", "definition"}
+STATEMENTS = {"theorem", "proposition", "lemma", "definition", "corollary", "remark"}
 MATH_ENVS = {"equation", "equation*", "align", "align*", "gather", "gather*"}
-LAYOUT_COMMANDS = {"maketitle", "noindent", "medskip", "smallskip", "bigskip", "phantomsection"}
+LAYOUT_COMMANDS = {"maketitle", "noindent", "medskip", "smallskip", "bigskip", "phantomsection", "FloatBarrier"}
 
 
 def appendix_letter(number: int) -> str:
@@ -118,6 +118,20 @@ def command_at(text: str, i: int) -> tuple[str, int]:
     return match.group(1), i + len(match.group())
 
 
+def inline_math_at(text: str, start: int, end: int) -> tuple[str, int] | None:
+    if text.startswith(r"\(", start):
+        stop = text.find(r"\)", start + 2, end)
+        if stop >= 0:
+            return text[start + 2:stop], stop + 2
+    elif text[start] == "$":
+        match = re.match(r"(?:[^$\\]|\\[\s\S])*\$", text[start + 1:end])
+        if match:
+            return match[0][:-1], start + 1 + match.end()
+    else:
+        return None
+    raise ValueError("Unclosed inline math")
+
+
 def skip_space(text: str, i: int) -> int:
     while i < len(text) and text[i].isspace():
         i += 1
@@ -152,6 +166,15 @@ def group_at(text: str, i: int, opening: str = "{", closing: str = "}") -> tuple
     raise ValueError(f"Unclosed {opening!r} group at offset {start - 1}")
 
 
+def math_macros(preamble: str) -> dict[str, str]:
+    macros = {}
+    for match in re.finditer(r"^\s*\\(newcommand|DeclareMathOperator)\{\\([A-Za-z]+)\}\s*(?=\{)", preamble, re.M):
+        declaration, name = match.groups()
+        body, _, _ = group_at(preamble, match.end())
+        macros[name] = r"\operatorname{" + body + "}" if declaration == "DeclareMathOperator" else body
+    return macros
+
+
 def plain_text(value: str) -> str:
     value = re.sub(r"\\(?:emph|textit|textbf|textrm)\{([^{}]*)\}", r"\1", value)
     value = value.replace("~", " ").replace("--", "–")
@@ -163,6 +186,7 @@ class PaperParser:
                  asset_root: Path | None = None):
         self.original = original
         self.text = strip_comments(original)
+        self.math_macros = math_macros(self.text.split(r"\begin{document}", 1)[0])
         self.newlines = [i for i, ch in enumerate(original) if ch == "\n"]
         self.nodes: list[dict] = []
         self.bindings: dict[str, dict] = {}
@@ -266,6 +290,9 @@ class PaperParser:
             cmd, stop = command_at(self.text, i)
             if cmd == "paperfigure":
                 slug, stop, _ = group_at(self.text, stop)
+                image_count += 1
+            elif cmd == "LocalColorSumsFigure":
+                slug = "vertex-matrix"
                 image_count += 1
             elif cmd in {"includegraphics", "includegraphics*"}:
                 pos = skip_space(self.text, stop)
@@ -418,12 +445,11 @@ class PaperParser:
                 i += len(blank.group())
                 paragraph_start = i
                 continue
-            if self.text.startswith(r"\(", i):
-                stop = self.text.find(r"\)", i + 2, end)
-                if stop < 0:
-                    raise ValueError(f"Unclosed inline math on line {self.line(i)}")
-                buffer.append(self.text[i:stop + 2])
-                i = stop + 2
+            inline = inline_math_at(self.text, i, end)
+            if inline:
+                _, stop = inline
+                buffer.append(self.text[i:stop])
+                i = stop
                 continue
             if self.text.startswith(r"\[", i):
                 flush(i)
@@ -439,6 +465,10 @@ class PaperParser:
                 i += 1
                 continue
             cmd, cmd_end = command_at(self.text, i)
+            if cmd == "par":
+                flush(i)
+                i = paragraph_start = cmd_end
+                continue
             if cmd == "appendix":
                 flush(i)
                 if self.appendix:
@@ -549,14 +579,14 @@ class PaperParser:
                 elif env == "abstract":
                     node = self.node("abstract", i, stop, children=self.parse_flow(body_start, body_end))
                     nodes.append(node)
-                elif env == "itemize":
+                elif env in {"itemize", "enumerate"}:
                     body = self.text[body_start:body_end]
                     markers = list(re.finditer(r"\\item\b", body))
                     children = []
                     for j, marker in enumerate(markers):
                         item_end = body_start + (markers[j + 1].start() if j + 1 < len(markers) else len(body))
                         children.append(self.parse_flow(body_start + marker.end(), item_end))
-                    nodes.append(self.node("list", i, stop, items=children))
+                    nodes.append(self.node("list", i, stop, items=children, ordered=(env == "enumerate")))
                 elif env == "thebibliography":
                     nodes.append(self.parse_bibliography(i, body_start, body_end, stop))
                 else:
@@ -613,13 +643,12 @@ class PaperParser:
         out: list[str] = []
         i = 0
         while i < len(value):
-            if value.startswith(r"\(", i):
-                stop = value.find(r"\)", i + 2)
-                if stop < 0:
-                    raise ValueError("Unclosed inline math")
-                tex = self.math_tex(value[i + 2:stop])
+            inline = inline_math_at(value, i, len(value))
+            if inline:
+                raw, stop = inline
+                tex = self.math_tex(raw)
                 out.append('<span class="math">' + html.escape(r"\(" + tex + r"\)") + "</span>")
-                i = stop + 2
+                i = stop
                 continue
             if value[i] == "\\":
                 cmd, stop = command_at(value, i)
@@ -633,6 +662,8 @@ class PaperParser:
                     else:
                         raise ValueError("Missing letter after a TeX text accent")
                     out.append(html.escape(unicodedata.normalize("NFC", letter + accent)))
+                elif cmd in {"o", "O"}:
+                    out.append("ø" if cmd == "o" else "Ø")
                 elif cmd in {"emph", "textit", "textbf", "textrm"}:
                     inner, stop, inner_start = group_at(value, stop)
                     tag = "strong" if cmd == "textbf" else ("em" if cmd in {"emph", "textit"} else "span")
@@ -650,6 +681,11 @@ class PaperParser:
                         self.report("unresolved-reference", f"Unknown label {key!r}", source_offset + i, "error")
                         out.append(html.escape("?? (" + key + ")"))
                 elif cmd == "cite":
+                    note = ""
+                    pos = skip_space(value, stop)
+                    if pos < len(value) and value[pos] == "[":
+                        raw, stop, note_start = group_at(value, pos, "[", "]")
+                        note = ", " + self.inline(raw, source_offset + note_start)
                     keys, stop, _ = group_at(value, stop)
                     links = []
                     for key in keys.split(","):
@@ -661,20 +697,26 @@ class PaperParser:
                         else:
                             self.report("unresolved-citation", f"Unknown bibliography key {key!r}", source_offset + i, "error")
                             links.append(html.escape(key))
-                    out.append("[" + ", ".join(links) + "]")
-                elif cmd == "url":
+                    out.append("[" + ", ".join(links) + note + "]")
+                elif cmd in {"url", "href"}:
                     url, stop, _ = group_at(value, stop)
+                    label = html.escape(url)
+                    if cmd == "href":
+                        raw, stop, label_start = group_at(value, stop)
+                        label = self.inline(raw, source_offset + label_start)
                     if urlparse(url).scheme in {"https", "http"}:
-                        out.append(f'<a href="{html.escape(url, quote=True)}" rel="noreferrer">{html.escape(url)}</a>')
+                        out.append(f'<a href="{html.escape(url, quote=True)}" rel="noreferrer">{label}</a>')
                     else:
-                        self.report("unsafe-url", "URL retained as text because its scheme is unsupported", source_offset + i, "error")
-                        out.append(html.escape(url))
+                        self.report("unsafe-url", "Link retained as text because its scheme is unsupported", source_offset + i, "error")
+                        out.append(label)
                 elif cmd == "label":
                     _, stop, _ = group_at(value, stop)
                 elif cmd in LAYOUT_COMMANDS:
                     pass
                 elif cmd == "newblock":
                     out.append(" ")
+                elif cmd == "allowbreak":
+                    out.append("<wbr>")
                 elif cmd == "\\":
                     out.append("<br>")
                 elif cmd in {"%", "&", "#", "_", "$", "{", "}"}:
@@ -695,7 +737,7 @@ class PaperParser:
                 i = stop
                 continue
             stop = i + 1
-            while stop < len(value) and value[stop] not in "\\{":
+            while stop < len(value) and value[stop] not in "\\{$":
                 stop += 1
             text = re.sub(r"\s+", " ", value[i:stop])
             text = text.replace("---", "—").replace("--", "–").replace("``", "“").replace("''", "”").replace("~", "\u00a0")
@@ -706,6 +748,8 @@ class PaperParser:
     def math_tex(self, value: str) -> str:
         value = linked_math(value)
         value = re.sub(r"\\label\s*\{[^{}]+\}|\\(?:notag|nonumber)\b", "", value)
+        value = re.sub(r"\\([A-Za-z]+)", lambda match: self.math_macros[match[1]] + " "
+                       if match[1] in self.math_macros else match[0], value)
         def replace_ref(match: re.Match) -> str:
             key = match.group(2)
             target = self.label_map.get(key)
@@ -760,7 +804,9 @@ class PaperParser:
         if kind == "abstract":
             return '<section class="paper-abstract" id="abstract"><h2>Abstract</h2>' + "".join(self.render(child) for child in node["children"]) + "</section>"
         if kind == "list":
-            return '<ul class="paper-list">' + "".join("<li>" + "".join(self.render(child) for child in item) + "</li>" for item in node["items"]) + "</ul>"
+            tag = "ol" if node["ordered"] else "ul"
+            items = "".join("<li>" + "".join(self.render(child) for child in item) + "</li>" for item in node["items"])
+            return f'<{tag} class="paper-list">{items}</{tag}>'
         if kind == "bibliography":
             entries = []
             for item in node["items"]:
@@ -955,6 +1001,14 @@ def descendant_labels(node: dict) -> set[str]:
     return labels
 
 
+def statement_keys(node: dict) -> set[str]:
+    kind = node["statementKind"]
+    keys = {*node["labels"], node["id"], f'{kind}:{node["number"]}'}
+    if node["title"]:
+        keys.add(f'{kind}:{node["title"]}')
+    return keys
+
+
 def generate(source_path: Path, lean_root: Path, output_path: Path, config_path: Path,
              figure_manifest_path: Path | None = None) -> dict:
     original_bytes = source_path.read_bytes()
@@ -972,7 +1026,7 @@ def generate(source_path: Path, lean_root: Path, output_path: Path, config_path:
     rendered = {node["_uid"]: parser.render(node) for node in root}
     abstract = next(node for node in root if node["kind"] == "abstract")
     abstract_html = "".join(parser.render(node) for node in abstract["children"])
-    sections, current = [], None
+    sections, front_matter, current = [], [], None
     for node in root:
         if node["kind"] == "heading" and node["level"] == 1:
             current = {"id": node["id"], "number": node["number"], "title": plain_text(node["title"]),
@@ -984,6 +1038,8 @@ def generate(source_path: Path, lean_root: Path, output_path: Path, config_path:
             current["html"] += rendered[node["_uid"]] + "\n"
             current["blocks"].append({"id": node["id"], "kind": node["kind"], "source": node["source"],
                                       "html": rendered[node["_uid"]]})
+        elif node["kind"] != "abstract":
+            front_matter.append(rendered[node["_uid"]])
     toc = []
     for node in parser.nodes:
         if node["kind"] == "heading":
@@ -1008,9 +1064,10 @@ def generate(source_path: Path, lean_root: Path, output_path: Path, config_path:
                 if label in parser.bindings and label not in internal and label not in uses:
                     uses.append(label)
         explicit = list(dict.fromkeys(node.get("_leanRefs", [])))
-        configured = [a["id"] for a in anchors if set(a["statementLabels"]) & set(node["labels"])]
+        keys = statement_keys(node)
+        configured = [a["id"] for a in anchors if keys.intersection(a["statementLabels"])]
         linked = explicit or configured or [a["id"] for a in anchors if set(a["manuscriptLabels"]) & descendant_labels(node)]
-        lean_notes = list(dict.fromkeys(note for a in anchors for label, note in a["statementNotes"].items() if label in node["labels"]))
+        lean_notes = list(dict.fromkeys(note for a in anchors for label, note in a["statementNotes"].items() if label in keys))
         statements.append({"id": node["id"], "kind": node["statementKind"], "title": plain_text(node["title"]),
                            "titleHtml": parser.inline(node["title"], node["_start"]), "number": node["number"],
                            "labels": node["labels"], "sectionId": sections[node["sectionIndex"] - 1]["id"],
@@ -1031,7 +1088,7 @@ def generate(source_path: Path, lean_root: Path, output_path: Path, config_path:
                      "resolved": bool(target), "targetId": target["id"] if target else None,
                      "targetKind": target["kind"] if target else None})
     citations = []
-    for match in re.finditer(r"\\cite\s*\{([^{}]+)\}", parser.text[body_start:body_end]):
+    for match in re.finditer(r"\\cite\s*(?:\[[^\]]*\]\s*)?\{([^{}]+)\}", parser.text[body_start:body_end]):
         for key in match.group(1).split(","):
             key = key.strip()
             citations.append({"key": key, "line": parser.line(body_start + match.start()),
@@ -1056,7 +1113,8 @@ def generate(source_path: Path, lean_root: Path, output_path: Path, config_path:
     math = [{"id": n["id"], "number": n["number"], "labels": n["labels"], "tex": n["tex"],
              "renderTex": (r"\begin{aligned}" + parser.math_tex(n["tex"]) + r"\end{aligned}") if n["aligned"] else parser.math_tex(n["tex"]),
              "source": n["source"]} for n in parser.nodes if n["kind"] in {"equation", "display"}]
-    result = {"schemaVersion": 1, "metadata": metadata, "abstractHtml": abstract_html, "sections": sections,
+    result = {"schemaVersion": 1, "metadata": metadata, "abstractHtml": abstract_html,
+              "frontMatterHtml": "\n".join(front_matter), "sections": sections,
               "toc": toc, "articleHtml": article_html, "labels": parser.label_map, "statements": statements,
               "proofs": [{"id": n["id"], "title": plain_text(n["title"]), "proofOf": n.get("proofOf"), "source": n["source"]}
                          for n in parser.nodes if n["kind"] == "proof"],

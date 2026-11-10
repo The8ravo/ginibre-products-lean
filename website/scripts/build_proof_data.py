@@ -210,6 +210,9 @@ def build(project: Path, output: Path) -> dict:
         if item is None:
             raise ValueError(f"Missing public main theorem {name}")
         main.append({**item, "title": title})
+    latest = by_name.get("GinibreProducts.traceComparisonWithWishart")
+    if latest is not None:
+        main.append({**latest, "title": "Trace comparison and uniform moment bounds (targeted check)"})
     result = {"schemaVersion": 1,
               "repository": {"url": "https://github.com/The8ravo/ginibre-products-lean", "branch": "main", "visibility": "private"},
               "mainDeclarations": main, "modules": modules,

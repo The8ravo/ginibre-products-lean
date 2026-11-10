@@ -170,14 +170,5 @@ theorem outwardWord_apply_true (f : (presentation q).Flag)
 def outwardUnitWord (f : (presentation q).Flag) :
     OpenChainBlocks.UnitWords K (A.outwardLength f) := A.core.outwardUnitWord (A.pullFlag f)
 
-def outwardCode (f : (presentation q).Flag) :
-    OpenChainBlocks.DirectCode K (A.outwardLength f) ⊕
-      OpenChainBlocks.ExteriorCode K (A.outwardLength f) := A.core.outwardCode (A.pullFlag f)
-
-theorem outwardCode_decode_color (f : (presentation q).Flag)
-    (i : Fin (A.outwardLength f + 1)) :
-    ((A.core.outwardBlockEquiv (A.pullFlag f)).symm (A.outwardCode f)).val i =
-      A.outwardWord f i := A.core.outwardCode_decode_color (A.pullFlag f) i
-
 end
 end GinibreProducts.Ribbon.TraceRetainedClassFibre.PresentedMatching

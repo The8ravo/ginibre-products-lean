@@ -284,6 +284,7 @@
     if (metadata.title) {
       $('paper-title').textContent = metadata.title;
       document.title = metadata.title;
+      $('paper-footer-title').textContent = metadata.title;
     }
     if (Array.isArray(metadata.authors) && metadata.authors.length) {
       $('paper-authors').replaceChildren();
@@ -302,6 +303,7 @@
       abstract.append(node('h2', 'abstract-heading', 'Abstract'), manuscriptFragment(paper.abstractHtml));
       article.append(abstract);
     }
+    if (paper.frontMatterHtml) article.append(manuscriptFragment(paper.frontMatterHtml));
     for (const section of Array.isArray(paper.sections) ? paper.sections : []) {
       const wrapper = node('section', 'paper-section');
       wrapper.dataset.paperSection = section.id || '';
@@ -883,7 +885,7 @@
     description.append(node('h2', '', verified ? 'Build verified' : previouslyVerified ? 'Previous verification retained' : 'Final verification pending'));
     const currentIndex = state.modules.length ? `The current source index contains ${number(state.modules.length)} modules. ` : '';
     const mainClosure = Number.isFinite(record.mainProofModules) ? `${number(record.mainProofModules)}-module main proof source closure` : 'main proof source closure';
-    description.append(node('p', '', verified ? 'The published verification record reports a successful check of the current source closure.' : previouslyVerified ? `No new Lean build was run, as requested for this update. ${currentIndex}The ${mainClosure} is unchanged. The counts and check date below refer to the previous verification.` : currentIndex + 'Fresh verification is pending. The build counts and check date below belong to a prior record.'));
+    description.append(node('p', '', verified ? 'The published verification record reports a successful check of the current source closure.' : previouslyVerified ? `${currentIndex}The ${mainClosure} for trace comparison is unchanged. New declarations were checked separately. The counts below refer to the previous full build.` : currentIndex + 'Fresh verification is pending. The build counts and check date below belong to a prior record.'));
     status.append(symbol, description);
     host.append(status);
     const table = node('dl', 'verification-table');

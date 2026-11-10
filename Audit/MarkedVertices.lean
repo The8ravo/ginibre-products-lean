@@ -1,12 +1,3 @@
-import GinibreProducts.Ribbon.MarkedVertexDegreeBounds
-import GinibreProducts.Ribbon.ActualMarkedVertexMap
-import GinibreProducts.Ribbon.ActualMarkedVertexRange
-import GinibreProducts.Ribbon.MarkedVertexStandardization
-import GinibreProducts.Ribbon.MarkedFlagSuppression
-import GinibreProducts.Ribbon.TraceRetainedMarkedCore
-import GinibreProducts.Ribbon.MarkedClassProjection
-import GinibreProducts.Ribbon.MarkedReductionPushforward
-import GinibreProducts.Ribbon.MarkedSuppressionNaturality
 import GinibreProducts.Ribbon.TraceRetainedMarkedNaturality
 import GinibreProducts.Main.ActualPositiveCounts
 

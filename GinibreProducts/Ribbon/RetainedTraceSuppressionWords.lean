@@ -10,7 +10,7 @@ import Mathlib.Data.Fin.Rev
 The word follows the original pruned boundary from one retained start to
 the next, including both exterior vertices.  Its raw-flag version reverses
 these same positions when the prescribed face direction points toward the
-chosen graph endpoint.  All codes are extracted from these actual words.
+chosen graph endpoint.
 -/
 
 set_option autoImplicit false
@@ -331,120 +331,9 @@ theorem outwardChainWord_apply_true (f : D.retained.Flag)
     omega
   simp only [outwardChainWord, hf, ↓reduceIte, reverseLevelWord, openLevelWord, hi]
 
-/-- The actual positive word is the sole input of the certified cut/glue map. -/
-def openUnitWord (a : D.retained.orientation.StartFlag) :
-    OpenChainBlocks.UnitWords K (D.openLength a) :=
-  ⟨D.openLevelWord a, D.openLevelWord_unitSteps a⟩
-
-def openBlockEquiv (a : D.retained.orientation.StartFlag) :
-    OpenChainBlocks.UnitWords K (D.openLength a) ≃
-      OpenChainBlocks.DirectCode K (D.openLength a) ⊕
-        OpenChainBlocks.ExteriorCode K (D.openLength a) := by
-  letI : NeZero (D.openLength a) := ⟨Nat.ne_of_gt (D.openLength_pos a)⟩
-  exact OpenChainBlocks.unitWordsEquivDirectOrExterior K (D.openLength a)
-
-def openCode (a : D.retained.orientation.StartFlag) :
-    OpenChainBlocks.DirectCode K (D.openLength a) ⊕
-      OpenChainBlocks.ExteriorCode K (D.openLength a) :=
-  D.openBlockEquiv a (D.openUnitWord a)
-
-def openDecode (a : D.retained.orientation.StartFlag)
-    (q : OpenChainBlocks.DirectCode K (D.openLength a) ⊕
-      OpenChainBlocks.ExteriorCode K (D.openLength a)) :
-    OpenChainBlocks.UnitWords K (D.openLength a) :=
-  (D.openBlockEquiv a).symm q
-
-@[simp] theorem openDecode_openCode (a : D.retained.orientation.StartFlag) :
-    D.openDecode a (D.openCode a) = D.openUnitWord a :=
-  (D.openBlockEquiv a).symm_apply_apply _
-
-@[simp] theorem openBlockEquiv_openDecode (a : D.retained.orientation.StartFlag)
-    (q : OpenChainBlocks.DirectCode K (D.openLength a) ⊕
-      OpenChainBlocks.ExteriorCode K (D.openLength a)) :
-    D.openBlockEquiv a (D.openDecode a q) = q :=
-  (D.openBlockEquiv a).apply_symm_apply _
-
-theorem openDecode_openCode_color (a : D.retained.orientation.StartFlag)
-    (i : Fin (D.openLength a + 1)) :
-    (D.openDecode a (D.openCode a)).val i = D.openLevelWord a i :=
-  congrArg (fun w : OpenChainBlocks.UnitWords K (D.openLength a) => w.val i)
-    (D.openDecode_openCode a)
-
-@[simp] theorem openDecode_inl_colors (a : D.retained.orientation.StartFlag)
-    (q : OpenChainBlocks.DirectCode K (D.openLength a)) :
-    (D.openDecode a (Sum.inl q)).val = q.2.colors := rfl
-
-@[simp] theorem openDecode_inr_colors (a : D.retained.orientation.StartFlag)
-    (q : OpenChainBlocks.ExteriorCode K (D.openLength a)) :
-    (D.openDecode a (Sum.inr q)).val = q.2.colors := rfl
-
-/-- Both direct and exterior gluing recover every original colour occurrence. -/
-theorem openCode_inl_colors (a : D.retained.orientation.StartFlag)
-    (q : OpenChainBlocks.DirectCode K (D.openLength a))
-    (hq : D.openCode a = Sum.inl q) : q.2.colors = D.openLevelWord a := by
-  have h := congrArg (fun w : OpenChainBlocks.UnitWords K (D.openLength a) => w.val)
-    (D.openDecode_openCode a)
-  rw [hq, D.openDecode_inl_colors] at h
-  exact h
-
-theorem openCode_inr_colors (a : D.retained.orientation.StartFlag)
-    (q : OpenChainBlocks.ExteriorCode K (D.openLength a))
-    (hq : D.openCode a = Sum.inr q) : q.2.colors = D.openLevelWord a := by
-  have h := congrArg (fun w : OpenChainBlocks.UnitWords K (D.openLength a) => w.val)
-    (D.openDecode_openCode a)
-  rw [hq, D.openDecode_inr_colors] at h
-  exact h
-
 def outwardUnitWord (f : D.retained.Flag) :
     OpenChainBlocks.UnitWords K (D.outwardChainLength f) :=
   ⟨D.outwardChainWord f, D.outwardChainWord_unitSteps f⟩
-
-def outwardBlockEquiv (f : D.retained.Flag) :
-    OpenChainBlocks.UnitWords K (D.outwardChainLength f) ≃
-      OpenChainBlocks.DirectCode K (D.outwardChainLength f) ⊕
-        OpenChainBlocks.ExteriorCode K (D.outwardChainLength f) :=
-  D.openBlockEquiv (D.retained.orientation.normalizedStart f)
-
-def outwardCode (f : D.retained.Flag) :
-    OpenChainBlocks.DirectCode K (D.outwardChainLength f) ⊕
-      OpenChainBlocks.ExteriorCode K (D.outwardChainLength f) :=
-  D.outwardBlockEquiv f (D.outwardUnitWord f)
-
-@[simp] theorem outwardCode_decode (f : D.retained.Flag) :
-    (D.outwardBlockEquiv f).symm (D.outwardCode f) = D.outwardUnitWord f :=
-  (D.outwardBlockEquiv f).symm_apply_apply _
-
-@[simp] theorem outwardBlockEquiv_decode (f : D.retained.Flag)
-    (q : OpenChainBlocks.DirectCode K (D.outwardChainLength f) ⊕
-      OpenChainBlocks.ExteriorCode K (D.outwardChainLength f)) :
-    D.outwardBlockEquiv f ((D.outwardBlockEquiv f).symm q) = q :=
-  (D.outwardBlockEquiv f).apply_symm_apply _
-
-theorem outwardCode_decode_color (f : D.retained.Flag)
-    (i : Fin (D.outwardChainLength f + 1)) :
-    ((D.outwardBlockEquiv f).symm (D.outwardCode f)).val i = D.outwardChainWord f i :=
-  congrArg (fun w : OpenChainBlocks.UnitWords K (D.outwardChainLength f) => w.val i)
-    (D.outwardCode_decode f)
-
-theorem outwardCode_inl_colors (f : D.retained.Flag)
-    (q : OpenChainBlocks.DirectCode K (D.outwardChainLength f))
-    (hq : D.outwardCode f = Sum.inl q) : q.2.colors = D.outwardChainWord f := by
-  have h := congrArg (fun w : OpenChainBlocks.UnitWords K (D.outwardChainLength f) => w.val)
-    (D.outwardCode_decode f)
-  change (D.openDecode (D.retained.orientation.normalizedStart f) (D.outwardCode f)).val =
-    D.outwardChainWord f at h
-  rw [hq, D.openDecode_inl_colors] at h
-  exact h
-
-theorem outwardCode_inr_colors (f : D.retained.Flag)
-    (q : OpenChainBlocks.ExteriorCode K (D.outwardChainLength f))
-    (hq : D.outwardCode f = Sum.inr q) : q.2.colors = D.outwardChainWord f := by
-  have h := congrArg (fun w : OpenChainBlocks.UnitWords K (D.outwardChainLength f) => w.val)
-    (D.outwardCode_decode f)
-  change (D.openDecode (D.retained.orientation.normalizedStart f) (D.outwardCode f)).val =
-    D.outwardChainWord f at h
-  rw [hq, D.openDecode_inr_colors] at h
-  exact h
 
 end
 end GinibreProducts.Ribbon.TraceRetainedMarkedCore
