@@ -51,23 +51,8 @@ theorem coeff_cycle_binomial_mul_geometric (K a m : ℕ) :
       (((1 + PowerSeries.X : PowerSeries ℚ) ^ a) * cycleGeometricSeries K) =
       ∑ j ∈ Finset.range (m + 1),
         (K : ℚ) ^ j * (Nat.choose a (m - j) : ℚ) := by
-  let P : PowerSeries ℚ := (1 + PowerSeries.X) ^ a
-  let G : PowerSeries ℚ := cycleGeometricSeries K
-  change PowerSeries.coeff m (P * G) = _
-  rw [PowerSeries.coeff_mul]
-  have hswap :
-      (∑ p ∈ Finset.antidiagonal m,
-        PowerSeries.coeff p.1 P * PowerSeries.coeff p.2 G) =
-      ∑ p ∈ Finset.antidiagonal m,
-        PowerSeries.coeff p.2 P * PowerSeries.coeff p.1 G := by
-    exact (Finset.Nat.sum_antidiagonal_swap
-      (f := fun p : ℕ × ℕ =>
-        PowerSeries.coeff p.1 P * PowerSeries.coeff p.2 G)).symm
-  rw [hswap, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
-  apply Finset.sum_congr rfl
-  intro j hj
-  simp only [P, G, coeff_cycleGeometricSeries, coeff_one_add_X_pow]
-  ring
+  rw [mul_comm, PowerSeries.coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
+  simp only [coeff_cycleGeometricSeries, coeff_one_add_X_pow]
 
 /-- Exact formal-series version of the exceptional one-face cycle coefficient.
 The degree is `n-2`, so this formula is stated only for `n≥2`. -/

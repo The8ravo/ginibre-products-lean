@@ -1,4 +1,5 @@
-import GinibreProducts.Exceptional.TreeAsymptotic
+import GinibreProducts.Series.FussCoefficients
+import GinibreProducts.Estimates.Stirling
 import GinibreProducts.Exceptional.TreeScale
 
 /-!
@@ -17,6 +18,10 @@ open Filter Topology
 
 namespace GinibreProducts
 noncomputable section
+
+/-- The normalized Fuss–Catalan coefficient of the one-face Wick tree sector. -/
+def oneFaceTreeTerm (N K n : ℕ) : ℝ :=
+  (N : ℝ) * (lambda K)⁻¹ ^ n * (fussCatalanCoefficient K n : ℝ)
 
 /-- The universal critical tree profile. -/
 def oneFaceTreeCriticalProfile (x : ℝ) : ℝ :=
@@ -41,15 +46,66 @@ lemma oneFaceTreeCriticalProfile_antitone {x y : ℝ}
     (mul_le_mul_of_nonneg_left hpow
       (by positivity : 0 ≤ 2 * Real.sqrt Real.pi))
 
-lemma oneFaceTreeLeading_eq_profile {N K n : ℕ}
+private theorem oneFaceTreeTerm_error {N K n : ℕ}
     (hN : 0 < N) (hK : 0 < K) (hn : 0 < n) :
-    oneFaceTreeLeading N K n =
-      oneFaceTreeCriticalProfile ((n : ℝ) / edgeScale N K) := by
-  simpa only [oneFaceTreeLeading, oneFaceTreeCriticalProfile] using
-    (tree_prefactor_eq_critical_scale hN hK hn)
+    |oneFaceTreeTerm N K n - oneFaceTreeCriticalProfile ((n : ℝ) / edgeScale N K)| ≤
+      oneFaceTreeCriticalProfile ((n : ℝ) / edgeScale N K) * (2 / (n : ℝ)) := by
+  let p := oneFaceTreeCriticalProfile ((n : ℝ) / edgeScale N K)
+  let k : ℝ := (K : ℝ) * n
+  let c := k / (k + 1)
+  let q := binomialStirlingCorrection K n
+  have hnr : (0 : ℝ) < n := Nat.cast_pos.mpr hn
+  have hk : 0 < k := by dsimp [k]; positivity
+  have hc : 0 ≤ c := by dsimp [c]; positivity
+  have hc₁ : c ≤ 1 := (div_le_one (by positivity)).mpr (by linarith)
+  have hp : 0 ≤ p := (oneFaceTreeCriticalProfile_pos
+    (div_pos hnr (edgeScale_pos hN hK))).le
+  have hweighted : (k + 1) * (fussCatalanCoefficient K n : ℝ) =
+      (((K + 1) * n).choose n : ℝ) := by
+    simpa only [k, Nat.cast_mul, Nat.cast_add, Nat.cast_one] using
+      congrArg (fun m : ℕ => (m : ℝ)) (fussCatalanCoefficient_weighted K n)
+  have hchoose : (fussCatalanCoefficient K n : ℝ) =
+      (((K + 1) * n).choose n : ℝ) / (k + 1) := by
+    rw [eq_div_iff (by positivity : k + 1 ≠ 0), mul_comm]
+    exact hweighted
+  have hterm : oneFaceTreeTerm N K n = p * c * q := by
+    let r := Real.sqrt (((K : ℝ) + 1) / (2 * Real.pi * K * n))
+    have hpref : p = (N : ℝ) * r / k := (tree_prefactor_eq_critical_scale hN hK hn).symm
+    unfold oneFaceTreeTerm
+    rw [hchoose, choose_eq_stirlingMain_mul_correction hK hn,
+      binomialStirlingMain_eq hK hn, inv_pow, hpref]
+    change (N : ℝ) * (lambda K ^ n)⁻¹ * (lambda K ^ n * r * q / (k + 1)) =
+      ((N : ℝ) * r / k) * (k / (k + 1)) * q
+    rw [← mul_div_assoc ((N : ℝ) * r / k) k (k + 1), div_mul_cancel₀ _ hk.ne']
+    calc
+      _ = (N : ℝ) * ((lambda K ^ n)⁻¹ * lambda K ^ n) * r / (k + 1) * q := by ring
+      _ = _ := by rw [inv_mul_cancel₀ (pow_ne_zero n (lambda_pos hK).ne'), mul_one]
+  have hcerror : |c - 1| = 1 / (k + 1) := by
+    rw [abs_of_nonpos (sub_nonpos.mpr hc₁)]
+    dsimp only [c]
+    field_simp
+    ring
+  have hk₁ : (n : ℝ) ≤ k + 1 := by
+    dsimp [k]
+    have hK₁ : (1 : ℝ) ≤ K := by exact_mod_cast hK
+    nlinarith
+  have herr : |c * q - 1| ≤ 2 / (n : ℝ) := calc
+    |c * q - 1| = |c * (q - 1) + (c - 1)| := by ring_nf
+    _ ≤ |c * (q - 1)| + |c - 1| := abs_add_le _ _
+    _ = c * |q - 1| + 1 / (k + 1) := by rw [abs_mul, abs_of_nonneg hc, hcerror]
+    _ ≤ 1 / (3 * (n : ℝ)) + 1 / (n : ℝ) :=
+      add_le_add ((mul_le_mul_of_nonneg_right hc₁ (abs_nonneg _)).trans (by
+        simpa only [one_mul] using binomialStirlingCorrection_error hK hn))
+        (one_div_le_one_div_of_le hnr hk₁)
+    _ ≤ 2 / (n : ℝ) := by
+      rw [show (2 : ℝ) / n = 1 / n + 1 / n by ring]
+      have hthree : (n : ℝ) ≤ 3 * (n : ℝ) := by linarith
+      exact add_le_add (one_div_le_one_div_of_le hnr hthree) le_rfl
+  change |oneFaceTreeTerm N K n - p| ≤ p * _
+  rw [hterm, show p * c * q - p = p * (c * q - 1) by ring, abs_mul, abs_of_nonneg hp]
+  exact mul_le_mul_of_nonneg_left herr hp
 
-/-- An explicit bound for the tree error valid for all factor counts.  The
-upper edge of the power window is unnecessary for this estimate. -/
+/-- An explicit tree error bound on every positive power window. -/
 theorem oneFaceTreeTerm_window_error {N K n : ℕ} {ε : ℝ}
     (hN : 0 < N) (hK : 0 < K) (hn : 0 < n) (hε : 0 < ε)
     (hlower : ε ≤ (n : ℝ) / edgeScale N K) :
@@ -57,65 +113,16 @@ theorem oneFaceTreeTerm_window_error {N K n : ℕ} {ε : ℝ}
         oneFaceTreeCriticalProfile ((n : ℝ) / edgeScale N K)| ≤
       (oneFaceTreeCriticalProfile ε * (2 / ε)) /
         edgeScale N K := by
-  let a := edgeScale N K
-  let C := oneFaceTreeCriticalProfile ε
-  have ha : 0 < a := edgeScale_pos hN hK
-  have hnr : (0 : ℝ) < n := Nat.cast_pos.mpr hn
-  have hx : 0 < (n : ℝ) / a := div_pos hnr ha
-  have hC : 0 < C := oneFaceTreeCriticalProfile_pos hε
-  have hlead : oneFaceTreeLeading N K n =
-      oneFaceTreeCriticalProfile ((n : ℝ) / a) := by
-    exact oneFaceTreeLeading_eq_profile hN hK hn
-  have hleadpos : 0 ≤ oneFaceTreeLeading N K n := by
-    rw [hlead]
-    exact (oneFaceTreeCriticalProfile_pos hx).le
-  have hleadbound : oneFaceTreeLeading N K n ≤ C := by
-    rw [hlead]
-    exact oneFaceTreeCriticalProfile_antitone hε hlower
-  have hknNat : n ≤ K * n + 1 := by
-    have hK1 : 1 ≤ K := Nat.succ_le_iff.mpr hK
-    calc
-      n = 1 * n := by simp
-      _ ≤ K * n := Nat.mul_le_mul_right n hK1
-      _ ≤ K * n + 1 := Nat.le_succ _
-  have hkn : (n : ℝ) ≤ ((K * n + 1 : ℕ) : ℝ) :=
-    Nat.cast_le.mpr hknNat
-  have hfirst :
-      1 / ((K * n + 1 : ℕ) : ℝ) ≤ 1 / (n : ℝ) :=
-    one_div_le_one_div_of_le hnr hkn
-  have hsecond : 1 / (3 * (n : ℝ)) ≤ 1 / (n : ℝ) :=
-    one_div_le_one_div_of_le hnr (by nlinarith)
-  have hfactor :
-      1 / ((K * n + 1 : ℕ) : ℝ) + 1 / (3 * (n : ℝ)) ≤
-        2 / (n : ℝ) := by
-    calc
-      _ ≤ 1 / (n : ℝ) + 1 / (n : ℝ) := add_le_add hfirst hsecond
-      _ = 2 / (n : ℝ) := by ring
-  have hen : 0 < ε * a := mul_pos hε ha
-  have hnLower : ε * a ≤ (n : ℝ) :=
-    (le_div_iff₀ ha).mp hlower
-  have hrecip : 1 / (n : ℝ) ≤ 1 / (ε * a) :=
-    one_div_le_one_div_of_le hen hnLower
-  have htwo : 2 / (n : ℝ) ≤ 2 / (ε * a) := by
-    calc
-      _ = 2 * (1 / (n : ℝ)) := by ring
-      _ ≤ 2 * (1 / (ε * a)) :=
-        mul_le_mul_of_nonneg_left hrecip (by norm_num)
-      _ = 2 / (ε * a) := by ring
+  have ha := edgeScale_pos hN hK
+  have hnLower := (le_div_iff₀ ha).mp hlower
   calc
-    _ = |oneFaceTreeTerm N K n - oneFaceTreeLeading N K n| := by
-      rw [hlead]
-    _ ≤ oneFaceTreeLeading N K n *
-        (1 / ((K * n + 1 : ℕ) : ℝ) + 1 / (3 * (n : ℝ))) :=
-      oneFaceTreeTerm_pointwise_bound hK hn
-    _ ≤ oneFaceTreeLeading N K n * (2 / (n : ℝ)) :=
-      mul_le_mul_of_nonneg_left hfactor hleadpos
-    _ ≤ C * (2 / (n : ℝ)) :=
-      mul_le_mul_of_nonneg_right hleadbound (by positivity)
-    _ ≤ C * (2 / (ε * a)) :=
-      mul_le_mul_of_nonneg_left htwo hC.le
-    _ = (C * (2 / ε)) / a := by
-      field_simp [ne_of_gt hε, ne_of_gt ha]
+    _ ≤ oneFaceTreeCriticalProfile ((n : ℝ) / edgeScale N K) * (2 / (n : ℝ)) :=
+      oneFaceTreeTerm_error hN hK hn
+    _ ≤ oneFaceTreeCriticalProfile ε * (2 / (ε * edgeScale N K)) :=
+      mul_le_mul (oneFaceTreeCriticalProfile_antitone hε hlower)
+        (div_le_div_of_nonneg_left (by norm_num) (mul_pos hε ha) hnLower)
+        (by positivity) (oneFaceTreeCriticalProfile_pos hε).le
+    _ = _ := by ring
 
 /-- Uniform convergence of the explicit one-face tree term along every
 sublinear sequence of positive factor counts.  The eventual threshold is

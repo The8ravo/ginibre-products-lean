@@ -25,34 +25,26 @@ def finiteFussMultiplierConstant (c0 : ℝ) (s0 : ℕ) : ℝ :=
 theorem finiteFussMultiplierConstant_pos (c0 : ℝ) (s0 : ℕ) :
     0 < finiteFussMultiplierConstant c0 s0 := by
   unfold finiteFussMultiplierConstant
-  exact pow_pos (mul_pos (by positivity) (fussPowerBoundConstant_pos c0)) _
+  have := fussPowerBoundConstant_pos c0
+  positivity
 
 private theorem summable_scalarWeightedTerm_X_pow_mul (r : ℝ) (A : PowerSeries ℝ)
     (hA : Summable (scalarWeightedTerm r A)) (t : ℕ) :
     Summable (scalarWeightedTerm r (PowerSeries.X ^ t * A)) := by
   induction t with
-  | zero => simpa only [pow_zero, one_mul] using hA
+  | zero => simpa using hA
   | succ t ih =>
-      have he : PowerSeries.X ^ (t + 1) * A =
-          PowerSeries.X * (PowerSeries.X ^ t * A) := by
-        rw [pow_succ]
-        ac_rfl
-      rw [he]
+      rw [pow_succ', mul_assoc]
       exact summable_scalarWeightedTerm_X_mul r _ ih
 
 private theorem scalarWeightedMass_X_pow_mul (r : ℝ) (A : PowerSeries ℝ)
     (hA : Summable (scalarWeightedTerm r A)) (t : ℕ) :
     scalarWeightedMass r (PowerSeries.X ^ t * A) = r ^ t * scalarWeightedMass r A := by
   induction t with
-  | zero => simp only [pow_zero, one_mul]
+  | zero => simp
   | succ t ih =>
-      have he : PowerSeries.X ^ (t + 1) * A =
-          PowerSeries.X * (PowerSeries.X ^ t * A) := by
-        rw [pow_succ]
-        ac_rfl
-      rw [he, scalarWeightedMass_X_mul r _
-        (summable_scalarWeightedTerm_X_pow_mul r A hA t), ih, pow_succ]
-      ring
+      rw [pow_succ', mul_assoc, scalarWeightedMass_X_mul r _
+        (summable_scalarWeightedTerm_X_pow_mul r A hA t), ih, pow_succ', mul_assoc]
 
 private theorem shiftedFussPower_criticalMass {K : ℕ} (hK : 0 < K) (t ν : ℕ) :
     scalarWeightedMass (rho K)
@@ -81,15 +73,12 @@ private theorem sideWeight_finite_shift (m t : ℕ) :
   induction t with
   | zero => simp
   | succ t ih =>
-      have hs : sideWeight (m + t) ≤ 4 * sideWeight (m + t + 1) :=
-        sideWeight_le_four_mul (by omega)
       calc
         _ ≤ (4 : ℝ) ^ t * sideWeight (m + t) := ih
-        _ ≤ (4 : ℝ) ^ t * (4 * sideWeight (m + t + 1)) :=
-          mul_le_mul_of_nonneg_left hs (pow_nonneg (by norm_num) _)
-        _ = (4 : ℝ) ^ (t + 1) * sideWeight (m + (t + 1)) := by
-          rw [pow_succ, Nat.add_assoc]
-          ring
+        _ ≤ (4 : ℝ) ^ t * (4 * sideWeight (m + t + 1)) := by
+          gcongr
+          exact sideWeight_le_four_mul (by omega)
+        _ = _ := by rw [pow_succ, Nat.add_assoc, mul_assoc]
 
 /-- Arbitrary finite shifts are paid only in the uniform constant. -/
 private theorem shiftedFussPower_weightedCoefficient_bound_general (c0 : ℝ) (s0 : ℕ)
@@ -99,44 +88,34 @@ private theorem shiftedFussPower_weightedCoefficient_bound_general (c0 : ℝ) (s
       (PowerSeries.X ^ t * fussCatalanSeriesOver ℝ K ^ ν) m ≤
         ((4 : ℝ) ^ s0 * fussPowerBoundConstant c0) *
           (rho K ^ t * tau K ^ ν) * sideWeight m := by
-  have hmass : 0 ≤ rho K ^ t * tau K ^ ν :=
-    mul_nonneg (pow_nonneg (rho_pos hK).le _) (pow_nonneg (tau_pos hK).le _)
+  have hρ := rho_pos hK
+  have hτ := tau_pos hK
+  have hc := fussPowerBoundConstant_pos c0
+  have hs := sideWeight_nonneg m
   by_cases htm : t ≤ m
-  · have hw : sideWeight (m - t) ≤ (4 : ℝ) ^ s0 * sideWeight m := by
-      calc
-        _ ≤ (4 : ℝ) ^ t * sideWeight ((m - t) + t) := sideWeight_finite_shift _ _
-        _ ≤ (4 : ℝ) ^ s0 * sideWeight ((m - t) + t) :=
-          mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by norm_num) ht)
-            (sideWeight_nonneg _)
-        _ = _ := by rw [Nat.sub_add_cancel htm]
+  · have hshift : sideWeight (m - t) ≤ (4 : ℝ) ^ t * sideWeight m := by
+      simpa only [Nat.sub_add_cancel htm] using sideWeight_finite_shift (m - t) t
+    have hw : sideWeight (m - t) ≤ (4 : ℝ) ^ s0 * sideWeight m :=
+      hshift.trans (by
+        gcongr
+        norm_num)
     calc
       _ = (rho K ^ t * tau K ^ ν) * normalizedFussPowerCoefficient K ν (m - t) := by
         simpa only [Nat.sub_add_cancel htm] using
           shiftedFussPower_weightedCoefficient_exact hK t ν (m - t)
       _ ≤ (rho K ^ t * tau K ^ ν) *
-          (fussPowerBoundConstant c0 * sideWeight (m - t)) :=
-        mul_le_mul_of_nonneg_left (normalizedFussPowerCoefficient_bound c0 hK hν) hmass
-      _ ≤ (rho K ^ t * tau K ^ ν) *
-          (fussPowerBoundConstant c0 * ((4 : ℝ) ^ s0 * sideWeight m)) :=
-        mul_le_mul_of_nonneg_left
-          (mul_le_mul_of_nonneg_left hw (fussPowerBoundConstant_pos c0).le) hmass
+          (fussPowerBoundConstant c0 * ((4 : ℝ) ^ s0 * sideWeight m)) := by
+        gcongr
+        exact (normalizedFussPowerCoefficient_bound c0 hK hν).trans (by gcongr)
       _ = _ := by ring
-  · have hz : PowerSeries.coeff m
-        (PowerSeries.X ^ t * fussCatalanSeriesOver ℝ K ^ ν) = 0 := by
-      rw [PowerSeries.coeff_X_pow_mul', if_neg htm]
-    rw [scalarWeightedTerm, hz, zero_mul]
-    exact mul_nonneg
-      (mul_nonneg (mul_nonneg (by positivity) (fussPowerBoundConstant_pos c0).le) hmass)
-      (sideWeight_nonneg m)
+  · rw [scalarWeightedTerm, PowerSeries.coeff_X_pow_mul', if_neg htm, zero_mul]
+    positivity
 
 private theorem shiftedFussPower_coefficient_nonneg (K t ν m : ℕ) :
     0 ≤ PowerSeries.coeff m
       (PowerSeries.X ^ t * fussCatalanSeriesOver ℝ K ^ ν) := by
   rw [PowerSeries.coeff_X_pow_mul']
-  split
-  · rw [coeff_fussCatalanSeriesOver_pow]
-    exact Nat.cast_nonneg _
-  · exact le_rfl
+  split <;> simp [coeff_fussCatalanSeriesOver_pow]
 
 private theorem shiftedFussPower_weightedCoefficient_nonneg {K : ℕ}
     (hK : 0 < K) (t ν m : ℕ) :
@@ -337,22 +316,15 @@ private theorem term_coefficient_bound {c0 : ℝ} {s0 : ℕ} (hK : 0 < K)
   rcases hbounded i with ⟨hα, hβ, hμ, hν⟩
   have hl := shiftedFussPower_weightedCoefficient_bound_general c0 s0 hK hα hμ p.1
   have hr := shiftedFussPower_weightedCoefficient_bound_general c0 s0 hK hβ hν p.2
-  have hleft : 0 ≤ ((4 : ℝ) ^ s0 * fussPowerBoundConstant c0) *
-      (rho K ^ d.alpha i * tau K ^ d.mu i) * sideWeight p.1 := by
-    exact mul_nonneg (mul_nonneg
-      (mul_nonneg (by positivity) (fussPowerBoundConstant_pos c0).le)
-      (mul_nonneg (pow_nonneg (rho_pos hK).le _) (pow_nonneg (tau_pos hK).le _)))
-      (sideWeight_nonneg _)
+  have hρ := rho_pos hK
+  have hτ := tau_pos hK
+  have hc := fussPowerBoundConstant_pos c0
+  have hs := sideWeight_nonneg p.1
   rw [d.term_weightedCoefficient, mul_assoc]
   calc
-    _ ≤ d.weight i *
-        ((((4 : ℝ) ^ s0 * fussPowerBoundConstant c0) *
-            (rho K ^ d.alpha i * tau K ^ d.mu i) * sideWeight p.1) *
-          (((4 : ℝ) ^ s0 * fussPowerBoundConstant c0) *
-            (rho K ^ d.beta i * tau K ^ d.nu i) * sideWeight p.2)) := by
-      exact mul_le_mul_of_nonneg_left
-        (mul_le_mul hl hr (shiftedFussPower_weightedCoefficient_nonneg hK _ _ _) hleft)
-        (d.weight_nonneg i)
+    _ ≤ _ := mul_le_mul_of_nonneg_left
+      (mul_le_mul hl hr (shiftedFussPower_weightedCoefficient_nonneg hK _ _ _) (by positivity))
+      (d.weight_nonneg i)
     _ = _ := by simp only [finiteFussMultiplierConstant, termCriticalMass, pow_add]; ring
 
 /-- Uniform product envelope; neither the number of terms nor their weights

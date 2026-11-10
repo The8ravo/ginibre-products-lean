@@ -114,26 +114,8 @@ theorem traceCornerLevelNat_eq_slot {s : ℕ}
 private theorem top_signed_iff {K : ℕ} (hK : 0 < K)
     (a : Fin K) (b : Bool) :
     a.val + b.toNat = K ↔ a = traceTopFactor K hK ∧ b = true := by
-  cases b with
-  | false =>
-      constructor
-      · intro hh
-        have ha := a.isLt
-        simp only [Bool.toNat_false, Nat.add_zero] at hh
-        omega
-      · intro hh
-        cases hh.2
-  | true =>
-      constructor
-      · intro hh
-        refine ⟨?_, rfl⟩
-        apply Fin.ext
-        change a.val = K - 1
-        simp only [Bool.toNat_true] at hh
-        omega
-      · rintro ⟨rfl, _⟩
-        change K - 1 + 1 = K
-        omega
+  have ha := a.isLt
+  cases b <;> simp [Fin.ext_iff] <;> omega
 
 /-- Every indexed upper turn is a level-`K` occurrence on its own trace
 boundary, irrespective of which numerical matrix indices are later assigned. -/
@@ -171,22 +153,16 @@ theorem isTraceLevelKCorner_iff_exists_block {s : ℕ}
       ⟨⟨a, ⟨⟨j', q⟩, b⟩⟩, ht⟩
     have hj : j' = j := by
       change t.1 = j at hface
-      rw [← ht, traceSlotLayersEquiv_symm_face] at hface
-      exact hface
+      simpa only [← ht, traceSlotLayersEquiv_symm_face] using hface
     have hlevel' : a.val + b.toNat = K := by
       rw [traceCornerLevelNat_eq_slot] at hlevel
       change (slotColor K n t).val +
         Bool.toNat ((slotLetter K n t).2) = K at hlevel
-      rw [← ht] at hlevel
-      simpa only [slotColor, slotLetter_traceSlotLayersEquiv_symm] using hlevel
-    obtain ⟨ha, hb⟩ := (top_signed_iff hK a b).mp hlevel'
+      simpa only [← ht, slotColor, slotLetter_traceSlotLayersEquiv_symm] using hlevel
+    obtain ⟨rfl, rfl⟩ := (top_signed_iff hK a b).mp hlevel'
     subst j'
-    subst a
-    subst b
-    refine ⟨q, ?_⟩
-    apply (traceCornerSlotEquiv K n M).injective
-    rw [traceCornerSlotEquiv_peakCornerAtBlock]
-    exact ht
+    exact ⟨q, (traceCornerSlotEquiv K n M).injective
+      (by simpa only [traceCornerSlotEquiv_peakCornerAtBlock] using ht)⟩
   · rintro ⟨q, rfl⟩
     exact tracePeakCornerAtBlock_isLevelK K n M h j hK q
 
@@ -209,12 +185,9 @@ def traceLevelKCornerEquiv {s : ℕ}
       tracePeakCornerAtBlock_isLevelK K n M h j hK q⟩ :
         TraceLevelKCorner K n M h j)) (by
       constructor
-      · intro q r hqr
-        exact tracePeakCornerAtBlock_injective K n M j hK
-          (congrArg Subtype.val hqr)
+      · exact fun _ _ hqr => tracePeakCornerAtBlock_injective K n M j hK (congrArg Subtype.val hqr)
       · rintro ⟨c, hc⟩
-        rcases (isTraceLevelKCorner_iff_exists_block K n M h j hK c).mp hc with
-          ⟨q, hq⟩
+        obtain ⟨q, hq⟩ := (isTraceLevelKCorner_iff_exists_block K n M h j hK c).mp hc
         exact ⟨q, Subtype.ext hq⟩)
 
 /-- Each power of the Gram word contributes one upper-turn corner occurrence,

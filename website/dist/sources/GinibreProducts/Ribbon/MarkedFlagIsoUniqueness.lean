@@ -1,4 +1,4 @@
-import GinibreProducts.Ribbon.ActualMapClass
+import GinibreProducts.Ribbon.FlagIso
 
 /-!
 # Uniqueness of charts preserving actual flag marks
@@ -63,41 +63,6 @@ theorem chosenMarkedIso_apply {s : ℕ} {marks : Fin s → α} {targetMarks : Fi
   (chosenMarkedIso h).property j
 
 end FlagIso
-
-namespace ActualMapClass
-
-variable {E s V : ℕ}
-
-abbrev MarkedIso (A B : MarkedMap E s V) :=
-  FlagIso.MarkedIso A.map B.map A.marks B.marks
-
-theorem markedIso_subsingleton (hs : 0 < s) (A B : MarkedMap E s V) :
-    Subsingleton (MarkedIso A B) :=
-  FlagIso.markedIso_subsingleton A.connected hs A.marks B.marks
-
-/-- The existential relation defining the actual quotient supplies a chart. -/
-def chartFromIsomorphic {A B : MarkedMap E s V} (h : Isomorphic A B) :
-    MarkedIso A B := ⟨Classical.choose h, Classical.choose_spec h⟩
-
-theorem chartFromIsomorphic_unique (hs : 0 < s) {A B : MarkedMap E s V}
-    (h : Isomorphic A B) (e : MarkedIso A B) : chartFromIsomorphic h = e := by
-  letI := markedIso_subsingleton hs A B
-  exact Subsingleton.elim _ _
-
-/-- Equal actual marked-map classes have a unique chart preserving the marks. -/
-def chartFromClassEq {A B : MarkedMap E s V}
-    (h : (Quotient.mk (isomorphismSetoid E s V) A : Classes E s V) =
-      Quotient.mk (isomorphismSetoid E s V) B) : MarkedIso A B :=
-  chartFromIsomorphic (Quotient.exact h)
-
-theorem chartFromClassEq_unique (hs : 0 < s) {A B : MarkedMap E s V}
-    (h : (Quotient.mk (isomorphismSetoid E s V) A : Classes E s V) =
-      Quotient.mk (isomorphismSetoid E s V) B) (e : MarkedIso A B) :
-    chartFromClassEq h = e := by
-  letI := markedIso_subsingleton hs A B
-  exact Subsingleton.elim _ _
-
-end ActualMapClass
 
 end
 end GinibreProducts.Ribbon

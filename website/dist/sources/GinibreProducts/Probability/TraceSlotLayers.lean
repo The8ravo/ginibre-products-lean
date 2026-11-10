@@ -58,16 +58,9 @@ theorem traceLetters_getElem?_block (K m q r : ℕ)
           simp only [Nat.mul_zero, Nat.zero_add, traceLetters]
           exact List.getElem?_append_left (by simpa using hr)
       | succ q =>
-          have hleft : (gramLetters K).length ≤ 2 * K * (q + 1) + r := by
-            rw [length_gramLetters, Nat.mul_succ]
-            omega
-          simp only [traceLetters]
-          rw [List.getElem?_append_right hleft]
-          have hidx : 2 * K * (q + 1) + r - (gramLetters K).length =
-              2 * K * q + r := by
-            rw [length_gramLetters, Nat.mul_succ]
-            omega
-          rw [hidx]
+          rw [traceLetters, List.getElem?_append_right (by rw [length_gramLetters, Nat.mul_succ]; omega),
+            length_gramLetters, Nat.mul_succ]
+          rw [show 2 * K * q + 2 * K + r - 2 * K = 2 * K * q + r by omega]
           exact ih q (by omega)
 
 theorem traceLetters_get_block (K m : ℕ) (q : Fin m) (r : Fin (2 * K))
@@ -116,13 +109,9 @@ theorem traceBlockSlotEquiv_val (K m : ℕ) (q : Fin m) (a : Fin K) (b : Bool) :
 transpose flag. -/
 theorem traceBlockSlotEquiv_letter (K m : ℕ) (q : Fin m) (a : Fin K) (b : Bool) :
     (traceLetters K m).get (traceBlockSlotEquiv K m (q, (a, b))) = (a, b) := by
-  have hval : (traceBlockSlotEquiv K m (q, (a, b))).val =
-      2 * K * q.val + (gramSlotEquiv K (a, b)).val := by
-    change (gramSlotEquiv K (a, b)).val + 2 * K * q.val = _
-    exact Nat.add_comm _ _
-  rw [traceLetters_get_block K m q (gramSlotEquiv K (a, b)) _ hval]
-  apply gramLetters_get_of_val
-  exact gramSlotEquiv_val K a b
+  rw [traceLetters_get_block K m q (gramSlotEquiv K (a, b)) _ (by
+    simp only [traceBlockSlotEquiv_val, gramSlotEquiv_val])]
+  exact gramLetters_get_of_val K a b _ (gramSlotEquiv_val K a b)
 
 /-- Reorder the explicit face and factor labels without changing them. -/
 def traceLayerFactorReindexEquiv {s : ℕ} (K : ℕ) (n : Fin s → ℕ) :
@@ -156,22 +145,22 @@ theorem traceSlotLayersEquiv_symm_val {s : ℕ}
       (a, b) :=
   traceBlockSlotEquiv_letter K (n j) q a b
 
-/-- The layer coordinate of the slot equivalence is its original matrix
-color. -/
+private theorem slotLetter_eq_layer_and_transpose {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
+    (t : MixedTraceSlots K n) :
+    slotLetter K n t = ((traceSlotLayersEquiv K n t).1, (traceSlotLayersEquiv K n t).2.2) := by
+  obtain ⟨⟨a, ⟨⟨j, q⟩, b⟩⟩, rfl⟩ := (traceSlotLayersEquiv K n).symm.surjective t
+  simp only [Equiv.apply_symm_apply, slotLetter_traceSlotLayersEquiv_symm]
+
+/-- The layer coordinate of the slot equivalence is its original matrix color. -/
 theorem traceSlotLayersEquiv_color {s : ℕ}
     (K : ℕ) (n : Fin s → ℕ) (t : MixedTraceSlots K n) :
-    (traceSlotLayersEquiv K n t).1 = slotColor K n t := by
-  rcases (traceSlotLayersEquiv K n).symm.surjective t with
-    ⟨⟨a, ⟨⟨j, q⟩, b⟩⟩, rfl⟩
-  simp only [Equiv.apply_symm_apply, slotColor,
-    slotLetter_traceSlotLayersEquiv_symm]
+    (traceSlotLayersEquiv K n t).1 = slotColor K n t :=
+  (congrArg Prod.fst (slotLetter_eq_layer_and_transpose K n t)).symm
 
 theorem traceSlotLayersEquiv_transpose {s : ℕ}
     (K : ℕ) (n : Fin s → ℕ) (t : MixedTraceSlots K n) :
-    (traceSlotLayersEquiv K n t).2.2 = (slotLetter K n t).2 := by
-  rcases (traceSlotLayersEquiv K n).symm.surjective t with
-    ⟨⟨a, ⟨⟨j, q⟩, b⟩⟩, rfl⟩
-  simp only [Equiv.apply_symm_apply, slotLetter_traceSlotLayersEquiv_symm]
+    (traceSlotLayersEquiv K n t).2.2 = (slotLetter K n t).2 :=
+  (congrArg Prod.snd (slotLetter_eq_layer_and_transpose K n t)).symm
 
 end TraceExpansion
 end

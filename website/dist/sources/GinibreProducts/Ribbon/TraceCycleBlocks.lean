@@ -1,6 +1,6 @@
 import GinibreProducts.Ribbon.TraceCorePruning
 import GinibreProducts.Ribbon.CycleRibbonColors
-import GinibreProducts.Ribbon.CycleReduction
+import GinibreProducts.Ribbon.CyclePruning
 
 /-!
 # Actual zero-defect trace cores and their literal color blocks

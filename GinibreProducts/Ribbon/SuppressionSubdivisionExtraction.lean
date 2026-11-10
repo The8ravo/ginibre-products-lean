@@ -35,32 +35,21 @@ theorem intervalEndpointAlgebra :
   · intro f
     apply e.equiv.injective
     rw [e.map2, t.intervalFlagIso_endpoints hf ha R S, ← t.strip]
-    have hs : H.map.r2 (c.equiv.symm f) =
-        c.equiv.symm (((H.orientation.startPairing S).flagMap H.orientation.boundaryStep).r2 f) :=
-      (c.symm.map2 f).symm
-    have he := t.intervalFlagIso_endpoints hf ha R S
-      (((H.orientation.startPairing S).flagMap H.orientation.boundaryStep).r2 f)
-    exact (congrArg t.inclusion hs).trans he.symm
+    exact (congrArg t.inclusion (c.symm.map2 f).symm).trans
+      (t.intervalFlagIso_endpoints hf ha R S _).symm
   · intro a i hi
     let f : EdgeSubdivisionSlots t.returnWidth × Bool := (⟨a, i⟩, true)
     have hnot : e.equiv f ∉ Set.range t.inclusion := by
       rintro ⟨g, hg⟩
-      have hend := t.intervalFlagIso_endpoints hf ha R S (c.equiv g)
-      change e.equiv (edgeSubdivisionFlagEmbedding t.returnWidth t.returnWidth_pos (c.equiv g)) =
-        t.inclusion (c.equiv.symm (c.equiv g)) at hend
-      rw [c.equiv.symm_apply_apply] at hend
-      have he := e.equiv.injective (hend.trans hg)
-      have h := (edgeSubdivision_endpoint_range t.returnWidth t.returnWidth_pos ⟨a, i⟩ true).mp
-        ⟨c.equiv g, he⟩
-      rcases h with h | h
-      · cases h.1
-      · have := h.2
-        change i.val = t.returnWidth a - 1 at this
-        omega
-    have hcomm := history.commute12_of_not_range (e.equiv f) hnot
+      have hend : e.equiv (edgeSubdivisionFlagEmbedding t.returnWidth t.returnWidth_pos
+          (c.equiv g)) = t.inclusion g := by
+        simpa only [c, Equiv.symm_apply_apply] using t.intervalFlagIso_endpoints hf ha R S (c.equiv g)
+      have hlast : i.val = t.returnWidth a - 1 := by
+        simpa using (edgeSubdivision_endpoint_range t.returnWidth t.returnWidth_pos ⟨a, i⟩ true).mp
+          ⟨c.equiv g, e.equiv.injective (hend.trans hg)⟩
+      omega
     apply e.equiv.injective
-    rw [e.map1, e.map2, e.map2, e.map1]
-    exact hcomm
+    simpa only [e.map1, e.map2] using history.commute12_of_not_range (e.equiv f) hnot
 
 include history R in
 /-- Equality of the two extracted path lengths is forced by the original
@@ -123,14 +112,11 @@ theorem intervalEndpointDatum (degreeHistory : t.IsDegreeTwoSuppression) :
   refine ⟨⟨C, u, hu, d.trans c, ?_⟩⟩
   intro f
   apply e.equiv.injective
-  change e.equiv (u.inclusion f) =
-    e.equiv (edgeSubdivisionFlagEmbedding t.returnWidth t.returnWidth_pos
-      (c.equiv (d.equiv f)))
-  have he := t.intervalFlagIso_endpoints hf ha R S (c.equiv (d.equiv f))
-  change e.equiv (edgeSubdivisionFlagEmbedding t.returnWidth t.returnWidth_pos
-    (c.equiv (d.equiv f))) = t.inclusion (c.equiv.symm (c.equiv (d.equiv f))) at he
-  rw [c.equiv.symm_apply_apply] at he
-  exact (hincl f).trans he.symm
+  refine (hincl f).trans ?_
+  change t.inclusion (d.equiv f) = e.equiv (edgeSubdivisionFlagEmbedding
+    t.returnWidth t.returnWidth_pos (c.equiv (d.equiv f)))
+  simpa only [c, Equiv.symm_apply_apply] using
+    (t.intervalFlagIso_endpoints hf ha R S (c.equiv (d.equiv f))).symm
 
 end
 

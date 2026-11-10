@@ -66,14 +66,32 @@ def dartVertex (d : Dart) : P.RotationOrbit := Quotient.mk P.rotationSetoid d
 abbrev DartsAt (v : P.RotationOrbit) := {d : Dart // P.dartVertex d = v}
 
 /-- The inherited cyclic vertex permutation on its actual incidence fiber. -/
-def vertexRotation (v : P.RotationOrbit) : Equiv.Perm (P.DartsAt v) where
-  toFun d := ⟨P.rotation d, (P.dartVertex_rotation d).trans d.property⟩
-  invFun d := ⟨P.rotation.symm d, (P.dartVertex_rotation_symm d).trans d.property⟩
-  left_inv d := by apply Subtype.ext; exact P.rotation.symm_apply_apply d
-  right_inv d := by apply Subtype.ext; exact P.rotation.apply_symm_apply d
+def vertexRotation (v : P.RotationOrbit) : Equiv.Perm (P.DartsAt v) :=
+  P.rotation.subtypeEquiv fun d => by rw [P.dartVertex_rotation]
 
 @[simp] theorem vertexRotation_val (v : P.RotationOrbit) (d : P.DartsAt v) :
     (P.vertexRotation v d).val = P.rotation d := rfl
+
+end
+
+noncomputable section
+attribute [local instance] Classical.propDecidable
+
+variable {Dart : Type} [Fintype Dart] (P : VertexPresentation.Data Dart)
+
+/-- The half-edge equivalence restricts to the darts at each actual vertex. -/
+theorem card_dartsAt_eq_degree (v : P.RotationOrbit) :
+    Fintype.card (P.DartsAt v) =
+      (P.flagMap).toMultigraph.degree (P.vertexEquiv.symm v) := by
+  classical
+  let e : {h : (P.flagMap).toMultigraph.Dart //
+      (P.flagMap).toMultigraph.vertex h = P.vertexEquiv.symm v} ≃ P.DartsAt v :=
+    P.halfedgeEquiv.subtypeEquiv fun h => by
+      change (P.flagMap).halfedgeVertex h = P.vertexEquiv.symm v ↔
+        Quotient.mk P.rotationSetoid (P.halfedgeEquiv h) = v
+      rw [← P.vertexEquiv_halfedgeVertex, Equiv.apply_eq_iff_eq_symm_apply]
+  rw [← Fintype.card_congr e, Fintype.card_subtype]
+  rfl
 
 end
 end GinibreProducts.Ribbon.VertexPresentation.Data

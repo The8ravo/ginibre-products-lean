@@ -1,6 +1,6 @@
 import GinibreProducts.Ribbon.TraceRetainedMarkedCore
 import GinibreProducts.Ribbon.SuppressionSideIntervals
-import GinibreProducts.Ribbon.OpenChainBlocks
+import GinibreProducts.Ribbon.ValleyFree
 import GinibreProducts.Ribbon.FaceCircuits
 import Mathlib.Data.Fin.Rev
 

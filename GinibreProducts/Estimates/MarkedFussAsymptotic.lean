@@ -4,42 +4,6 @@ set_option autoImplicit false
 namespace GinibreProducts
 noncomputable section
 
-private lemma shiftedMass_step (K m j : ℕ) :
-    fussBinomialMass K m (j + 1) *
-        (((K : ℝ) + 1) * ((K : ℝ) * m + j + 1)) =
-      fussBinomialMass K m j * ((K : ℝ) * (((K : ℝ) + 1) * m + j + 1)) := by
-  have hsub : (K + 1) * m + j + 1 - m = K * m + j + 1 := by
-    simp only [Nat.add_mul, Nat.one_mul]
-    omega
-  have hc := Nat.choose_mul_succ_eq ((K + 1) * m + j) m
-  rw [hsub] at hc
-  have hcR : (Nat.choose ((K + 1) * m + j) m : ℝ) *
-      (((K : ℝ) + 1) * m + j + 1) =
-      (Nat.choose ((K + 1) * m + j + 1) m : ℝ) *
-        ((K : ℝ) * m + j + 1) := by exact_mod_cast hc
-  let q : ℝ := (K : ℝ) / ((K : ℝ) + 1)
-  let w : ℝ := (1 / ((K : ℝ) + 1)) ^ m * q ^ (K * m + j)
-  have hk : (K : ℝ) + 1 ≠ 0 := by positivity
-  have hratio : (Nat.choose ((K + 1) * m + j + 1) m : ℝ) * q *
-      (((K : ℝ) + 1) * ((K : ℝ) * m + j + 1)) =
-      (Nat.choose ((K + 1) * m + j) m : ℝ) *
-        ((K : ℝ) * (((K : ℝ) + 1) * m + j + 1)) := by
-    dsimp [q]
-    field_simp
-    nlinarith only [congrArg (fun x : ℝ => x * K) hcR]
-  calc
-    _ = ((Nat.choose ((K + 1) * m + j + 1) m : ℝ) * q *
-      (((K : ℝ) + 1) * ((K : ℝ) * m + j + 1))) * w := by
-      dsimp [fussBinomialMass, q, w]
-      rw [show (K + 1) * m + (j + 1) = (K + 1) * m + j + 1 by omega]
-      rw [show K * m + (j + 1) = (K * m + j) + 1 by omega]
-      simp only [pow_add, pow_one]
-      ring
-    _ = _ := by
-      rw [hratio]
-      dsimp [fussBinomialMass, q, w]
-      ring
-
 private lemma shiftedMass_loss {K m j : ℕ} (hK : 0 < K) (hm : 0 < m)
     (hj : j ≤ K) :
     fussBinomialMass K m j - fussBinomialMass K m (j + 1) ≤
@@ -49,7 +13,7 @@ private lemma shiftedMass_loss {K m j : ℕ} (hK : 0 < K) (hm : 0 < m)
   have hjR : (j : ℝ) ≤ K := Nat.cast_le.mpr hj
   let den : ℝ := ((K : ℝ) + 1) * ((K : ℝ) * m + j + 1)
   have hd : 0 < den := by dsimp [den]; positivity
-  have hstep := shiftedMass_step K m j
+  have hstep := fussBinomialMass_succ_mul K m j
   have heq : fussBinomialMass K m j - fussBinomialMass K m (j + 1) =
       fussBinomialMass K m j * ((j : ℝ) + 1) / den := by
     apply (eq_div_iff hd.ne').mpr

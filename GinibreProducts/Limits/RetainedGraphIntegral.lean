@@ -2,7 +2,7 @@ import GinibreProducts.Ribbon.ActualMarkedVertexMap
 import GinibreProducts.Ribbon.MarkedFaceOrientation
 import GinibreProducts.Estimates.GraphIntegral
 import GinibreProducts.Estimates.SimplexScaling
-import GinibreProducts.Ribbon.Euler
+import GinibreProducts.Ribbon.OrientedPresentation
 
 /-!+# The integral on a map with its marked vertices retained
 
@@ -69,9 +69,8 @@ def integral (x : Fin s → ℝ) : ℝ :=
 
 /-- There is no omitted side coordinate: the Lebesgue dimension is `2 E`. -/
 theorem side_card : Fintype.card A.map.Side = 2 * E := by
-  have h := Euler.card_involutionQuotient A.map.r0 A.map.involutive0 A.map.free0
-  change Fintype.card (StandardFlags E) = 2 * Nat.card A.map.Side at h
-  rw [card_standardFlags, Nat.card_eq_fintype_card] at h
+  have h := Fintype.card_congr A.map.chosenFaceOrientation.sideFlagEquiv
+  rw [card_standardFlags, Fintype.card_prod, Fintype.card_bool] at h
   omega
 
 theorem edge_card : Fintype.card A.map.Edge = E := by

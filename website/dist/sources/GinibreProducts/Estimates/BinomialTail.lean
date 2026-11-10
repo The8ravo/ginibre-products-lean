@@ -6,10 +6,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 
 /-!
-Finite first and second moments of the cycle binomial law, and a uniform
-two-tail estimate.  The moment calculation is proved from the finite binomial
-formula: the mean and variance declarations in mathlib's binomial file are
-currently `proof_wanted` and are not used here.
+A finite second-moment bound for the tails of the cycle binomial law.
 -/
 
 set_option autoImplicit false
@@ -161,66 +158,9 @@ private lemma binomialWeight_centered_second (t : ℕ) (p c : ℝ) :
               binomialWeight_sum]
             ring
 
-/-- The finite binomial variance identity, including the zero-trial case. -/
-private lemma binomialWeight_variance (t : ℕ) (p : ℝ) :
-    (∑ j ∈ range (t + 1),
-      ((j : ℝ) - (t : ℝ) * p) ^ 2 * binomialWeight t p j) =
-      (t : ℝ) * p * (1 - p) := by
-  rw [binomialWeight_centered_second]
-  cases t with
-  | zero => simp
-  | succ t =>
-      rw [Nat.cast_sub (by omega : 1 ≤ t + 1)]
-      push_cast
-      ring
-
-private lemma binomialWeight_centered_decomposition (t : ℕ) (p c : ℝ) :
-    (∑ j ∈ range (t + 1), ((j : ℝ) - c) ^ 2 * binomialWeight t p j) =
-      (∑ j ∈ range (t + 1),
-        ((j : ℝ) - (t : ℝ) * p) ^ 2 * binomialWeight t p j) +
-      ((t : ℝ) * p - c) ^ 2 := by
-  rw [binomialWeight_centered_second, binomialWeight_variance]
-  cases t with
-  | zero => simp
-  | succ t =>
-      rw [Nat.cast_sub (by omega : 1 ≤ t + 1)]
-      push_cast
-      ring
-
-/-- The exact first moment of the cycle law, expressed as a finite sum. -/
-lemma cycleBinomialMass_mean (K n : ℕ) :
-    (∑ j ∈ range (cycleTrials K n + 1),
-      (j : ℝ) * cycleBinomialMass K n j) =
-      (cycleTrials K n : ℝ) / (K + 1) := by
-  simpa only [cycleBinomialMass, cycleSuccessProb_coe, binomialWeight,
-    div_eq_mul_inv, one_mul] using
-    (binomialWeight_mean (cycleTrials K n) ((cycleSuccessProb K : unitInterval) : ℝ))
-
-/-- The exact second raw moment of the cycle law. -/
-lemma cycleBinomialMass_square (K n : ℕ) :
-    (∑ j ∈ range (cycleTrials K n + 1),
-      (j : ℝ) ^ 2 * cycleBinomialMass K n j) =
-      (cycleTrials K n : ℝ) * ((cycleTrials K n - 1 : ℕ) : ℝ) /
-        (K + 1 : ℝ) ^ 2 +
-      (cycleTrials K n : ℝ) / (K + 1) := by
-  simpa only [cycleBinomialMass, cycleSuccessProb_coe, binomialWeight,
-    div_eq_mul_inv, one_mul, inv_pow] using
-    (binomialWeight_square (cycleTrials K n) ((cycleSuccessProb K : unitInterval) : ℝ))
-
-/-- Exact variance of the cycle binomial law, as a finite sum. -/
-lemma cycleBinomialMass_variance (K n : ℕ) :
-    (∑ j ∈ range (cycleTrials K n + 1),
-      ((j : ℝ) - (cycleTrials K n : ℝ) / (K + 1)) ^ 2 *
-        cycleBinomialMass K n j) =
-      (cycleTrials K n : ℝ) / (K + 1) * (1 - 1 / (K + 1 : ℝ)) := by
-  simpa only [cycleBinomialMass, cycleSuccessProb_coe, binomialWeight,
-    div_eq_mul_inv, one_mul] using
-    (binomialWeight_variance (cycleTrials K n)
-      ((cycleSuccessProb K : unitInterval) : ℝ))
-
 /-- The deviation from the integer threshold `n` has a uniform quadratic
 moment bound, including every growing factor count `K`. -/
-lemma cycleBinomialMass_centered_at_n_le (K n : ℕ)
+private lemma cycleBinomialMass_centered_at_n_le (K n : ℕ)
     (hK : 0 < K) (hn : 0 < n) :
     (∑ j ∈ range (cycleTrials K n + 1),
       ((j : ℝ) - (n : ℝ)) ^ 2 * cycleBinomialMass K n j) ≤ (n : ℝ) := by
@@ -280,142 +220,33 @@ lemma cycleBinomialMass_centered_at_n_le (K n : ℕ)
   have hnp : 0 ≤ (n : ℝ) * p := mul_nonneg hn0 hp0
   nlinarith [hnonneg, hnp]
 
-/-- The exact finite variance is at most `n`, uniformly in positive `K`. -/
-lemma cycleBinomialMass_variance_sum_le_n (K n : ℕ)
+/-- The two tails are bounded by their contribution to the second moment. -/
+lemma cycleBinomialMass_interval_tails_le {K n R : ℕ}
     (hK : 0 < K) (hn : 0 < n) :
-    (∑ j ∈ range (cycleTrials K n + 1),
-      ((j : ℝ) - (cycleTrials K n : ℝ) / (K + 1)) ^ 2 *
-        cycleBinomialMass K n j) ≤ (n : ℝ) := by
-  let p : ℝ := (cycleSuccessProb K : unitInterval)
-  have hdecomp := binomialWeight_centered_decomposition
-    (cycleTrials K n) p (n : ℝ)
-  have hvarle :
-      (∑ j ∈ range (cycleTrials K n + 1),
-        ((j : ℝ) - (cycleTrials K n : ℝ) * p) ^ 2 *
-          binomialWeight (cycleTrials K n) p j) ≤
-      (∑ j ∈ range (cycleTrials K n + 1),
-        ((j : ℝ) - (n : ℝ)) ^ 2 *
-          binomialWeight (cycleTrials K n) p j) := by
-    rw [hdecomp]
-    exact le_add_of_nonneg_right (sq_nonneg _)
-  have hcyc :
-      (∑ j ∈ range (cycleTrials K n + 1),
-        ((j : ℝ) - (cycleTrials K n : ℝ) / (K + 1)) ^ 2 *
-          cycleBinomialMass K n j) ≤
-      (∑ j ∈ range (cycleTrials K n + 1),
-        ((j : ℝ) - (n : ℝ)) ^ 2 * cycleBinomialMass K n j) := by
-    simpa only [cycleBinomialMass, cycleSuccessProb_coe, binomialWeight,
-      div_eq_mul_inv, one_mul, p] using hvarle
-  exact hcyc.trans (cycleBinomialMass_centered_at_n_le K n hK hn)
-
-lemma cycleBinomialMass_variance_le_n (K n : ℕ)
-    (hK : 0 < K) (hn : 0 < n) :
-    (cycleTrials K n : ℝ) / (K + 1) * (1 - 1 / (K + 1 : ℝ)) ≤ (n : ℝ) := by
-  calc
-    (cycleTrials K n : ℝ) / (K + 1) * (1 - 1 / (K + 1 : ℝ)) =
-        ∑ j ∈ range (cycleTrials K n + 1),
-          ((j : ℝ) - (cycleTrials K n : ℝ) / (K + 1)) ^ 2 *
-            cycleBinomialMass K n j := (cycleBinomialMass_variance K n).symm
-    _ ≤ (n : ℝ) := cycleBinomialMass_variance_sum_le_n K n hK hn
-
-/-- Both tails are measured using the literal finite binomial masses. -/
-def cyclePairedTailMass (K n R : ℕ) : ℝ :=
-  ∑ j ∈ range (cycleTrials K n + 1),
-    if j < n - 1 - R ∨ n + R + 1 ≤ j then cycleBinomialMass K n j else 0
-
-/-- The paired tail is the sum of its disjoint left and right tails. -/
-lemma cyclePairedTailMass_eq_left_add_right (K n R : ℕ) :
-    cyclePairedTailMass K n R =
-      (∑ j ∈ range (cycleTrials K n + 1),
-        if j < n - 1 - R then cycleBinomialMass K n j else 0) +
-      (∑ j ∈ range (cycleTrials K n + 1),
-        if n + R + 1 ≤ j then cycleBinomialMass K n j else 0) := by
-  rw [← Finset.sum_add_distrib]
-  unfold cyclePairedTailMass
-  apply Finset.sum_congr rfl
-  intro j hj
-  by_cases hleft : j < n - 1 - R
-  · have hright : ¬n + R + 1 ≤ j := by omega
-    simp [hleft, hright]
-  · by_cases hright : n + R + 1 ≤ j
-    · simp [hleft, hright]
-    · simp [hleft, hright]
-
-private lemma sum_range_if_lt (f : ℕ → ℝ) {a b : ℕ} (hab : a ≤ b) :
-    (∑ j ∈ range b, if j < a then f j else 0) = ∑ j ∈ range a, f j := by
-  have hleft :
-      (∑ j ∈ range a, if j < a then f j else 0) = ∑ j ∈ range a, f j := by
-    apply Finset.sum_congr rfl
-    intro j hj
-    rw [if_pos (Finset.mem_range.mp hj)]
-  have hright :
-      (∑ j ∈ Finset.Ico a b, if j < a then f j else 0) = 0 := by
-    apply Finset.sum_eq_zero
-    intro j hj
-    exact if_neg (not_lt.mpr (Finset.mem_Ico.mp hj).1)
-  calc
-    (∑ j ∈ range b, if j < a then f j else 0) =
-        (∑ j ∈ range a, if j < a then f j else 0) +
-          (∑ j ∈ Finset.Ico a b, if j < a then f j else 0) :=
-            (Finset.sum_range_add_sum_Ico (fun j => if j < a then f j else 0) hab).symm
-    _ = ∑ j ∈ range a, f j := by rw [hleft, hright, add_zero]
-
-private lemma sum_range_if_ge (f : ℕ → ℝ) {a b : ℕ} (hab : a ≤ b) :
-    (∑ j ∈ range b, if a ≤ j then f j else 0) =
-      ∑ j ∈ Finset.Ico a b, f j := by
-  have hleft :
-      (∑ j ∈ range a, if a ≤ j then f j else 0) = 0 := by
-    apply Finset.sum_eq_zero
-    intro j hj
-    exact if_neg (not_le.mpr (Finset.mem_range.mp hj))
-  have hright :
-      (∑ j ∈ Finset.Ico a b, if a ≤ j then f j else 0) =
-        ∑ j ∈ Finset.Ico a b, f j := by
-    apply Finset.sum_congr rfl
-    intro j hj
-    rw [if_pos (Finset.mem_Ico.mp hj).1]
-  calc
-    (∑ j ∈ range b, if a ≤ j then f j else 0) =
-        (∑ j ∈ range a, if a ≤ j then f j else 0) +
-          (∑ j ∈ Finset.Ico a b, if a ≤ j then f j else 0) :=
-            (Finset.sum_range_add_sum_Ico (fun j => if a ≤ j then f j else 0) hab).symm
-    _ = ∑ j ∈ Finset.Ico a b, f j := by rw [hleft, hright, zero_add]
-
-/-- The actual paired-tail mass is the sum of the two interval tails used in
-the finite central-window decomposition. -/
-lemma cyclePairedTailMass_eq_interval_tails {K n R : ℕ}
-    (hK : 0 < K) (hn : 0 < n) (hR : R ≤ n - 1) :
-    cyclePairedTailMass K n R =
-      (∑ j ∈ range (n - 1 - R), cycleBinomialMass K n j) +
-      (∑ j ∈ Finset.Ico (n + R + 1) (cycleTrials K n + 1),
-        cycleBinomialMass K n j) := by
-  have hmul : 2 * n ≤ (K + 1) * n :=
-    Nat.mul_le_mul_right n (by omega : 2 ≤ K + 1)
-  have htrials : cycleTrials K n + 1 = (K + 1) * n := by
+    (∑ j ∈ range (n - 1 - R), cycleBinomialMass K n j) +
+      (∑ j ∈ Ico (n + R + 1) (cycleTrials K n + 1), cycleBinomialMass K n j) ≤
+      (n : ℝ) / (((R + 1 : ℕ) : ℝ) ^ 2) := by
+  let left := range (n - 1 - R)
+  let right := Ico (n + R + 1) (cycleTrials K n + 1)
+  have hdisj : Disjoint left right := Finset.disjoint_left.mpr (by
+    intro j hjL hjR
+    simp only [left, right, mem_range, mem_Ico] at hjL hjR
+    omega)
+  have hsupport : n ≤ cycleTrials K n + 1 := by
+    have hmul := Nat.mul_le_mul_right n (Nat.succ_le_succ (Nat.zero_le K))
+    simp only [Nat.succ_eq_add_one] at hmul
     unfold cycleTrials
-    have hpos : 0 < (K + 1) * n := Nat.mul_pos (by omega) hn
     omega
-  have hleft : n - 1 - R ≤ cycleTrials K n + 1 := by
-    rw [htrials]
+  have hsubset : left ∪ right ⊆ range (cycleTrials K n + 1) := by
+    intro j hj
+    simp only [left, right, mem_union, mem_range, mem_Ico] at hj ⊢
     omega
-  have hright : n + R + 1 ≤ cycleTrials K n + 1 := by
-    rw [htrials]
-    omega
-  rw [cyclePairedTailMass_eq_left_add_right]
-  rw [sum_range_if_lt (cycleBinomialMass K n) hleft,
-    sum_range_if_ge (cycleBinomialMass K n) hright]
-
-/-- A paired tail outside a radius `R` has mass at most the second moment
-divided by `(R+1)^2`.  The bound is uniform in `K`. -/
-lemma cyclePairedTailMass_mul_sq_le (K n R : ℕ)
-    (hK : 0 < K) (hn : 0 < n) :
-    (((R + 1 : ℕ) : ℝ) ^ 2) * cyclePairedTailMass K n R ≤ (n : ℝ) := by
-  have hfar (j : ℕ)
-      (hj : j < n - 1 - R ∨ n + R + 1 ≤ j) :
+  have hfar (j : ℕ) (hj : j ∈ left ∪ right) :
       (((R + 1 : ℕ) : ℝ) ^ 2) ≤ ((j : ℝ) - (n : ℝ)) ^ 2 := by
+    simp only [left, right, mem_union, mem_range, mem_Ico] at hj
     apply sq_le_sq.mpr
     rw [abs_of_nonneg (by positivity : (0 : ℝ) ≤ ((R + 1 : ℕ) : ℝ))]
-    rcases hj with hj | hj
+    rcases hj with hj | ⟨hj, _⟩
     · have hj' : j + R + 1 ≤ n := by omega
       have hjr : (j : ℝ) + (R : ℝ) + 1 ≤ (n : ℝ) := by exact_mod_cast hj'
       rw [abs_of_nonpos (by linarith : (j : ℝ) - (n : ℝ) ≤ 0)]
@@ -425,31 +256,19 @@ lemma cyclePairedTailMass_mul_sq_le (K n R : ℕ)
       rw [abs_of_nonneg (by linarith : 0 ≤ (j : ℝ) - (n : ℝ))]
       push_cast
       linarith
+  change (∑ j ∈ left, cycleBinomialMass K n j) +
+    (∑ j ∈ right, cycleBinomialMass K n j) ≤ _
+  rw [← sum_union hdisj, le_div_iff₀ (by positivity), sum_mul]
   calc
-    (((R + 1 : ℕ) : ℝ) ^ 2) * cyclePairedTailMass K n R =
-        ∑ j ∈ range (cycleTrials K n + 1),
-          (((R + 1 : ℕ) : ℝ) ^ 2) *
-            (if j < n - 1 - R ∨ n + R + 1 ≤ j then
-              cycleBinomialMass K n j else 0) := by
-          rw [cyclePairedTailMass, Finset.mul_sum]
+    _ ≤ ∑ j ∈ left ∪ right, ((j : ℝ) - (n : ℝ)) ^ 2 * cycleBinomialMass K n j :=
+      sum_le_sum fun j hj => by
+        rw [mul_comm (cycleBinomialMass K n j)]
+        exact mul_le_mul_of_nonneg_right (hfar j hj) (cycleBinomialMass_nonneg K n j)
     _ ≤ ∑ j ∈ range (cycleTrials K n + 1),
-          ((j : ℝ) - (n : ℝ)) ^ 2 * cycleBinomialMass K n j := by
-            apply Finset.sum_le_sum
-            intro j hj
-            by_cases htail : j < n - 1 - R ∨ n + R + 1 ≤ j
-            · rw [if_pos htail]
-              exact mul_le_mul_of_nonneg_right (hfar j htail)
-                (cycleBinomialMass_nonneg K n j)
-            · rw [if_neg htail, mul_zero]
-              exact mul_nonneg (sq_nonneg _) (cycleBinomialMass_nonneg K n j)
+        ((j : ℝ) - (n : ℝ)) ^ 2 * cycleBinomialMass K n j :=
+      sum_le_sum_of_subset_of_nonneg hsubset fun j _ _ =>
+        mul_nonneg (sq_nonneg _) (cycleBinomialMass_nonneg K n j)
     _ ≤ (n : ℝ) := cycleBinomialMass_centered_at_n_le K n hK hn
-
-lemma cyclePairedTailMass_le (K n R : ℕ)
-    (hK : 0 < K) (hn : 0 < n) :
-    cyclePairedTailMass K n R ≤
-      (n : ℝ) / (((R + 1 : ℕ) : ℝ) ^ 2) := by
-  apply (le_div_iff₀ (by positivity : (0 : ℝ) < (((R + 1 : ℕ) : ℝ) ^ 2))).2
-  simpa [mul_comm] using cyclePairedTailMass_mul_sq_le K n R hK hn
 
 end
 

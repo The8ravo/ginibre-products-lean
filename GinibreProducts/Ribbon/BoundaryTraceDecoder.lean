@@ -1,5 +1,6 @@
 import GinibreProducts.Ribbon.BoundaryPhaseWord
 import GinibreProducts.Ribbon.BoundaryExpansionLetters
+import GinibreProducts.Ribbon.BoundaryExpansionIntervals
 import GinibreProducts.Ribbon.TraceWordReconstruction
 
 /-!
@@ -299,29 +300,11 @@ open GinibreProducts.Series.TreeContour
 
 variable {α : Type*} {K s : ℕ}
 
-/-- Entering a block and advancing to a finite position retains that occurrence. -/
-private theorem decoder_iterate_first (ℓ : α → ℕ) (next : Equiv.Perm α)
-    (a : α) (i : Fin (ℓ a + 1)) :
-    ((boundaryExpandNext ℓ next)^[i.val]) (⟨a, 0⟩ : BoundarySlots ℓ) = ⟨a, i⟩ := by
-  have main : ∀ n : ℕ, ∀ hn : n ≤ ℓ a,
-      ((boundaryExpandNext ℓ next)^[n]) (⟨a, 0⟩ : BoundarySlots ℓ) =
-        ⟨a, ⟨n, by omega⟩⟩ := by
-    intro n
-    induction n with
-    | zero => intro hn; simp
-    | succ n ih =>
-        intro hn
-        rw [Function.iterate_succ_apply', ih (by omega)]
-        let j : Fin (ℓ a) := ⟨n, by omega⟩
-        change boundaryExpandNext ℓ next ⟨a, j.castSucc⟩ = ⟨a, j.succ⟩
-        exact boundaryExpandNext_apply_interior ℓ next a j
-  exact main i.val (by have := i.isLt; omega)
-
 private theorem decoder_first_sameCycle_slot (ℓ : α → ℕ) (next : Equiv.Perm α)
     (a : α) (i : Fin (ℓ a + 1)) :
     (boundaryExpandNext ℓ next).SameCycle (⟨a, 0⟩ : BoundarySlots ℓ) ⟨a, i⟩ := by
   refine ⟨(i.val : ℤ), ?_⟩
-  simpa only [zpow_natCast, Equiv.Perm.coe_pow] using decoder_iterate_first ℓ next a i
+  simpa only [zpow_natCast, Equiv.Perm.coe_pow] using boundaryExpand_iterate_from_first ℓ next a i
 
 private theorem decoder_first_sameCycle_next (ℓ : α → ℕ) (next : Equiv.Perm α)
     (a : α) :
@@ -380,27 +363,6 @@ def boundaryExpandTraceDecoderData [Fintype α] [NeZero K]
   mark := mark
   mark_label := hmarkLabel
   mark_phase := hmarkPhase
-
-/-- Decode independent partial contours into the actual labelled trace-slot chart. -/
-def boundaryExpandTraceWordChart [Fintype α] [NeZero K]
-    (P : SignedPairing α) (ℓ : α → ℕ) (next : Equiv.Perm α)
-    (label : α → Fin s) (hlabel : ∀ a, label (next a) = label a)
-    (hcycle : ∀ a b, label a = label b → next.SameCycle a b)
-    (phase : α → ZMod (2 * K)) (coreColor : α → Fin K)
-    (T : ∀ a : α, PartialGinibreContour K (phase a) (ℓ a))
-    (hseam : ∀ a, phase (next a) = phase a + (ℓ a : ZMod (2 * K)) + 1)
-    (hterminal : ∀ a, ginibreLetter K (phase a + (ℓ a : ZMod (2 * K))) =
-      (coreColor a, P.transpose a))
-    (mark : Fin s → BoundarySlots ℓ) (hmarkLabel : ∀ j, label (mark j).1 = j)
-    (hmarkPhase : ∀ j, boundaryExpandPhase ℓ phase (mark j) = (K : ZMod (2 * K))) :
-    TraceWordChart (boundaryExpandPartialPairing P ℓ phase T)
-      (boundaryExpandNext ℓ next) K (boundaryExpandColor ℓ phase coreColor)
-      (boundaryExpandTraceDecoderData ℓ next label hlabel hcycle phase hseam
-        mark hmarkLabel hmarkPhase).powers :=
-  (boundaryExpandTraceDecoderData ℓ next label hlabel hcycle phase hseam
-    mark hmarkLabel hmarkPhase).traceWordChart
-      (boundaryExpandPartialPairing P ℓ phase T) (boundaryExpandColor ℓ phase coreColor)
-      (boundaryExpand_letter P ℓ phase coreColor T hterminal)
 
 end
 end GinibreProducts.Ribbon.SignedPairing

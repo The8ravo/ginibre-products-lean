@@ -1,7 +1,7 @@
 import GinibreProducts.Series.BivariateChain
 import GinibreProducts.Series.CycleLog
 import GinibreProducts.Series.FussCoefficients
-import GinibreProducts.Series.FussNegativePower
+import GinibreProducts.Series.LagrangeFuss
 import GinibreProducts.Series.LogAlgebraGeneral
 import GinibreProducts.Exceptional.CycleCoefficients
 import Mathlib.Algebra.Module.Rat
@@ -552,6 +552,93 @@ theorem cycleNormalized_mixedLog_finite (K n m : ℕ) (hm : 0 < m) :
         ring
   rw [hbase, hlog]
   linear_combination -hfinite
+
+/-- A shifted inverse Fuss power follows from the same Lagrange identity as
+the diagonal cycle, with the inverse power of `1 + X` as test series. -/
+theorem coeff_fussCatalanSeriesOver_inv_pow_shift_closed
+    (K n ell : ℕ) (hn : 0 < n) (hell : 0 < ell) :
+    coeff (n + ell)
+        ((fussCatalanSeriesOver ℚ K)⁻¹ ^ ((K + 1) * ell)) =
+      -(ell : ℚ) / (n : ℚ) *
+        (Nat.choose ((K + 1) * n) (n + ell) : ℚ) := by
+  let F := cycleTreeSeries K
+  let T := F - 1
+  let A : PowerSeries ℚ := 1 + X
+  let q := (K + 1) * ell
+  let m := n + ell
+  let d := (K + 1) * n - 1
+  have hF : constantCoeff F = 1 := by
+    rw [← coeff_zero_eq_constantCoeff_apply]
+    simp [F, cycleTreeSeries]
+  have hA : constantCoeff A ≠ 0 := by simp [A]
+  have hs : HasSubst T := HasSubst.of_constantCoeff_zero' (by simp [T, hF])
+  let φ := PowerSeries.substAlgHom (R := ℚ) hs
+  have hφ : φ A = F := by
+    change φ (1 + X) = F
+    rw [map_add, map_one]
+    change 1 + PowerSeries.substAlgHom (R := ℚ) hs X = F
+    rw [PowerSeries.substAlgHom_X]
+    simp [T]
+  have hφinv : φ A⁻¹ = F⁻¹ := by
+    apply (eq_inv_iff_mul_eq_one (hF.trans_ne one_ne_zero)).2
+    rw [← hφ, ← map_mul, PowerSeries.inv_mul_cancel A hA, map_one]
+  have hsub : (A⁻¹ ^ q).subst T = F⁻¹ ^ q := by
+    rw [← PowerSeries.coe_substAlgHom (R := ℚ) hs]
+    change φ (A⁻¹ ^ q) = _
+    rw [map_pow, hφinv]
+  have hK := Nat.succ_pos K
+  have hm : 0 < m := by dsimp [m]; omega
+  have hq : 0 < q := Nat.mul_pos hK hell
+  have hnd : d + 1 = (K + 1) * n := by
+    exact Nat.sub_add_cancel (Nat.mul_pos hK hn)
+  have hpow : (K + 1) * m = (q + 1) + d := by
+    dsimp [m, q]
+    rw [Nat.mul_add]
+    omega
+  have hD : PowerSeries.derivative ℚ A = 1 := by simp [A]
+  have hderiv : (PowerSeries.derivative ℚ (A⁻¹ ^ q)) * A ^ ((K + 1) * m) =
+      PowerSeries.C (-(q : ℚ)) * A ^ d := by
+    have hi : A⁻¹ ^ (q - 1) * A⁻¹ ^ 2 = A⁻¹ ^ (q + 1) := by
+      rw [← pow_add, show q - 1 + 2 = q + 1 by omega]
+    calc
+      _ = C (-(q : ℚ)) * (A⁻¹ ^ (q - 1) * A⁻¹ ^ 2) *
+          (A ^ (q + 1) * A ^ d) := by
+        rw [PowerSeries.derivative_pow, PowerSeries.derivative_inv', hD, mul_one,
+          hpow, pow_add]
+        simp only [map_neg, map_natCast]
+        ring
+      _ = C (-(q : ℚ)) * ((A⁻¹ * A) ^ (q + 1)) * A ^ d := by
+        rw [hi, mul_pow]
+        ring
+      _ = _ := by rw [PowerSeries.inv_mul_cancel A hA, one_pow, mul_one]
+  have hbin : coeff (m - 1) (A ^ d) = (d.choose (m - 1) : ℚ) := by
+    change coeff (m - 1) ((1 + X : PowerSeries ℚ) ^ d) = _
+    rw [← PowerSeries.binomialSeries_nat (R := ℚ) (A := ℚ) d,
+      PowerSeries.binomialSeries_coeff]
+    simp [Ring.choose_natCast]
+  have h := lagrange_cycleTreeSeries K m (A⁻¹ ^ q) hm
+  change (m : ℚ) * coeff m ((A⁻¹ ^ q).subst T) = _ at h
+  rw [hsub, hderiv, coeff_C_mul, hbin] at h
+  have hm' : m - 1 + 1 = m := by omega
+  have hchoose : (((K + 1) * n : ℕ) : ℚ) * (d.choose (m - 1) : ℚ) =
+      (((K + 1) * n).choose m : ℚ) * (m : ℚ) := by
+    exact_mod_cast (by simpa only [hnd, hm'] using
+      Nat.add_one_mul_choose_eq d (m - 1))
+  push_cast at hchoose
+  have hnq : (n : ℚ) ≠ 0 := by positivity
+  have hmq : (m : ℚ) ≠ 0 := by positivity
+  change coeff m (F⁻¹ ^ q) = -(ell : ℚ) / (n : ℚ) *
+      (((K + 1) * n).choose m : ℚ)
+  calc
+    _ = ((m : ℚ) * coeff m (F⁻¹ ^ q)) / (m : ℚ) := by field_simp
+    _ = -(q : ℚ) * (d.choose (m - 1) : ℚ) / (m : ℚ) := by rw [h]
+    _ = _ := by
+      rw [div_mul_eq_mul_div]
+      apply (div_eq_div_iff hmq hnq).2
+      dsimp [q]
+      push_cast
+      linear_combination (-(ell : ℚ)) * hchoose
+
 
 /-- The exact mixed coefficient of the negative chain-determinant logarithm.
 The summation range `1..n` is finite and the second binomial coefficient

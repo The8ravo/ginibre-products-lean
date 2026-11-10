@@ -22,7 +22,7 @@ const sourceAppendixCount = [...appendixBody.matchAll(/\\section\*?\s*\{/g)].len
 assert.deepEqual(paper.sections.filter((section) => section.appendix).map((section) => section.number),
   Array.from({ length: sourceAppendixCount }, (_, index) => String.fromCharCode(65 + index)),
   'Appendix numbering follows the current author source');
-const manuscript = (paper.abstractHtml || '') + (paper.frontMatterHtml || '') + paper.sections.map((section) => section.html).join('\n');
+const manuscript = (paper.preAbstractHtml || '') + (paper.abstractHtml || '') + (paper.frontMatterHtml || '') + paper.sections.map((section) => section.html).join('\n');
 const htmlIds = [...manuscript.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
 const modulesByPath = new Map(proof.modules.map((module) => [module.path, module]));
 for (const statement of paper.statements) {

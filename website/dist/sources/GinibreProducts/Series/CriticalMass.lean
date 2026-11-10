@@ -168,26 +168,13 @@ theorem tsum_criticalPowerTerm_fixedpoint {K : ℕ} (hK : 0 < K) :
 lemma strictCriticalTangent (k : ℕ) {y : ℝ}
     (hy0 : 0 ≤ y) (hy1 : y < 1) :
     ((k : ℝ) + 2) * y < ((k : ℝ) + 1) + y ^ (k + 2) := by
-  induction k with
-  | zero =>
-      simp only [Nat.cast_zero, zero_add]
-      nlinarith [sq_pos_of_pos (sub_pos.mpr hy1)]
-  | succ k ih =>
-      have hprod : 0 ≤ y *
-          (y ^ (k + 2) - ((k : ℝ) + 2) * y + ((k : ℝ) + 1)) :=
-        mul_nonneg hy0 (by linarith)
-      have hpos : 0 < ((k : ℝ) + 2) * (1 - y) ^ 2 :=
-        mul_pos (by positivity) (sq_pos_of_pos (sub_pos.mpr hy1))
-      have hstep : ((k : ℝ) + 3) * y <
-          ((k : ℝ) + 2) + y ^ ((k + 2) + 1) := by
-        rw [pow_succ]
-        nlinarith
-      have hexp : k + 1 + 2 = (k + 2) + 1 := by omega
-      change (((k + 1 : ℕ) : ℝ) + 2) * y <
-        (((k + 1 : ℕ) : ℝ) + 1) + y ^ (k + 1 + 2)
-      rw [hexp]
-      push_cast
-      nlinarith only [hstep]
+  have hBernoulli := one_add_mul_sub_le_pow (show (-1 : ℝ) ≤ y by linarith) (k + 1)
+  have hweighted := mul_le_mul_of_nonneg_right hBernoulli hy0
+  rw [← pow_succ y (k + 1)] at hweighted
+  push_cast at hweighted
+  have hsquare : 0 < ((k : ℝ) + 1) * (1 - y) ^ 2 :=
+    mul_pos (by positivity) (sq_pos_of_pos (sub_pos.mpr hy1))
+  nlinarith only [hweighted, hsquare]
 
 lemma normalizedCritical_unique (K : ℕ) (hK : 0 < K) {y : ℝ}
     (hy0 : 0 ≤ y) (hy1 : y ≤ 1)

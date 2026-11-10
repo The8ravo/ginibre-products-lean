@@ -7,12 +7,8 @@ import Mathlib.Tactic.Positivity
 /-!
 # The finite two-face cycle binomial telescope
 
-The sum in the two-face cycle proposition has support
-`1 ≤ ℓ ≤ min n₁ (K * n₂)`.  In particular, the first binomial factor must be
-extended by zero beyond `n₁`: natural-number subtraction alone would change
-`choose A (n₁ - ℓ)` into `choose A 0` there.  The ratio identity below is
-proved with this exact support, and the finite telescope has no limiting or
-asymptotic assumption.
+Taking the complementary index of the first binomial coefficient makes both
+indices increase together. Their product vanishes beyond the common support.
 -/
 
 set_option autoImplicit false
@@ -21,217 +17,14 @@ namespace GinibreProducts
 
 noncomputable section
 
-/-- Product of the two binomial coefficients, zero-extended past the first
-coefficient's support.  The second coefficient vanishes automatically when
-`ℓ > K * n₂`. -/
-def twoFaceCycleBinomialTermNat (K n₁ n₂ ℓ : ℕ) : ℕ :=
-  if ℓ ≤ n₁ then
-    Nat.choose ((K + 1) * n₁) (n₁ - ℓ) *
-      Nat.choose ((K + 1) * n₂) (n₂ + ℓ)
-  else 0
+private theorem choose_succ_factor (a r i : ℕ) (hi : i ≤ r) :
+    (↑(a + (i + 1)) : ℚ) * ↑((a + r).choose (a + (i + 1))) =
+      ((r : ℚ) - i) * ↑((a + r).choose (a + i)) := by
+  have h := congrArg (fun x : ℕ => (x : ℚ)) (Nat.choose_succ_right_eq (a + r) (a + i))
+  simpa only [Nat.cast_mul, Nat.add_sub_add_left, Nat.cast_sub hi, Nat.add_assoc,
+    mul_comm] using h
 
-/-- Consecutive binomial products satisfy the hypergeometric ratio, including
-at the boundary of their finite support. -/
-theorem twoFaceCycleBinomial_ratio (K n₁ n₂ ℓ : ℕ) :
-    (K * n₁ + ℓ + 1) * (n₂ + ℓ + 1) *
-        twoFaceCycleBinomialTermNat K n₁ n₂ (ℓ + 1) =
-      (n₁ - ℓ) * (K * n₂ - ℓ) *
-        twoFaceCycleBinomialTermNat K n₁ n₂ ℓ := by
-  by_cases hℓ : ℓ < n₁
-  · have hle : ℓ ≤ n₁ := Nat.le_of_lt hℓ
-    have hle' : ℓ + 1 ≤ n₁ := hℓ
-    have hfirstComplement :
-        (K + 1) * n₁ - (n₁ - (ℓ + 1)) = K * n₁ + ℓ + 1 := by
-      simp only [add_mul, one_mul]
-      omega
-    have hfirstIndex : n₁ - (ℓ + 1) + 1 = n₁ - ℓ := by omega
-    have hfirst :
-        (K * n₁ + ℓ + 1) *
-            Nat.choose ((K + 1) * n₁) (n₁ - (ℓ + 1)) =
-          (n₁ - ℓ) * Nat.choose ((K + 1) * n₁) (n₁ - ℓ) := by
-      calc
-        (K * n₁ + ℓ + 1) *
-            Nat.choose ((K + 1) * n₁) (n₁ - (ℓ + 1)) =
-            Nat.choose ((K + 1) * n₁) (n₁ - (ℓ + 1)) *
-              ((K + 1) * n₁ - (n₁ - (ℓ + 1))) := by
-                rw [hfirstComplement]
-                ac_rfl
-        _ = Nat.choose ((K + 1) * n₁) (n₁ - (ℓ + 1) + 1) *
-              (n₁ - (ℓ + 1) + 1) :=
-                (Nat.choose_succ_right_eq _ _).symm
-        _ = (n₁ - ℓ) * Nat.choose ((K + 1) * n₁) (n₁ - ℓ) := by
-          rw [hfirstIndex]
-          ac_rfl
-    have hsecondComplement :
-        (K + 1) * n₂ - (n₂ + ℓ) = K * n₂ - ℓ := by
-      simp only [add_mul, one_mul]
-      omega
-    have hsecond :
-        (n₂ + ℓ + 1) * Nat.choose ((K + 1) * n₂) (n₂ + ℓ + 1) =
-          (K * n₂ - ℓ) * Nat.choose ((K + 1) * n₂) (n₂ + ℓ) := by
-      calc
-        (n₂ + ℓ + 1) * Nat.choose ((K + 1) * n₂) (n₂ + ℓ + 1) =
-            Nat.choose ((K + 1) * n₂) (n₂ + ℓ + 1) * (n₂ + ℓ + 1) := by
-              ac_rfl
-        _ = Nat.choose ((K + 1) * n₂) (n₂ + ℓ) *
-              ((K + 1) * n₂ - (n₂ + ℓ)) :=
-                Nat.choose_succ_right_eq _ _
-        _ = (K * n₂ - ℓ) * Nat.choose ((K + 1) * n₂) (n₂ + ℓ) := by
-          rw [hsecondComplement]
-          ac_rfl
-    simp only [twoFaceCycleBinomialTermNat, if_pos hle, if_pos hle']
-    calc
-      _ = ((K * n₁ + ℓ + 1) *
-              Nat.choose ((K + 1) * n₁) (n₁ - (ℓ + 1))) *
-            ((n₂ + ℓ + 1) *
-              Nat.choose ((K + 1) * n₂) (n₂ + ℓ + 1)) := by ring
-      _ = ((n₁ - ℓ) * Nat.choose ((K + 1) * n₁) (n₁ - ℓ)) *
-            ((K * n₂ - ℓ) * Nat.choose ((K + 1) * n₂) (n₂ + ℓ)) := by
-              rw [hfirst, hsecond]
-      _ = _ := by ring
-  · have hzero : n₁ - ℓ = 0 := by omega
-    have hnext : ¬ ℓ + 1 ≤ n₁ := by omega
-    simp [twoFaceCycleBinomialTermNat, hzero, hnext]
-
-private theorem twoFaceCycleBinomial_boundary (K n₁ n₂ : ℕ) :
-    twoFaceCycleBinomialTermNat K n₁ n₂
-      (min n₁ (K * n₂) + 1) = 0 := by
-  by_cases h : n₁ ≤ K * n₂
-  · rw [min_eq_left h]
-    simp [twoFaceCycleBinomialTermNat]
-  · have hright : K * n₂ ≤ n₁ := by omega
-    rw [min_eq_right hright]
-    have hindex : (K + 1) * n₂ < n₂ + (K * n₂ + 1) := by
-      simp only [add_mul, one_mul]
-      omega
-    have hchoose :
-        Nat.choose ((K + 1) * n₂) (n₂ + (K * n₂ + 1)) = 0 :=
-      Nat.choose_eq_zero_of_lt hindex
-    simp [twoFaceCycleBinomialTermNat, hchoose]
-
-private def twoFaceCycleFlux (K n₁ n₂ ℓ : ℕ) : ℚ :=
-  ((K * n₁ + ℓ : ℕ) : ℚ) * ((n₂ + ℓ : ℕ) : ℚ) *
-    (twoFaceCycleBinomialTermNat K n₁ n₂ ℓ : ℚ)
-
-private theorem twoFaceCycle_polynomial (K n₁ n₂ ℓ : ℕ)
-    (h₁ : ℓ ≤ n₁) (h₂ : ℓ ≤ K * n₂) :
-    (((K + 1) * (n₁ + n₂) : ℕ) : ℚ) * (ℓ : ℚ) +
-        ((n₁ - ℓ : ℕ) : ℚ) * ((K * n₂ - ℓ : ℕ) : ℚ) =
-      ((K * n₁ + ℓ : ℕ) : ℚ) * ((n₂ + ℓ : ℕ) : ℚ) := by
-  simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_one,
-    Nat.cast_sub h₁, Nat.cast_sub h₂]
-  ring
-
-private theorem twoFaceCycle_telescope_step (K n₁ n₂ ℓ : ℕ)
-    (hℓ : ℓ ≤ min n₁ (K * n₂)) :
-    (((K + 1) * (n₁ + n₂) : ℕ) : ℚ) * (ℓ : ℚ) *
-        (twoFaceCycleBinomialTermNat K n₁ n₂ ℓ : ℚ) +
-      twoFaceCycleFlux K n₁ n₂ (ℓ + 1) =
-      twoFaceCycleFlux K n₁ n₂ ℓ := by
-  have h₁ : ℓ ≤ n₁ := le_trans hℓ (min_le_left _ _)
-  have h₂ : ℓ ≤ K * n₂ := le_trans hℓ (min_le_right _ _)
-  have hrNat := twoFaceCycleBinomial_ratio K n₁ n₂ ℓ
-  have hr :
-      ((K * n₁ + ℓ + 1 : ℕ) : ℚ) *
-          ((n₂ + ℓ + 1 : ℕ) : ℚ) *
-          (twoFaceCycleBinomialTermNat K n₁ n₂ (ℓ + 1) : ℚ) =
-        ((n₁ - ℓ : ℕ) : ℚ) *
-          ((K * n₂ - ℓ : ℕ) : ℚ) *
-          (twoFaceCycleBinomialTermNat K n₁ n₂ ℓ : ℚ) := by
-    simpa only [Nat.cast_mul] using congrArg (fun x : ℕ => (x : ℚ)) hrNat
-  dsimp [twoFaceCycleFlux]
-  simp only [Nat.add_assoc] at hr ⊢
-  rw [hr]
-  calc
-    _ = ((((K + 1) * (n₁ + n₂) : ℕ) : ℚ) * (ℓ : ℚ) +
-          ((n₁ - ℓ : ℕ) : ℚ) * ((K * n₂ - ℓ : ℕ) : ℚ)) *
-          (twoFaceCycleBinomialTermNat K n₁ n₂ ℓ : ℚ) := by ring
-    _ = _ := by rw [twoFaceCycle_polynomial K n₁ n₂ ℓ h₁ h₂]
-
-private theorem twoFaceCycle_telescope_range (K n₁ n₂ : ℕ) :
-    (((K + 1) * (n₁ + n₂) : ℕ) : ℚ) *
-      (∑ ℓ ∈ Finset.range (min n₁ (K * n₂) + 1),
-        (ℓ : ℚ) * (twoFaceCycleBinomialTermNat K n₁ n₂ ℓ : ℚ)) =
-      (K : ℚ) * (n₁ : ℚ) * (n₂ : ℚ) *
-        (Nat.choose ((K + 1) * n₁) n₁ : ℚ) *
-        (Nat.choose ((K + 1) * n₂) n₂ : ℚ) := by
-  let L := min n₁ (K * n₂)
-  let d : ℚ := (((K + 1) * (n₁ + n₂) : ℕ) : ℚ)
-  let t : ℕ → ℚ := fun ℓ =>
-    (ℓ : ℚ) * (twoFaceCycleBinomialTermNat K n₁ n₂ ℓ : ℚ)
-  have htelescope : ∀ m ≤ L + 1,
-      d * (∑ ℓ ∈ Finset.range m, t ℓ) + twoFaceCycleFlux K n₁ n₂ m =
-        twoFaceCycleFlux K n₁ n₂ 0 := by
-    intro m
-    induction m with
-    | zero =>
-        intro _
-        simp [t]
-    | succ m ih =>
-        intro hm
-        have hmL : m ≤ L := by omega
-        have hstep := twoFaceCycle_telescope_step K n₁ n₂ m hmL
-        have hstep' :
-            d * t m + twoFaceCycleFlux K n₁ n₂ (m + 1) =
-              twoFaceCycleFlux K n₁ n₂ m := by
-          calc
-            d * t m + twoFaceCycleFlux K n₁ n₂ (m + 1) =
-                (((K + 1) * (n₁ + n₂) : ℕ) : ℚ) * (m : ℚ) *
-                  (twoFaceCycleBinomialTermNat K n₁ n₂ m : ℚ) +
-                  twoFaceCycleFlux K n₁ n₂ (m + 1) := by
-                    dsimp [d, t]
-                    ring
-            _ = twoFaceCycleFlux K n₁ n₂ m := hstep
-        rw [Finset.sum_range_succ]
-        calc
-          d * ((∑ ℓ ∈ Finset.range m, t ℓ) + t m) +
-              twoFaceCycleFlux K n₁ n₂ (m + 1) =
-            d * (∑ ℓ ∈ Finset.range m, t ℓ) +
-              (d * t m + twoFaceCycleFlux K n₁ n₂ (m + 1)) := by ring
-          _ = d * (∑ ℓ ∈ Finset.range m, t ℓ) +
-              twoFaceCycleFlux K n₁ n₂ m := by rw [hstep']
-          _ = twoFaceCycleFlux K n₁ n₂ 0 := ih (by omega)
-  have hboundary := twoFaceCycleBinomial_boundary K n₁ n₂
-  have hlast := htelescope (L + 1) le_rfl
-  have hzero : twoFaceCycleFlux K n₁ n₂ (L + 1) = 0 := by
-    simp [twoFaceCycleFlux, L, hboundary]
-  rw [hzero, add_zero] at hlast
-  have hfirst :
-      twoFaceCycleFlux K n₁ n₂ 0 =
-        (K : ℚ) * (n₁ : ℚ) * (n₂ : ℚ) *
-          (Nat.choose ((K + 1) * n₁) n₁ : ℚ) *
-          (Nat.choose ((K + 1) * n₂) n₂ : ℚ) := by
-    simp [twoFaceCycleFlux, twoFaceCycleBinomialTermNat]
-    ring
-  simpa only [L, d, t, hfirst] using hlast
-
-private theorem twoFaceCycle_sum_range_eq_Icc (K n₁ n₂ : ℕ) :
-    (∑ ℓ ∈ Finset.range (min n₁ (K * n₂) + 1),
-      (ℓ : ℚ) * (twoFaceCycleBinomialTermNat K n₁ n₂ ℓ : ℚ)) =
-    ∑ ℓ ∈ Finset.Icc 1 (min n₁ (K * n₂)),
-      (ℓ : ℚ) *
-        (Nat.choose ((K + 1) * n₁) (n₁ - ℓ) : ℚ) *
-        (Nat.choose ((K + 1) * n₂) (n₂ + ℓ) : ℚ) := by
-  let L := min n₁ (K * n₂)
-  have hset : Finset.range (L + 1) =
-      insert 0 (Finset.Icc 1 L) := by
-    ext ℓ
-    simp only [Finset.mem_range, Finset.mem_insert, Finset.mem_Icc]
-    omega
-  change (∑ ℓ ∈ Finset.range (L + 1),
-      (ℓ : ℚ) * (twoFaceCycleBinomialTermNat K n₁ n₂ ℓ : ℚ)) = _
-  rw [hset, Finset.sum_insert (by simp : 0 ∉ Finset.Icc 1 L)]
-  simp only [Nat.cast_zero, zero_mul, zero_add]
-  apply Finset.sum_congr rfl
-  intro ℓ hℓ
-  have hle : ℓ ≤ n₁ :=
-    le_trans (Finset.mem_Icc.mp hℓ).2 (min_le_left n₁ (K * n₂))
-  simp only [twoFaceCycleBinomialTermNat, if_pos hle, Nat.cast_mul]
-  ring
-
-/-- Exact finite sum identity of the two-face cycle proposition, with the
-manuscript's literal cutoff `min(n₁,K n₂)`.  It holds also in the degenerate
-zero cases, where both sides vanish. -/
+/-- The exact finite sum in the two-face cycle proposition. -/
 theorem twoFaceCycle_binomial_telescope (K n₁ n₂ : ℕ) :
     (((K + 1) * (n₁ + n₂) : ℕ) : ℚ) *
       (∑ ℓ ∈ Finset.Icc 1 (min n₁ (K * n₂)),
@@ -241,8 +34,66 @@ theorem twoFaceCycle_binomial_telescope (K n₁ n₂ : ℕ) :
       (K : ℚ) * (n₁ : ℚ) * (n₂ : ℚ) *
         (Nat.choose ((K + 1) * n₁) n₁ : ℚ) *
         (Nat.choose ((K + 1) * n₂) n₂ : ℚ) := by
-  rw [← twoFaceCycle_sum_range_eq_Icc]
-  exact twoFaceCycle_telescope_range K n₁ n₂
+  let L := min n₁ (K * n₂)
+  let d : ℚ := ↑((K + 1) * (n₁ + n₂) : ℕ)
+  let p (i : ℕ) : ℚ :=
+    ↑(((K + 1) * n₁).choose (K * n₁ + i)) * ↑(((K + 1) * n₂).choose (n₂ + i))
+  let flux (i : ℕ) : ℚ := (↑(K * n₁ + i) : ℚ) * ↑(n₂ + i) * p i
+  have h₁ : (K + 1) * n₁ = K * n₁ + n₁ := by rw [Nat.add_mul, one_mul]
+  have h₂ : (K + 1) * n₂ = n₂ + K * n₂ := by rw [Nat.add_mul, one_mul, add_comm]
+  have hchoose (i : ℕ) (hi : i ≤ n₁) :
+      ((K + 1) * n₁).choose (K * n₁ + i) = ((K + 1) * n₁).choose (n₁ - i) :=
+    Nat.choose_symm_of_eq_add (by rw [h₁]; omega)
+  have hstep (i : ℕ) (hi : i ≤ L) : d * ((i : ℚ) * p i) = flux i - flux (i + 1) := by
+    have hi₁ : i ≤ n₁ := hi.trans (min_le_left _ _)
+    have hi₂ : i ≤ K * n₂ := hi.trans (min_le_right _ _)
+    have hnext : flux (i + 1) = ((n₁ : ℚ) - i) * ((↑(K * n₂) : ℚ) - i) * p i := by
+      dsimp only [flux, p]
+      rw [h₁, h₂]
+      calc
+        _ = ((↑(K * n₁ + (i + 1)) : ℚ) * ↑((K * n₁ + n₁).choose (K * n₁ + (i + 1)))) *
+            ((↑(n₂ + (i + 1)) : ℚ) * ↑((n₂ + K * n₂).choose (n₂ + (i + 1)))) := by ring
+        _ = _ := by rw [choose_succ_factor _ _ _ hi₁, choose_succ_factor _ _ _ hi₂]; ring
+    rw [hnext]
+    dsimp only [d, flux]
+    push_cast
+    ring
+  have hlast : flux (L + 1) = 0 := by
+    dsimp only [flux, p, L]
+    rcases le_total n₁ (K * n₂) with h | h
+    · rw [min_eq_left h, Nat.choose_eq_zero_of_lt (by rw [h₁]; omega :
+        (K + 1) * n₁ < K * n₁ + (n₁ + 1))]
+      simp
+    · rw [min_eq_right h, Nat.choose_eq_zero_of_lt (by rw [h₂]; omega :
+        (K + 1) * n₂ < n₂ + (K * n₂ + 1))]
+      simp
+  have htel : d * (∑ i ∈ Finset.range (L + 1), (i : ℚ) * p i) = flux 0 := by
+    rw [Finset.mul_sum]
+    calc
+      _ = ∑ i ∈ Finset.range (L + 1), (flux i - flux (i + 1)) :=
+        Finset.sum_congr rfl fun i hi => hstep i (Nat.le_of_lt_succ (Finset.mem_range.mp hi))
+      _ = _ := by rw [Finset.sum_range_sub', hlast, sub_zero]
+  have hrange : Finset.range (L + 1) = insert 0 (Finset.Icc 1 L) := by
+    ext i
+    simp only [Finset.mem_range, Finset.mem_insert, Finset.mem_Icc]
+    omega
+  have hsum : (∑ i ∈ Finset.range (L + 1), (i : ℚ) * p i) =
+      ∑ i ∈ Finset.Icc 1 L,
+        (i : ℚ) * ↑(((K + 1) * n₁).choose (n₁ - i)) * ↑(((K + 1) * n₂).choose (n₂ + i)) := by
+    rw [hrange, Finset.sum_insert (by simp : 0 ∉ Finset.Icc 1 L)]
+    simp only [Nat.cast_zero, zero_mul, zero_add]
+    apply Finset.sum_congr rfl
+    intro i hi
+    dsimp only [p]
+    rw [hchoose i ((Finset.mem_Icc.mp hi).2.trans (min_le_left _ _)), mul_assoc]
+  have hfirst : flux 0 = (K : ℚ) * (n₁ : ℚ) * (n₂ : ℚ) *
+      (Nat.choose ((K + 1) * n₁) n₁ : ℚ) * (Nat.choose ((K + 1) * n₂) n₂ : ℚ) := by
+    have hzero := hchoose 0 (Nat.zero_le n₁)
+    simp only [Nat.add_zero, Nat.sub_zero] at hzero
+    simp only [flux, p, Nat.add_zero, Nat.cast_mul, hzero]
+    ring
+  rw [hsum, hfirst] at htel
+  exact htel
 
 /-- The closed form in the manuscript for the exceptional two-face cycle. -/
 theorem twoFaceCycleCoefficient_eq_closedForm (K n₁ n₂ : ℕ)

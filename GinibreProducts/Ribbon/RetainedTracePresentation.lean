@@ -1,4 +1,4 @@
-import GinibreProducts.Ribbon.MarkedReductionPushforward
+import GinibreProducts.Ribbon.RetainedClassFibre
 import GinibreProducts.Ribbon.VertexPresentationEquiv
 import GinibreProducts.Ribbon.MarkedFaceOrientation
 import GinibreProducts.Ribbon.MarkedFlagIsoUniqueness

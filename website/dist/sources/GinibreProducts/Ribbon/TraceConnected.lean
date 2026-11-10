@@ -1,6 +1,6 @@
 import GinibreProducts.Ribbon.TraceFaceOrbit
 import GinibreProducts.Ribbon.TraceGraph
-import GinibreProducts.Cumulants.TraceFullTransport
+import GinibreProducts.Cumulants.ConnectedQuotient
 
 /-!
 # Connectivity of the signed trace map
@@ -20,121 +20,23 @@ open GinibreProducts.Cumulants GinibreProducts.Cumulants.PairingComponents
 
 noncomputable section
 
-/-- Removing the redundant proof of full-face membership leaves precisely the
-original matching-edge adjacency on the trace labels. -/
-theorem fullTraceFaceAdjacent_iff_original {s : ℕ}
-    (K : ℕ) (n : Fin s → ℕ)
-    (M : PerfectMatching (MixedTraceSlots K n)) (a b : Fin s) :
-    FaceAdjacent (transportMatching (fullTraceSlotEquiv K n).symm M) a b ↔
-      ∃ t : MixedTraceSlots K n, t.1 = a ∧ (M.partner t).1 = b := by
-  constructor
-  · rintro ⟨x, hx, hy⟩
-    refine ⟨fullTraceSlotEquiv K n x, ?_, ?_⟩
-    · change x.1.1 = a at hx
-      exact hx
-    · change (M.partner (fullTraceSlotEquiv K n x)).1 = b at hy
-      exact hy
-  · rintro ⟨t, ht, hp⟩
-    refine ⟨(fullTraceSlotEquiv K n).symm t, ?_, ?_⟩
-    · change t.1 = a
-      exact ht
-    · change (M.partner t).1 = b
-      exact hp
-
-/-- The face adjacency of the full-face cumulant matching is the adjacency
-read from the signed polygon strips. -/
-theorem fullTraceFaceAdjacent_iff_across {s : ℕ}
-    (K : ℕ) (n : Fin s → ℕ)
-    (M : PerfectMatching (MixedTraceSlots K n)) (a b : Fin s) :
-    FaceAdjacent (transportMatching (fullTraceSlotEquiv K n).symm M) a b ↔
-      AcrossFaceAdjacent K n M a b := by
-  rw [fullTraceFaceAdjacent_iff_original]
-  constructor
-  · rintro ⟨t, ht, hp⟩
-    refine ⟨(t, false), ht, ?_⟩
-    change (M.partner t).1 = b
-    exact hp
-  · rintro ⟨f, hf, hp⟩
-    refine ⟨f.1, hf, ?_⟩
-    change (M.partner f.1).1 = b at hp
-    exact hp
-
-theorem fullTraceFaceAdjacent_eq_traceFaceAdjacent {s : ℕ}
-    (K : ℕ) (n : Fin s → ℕ)
-    (M : PerfectMatching (MixedTraceSlots K n)) :
-    FaceAdjacent (transportMatching (fullTraceSlotEquiv K n).symm M) =
-      FaceAdjacent (traceFaceMatching K n M) := by
-  funext a b
-  exact propext ((fullTraceFaceAdjacent_iff_across K n M a b).trans
-    (traceFaceAdjacent_iff_across K n M a b).symm)
-
-theorem fullTraceFaceRelated_iff_traceFaceRelated {s : ℕ}
-    (K : ℕ) (n : Fin s → ℕ)
-    (M : PerfectMatching (MixedTraceSlots K n)) (a b : Fin s) :
-    FaceRelated (transportMatching (fullTraceSlotEquiv K n).symm M) a b ↔
-      FaceRelated (traceFaceMatching K n M) a b := by
-  simp only [FaceRelated, fullTraceFaceAdjacent_eq_traceFaceAdjacent K n M]
-
-theorem fullTraceFaceRelated_eq_traceFaceRelated {s : ℕ}
-    (K : ℕ) (n : Fin s → ℕ)
-    (M : PerfectMatching (MixedTraceSlots K n)) :
-    FaceRelated (transportMatching (fullTraceSlotEquiv K n).symm M) =
-      FaceRelated (traceFaceMatching K n M) := by
-  funext a b
-  exact propext (fullTraceFaceRelated_iff_traceFaceRelated K n M a b)
-
-/-- The two presentations generate literally the same equivalence relation
-on every face label, even when some faces have no slots. -/
-theorem fullTraceFaceRelated_iff_acrossReachable {s : ℕ}
-    (K : ℕ) (n : Fin s → ℕ)
-    (M : PerfectMatching (MixedTraceSlots K n)) (a b : Fin s) :
-    FaceRelated (transportMatching (fullTraceSlotEquiv K n).symm M) a b ↔
-      Relation.EqvGen (AcrossFaceAdjacent K n M) a b := by
-  exact (fullTraceFaceRelated_iff_traceFaceRelated K n M a b).trans
-    (traceFaceRelated_iff_acrossReachable K n M a b)
-
-/-- The connectedness predicate used in the exact cumulant expansion is
-connectivity of all the original face labels, including empty ones. -/
-theorem traceMatchingConnected_iff_faceRelated {s : ℕ}
-    (K : ℕ) (n : Fin s → ℕ)
-    (M : PerfectMatching (MixedTraceSlots K n)) :
-    TraceMatchingConnected K n M ↔
-      ∀ a b : Fin s, FaceRelated (traceFaceMatching K n M) a b := by
-  change (∀ a ∈ (Finset.univ : Finset (Fin s)),
-      ∀ b ∈ (Finset.univ : Finset (Fin s)),
-        FaceRelated (transportMatching (fullTraceSlotEquiv K n).symm M) a b) ↔ _
-  constructor
-  · intro h a b
-    exact (fullTraceFaceRelated_iff_traceFaceRelated K n M a b).mp
-      (h a (Finset.mem_univ a) b (Finset.mem_univ b))
-  · intro h a _ b _
-    exact (fullTraceFaceRelated_iff_traceFaceRelated K n M a b).mpr (h a b)
-
-/-- A trace matching is connected exactly when any two of its original face
-labels can be linked by signed strip crossings. Empty faces are included. -/
+/-- The connected cumulant matching and the signed strips join the same face labels. -/
 theorem traceMatchingConnected_iff_acrossReachable {s : ℕ}
     (K : ℕ) (n : Fin s → ℕ)
     (M : PerfectMatching (MixedTraceSlots K n)) :
     TraceMatchingConnected K n M ↔
       ∀ a b : Fin s, Relation.EqvGen (AcrossFaceAdjacent K n M) a b := by
-  constructor
-  · intro h a b
-    exact (traceFaceRelated_iff_acrossReachable K n M a b).mp
-      ((traceMatchingConnected_iff_faceRelated K n M).mp h a b)
-  · intro h
-    apply (traceMatchingConnected_iff_faceRelated K n M).mpr
-    intro a b
-    exact (traceFaceRelated_iff_acrossReachable K n M a b).mpr (h a b)
-
-/-- The component partition used for cumulants equals the component
-partition of the signed polygon strips, including isolated empty faces. -/
-theorem fullTraceComponentPartition_eq_signedTraceComponentPartition {s : ℕ}
-    (K : ℕ) (n : Fin s → ℕ)
-    (M : PerfectMatching (MixedTraceSlots K n)) :
-    componentPartition (transportMatching (fullTraceSlotEquiv K n).symm M) =
-      traceFaceComponentPartition K n M := by
-  unfold traceFaceComponentPartition componentPartition faceSetoid
-  rw [fullTraceFaceAdjacent_eq_traceFaceAdjacent]
+  have hadj : FaceAdjacent (transportMatching (fullTraceSlotEquiv K n).symm M) =
+      AcrossFaceAdjacent K n M := by
+    funext a b
+    apply propext
+    constructor
+    · rintro ⟨x, hx, hy⟩
+      exact ⟨(fullTraceSlotEquiv K n x, false), hx, hy⟩
+    · rintro ⟨f, hf, hp⟩
+      exact ⟨(fullTraceSlotEquiv K n).symm f.1, hf, hp⟩
+  simp only [TraceMatchingConnected, Connected, FaceRelated, hadj, Finset.mem_univ,
+    true_implies]
 
 /-- Each of the two polygon-boundary moves is among the three generators of
 the full flag system. -/

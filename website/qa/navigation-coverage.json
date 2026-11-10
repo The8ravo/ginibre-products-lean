@@ -1,9 +1,9 @@
 {
   "status": "passed",
   "scope": "Exact navigation/source/document audit; not a Lean compilation certificate",
-  "sourceSha256": "2a67d2ab1b5e6c26dec0a7aa1119d855675d6ab2af10741a71073b9db327034c",
+  "sourceSha256": "82efdace9961b8b28cd1be20ed4637bb4d9aff1bc0e9104e142cf555d8926097",
   "originalRecoveredByteExactly": true,
-  "originalSha256": "b4eba58d9d0a53375027eba5ab668520e6674f4baece78e2a92a7a7745ba7951",
+  "originalSha256": "fbe91cd42a91c3ca656d7bb04a3c9bec1c3f55311386a3a9ee179d02a2e1945c",
   "mathematicalContentChanged": false,
   "baselineScope": "Author manuscript; unchanged by the annotation step",
   "historicalMainTheoremUnchanged": false,
@@ -20,8 +20,8 @@
     "identity": 14,
     "proof": 1
   },
-  "checkedUniqueDeclarations": 141,
-  "checkedSourceFiles": 58,
+  "checkedUniqueDeclarations": 139,
+  "checkedSourceFiles": 59,
   "targetHashesAndSignaturesChecked": true,
   "unlinkedResearchItems": [
     {
@@ -31,16 +31,6 @@
       ],
       "title": "Joint GOE edge limit",
       "note": "Lean proves the trace comparison. The point-process deduction and the cited Wishart edge limit are presented in the manuscript."
-    },
-    {
-      "id": "direct-outward-kernel-analysis",
-      "scopeLabels": [
-        "prop:reconstruction",
-        "lem:aggregated-edge-estimates",
-        "thm:ft-fixed-limit"
-      ],
-      "title": "Direct endpoint reconstruction and estimates",
-      "note": "Exact local identities are indexed separately. The complete outward-state reconstruction and analytic proof are not the source of the historical Lean comparison theorem."
     }
   ],
   "symbols": [
@@ -104,20 +94,20 @@
       ],
       "occurrenceCount": 16,
       "sourceLines": [
-        584,
-        586,
-        589,
-        595,
-        633,
-        635,
-        650,
-        678,
-        691,
-        724,
-        757,
-        758,
-        1994,
-        2022
+        588,
+        590,
+        593,
+        599,
+        637,
+        639,
+        654,
+        682,
+        695,
+        728,
+        761,
+        762,
+        1999,
+        2027
       ]
     },
     {
@@ -142,17 +132,17 @@
       ],
       "occurrenceCount": 14,
       "sourceLines": [
-        586,
-        588,
-        589,
-        595,
-        631,
+        590,
+        592,
+        593,
+        599,
         635,
-        652,
-        963,
-        1945,
-        2006,
-        2034
+        639,
+        656,
+        967,
+        1950,
+        2011,
+        2039
       ]
     },
     {
@@ -177,11 +167,11 @@
       ],
       "occurrenceCount": 7,
       "sourceLines": [
-        589,
-        599,
-        1683,
-        1685,
-        1687
+        593,
+        603,
+        1688,
+        1690,
+        1692
       ]
     },
     {
@@ -206,35 +196,35 @@
       ],
       "occurrenceCount": 40,
       "sourceLines": [
-        586,
-        589,
-        595,
-        605,
-        611,
-        631,
+        590,
+        593,
+        599,
+        609,
+        615,
         635,
-        667,
-        1654,
-        1656,
-        1659,
-        1661,
-        1671,
-        1677,
-        1679,
-        1681,
-        1687,
-        1722,
-        1736,
-        1744,
-        1774,
-        1796,
-        1921,
-        1955,
-        1975,
-        2000,
-        2006,
-        2014,
-        2020
+        639,
+        671,
+        1658,
+        1660,
+        1663,
+        1665,
+        1676,
+        1682,
+        1684,
+        1686,
+        1692,
+        1727,
+        1741,
+        1749,
+        1779,
+        1801,
+        1926,
+        1960,
+        1980,
+        2005,
+        2011,
+        2019,
+        2025
       ]
     },
     {
@@ -259,11 +249,11 @@
       ],
       "occurrenceCount": 6,
       "sourceLines": [
-        589,
-        597,
-        860,
-        862,
-        2006
+        593,
+        601,
+        864,
+        866,
+        2011
       ]
     },
     {
@@ -288,7 +278,7 @@
       ],
       "occurrenceCount": 2,
       "sourceLines": [
-        597
+        601
       ]
     },
     {
@@ -311,8 +301,8 @@
       ],
       "occurrenceCount": 2,
       "sourceLines": [
-        599,
-        2000
+        603,
+        2005
       ]
     },
     {
@@ -408,18 +398,18 @@
       ],
       "occurrenceCount": 12,
       "sourceLines": [
-        661,
-        798,
-        846,
-        848,
-        862,
-        1143,
-        1185,
-        1459,
-        1491,
-        1659,
-        1661,
-        1724
+        665,
+        802,
+        850,
+        852,
+        866,
+        1147,
+        1190,
+        1464,
+        1496,
+        1663,
+        1665,
+        1729
       ]
     },
     {
@@ -448,13 +438,13 @@
       ],
       "occurrenceCount": 7,
       "sourceLines": [
-        848,
-        862,
-        882,
-        1187,
-        1229,
-        1661,
-        1724
+        852,
+        866,
+        886,
+        1192,
+        1235,
+        1665,
+        1729
       ]
     },
     {
@@ -477,10 +467,10 @@
       ],
       "occurrenceCount": 4,
       "sourceLines": [
-        748,
-        758,
-        782,
-        862
+        752,
+        762,
+        786,
+        866
       ]
     },
     {
@@ -508,42 +498,42 @@
       ],
       "occurrenceCount": 50,
       "sourceLines": [
-        901,
-        904,
-        906,
-        914,
-        933,
-        959,
-        961,
+        905,
+        908,
+        910,
+        918,
+        937,
         963,
-        984,
-        985,
-        993,
-        1000,
+        965,
+        967,
+        988,
+        989,
+        997,
         1004,
         1008,
-        1023,
-        1035,
-        1038,
-        1040,
-        1055,
+        1012,
+        1027,
+        1039,
+        1042,
+        1044,
         1059,
-        1072,
-        1156,
-        1212,
-        1214,
-        1216,
-        1245,
-        1282,
-        1284,
-        1350,
-        1465,
-        1466,
-        1815,
-        1895,
-        1897,
-        1939,
-        1941
+        1063,
+        1076,
+        1160,
+        1218,
+        1220,
+        1222,
+        1250,
+        1287,
+        1289,
+        1355,
+        1470,
+        1471,
+        1820,
+        1900,
+        1902,
+        1944,
+        1946
       ]
     },
     {
@@ -589,24 +579,24 @@
       ],
       "occurrenceCount": 23,
       "sourceLines": [
-        588,
-        862,
-        882,
-        961,
-        963,
-        1245,
-        1539,
-        1661,
-        1724,
-        1776,
-        1794,
-        1796,
-        1805,
-        1913,
-        1914,
-        1923,
-        1953,
-        1969
+        592,
+        866,
+        886,
+        965,
+        967,
+        1250,
+        1544,
+        1665,
+        1729,
+        1781,
+        1799,
+        1801,
+        1810,
+        1918,
+        1919,
+        1928,
+        1958,
+        1974
       ]
     },
     {
@@ -633,8 +623,8 @@
       ],
       "occurrenceCount": 2,
       "sourceLines": [
-        961,
-        1245
+        965,
+        1250
       ]
     },
     {
@@ -707,17 +697,17 @@
       ],
       "occurrenceCount": 15,
       "sourceLines": [
-        571,
-        577,
-        579,
-        584,
-        586,
-        629,
-        650,
-        652,
+        574,
+        581,
+        583,
+        588,
+        590,
+        633,
         654,
-        2026,
-        2034
+        656,
+        658,
+        2031,
+        2039
       ]
     },
     {
@@ -759,39 +749,39 @@
       ],
       "occurrenceCount": 55,
       "sourceLines": [
-        1087,
-        1102,
-        1117,
+        1091,
+        1106,
         1121,
-        1181,
-        1248,
+        1125,
+        1186,
         1253,
-        1254,
-        1263,
-        1280,
-        1282,
-        1284,
-        1288,
-        1290,
-        1291,
+        1258,
+        1259,
+        1268,
+        1285,
+        1287,
+        1289,
         1293,
         1295,
+        1296,
         1298,
         1300,
-        1302,
-        1306,
-        1313,
-        1314,
-        1323,
-        1331,
-        1381,
-        1385,
-        1389,
-        1423,
-        1427,
-        1435,
-        1527,
-        1817
+        1303,
+        1305,
+        1307,
+        1311,
+        1318,
+        1319,
+        1328,
+        1336,
+        1386,
+        1390,
+        1394,
+        1428,
+        1432,
+        1440,
+        1532,
+        1822
       ]
     },
     {
@@ -816,13 +806,13 @@
       ],
       "occurrenceCount": 8,
       "sourceLines": [
-        1218,
-        1230,
-        1263,
-        1331,
+        1224,
+        1236,
+        1268,
         1336,
-        1348,
-        1389
+        1341,
+        1353,
+        1394
       ]
     }
   ],
@@ -847,7 +837,7 @@
         "GinibreProducts.normalizedTrace"
       ],
       "sourceKind": "equation",
-      "annotationLine": 592
+      "annotationLine": 596
     },
     {
       "label": "eq:polygon-word",
@@ -869,7 +859,7 @@
         "GinibreProducts.TraceExpansion.letterCoordinate"
       ],
       "sourceKind": "equation",
-      "annotationLine": 683
+      "annotationLine": 687
     },
     {
       "label": "eq:real-cov",
@@ -887,7 +877,7 @@
         "GinibreProducts.scaledMatrix"
       ],
       "sourceKind": "equation",
-      "annotationLine": 709
+      "annotationLine": 713
     },
     {
       "label": "eq:cumulant-definition",
@@ -905,7 +895,7 @@
         "GinibreProducts.Cumulants.jointCumulant_satisfies_relation"
       ],
       "sourceKind": "equation",
-      "annotationLine": 751
+      "annotationLine": 755
     },
     {
       "label": "eq:wick-moment",
@@ -925,7 +915,7 @@
         "GinibreProducts.Ribbon.traceGraph_vertexCount"
       ],
       "sourceKind": "equation",
-      "annotationLine": 761
+      "annotationLine": 765
     },
     {
       "label": "eq:wick-connected",
@@ -943,7 +933,7 @@
         "GinibreProducts.Ribbon.traceGraph_dimensionWeight_eq_zpow"
       ],
       "sourceKind": "equation",
-      "annotationLine": 762
+      "annotationLine": 766
     },
     {
       "label": "eq:moment-cumulant",
@@ -963,7 +953,7 @@
         "GinibreProducts.Cumulants.traceSubsetMoment_eq_partitionSum"
       ],
       "sourceKind": "equation",
-      "annotationLine": 785
+      "annotationLine": 789
     },
     {
       "label": "eq:tree-full-recursion",
@@ -985,7 +975,7 @@
         "GinibreProducts.fussCatalanSeriesOver_equation"
       ],
       "sourceKind": "equation",
-      "annotationLine": 909
+      "annotationLine": 913
     },
     {
       "label": "eq:tree-full-coefficient",
@@ -1005,7 +995,7 @@
         "GinibreProducts.coeff_fussCatalanSeriesOver"
       ],
       "sourceKind": "equation",
-      "annotationLine": 917
+      "annotationLine": 921
     },
     {
       "label": "eq:corner-full",
@@ -1029,7 +1019,7 @@
         "GinibreProducts.Ribbon.CornerFactors.sideFactor_upper"
       ],
       "sourceKind": "equation",
-      "annotationLine": 990
+      "annotationLine": 994
     },
     {
       "label": "eq:chain-piece-full",
@@ -1047,7 +1037,7 @@
         "GinibreProducts.Ribbon.CornerFactors.pieceFactor_eq_sidePieceFactors"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1026
+      "annotationLine": 1030
     },
     {
       "label": "eq:marked-bound",
@@ -1065,7 +1055,7 @@
         "GinibreProducts.marked_sideFactor_coefficient_atom_bound"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1359
+      "annotationLine": 1364
     },
     {
       "label": "eq:marked-asym",
@@ -1083,7 +1073,7 @@
         "GinibreProducts.marked_sideFactor_coefficient_relative_error"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1367
+      "annotationLine": 1372
     },
     {
       "label": "eq:ft-graph-integral",
@@ -1103,33 +1093,29 @@
         "GinibreProducts.Limits.RetainedGraphIntegral.side_card"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1594
+      "annotationLine": 1598
     },
     {
       "label": "eq:ft-moderate-tail",
       "qualifiedNames": [
-        "GinibreProducts.Limits.ActualFixedDefect.eventuallyModerateDominated_of_counts",
-        "GinibreProducts.ActualPositiveCounts.positiveDefectCounts",
+        "GinibreProducts.RetainedDiagramComparison.retainedEndpointModerateDominated",
+        "GinibreProducts.RetainedDiagramComparison.defectTerm_eq_sum_endpointDiagramCounts",
         "GinibreProducts.Tails.moderateMajorant",
-        "GinibreProducts.Ribbon.TracePositiveClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.sum_retainedFibres_eq_sum_fullySuppressedFibres"
+        "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres"
       ],
       "role": "component",
-      "note": "The result is the inequality encoded by EventuallyModerateDominated, instantiated with the concrete unweighted count supplier. h is positive integer in that predicate, converted to h.toNat for moderateMajorant; n/a in U is enclosed by a fixed ε,M rectangle. The bound has one explicit C(s,M) before all N,n,h≤6p. Do not advertise the of_counts theorem by itself as unconditional. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres identifies the original positive-defect count with the actual retained-Gamma fibre sum. sum_retainedFibres_eq_sum_fullySuppressedFibres identifies its total with the fully contracted-S total by two exact partitions of the same original matching carrier. Thus these aggregate bounds do not require a fibrewise secondary projection.",
+      "note": "EventuallyModerateDominated bounds the actual normalized positive-defect counts uniformly on each fixed positive power window. The defect is an integer in that predicate and is converted to a natural for moderateMajorant.",
       "id": "eq:ft-moderate-tail",
       "equationId": "eq:ft-moderate-tail",
       "number": "5.17",
       "leanAnchorIds": [
-        "GinibreProducts.Limits.ActualFixedDefect.eventuallyModerateDominated_of_counts",
-        "GinibreProducts.ActualPositiveCounts.positiveDefectCounts",
+        "GinibreProducts.RetainedDiagramComparison.retainedEndpointModerateDominated",
+        "GinibreProducts.RetainedDiagramComparison.defectTerm_eq_sum_endpointDiagramCounts",
         "GinibreProducts.Tails.moderateMajorant",
-        "GinibreProducts.Ribbon.TracePositiveClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.sum_retainedFibres_eq_sum_fullySuppressedFibres"
+        "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1731
+      "annotationLine": 1736
     },
     {
       "label": "eq:ft-large-tail",
@@ -1137,12 +1123,10 @@
         "GinibreProducts.Ribbon.connectedGraphDefectImage_high_tail_uniformly_small",
         "GinibreProducts.Ribbon.connectedGraphDefectImage_le_edgeCount",
         "GinibreProducts.Ribbon.connectedGraphDefectCount_eq_zero_of_edgeCount_lt",
-        "GinibreProducts.Ribbon.TracePositiveClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.sum_retainedFibres_eq_sum_fullySuppressedFibres"
+        "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres"
       ],
       "role": "component",
-      "note": "The actual theorem states eventual uniform ε-smallness for all n in powerWindow of the finite image sum over h>6Σn, rather than literally Tendsto of the written supremum. Nonnegative terms and the support bound h≤Kp identify it with the full displayed high tail. No extra reconstruction-count hypothesis is needed for this high-tail theorem. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres identifies the original positive-defect count with the actual retained-Gamma fibre sum. sum_retainedFibres_eq_sum_fullySuppressedFibres identifies its total with the fully contracted-S total by two exact partitions of the same original matching carrier. Thus these aggregate bounds do not require a fibrewise secondary projection.",
+      "note": "The high-defect estimate gives eventual uniform smallness of the finite image sum over h greater than 6 times the sum of the powers. The support bound identifies this sum with the displayed tail.",
       "id": "eq:ft-large-tail",
       "equationId": "eq:ft-large-tail",
       "number": "5.18",
@@ -1150,40 +1134,32 @@
         "GinibreProducts.Ribbon.connectedGraphDefectImage_high_tail_uniformly_small",
         "GinibreProducts.Ribbon.connectedGraphDefectImage_le_edgeCount",
         "GinibreProducts.Ribbon.connectedGraphDefectCount_eq_zero_of_edgeCount_lt",
-        "GinibreProducts.Ribbon.TracePositiveClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.sum_retainedFibres_eq_sum_fullySuppressedFibres"
+        "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1739
+      "annotationLine": 1744
     },
     {
       "label": "eq:ft-summable-tail",
       "qualifiedNames": [
-        "GinibreProducts.Limits.ActualFixedDefect.uniformImageTails_of_counts",
-        "GinibreProducts.ActualPositiveCounts.positiveDefectCounts",
+        "GinibreProducts.DefectTruncation.uniformImageTails_of_eventuallyModerateDominated",
+        "GinibreProducts.RetainedDiagramComparison.retainedEndpointModerateDominated",
         "GinibreProducts.DefectTruncation.UniformImageTails",
-        "GinibreProducts.DefectTruncation.imageTail_eq_ge_succ",
-        "GinibreProducts.Ribbon.TracePositiveClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.sum_retainedFibres_eq_sum_fullySuppressedFibres"
+        "GinibreProducts.DefectTruncation.imageTail_eq_ge_succ"
       ],
       "role": "component",
-      "note": "COMPOSED quantifier-form tail result, instantiated with concrete positiveDefectCounts. UniformImageTails is ∀η>0 ∃H₀ ∀H≥H₀, eventually N, ∀n in the fixed rectangle, imageTail H<η. Since imageTail is h>H, the paper h≥H tail uses the cutoff H−1 for H≥1. Monotonicity/nonnegativity and an ε,M box containing U yield the displayed iterated limsup/sup conclusion; it is not an exact finite-sum identity. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres identifies the original positive-defect count with the actual retained-Gamma fibre sum. sum_retainedFibres_eq_sum_fullySuppressedFibres identifies its total with the fully contracted-S total by two exact partitions of the same original matching carrier. Thus these aggregate bounds do not require a fibrewise secondary projection.",
+      "note": "The uniform tail statement combines the actual moderate bound and the high-defect estimate. Its predicate uses h > H, so cutoff H−1 expresses h ≥ H for positive H.",
       "id": "eq:ft-summable-tail",
       "equationId": "eq:ft-summable-tail",
       "number": "5.19",
       "leanAnchorIds": [
-        "GinibreProducts.Limits.ActualFixedDefect.uniformImageTails_of_counts",
-        "GinibreProducts.ActualPositiveCounts.positiveDefectCounts",
+        "GinibreProducts.DefectTruncation.uniformImageTails_of_eventuallyModerateDominated",
+        "GinibreProducts.RetainedDiagramComparison.retainedEndpointModerateDominated",
         "GinibreProducts.DefectTruncation.UniformImageTails",
-        "GinibreProducts.DefectTruncation.imageTail_eq_ge_succ",
-        "GinibreProducts.Ribbon.TracePositiveClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.sum_retainedFibres_eq_sum_fullySuppressedFibres"
+        "GinibreProducts.DefectTruncation.imageTail_eq_ge_succ"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1747
+      "annotationLine": 1752
     },
     {
       "label": "eq:ft-distance-identity",
@@ -1203,7 +1179,7 @@
         "GinibreProducts.Ribbon.traceGraph_defect"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1783
+      "annotationLine": 1788
     },
     {
       "label": "eq:mobius-rooting",
@@ -1225,7 +1201,7 @@
         "GinibreProducts.oneFaceCycleFromTrace_eq_neg_logOf_det_one_sub"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1832
+      "annotationLine": 1837
     },
     {
       "label": "eq:annulus-rooting",
@@ -1249,7 +1225,7 @@
         "GinibreProducts.twoFaceCycleFromTrace_eq_neg_logOf_det_one_sub"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1833
+      "annotationLine": 1838
     },
     {
       "label": "eq:tree-count-final",
@@ -1269,7 +1245,7 @@
         "GinibreProducts.fussCatalanCoefficient_closed"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1907
+      "annotationLine": 1912
     },
     {
       "label": "eq:mobius-count-final",
@@ -1291,7 +1267,7 @@
         "GinibreProducts.oneFaceCycleCoefficient_eq_diagonalLog"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1908
+      "annotationLine": 1913
     },
     {
       "label": "eq:tree-stirling-final",
@@ -1313,7 +1289,7 @@
         "GinibreProducts.tree_prefactor_eq_critical_scale"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1917
+      "annotationLine": 1922
     },
     {
       "label": "eq:mobius-limit-final",
@@ -1335,7 +1311,7 @@
         "GinibreProducts.ActualCycleComparison.defectTerm_zero_uniformlyCloseOn_profile"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1918
+      "annotationLine": 1923
     },
     {
       "label": "eq:annular-exact-final",
@@ -1357,7 +1333,7 @@
         "GinibreProducts.twoFaceCycle_binomial_telescope"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1964
+      "annotationLine": 1969
     },
     {
       "label": "eq:annular-asymptotic-final",
@@ -1379,7 +1355,7 @@
         "GinibreProducts.twoFaceCycleTerm_uniform_on_window"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1972
+      "annotationLine": 1977
     },
     {
       "label": "eq:power-matching",
@@ -1395,7 +1371,7 @@
         "GinibreProducts.matchRatio"
       ],
       "sourceKind": "equation",
-      "annotationLine": 602
+      "annotationLine": 606
     },
     {
       "label": "eq:main-comparison",
@@ -1413,7 +1389,7 @@
         "GinibreProducts.mainSupremum"
       ],
       "sourceKind": "equation",
-      "annotationLine": 614
+      "annotationLine": 618
     },
     {
       "label": "eq:connected-reduced",
@@ -1432,7 +1408,7 @@
         "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres"
       ],
       "sourceKind": "equation",
-      "annotationLine": 865
+      "annotationLine": 869
     },
     {
       "label": "eq:raney",
@@ -1449,7 +1425,7 @@
         "GinibreProducts.coeff_fussCatalanSeriesOver_pow_closed"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1045
+      "annotationLine": 1049
     },
     {
       "label": "rt-transfer",
@@ -1466,7 +1442,7 @@
         "GinibreProducts.edgeTransfer"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1082
+      "annotationLine": 1086
     },
     {
       "label": "rt-edge-kernel",
@@ -1487,49 +1463,51 @@
         "GinibreProducts.bivariateCoeff_edgeKernel_eq_sum"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1090
+      "annotationLine": 1094
     },
     {
       "label": "rt-prop313",
-      "note": "The formal fibre is equivalent to restoration packets. Its count is a finite sum of locally pointed coefficients. The endpoint-assignment kernel product is the manuscript representation.",
+      "note": "The actual matching fibre has the endpoint kernel product count. The packet bijection and pointing count supply the restoration choices.",
       "role": "component",
       "title": "Exact reconstruction count",
       "qualifiedNames": [
+        "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre_eq_endpointDiagramCount",
         "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre",
         "GinibreProducts.Ribbon.TraceRetainedClassFibre.fibreEquivPacketAt",
-        "GinibreProducts.Ribbon.natCard_pointedCorner_eq_coeff_derivative"
+        "GinibreProducts.Ribbon.natCard_pointedCornerContourAtPeaks"
       ],
       "id": "rt-prop313",
       "equationId": "rt-prop313",
       "number": "3.10",
       "leanAnchorIds": [
+        "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre_eq_endpointDiagramCount",
         "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre",
         "GinibreProducts.Ribbon.TraceRetainedClassFibre.fibreEquivPacketAt",
-        "GinibreProducts.Ribbon.natCard_pointedCorner_eq_coeff_derivative"
+        "GinibreProducts.Ribbon.natCard_pointedCornerContourAtPeaks"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1190
+      "annotationLine": 1195
     },
     {
       "label": "rt-raney-marked",
-      "note": "The marked coefficient theorem gives the displayed Raney multiplier after writing the degree as the forced-turn count plus the remaining degree.",
+      "note": "The unpointed Raney coefficient and the degree multiplier give the marked coefficient after the shift of degree.",
       "role": "component",
       "title": "Marking a corner in the Raney coefficient",
       "qualifiedNames": [
-        "GinibreProducts.Ribbon.coeff_marked_raney",
         "GinibreProducts.coeff_fussCatalanSeriesOver_pow_closed",
-        "GinibreProducts.Ribbon.natCard_pointedCorner_eq_coeff_derivative"
+        "GinibreProducts.Ribbon.natCard_pointedCornerContourAtPeaks",
+        "GinibreProducts.Limits.RetainedGraphIntegral.weightedMarkedCorner_eq_derivative"
       ],
       "id": "rt-raney-marked",
       "equationId": "rt-raney-marked",
       "number": "3.11",
       "leanAnchorIds": [
-        "GinibreProducts.Ribbon.coeff_marked_raney",
         "GinibreProducts.coeff_fussCatalanSeriesOver_pow_closed",
-        "GinibreProducts.Ribbon.natCard_pointedCorner_eq_coeff_derivative"
+        "GinibreProducts.Ribbon.natCard_pointedCornerContourAtPeaks",
+        "GinibreProducts.Limits.RetainedGraphIntegral.weightedMarkedCorner_eq_derivative"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1221
+      "annotationLine": 1227
     },
     {
       "label": "eq:raney-open-kernel",
@@ -1550,7 +1528,7 @@
         "GinibreProducts.decreasingEdgeKernel_symm"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1257
+      "annotationLine": 1262
     },
     {
       "label": "eq:raney-open-split",
@@ -1571,7 +1549,7 @@
         "GinibreProducts.decreasingEdgeKernel_one_sub"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1258
+      "annotationLine": 1263
     },
     {
       "label": "eq:raney-open-divided",
@@ -1594,7 +1572,7 @@
         "GinibreProducts.coeff_fussCatalanSeriesOver_pow_closed"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1266
+      "annotationLine": 1271
     },
     {
       "label": "eq:agg-B",
@@ -1611,7 +1589,7 @@
         "GinibreProducts.Decorations.criticalVertexMatrix"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1477
+      "annotationLine": 1482
     },
     {
       "label": "eq:agg-marked-square",
@@ -1630,30 +1608,28 @@
         "GinibreProducts.Decorations.cornerSlotMatrix"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1485
+      "annotationLine": 1490
     },
     {
       "label": "eq:agg-critical-color-sum",
-      "note": "The two-state matrix trace sum gives the common local value. The factored sum theorem evaluates its product over typical vertices.",
+      "note": "The actual endpoint assignment sum gives the product of the common local critical factor over typical vertices.",
       "role": "component",
       "title": "Color sum for a typical diagram",
       "qualifiedNames": [
-        "GinibreProducts.Decorations.criticalGraphColorSum",
+        "GinibreProducts.Decorations.retained_endpoint_critical_factors_sum",
         "GinibreProducts.Decorations.criticalVertexMatrix_trace_sum",
-        "GinibreProducts.Decorations.criticalVertexMatrix_sq",
-        "GinibreProducts.Decorations.markedRetainedGraphMass_leading"
+        "GinibreProducts.Decorations.criticalVertexMatrix_sq"
       ],
       "id": "eq:agg-critical-color-sum",
       "equationId": "eq:agg-critical-color-sum",
       "number": "5.4",
       "leanAnchorIds": [
-        "GinibreProducts.Decorations.criticalGraphColorSum",
+        "GinibreProducts.Decorations.retained_endpoint_critical_factors_sum",
         "GinibreProducts.Decorations.criticalVertexMatrix_trace_sum",
-        "GinibreProducts.Decorations.criticalVertexMatrix_sq",
-        "GinibreProducts.Decorations.markedRetainedGraphMass_leading"
+        "GinibreProducts.Decorations.criticalVertexMatrix_sq"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1496
+      "annotationLine": 1501
     },
     {
       "label": "eq:ft-count",
@@ -1672,7 +1648,7 @@
         "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.bivalentCount_le_marks"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1700
+      "annotationLine": 1705
     },
     {
       "label": "eq:edge-one-increasing",
@@ -1689,7 +1665,7 @@
         "GinibreProducts.edgeKernel_increasing_decreasing"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1317
+      "annotationLine": 1322
     },
     {
       "label": "eq:edge-two-increasing",
@@ -1706,7 +1682,7 @@
         "GinibreProducts.edgeKernel_increasing_increasing"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1318
+      "annotationLine": 1323
     }
   ]
 }

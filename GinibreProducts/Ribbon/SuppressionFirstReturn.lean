@@ -282,16 +282,6 @@ def sameCarrierFlagIso (t : RibbonSuppressionTransport F H)
 
 end RibbonSuppressionTransport
 
-/-- The actual reduction supplies one transport with all its boundary
-certificates, rather than independent choices of inclusions and arcs. -/
-theorem FlagSuppressionReduction.sideTransport_with_history {F H : FiniteOrientedRibbon}
-    (red : FlagSuppressionReduction F H) :
-    ∃ t : RibbonSuppressionTransport F H, t.IsSuppression := by
-  induction red with
-  | refl F => exact ⟨RibbonSuppressionTransport.refl F, .refl F⟩
-  | @step F H D E hcenter tail ih =>
-    obtain ⟨t, ht⟩ := ih
-    exact ⟨(F.suppressionTransport D).trans t, .suppress F D t ht⟩
 
 end
 end GinibreProducts.Ribbon

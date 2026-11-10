@@ -1,7 +1,8 @@
 import GinibreProducts.Ribbon.RetainedTracePacketAcceptance
 import GinibreProducts.Ribbon.RetainedTraceSubdivision
 import GinibreProducts.Ribbon.RetainedCornerForestHistory
-import GinibreProducts.Ribbon.PositiveTracePlanRecovery
+import GinibreProducts.Ribbon.EdgeSubdivisionPlanRecovery
+import GinibreProducts.Ribbon.TraceBoundaryPhases
 
 set_option autoImplicit false
 
@@ -120,54 +121,28 @@ structure PresentedHistoryComparison  where
 theorem exists_presentedHistoryComparison  :
     Nonempty (P.PresentedHistoryComparison) := by
   let A := P.presented
-  obtain ⟨e, he, hO, _, _⟩ := A.core.pruning.history.exists_coreComparison
-    P.forests.traceHistory.history A.core.pruning.min_degree
-    (P.forests.traceHistory_minDegree (minDegree_two q P.plan))
-  obtain ⟨r, hr, hinc, _⟩ := A.core.exists_concreteMarkedComparison
+  obtain ⟨e, r, he, hO, hr, hsquare⟩ := A.core.exists_concreteMarkedComparison
     P.forests.traceHistory.transport P.forests.traceHistory.history
     (P.forests.traceHistory_minDegree (minDegree_two q P.plan))
     P.suppression.transport P.suppression.history P.suppressionMark
     P.suppression_mark_preserved P.suppression_degreeTwoMarked
-  have hsquare (f : A.core.retained.Flag) :
-      e.equiv (A.core.partialTransport.inclusion f) = P.suppression.transport.inclusion (r.equiv f) := by
-    apply P.forests.traceHistory.transport.inclusion.injective
-    exact (he _).trans (hinc f).symm
-  let d := r.trans P.canonicalIso
-  have hmarks (j : Fin s) : d.equiv (A.core.marks j) =
-      markedPresentationMarks q j := by
-    change P.canonicalIso.equiv (r.equiv _) = _
-    rw [hr j]
-    exact P.canonicalIso_suppressionMark j
-  have hd : A.coreIso = d :=
-    FlagIso.eq_of_apply_eq_of_connected
+  have hd : A.coreIso = r.trans P.canonicalIso := by
+    let j : Fin s := ⟨0, hs⟩
+    apply FlagIso.eq_of_apply_eq_of_connected
       (A.core.retained.map.system_connected_of_toMultigraph_connected A.core.connected)
-      A.coreIso d (A.core.marks ⟨0, hs⟩)
-      ((A.coreIso_mark ⟨0, hs⟩).trans (hmarks ⟨0, hs⟩).symm)
-  have hchart (f : A.core.retained.Flag) :
-      (recovery hs hh q P.plan).iso.equiv (P.suppression.toFrame.equiv (r.equiv f)) = A.coreIso.equiv f :=
-    congrArg (fun z : FlagIso A.core.retained.map (presentation q).flagMap => z.equiv f) hd.symm
+      A.coreIso (r.trans P.canonicalIso) (A.core.marks j)
+    change A.coreIso.equiv (A.core.marks j) = P.canonicalIso.equiv (r.equiv (A.core.marks j))
+    rw [A.coreIso_mark, hr, P.canonicalIso_suppressionMark]
   refine ⟨{ leaf := e, inclusion := he, endpoint := hO, endpoints := ?_ }⟩
   intro f
   rw [hsquare, P.suppression.inclusion]
-  exact ((recovery hs hh q P.plan).inclusion_eq _).trans
-    (congrArg (RetainedTracePacket.endpointEmbedding q P.plan)
-      ((hchart (A.pullFlag f)).trans (A.coreIso_pullFlag f)))
+  apply ((recovery hs hh q P.plan).inclusion_eq _).trans
+  apply congrArg (RetainedTracePacket.endpointEmbedding q P.plan)
+  change (r.trans P.canonicalIso).equiv (A.pullFlag f) = f
+  rw [← hd, A.coreIso_pullFlag]
 
 def presentedHistoryComparison  : P.PresentedHistoryComparison :=
   Classical.choice (P.exists_presentedHistoryComparison)
-
-/-- The actual decoded leaf terminal compared to the selected original two-core. -/
-def presentedCoreIso  :
-    FlagIso P.forests.traceHistory.terminal.map (P.presented).core.pruning.core.map :=
-  (P.presentedHistoryComparison).leaf.symm
-
-theorem presentedCoreIso_inclusion  (f : P.forests.traceHistory.terminal.Flag) :
-    (P.presented).core.pruning.transport.inclusion ((P.presentedCoreIso).equiv f) =
-      P.forests.traceHistory.transport.inclusion f := by
-  have h := (P.presentedHistoryComparison).inclusion
-    ((P.presentedHistoryComparison).leaf.equiv.symm f)
-  exact h.symm.trans (congrArg P.forests.traceHistory.transport.inclusion
-    ((P.presentedHistoryComparison).leaf.equiv.apply_symm_apply f))
 
 def presentedToPlan  :
     FlagIso (P.presented).core.pruning.core.map (ribbon q P.plan).map :=

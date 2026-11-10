@@ -10,16 +10,6 @@
       ],
       "title": "Joint GOE edge limit",
       "note": "Lean proves the trace comparison. The point-process deduction and the cited Wishart edge limit are presented in the manuscript."
-    },
-    {
-      "id": "direct-outward-kernel-analysis",
-      "scopeLabels": [
-        "prop:reconstruction",
-        "lem:aggregated-edge-estimates",
-        "thm:ft-fixed-limit"
-      ],
-      "title": "Direct endpoint reconstruction and estimates",
-      "note": "Exact local identities are indexed separately. The complete outward-state reconstruction and analytic proof are not the source of the historical Lean comparison theorem."
     }
   ],
   "symbols": [
@@ -588,15 +578,13 @@
     {
       "label": "eq:ft-moderate-tail",
       "qualifiedNames": [
-        "GinibreProducts.Limits.ActualFixedDefect.eventuallyModerateDominated_of_counts",
-        "GinibreProducts.ActualPositiveCounts.positiveDefectCounts",
+        "GinibreProducts.RetainedDiagramComparison.retainedEndpointModerateDominated",
+        "GinibreProducts.RetainedDiagramComparison.defectTerm_eq_sum_endpointDiagramCounts",
         "GinibreProducts.Tails.moderateMajorant",
-        "GinibreProducts.Ribbon.TracePositiveClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.sum_retainedFibres_eq_sum_fullySuppressedFibres"
+        "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres"
       ],
       "role": "component",
-      "note": "The result is the inequality encoded by EventuallyModerateDominated, instantiated with the concrete unweighted count supplier. h is positive integer in that predicate, converted to h.toNat for moderateMajorant; n/a in U is enclosed by a fixed ε,M rectangle. The bound has one explicit C(s,M) before all N,n,h≤6p. Do not advertise the of_counts theorem by itself as unconditional. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres identifies the original positive-defect count with the actual retained-Gamma fibre sum. sum_retainedFibres_eq_sum_fullySuppressedFibres identifies its total with the fully contracted-S total by two exact partitions of the same original matching carrier. Thus these aggregate bounds do not require a fibrewise secondary projection."
+      "note": "EventuallyModerateDominated bounds the actual normalized positive-defect counts uniformly on each fixed positive power window. The defect is an integer in that predicate and is converted to a natural for moderateMajorant."
     },
     {
       "label": "eq:ft-large-tail",
@@ -604,26 +592,21 @@
         "GinibreProducts.Ribbon.connectedGraphDefectImage_high_tail_uniformly_small",
         "GinibreProducts.Ribbon.connectedGraphDefectImage_le_edgeCount",
         "GinibreProducts.Ribbon.connectedGraphDefectCount_eq_zero_of_edgeCount_lt",
-        "GinibreProducts.Ribbon.TracePositiveClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.sum_retainedFibres_eq_sum_fullySuppressedFibres"
+        "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres"
       ],
       "role": "component",
-      "note": "The actual theorem states eventual uniform ε-smallness for all n in powerWindow of the finite image sum over h>6Σn, rather than literally Tendsto of the written supremum. Nonnegative terms and the support bound h≤Kp identify it with the full displayed high tail. No extra reconstruction-count hypothesis is needed for this high-tail theorem. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres identifies the original positive-defect count with the actual retained-Gamma fibre sum. sum_retainedFibres_eq_sum_fullySuppressedFibres identifies its total with the fully contracted-S total by two exact partitions of the same original matching carrier. Thus these aggregate bounds do not require a fibrewise secondary projection."
+      "note": "The high-defect estimate gives eventual uniform smallness of the finite image sum over h greater than 6 times the sum of the powers. The support bound identifies this sum with the displayed tail."
     },
     {
       "label": "eq:ft-summable-tail",
       "qualifiedNames": [
-        "GinibreProducts.Limits.ActualFixedDefect.uniformImageTails_of_counts",
-        "GinibreProducts.ActualPositiveCounts.positiveDefectCounts",
+        "GinibreProducts.DefectTruncation.uniformImageTails_of_eventuallyModerateDominated",
+        "GinibreProducts.RetainedDiagramComparison.retainedEndpointModerateDominated",
         "GinibreProducts.DefectTruncation.UniformImageTails",
-        "GinibreProducts.DefectTruncation.imageTail_eq_ge_succ",
-        "GinibreProducts.Ribbon.TracePositiveClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres",
-        "GinibreProducts.Ribbon.TraceRetainedClassFibre.sum_retainedFibres_eq_sum_fullySuppressedFibres"
+        "GinibreProducts.DefectTruncation.imageTail_eq_ge_succ"
       ],
       "role": "component",
-      "note": "COMPOSED quantifier-form tail result, instantiated with concrete positiveDefectCounts. UniformImageTails is ∀η>0 ∃H₀ ∀H≥H₀, eventually N, ∀n in the fixed rectangle, imageTail H<η. Since imageTail is h>H, the paper h≥H tail uses the cutoff H−1 for H≥1. Monotonicity/nonnegativity and an ε,M box containing U yield the displayed iterated limsup/sup conclusion; it is not an exact finite-sum identity. TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres identifies the original positive-defect count with the actual retained-Gamma fibre sum. sum_retainedFibres_eq_sum_fullySuppressedFibres identifies its total with the fully contracted-S total by two exact partitions of the same original matching carrier. Thus these aggregate bounds do not require a fibrewise secondary projection."
+      "note": "The uniform tail statement combines the actual moderate bound and the high-defect estimate. Its predicate uses h > H, so cutoff H−1 expresses h ≥ H for positive H."
     },
     {
       "label": "eq:ft-distance-identity",
@@ -781,24 +764,25 @@
     },
     {
       "label": "rt-prop313",
-      "note": "The formal fibre is equivalent to restoration packets. Its count is a finite sum of locally pointed coefficients. The endpoint-assignment kernel product is the manuscript representation.",
+      "note": "The actual matching fibre has the endpoint kernel product count. The packet bijection and pointing count supply the restoration choices.",
       "role": "component",
       "title": "Exact reconstruction count",
       "qualifiedNames": [
+        "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre_eq_endpointDiagramCount",
         "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre",
         "GinibreProducts.Ribbon.TraceRetainedClassFibre.fibreEquivPacketAt",
-        "GinibreProducts.Ribbon.natCard_pointedCorner_eq_coeff_derivative"
+        "GinibreProducts.Ribbon.natCard_pointedCornerContourAtPeaks"
       ]
     },
     {
       "label": "rt-raney-marked",
-      "note": "The marked coefficient theorem gives the displayed Raney multiplier after writing the degree as the forced-turn count plus the remaining degree.",
+      "note": "The unpointed Raney coefficient and the degree multiplier give the marked coefficient after the shift of degree.",
       "role": "component",
       "title": "Marking a corner in the Raney coefficient",
       "qualifiedNames": [
-        "GinibreProducts.Ribbon.coeff_marked_raney",
         "GinibreProducts.coeff_fussCatalanSeriesOver_pow_closed",
-        "GinibreProducts.Ribbon.natCard_pointedCorner_eq_coeff_derivative"
+        "GinibreProducts.Ribbon.natCard_pointedCornerContourAtPeaks",
+        "GinibreProducts.Limits.RetainedGraphIntegral.weightedMarkedCorner_eq_derivative"
       ]
     },
     {
@@ -856,14 +840,13 @@
     },
     {
       "label": "eq:agg-critical-color-sum",
-      "note": "The two-state matrix trace sum gives the common local value. The factored sum theorem evaluates its product over typical vertices.",
+      "note": "The actual endpoint assignment sum gives the product of the common local critical factor over typical vertices.",
       "role": "component",
       "title": "Color sum for a typical diagram",
       "qualifiedNames": [
-        "GinibreProducts.Decorations.criticalGraphColorSum",
+        "GinibreProducts.Decorations.retained_endpoint_critical_factors_sum",
         "GinibreProducts.Decorations.criticalVertexMatrix_trace_sum",
-        "GinibreProducts.Decorations.criticalVertexMatrix_sq",
-        "GinibreProducts.Decorations.markedRetainedGraphMass_leading"
+        "GinibreProducts.Decorations.criticalVertexMatrix_sq"
       ]
     },
     {

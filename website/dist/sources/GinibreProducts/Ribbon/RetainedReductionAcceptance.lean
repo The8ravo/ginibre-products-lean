@@ -1,4 +1,4 @@
-import GinibreProducts.Ribbon.MarkedReductionPushforward
+import GinibreProducts.Ribbon.RetainedClassFibre
 import GinibreProducts.Ribbon.TraceRetainedMarkedNaturality
 
 /-!
@@ -104,10 +104,11 @@ include ht hminH hu hmarksC htwoC
 /-- Raw actual leaf and suppression histories suffice: no fields of a
 chosen `TraceCorePruning` object need be reconstructed by a decoder. -/
 theorem exists_concreteMarkedComparison :
-    ∃ r : FlagIso D.retained.map C.map,
+    ∃ e : FlagIso D.pruning.core.map H.map, ∃ r : FlagIso D.retained.map C.map,
+      (∀ f, t.inclusion (e.equiv f) = D.pruning.transport.inclusion f) ∧
+      (∀ f, H.orientation.endpoint (e.equiv f) = D.pruning.core.orientation.endpoint f) ∧
       (∀ j, r.equiv (D.marks j) = marksC j) ∧
-      (∀ f, t.inclusion (u.inclusion (r.equiv f)) = D.originalInclusion f) ∧
-      (∀ f, C.orientation.endpoint (r.equiv f) = D.retained.orientation.endpoint f) := by
+      ∀ f, e.equiv (D.partialTransport.inclusion f) = u.inclusion (r.equiv f) := by
   obtain ⟨e, he, hO, hc, _hface⟩ :=
     D.pruning.history.exists_coreComparison ht D.pruning.min_degree hminH
   have hcoreMarks (j : Fin s) :
@@ -159,7 +160,7 @@ theorem exists_concreteMarkedComparison :
       e.equiv (D.partialTransport.inclusion f) = u.inclusion (r.equiv f) := by
     have hi := D.partialTransport.sameCarrierEquiv_inclusion v hcarrier f
     exact (congrArg e.equiv hi).symm.trans (hinc (c.equiv f))
-  refine ⟨r, ?_, ?_, ?_⟩
+  refine ⟨e, r, he, hO, ?_, hsquare⟩
   · intro j
     apply u.inclusion.injective
     calc
@@ -168,11 +169,6 @@ theorem exists_concreteMarkedComparison :
       _ = e.equiv (D.pruning.corePeakMark hK hn j) := by rw [D.partialMarks]
       _ = TraceRetainedClassFibre.concreteCoreMark t hK hn j := hcoreMarks j
       _ = u.inclusion (marksC j) := (hmarksC j).symm
-  · intro f
-    rw [← hsquare, he]
-    rfl
-  · intro f
-    rw [u.orientation, ← hsquare, hO, ← D.partialTransport.orientation]
 
 end TraceRetainedMarkedCore
 
@@ -197,7 +193,7 @@ theorem classIndex_eq_of_concrete_reduction
     (hmarks : ∀ j, e.equiv (marksC j) = (Quotient.out q.2).marks j) :
     classIndex hs hK hn hh A = q := by
   let D := reduction hs hK hn hh A
-  obtain ⟨r, hr, _hi, _hO⟩ := D.exists_concreteMarkedComparison
+  obtain ⟨_, r, _, _, hr, _⟩ := D.exists_concreteMarkedComparison
     t ht hminH u hu marksC hmarksC htwoC
   apply classIndex_eq_of_concreteRetainedClass hs hK hn hh A q D (r.trans e)
   intro j

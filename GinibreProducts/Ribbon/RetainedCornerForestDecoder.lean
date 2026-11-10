@@ -7,12 +7,7 @@ import GinibreProducts.Ribbon.TraceRetainedMarkedCore
 
 Each indexed mark belongs to one specified corner of an arbitrary oriented
 ribbon. Its allowed positions are restricted to that corner's contour,
-including the eligible terminal occurrence. No minimum-degree-three map,
-side grouping, secondary suppression, or independent whole-face mark is used.
-
-The final extraction theorem is an actual occurrence-level inverse: the
-forest packet extracted from an original Wick gluing decodes to the same
-labelled matching with exactly the original face powers.
+including the eligible terminal occurrence.
 -/
 
 set_option autoImplicit false
@@ -135,108 +130,28 @@ end GinibreProducts.Ribbon.RetainedCornerForestDecoder
 namespace GinibreProducts.Ribbon.TraceCorePruning
 noncomputable section
 
-open TraceExpansion Series.TreeContour
-attribute [local instance] Classical.propDecidable
+open TraceExpansion
 
 variable {s K : ℕ} [NeZero K] {n : Fin s → ℕ}
     {M : Probability.PerfectMatching (MixedTraceSlots K n)} (D : TraceCorePruning K n M)
 
-local instance extractedCornerStartFintype : Fintype D.core.orientation.StartFlag :=
-  Fintype.ofFinite _
-
-/-- The indexed mark remains at the exact corner reached by the original peak. -/
-def retainedCornerFrame (hn : ∀ j, 0 < n j) :
-    RetainedCornerForestDecoder.Frame D.core s where
-  label := D.transport.traceExpansionLabel
-  label_next := D.transport.traceExpansionLabel_next
-  label_cycle := D.transport.traceExpansionLabel_cycle
-  mark j := (D.rowSlotEquiv.symm (D.expandedPeak hn j)).1
-  mark_label j := by
-    have h := congrArg Sigma.fst (D.rowSlotEquiv.apply_symm_apply (D.expandedPeak hn j))
-    change (D.rowSlotEquiv.symm (D.expandedPeak hn j)).1 = _ at h
-    rw [h]
-    exact D.expandedPeak_label hn j
-  connected := D.connected
-
-/-- This corner is the retained image of the manuscript's original marked corner. -/
-theorem retainedCornerFrame_mark (hn : ∀ j, 0 < n j) (j : Fin s) :
-    ((D.retainedCornerFrame hn).mark j).val = D.corePeakMark (NeZero.pos K) hn j := by
-  have hcoord := congrArg Sigma.fst
-    (D.rowSlotEquiv.apply_symm_apply (D.expandedPeak hn j))
-  change (D.rowSlotEquiv.symm (D.expandedPeak hn j)).1 = _ at hcoord
-  change (D.rowSlotEquiv.symm (D.expandedPeak hn j)).1.val = _
-  rw [hcoord]
-  have h := D.expandedPeak_owner hn j
-  change (D.core.orientation.sideStartEquiv.symm (D.expandedPeak hn j).1) = _ at h
-  have hc := congrArg D.core.orientation.sideStartEquiv h
-  rw [D.core.orientation.sideStartEquiv.apply_symm_apply] at hc
-  change (D.expandedPeak hn j).1.val = _
-  rw [congrArg Subtype.val hc]
-  change (D.core.orientation.sideStartEquiv
-    (D.core.orientation.sideStartEquiv.symm
-      (D.core.orientation.cornerStartEquiv
-        (D.transport.corners (D.firstPeakCorner hn j))))).val = _
-  rw [D.core.orientation.sideStartEquiv.apply_symm_apply]
-  rw [D.firstPeakCorner_eq_tracePeakMark hn j]
-  rfl
-
-/-- Extract actual contours and the same original literal peak coordinates. -/
-def retainedCornerPacket (hn : ∀ j, 0 < n j) :
-    RetainedCornerForestDecoder.Packet (D.retainedCornerFrame hn) D.ribbonLevelData where
-  periods := D.rowPeriods
-  contours := D.rowContours
-  marks j := ⟨D.rowSlotEquiv.symm (D.expandedPeak hn j), rfl, by
-    rw [D.rowSlotEquiv_phase]
-    rw [D.rowSlotEquiv.apply_symm_apply]
-    exact D.expandedPeak_phase hn j⟩
-
-theorem retainedCornerPacket_powers (hn : ∀ j, 0 < n j) :
-    (D.retainedCornerPacket hn).powers = n := by
-  apply (D.retainedCornerPacket hn).data.powers_eq_of_chart D.rowWordChart
-  intro x
-  rw [D.rowWordChart_slots]
-  exact D.transport.traceExpansionSlots_label D.history.contractsDeletedSides
-    (D.rowSlotEquiv x)
-
-theorem retainedCornerPacket_chart_heq (hn : ∀ j, 0 < n j) :
-    HEq (D.retainedCornerPacket hn).chart D.rowWordChart := by
-  apply (D.retainedCornerPacket hn).data.traceWordChart_heq_of_chart
-    (SignedPairing.boundaryExpand_letter D.ribbonLevelData.corePairing
-      (fun a => D.ribbonLevelData.residualLength a (D.rowPeriods a))
-      D.ribbonLevelData.incomingPhase D.ribbonLevelData.coreColor D.rowContours
-      (D.ribbonLevelData.terminal_letter D.rowPeriods)) D.rowWordChart
-  · intro x
-    rw [D.rowWordChart_slots]
-    exact D.transport.traceExpansionSlots_label D.history.contractsDeletedSides
-      (D.rowSlotEquiv x)
-  · intro j
-    change (D.rowWordChart.slots (D.rowSlotEquiv.symm (D.expandedPeak hn j))).2.val = K
-    rw [D.rowWordChart_slots]
-    exact D.rowSlots_first_peak_val hn j
-
-/-- The inverse is literal: it recovers powers and every original Wick partner. -/
-theorem retainedCornerPacket_decode_eq_original (hn : ∀ j, 0 < n j) :
-    (⟨(D.retainedCornerPacket hn).powers, (D.retainedCornerPacket hn).matching⟩ :
-      Σ m : Fin s → ℕ, Probability.PerfectMatching (MixedTraceSlots K m)) = ⟨n, M⟩ := by
-  let Q := D.ribbonLevelData.expandedPairing D.rowPeriods D.rowContours
-  let p := SignedPairing.boundaryExpandNext
-    (fun a => D.ribbonLevelData.residualLength a (D.rowPeriods a)) D.core.orientation.boundaryStep
-  let color := SignedPairing.boundaryExpandColor
-    (fun a => D.ribbonLevelData.residualLength a (D.rowPeriods a))
-    D.ribbonLevelData.incomingPhase D.ribbonLevelData.coreColor
-  have hc :
-      (⟨(D.retainedCornerPacket hn).powers, (D.retainedCornerPacket hn).chart⟩ :
-        Σ m : Fin s → ℕ, TraceWordChart Q p K color m) = ⟨n, D.rowWordChart⟩ :=
-    Sigma.ext (D.retainedCornerPacket_powers hn) (D.retainedCornerPacket_chart_heq hn)
-  have hm := congrArg
-    (fun x : Σ m : Fin s → ℕ, TraceWordChart Q p K color m =>
-      (⟨x.1, x.2.matching⟩ :
-        Σ m : Fin s → ℕ, Probability.PerfectMatching (MixedTraceSlots K m))) hc
-  change (⟨(D.retainedCornerPacket hn).powers, (D.retainedCornerPacket hn).matching⟩ :
-      Σ m : Fin s → ℕ, Probability.PerfectMatching (MixedTraceSlots K m)) =
-    ⟨n, D.rowWordChart.matching⟩ at hm
-  rw [D.rowWordChart_matching] at hm
-  exact hm
+/-- The extracted original peak belongs to the marked core corner. -/
+theorem expandedPeak_coreMark (hn : ∀ j, 0 < n j) (j : Fin s) :
+    (D.expandedPeak hn j).1.val = D.corePeakMark (NeZero.pos K) hn j := by
+  have h := D.transport.expansionStartEquiv_ownedStart D.history.contractsDeletedSides
+    (D.expandedPeak hn j)
+  rw [D.expandedPeak_original hn j] at h
+  change D.core.orientation.cornerStartEquiv
+    (D.transport.corners (Quotient.mk (traceFlagMap K n M).cornerSetoid
+      (D.firstPeakStart hn j).val)) = (D.expandedPeak hn j).1 at h
+  have hfirst : Quotient.mk (traceFlagMap K n M).cornerSetoid (D.firstPeakStart hn j).val =
+      D.firstPeakCorner hn j :=
+    (traceFiniteOrientedRibbon K n M).orientation.cornerStartEquiv.symm_apply_apply _
+  have hpeak : D.firstPeakCorner hn j = Quotient.mk (traceFlagMap K n M).cornerSetoid
+      (tracePeakMark K n j (NeZero.pos K) (hn j)) :=
+    traceLevelKCornerEquiv_zero_eq_tracePeakMark K n M D.compatible j (NeZero.pos K) (hn j)
+  rw [hfirst, hpeak] at h
+  exact congrArg Subtype.val h.symm
 
 end
 end GinibreProducts.Ribbon.TraceCorePruning

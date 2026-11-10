@@ -480,30 +480,6 @@ noncomputable def localSuppressionDataOfDegreeTwoConnectedHigh (v : M.Vertex)
   M.localSuppressionDataOfDegreeTwo v hdegree
     (M.flag_exit_of_degree_two_connected_high v hdegree hconn hhigh)
 
-/-- A literal incidence suppression using the two halfedges joined by the
-center's `r1` move.  These are exactly the halfedges paired by `raw0`. -/
-noncomputable def suppressionDataAtFlag (c : α)
-    (hdegree : M.toMultigraph.degree
-      (Quotient.mk M.vertexSetoid c) = 2)
-    (hexternal : ∀ f : α,
-      (Quotient.mk M.vertexSetoid f : M.Vertex) =
-        Quotient.mk M.vertexSetoid c →
-      (Quotient.mk M.vertexSetoid (M.r0 f) : M.Vertex) ≠
-        Quotient.mk M.vertexSetoid c) :
-    FiniteMultigraph.SuppressionData M.toMultigraph where
-  center := Quotient.mk M.vertexSetoid c
-  left := Quotient.mk M.halfedgeSetoid c
-  right := Quotient.mk M.halfedgeSetoid (M.r1 c)
-  distinct := by
-    intro h
-    rcases (M.halfedge_mk_eq_iff c (M.r1 c)).mp h with h | h
-    · exact M.free1 c h.symm
-    · exact M.r1_ne_r2_of_degree_two c hdegree h.symm
-  incident := M.incident_iff_pair_of_degree_two c hdegree
-  left_external := hexternal c rfl
-  right_external := hexternal (M.r1 c)
-    (Quotient.sound (M.vertexSetoid.symm (M.vertex_r1 c)))
-
 end GinibreProducts.Ribbon.FlagMap
 
 namespace GinibreProducts.Ribbon.FlagMap
@@ -565,31 +541,3 @@ theorem alive_nonempty [Nonempty α] : Nonempty D.Alive := by
 
 end LocalSuppressionData
 end GinibreProducts.Ribbon.FlagMap
-
-namespace GinibreProducts.Ribbon.FlagMap
-
-variable {α : Type} (M : FlagMap α) [Fintype α]
-
-/-- A degree-two vertex on a connected cycle also admits the splice until
-only one vertex remains; no high-degree vertex is needed for this case. -/
-theorem flag_exit_of_degree_two_connected_other (v : M.Vertex)
-    (hdegree : M.toMultigraph.degree v = 2)
-    (hconn : M.toMultigraph.Connected)
-    (hother : ∃ w : M.toMultigraph.Vertex, w ≠ v) :
-    ∀ f : α, (Quotient.mk M.vertexSetoid f : M.Vertex) = v →
-      (Quotient.mk M.vertexSetoid (M.r0 f) : M.Vertex) ≠ v := by
-  have he := M.toMultigraph.external_of_degree_two_connected v hdegree hconn hother
-  intro f hf
-  exact he (Quotient.mk M.halfedgeSetoid f) hf
-
-noncomputable def localSuppressionDataOfDegreeTwoConnectedOther (v : M.Vertex)
-    (hdegree : M.toMultigraph.degree v = 2)
-    (hconn : M.toMultigraph.Connected)
-    (hother : ∃ w : M.toMultigraph.Vertex, w ≠ v) : M.LocalSuppressionData :=
-  M.localSuppressionDataOfDegreeTwo v hdegree
-    (M.flag_exit_of_degree_two_connected_other v hdegree hconn hother)
-
-end GinibreProducts.Ribbon.FlagMap
-
-
-

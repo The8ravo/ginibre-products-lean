@@ -53,70 +53,25 @@ theorem subdivisionStartEquiv_next (a : (markedPresentationOrientation q).StartF
   rw [A.pullFlag_r1, A.pullFlag_r0]
   rfl
 
-private def subdivisionCoreCoordinates :
-    FlagIso
-      (((markedPresentationOrientation q).startPairing
-        (RetainedTracePacket.auxiliaryRaw q A.wordPlan)).flagMap
-          (markedPresentationOrientation q).boundaryStep)
-      ((A.core.retained.orientation.startPairing A.subdivisionReducedRaw).flagMap
-        A.core.retained.orientation.boundaryStep) :=
-  ((markedPresentationOrientation q).literalStartPairingFlagIso
-    (RetainedTracePacket.auxiliaryRaw q A.wordPlan)).symm.trans
-      (A.coreIso.symm.trans
-        (A.core.retained.orientation.literalStartPairingFlagIso A.subdivisionReducedRaw))
-
-private theorem subdivisionCoreCoordinates_apply
-    (a : (markedPresentationOrientation q).StartFlag) (b : Bool) :
-    A.subdivisionCoreCoordinates.equiv (a, b) = (A.subdivisionStartEquiv a, b) := by
-  cases b with
-  | false =>
-      change (A.core.retained.orientation.literalStartPairingFlagIso A.subdivisionReducedRaw).equiv
-        (A.pullFlag (((markedPresentationOrientation q).literalStartPairingFlagIso
-          (RetainedTracePacket.auxiliaryRaw q A.wordPlan)).equiv.symm (a, false))) = _
-      rw [FaceOrientation.literalStartPairingFlagIso_symm_start]
-      have he := (A.core.retained.orientation.literalStartPairingFlagIso
-        A.subdivisionReducedRaw).equiv.apply_symm_apply (A.subdivisionStartEquiv a, false)
-      rw [FaceOrientation.literalStartPairingFlagIso_symm_start] at he
-      exact he
-  | true =>
-      change (A.core.retained.orientation.literalStartPairingFlagIso A.subdivisionReducedRaw).equiv
-        (A.pullFlag (((markedPresentationOrientation q).literalStartPairingFlagIso
-          (RetainedTracePacket.auxiliaryRaw q A.wordPlan)).equiv.symm (a, true))) = _
-      rw [FaceOrientation.literalStartPairingFlagIso_symm_end, A.pullFlag_r0]
-      have he := (A.core.retained.orientation.literalStartPairingFlagIso
-        A.subdivisionReducedRaw).equiv.apply_symm_apply (A.subdivisionStartEquiv a, true)
-      rw [FaceOrientation.literalStartPairingFlagIso_symm_end] at he
-      exact he
-
-private theorem subdivisionCoreCoordinates_strip
-    (a : (markedPresentationOrientation q).StartFlag) :
-    (A.subdivisionStartEquiv
-        (((markedPresentationOrientation q).startPairing
-          (RetainedTracePacket.auxiliaryRaw q A.wordPlan)).partner a),
-      Bool.xor false (((markedPresentationOrientation q).startPairing
-        (RetainedTracePacket.auxiliaryRaw q A.wordPlan)).edgeHolonomy a)) =
-    ((A.core.retained.orientation.startPairing A.subdivisionReducedRaw).partner
-        (A.subdivisionStartEquiv a),
-      Bool.xor false ((A.core.retained.orientation.startPairing
-        A.subdivisionReducedRaw).edgeHolonomy (A.subdivisionStartEquiv a))) := by
-  have he := A.subdivisionCoreCoordinates.map2 (a, false)
-  change A.subdivisionCoreCoordinates.equiv
-      (((markedPresentationOrientation q).startPairing
-        (RetainedTracePacket.auxiliaryRaw q A.wordPlan)).across (a, false)) =
-    (A.core.retained.orientation.startPairing A.subdivisionReducedRaw).across
-      (A.subdivisionCoreCoordinates.equiv (a, false)) at he
-  rw [SignedPairing.across_edgeHolonomy, A.subdivisionCoreCoordinates_apply,
-    A.subdivisionCoreCoordinates_apply, SignedPairing.across_edgeHolonomy] at he
-  exact he
-
 private theorem subdivisionStartEquiv_partner
     (a : (markedPresentationOrientation q).StartFlag) :
     A.subdivisionStartEquiv
         (((markedPresentationOrientation q).startPairing
           (RetainedTracePacket.auxiliaryRaw q A.wordPlan)).partner a) =
       (A.core.retained.orientation.startPairing A.subdivisionReducedRaw).partner
-        (A.subdivisionStartEquiv a) :=
-  congrArg Prod.fst (A.subdivisionCoreCoordinates_strip a)
+        (A.subdivisionStartEquiv a) := by
+  apply Subtype.ext
+  change A.pullFlag (((markedPresentationOrientation q).startPairing
+    (RetainedTracePacket.auxiliaryRaw q A.wordPlan)).partner a).val = _
+  rw [FaceOrientation.startPairing_partner_val, FaceOrientation.startPairing_partner_val]
+  change A.pullFlag (InvolutionPairColoring.start (presentation q).flagMap.r0
+      (markedPresentationOrientation q).endpoint ((presentation q).flagMap.r2 a.val)) =
+    InvolutionPairColoring.start A.core.retained.map.r0 A.core.retained.orientation.endpoint
+      (A.core.retained.map.r2 (A.pullFlag a.val))
+  unfold InvolutionPairColoring.start
+  rw [← A.pullFlag_r2, A.pullFlag_endpoint]
+  cases (markedPresentationOrientation q).endpoint ((presentation q).flagMap.r2 a.val) <;>
+    simp only [Bool.false_eq_true, if_false, if_true, A.pullFlag_r0]
 
 private theorem subdivisionStartEquiv_holonomy
     (a : (markedPresentationOrientation q).StartFlag) :
@@ -124,7 +79,9 @@ private theorem subdivisionStartEquiv_holonomy
       (RetainedTracePacket.auxiliaryRaw q A.wordPlan)).edgeHolonomy a) =
       (A.core.retained.orientation.startPairing A.subdivisionReducedRaw).edgeHolonomy
         (A.subdivisionStartEquiv a) := by
-  simpa only [Bool.false_xor] using congrArg Prod.snd (A.subdivisionCoreCoordinates_strip a)
+  rw [FaceOrientation.startPairing_edgeHolonomy, FaceOrientation.startPairing_edgeHolonomy]
+  change _ = A.core.retained.orientation.endpoint (A.core.retained.map.r2 (A.pullFlag a.val))
+  rw [← A.pullFlag_r2, A.pullFlag_endpoint]
 
 /-- The width is derived from the actual independent word, at the same start. -/
 theorem subdivision_sideLength (a : (markedPresentationOrientation q).StartFlag) :
@@ -407,22 +364,6 @@ theorem subdivisionIso_raw (f : (RetainedTracePacket.ribbon q A.wordPlan).Flag) 
   rw [(RetainedTracePacket.levels q A.wordPlan).raw_eq_level, A.subdivisionRaw_eq_levels,
     A.subdivisionIso_level, A.subdivisionIso_level, A.subdivisionIso.map0]
 
-theorem subdivision_sigma
-    (x : EdgeSubdivisionSlots (A.wordPlan.sideLength (markedPresentationOrientation q))) :
-    A.wordPlan.sigma (markedPresentationOrientation q) x =
-      (A.core.partialTransport.intervalPairing A.core.partialHistory.isSuppression.firstReturnCompatible
-        A.core.partialHistory.isSuppression.everyStartArrives A.subdivisionRaw).transpose
-          (A.subdivisionSlotEquiv x) := by
-  have he := A.subdivisionIso_raw (x, false)
-  change Bool.xor false (A.wordPlan.sigma (markedPresentationOrientation q) x) = _ at he
-  rw [Bool.false_xor] at he
-  change A.wordPlan.sigma (markedPresentationOrientation q) x =
-    A.subdivisionRaw.raw ((A.core.partialTransport.intervalFlagIso _ _ A.subdivisionRaw).equiv
-      (A.subdivisionSlotEquiv x, false)) at he
-  rw [A.core.partialTransport.intervalFlagIso_start] at he
-  rw [A.core.partialTransport.intervalPairing_transpose]
-  exact he
-
 private theorem subdivisionCoreCoordinates_symm
     (a : (markedPresentationOrientation q).StartFlag) (b : Bool) :
     (A.core.retained.orientation.literalStartPairingFlagIso A.subdivisionReducedRaw).equiv.symm
@@ -471,12 +412,6 @@ theorem subdivisionIso_endpointEmbedding (f : (presentation q).Flag) :
           (A.wordPlan.sidePositive (markedPresentationOrientation q)) a), true) = _
       rw [A.subdivisionSlotEquiv_last]
       exact he
-
-theorem subdivisionIso_original_endpoint (f : (presentation q).Flag) :
-    A.core.pruning.transport.inclusion
-        (A.subdivisionIso.equiv (RetainedTracePacket.endpointEmbedding q A.wordPlan f)) =
-      A.originalFlag f :=
-  congrArg A.core.pruning.transport.inclusion (A.subdivisionIso_endpointEmbedding f)
 
 end
 end GinibreProducts.Ribbon.TraceRetainedClassFibre.PresentedMatching

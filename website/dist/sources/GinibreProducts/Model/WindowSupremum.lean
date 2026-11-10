@@ -24,17 +24,10 @@ lemma mem_admissiblePowers_iff {s N K : ℕ} {ε M : ℝ} {n : Fin s → ℕ}
     (hscale : 0 < edgeScale N K) :
     n ∈ admissiblePowers N K ε M ↔ powerWindow N K ε M n := by
   classical
-  constructor
-  · intro hn
-    exact (Finset.mem_filter.mp hn).2
-  · intro hw
-    have hbound (j : Fin s) : n j ≤ ⌊M * edgeScale N K⌋₊ := by
-      exact Nat.le_floor ((div_le_iff₀ hscale).mp (hw j).2.2)
-    let bounded : Fin s → Fin (⌊M * edgeScale N K⌋₊ + 1) :=
-      fun j => ⟨n j, Nat.lt_succ_of_le (hbound j)⟩
-    apply Finset.mem_filter.mpr
-    refine ⟨?_, hw⟩
-    exact Finset.mem_image.mpr ⟨bounded, Finset.mem_univ _, rfl⟩
+  simp only [admissiblePowers, Finset.mem_filter, Finset.mem_image, Finset.mem_univ, true_and]
+  refine and_iff_right_of_imp ?_
+  intro hw
+  exact ⟨fun j => ⟨n j, Nat.lt_succ_of_le (Nat.le_floor ((div_le_iff₀ hscale).mp (hw j).2.2))⟩, rfl⟩
 
 /-- The error compares the actual Gaussian integrals from `Definitions`. -/
 def traceMomentError {s : ℕ} (N K : ℕ) (n : Fin s → ℕ) : ℝ :=
@@ -65,18 +58,8 @@ lemma uniformErrorSup_lt_iff {s N K : ℕ} {ε M η : ℝ}
     uniformErrorSup (s := s) N K ε M < η ↔
       ∀ n : Fin s → ℕ, powerWindow N K ε M n → traceMomentError N K n < η := by
   classical
-  unfold uniformErrorSup
-  rw [Finset.sup'_lt_iff]
-  constructor
-  · intro h n hn
-    exact h (traceMomentError N K n)
-      (Finset.mem_insert_of_mem (Finset.mem_image.mpr
-        ⟨n, (mem_admissiblePowers_iff hscale).mpr hn, rfl⟩))
-  · intro h x hx
-    rcases Finset.mem_insert.mp hx with rfl | hx
-    · exact hη
-    · rcases Finset.mem_image.mp hx with ⟨n, hn, rfl⟩
-      exact h n ((mem_admissiblePowers_iff hscale).mp hn)
+  simp only [uniformErrorSup, Finset.sup'_lt_iff, Finset.forall_mem_insert,
+    Finset.forall_mem_image, id_eq, mem_admissiblePowers_iff hscale, hη, true_and]
 
 /-- Conditional equivalence of the epsilon/eventually and finite-supremum formulations.
 This theorem makes no assertion that either comparison condition is true. -/

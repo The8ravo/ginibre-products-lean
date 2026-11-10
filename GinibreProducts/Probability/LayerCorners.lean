@@ -21,15 +21,11 @@ theorem extendedTraceCorners_ext {s : ℕ} {K : ℕ} {n : Fin s → ℕ}
 def layerCorner {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
     (x : Fin (K + 1) × (TraceFactors n × Bool)) : ExtendedTraceCorners K n :=
   ⟨x.2.1.1, ⟨2 * K * x.2.1.2.val + (if x.2.2 then 2 * K - x.1.val else x.1.val), by
-    have ha : x.1.val ≤ K := Nat.le_of_lt_succ x.1.isLt
-    have hoff : (if x.2.2 then 2 * K - x.1.val else x.1.val) ≤ 2 * K := by
-      split <;> omega
-    have hmul : 2 * K * x.2.1.2.val + 2 * K ≤ 2 * K * n x.2.1.1 := by
-      calc
-        _ = 2 * K * (x.2.1.2.val + 1) := by rw [Nat.mul_add, Nat.mul_one]
-        _ ≤ _ := Nat.mul_le_mul_left _ (Nat.succ_le_of_lt x.2.1.2.isLt)
+    have ha := x.1.isLt
+    have hnext := Nat.mul_le_mul_left (2 * K) (Nat.succ_le_of_lt x.2.1.2.isLt)
+    rw [Nat.mul_succ] at hnext
     rw [length_traceLetters]
-    omega⟩⟩
+    split <;> omega⟩⟩
 
 @[simp] theorem layerCorner_face {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
     (a : Fin (K + 1)) (t : TraceFactors n) (b : Bool) :
@@ -46,38 +42,27 @@ theorem rowCorner_traceSlotLayersEquiv_symm {s : ℕ}
     (K : ℕ) (n : Fin s → ℕ) (a : Fin K) (j : Fin s) (q : Fin (n j)) (b : Bool) :
     rowCorner K n ((traceSlotLayersEquiv K n).symm (a, (⟨j, q⟩, b))) =
       layerCorner K n (a.castSucc, (⟨j, q⟩, b)) := by
-  unfold rowCorner
-  rw [slotLetter_traceSlotLayersEquiv_symm]
-  cases b
-  · simp only [Bool.false_eq_true, if_false]
+  rw [rowCorner, slotLetter_traceSlotLayersEquiv_symm]
+  have ha := a.isLt
+  cases b <;>
+    simp only [Bool.false_eq_true, if_false, if_true] <;>
     refine extendedTraceCorners_ext rfl ?_
-    simp only [Bool.false_eq_true, if_false, beforeCorner, Fin.val_castSucc,
-      traceSlotLayersEquiv_symm_val, layerCorner_val]
-  · simp only [if_true]
-    refine extendedTraceCorners_ext rfl ?_
-    simp only [if_true, afterCorner, Fin.val_succ,
-      traceSlotLayersEquiv_symm_val, layerCorner_val, Fin.val_castSucc]
-    have ha := a.isLt
-    omega
+  all_goals simp only [beforeCorner, afterCorner, Fin.val_castSucc, Fin.val_succ,
+    traceSlotLayersEquiv_symm_val, layerCorner_val, Bool.false_eq_true, if_false, if_true]
+  all_goals omega
 
 /-- A raw matrix column is the corner one color level above its row. -/
 theorem colCorner_traceSlotLayersEquiv_symm {s : ℕ}
     (K : ℕ) (n : Fin s → ℕ) (a : Fin K) (j : Fin s) (q : Fin (n j)) (b : Bool) :
     colCorner K n ((traceSlotLayersEquiv K n).symm (a, (⟨j, q⟩, b))) =
       layerCorner K n (a.succ, (⟨j, q⟩, b)) := by
-  unfold colCorner
-  rw [slotLetter_traceSlotLayersEquiv_symm]
-  cases b
-  · simp only [Bool.false_eq_true, if_false]
-    refine extendedTraceCorners_ext rfl ?_
-    simp only [Bool.false_eq_true, if_false, afterCorner, Fin.val_succ,
-      traceSlotLayersEquiv_symm_val, layerCorner_val]
-    omega
-  · simp only [if_true]
-    refine extendedTraceCorners_ext rfl ?_
-    simp only [if_true, beforeCorner, Fin.val_castSucc,
-      traceSlotLayersEquiv_symm_val, layerCorner_val, Fin.val_succ]
-    have ha := a.isLt
+  rw [colCorner, slotLetter_traceSlotLayersEquiv_symm]
+  have ha := a.isLt
+  cases b <;>
+    simp only [Bool.false_eq_true, if_false, if_true] <;>
+    refine extendedTraceCorners_ext rfl ?_ <;>
+    simp only [beforeCorner, afterCorner, Fin.val_castSucc, Fin.val_succ,
+      traceSlotLayersEquiv_symm_val, layerCorner_val, Bool.false_eq_true, if_false, if_true] <;>
     omega
 
 theorem rowCorner_traceSlotLayersEquiv_symm_general {s : ℕ}
@@ -110,12 +95,10 @@ theorem finRotate_val_general {m : ℕ} (q : Fin m) :
   | zero => exact q.elim0
   | succ m =>
       rw [coe_finRotate]
-      by_cases hq : q = Fin.last m
-      · simp [hq]
-      · have hval : q.val ≠ m := by
-          intro h
-          exact hq (Fin.ext h)
-        simp [hq, hval]
+      have hq : q = Fin.last m ↔ q.val + 1 = m + 1 := by
+        rw [← Fin.val_inj, Fin.val_last]
+        omega
+      simp only [hq]
 
 theorem layerCorner_initial {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
     (j : Fin s) (hn : 0 < n j) :
@@ -141,31 +124,21 @@ theorem layerCorner_surjective {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
   · let t : MixedTraceSlots K n := toLex ⟨j, ⟨r.val, hr⟩⟩
     rcases hz : traceSlotLayersEquiv K n t with ⟨a, ⟨u, b⟩⟩
     have ht : (traceSlotLayersEquiv K n).symm (a, (u, b)) = t := by
-      rw [← hz, Equiv.symm_apply_apply]
+      simp [← hz]
     rcases u with ⟨j', q⟩
     cases b
     · refine ⟨(a.castSucc, (⟨j', q⟩, false)), ?_⟩
-      rw [← rowCorner_traceSlotLayersEquiv_symm, ht]
-      have hletter : slotLetter K n t = (a, false) := by
-        rw [← ht, slotLetter_traceSlotLayersEquiv_symm]
-      simp only [rowCorner, hletter]
-      refine extendedTraceCorners_ext rfl ?_
-      rfl
+      rw [← rowCorner_traceSlotLayersEquiv_symm, rowCorner, slotLetter_traceSlotLayersEquiv_symm]
+      exact (congrArg (beforeCorner K n) ht).trans rfl
     · refine ⟨(a.succ, (⟨j', q⟩, true)), ?_⟩
-      rw [← colCorner_traceSlotLayersEquiv_symm, ht]
-      have hletter : slotLetter K n t = (a, true) := by
-        rw [← ht, slotLetter_traceSlotLayersEquiv_symm]
-      simp only [colCorner, hletter, if_true]
-      refine extendedTraceCorners_ext rfl ?_
-      rfl
+      rw [← colCorner_traceSlotLayersEquiv_symm, colCorner, slotLetter_traceSlotLayersEquiv_symm]
+      exact (congrArg (beforeCorner K n) ht).trans rfl
   · let q : Fin (n j) := ⟨n j - 1, Nat.sub_lt (hn j) (by omega)⟩
-    have hnj := hn j
     refine ⟨(0, (⟨j, q⟩, true)), ?_⟩
+    have hnj := hn j
     rw [layerCorner_final_of_last K n j q (by dsimp [q]; omega)]
-    refine extendedTraceCorners_ext rfl ?_
-    simp only [finalCorner, Fin.val_last]
-    have hrBound := r.isLt
-    omega
+    exact extendedTraceCorners_ext rfl (by simpa [finalCorner] using (show
+      (traceLetters K (n j)).length = r.val by omega))
 
 /-- At the bottom turn, continuation to the next Gram factor either is
 literal corner equality or uses the original trace-closing generator. -/

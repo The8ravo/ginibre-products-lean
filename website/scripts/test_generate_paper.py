@@ -309,6 +309,7 @@ See Figure~\ref{fig:first} and Figure~\ref{fig:second}.
             anchors_path.write_text("[]", encoding="utf-8")
             source = site / "paper.tex"
             source.write_text(small_paper(r"""
+\textbf{Keywords.} Example.
 \section{Main}\label{main}
 \begin{theorem}\label{main-theorem}Text.\end{theorem}
 \appendix\section{First appendix}\label{app-a}
@@ -318,7 +319,8 @@ See Figure~\ref{fig:first} and Figure~\ref{fig:second}.
 \begin{lemma}\label{lemma-b}Text.\end{lemma}
 \begin{figure}\paperfigure{graph}\caption{See \(x=y\) and Appendix~\ref{app-a}.}\label{fig:graph}\end{figure}
 See Figure~\ref{fig:graph} and \eqref{eq-a}.
-"""), encoding="utf-8")
+""").replace(r"\begin{abstract}", r"\hfill{\textit{A dedication.}}" + "\n\n" + r"\begin{abstract}"),
+                              encoding="utf-8")
             original = source.read_bytes()
             with patch("generate_paper.SITE_DIR", site):
                 result = generate(source, site, site / "reproduced-paper.json", anchors_path, manifest_path)
@@ -331,6 +333,11 @@ See Figure~\ref{fig:graph} and \eqref{eq-a}.
             self.assertEqual({reference["label"]: reference["targetKind"] for reference in result["references"]},
                              {"app-a": "section", "fig:graph": "figure", "eq-a": "equation"})
             self.assertEqual(result["diagnostics"]["unsupported"], [])
+            self.assertIn("<em>A dedication.</em>", result["preAbstractHtml"])
+            self.assertIn("<strong>Keywords.</strong> Example.", result["frontMatterHtml"])
+            article = result["articleHtml"]
+            self.assertLess(article.index("A dedication."), article.index("Abstract."))
+            self.assertLess(article.index("Abstract."), article.index("Keywords."))
             self.assertEqual(result["diagnostics"]["figureCount"], result["diagnostics"]["sourceFigureCount"])
             self.assertEqual(source.read_bytes(), original)
             self.assertEqual(json.loads((site / "reproduced-paper.json").read_text(encoding="utf-8")), result)

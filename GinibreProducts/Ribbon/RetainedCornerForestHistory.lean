@@ -1,7 +1,7 @@
 import GinibreProducts.Ribbon.RetainedCornerForestDecoder
 import GinibreProducts.Ribbon.PruningCornerNaturality
 import GinibreProducts.Ribbon.BoundaryExpansionPruning
-import GinibreProducts.Ribbon.BoundaryPruningAssignedSide
+import GinibreProducts.Ribbon.BoundaryExpansionReturn
 import GinibreProducts.Ribbon.LiteralTraceWordChart
 import GinibreProducts.Ribbon.SuppressionIntervalChart
 import GinibreProducts.Ribbon.TracePeakOccurrenceCore
@@ -12,11 +12,115 @@ import GinibreProducts.Ribbon.TracePeakOccurrenceCore
 The independent finite contours construct a strict leaf history. The
 literal chart transfers that same history to the decoded original trace.
 Its terminal isomorphism retains endpoint roles and the exact inclusion
-of every surviving last-slot flag. The two raw representatives of each
-chosen upper-turn corner are kept separate.
+of every surviving last-slot flag and the chosen upper-turn corners.
 -/
 
 set_option autoImplicit false
+
+namespace GinibreProducts.Ribbon.SignedPairing
+noncomputable section
+attribute [local instance] Classical.propDecidable
+
+open FirstReturn
+
+variable {α : Type} [Fintype α]
+
+structure BoundaryPruningDatum (P : SignedPairing α) (next : Equiv.Perm α)
+    (ℓ : α → ℕ) (R : SignedPairing (BoundarySlots ℓ)) where
+  terminal : FiniteOrientedRibbon
+  transport : RibbonPruningTransport (boundaryRibbon ℓ R next) terminal
+  history : transport.IsLeafPruning
+  iso : FlagIso terminal.map (P.flagMap next)
+  endpoint : ∀ f, (iso.equiv f).2 = terminal.orientation.endpoint f
+  inclusion : ∀ f, transport.inclusion f =
+    (⟨(iso.equiv f).1, Fin.last (ℓ (iso.equiv f).1)⟩, (iso.equiv f).2)
+
+namespace BoundaryPruningDatum
+
+variable {P : SignedPairing α} {next : Equiv.Perm α} {ℓ : α → ℕ}
+    {R : SignedPairing (BoundarySlots ℓ)} (D : BoundaryPruningDatum P next ℓ R)
+
+include D
+
+def startIso : D.terminal.orientation.StartFlag ≃ α := by
+  let e : D.terminal.orientation.StartFlag ≃ (P.faceOrientation next).StartFlag :=
+    Equiv.subtypeEquiv D.iso.equiv (fun f => by
+      change D.terminal.orientation.endpoint f = false ↔ (D.iso.equiv f).2 = false
+      rw [D.endpoint])
+  exact e.trans (P.startFlagEquiv next).symm
+
+@[simp] theorem startIso_apply (f : D.terminal.orientation.StartFlag) :
+    D.startIso f = (D.iso.equiv f.val).1 := rfl
+
+theorem startIso_symm_flag (a : α) :
+    D.iso.equiv (D.startIso.symm a).val = (a, false) := by
+  apply Prod.ext
+  · exact D.startIso.apply_symm_apply a
+  · rw [D.endpoint]
+    exact (D.startIso.symm a).property
+
+theorem start_inclusion (a : α) :
+    D.transport.startFlagEmbedding (D.startIso.symm a) =
+      R.startFlagEquiv (boundaryExpandNext ℓ next) (boundaryLastEmbedding ℓ a) := by
+  apply Subtype.ext
+  rw [RibbonPruningTransport.startFlagEmbedding_val, D.inclusion, D.startIso_symm_flag]
+  rfl
+
+theorem range_start :
+    Set.range D.transport.startFlagEmbedding =
+      (R.startFlagEquiv (boundaryExpandNext ℓ next)) '' boundaryRetainedSet ℓ := by
+  rw [← D.startIso.symm.surjective.range_comp D.transport.startFlagEmbedding]
+  change Set.range (fun a => D.transport.startFlagEmbedding (D.startIso.symm a)) = _
+  simp only [D.start_inclusion]
+  exact Set.range_comp' _ _
+
+/-- Literal corner contraction remembers the original block label. -/
+theorem corner_slot (x : BoundarySlots ℓ) :
+    D.transport.corners
+        (Quotient.mk (boundaryRibbon ℓ R next).map.cornerSetoid (x, false)) =
+      Quotient.mk D.terminal.map.cornerSetoid (D.startIso.symm x.1).val := by
+  let e := (R.startFlagEquiv (boundaryExpandNext ℓ next)).toEmbedding
+  have hstep (y : BoundarySlots ℓ) :
+      NextHit (boundaryRibbon ℓ R next).orientation.boundaryStep (Set.range e)
+        (e y) (e (boundaryExpandNext ℓ next y)) := by
+    have hh : (boundaryRibbon ℓ R next).orientation.boundaryStep (e y) ∈ Set.range e :=
+      ⟨boundaryExpandNext ℓ next y,
+        (R.boundaryStep_startFlag (boundaryExpandNext ℓ next) y).symm⟩
+    have h := NextHit.step (e y) hh
+    have he : (boundaryRibbon ℓ R next).orientation.boundaryStep (e y) =
+        e (boundaryExpandNext ℓ next y) :=
+      R.boundaryStep_startFlag (boundaryExpandNext ℓ next) y
+    exact he ▸ h
+  have ha := (boundaryExpand_arrival ℓ next x.1 x.2).map_induced e hstep
+  change Arrival (boundaryRibbon ℓ R next).orientation.boundaryStep
+    ((R.startFlagEquiv (boundaryExpandNext ℓ next)) '' boundaryRetainedSet ℓ)
+    (R.startFlagEquiv (boundaryExpandNext ℓ next) x)
+    (R.startFlagEquiv (boundaryExpandNext ℓ next) (boundaryLastEmbedding ℓ x.1)) at ha
+  let B := (boundaryRibbon ℓ R next).orientation
+  have ha' : Arrival B.boundaryStep (Set.range D.transport.startFlagEmbedding)
+      (R.startFlagEquiv (boundaryExpandNext ℓ next) x)
+      (D.transport.startFlagEmbedding (D.startIso.symm x.1)) :=
+    Eq.mpr (congrArg₂ (fun (A : Set B.StartFlag) (y : B.StartFlag) =>
+      Arrival B.boundaryStep A (R.startFlagEquiv (boundaryExpandNext ℓ next) x) y)
+        D.range_start (D.start_inclusion x.1)) ha
+  exact (D.transport.corners_eq_of_arrival D.history.contractsDeletedSides ha').trans
+    (D.transport.corner_inclusion (D.startIso.symm x.1).val)
+
+end BoundaryPruningDatum
+end
+end GinibreProducts.Ribbon.SignedPairing
+
+namespace GinibreProducts.Ribbon.SignedPairing.BoundaryPruningDatum
+
+private theorem corner_slot_iso {α : Type} [Fintype α] {P : SignedPairing α}
+    {next : Equiv.Perm α} {ℓ : α → ℕ} {R : SignedPairing (BoundarySlots ℓ)}
+    (D : BoundaryPruningDatum P next ℓ R) (x : BoundarySlots ℓ) :
+    D.iso.cornerEquiv (D.transport.corners
+      (Quotient.mk (boundaryRibbon ℓ R next).map.cornerSetoid (x, false))) =
+      Quotient.mk (P.flagMap next).cornerSetoid (x.1, false) := by
+  rw [D.corner_slot, FlagIso.cornerEquiv_mk, D.startIso_symm_flag]
+
+end GinibreProducts.Ribbon.SignedPairing.BoundaryPruningDatum
 
 namespace GinibreProducts.Ribbon.RetainedCornerForestDecoder
 noncomputable section
@@ -97,10 +201,7 @@ def boundaryDatum : BoundaryPruningDatum D.corePairing F.orientation.boundarySte
     history := ht
     iso := e
     endpoint := he
-    inclusion := hi
-    transpose_last := fun a => boundaryExpand_transpose_last D.corePairing
-      (fun a => D.residualLength a (P.periods a))
-      (fun a => partialContourPairing (P.contours a)) a }⟩
+    inclusion := hi }⟩
 
 /-- The same expanded terminal in the actual unexpanded core chart. -/
 def boundaryCoreIso : FlagIso P.boundaryDatum.terminal.map F.map :=
@@ -161,29 +262,14 @@ theorem traceHistory_inclusion (f : P.traceHistory.terminal.Flag) :
       P.expansionIso.equiv (P.retainedFlag (P.coreIso.equiv f)) := by
   apply P.expansionIso.equiv.symm.injective
   rw [P.expansionIso.equiv.symm_apply_apply]
-  have hlast :
-      ((⟨(P.boundaryDatum.iso.equiv (P.traceHistory.toBoundary.equiv f)).1,
-        Fin.last (D.residualLength
-          (P.boundaryDatum.iso.equiv (P.traceHistory.toBoundary.equiv f)).1
-          (P.periods (P.boundaryDatum.iso.equiv (P.traceHistory.toBoundary.equiv f)).1))⟩ :
-            BoundarySlots (fun a => D.residualLength a (P.periods a))),
-        (P.boundaryDatum.iso.equiv (P.traceHistory.toBoundary.equiv f)).2) =
-      P.retainedFlag (P.coreIso.equiv f) := by
-    unfold retainedFlag
-    change _ =
-      ((⟨(P.corePresentation.equiv (P.corePresentation.equiv.symm
-        (P.boundaryDatum.iso.equiv (P.traceHistory.toBoundary.equiv f)))).1,
-        Fin.last (D.residualLength
-          (P.corePresentation.equiv (P.corePresentation.equiv.symm
-            (P.boundaryDatum.iso.equiv (P.traceHistory.toBoundary.equiv f)))).1
-          (P.periods (P.corePresentation.equiv (P.corePresentation.equiv.symm
-            (P.boundaryDatum.iso.equiv (P.traceHistory.toBoundary.equiv f)))).1))⟩ :
-              BoundarySlots (fun a => D.residualLength a (P.periods a))),
-        (P.corePresentation.equiv (P.corePresentation.equiv.symm
-          (P.boundaryDatum.iso.equiv (P.traceHistory.toBoundary.equiv f)))).2)
-    rw [P.corePresentation.equiv.apply_symm_apply]
+  have hcore : P.corePresentation.equiv (P.coreIso.equiv f) =
+      P.boundaryDatum.iso.equiv (P.traceHistory.toBoundary.equiv f) :=
+    P.corePresentation.equiv.apply_symm_apply _
+  let lastFlag (g : F.orientation.StartFlag × Bool) : P.expandedRibbon.Flag :=
+    (⟨g.1, Fin.last (D.residualLength g.1 (P.periods g.1))⟩, g.2)
   exact (P.traceHistory_boundary_square f).trans
-    ((P.boundaryDatum.inclusion (P.traceHistory.toBoundary.equiv f)).trans hlast)
+    ((P.boundaryDatum.inclusion (P.traceHistory.toBoundary.equiv f)).trans
+      (congrArg lastFlag hcore.symm))
 
 theorem traceHistory_minDegree (hmin : ∀ v, 2 ≤ F.graph.degree v)
     (v : P.traceHistory.terminal.graph.Vertex) :
@@ -191,27 +277,6 @@ theorem traceHistory_minDegree (hmin : ∀ v, 2 ≤ F.graph.degree v)
   change 2 ≤ P.traceHistory.terminal.map.toMultigraph.degree v
   rw [P.coreIso.incidenceEquiv.degree_eq]
   exact hmin (P.coreIso.incidenceEquiv.vertices v)
-
-/-- Actual local flag deletions, transported through the literal chart,
-end at the supplied core with the exact original surviving flag inclusion. -/
-theorem exists_leafPruning :
-    ∃ H : FiniteOrientedRibbon, ∃ t : RibbonPruningTransport P.ribbon H,
-      t.IsLeafPruning ∧ ∃ e : FlagIso H.map F.map,
-        (∀ f, F.orientation.endpoint (e.equiv f) = H.orientation.endpoint f) ∧
-        ∀ f, t.inclusion f = P.expansionIso.equiv (P.retainedFlag (e.equiv f)) :=
-  ⟨P.traceHistory.terminal, P.traceHistory.transport, P.traceHistory.history,
-    P.coreIso, P.coreIso_endpoint, P.traceHistory_inclusion⟩
-
-/-- Minimum degree is transported through the same terminal flag chart;
-it is not required to construct the leaf history. -/
-theorem exists_leafPruning_minDegree (hmin : ∀ v, 2 ≤ F.graph.degree v) :
-    ∃ H : FiniteOrientedRibbon, ∃ t : RibbonPruningTransport P.ribbon H,
-      t.IsLeafPruning ∧ ∃ e : FlagIso H.map F.map,
-        (∀ f, F.orientation.endpoint (e.equiv f) = H.orientation.endpoint f) ∧
-        (∀ f, t.inclusion f = P.expansionIso.equiv (P.retainedFlag (e.equiv f))) ∧
-        ∀ v, 2 ≤ H.graph.degree v := by
-  exact ⟨P.traceHistory.terminal, P.traceHistory.transport, P.traceHistory.history,
-    P.coreIso, P.coreIso_endpoint, P.traceHistory_inclusion, P.traceHistory_minDegree hmin⟩
 
 private theorem mixedTraceSlot_ext {r K : ℕ} {n : Fin r → ℕ}
     {x y : MixedTraceSlots K n}
@@ -247,49 +312,15 @@ theorem chosenStartFlag_image (j : Fin s) :
   change (P.chart.slots (P.marks j).val, false) = _
   exact congrArg (fun x => (x, false)) (P.chosen_mark_slot j)
 
-/-- The preceding end representative is the manuscript's raw peak mark. -/
-def chosenPeakFlag (j : Fin s) : P.expandedRibbon.Flag :=
-  P.expandedRibbon.map.r1 (P.chosenStartFlag j)
-
-theorem chosenPeakFlag_same_corner (j : Fin s) :
-    (Quotient.mk P.expandedRibbon.map.cornerSetoid (P.chosenPeakFlag j) :
-      P.expandedRibbon.map.Corner) =
-        Quotient.mk P.expandedRibbon.map.cornerSetoid (P.chosenStartFlag j) := by
-  apply Quotient.sound
-  exact Or.inr (P.expandedRibbon.map.involutive1 (P.chosenStartFlag j))
-
-/-- The literal chart also preserves the other raw representative of the
-same chosen corner. These raw flags have different endpoint roles. -/
-theorem chosenPeakFlag_image (j : Fin s) :
-    P.expansionIso.equiv (P.chosenPeakFlag j) =
-      tracePeakMark K P.powers j (NeZero.pos K) (P.powers_pos j) := by
-  change P.expansionIso.equiv
-    (P.expandedRibbon.map.r1 (P.chosenStartFlag j)) = _
-  rw [P.expansionIso.map1, P.chosenStartFlag_image j]
-  have hc := tracePeakCornerAtBlock_zero_eq_tracePeakMark
-    K P.powers P.matching j (NeZero.pos K) (P.powers_pos j)
-  have hr := Quotient.exact hc
-  change
-    (tracePeakSideAtBlock K P.powers j (NeZero.pos K) ⟨0, P.powers_pos j⟩, false) =
-        tracePeakMark K P.powers j (NeZero.pos K) (P.powers_pos j) ∨
-      (traceFlagMap K P.powers P.matching).r1
-        (tracePeakSideAtBlock K P.powers j (NeZero.pos K) ⟨0, P.powers_pos j⟩, false) =
-          tracePeakMark K P.powers j (NeZero.pos K) (P.powers_pos j) at hr
-  rcases hr with h | h
-  · have hb := congrArg Prod.snd h
-    change false = true at hb
-    cases hb
-  · exact h
-
-/-- The original corner of the owned mark is exactly the manuscript peak
-corner, although their chosen raw representatives have opposite roles. -/
+/-- The chosen slot and the original peak mark represent the same corner. -/
 theorem chosen_peak_corner (j : Fin s) :
     P.expansionIso.cornerEquiv
       (Quotient.mk P.expandedRibbon.map.cornerSetoid (P.chosenStartFlag j)) =
         Quotient.mk P.ribbon.map.cornerSetoid
           (tracePeakMark K P.powers j (NeZero.pos K) (P.powers_pos j)) := by
-  rw [← P.chosenPeakFlag_same_corner j, FlagIso.cornerEquiv_mk, P.chosenPeakFlag_image j]
-
+  rw [FlagIso.cornerEquiv_mk, P.chosenStartFlag_image]
+  exact tracePeakCornerAtBlock_zero_eq_tracePeakMark
+    K P.powers P.matching j (NeZero.pos K) (P.powers_pos j)
 
 /-- The actual contraction sends each restored contour to its prescribed corner. -/
 theorem boundaryDatum_corner_slot

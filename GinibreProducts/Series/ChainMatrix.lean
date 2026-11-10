@@ -73,22 +73,6 @@ theorem formalBlockChain_fixedPoint (B D : PowerSeries A)
         B * (1 + D * B * coefficientwiseGeometric (D * B)) := congrArg (B * ·) hg
     _ = _ := by noncomm_ring
 
-/-- The coefficientwise chain construction is the unique formal fixed point. -/
-theorem formalBlockChain_unique (B D M : PowerSeries A)
-    (hB : PowerSeries.constantCoeff B = 0)
-    (hM : M = B + B * D * M) : M = formalBlockChain B D := by
-  have hz : PowerSeries.constantCoeff (B * D) = 0 := by simp [hB]
-  let G := coefficientwiseGeometric (B * D)
-  have hi : G * (1 - B * D) = 1 := coefficientwiseGeometric_mul (B * D) hz
-  have cancel (X : PowerSeries A) (hX : X = B + B * D * X) : X = G * B := by
-    have he : (1 - B * D) * X = B := by
-      rw [sub_mul, one_mul]
-      exact sub_eq_iff_eq_add.mpr hX
-    calc
-      X = (G * (1 - B * D)) * X := by rw [hi, one_mul]
-      _ = G * B := by rw [mul_assoc, he]
-  exact (cancel M hM).trans (cancel _ (formalBlockChain_fixedPoint B D hB)).symm
-
 end FormalGeometric
 
 section MatrixSeries
@@ -137,20 +121,6 @@ theorem matrixFormalBlockChain_fixedPoint (B D : Matrix ι ι (PowerSeries A))
     (formalBlockChain_fixedPoint (matrixPowerSeriesEquiv.symm B)
       (matrixPowerSeriesEquiv.symm D) hz)
   simpa only [map_add, map_mul, RingEquiv.apply_symm_apply, matrixFormalBlockChain] using h
-
-theorem matrixFormalBlockChain_unique (B D M : Matrix ι ι (PowerSeries A))
-    (hB : ∀ i j, PowerSeries.constantCoeff (B i j) = 0)
-    (hM : M = B + B * D * M) : M = matrixFormalBlockChain B D := by
-  have hz : PowerSeries.constantCoeff (matrixPowerSeriesEquiv.symm B) = 0 := by
-    ext i j
-    change PowerSeries.coeff 0 (B i j) = 0
-    simpa only [PowerSeries.coeff_zero_eq_constantCoeff_apply] using hB i j
-  have hm := congrArg (matrixPowerSeriesEquiv (A := A) (ι := ι)).symm hM
-  simp only [map_add, map_mul] at hm
-  have h := congrArg (matrixPowerSeriesEquiv (A := A) (ι := ι))
-    (formalBlockChain_unique (matrixPowerSeriesEquiv.symm B)
-      (matrixPowerSeriesEquiv.symm D) (matrixPowerSeriesEquiv.symm M) hz hm)
-  simpa only [RingEquiv.apply_symm_apply, matrixFormalBlockChain] using h
 
 end MatrixSeries
 
@@ -320,15 +290,9 @@ theorem chainTridiagonal_mul_apply (K : ℕ) (f g : R)
     · rw [if_neg hz]
       let p : Fin K := ⟨i.val - 1, by omega⟩
       have he (k : Fin K) : k.val + 1 = i.val ↔ k = p := by
-        constructor
-        · intro h
-          apply Fin.ext
-          dsimp [p]
-          omega
-        · intro h
-          subst k
-          dsimp [p]
-          omega
+        rw [Fin.ext_iff]
+        dsimp [p]
+        omega
       simp_rw [he, ite_mul, zero_mul]
       simp [p]
   have hu : (∑ k : Fin K, (if i.val + 1 = k.val then (1 : R) else 0) * X k j) =
@@ -337,12 +301,8 @@ theorem chainTridiagonal_mul_apply (K : ℕ) (f g : R)
     · rw [dif_pos hn]
       let p : Fin K := ⟨i.val + 1, hn⟩
       have he (k : Fin K) : i.val + 1 = k.val ↔ k = p := by
-        constructor
-        · intro h
-          exact Fin.ext h.symm
-        · intro h
-          subst k
-          rfl
+        rw [Fin.ext_iff]
+        exact eq_comm
       simp_rw [he, ite_mul, one_mul, zero_mul]
       simp [p]
     · rw [dif_neg hn]
@@ -370,11 +330,6 @@ theorem chainTridiagonal_mul_greenInverse (K : ℕ) (f g r : R)
     (hr : r * chainContinuant K f g = 1) :
     chainTridiagonal K f g * (r • chainGreenNumerator K f g) = 1 := by
   rw [Matrix.mul_smul, chainTridiagonal_mul_greenNumerator, smul_smul, hr, one_smul]
-
-theorem chainTridiagonal_inverse (K : ℕ) (f g r : R)
-    (hr : r * chainContinuant K f g = 1) :
-    (chainTridiagonal K f g)⁻¹ = r • chainGreenNumerator K f g := by
-  exact Matrix.inv_eq_right_inv (chainTridiagonal_mul_greenInverse K f g r hr)
 
 /-- Reversed block entries, with scalar variables `q=uv` and `p=fg`. -/
 def chainBlockEntry (a b : ℕ) (q p : R) : R :=
@@ -441,17 +396,11 @@ theorem chainBlock_row (K a b : ℕ) (q p : R) (ha : a < K) (hb : b < K) :
   · have hlt : a + 1 < K := by omega
     simp only [hlast, if_false, hlt, if_true]
     rcases lt_trichotomy a b with hab | rfl | hba
-    · rw [if_pos (Nat.le_of_lt hab)] at hprev
-      rw [if_pos hab] at hnext
-      rw [if_neg (Nat.ne_of_lt hab)]
+    · simp only [hab.le, hab, hab.ne, if_true, if_false] at hprev hnext ⊢
       linear_combination hprev - hnext
-    · rw [if_pos le_rfl] at hprev
-      rw [if_neg (Nat.lt_irrefl a)] at hnext
-      rw [if_pos rfl]
+    · simp only [le_rfl, lt_irrefl, if_true, if_false] at hprev hnext ⊢
       linear_combination hprev - hnext
-    · rw [if_neg (Nat.not_le.mpr hba)] at hprev
-      rw [if_neg (Nat.not_lt.mpr (Nat.le_of_lt hba))] at hnext
-      rw [if_neg (Nat.ne_of_gt hba)]
+    · simp only [hba.not_ge, hba.le.not_gt, hba.ne', if_false] at hprev hnext ⊢
       linear_combination hprev - hnext
 
 /-- The two diagonal block factors multiply to a scalar matrix. -/
@@ -497,12 +446,8 @@ theorem chainBlock_scalar_of_tree_equations (K : ℕ) (f g u v : R)
     (hf : u * f ^ (K + 1) = f - 1)
     (hg : v * g ^ (K + 1) = g - 1) :
     (u * v) * (f * g) ^ (K + 1) = f * g - (f + g) + 1 := by
-  rw [mul_pow]
-  calc
-    (u * v) * (f ^ (K + 1) * g ^ (K + 1)) =
-        (u * f ^ (K + 1)) * (v * g ^ (K + 1)) := by ring
-    _ = (f - 1) * (g - 1) := by rw [hf, hg]
-    _ = _ := by ring
+  rw [mul_pow, mul_mul_mul_comm, hf, hg]
+  ring
 
 /-- A chain fixed point solves the tridiagonal equation. The proof uses the
 block identity and the fixed-point equation, with no matrix fraction field. -/
@@ -566,13 +511,6 @@ theorem chainGreenFormula_entry (K : ℕ) (f g q r : R) (a b : Fin K) :
       rw [← pow_add, show a.val - b.val + (b.val + 1) = a.val + 1 by omega]
     linear_combination r * q * thetaLower (b.val + 1) f g *
       chainContinuant (K - a.val - 1) f g * hp
-
-/-- The apparent asymmetry of the tridiagonal inverse cancels against the
-right diagonal factor, as required for the original block chain. -/
-theorem chainGreenFormula_symmetric (K : ℕ) (f g q r : R) (a b : Fin K) :
-    ((r • chainGreenNumerator K f g) * chainScaleMatrix K q (f * g)) a b =
-      ((r • chainGreenNumerator K f g) * chainScaleMatrix K q (f * g)) b a := by
-  rw [chainGreenFormula_entry, chainGreenFormula_entry, max_comm, min_comm]
 
 @[simp] theorem chainTridiagonal_one (f g : R) :
     chainTridiagonal 1 f g 0 0 = f + g - f * g := by
@@ -703,46 +641,9 @@ theorem chainResolvent_det [IsDomain R] (K : ℕ) (f g q : R)
   apply mul_left_cancel₀ hL
   exact h.symm.trans (mul_comm _ _)
 
-/-- Polynomial form of the manuscript's determinant quotient, with no division
-by the generally nonunit series `f-g`. -/
-theorem chainResolvent_det_difference [IsDomain R] (K : ℕ) (f g u v : R)
-    (hf : u * f ^ (K + 1) = f - 1)
-    (hg : v * g ^ (K + 1) = g - 1)
-    (huv : u * v ≠ 0) (hfg : f * g ≠ 0) :
-    (f - g) *
-      (1 - chainTurningMatrix K (f * g) * chainBlockMatrix K (u * v) (f * g)).det =
-      f ^ (K + 1) * g ^ (K + 1) * (u - v) := by
-  rw [chainResolvent_det K f g (u * v)
-    (chainBlock_scalar_of_tree_equations K f g u v hf hg) huv hfg]
-  exact sub_mul_chainContinuant_of_tree_equation f g K u v hf hg
-
 section ActualFormalChain
 
 variable {A : Type*} [CommRing A]
-
-/-- The coefficientwise geometric construction agrees with the matrix
-resolvent. The invertibility is proved from the vanishing constant block. -/
-theorem matrixFormalBlockChain_eq_mul_inverse {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (B D : Matrix ι ι (PowerSeries A))
-    (hB : ∀ i j, PowerSeries.constantCoeff (B i j) = 0) :
-    matrixFormalBlockChain B D = B * (1 - D * B)⁻¹ := by
-  let e := matrixPowerSeriesEquiv (A := A) (ι := ι)
-  let B' := e.symm B
-  let D' := e.symm D
-  let G := e (coefficientwiseGeometric (D' * B'))
-  have hzB : PowerSeries.constantCoeff B' = 0 := by
-    ext i j
-    change PowerSeries.coeff 0 (B i j) = 0
-    simpa only [PowerSeries.coeff_zero_eq_constantCoeff_apply] using hB i j
-  have hz : PowerSeries.constantCoeff (D' * B') = 0 := by simp [hzB]
-  have hi : (1 - D * B) * G = 1 := by
-    have h := congrArg e (mul_coefficientwiseGeometric (D' * B') hz)
-    simpa only [map_mul, map_sub, map_one, B', D', RingEquiv.apply_symm_apply] using h
-  have hinv : (1 - D * B)⁻¹ = G := Matrix.inv_eq_right_inv hi
-  rw [hinv]
-  change e (B' * coefficientwiseGeometric (D' * B')) = B * G
-  rw [map_mul]
-  exact congrArg (fun X => X * G) (e.apply_symm_apply B)
 
 /-- The formal block chain is constructed by coefficientwise finite geometric
 sums, independently of the explicit Green formula. -/

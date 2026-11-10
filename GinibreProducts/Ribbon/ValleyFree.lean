@@ -68,31 +68,18 @@ theorem exists_peak {c : ℕ → ℕ} {L : ℕ}
       (∀ i, i ≤ p → c i = c 0 + i) ∧
       (∀ i, p ≤ i → i ≤ L → c i + (i - p) = c p) := by
   induction L with
-  | zero =>
-      refine ⟨0, le_rfl, ?_, ?_⟩
-      · intro i hi
-        have : i = 0 := by omega
-        simp [this]
-      · intro i _ hi
-        have : i = 0 := by omega
-        simp [this]
+  | zero => exact ⟨0, le_rfl, by simp, by simp⟩
   | succ L ih =>
       obtain ⟨p, hp, hup, hdown⟩ :=
         ih (hstep.prefix (by omega)) (hfree.prefix (by omega))
       rcases hstep L (by omega) with hlast | hlast
       · have hpL : p = L := by
           by_contra hpL
-          have hpLt : p < L := by omega
-          have hLpos : 0 < L := by omega
           have hprev := hdown (L - 1) (by omega) (by omega)
           have hend := hdown L hp le_rfl
-          have hprevEq : c (L - 1) = c L + 1 := by omega
-          have hidx : L - 1 + 1 = L := by omega
-          have hidx' : L - 1 + 2 = L + 1 := by omega
           apply hfree (L - 1) (by omega)
-          unfold LowerTurn
-          rw [hidx, hidx']
-          exact ⟨hprevEq, hlast⟩
+          rw [LowerTurn, show L - 1 + 1 = L by omega, show L - 1 + 2 = L + 1 by omega]
+          exact ⟨by omega, hlast⟩
         refine ⟨L + 1, le_rfl, ?_, ?_⟩
         · intro i hi
           by_cases hiL : i ≤ L
@@ -102,8 +89,7 @@ theorem exists_peak {c : ℕ → ℕ} {L : ℕ}
             rw [hiEq]
             omega
         · intro i hi hi'
-          have hiEq : i = L + 1 := by omega
-          simp [hiEq]
+          simp [show i = L + 1 by omega]
       · refine ⟨p, by omega, hup, ?_⟩
         intro i hpi hi
         by_cases hiL : i ≤ L
@@ -154,6 +140,19 @@ theorem exists_peak_color {c : ℕ → ℕ} {L : ℕ}
   obtain ⟨p, hp, hmax⟩ := exists_unique_maximum hstep hfree
   exact ⟨c p, ⟨p, hp, rfl⟩, fun i hi => (hmax i hi).1⟩
 
+private theorem attained_peak_eq {c : ℕ → ℕ} {L m p : ℕ} (hp : p ≤ L)
+    (hup : ∀ i, i ≤ p → c i = c 0 + i)
+    (hdown : ∀ i, p ≤ i → i ≤ L → c i + (i - p) = c p)
+    (hpeak : HasPeakColor c L m) : c p = m := by
+  obtain ⟨⟨q, hq, hqm⟩, hbound⟩ := hpeak
+  have hple := hbound p hp
+  by_cases hqp : q ≤ p
+  · have hqEq := hup q hqp
+    have hpEq := hup p le_rfl
+    omega
+  · have hqEq := hdown q (by omega) hq
+    omega
+
 /-- With its upper colour specified, the chain has a literal canonical shape.
 Its increasing run ends at index `m-c 0`; the remaining colours decrease. -/
 theorem color_eq_canonical {c : ℕ → ℕ} {L m i : ℕ}
@@ -161,17 +160,7 @@ theorem color_eq_canonical {c : ℕ → ℕ} {L m i : ℕ}
     (hpeak : HasPeakColor c L m) (hi : i ≤ L) :
     c i = if i ≤ m - c 0 then c 0 + i else 2 * m - c 0 - i := by
   obtain ⟨p, hp, hup, hdown⟩ := exists_peak hstep hfree
-  obtain ⟨⟨q, hq, hqm⟩, hbound⟩ := hpeak
-  have hpm : c p = m := by
-    have hple := hbound p hp
-    have hqle : c q ≤ c p := by
-      by_cases hqp : q ≤ p
-      · have hqEq := hup q hqp
-        have hpEq := hup p le_rfl
-        omega
-      · have hqEq := hdown q (by omega) hq
-        omega
-    omega
+  have hpm := attained_peak_eq hp hup hdown hpeak
   have hpEq := hup p le_rfl
   have hpIndex : p = m - c 0 := by omega
   by_cases hip : i ≤ m - c 0
@@ -186,17 +175,7 @@ theorem length_identity_of_peak_color {c : ℕ → ℕ} {L m : ℕ}
     (hstep : UnitSteps c L) (hfree : ValleyFree c L)
     (hpeak : HasPeakColor c L m) : L + c 0 + c L = 2 * m := by
   obtain ⟨p, hp, hup, hdown⟩ := exists_peak hstep hfree
-  obtain ⟨⟨q, hq, hqm⟩, hbound⟩ := hpeak
-  have hpm : c p = m := by
-    have hple := hbound p hp
-    have hqle : c q ≤ c p := by
-      by_cases hqp : q ≤ p
-      · have hqEq := hup q hqp
-        have hpEq := hup p le_rfl
-        omega
-      · have hqEq := hdown q (by omega) hq
-        omega
-    omega
+  have hpm := attained_peak_eq hp hup hdown hpeak
   have hstart := hup p le_rfl
   have hend := hdown L hp le_rfl
   omega
@@ -391,3 +370,10 @@ instance oneLowerTurnWords_finite (K : ℕ) : Finite (OneLowerTurnWords K) := by
   exact congrArg (fun q : BoundedWords K (4 * K) => q.val) h
 
 end GinibreProducts.Ribbon.ColorChain
+
+namespace GinibreProducts.Ribbon.OpenChainBlocks
+
+/-- A finite colour word with a unit step across every edge. -/
+def UnitWords (K L : ℕ) := {w : ColorChain.Word K L // ColorChain.UnitSteps w.extend L}
+
+end GinibreProducts.Ribbon.OpenChainBlocks

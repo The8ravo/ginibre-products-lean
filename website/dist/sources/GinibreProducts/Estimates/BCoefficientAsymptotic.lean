@@ -37,47 +37,13 @@ theorem normalizedBCoefficient_eq_stirling {K m : ℕ}
         (((((K + 1) * m : ℕ) : ℝ)) /
           (((K + 1) * m - 1 : ℕ) : ℝ)) *
         binomialStirlingCorrection K m := by
-  let T : ℕ := (K + 1) * m
-  have hT : 0 < T := Nat.mul_pos (Nat.succ_pos K) hm
-  have hTtwo : 2 ≤ T := by
-    dsimp [T]
-    nlinarith [Nat.mul_le_mul_right m (Nat.succ_le_iff.mpr hK)]
-  have hTsub : ((T - 1 : ℕ) : ℝ) = (T : ℝ) - 1 := by
-    rw [Nat.cast_sub (by omega : 1 ≤ T)]
-    norm_num
-  have hTsubpos : 0 < ((T - 1 : ℕ) : ℝ) := by
-    exact Nat.cast_pos.mpr (by omega : 0 < T - 1)
-  have hTpos : (0 : ℝ) < T := Nat.cast_pos.mpr hT
-  have hLam : lambda K ≠ 0 := (lambda_pos hK).ne'
-  have hcancel : rho K ^ m * lambda K ^ m = 1 := by
-    unfold rho
-    rw [inv_pow]
-    exact inv_mul_cancel₀ (pow_ne_zero m hLam)
-  unfold normalizedBCoefficient
+  have hden : 1 < (K + 1) * m :=
+    (show 1 < K + 1 by omega).trans_le (Nat.le_mul_of_pos_right _ hm)
+  have hsub : 0 < (((K + 1) * m - 1 : ℕ) : ℝ) := by exact_mod_cast Nat.sub_pos_of_lt hden
+  unfold normalizedBCoefficient bCoefficientLeading rho
   rw [fussCatalanBCoefficient_closed (R := ℝ) K m hK hm,
-    choose_eq_stirlingMain_mul_correction hK hm,
-    binomialStirlingMain_eq hK hm]
-  unfold bCoefficientLeading
-  change rho K ^ m *
-    ((K : ℝ) / (((K : ℝ) + 1) * ((T - 1 : ℕ) : ℝ)) *
-      (lambda K ^ m *
-        Real.sqrt (((K : ℝ) + 1) / (2 * Real.pi * K * m)) *
-        binomialStirlingCorrection K m)) = _
-  rw [hTsub]
-  have hTsubne : (T : ℝ) - 1 ≠ 0 := by linarith
-  have hTne : (T : ℝ) ≠ 0 := hTpos.ne'
-  have hKp : (K : ℝ) + 1 ≠ 0 := by positivity
-  have hreorder : rho K ^ m *
-      ((K : ℝ) / (((K : ℝ) + 1) * ((T : ℝ) - 1)) *
-        (lambda K ^ m *
-          Real.sqrt (((K : ℝ) + 1) / (2 * Real.pi * K * m)) *
-          binomialStirlingCorrection K m)) =
-      (rho K ^ m * lambda K ^ m) *
-        ((K : ℝ) / (((K : ℝ) + 1) * ((T : ℝ) - 1)) *
-          Real.sqrt (((K : ℝ) + 1) / (2 * Real.pi * K * m)) *
-          binomialStirlingCorrection K m) := by ring
-  rw [hreorder, hcancel]
-  field_simp [hTsubne, hTne, hKp]
+    choose_eq_stirlingMain_mul_correction hK hm, binomialStirlingMain_eq hK hm, inv_pow]
+  field_simp [(lambda_pos hK).ne', hsub.ne']
 
 /-- A single absolute relative-error constant, independent of `K`. -/
 theorem normalizedBCoefficient_relative_error {K m : ℕ}
@@ -92,7 +58,6 @@ theorem normalizedBCoefficient_relative_error {K m : ℕ}
   have hTge : 2 * (m : ℝ) ≤ T := by
     dsimp [T]
     exact_mod_cast (Nat.mul_le_mul_right m (by omega : 2 ≤ K + 1))
-  have hTtwo : 2 ≤ T := by nlinarith
   have hcastsub : ((((K + 1) * m - 1 : ℕ) : ℝ)) = T - 1 := by
     dsimp [T]
     rw [Nat.cast_sub (Nat.succ_le_iff.mpr
@@ -104,31 +69,24 @@ theorem normalizedBCoefficient_relative_error {K m : ℕ}
     dsimp [d]
     apply (div_le_iff₀ hTsubpos).mpr
     linarith
-  have hTsubm : (m : ℝ) ≤ T - 1 := by
-    linarith
   have hrecip : 1 / (T - 1) ≤ 1 / (m : ℝ) :=
-    one_div_le_one_div_of_le hmR hTsubm
+    one_div_le_one_div_of_le hmR (by linarith)
   have hdsub : |d - 1| = 1 / (T - 1) := by
-    have hdge : 1 ≤ d := by
-      dsimp [d]
-      exact (one_le_div hTsubpos).mpr (by linarith)
-    rw [abs_of_nonneg (by linarith : 0 ≤ d - 1)]
-    dsimp [d]
-    field_simp [hTsubpos.ne']
-    ring
+    have hdif : d - 1 = 1 / (T - 1) := by
+      dsimp only [d]
+      field_simp [hTsubpos.ne']
+      ring
+    rw [hdif, abs_of_nonneg (by positivity)]
   have hq : |q - 1| ≤ 1 / (3 * (m : ℝ)) :=
     binomialStirlingCorrection_error hK hm
   have hratio : |d * q - 1| ≤ 2 / (m : ℝ) := by
-    have hqnonneg : 0 ≤ |q - 1| := abs_nonneg _
     calc
       |d * q - 1| = |d * (q - 1) + (d - 1)| := by ring
       _ ≤ |d * (q - 1)| + |d - 1| := abs_add_le _ _
       _ = d * |q - 1| + 1 / (T - 1) := by
         rw [abs_mul, abs_of_nonneg hd0, hdsub]
       _ ≤ 2 * (1 / (3 * (m : ℝ))) + 1 / (m : ℝ) := by
-        apply add_le_add _ hrecip
-        exact (mul_le_mul_of_nonneg_left hq hd0).trans
-          (mul_le_mul_of_nonneg_right hd2 (by positivity))
+        exact add_le_add (mul_le_mul hd2 hq (abs_nonneg _) (by norm_num)) hrecip
       _ ≤ 2 / (m : ℝ) := by
         have hmne : (m : ℝ) ≠ 0 := hmR.ne'
         field_simp [hmne]

@@ -1,6 +1,5 @@
 import GinibreProducts.Ribbon.PruningCornerInterval
 import GinibreProducts.Ribbon.AttachedTreeBoundary
-import GinibreProducts.Ribbon.BoundarySubinterval
 
 /-!
 # Noncrossing of the actual deleted corner matching
@@ -164,43 +163,36 @@ def cornerInterval (s : D.core.map.Side) (f : F.orientation.StartFlag)
   let a := D.transport.retainedStart (D.core.orientation.sideStartEquiv s)
   let b := FirstReturn.previousRetained p A a
   let n := FirstReturn.returnTime p A b
-  have hb : b.val ∈ A := b.property
   have hfirst : FirstReturn.IsFirst p A b.val n := FirstReturn.returnTime_spec p A b
-  have hend : (p^[n]) b.val = a.val := FirstReturn.previousRetained_hit p A a
-  have harrival (i : Fin D.length) : FirstReturn.Arrival p A (D.intervalPoint i) a.val := by
+  let zero : Fin D.length := ⟨0, D.length_pos⟩
+  have harrival : FirstReturn.Arrival p A (D.intervalPoint zero) a.val := by
     apply (D.transport.arrival_iff_corner_eq D.history.contractsDeletedSides
-      (D.intervalPoint i) (D.core.orientation.sideStartEquiv s)).mpr
-    exact (D.corners_eq_of_alive (D.intervalToCarrier i).property hf).trans hcorner
+      (D.intervalPoint zero) (D.core.orientation.sideStartEquiv s)).mpr
+    exact (D.corners_eq_of_alive (D.intervalToCarrier zero).property hf).trans hcorner
   have hdeleted (i : Fin D.length) : D.intervalPoint i ∉ A := by
     intro hi
     exact AttachedTreeFlagMap.alive_not_inclusion D.natural D.vertex
       (D.intervalToCarrier i).property
       ((D.transport.mem_range_startFlagEmbedding_iff _).mp hi)
-  have next_lt (i : Fin (D.length - 1)) : i.val + 1 < D.length := by
-    have hi := Nat.add_lt_add_right i.isLt 1
-    rwa [Nat.sub_add_cancel (Nat.succ_le_of_lt D.length_pos)] at hi
-  have current_lt (i : Fin (D.length - 1)) : i.val < D.length :=
-    Nat.lt_of_lt_of_le i.isLt (Nat.sub_le _ _)
-  have hstep (i : Fin (D.length - 1)) :
-      D.intervalPoint ⟨i.val + 1, next_lt i⟩ =
-        p (D.intervalPoint ⟨i.val, current_lt i⟩) := by
-    simp only [p, D.intervalPoint_old_iterate, Function.iterate_succ_apply']
-  let index := FirstReturn.BoundaryGap.subintervalIndex p A b.val a.val n hb hfirst hend
-    D.intervalPoint harrival hdeleted
-  refine
-    { position := index
-      offset := (index ⟨0, D.length_pos⟩).val
-      position_val := ?_
-      original_start := ?_ }
-  · intro i
-    exact FirstReturn.BoundaryGap.subintervalIndex_affine p A b.val a.val n hb hfirst hend
-      D.intervalPoint harrival hdeleted hstep D.length_pos i
-  · intro i
-    change F.orientation.sideStartEquiv
-      (D.transport.deletedSideIntervalEquiv D.history.contractsDeletedSides s (index i)).val = _
-    rw [D.transport.deletedSideIntervalEquiv_start]
-    exact FirstReturn.BoundaryGap.subintervalIndex_iterate p A b.val a.val n hb hfirst hend
-      D.intervalPoint harrival hdeleted i
+  let E := FirstReturn.deletedBoundaryGapEquiv p A a
+  let j := E.symm ⟨D.intervalPoint zero, harrival, hdeleted zero⟩
+  have hj : (p^[j.val + 1]) b.val = D.startEmbedding D.rootStart :=
+    congrArg Subtype.val (E.apply_symm_apply ⟨D.intervalPoint zero, harrival, hdeleted zero⟩)
+  have hstart (i : Fin D.length) : (p^[j.val + i.val + 1]) b.val = D.intervalPoint i := by
+    rw [D.intervalPoint_old_iterate, show j.val + i.val + 1 = i.val + (j.val + 1) by omega,
+      Function.iterate_add_apply, hj]
+  have hbound (i : Fin D.length) : j.val + i.val < n - 1 := by
+    by_contra h
+    have hjlt : j.val < n - 1 := j.isLt
+    let k : Fin D.length := ⟨n - 1 - j.val, by have := i.isLt; omega⟩
+    have hk : j.val + k.val + 1 = n := by dsimp [k]; omega
+    apply hdeleted k
+    rw [← hstart k, hk]
+    exact hfirst.hit
+  refine ⟨fun i => ⟨j.val + i.val, hbound i⟩, j.val, fun _ => rfl, ?_⟩
+  intro i
+  exact (D.transport.deletedSideIntervalEquiv_start D.history.contractsDeletedSides
+    s ⟨j.val + i.val, hbound i⟩).trans (hstart i)
 
 /-- The actual paired position, expressed in the finite cut interval. -/
 def finiteMate (R : RawEndpointColoring F.map) (i : Fin D.length) : Fin D.length := by
@@ -292,19 +284,6 @@ theorem partner_image (R : RawEndpointColoring F.map) (i : Fin D.length) :
     _ = (D.transport.deletedSideIntervalEquiv D.history.contractsDeletedSides s
         (I.position (D.finiteMate R i))).val := (I.original_side (D.finiteMate R i)).symm
 
-/-- The component interval uses its own derived tree matching, with the
-same original mates as the entire deleted corner interval. -/
-def matchingInterval (R : RawEndpointColoring F.map) :
-    LinearMatchingInterval ((D.transport.intervalPairing D.history.contractsDeletedEdges
-      D.history.contractsDeletedSides R s).partner) where
-  length := D.length
-  offset := I.offset
-  position := I.position
-  mate := D.finiteMate R
-  position_val := I.position_val
-  partner_image := I.partner_image R
-  noncrossing := D.finiteMate_noncrossing R
-
 end CornerInterval
 
 end AttachedTreeBoundary.Data
@@ -329,18 +308,33 @@ theorem intervalPairing_noncrossing
         c < (t.intervalPairing history.contractsDeletedEdges history.contractsDeletedSides R s).partner a ∧
         (t.intervalPairing history.contractsDeletedEdges history.contractsDeletedSides R s).partner a <
           (t.intervalPairing history.contractsDeletedEdges history.contractsDeletedSides R s).partner c) := by
-  apply LinearMatchingInterval.noncrossing_of_cover
-  intro i
-  let f := t.intervalStart history.contractsDeletedSides s i
+  intro a c h
+  let P := (t.intervalPairing history.contractsDeletedEdges history.contractsDeletedSides R s).partner
+  change a < c ∧ c < P a ∧ P a < P c at h
+  let f := t.intervalStart history.contractsDeletedSides s a
   obtain ⟨x, hx, hf⟩ := t.exists_component_of_not_inclusion e hNatural f.val
-    (t.intervalStart_not_inclusion history.contractsDeletedSides s i)
+    (t.intervalStart_not_inclusion history.contractsDeletedSides s a)
   let D := AttachedTreeBoundary.Data.ofWitness t e hNatural history hconn hcore x hx
-  let I := D.cornerInterval s f hf (t.intervalStart_corner history.contractsDeletedSides s i)
-  obtain ⟨j, hj⟩ := D.intervalEquiv.surjective ⟨f, hf⟩
-  have hstart : D.intervalPoint j = f := congrArg Subtype.val hj
-  refine ⟨I.matchingInterval R, j, ?_⟩
-  apply t.intervalStart_injective history.contractsDeletedSides s
-  exact (I.original_start j).trans hstart
+  let I := D.cornerInterval s f hf (t.intervalStart_corner history.contractsDeletedSides s a)
+  obtain ⟨i, hi⟩ := D.intervalEquiv.surjective ⟨f, hf⟩
+  have ha : I.position i = a := t.intervalStart_injective history.contractsDeletedSides s
+    ((I.original_start i).trans (congrArg Subtype.val hi))
+  have hp : P a = I.position (D.finiteMate R i) := ha ▸ I.partner_image R i
+  have hlo : I.offset + i.val < c.val := by rw [← I.position_val i, ha]; exact h.1
+  have hhi : c.val < I.offset + (D.finiteMate R i).val := by
+    rw [← I.position_val, ← hp]
+    exact h.2.1
+  let j : Fin D.length := ⟨c.val - I.offset, by have := (D.finiteMate R i).isLt; omega⟩
+  have hj : j.val = c.val - I.offset := rfl
+  have hc : I.position j = c := Fin.ext (by rw [I.position_val, hj]; omega)
+  have hq : P c = I.position (D.finiteMate R j) := hc ▸ I.partner_image R j
+  have hm : I.offset + (D.finiteMate R i).val < I.offset + (D.finiteMate R j).val := by
+    rw [← I.position_val (D.finiteMate R i), ← I.position_val (D.finiteMate R j), ← hp, ← hq]
+    exact h.2.2
+  apply D.finiteMate_noncrossing R i j
+  exact ⟨by change i.val < j.val; omega,
+    by change j.val < (D.finiteMate R i).val; omega,
+    by change (D.finiteMate R i).val < (D.finiteMate R j).val; omega⟩
 
 end RibbonPruningTransport
 end

@@ -48,9 +48,7 @@ theorem UniformlyCloseOn.add (h : UniformlyCloseOn L W f g)
   filter_upwards [h (ε / 2) (by positivity), h' (ε / 2) (by positivity)]
     with n hn hn'
   intro x hx
-  have heq : f n x + f' n x - (g n x + g' n x) =
-      (f n x - g n x) + (f' n x - g' n x) := by abel
-  rw [heq]
+  rw [add_sub_add_comm]
   exact lt_of_le_of_lt (norm_add_le _ _) (by linarith [hn x hx, hn' x hx])
 
 theorem uniformlyCloseOn_finset_sum {D : Type*} (s : Finset D)
@@ -61,9 +59,8 @@ theorem uniformlyCloseOn_finset_sum {D : Type*} (s : Finset D)
   induction s using Finset.induction_on with
   | empty => simpa using UniformlyCloseOn.refl (L := L) (W := W) (fun _ _ => (0 : E))
   | @insert i s hi ih =>
-      have ha := h i (Finset.mem_insert_self i s)
-      have hs := ih (fun j hj => h j (Finset.mem_insert_of_mem hj))
-      simpa [Finset.sum_insert, hi] using ha.add hs
+      rw [Finset.forall_mem_insert] at h
+      simpa only [Finset.sum_insert hi] using h.1.add (ih h.2)
 
 /-- Finite comparison and a common small-tail cutoff imply uniform comparison.
 The cutoff may depend on the tolerance; its eventual threshold is uniform in `x`.
@@ -79,16 +76,9 @@ theorem uniformlyCloseOn_of_truncations
   obtain ⟨k, hk⟩ := htails (ε / 3) (by positivity)
   filter_upwards [hk, hfinite k (ε / 3) (by positivity)] with n hn hmid
   intro x hx
-  have heq : f n x - g n x =
-      (f n x - p k n x) + (p k n x - q k n x) + (q k n x - g n x) := by abel
-  rw [heq]
-  have hlast : ‖q k n x - g n x‖ < ε / 3 := by
-    simpa only [norm_sub_rev] using (hn x hx).2
-  calc
-    ‖(f n x - p k n x) + (p k n x - q k n x) + (q k n x - g n x)‖
-        ≤ ‖f n x - p k n x‖ + ‖p k n x - q k n x‖ + ‖q k n x - g n x‖ := by
-          exact (norm_add_le _ _).trans (add_le_add (norm_add_le _ _) le_rfl)
-    _ < ε := by linarith [(hn x hx).1, hmid x hx]
+  have htriangle := dist_triangle4 (f n x) (p k n x) (q k n x) (g n x)
+  simp only [dist_eq_norm, norm_sub_rev (q k n x) (g n x)] at htriangle
+  linarith [(hn x hx).1, (hn x hx).2, hmid x hx]
 
 /-- Separate tail estimates with all sufficiently large cutoffs supply the
 common cutoff required by `uniformlyCloseOn_of_truncations`. -/
@@ -135,9 +125,7 @@ theorem UniformlyCloseOn.mul (h : UniformlyCloseOn L W f g)
   intro ε hε
   let δ : ℝ := ε / (B + C + 1)
   have hd : 0 < δ := by dsimp [δ]; positivity
-  have hδ : (B + C + 1) * δ = ε := by
-    dsimp [δ]
-    field_simp
+  have hδ : (B + C + 1) * δ = ε := mul_div_cancel₀ _ (by positivity)
   filter_upwards [h δ hd, h' δ hd, hboundF, hboundG'] with n hn hn' hbn hcn
   intro x hx
   have heq : f n x * f' n x - g n x * g' n x =
@@ -162,13 +150,10 @@ theorem eventuallyBoundedOn_finset_prod {D : Type*} (s : Finset D)
   classical
   induction s using Finset.induction_on with
   | empty =>
-      refine ⟨‖(1 : E)‖, norm_nonneg _, Filter.Eventually.of_forall ?_⟩
-      intro n x hx
-      simp
+      exact ⟨‖(1 : E)‖, norm_nonneg _, .of_forall fun _ _ _ => by simp⟩
   | @insert i s hi ih =>
-      have ha := h i (Finset.mem_insert_self i s)
-      have hs := ih (fun j hj => h j (Finset.mem_insert_of_mem hj))
-      simpa [Finset.prod_insert, hi] using ha.mul hs
+      rw [Finset.forall_mem_insert] at h
+      simpa only [Finset.prod_insert hi] using h.1.mul (ih h.2)
 
 /-- A finite product of pairwise uniformly close, eventually uniformly bounded
 factors is uniformly close, including when the admissible windows move. -/
@@ -183,15 +168,10 @@ theorem uniformlyCloseOn_finset_prod {D : Type*} (s : Finset D)
   induction s using Finset.induction_on with
   | empty => simpa using UniformlyCloseOn.refl (L := L) (W := W) (fun _ _ => (1 : E))
   | @insert i s hi ih =>
-      have ha := hclose i (Finset.mem_insert_self i s)
-      have hs := ih
-        (fun j hj => hclose j (Finset.mem_insert_of_mem hj))
-        (fun j hj => hboundA j (Finset.mem_insert_of_mem hj))
-        (fun j hj => hboundB j (Finset.mem_insert_of_mem hj))
-      have hbs := eventuallyBoundedOn_finset_prod s b
-        (fun j hj => hboundB j (Finset.mem_insert_of_mem hj))
-      simpa [Finset.prod_insert, hi] using
-        ha.mul hs (hboundA i (Finset.mem_insert_self i s)) hbs
+      simp only [Finset.forall_mem_insert] at hclose hboundA hboundB
+      simpa only [Finset.prod_insert hi] using
+        hclose.1.mul (ih hclose.2 hboundA.2 hboundB.2) hboundA.1
+          (eventuallyBoundedOn_finset_prod s b hboundB.2)
 
 end FiniteProducts
 

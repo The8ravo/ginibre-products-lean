@@ -52,11 +52,8 @@ def arrivalCornerFibreEquiv (hSides : t.ContractsDeletedSides)
         (Set.range t.startFlagEmbedding) f (t.startFlagEmbedding h)} ≃
       {f : F.orientation.StartFlag //
         t.corners (Quotient.mk F.map.cornerSetoid f.val) =
-          Quotient.mk H.map.cornerSetoid h.val} where
-  toFun f := ⟨f.val, (t.arrival_iff_corner_eq hSides f.val h).mp f.property⟩
-  invFun f := ⟨f.val, (t.arrival_iff_corner_eq hSides f.val h).mpr f.property⟩
-  left_inv _ := Subtype.ext rfl
-  right_inv _ := Subtype.ext rfl
+          Quotient.mk H.map.cornerSetoid h.val} :=
+  Equiv.subtypeEquivRight fun f => t.arrival_iff_corner_eq hSides f h
 
 /-- The complete old corner fibre, in its actual forward boundary order. -/
 def cornerGapEquiv (hSides : t.ContractsDeletedSides) (h : H.orientation.StartFlag) :
@@ -84,53 +81,35 @@ def deletedArrivalCornerFibreEquiv (hSides : t.ContractsDeletedSides)
       {f : F.orientation.StartFlag //
         f ∉ Set.range t.startFlagEmbedding ∧
         t.corners (Quotient.mk F.map.cornerSetoid f.val) =
-          Quotient.mk H.map.cornerSetoid h.val} where
-  toFun f := ⟨f.val, f.property.2,
-    (t.arrival_iff_corner_eq hSides f.val h).mp f.property.1⟩
-  invFun f := ⟨f.val, (t.arrival_iff_corner_eq hSides f.val h).mpr f.property.2,
-    f.property.1⟩
-  left_inv _ := Subtype.ext rfl
-  right_inv _ := Subtype.ext rfl
+          Quotient.mk H.map.cornerSetoid h.val} :=
+  Equiv.subtypeEquivRight fun f => and_comm.trans
+    (and_congr_right fun _ => t.arrival_iff_corner_eq hSides f h)
 
 def deletedStartSideFibreEquiv (s : H.map.Side) :
     {f : F.orientation.StartFlag //
       f ∉ Set.range t.startFlagEmbedding ∧
       t.corners (Quotient.mk F.map.cornerSetoid f.val) =
         Quotient.mk H.map.cornerSetoid (H.orientation.sideStartEquiv s).val} ≃
-      t.DeletedSidesAt s where
-  toFun f :=
-    ⟨F.orientation.sideStartEquiv.symm f.val, by
-      constructor
-      · change ¬ ∃ g, t.inclusion g =
-          (F.orientation.sideStartEquiv (F.orientation.sideStartEquiv.symm f.val)).val
-        rw [F.orientation.sideStartEquiv.apply_symm_apply]
-        intro hg
-        exact f.property.1 ((t.mem_range_startFlagEmbedding_iff f.val).mpr hg)
-      · change H.orientation.cornerFollowingSideEquiv
-          (t.corners (F.orientation.cornerStartEquiv.symm
-            (F.orientation.sideStartEquiv (F.orientation.sideStartEquiv.symm f.val)))) = s
-        rw [F.orientation.sideStartEquiv.apply_symm_apply,
-          F.orientation.cornerStartEquiv_symm_apply,
-          f.property.2, H.orientation.cornerFollowingSideEquiv_start]
-        exact H.orientation.sideStartEquiv.symm_apply_apply s⟩
-  invFun a :=
-    ⟨F.orientation.sideStartEquiv a.val, by
-      constructor
-      · intro hf
-        exact a.property.1
-          ((t.mem_range_startFlagEmbedding_iff (F.orientation.sideStartEquiv a.val)).mp hf)
-      · apply H.orientation.cornerFollowingSideEquiv.injective
-        rw [H.orientation.cornerFollowingSideEquiv_start]
-        change t.sideOwner a.val =
-          H.orientation.sideStartEquiv.symm (H.orientation.sideStartEquiv s)
-        rw [H.orientation.sideStartEquiv.symm_apply_apply]
-        exact a.property.2⟩
-  left_inv f := by
-    apply Subtype.ext
-    exact F.orientation.sideStartEquiv.apply_symm_apply f.val
-  right_inv a := by
-    apply Subtype.ext
-    exact F.orientation.sideStartEquiv.symm_apply_apply a.val
+      t.DeletedSidesAt s := by
+  refine F.orientation.sideStartEquiv.symm.subtypeEquiv (fun f => ?_)
+  have hdeleted : t.DeletedSide (F.orientation.sideStartEquiv.symm f) ↔
+      f ∉ Set.range t.startFlagEmbedding := by
+    unfold DeletedSide
+    rw [F.orientation.sideStartEquiv.apply_symm_apply]
+    exact (not_congr (t.mem_range_startFlagEmbedding_iff f)).symm
+  have howner : t.sideOwner (F.orientation.sideStartEquiv.symm f) = s ↔
+      t.corners (Quotient.mk F.map.cornerSetoid f.val) =
+        Quotient.mk H.map.cornerSetoid (H.orientation.sideStartEquiv s).val := by
+    change H.orientation.cornerFollowingSideEquiv
+      (t.corners (F.orientation.cornerStartEquiv.symm
+        (F.orientation.sideStartEquiv (F.orientation.sideStartEquiv.symm f)))) = s ↔ _
+    rw [F.orientation.sideStartEquiv.apply_symm_apply,
+      F.orientation.cornerStartEquiv_symm_apply]
+    have hs := (H.orientation.cornerFollowingSideEquiv_start
+      (H.orientation.sideStartEquiv s)).trans (H.orientation.sideStartEquiv.symm_apply_apply s)
+    exact ⟨fun h => H.orientation.cornerFollowingSideEquiv.injective (h.trans hs.symm),
+      fun h => (congrArg H.orientation.cornerFollowingSideEquiv h).trans hs⟩
+  exact and_congr hdeleted.symm howner.symm
 
 /-- The deleted sides at a corner are a literal finite substring of the
 original prescribed boundary, in its original order. -/

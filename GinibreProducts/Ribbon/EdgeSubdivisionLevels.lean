@@ -105,14 +105,10 @@ theorem flagHeight_vertex {f g : (D.subdivision O S).Flag}
     D.flagHeight O f = D.flagHeight O g := by
   change Relation.EqvGen (fun f g => (D.subdivision O S).map.r1 f = g ∨
     (D.subdivision O S).map.r2 f = g) f g at h
-  induction h with
-  | rel f g h =>
-      rcases h with rfl | rfl
-      · exact (D.flagHeight_r1 O S f).symm
-      · exact (D.flagHeight_r2 O S f).symm
-  | refl => rfl
-  | symm _ _ _ h => exact h.symm
-  | trans _ _ _ _ _ h h' => exact h.trans h'
+  apply Relation.EqvGen.eqvGen_le (r' := Function.onFun Eq (D.flagHeight O)) _ h
+  rintro a b (rfl | rfl)
+  · exact (D.flagHeight_r1 O S a).symm
+  · exact (D.flagHeight_r2 O S a).symm
 
 def level : (D.subdivision O S).map.Vertex → Fin (K + 1) :=
   Quotient.lift (fun f => ⟨D.flagHeight O f, by have := D.flagHeight_le O f; omega⟩)
@@ -153,20 +149,8 @@ def levelData : RibbonColoredContours.LevelData (D.subdivision O S) K where
     | true =>
         change Bool.xor true (D.sigma O s) = decide
           (D.sideHeight O s.1 s.2.val < D.sideHeight O s.1 (s.2.val + 1))
-        rw [Bool.true_xor]
-        unfold sigma
-        have hu := D.dartHeight_unit s.1.val.1 s.2.val s.2.isLt
-        change D.sideHeight O s.1 (s.2.val + 1) = D.sideHeight O s.1 s.2.val + 1 ∨
-          D.sideHeight O s.1 s.2.val = D.sideHeight O s.1 (s.2.val + 1) + 1 at hu
-        rcases hu with hu | hu
-        · have hlt : D.sideHeight O s.1 s.2.val < D.sideHeight O s.1 (s.2.val + 1) := by omega
-          have hn : ¬ D.sideHeight O s.1 (s.2.val + 1) < D.sideHeight O s.1 s.2.val := by omega
-          simp only [hlt, hn, decide_true, decide_false]
-          rfl
-        · have hlt : D.sideHeight O s.1 (s.2.val + 1) < D.sideHeight O s.1 s.2.val := by omega
-          have hn : ¬ D.sideHeight O s.1 s.2.val < D.sideHeight O s.1 (s.2.val + 1) := by omega
-          simp only [hlt, hn, decide_true, decide_false]
-          rfl
+        rw [Bool.true_xor, sigma, ← decide_not]
+        exact decide_eq_decide.mpr (D.sideHeight_up_iff_not_down O s).symm
 
 def endpointEmbedding : P.Flag ↪ (D.subdivision O S).Flag :=
   (O.literalStartPairingFlagIso S).equiv.toEmbedding.trans

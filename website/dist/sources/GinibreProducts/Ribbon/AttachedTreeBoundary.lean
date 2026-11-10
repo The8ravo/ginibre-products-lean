@@ -1,4 +1,4 @@
-import GinibreProducts.Ribbon.PruningHistoryInvariants
+import GinibreProducts.Ribbon.AttachedTreeFlagMap
 import GinibreProducts.Ribbon.BoundaryEnumeration
 import GinibreProducts.Ribbon.OrientedPresentation
 import GinibreProducts.Ribbon.SignedTreeNoncrossing
@@ -110,28 +110,6 @@ def Data.ofWitness {F H : FiniteOrientedRibbon} (t : RibbonPruningTransport F H)
     (hcore : F.graph.twoCoreVertices.Nonempty) (x : F.graph.Vertex)
     (hx : x ∉ F.graph.twoCoreVertices) : Data F :=
   ⟨H, t, e, hNatural, history, hconn, hcore, x, hx⟩
-
-theorem exists_data (F : FiniteOrientedRibbon) (hconn : F.graph.Connected)
-    (hcore : F.graph.twoCoreVertices.Nonempty) (x : F.graph.Vertex)
-    (hx : x ∉ F.graph.twoCoreVertices) : Nonempty (Data F) := by
-  obtain ⟨H, e, t, hNatural, hHistory⟩ :=
-    F.graph.exists_ribbon_after_reduction_with_history
-      F.graph.exists_reduction_to_twoCore
-      ((F.graph.connected_iff_isInducedConnected_univ).mp hconn)
-      F.graph.twoCore_isTwoClosed hcore F
-      (FiniteMultigraph.IncidenceEquiv.induced_univ F.graph)
-  exact ⟨⟨H, t, e, hNatural, hHistory, hconn, hcore, x, hx⟩⟩
-
-theorem exists_data_at (F : FiniteOrientedRibbon) (hconn : F.graph.Connected)
-    (hcore : F.graph.twoCoreVertices.Nonempty) (x : F.graph.Vertex)
-    (hx : x ∉ F.graph.twoCoreVertices) : ∃ D : Data F, D.vertex = x := by
-  obtain ⟨H, e, t, hNatural, hHistory⟩ :=
-    F.graph.exists_ribbon_after_reduction_with_history
-      F.graph.exists_reduction_to_twoCore
-      ((F.graph.connected_iff_isInducedConnected_univ).mp hconn)
-      F.graph.twoCore_isTwoClosed hcore F
-      (FiniteMultigraph.IncidenceEquiv.induced_univ F.graph)
-  exact ⟨Data.ofWitness t e hNatural hHistory hconn hcore x hx, rfl⟩
 
 namespace Data
 

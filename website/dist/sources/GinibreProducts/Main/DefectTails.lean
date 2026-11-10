@@ -22,88 +22,40 @@ noncomputable section
 
 open Ribbon Tails
 
-/-- The literal normalized moderate part of the actual defect image. -/
-def moderateImageTail {s : ℕ} (H N K : ℕ) (n : Fin s → ℕ) : ℝ :=
-  (lambda K)⁻¹ ^ (∑ j, n j) *
-    ∑ h ∈ (connectedGraphDefectImage K n).filter
-        (fun h => (H : ℤ) < h ∧ h ≤ ((6 * (∑ j, n j) : ℕ) : ℤ)),
-      (connectedGraphDefectCount K n h : ℝ) * (N : ℝ) ^ (-h)
-
-/-- Exact finite-image splitting retains both strict lower thresholds. -/
-theorem imageTail_eq_moderate_add_filteredHigh {s : ℕ}
-    (H N K : ℕ) (n : Fin s → ℕ) :
-    imageTail H N K n = moderateImageTail H N K n +
-      (lambda K)⁻¹ ^ (∑ j, n j) *
-        ∑ h ∈ (connectedGraphDefectImage K n).filter
-            (fun h => (H : ℤ) < h ∧ ((6 * (∑ j, n j) : ℕ) : ℤ) < h),
-          (connectedGraphDefectCount K n h : ℝ) * (N : ℝ) ^ (-h) := by
+/-- Fill the moderate interval with nonnegative defect terms and use the full
+high-defect tail. -/
+private theorem imageTail_le_interval_add_high {s : ℕ} (H N K : ℕ)
+    (n : Fin s → ℕ) (hK : 0 < K) :
+    imageTail H N K n ≤
+      (∑ h ∈ Finset.Ioc H (6 * (∑ j, n j)), defectTerm N K n (h : ℤ)) +
+        imageTail (6 * (∑ j, n j)) N K n := by
   classical
-  let S := (connectedGraphDefectImage K n).filter (fun h => (H : ℤ) < h)
-  let F : ℤ → ℝ := fun h =>
-    (connectedGraphDefectCount K n h : ℝ) * (N : ℝ) ^ (-h)
-  have hlo : S.filter (fun h => h ≤ ((6 * (∑ j, n j) : ℕ) : ℤ)) =
-      (connectedGraphDefectImage K n).filter
-        (fun h => (H : ℤ) < h ∧ h ≤ ((6 * (∑ j, n j) : ℕ) : ℤ)) := by
-    ext h
-    simp [S, and_assoc]
-  have hhi : S.filter (fun h => ¬ h ≤ ((6 * (∑ j, n j) : ℕ) : ℤ)) =
-      (connectedGraphDefectImage K n).filter
-        (fun h => (H : ℤ) < h ∧ ((6 * (∑ j, n j) : ℕ) : ℤ) < h) := by
-    ext h
-    simp [S, and_assoc, not_le]
-  have hsplit := (Finset.sum_filter_add_sum_filter_not S
-    (fun h => h ≤ ((6 * (∑ j, n j) : ℕ) : ℤ)) F).symm
-  rw [hlo, hhi] at hsplit
-  unfold imageTail moderateImageTail
-  change (lambda K)⁻¹ ^ (∑ j, n j) * (∑ h ∈ S, F h) = _
-  rw [hsplit, mul_add]
-
-/-- Discarding the cutoff restriction in the high part only increases the
-tail, because every actual normalized defect term is nonnegative. -/
-theorem imageTail_le_moderate_add_high {s : ℕ}
-    (H N K : ℕ) (n : Fin s → ℕ) (hK : 0 < K) :
-    imageTail H N K n ≤ moderateImageTail H N K n +
-      imageTail (6 * (∑ j, n j)) N K n := by
-  rw [imageTail_eq_moderate_add_filteredHigh]
-  refine add_le_add le_rfl ?_
-  unfold imageTail
-  apply mul_le_mul_of_nonneg_left _ (pow_nonneg (rho_pos hK).le _)
-  apply Finset.sum_le_sum_of_subset_of_nonneg
-  · intro h hh
-    obtain ⟨hm, _, hhi⟩ := Finset.mem_filter.mp hh
-    exact Finset.mem_filter.mpr ⟨hm, hhi⟩
-  · intro h _ _
-    exact mul_nonneg (Nat.cast_nonneg _) (zpow_nonneg (Nat.cast_nonneg N) _)
-
-/-- Above a positive natural cutoff, `toNat` is injective on the actual
-integer defect support and preserves the literal normalized coefficient. -/
-theorem moderateImageTail_eq_sum_toNat {s : ℕ}
-    (H N K : ℕ) (n : Fin s → ℕ) (hH : 1 ≤ H) :
-    moderateImageTail H N K n =
-      ∑ h ∈ ((connectedGraphDefectImage K n).filter
-          (fun h => (H : ℤ) < h ∧ h ≤ ((6 * (∑ j, n j) : ℕ) : ℤ))).image Int.toNat,
-        defectTerm N K n (h : ℤ) := by
-  classical
-  let S := (connectedGraphDefectImage K n).filter
-    (fun h => (H : ℤ) < h ∧ h ≤ ((6 * (∑ j, n j) : ℕ) : ℤ))
-  have hcast (h : ℤ) (hh : h ∈ S) : ((h.toNat : ℕ) : ℤ) = h := by
-    have hlo := (Finset.mem_filter.mp hh).2.1
-    have hHpos : (0 : ℤ) < H := by
-      exact_mod_cast (lt_of_lt_of_le Nat.zero_lt_one hH)
-    exact Int.toNat_of_nonneg (hHpos.trans hlo).le
-  have hinj : Set.InjOn Int.toNat S := by
-    intro h hh k hk heq
-    have hh' := hcast h hh
-    have hk' := hcast k hk
+  let p := 6 * ∑ j, n j
+  let support := connectedGraphDefectImage K n
+  let S := support.filter (fun h => (H : ℤ) < h)
+  let W := defectTerm N K n
+  let cast : ℕ ↪ ℤ := Nat.castEmbedding
+  have htail (J : ℕ) : imageTail J N K n = ∑ h ∈ support.filter (fun h => (J : ℤ) < h), W h := by
+    simp only [imageTail, Finset.mul_sum, support, W, defectTerm]
+  have hlow : S.filter (fun h => h ≤ (p : ℤ)) ⊆ (Finset.Ioc H p).map cast := by
+    intro h hh
+    obtain ⟨hm, hp⟩ := Finset.mem_filter.mp hh
+    have hH := (Finset.mem_filter.mp hm).2
+    refine Finset.mem_map.mpr ⟨h.toNat, Finset.mem_Ioc.mpr ⟨by omega, by omega⟩, ?_⟩
+    change (h.toNat : ℤ) = h
     omega
-  unfold moderateImageTail
-  rw [Finset.mul_sum]
-  change (∑ h ∈ S, defectTerm N K n h) =
-    ∑ h ∈ S.image Int.toNat, defectTerm N K n (h : ℤ)
-  rw [Finset.sum_image hinj]
-  apply Finset.sum_congr rfl
-  intro h hh
-  rw [hcast h hh]
+  have hhigh : S.filter (fun h => ¬ h ≤ (p : ℤ)) ⊆ support.filter (fun h => (p : ℤ) < h) := by
+    intro h hh
+    obtain ⟨hm, hp⟩ := Finset.mem_filter.mp hh
+    exact Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp hm).1, lt_of_not_ge hp⟩
+  have hsplit := (Finset.sum_filter_add_sum_filter_not S (fun h => h ≤ (p : ℤ)) W).symm
+  change imageTail H N K n ≤ (∑ h ∈ Finset.Ioc H p, W (h : ℤ)) + imageTail p N K n
+  rw [htail H, htail p, show support.filter (fun h => (H : ℤ) < h) = S from rfl, hsplit]
+  apply add_le_add
+  · simpa only [Finset.sum_map, cast, Nat.castEmbedding_apply] using
+      (Finset.sum_le_sum_of_subset_of_nonneg (f := W) hlow
+        (fun h _ _ => defectTerm_nonneg N K n h hK))
+  · exact Finset.sum_le_sum_of_subset_of_nonneg hhigh (fun h _ _ => defectTerm_nonneg N K n h hK)
 
 /-- The remaining concrete analytic input: a single constant controls every
 actual moderate coefficient, uniformly in dimension and admissible powers. -/
@@ -112,39 +64,6 @@ def EventuallyModerateDominated (K : ℕ → ℕ) (s : ℕ) (ε M C : ℝ) : Pro
     powerWindow N (K N) ε M n → ∀ h : ℤ,
       1 ≤ h → h ≤ ((6 * (∑ j, n j) : ℕ) : ℤ) →
         defectTerm N (K N) n h ≤ moderateMajorant C s h.toNat
-
-/-- Finite numerical summability gives a fixed cutoff for the actual
-moderate image, assuming only pointwise coefficient domination. -/
-theorem moderateImageTail_uniformly_small_of_dominated
-    {K : ℕ → ℕ} {s : ℕ} {ε M C : ℝ} (hC : 0 ≤ C)
-    (hmoderate : EventuallyModerateDominated K s ε M C)
-    {η : ℝ} (hη : 0 < η) :
-    ∃ H : ℕ, 1 ≤ H ∧ ∀ᶠ N : ℕ in atTop, ∀ n : Fin s → ℕ,
-      powerWindow N (K N) ε M n → moderateImageTail H N (K N) n < η := by
-  classical
-  obtain ⟨H, hH, htail⟩ := moderateMajorant_dominated_finite_tail hC s hη
-  refine ⟨H, hH, ?_⟩
-  filter_upwards [hmoderate] with N hdom
-  intro n hn
-  let S := (connectedGraphDefectImage (K N) n).filter
-    (fun h => (H : ℤ) < h ∧ h ≤ ((6 * (∑ j, n j) : ℕ) : ℤ))
-  let t : Finset ℕ := S.image Int.toNat
-  have hsupport : ∀ h ∈ t, H ≤ h := by
-    intro h hh
-    obtain ⟨k, hk, rfl⟩ := Finset.mem_image.mp hh
-    have hlo := (Finset.mem_filter.mp hk).2.1
-    omega
-  have hbound : ∀ h ∈ t,
-      defectTerm N (K N) n (h : ℤ) ≤ moderateMajorant C s h := by
-    intro h hh
-    obtain ⟨k, hk, rfl⟩ := Finset.mem_image.mp hh
-    obtain ⟨_, hlo, hhi⟩ := Finset.mem_filter.mp hk
-    have hkpos : 1 ≤ k := by omega
-    have hcast : ((k.toNat : ℕ) : ℤ) = k := by omega
-    rw [hcast]
-    exact hdom n hn k hkpos hhi
-  rw [moderateImageTail_eq_sum_toNat H N (K N) n hH]
-  exact htail (fun h => defectTerm N (K N) n (h : ℤ)) t hsupport hbound
 
 /-- The actual high-defect theorem and a pointwise moderate bound give the
 literal uniform image-tail input needed by finite defect truncation.  The
@@ -155,20 +74,24 @@ theorem uniformImageTails_of_eventuallyModerateDominated
     (hmoderate : EventuallyModerateDominated K s ε M C) :
     UniformImageTails K s ε M := by
   intro η hη
-  obtain ⟨H, _, hlow⟩ := moderateImageTail_uniformly_small_of_dominated hC hmoderate
-    (half_pos hη)
+  obtain ⟨H, hH, hsmall⟩ := moderateMajorant_finite_tail hC s (half_pos hη)
   have hhigh := connectedGraphDefectImage_high_tail_uniformly_small
     hK hs hε hεM (half_pos hη)
   refine ⟨H, fun J hHJ => ?_⟩
-  filter_upwards [hlow, hhigh, eventually_gt_atTop 0] with N hlow hhigh hN
+  filter_upwards [hmoderate, hhigh, eventually_gt_atTop 0] with N hdom hhigh hN
   intro n hn
+  let p := 6 * ∑ j, n j
+  have hlow : (∑ h ∈ Finset.Ioc H p, defectTerm N (K N) n (h : ℤ)) < η / 2 := by
+    apply lt_of_le_of_lt (Finset.sum_le_sum ?_) (hsmall _ (fun _ hh => (Finset.mem_Ioc.mp hh).1.le))
+    intro h hh
+    obtain ⟨hlo, hhi⟩ := Finset.mem_Ioc.mp hh
+    have hpos : (1 : ℤ) ≤ (h : ℤ) := by omega
+    have hupper : (h : ℤ) ≤ ((6 * (∑ j, n j) : ℕ) : ℤ) := by exact_mod_cast hhi
+    simpa only [Int.toNat_natCast] using hdom n hn (h : ℤ) hpos hupper
+  have hhigh' : imageTail p N (K N) n < η / 2 := hhigh n hn
   have hKn := hK.1 N hN
-  have hlow' := hlow n hn
-  have hhigh' : imageTail (6 * (∑ j, n j)) N (K N) n < η / 2 := hhigh n hn
-  have hsmall : imageTail H N (K N) n < η :=
-    (imageTail_le_moderate_add_high H N (K N) n hKn).trans_lt
-      (by linarith)
-  exact ((imageTail_antitone N (K N) n hKn) hHJ).trans_lt hsmall
+  exact ((imageTail_antitone N (K N) n hKn hHJ).trans
+    (imageTail_le_interval_add_high H N (K N) n hKn)).trans_lt (by linarith)
 
 end
 end GinibreProducts.DefectTruncation

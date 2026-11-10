@@ -20,15 +20,6 @@ open Filter
 namespace GinibreProducts.Limits
 noncomputable section
 
-private theorem finiteMultiplier_natCast_add_one_tendsto_atTop :
-    Tendsto (fun m : ℕ => (m : ℝ) + 1) atTop atTop := by
-  apply tendsto_atTop.2
-  intro b
-  obtain ⟨n, hn⟩ := exists_nat_gt b
-  filter_upwards [eventually_ge_atTop n] with m hm
-  have hnm : (n : ℝ) ≤ (m : ℝ) := Nat.cast_le.mpr hm
-  linarith
-
 /-- The common modulus for the raw `(p+q)^(-3/2)` asymptotic. -/
 private def finiteMultiplierModulus (C : ℝ) (m : ℕ) : ℝ :=
   28 / ((m : ℝ) + 1) + 25932 * C * ((m : ℝ) + 1) ^ (-1 / 2 : ℝ)
@@ -36,11 +27,13 @@ private def finiteMultiplierModulus (C : ℝ) (m : ℕ) : ℝ :=
 private theorem finiteMultiplierModulus_tendsto_zero (C : ℝ) :
     Tendsto (finiteMultiplierModulus C) atTop (𝓝 0) := by
   unfold finiteMultiplierModulus
-  have hInv := tendsto_inv_atTop_zero.comp finiteMultiplier_natCast_add_one_tendsto_atTop
+  have hTop : Tendsto (fun m : ℕ => (m : ℝ) + 1) atTop atTop :=
+    tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop
+  have hInv := tendsto_inv_atTop_zero.comp hTop
   have hRpow : Tendsto (fun m : ℕ => ((m : ℝ) + 1) ^ (-1 / 2 : ℝ)) atTop (𝓝 0) := by
     simpa only [Function.comp_def, neg_div] using
       (tendsto_rpow_neg_atTop (by norm_num : (0 : ℝ) < 1 / 2)).comp
-        finiteMultiplier_natCast_add_one_tendsto_atTop
+        hTop
   have hFirst : Tendsto (fun m : ℕ => 28 / ((m : ℝ) + 1)) atTop (𝓝 0) := by
     simpa only [div_eq_mul_inv, mul_zero, Function.comp_def] using hInv.const_mul 28
   simpa only [zero_add, mul_zero] using hFirst.add (hRpow.const_mul (25932 * C))
@@ -66,24 +59,6 @@ variable {K : ℕ} {ι : Type*} [Fintype ι] (d : FiniteFussMultiplier K ι)
 lemma, with the actual finite multiplier and its actual critical mass. -/
 def normalizedSingularCoefficient (x y : ℕ) : ℝ :=
   bivariateWeightedTerm (rho K) (d.series * bivariateFussPsi K) (x, y) / d.criticalMass
-
-/-- The upper bound also retains the exact singular prefactor, as needed
-by the decorated-edge boundary estimates. -/
-theorem singular_coefficient_prefactor_bound (hK : 0 < K) {c0 : ℝ} {s0 : ℕ}
-    (hbounded : d.Bounded c0 s0) (x y : ℕ) :
-    bivariateWeightedTerm (rho K) (d.series * bivariateFussPsi K) (x, y) ≤
-      (12 * (24 : ℝ) ^ 2) * finiteFussMultiplierConstant c0 s0 * d.criticalMass *
-        bCoefficientPrefactor K * sideWeight (x + y) := by
-  have hC : 0 ≤ finiteFussMultiplierConstant c0 s0 := by
-    unfold finiteFussMultiplierConstant
-    positivity
-  have h := bivariateWeightedTerm_mul_le_total_sideWeight (rho K) d.series
-    (bivariateFussPsi K) (mul_nonneg hC (d.criticalMass_nonneg hK))
-    (mul_nonneg (by norm_num : (0 : ℝ) ≤ 12) (bCoefficientPrefactor_pos hK).le)
-    (fun x y => d.coefficient_bound hK hbounded (x, y))
-    (fun x y => normalizedPsiCoefficient_nonneg hK x y)
-    (fun x y => normalizedPsiCoefficient_le hK x y) x y
-  exact h.trans_eq (by ring)
 
 /-- The singular upper bound keeps the exact multiplier mass. Zero masses
 are allowed in this unnormalized form. -/
@@ -152,19 +127,8 @@ theorem normalized_singular_coefficient_error {L M x y : ℕ}
           25932 * finiteFussMultiplierConstant c0 s0 * ((M : ℝ) + 1) ^ (-1 / 2 : ℝ)) := by
   have hW : 0 < d.criticalMass := d.criticalMass_pos_of_series_ne_zero hK hne
   have h := d.singular_coefficient_error hK hL hML hx hy hbounded
-  have heq :
-      |d.normalizedSingularCoefficient x y - bCoefficientPrefactor K * sideWeight (x + y)| =
-        |bivariateWeightedTerm (rho K) (d.series * bivariateFussPsi K) (x, y) -
-          d.criticalMass * bCoefficientPrefactor K * sideWeight (x + y)| / d.criticalMass := by
-    have hCore : d.normalizedSingularCoefficient x y -
-        bCoefficientPrefactor K * sideWeight (x + y) =
-        (bivariateWeightedTerm (rho K) (d.series * bivariateFussPsi K) (x, y) -
-          d.criticalMass * bCoefficientPrefactor K * sideWeight (x + y)) / d.criticalMass := by
-      unfold normalizedSingularCoefficient
-      field_simp [hW.ne']
-    rw [hCore, abs_div, abs_of_pos hW]
-  rw [heq]
-  apply (div_le_iff₀ hW).mpr
+  rw [normalizedSingularCoefficient, div_sub' hW.ne', abs_div, abs_of_pos hW, div_le_iff₀ hW]
+  rw [← mul_assoc d.criticalMass]
   exact h.trans_eq (by ring)
 
 /-- The leading term is exactly the paper's prefactor times
@@ -214,17 +178,10 @@ theorem normalized_singular_raw_relative_error {L M x y : ℕ}
       _ = (3 / ((x + y : ℕ) : ℝ)) *
           (bCoefficientPrefactor K * sideWeight (x + y)) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_left hSafe h3
-  have hTriangle := abs_add_le
-    (d.normalizedSingularCoefficient x y - bCoefficientPrefactor K * sideWeight (x + y))
-    (bCoefficientPrefactor K * sideWeight (x + y) - bCoefficientLeading K (x + y))
-  rw [sub_add_sub_cancel] at hTriangle
-  have hAbs := hTriangle.trans (add_le_add hFirst hSecond)
-  have hEq : d.normalizedSingularCoefficient x y / bCoefficientLeading K (x + y) - 1 =
-      (d.normalizedSingularCoefficient x y - bCoefficientLeading K (x + y)) /
-        bCoefficientLeading K (x + y) := by field_simp [hB.ne']
-  rw [hEq, abs_div, abs_of_pos hB]
-  apply (div_le_iff₀ hB).mpr
-  exact hAbs.trans_eq (by dsimp [D]; ring)
+  rw [div_sub' hB.ne', mul_one, abs_div, abs_of_pos hB, div_le_iff₀ hB]
+  simpa only [D, add_mul] using
+    (abs_sub_le (d.normalizedSingularCoefficient x y) (bCoefficientPrefactor K * sideWeight (x + y))
+      (bCoefficientLeading K (x + y))).trans (add_le_add hFirst hSecond)
 
 end
 end GinibreProducts.Estimates.FiniteFussMultiplier

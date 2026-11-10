@@ -1,7 +1,6 @@
-import GinibreProducts.Series.CyclicDerivative
 import GinibreProducts.Series.DetDerivative
 import GinibreProducts.Series.LogAlgebraGeneral
-import GinibreProducts.Series.MatrixGeometric
+import GinibreProducts.Series.ChainMatrix
 import GinibreProducts.Series.GenericCycleLog
 import Mathlib.Algebra.Module.Rat
 import Mathlib.Tactic.FieldSimp
@@ -50,48 +49,63 @@ private theorem sum_Icc_one_succ_sub_one_eq_range
     rfl
 omit [Algebra ℚ R] in
 
-private theorem coeff_mul_of_coeff_eq_upto
-    (f g h : PowerSeries R) (n : ℕ)
-    (heq : ∀ q ≤ n, PowerSeries.coeff q g = PowerSeries.coeff q h) :
-    PowerSeries.coeff n (f * g) = PowerSeries.coeff n (f * h) := by
-  simp only [PowerSeries.coeff_mul]
-  apply Finset.sum_congr rfl
-  intro p hp
-  have hq : p.2 ≤ n := by
-    have := Finset.mem_antidiagonal.mp hp
-    omega
-  rw [heq p.2 hq]
+private def matrixGeometricSeries (A : Matrix ι ι (PowerSeries R)) :
+    Matrix ι ι (PowerSeries R) :=
+  matrixPowerSeriesEquiv (coefficientwiseGeometric (matrixPowerSeriesEquiv.symm A))
 
 omit [Algebra ℚ R] in
 
-/-- Multiplication by a formal matrix geometric series is coefficientwise a
-finite sum of powers. -/
-theorem coeff_trace_mul_matrixGeometricSeries
+private theorem constantCoeff_matrixPowerSeriesEquiv_symm
+    (A : Matrix ι ι (PowerSeries R))
+    (hA : ∀ i j, constantCoeff (A i j) = 0) :
+    constantCoeff (matrixPowerSeriesEquiv.symm A) = 0 := by
+  ext i j
+  change coeff 0 (A i j) = 0
+  simpa only [coeff_zero_eq_constantCoeff_apply] using hA i j
+
+omit [Algebra ℚ R] in
+
+private theorem one_sub_mul_matrixGeometricSeries
+    (A : Matrix ι ι (PowerSeries R))
+    (hA : ∀ i j, constantCoeff (A i j) = 0) :
+    (1 - A) * matrixGeometricSeries A = 1 := by
+  simpa only [matrixGeometricSeries, map_mul, map_sub, map_one, RingEquiv.apply_symm_apply]
+    using congrArg (matrixPowerSeriesEquiv (A := R) (ι := ι))
+      (mul_coefficientwiseGeometric _ (constantCoeff_matrixPowerSeriesEquiv_symm A hA))
+
+omit [Algebra ℚ R] in
+
+private theorem coeff_trace_mul_matrixGeometricSeries
     (A C : Matrix ι ι (PowerSeries R))
-    (hA : ∀ i j, PowerSeries.constantCoeff (A i j) = 0)
-    (n : ℕ) :
-    PowerSeries.coeff n (Matrix.trace (C * matrixGeometricSeries A)) =
-      ∑ k ∈ Finset.range (n + 1),
-        PowerSeries.coeff n (Matrix.trace (C * A ^ k)) := by
-  let S : Matrix ι ι (PowerSeries R) := ∑ k ∈ Finset.range (n + 1), A ^ k
-  have hentry : ∀ i j, PowerSeries.coeff n
-      (C i j * matrixGeometricSeries A j i) =
-      PowerSeries.coeff n (C i j * S j i) := by
-    intro i j
-    apply coeff_mul_of_coeff_eq_upto
-    intro q hq
-    simpa only [S, Matrix.sum_apply, map_sum] using
-      coeff_matrixGeometricSeries_eq_sum_range_of_le A hA q n hq j i
-  have hmat : PowerSeries.coeff n (Matrix.trace (C * matrixGeometricSeries A)) =
-      PowerSeries.coeff n (Matrix.trace (C * S)) := by
-    simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, map_sum]
+    (hA : ∀ i j, constantCoeff (A i j) = 0) (n : ℕ) :
+    coeff n (Matrix.trace (C * matrixGeometricSeries A)) =
+      ∑ k ∈ Finset.range (n + 1), coeff n (Matrix.trace (C * A ^ k)) := by
+  let e := matrixPowerSeriesEquiv (A := R) (ι := ι)
+  let B := e.symm A
+  let D := e.symm C
+  let G := coefficientwiseGeometric B
+  have hB : constantCoeff B = 0 := constantCoeff_matrixPowerSeriesEquiv_symm A hA
+  have hG : G * (1 - B) = 1 := coefficientwiseGeometric_mul B hB
+  have horder : (n : ℕ∞) < (B ^ (n + 1)).order :=
+    lt_of_lt_of_le (by exact_mod_cast Nat.lt_succ_self n)
+      (le_order_pow_of_constantCoeff_eq_zero (n + 1) hB)
+  have hfinite : G * (1 - B ^ (n + 1)) = ∑ k ∈ Finset.range (n + 1), B ^ k := by
+    rw [← mul_neg_geom_sum, ← mul_assoc, hG, one_mul]
+  have hcoeff : coeff n (D * G) =
+      coeff n (D * ∑ k ∈ Finset.range (n + 1), B ^ k) := by
+    rw [← hfinite, ← mul_assoc, coeff_mul_one_sub_of_lt_order n horder]
+  have htrace (P : PowerSeries (Matrix ι ι R)) :
+      Matrix.trace (coeff n P) = coeff n (Matrix.trace (e P)) := by
+    simp only [Matrix.trace, Matrix.diag_apply, map_sum]
     apply Finset.sum_congr rfl
-    intro i hi
-    apply Finset.sum_congr rfl
-    intro j hj
-    exact hentry i j
-  rw [hmat]
-  simp only [S, Finset.mul_sum, Matrix.trace_sum, map_sum]
+    intro i _
+    change (coeff n P) i i = coeff n (PowerSeries.mk fun q => (coeff q P) i i)
+    simp
+  have h := congrArg Matrix.trace hcoeff
+  simp only [htrace, map_mul, map_sum, map_pow, B, D, RingEquiv.apply_symm_apply] at h
+  rw [Finset.mul_sum, Matrix.trace_sum, map_sum] at h
+  exact h
+
 
 /-- The derivative of the finite cyclic trace construction is the trace of
 `A'` times the formal matrix geometric inverse. -/

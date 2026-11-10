@@ -236,7 +236,7 @@
     ],
     "statementNotes": {
       "prop:wick": "These are the finite Wick sum, its quotient and the connected-cumulant identity. The formal moment retains the explicit spectral normalization. The dimension-weight result gives the exponent of N.",
-      "prop:reduced-expansion": "The exact connected cumulant is a sum by excess. The retained-fibre partition groups the positive-excess sector; the negative-one and zero dimension weights cover trees and cycles."
+      "prop:reduced-expansion": "The cumulant is a sum by excess. The retained-fibre partition groups its positive-excess sector, with trees and cycles in the other two sectors."
     }
   },
   {
@@ -255,94 +255,106 @@
     }
   },
   {
-    "file": "GinibreProducts/Decorations/MixedGraphWeights.lean",
-    "name": "MixedGraphDecoration",
+    "file": "GinibreProducts/Ribbon/EndpointAssignments.lean",
+    "name": "EndpointAssignment",
     "labels": [],
     "role": "definition",
-    "note": "Dependent finite color, dart-sign and edge-data carrier for a fixed direct/block mode.",
+    "note": "Vertex colors and outward states with source color agreement at each half-edge.",
     "statementLabels": [
       "definition:Endpoint assignments"
     ],
     "statementNotes": {
-      "definition:Endpoint assignments": "The Lean decoration carrier includes full end words, whereas the manuscript assignment stores just the first-neighbor colors. The common endpoint data enforce agreement at each vertex."
+      "definition:Endpoint assignments": "The Lean assignment stores one color per vertex and one outward state per half-edge. The source of each state agrees with its vertex color, and the destination is the first-neighbor color."
     }
   },
   {
-    "file": "GinibreProducts/Main/ActualPositiveCounts.lean",
-    "name": "positiveDefectCounts",
+    "file": "GinibreProducts/Main/RetainedEndpointDefect.lean",
+    "name": "defectTerm_eq_sum_endpointDiagramCounts",
     "labels": [
       "thm:ft-uniform-tail"
     ],
     "role": "component",
-    "note": "The concrete count supplier now first partitions original matchings into genuine retained-Gamma class fibres, then uses the exact global retained/fully-suppressed equality and the existing packet-cardinality identity. Its analytic target and normalization remain unchanged.",
+    "note": "The normalized positive-defect count is a sum of endpoint diagram counts.",
     "statementLabels": [
       "thm:ft-uniform-tail"
     ],
     "statementNotes": {
-      "thm:ft-uniform-tail": "The moderate and total tail results use the actual positive-defect counts. A separate theorem controls the large-defect tail. The retained-fibre partition converts those aggregate matching sums to diagram sums."
+      "thm:ft-uniform-tail": "The actual retained diagram count gives the moderate bound. The high-defect estimate and moderate summability give the uniform tail statement."
     }
   },
   {
-    "file": "GinibreProducts/Decorations/TrivalentMass.lean",
-    "name": "localDecorationMass_trivalent",
+    "file": "GinibreProducts/Decorations/CriticalCornerMatrix.lean",
+    "name": "trivalent_endpointColorSum",
     "labels": [
       "lem:agg-color-identity"
     ],
     "role": "component",
-    "note": "Actual local trivalent decoration mass equals (K+1)^2/2.",
+    "note": "At a fixed trivalent vertex color, the local sum over endpoint signs is the trace of the matrix cube.",
     "statementLabels": [
       "lem:agg-color-identity"
     ],
     "statementNotes": {
-      "lem:agg-color-identity": "The two-state matrix square and trace sum give the local identity in the manuscript. The related graph-level factorization uses the earlier decoration variables."
+      "lem:agg-color-identity": "The two-state local sums and their product give the critical color factor for the actual typical retained diagrams."
     }
   },
   {
-    "file": "GinibreProducts/Estimates/SingularFaceBound.lean",
-    "name": "side_convolution_estimate",
+    "file": "GinibreProducts/Limits/MarkedCornerFaceBinomial.lean",
+    "name": "markedCornerFaceSum_le_binomial",
     "labels": [
-      "lem:ft-convolution",
+      "lem:ft-convolution"
+    ],
+    "role": "component",
+    "note": "Binomial bound on the actual face sum with a marked corner and arbitrary regular sides.",
+    "statementLabels": [
+      "lem:ft-convolution"
+    ],
+    "statementNotes": {
+      "lem:ft-convolution": "The finite face-convolution estimate uses a generalized binomial majorant. The exact face sum is reconstructed from local corner data and the aggregated edge kernels."
+    }
+  },
+  {
+    "file": "GinibreProducts/Limits/MarkedCornerLatticeBound.lean",
+    "name": "markedCornerBoundarySum_compact_bound",
+    "labels": [
       "lem:ft-side-limit"
     ],
     "role": "component",
-    "note": "Literal ordered face sum with all singular and regular factors.",
+    "note": "Uniform fourth-root bound for the discrete boundary contribution.",
     "statementLabels": [
-      "lem:ft-convolution",
       "lem:ft-side-limit"
     ],
     "statementNotes": {
-      "lem:ft-convolution": "These results count the retained fibre by local corner data and give an estimate for sums on a constrained face. The exact November face convolution also inserts its aggregated edge kernels.",
-      "lem:ft-side-limit": "The source represents the retained graph integral and proves its scaling. The singular coefficient estimates and face convolution are related inputs to the displayed Riemann-sum estimate."
+      "lem:ft-side-limit": "The source represents the retained graph integral and proves its scaling. The singular coefficient and discrete boundary estimates enter the Riemann-sum bound."
     }
   },
   {
-    "file": "GinibreProducts/Estimates/SingularFaceBound.lean",
-    "name": "nat_mul_mixedFaceConvolution_le",
+    "file": "GinibreProducts/Limits/MarkedCornerFaceBinomial.lean",
+    "name": "markedCornerGraphSum_le_prod_binomial",
     "labels": [
       "lem:agg-uniform-colors"
     ],
     "role": "component",
-    "note": "Equivalent mixed-convolution estimate including the marking factor n.",
+    "note": "Product of binomial bounds for the actual marked face sums.",
     "statementLabels": [
       "lem:agg-uniform-colors"
     ],
     "statementNotes": {
-      "lem:agg-uniform-colors": "These are the local vertex factorization and a scalar face majorant from the earlier proof. The uniform sum over the November endpoint assignments is a separate statement."
+      "lem:agg-uniform-colors": "The endpoint sign envelope and the scalar face majorant are the components of the uniform color and coefficient bound."
     }
   },
   {
-    "file": "GinibreProducts/Limits/ActualFixedDefect.lean",
-    "name": "eventuallyModerateDominated_of_counts",
+    "file": "GinibreProducts/Main/RetainedEndpointComparison.lean",
+    "name": "retainedEndpointModerateDominated",
     "labels": [
       "thm:ft-uniform-tail"
     ],
     "role": "component",
-    "note": "Moderate bound with an explicit exact original-count identity as input.",
+    "note": "The endpoint coefficient envelope gives moderate domination for the actual normalized counts.",
     "statementLabels": [
       "thm:ft-uniform-tail"
     ],
     "statementNotes": {
-      "thm:ft-uniform-tail": "The moderate and total tail results use the actual positive-defect counts. A separate theorem controls the large-defect tail. The retained-fibre partition converts those aggregate matching sums to diagram sums."
+      "thm:ft-uniform-tail": "The actual retained diagram count gives the moderate bound. The high-defect estimate and moderate summability give the uniform tail statement."
     }
   },
   {
@@ -357,22 +369,22 @@
       "thm:ft-uniform-tail"
     ],
     "statementNotes": {
-      "thm:ft-uniform-tail": "The moderate and total tail results use the actual positive-defect counts. A separate theorem controls the large-defect tail. The retained-fibre partition converts those aggregate matching sums to diagram sums."
+      "thm:ft-uniform-tail": "The actual retained diagram count gives the moderate bound. The high-defect estimate and moderate summability give the uniform tail statement."
     }
   },
   {
-    "file": "GinibreProducts/Limits/ActualFixedDefect.lean",
-    "name": "uniformImageTails_of_counts",
+    "file": "GinibreProducts/Main/DefectTails.lean",
+    "name": "uniformImageTails_of_eventuallyModerateDominated",
     "labels": [
       "thm:ft-uniform-tail"
     ],
     "role": "component",
-    "note": "Combines moderate summability and the high tail, retaining the exact count input explicitly.",
+    "note": "The moderate domination and the high-defect estimate give the uniform tail statement.",
     "statementLabels": [
       "thm:ft-uniform-tail"
     ],
     "statementNotes": {
-      "thm:ft-uniform-tail": "The moderate and total tail results use the actual positive-defect counts. A separate theorem controls the large-defect tail. The retained-fibre partition converts those aggregate matching sums to diagram sums."
+      "thm:ft-uniform-tail": "The actual retained diagram count gives the moderate bound. The high-defect estimate and moderate summability give the uniform tail statement."
     }
   },
   {
@@ -427,18 +439,18 @@
     }
   },
   {
-    "file": "GinibreProducts/Estimates/ChainCoefficientBounds.lean",
-    "name": "bivariateFussRegular_coefficient_bound_all",
+    "file": "GinibreProducts/Estimates/EndpointKernelRegular.lean",
+    "name": "edgeRegular_coefficient_bound",
     "labels": [
       "lem:aggregated-edge-estimates"
     ],
     "role": "component",
-    "note": "Coefficient estimate retaining the actual regular mass rho_K^2*min(a,b)*tau_K^(a+b-1) in the paper one-based indices, uniformly in positive K and both power indices.",
+    "note": "Uniform regular coefficient bound for outward states with a bounded finite multiplier, retaining the actual regular critical mass.",
     "statementLabels": [
       "lem:aggregated-edge-estimates"
     ],
     "statementNotes": {
-      "lem:aggregated-edge-estimates": "The indexed bounds are for the earlier split chain kernel with explicit end factors. The outward-state endpoint factors and the new aggregated regular part need an additional comparison."
+      "lem:aggregated-edge-estimates": "The outward-state coefficient bounds retain the actual critical masses of the endpoints and bounded finite multipliers. The convolution estimate supplies the uniform relative error."
     }
   },
   {
@@ -907,15 +919,6 @@
     "statementNotes": {}
   },
   {
-    "file": "GinibreProducts/Ribbon/TracePositiveClassFibre.lean",
-    "name": "connectedGraphDefectCount_eq_sum_classFibres",
-    "labels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
     "file": "GinibreProducts/Series/FussCatalan.lean",
     "name": "constantCoeff_fussCatalanSeries",
     "labels": [],
@@ -1015,18 +1018,18 @@
     "statementNotes": {}
   },
   {
-    "file": "GinibreProducts/Estimates/ChainCoefficientBounds.lean",
-    "name": "bivariateFussMultiplier_coefficient_bound_all",
+    "file": "GinibreProducts/Estimates/EndpointKernelBounds.lean",
+    "name": "edgeSingular_mul_bound",
     "labels": [
       "lem:aggregated-edge-estimates"
     ],
     "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
+    "note": "Uniform singular coefficient bound for outward states with a bounded finite multiplier, retaining the two endpoint critical masses.",
     "statementLabels": [
       "lem:aggregated-edge-estimates"
     ],
     "statementNotes": {
-      "lem:aggregated-edge-estimates": "The indexed bounds are for the earlier split chain kernel with explicit end factors. The outward-state endpoint factors and the new aggregated regular part need an additional comparison."
+      "lem:aggregated-edge-estimates": "The outward-state coefficient bounds retain the actual critical masses of the endpoints and bounded finite multipliers. The convolution estimate supplies the uniform relative error."
     }
   },
   {
@@ -1041,7 +1044,22 @@
       "lem:aggregated-edge-estimates"
     ],
     "statementNotes": {
-      "lem:aggregated-edge-estimates": "The indexed bounds are for the earlier split chain kernel with explicit end factors. The outward-state endpoint factors and the new aggregated regular part need an additional comparison."
+      "lem:aggregated-edge-estimates": "The outward-state coefficient bounds retain the actual critical masses of the endpoints and bounded finite multipliers. The convolution estimate supplies the uniform relative error."
+    }
+  },
+  {
+    "file": "GinibreProducts/Main/RetainedEndpointComparison.lean",
+    "name": "diagramTerm_uniformlyCloseOn_endpointProfile",
+    "labels": [
+      "thm:ft-fixed-limit"
+    ],
+    "role": "proof",
+    "note": "The normalized actual count is uniformly close to the retained diagram profile on positive compact power windows.",
+    "statementLabels": [
+      "thm:ft-fixed-limit"
+    ],
+    "statementNotes": {
+      "thm:ft-fixed-limit": "The normalized actual count is uniformly close to the retained diagram profile. The profile is the diagram integral with the stated constant on typical diagrams and zero otherwise."
     }
   },
   {
@@ -1059,7 +1077,7 @@
     ],
     "statementNotes": {
       "lem:ft-side-limit": "The source represents the retained graph integral and proves its scaling. The singular coefficient estimates and face convolution are related inputs to the displayed Riemann-sum estimate.",
-      "thm:ft-fixed-limit": "The linked results give the retained typical-size criterion, leading color mass and singular coefficient estimates. The historical fixed-defect proof groups at the fully suppressed class level; these links do not assert the November retained-diagram limit verbatim."
+      "thm:ft-fixed-limit": "The normalized actual count is uniformly close to the retained diagram profile. The profile is the diagram integral with the stated constant on typical diagrams and zero otherwise."
     }
   },
   {
@@ -1365,7 +1383,7 @@
       "prop:reduced-expansion"
     ],
     "statementNotes": {
-      "prop:reduced-expansion": "The exact connected cumulant is a sum by excess. The retained-fibre partition groups the positive-excess sector; the negative-one and zero dimension weights cover trees and cycles."
+      "prop:reduced-expansion": "The cumulant is a sum by excess. The retained-fibre partition groups its positive-excess sector, with trees and cycles in the other two sectors."
     }
   },
   {
@@ -1380,7 +1398,7 @@
       "prop:reduced-expansion"
     ],
     "statementNotes": {
-      "prop:reduced-expansion": "The exact connected cumulant is a sum by excess. The retained-fibre partition groups the positive-excess sector; the negative-one and zero dimension weights cover trees and cycles."
+      "prop:reduced-expansion": "The cumulant is a sum by excess. The retained-fibre partition groups its positive-excess sector, with trees and cycles in the other two sectors."
     }
   },
   {
@@ -1504,46 +1522,46 @@
     }
   },
   {
-    "file": "GinibreProducts/Decorations/LiteralOpenChainCounting.lean",
-    "name": "cast_natCard_actualCornerForests_list",
+    "file": "GinibreProducts/Ribbon/RetainedEndpointKernel.lean",
+    "name": "planPartSeries_eq_internal",
     "labels": [
       "lem:chain-piece-full"
     ],
     "role": "component",
-    "note": "Literal repeated occurrences and independent two-side contour allocations have exactly the stated product coefficients.",
+    "note": "The series for a chain side is the product of the side factors of its internal corners.",
     "statementLabels": [
       "lem:chain-piece-full"
     ],
     "statementNotes": {
-      "lem:chain-piece-full": "The source counts independent actual corner forests for a prescribed chain piece. The manuscript writes the two side factors as a single product."
+      "lem:chain-piece-full": "For a prescribed chain, the formal side series is the product of its internal corner factors."
     }
   },
   {
-    "file": "GinibreProducts/Decorations/LiteralOpenChainCounting.lean",
-    "name": "cast_natCard_middleForestFamily",
+    "file": "GinibreProducts/Ribbon/RetainedEndpointKernel.lean",
+    "name": "sum_pathCoeff_eq_kernel",
     "labels": [
       "rt-edge-exact"
     ],
     "role": "component",
-    "note": "Actual middle forests after arbitrary admissible finite prefixes are counted by the full reversed chain series.",
+    "note": "The product of the two side coefficients summed over bounded paths is the endpoint kernel coefficient.",
     "statementLabels": [
       "rt-edge-exact"
     ],
     "statementNotes": {
-      "rt-edge-exact": "The exact resolvent coefficient is a finite sum of transition-matrix powers. The existing contour proof counts restored chain forests using the lower-turn block representation."
+      "rt-edge-exact": "The kernel coefficient is a finite path sum. The endpoint count uses the actual product of the two side coefficients."
     }
   },
   {
-    "file": "GinibreProducts/Decorations/MixedGraphWeights.lean",
-    "name": "MixedGraphEdgeData",
+    "file": "GinibreProducts/Series/EdgeTransfer.lean",
+    "name": "EdgeState",
     "labels": [],
     "role": "definition",
-    "note": "Endpoint- and sign-compatible data on each partner-orbit edge.",
+    "note": "An outward step is encoded by the lower of its two colors and a direction bit.",
     "statementLabels": [
       "definition:Endpoint assignments"
     ],
     "statementNotes": {
-      "definition:Endpoint assignments": "The Lean decoration carrier includes full end words, whereas the manuscript assignment stores just the first-neighbor colors. The common endpoint data enforce agreement at each vertex."
+      "definition:Endpoint assignments": "The Lean assignment stores one color per vertex and one outward state per half-edge. The source of each state agrees with its vertex color, and the destination is the first-neighbor color."
     }
   },
   {
@@ -1715,7 +1733,7 @@
     }
   },
   {
-    "file": "GinibreProducts/Ribbon/MarkedReductionPushforward.lean",
+    "file": "GinibreProducts/Ribbon/RetainedClassFibre.lean",
     "name": "classIndex",
     "labels": [
       "def:diagram-function"
@@ -1730,7 +1748,7 @@
     }
   },
   {
-    "file": "GinibreProducts/Ribbon/MarkedReductionPushforward.lean",
+    "file": "GinibreProducts/Ribbon/RetainedClassFibre.lean",
     "name": "Fibre",
     "labels": [
       "def:diagram-function"
@@ -1745,31 +1763,22 @@
     }
   },
   {
-    "file": "GinibreProducts/Ribbon/MarkedReductionPushforward.lean",
+    "file": "GinibreProducts/Ribbon/RetainedClassFibre.lean",
     "name": "connectedGraphDefectCount_eq_sum_classFibres",
     "labels": [
       "prop:reduced-expansion",
       "thm:ft-uniform-tail"
     ],
     "role": "component",
-    "note": "TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres identifies the original positive-defect count with the actual retained-Gamma fibre sum. sum_retainedFibres_eq_sum_fullySuppressedFibres identifies its total with the fully contracted-S total by two exact partitions of the same original matching carrier. Thus these aggregate bounds do not require a fibrewise secondary projection.",
+    "note": "The original positive-defect count is the sum of cardinalities of retained marked fibres.",
     "statementLabels": [
       "prop:reduced-expansion",
       "thm:ft-uniform-tail"
     ],
     "statementNotes": {
-      "prop:reduced-expansion": "The exact connected cumulant is a sum by excess. The retained-fibre partition groups the positive-excess sector; the negative-one and zero dimension weights cover trees and cycles.",
-      "thm:ft-uniform-tail": "The moderate and total tail results use the actual positive-defect counts. A separate theorem controls the large-defect tail. The retained-fibre partition converts those aggregate matching sums to diagram sums."
+      "prop:reduced-expansion": "The cumulant is a sum by excess. The retained-fibre partition groups its positive-excess sector, with trees and cycles in the other two sectors.",
+      "thm:ft-uniform-tail": "The actual retained diagram count gives the moderate bound. The high-defect estimate and moderate summability give the uniform tail statement."
     }
-  },
-  {
-    "file": "GinibreProducts/Ribbon/MarkedReductionPushforward.lean",
-    "name": "sum_retainedFibres_eq_sum_fullySuppressedFibres",
-    "labels": [],
-    "role": "component",
-    "note": "TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres identifies the original positive-defect count with the actual retained-Gamma fibre sum. sum_retainedFibres_eq_sum_fullySuppressedFibres identifies its total with the fully contracted-S total by two exact partitions of the same original matching carrier. Thus these aggregate bounds do not require a fibrewise secondary projection.",
-    "statementLabels": [],
-    "statementNotes": {}
   },
   {
     "file": "GinibreProducts/Ribbon/TraceRetainedMarkedNaturality.lean",
@@ -1811,51 +1820,36 @@
     }
   },
   {
-    "file": "GinibreProducts/Decorations/VertexFactorization.lean",
-    "name": "retainedGraphMass_eq_prod_localDecorationMass",
+    "file": "GinibreProducts/Decorations/EndpointColorEnvelope.lean",
+    "name": "sum_endpointAssignment_le",
     "labels": [
       "lem:agg-uniform-colors"
     ],
     "role": "component",
-    "note": "Local components for the direct retained graph: arbitrary-degree vertex factorization and the trivalent local mass. The marked bivalent contribution includes the marked corner exponent d, and its extra 1/(K+1) gain repairs the mixed-sign degree-two case. The old minimum-degree-three graph envelope is not asserted as a proof of that new bivalent step.",
+    "note": "Under the pointwise sign envelope, the assignment sum is at most C times 4 to the edge count times (K+1) to the excess.",
     "statementLabels": [
       "lem:agg-uniform-colors"
     ],
     "statementNotes": {
-      "lem:agg-uniform-colors": "These are the local vertex factorization and a scalar face majorant from the earlier proof. The uniform sum over the November endpoint assignments is a separate statement."
+      "lem:agg-uniform-colors": "The endpoint sign envelope and the scalar face majorant are the components of the uniform color and coefficient bound."
     }
   },
   {
-    "file": "GinibreProducts/Decorations/VertexFactorization.lean",
-    "name": "retainedGraphWeight_eq_prod_vertex",
-    "labels": [
-      "lem:agg-uniform-colors"
-    ],
-    "role": "component",
-    "note": "Local components for the direct retained graph: arbitrary-degree vertex factorization and the trivalent local mass. The marked bivalent contribution includes the marked corner exponent d, and its extra 1/(K+1) gain repairs the mixed-sign degree-two case. The old minimum-degree-three graph envelope is not asserted as a proof of that new bivalent step.",
-    "statementLabels": [
-      "lem:agg-uniform-colors"
-    ],
-    "statementNotes": {
-      "lem:agg-uniform-colors": "These are the local vertex factorization and a scalar face majorant from the earlier proof. The uniform sum over the November endpoint assignments is a separate statement."
-    }
-  },
-  {
-    "file": "GinibreProducts/Ribbon/PointedCornerDerivative.lean",
-    "name": "natCard_pointedCorner_eq_coeff_derivative",
+    "file": "GinibreProducts/Ribbon/BoundaryCornerSeries.lean",
+    "name": "natCard_pointedCornerContourAtPeaks",
     "labels": [
       "lem:local-marking",
       "cor:raney-reconstruction"
     ],
     "role": "component",
-    "note": "The mark stays in its prescribed retained corner. The local cardinality is the coefficient of z times the derivative of that corner factor; independent prescribed corners multiply.",
+    "note": "Pointing an original occurrence multiplies the local contour coefficient by its degree.",
     "statementLabels": [
       "lem:local-marking",
       "cor:raney-reconstruction"
     ],
     "statementNotes": {
-      "lem:local-marking": "Pointing one original color-K occurrence multiplies the degree-m coefficient by m. The retained decoder identifies the marked corner and its positions.",
-      "cor:raney-reconstruction": "The Raney coefficient and the marked restoration count are formal ingredients. The finite sum over complete color paths and the grouped marking multiplier are not asserted by these declarations alone."
+      "lem:local-marking": "Choosing an original color-K occurrence multiplies the local coefficient by its degree, which the marked series writes as X times the derivative.",
+      "cor:raney-reconstruction": "The unpointed Fuss–Catalan power coefficient and the local pointing count supply the Raney factors in the finite reconstruction sum."
     }
   },
   {
@@ -1913,51 +1907,51 @@
     }
   },
   {
-    "file": "GinibreProducts/Decorations/MarkedBivalentMass.lean",
-    "name": "markedBivalentColorMass_sum",
+    "file": "GinibreProducts/Decorations/CriticalCornerMatrix.lean",
+    "name": "markedBivalent_endpointColorSum",
     "labels": [
       "lem:agg-color-identity"
     ],
     "role": "component",
-    "note": "For leading graphs, the marks have distinct degree-two supports and the formal weight records one prescribed corner at each such vertex. The indexed-corner multiplier and finite decoration sum give (K+1)^2/2 at marked bivalent and unmarked trivalent vertices. For shared mark supports and the general coefficient envelope, these are local components only.",
+    "note": "At a marked bivalent vertex, the local color sum uses the pointed corner factor.",
     "statementLabels": [
       "lem:agg-color-identity"
     ],
     "statementNotes": {
-      "lem:agg-color-identity": "The two-state matrix square and trace sum give the local identity in the manuscript. The related graph-level factorization uses the earlier decoration variables."
+      "lem:agg-color-identity": "The two-state local sums and their product give the critical color factor for the actual typical retained diagrams."
     }
   },
   {
-    "file": "GinibreProducts/Decorations/MarkedGraphCriticalMass.lean",
-    "name": "markedRetainedGraphMass_eq_prod_vertex",
+    "file": "GinibreProducts/Decorations/EndpointGraphCriticalMass.lean",
+    "name": "retainedEndpointCriticalWeight_eq_darts",
     "labels": [
       "lem:agg-color-identity"
     ],
     "role": "component",
-    "note": "For leading graphs, the marks have distinct degree-two supports and the formal weight records one prescribed corner at each such vertex. The indexed-corner multiplier and finite decoration sum give (K+1)^2/2 at marked bivalent and unmarked trivalent vertices. For shared mark supports and the general coefficient envelope, these are local components only.",
+    "note": "The product of local vertex weights is reindexed as factors on the darts.",
     "statementLabels": [
       "lem:agg-color-identity"
     ],
     "statementNotes": {
-      "lem:agg-color-identity": "The two-state matrix square and trace sum give the local identity in the manuscript. The related graph-level factorization uses the earlier decoration variables."
+      "lem:agg-color-identity": "The two-state local sums and their product give the critical color factor for the actual typical retained diagrams."
     }
   },
   {
-    "file": "GinibreProducts/Decorations/MarkedGraphCriticalMass.lean",
-    "name": "markedRetainedGraphMass_leading",
+    "file": "GinibreProducts/Decorations/EndpointAssignmentCriticalMass.lean",
+    "name": "retained_endpoint_critical_factors_sum",
     "labels": [
       "lem:agg-color-identity",
       "thm:ft-fixed-limit"
     ],
     "role": "component",
-    "note": "For leading graphs, the marks have distinct degree-two supports and the formal weight records one prescribed corner at each such vertex. The indexed-corner multiplier and finite decoration sum give (K+1)^2/2 at marked bivalent and unmarked trivalent vertices. For shared mark supports and the general coefficient envelope, these are local components only.",
+    "note": "For a typical retained diagram, the sum over actual endpoint assignments gives the stated critical color factor.",
     "statementLabels": [
       "lem:agg-color-identity",
       "thm:ft-fixed-limit"
     ],
     "statementNotes": {
-      "lem:agg-color-identity": "The two-state matrix square and trace sum give the local identity in the manuscript. The related graph-level factorization uses the earlier decoration variables.",
-      "thm:ft-fixed-limit": "The linked results give the retained typical-size criterion, leading color mass and singular coefficient estimates. The historical fixed-defect proof groups at the fully suppressed class level; these links do not assert the November retained-diagram limit verbatim."
+      "lem:agg-color-identity": "The two-state local sums and their product give the critical color factor for the actual typical retained diagrams.",
+      "thm:ft-fixed-limit": "The normalized actual count is uniformly close to the retained diagram profile. The profile is the diagram integral with the stated constant on typical diagrams and zero otherwise."
     }
   },
   {
@@ -1978,7 +1972,7 @@
     "statementNotes": {
       "def:reduced": "The retained map and isomorphism-class carrier store marked corners with their supports. The extremal edge count identifies the typical maps.",
       "lem:diagram-size": "These declarations give the bivalent bound, the edge and vertex inequalities, and equality at the typical size.",
-      "thm:ft-fixed-limit": "The linked results give the retained typical-size criterion, leading color mass and singular coefficient estimates. The historical fixed-defect proof groups at the fully suppressed class level; these links do not assert the November retained-diagram limit verbatim."
+      "thm:ft-fixed-limit": "The normalized actual count is uniformly close to the retained diagram profile. The profile is the diagram integral with the stated constant on typical diagrams and zero otherwise."
     }
   },
   {
@@ -1997,6 +1991,21 @@
     }
   },
   {
+    "file": "GinibreProducts/Limits/RetainedEndpointLocalCoefficients.lean",
+    "name": "weightedMarkedCorner_eq_derivative",
+    "labels": [
+      "lem:local-marking"
+    ],
+    "role": "component",
+    "note": "The normalized marked corner coefficient uses X times the derivative of its corner factor.",
+    "statementLabels": [
+      "lem:local-marking"
+    ],
+    "statementNotes": {
+      "lem:local-marking": "Choosing an original color-K occurrence multiplies the local coefficient by its degree, which the marked series writes as X times the derivative."
+    }
+  },
+  {
     "file": "GinibreProducts/Ribbon/RetainedCornerForestDecoder.lean",
     "name": "markPositionEquiv",
     "labels": [
@@ -2008,7 +2017,7 @@
       "lem:local-marking"
     ],
     "statementNotes": {
-      "lem:local-marking": "Pointing one original color-K occurrence multiplies the degree-m coefficient by m. The retained decoder identifies the marked corner and its positions."
+      "lem:local-marking": "Choosing an original color-K occurrence multiplies the local coefficient by its degree, which the marked series writes as X times the derivative."
     }
   },
   {
@@ -2071,7 +2080,7 @@
       "prop:reconstruction"
     ],
     "statementNotes": {
-      "prop:reconstruction": "The source proves a bijection between the retained matching fibre and restoration packets and an exact cardinality by locally pointed corner coefficients. The displayed endpoint-assignment product uses a new edge kernel and is not the literal statement of that packet count."
+      "prop:reconstruction": "The endpoint product counts the actual retained matching fibre. The packet bijection and local pointing counts implement the restoration choices."
     }
   },
   {
@@ -2090,9 +2099,24 @@
       "lem:ft-convolution"
     ],
     "statementNotes": {
-      "prop:reconstruction": "The source proves a bijection between the retained matching fibre and restoration packets and an exact cardinality by locally pointed corner coefficients. The displayed endpoint-assignment product uses a new edge kernel and is not the literal statement of that packet count.",
-      "cor:raney-reconstruction": "The Raney coefficient and the marked restoration count are formal ingredients. The finite sum over complete color paths and the grouped marking multiplier are not asserted by these declarations alone.",
+      "prop:reconstruction": "The endpoint product counts the actual retained matching fibre. The packet bijection and local pointing counts implement the restoration choices.",
+      "cor:raney-reconstruction": "The unpointed Fuss–Catalan power coefficient and the local pointing count supply the Raney factors in the finite reconstruction sum.",
       "lem:ft-convolution": "These results count the retained fibre by local corner data and give an estimate for sums on a constrained face. The exact November face convolution also inserts its aggregated edge kernels."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/RetainedEndpointKernel.lean",
+    "name": "natCard_fibre_eq_endpointDiagramCount",
+    "labels": [
+      "prop:reconstruction"
+    ],
+    "role": "proof",
+    "note": "The actual retained matching fibre has cardinality equal to the endpoint kernel product summed over assignments and face allocations.",
+    "statementLabels": [
+      "prop:reconstruction"
+    ],
+    "statementNotes": {
+      "prop:reconstruction": "The endpoint product counts the actual retained matching fibre. The packet bijection and local pointing counts implement the restoration choices."
     }
   },
   {
@@ -2107,7 +2131,7 @@
       "prop:reconstruction"
     ],
     "statementNotes": {
-      "prop:reconstruction": "The source proves a bijection between the retained matching fibre and restoration packets and an exact cardinality by locally pointed corner coefficients. The displayed endpoint-assignment product uses a new edge kernel and is not the literal statement of that packet count."
+      "prop:reconstruction": "The endpoint product counts the actual retained matching fibre. The packet bijection and local pointing counts implement the restoration choices."
     }
   },
   {
@@ -2125,22 +2149,7 @@
     ],
     "statementNotes": {
       "lem:raney-powers": "The closed power-series coefficient is the displayed Raney number. The Lean theorem is stated over an arbitrary characteristic-zero field.",
-      "cor:raney-reconstruction": "The Raney coefficient and the marked restoration count are formal ingredients. The finite sum over complete color paths and the grouped marking multiplier are not asserted by these declarations alone."
-    }
-  },
-  {
-    "file": "GinibreProducts/Ribbon/MarkedRaney.lean",
-    "name": "coeff_marked_raney",
-    "labels": [
-      "cor:raney-reconstruction"
-    ],
-    "role": "proof",
-    "note": "The coefficient after pointing one specified corner is the Raney number times the marking multiplier.",
-    "statementLabels": [
-      "cor:raney-reconstruction"
-    ],
-    "statementNotes": {
-      "cor:raney-reconstruction": "The Raney coefficient and the marked restoration count are formal ingredients. The finite sum over complete color paths and the grouped marking multiplier are not asserted by these declarations alone."
+      "cor:raney-reconstruction": "The unpointed Fuss–Catalan power coefficient and the local pointing count supply the Raney factors in the finite reconstruction sum."
     }
   },
   {
@@ -2164,7 +2173,7 @@
       "lem:agg-color-identity"
     ],
     "statementNotes": {
-      "lem:agg-color-identity": "The two-state matrix square and trace sum give the local identity in the manuscript. The related graph-level factorization uses the earlier decoration variables."
+      "lem:agg-color-identity": "The two-state local sums and their product give the critical color factor for the actual typical retained diagrams."
     }
   },
   {
@@ -2179,7 +2188,7 @@
       "lem:agg-color-identity"
     ],
     "statementNotes": {
-      "lem:agg-color-identity": "The two-state matrix square and trace sum give the local identity in the manuscript. The related graph-level factorization uses the earlier decoration variables."
+      "lem:agg-color-identity": "The two-state local sums and their product give the critical color factor for the actual typical retained diagrams."
     }
   },
   {
@@ -2194,7 +2203,7 @@
       "lem:agg-color-identity"
     ],
     "statementNotes": {
-      "lem:agg-color-identity": "The two-state matrix square and trace sum give the local identity in the manuscript. The related graph-level factorization uses the earlier decoration variables."
+      "lem:agg-color-identity": "The two-state local sums and their product give the critical color factor for the actual typical retained diagrams."
     }
   },
   {
@@ -2328,7 +2337,7 @@
       "rt-edge-exact"
     ],
     "statementNotes": {
-      "rt-edge-exact": "The exact resolvent coefficient is a finite sum of transition-matrix powers. The existing contour proof counts restored chain forests using the lower-turn block representation."
+      "rt-edge-exact": "The kernel coefficient is a finite path sum. The endpoint count uses the actual product of the two side coefficients."
     }
   },
   {
@@ -2343,7 +2352,7 @@
       "rt-edge-exact"
     ],
     "statementNotes": {
-      "rt-edge-exact": "The exact resolvent coefficient is a finite sum of transition-matrix powers. The existing contour proof counts restored chain forests using the lower-turn block representation."
+      "rt-edge-exact": "The kernel coefficient is a finite path sum. The endpoint count uses the actual product of the two side coefficients."
     }
   },
   {
@@ -2358,7 +2367,7 @@
       "rt-edge-exact"
     ],
     "statementNotes": {
-      "rt-edge-exact": "The exact resolvent coefficient is a finite sum of transition-matrix powers. The existing contour proof counts restored chain forests using the lower-turn block representation."
+      "rt-edge-exact": "The kernel coefficient is a finite path sum. The endpoint count uses the actual product of the two side coefficients."
     }
   },
   {

@@ -1,13 +1,13 @@
 {
   "status": "passed",
-  "originalSha256": "b4eba58d9d0a53375027eba5ab668520e6674f4baece78e2a92a7a7745ba7951",
-  "annotatedSha256": "7731bc85bf03b612c17c5f20c9cd21ed2fcfc61036a2bf3780afa5af7f3824e3",
-  "recoveredOriginalSha256": "b4eba58d9d0a53375027eba5ab668520e6674f4baece78e2a92a7a7745ba7951",
+  "originalSha256": "fbe91cd42a91c3ca656d7bb04a3c9bec1c3f55311386a3a9ee179d02a2e1945c",
+  "annotatedSha256": "0c252c2e29467ebbf52a9ce8e34275e34fd8d63b1755a85d3523c5af61bfdcb4",
+  "recoveredOriginalSha256": "fbe91cd42a91c3ca656d7bb04a3c9bec1c3f55311386a3a9ee179d02a2e1945c",
   "originalRecoveredExactly": true,
   "byteExactRecovery": true,
   "mathematicalContentChanged": false,
   "statementCount": 37,
-  "annotationCount": 119,
+  "annotationCount": 120,
   "statements": [
     {
       "id": "thm:main",
@@ -116,7 +116,7 @@
       ]
     },
     {
-      "id": "paper-statement-138",
+      "id": "paper-statement-139",
       "number": "3.2",
       "references": []
     },
@@ -140,7 +140,7 @@
       "id": "lem:chain-piece-full",
       "number": "3.5",
       "references": [
-        "GinibreProducts.Decorations.LiteralOpenChainCounting.cast_natCard_actualCornerForests_list"
+        "GinibreProducts.Ribbon.RetainedTracePacket.planPartSeries_eq_internal"
       ]
     },
     {
@@ -151,7 +151,7 @@
       ]
     },
     {
-      "id": "paper-statement-179",
+      "id": "paper-statement-180",
       "number": "3.7",
       "references": [
         "GinibreProducts.edgeTransfer",
@@ -162,25 +162,26 @@
       "id": "rt-edge-exact",
       "number": "3.8",
       "references": [
-        "GinibreProducts.Decorations.LiteralOpenChainCounting.cast_natCard_middleForestFamily",
+        "GinibreProducts.Ribbon.RetainedTracePacket.sum_pathCoeff_eq_kernel",
         "GinibreProducts.edgeTransfer_det_isUnit",
         "GinibreProducts.edgeTransfer_constantCoeff_pow",
         "GinibreProducts.bivariateCoeff_edgeKernel_eq_sum"
       ]
     },
     {
-      "id": "paper-statement-205",
+      "id": "paper-statement-206",
       "number": "3.9",
       "references": [
-        "GinibreProducts.Decorations.MixedGraphDecoration",
-        "GinibreProducts.Decorations.MixedGraphEdgeData"
+        "GinibreProducts.Ribbon.EdgeSubdivisionColors.EndpointAssignment",
+        "GinibreProducts.EdgeState"
       ]
     },
     {
       "id": "lem:local-marking",
       "number": "3.10",
       "references": [
-        "GinibreProducts.Ribbon.natCard_pointedCorner_eq_coeff_derivative",
+        "GinibreProducts.Ribbon.natCard_pointedCornerContourAtPeaks",
+        "GinibreProducts.Limits.RetainedGraphIntegral.weightedMarkedCorner_eq_derivative",
         "GinibreProducts.Ribbon.RetainedCornerForestDecoder.Packet.markPositionEquiv"
       ]
     },
@@ -190,6 +191,7 @@
       "references": [
         "GinibreProducts.Ribbon.TraceRetainedClassFibre.fibreEquivPacketAt",
         "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre",
+        "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre_eq_endpointDiagramCount",
         "GinibreProducts.Ribbon.RetainedTracePacket.natCard_packetAt"
       ]
     },
@@ -197,10 +199,9 @@
       "id": "cor:raney-reconstruction",
       "number": "3.12",
       "references": [
-        "GinibreProducts.Ribbon.natCard_pointedCorner_eq_coeff_derivative",
+        "GinibreProducts.Ribbon.natCard_pointedCornerContourAtPeaks",
         "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre",
-        "GinibreProducts.coeff_fussCatalanSeriesOver_pow_closed",
-        "GinibreProducts.Ribbon.coeff_marked_raney"
+        "GinibreProducts.coeff_fussCatalanSeriesOver_pow_closed"
       ]
     },
     {
@@ -244,8 +245,8 @@
       "id": "lem:aggregated-edge-estimates",
       "number": "4.5",
       "references": [
-        "GinibreProducts.bivariateFussRegular_coefficient_bound_all",
-        "GinibreProducts.bivariateFussMultiplier_coefficient_bound_all",
+        "GinibreProducts.Estimates.edgeRegular_coefficient_bound",
+        "GinibreProducts.Estimates.edgeSingular_mul_bound",
         "GinibreProducts.Limits.psiCoefficientConvolution_error"
       ]
     },
@@ -253,10 +254,10 @@
       "id": "lem:agg-color-identity",
       "number": "5.1",
       "references": [
-        "GinibreProducts.Decorations.localDecorationMass_trivalent",
-        "GinibreProducts.Decorations.markedBivalentColorMass_sum",
-        "GinibreProducts.Decorations.markedRetainedGraphMass_eq_prod_vertex",
-        "GinibreProducts.Decorations.markedRetainedGraphMass_leading",
+        "GinibreProducts.Decorations.trivalent_endpointColorSum",
+        "GinibreProducts.Decorations.markedBivalent_endpointColorSum",
+        "GinibreProducts.Decorations.retainedEndpointCriticalWeight_eq_darts",
+        "GinibreProducts.Decorations.retained_endpoint_critical_factors_sum",
         "GinibreProducts.Decorations.criticalVertexMatrix_sq",
         "GinibreProducts.Decorations.criticalVertexMatrix_trace_sum",
         "GinibreProducts.Decorations.criticalGraphColorSum"
@@ -266,16 +267,15 @@
       "id": "lem:agg-uniform-colors",
       "number": "5.2",
       "references": [
-        "GinibreProducts.nat_mul_mixedFaceConvolution_le",
-        "GinibreProducts.Decorations.retainedGraphMass_eq_prod_localDecorationMass",
-        "GinibreProducts.Decorations.retainedGraphWeight_eq_prod_vertex"
+        "GinibreProducts.Limits.markedCornerGraphSum_le_prod_binomial",
+        "GinibreProducts.Decorations.sum_endpointAssignment_le"
       ]
     },
     {
       "id": "lem:ft-convolution",
       "number": "5.3",
       "references": [
-        "GinibreProducts.side_convolution_estimate",
+        "GinibreProducts.Limits.markedCornerFaceSum_le_binomial",
         "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre"
       ]
     },
@@ -283,7 +283,7 @@
       "id": "lem:ft-side-limit",
       "number": "5.4",
       "references": [
-        "GinibreProducts.side_convolution_estimate",
+        "GinibreProducts.Limits.markedCornerBoundarySum_compact_bound",
         "GinibreProducts.Limits.raw_singularWeight_error",
         "GinibreProducts.Limits.RetainedGraphIntegral.integral",
         "GinibreProducts.Limits.RetainedGraphIntegral.integral_scale"
@@ -293,8 +293,9 @@
       "id": "thm:ft-fixed-limit",
       "number": "5.5",
       "references": [
+        "GinibreProducts.RetainedDiagramComparison.diagramTerm_uniformlyCloseOn_endpointProfile",
         "GinibreProducts.Limits.raw_singularWeight_error",
-        "GinibreProducts.Decorations.markedRetainedGraphMass_leading",
+        "GinibreProducts.Decorations.retained_endpoint_critical_factors_sum",
         "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.edge_eq_leading_iff"
       ]
     },
@@ -311,10 +312,10 @@
       "id": "thm:ft-uniform-tail",
       "number": "5.7",
       "references": [
-        "GinibreProducts.ActualPositiveCounts.positiveDefectCounts",
-        "GinibreProducts.Limits.ActualFixedDefect.eventuallyModerateDominated_of_counts",
+        "GinibreProducts.RetainedDiagramComparison.defectTerm_eq_sum_endpointDiagramCounts",
+        "GinibreProducts.RetainedDiagramComparison.retainedEndpointModerateDominated",
         "GinibreProducts.Ribbon.connectedGraphDefectImage_high_tail_uniformly_small",
-        "GinibreProducts.Limits.ActualFixedDefect.uniformImageTails_of_counts",
+        "GinibreProducts.DefectTruncation.uniformImageTails_of_eventuallyModerateDominated",
         "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres"
       ]
     },

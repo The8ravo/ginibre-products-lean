@@ -108,31 +108,21 @@ lemma matchedPower_normalized_error {N K n : ℕ} (hN : 0 < N) (hK : 0 < K) :
     |(matchedPower K n : ℝ) / edgeScale N 1 - (n : ℝ) / edgeScale N K| <
       1 / edgeScale N 1 := by
   have hsK := edgeScale_pos hN hK
-  have hs1 := edgeScale_pos hN (by decide : 0 < (1 : ℕ))
-  have hid : (matchRatio K * (n : ℝ)) / edgeScale N 1 =
-      (n : ℝ) / edgeScale N K := by
-    apply (div_eq_div_iff hs1.ne' hsK.ne').mpr
-    calc
-      matchRatio K * (n : ℝ) * edgeScale N K =
-          (n : ℝ) * (matchRatio K * edgeScale N K) := by ring
-      _ = (n : ℝ) * edgeScale N 1 := by rw [edgeScale_matchRatio hK]
-  calc
-    _ = |(matchedPower K n : ℝ) - matchRatio K * (n : ℝ)| / edgeScale N 1 := by
-      rw [← hid, ← sub_div, abs_div, abs_of_pos hs1]
-    _ < 1 / edgeScale N 1 := div_lt_div_of_pos_right (matchedPower_error hK) hs1
+  have hs1 := edgeScale_pos hN Nat.one_pos
+  have hid : (matchRatio K * (n : ℝ)) / edgeScale N 1 = (n : ℝ) / edgeScale N K := by
+    rw [div_eq_div_iff hs1.ne' hsK.ne', ← edgeScale_matchRatio (N := N) hK]
+    ring
+  rw [← hid, ← sub_div, abs_div, abs_of_pos hs1]
+  exact div_lt_div_of_pos_right (matchedPower_error hK) hs1
 
 lemma powerWindow_sum_bounds {s N K : ℕ} {ε M : ℝ} {n : Fin s → ℕ}
     (hN : 0 < N) (hK : 0 < K) (hw : powerWindow N K ε M n) :
     (s : ℝ) * ε * edgeScale N K ≤ ∑ j, (n j : ℝ) ∧
     (∑ j, (n j : ℝ)) ≤ (s : ℝ) * M * edgeScale N K := by
   have hscale := edgeScale_pos hN hK
-  constructor
-  · calc
-      _ = ∑ _j : Fin s, ε * edgeScale N K := by simp [mul_assoc]
-      _ ≤ ∑ j, (n j : ℝ) := Finset.sum_le_sum (fun j _ => (le_div_iff₀ hscale).mp (hw j).2.1)
-  · calc
-      _ ≤ ∑ _j : Fin s, M * edgeScale N K := Finset.sum_le_sum (fun j _ => (div_le_iff₀ hscale).mp (hw j).2.2)
-      _ = _ := by simp [mul_assoc]
+  simpa [mul_assoc] using And.intro
+    (Finset.sum_le_sum (s := Finset.univ) fun j _ => (le_div_iff₀ hscale).mp (hw j).2.1)
+    (Finset.sum_le_sum (s := Finset.univ) fun j _ => (div_le_iff₀ hscale).mp (hw j).2.2)
 
 end
 end GinibreProducts

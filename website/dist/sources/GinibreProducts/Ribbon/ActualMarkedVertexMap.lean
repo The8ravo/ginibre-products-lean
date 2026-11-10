@@ -1,19 +1,28 @@
-import GinibreProducts.Ribbon.ActualMapClass
-import GinibreProducts.Ribbon.MarkedVertexDegreeBounds
+import GinibreProducts.Ribbon.FlagIso
+import Mathlib.Data.Fintype.Card
+import Lean.Elab.Tactic.Omega
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 Actual marked flag maps with retained marked degree-two vertices.
 
-A face mark is an indexed oriented flag, as in `MarkedMap`.  Its supporting
+A face mark is an indexed oriented flag. Its supporting
 vertex is the actual vertex quotient of that flag.  Every degree-two vertex
 must support a mark; unmarked vertices therefore have degree at least three.
 Distinct marks lie on distinct faces, but they may have one supporting vertex.
-This is a larger model than the fully suppressed `MarkedMap` model.
 -/
 
 set_option autoImplicit false
 
 namespace GinibreProducts.Ribbon.ActualMapClass
+
+/-- A convenient fixed flag set of cardinal `4 E`. -/
+abbrev StandardFlags (E : ℕ) := Fin (2 * E) × Bool
+
+theorem card_standardFlags (E : ℕ) :
+    Fintype.card (StandardFlags E) = 4 * E := by
+  simp [StandardFlags, Fintype.card_prod]; omega
 
 /-- An actual map in which marked degree-two vertices remain in `E` and `V`. -/
 structure RetainedMarkedMap (E s V : ℕ) where
@@ -40,10 +49,11 @@ include A
 def markVertex (j : Fin s) : A.map.toMultigraph.Vertex :=
   Quotient.mk A.map.vertexSetoid (A.marks j)
 
-noncomputable def degreeData : MarkedVertexDegreeData A.map.toMultigraph.Vertex :=
-  A.map.toMultigraph.markedVertexDegreeData A.minDegree
+private noncomputable def bivalentVertices : Finset A.map.toMultigraph.Vertex := by
+  classical
+  exact Finset.univ.filter (fun v => A.map.toMultigraph.degree v = 2)
 
-noncomputable def bivalentCount : ℕ := A.degreeData.bivalentCount
+noncomputable def bivalentCount : ℕ := A.bivalentVertices.card
 
 theorem edgeCount_eq : A.map.toMultigraph.edgeCount = E := by
   have hhalf : Fintype.card A.map.toMultigraph.Dart = 2 * E := by
@@ -58,105 +68,173 @@ theorem vertexCount_eq : Fintype.card A.map.toMultigraph.Vertex = V := by
   change Nat.card A.map.toMultigraph.Vertex = V at h
   rwa [Nat.card_eq_fintype_card] at h
 
-theorem defect_eq : A.degreeData.defect = (E : ℤ) - (V : ℤ) := by
-  change (A.map.toMultigraph.edgeCount : ℤ) -
-    (Fintype.card A.map.toMultigraph.Vertex : ℤ) = _
-  rw [A.edgeCount_eq, A.vertexCount_eq]
+private theorem degree_sum_int :
+    ∑ v : A.map.toMultigraph.Vertex, (A.map.toMultigraph.degree v : ℤ) = 2 * (E : ℤ) := by
+  calc
+    _ = 2 * (A.map.toMultigraph.edgeCount : ℤ) := by exact_mod_cast A.map.toMultigraph.handshaking
+    _ = _ := congrArg (fun n : ℕ => (2 : ℤ) * n) A.edgeCount_eq
+
+private theorem sum_degree_sub_two :
+    (∑ v : A.map.toMultigraph.Vertex, ((A.map.toMultigraph.degree v : ℤ) - 2)) =
+      2 * ((E : ℤ) - V) := by
+  rw [Finset.sum_sub_distrib, A.degree_sum_int]
+  simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, A.vertexCount_eq]
+  omega
+
+private theorem degree_sub_two_nonneg (v : A.map.toMultigraph.Vertex) :
+    0 ≤ (A.map.toMultigraph.degree v : ℤ) - 2 :=
+  sub_nonneg.mpr (by exact_mod_cast A.minDegree v)
+
+private noncomputable def markedVertices : Finset A.map.toMultigraph.Vertex := by
+  classical
+  exact Finset.univ.image A.markVertex
+
+private theorem bivalentVertices_subset_markedVertices :
+    A.bivalentVertices ⊆ A.markedVertices := by
+  classical
+  intro v hv
+  obtain ⟨j, hj⟩ := A.degreeTwoMarked v (Finset.mem_filter.mp hv).2
+  exact Finset.mem_image.mpr ⟨j, Finset.mem_univ j, hj⟩
+
+private theorem markedVertices_card_le : A.markedVertices.card ≤ s := by
+  classical
+  simpa only [markedVertices, Finset.card_univ, Fintype.card_fin] using
+    (Finset.card_image_le (s := Finset.univ) (f := A.markVertex))
 
 /-- Every bivalent vertex consumes at least one indexed face mark. -/
 theorem bivalentCount_le_marks : A.bivalentCount ≤ s :=
-  A.degreeData.bivalentCount_le_of_support A.markVertex A.degreeTwoMarked
+  (Finset.card_le_card A.bivalentVertices_subset_markedVertices).trans A.markedVertices_card_le
+
+theorem bivalentCount_eq_marks_iff : A.bivalentCount = s ↔
+    (∀ j, A.map.toMultigraph.degree (A.markVertex j) = 2) ∧
+      Function.Injective A.markVertex := by
+  classical
+  have hsubset := A.bivalentVertices_subset_markedVertices
+  constructor
+  · intro hb
+    have hcard : A.markedVertices.card = s := by
+      have := Finset.card_le_card hsubset
+      have := A.markedVertices_card_le
+      unfold bivalentCount at hb
+      omega
+    have hsets : A.bivalentVertices = A.markedVertices :=
+      Finset.eq_of_subset_of_card_le hsubset (by simpa only [hcard, bivalentCount] using hb.ge)
+    have hinj := (Finset.card_image_iff (s := Finset.univ) (f := A.markVertex)).mp
+      (by simpa only [markedVertices, Finset.card_univ, Fintype.card_fin] using hcard)
+    refine ⟨fun j => ?_, fun i j h => hinj (Finset.mem_univ i) (Finset.mem_univ j) h⟩
+    have hj : A.markVertex j ∈ A.bivalentVertices := by
+      rw [hsets]
+      exact Finset.mem_image_of_mem _ (Finset.mem_univ j)
+    exact (Finset.mem_filter.mp hj).2
+  · rintro ⟨htwo, hinj⟩
+    have heq : A.bivalentVertices = A.markedVertices := by
+      apply Finset.Subset.antisymm hsubset
+      intro v hv
+      obtain ⟨j, _, rfl⟩ := Finset.mem_image.mp hv
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, htwo j⟩
+    rw [bivalentCount, heq, markedVertices, Finset.card_image_of_injective _ hinj,
+      Finset.card_univ, Fintype.card_fin]
 
 /-- A vertex supporting no indexed mark has degree at least three. -/
 theorem unmarked_minDegree_three (v : A.map.Vertex)
     (hunmarked : ∀ j, A.markVertex j ≠ v) : 3 ≤ A.map.toMultigraph.degree v := by
-  have hmin := A.minDegree v
   by_contra h
-  have htwo : A.map.toMultigraph.degree v = 2 := by omega
-  obtain ⟨j, hj⟩ := A.degreeTwoMarked v htwo
+  have := A.minDegree v
+  obtain ⟨j, hj⟩ := A.degreeTwoMarked v (by omega)
   exact hunmarked j hj
 
 theorem defect_nonneg : 0 ≤ (E : ℤ) - (V : ℤ) := by
-  have h := A.degreeData.defect_nonneg
-  rwa [A.defect_eq] at h
+  have h : 0 ≤ ∑ v : A.map.toMultigraph.Vertex, ((A.map.toMultigraph.degree v : ℤ) - 2) :=
+    Finset.sum_nonneg fun v _ => A.degree_sub_two_nonneg v
+  rw [A.sum_degree_sub_two] at h
+  omega
 
 theorem defect_eq_zero_iff :
     (E : ℤ) - (V : ℤ) = 0 ↔ ∀ v, A.map.toMultigraph.degree v = 2 := by
-  have h := A.degreeData.defect_eq_zero_iff
-  rw [A.defect_eq] at h
-  exact h
+  have h := Finset.sum_eq_zero_iff_of_nonneg
+    (s := (Finset.univ : Finset A.map.toMultigraph.Vertex)) (fun v _ => A.degree_sub_two_nonneg v)
+  rw [A.sum_degree_sub_two] at h
+  constructor
+  · intro hz v
+    have := h.mp (by omega) v (Finset.mem_univ v)
+    omega
+  · intro htwo
+    have := h.mpr (fun v _ => by simp [htwo v])
+    omega
 
-/-- A connected noncycle map has positive defect; the excluded sector is
-stated by its actual incidence degrees. -/
+/-- Positive defect is the sector with some vertex of degree greater than two. -/
 theorem defect_pos_of_not_all_degree_two
     (hnoncycle : ¬ ∀ v, A.map.toMultigraph.degree v = 2) :
-    0 < (E : ℤ) - (V : ℤ) := by
-  have h := A.degreeData.defect_pos_iff_not_all_degree_two.mpr hnoncycle
-  rwa [A.defect_eq] at h
+    0 < (E : ℤ) - (V : ℤ) :=
+  lt_of_le_of_ne A.defect_nonneg (fun h => hnoncycle (A.defect_eq_zero_iff.mp h.symm))
+
+/-- The deficit counts the excess of the higher vertex degrees over three. -/
+theorem deficit_identity :
+    3 * ((E : ℤ) - (V : ℤ)) + (A.bivalentCount : ℤ) - E =
+      ∑ v ∈ Finset.univ.filter (fun v : A.map.toMultigraph.Vertex => 3 ≤ A.map.toMultigraph.degree v),
+        ((A.map.toMultigraph.degree v : ℤ) - 3) := by
+  classical
+  have hpoint (v : A.map.toMultigraph.Vertex) :
+      (if 3 ≤ A.map.toMultigraph.degree v then (A.map.toMultigraph.degree v : ℤ) - 3 else 0) =
+        ((A.map.toMultigraph.degree v : ℤ) - 3) +
+          (if A.map.toMultigraph.degree v = 2 then 1 else 0) := by
+    by_cases hv : A.map.toMultigraph.degree v = 2
+    · simp [hv]
+    · have := A.minDegree v
+      simp [hv, show 3 ≤ A.map.toMultigraph.degree v by omega]
+  have hb : (∑ v : A.map.toMultigraph.Vertex, if A.map.toMultigraph.degree v = 2 then (1 : ℤ) else 0) =
+      (A.bivalentCount : ℤ) := by
+    rw [← Finset.sum_filter]
+    simp [bivalentCount, bivalentVertices]
+  rw [Finset.sum_filter]
+  simp_rw [hpoint]
+  rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, A.degree_sum_int, hb]
+  simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, A.vertexCount_eq]
+  omega
+
+private theorem deficitTerm_nonneg {v : A.map.toMultigraph.Vertex} (hv : 3 ≤ A.map.toMultigraph.degree v) :
+    0 ≤ (A.map.toMultigraph.degree v : ℤ) - 3 :=
+  sub_nonneg.mpr (by exact_mod_cast hv)
 
 theorem edge_le_three_defect_add_bivalent :
     (E : ℤ) ≤ 3 * ((E : ℤ) - (V : ℤ)) + (A.bivalentCount : ℤ) := by
-  have h := A.degreeData.edge_le_three_defect_add_bivalent
-  change (A.map.toMultigraph.edgeCount : ℤ) ≤ _ at h
-  rwa [A.edgeCount_eq, A.defect_eq] at h
+  rw [← sub_nonneg, A.deficit_identity]
+  exact Finset.sum_nonneg fun _ hv => A.deficitTerm_nonneg (Finset.mem_filter.mp hv).2
 
 theorem vertex_le_two_defect_add_bivalent :
     (V : ℤ) ≤ 2 * ((E : ℤ) - (V : ℤ)) + (A.bivalentCount : ℤ) := by
-  have h := A.degreeData.vertex_le_two_defect_add_bivalent
-  rwa [A.vertexCount_eq, A.defect_eq] at h
+  have := A.edge_le_three_defect_add_bivalent
+  omega
 
 theorem edge_le_three_defect_add_marks :
     (E : ℤ) ≤ 3 * ((E : ℤ) - (V : ℤ)) + s := by
-  have h := A.edge_le_three_defect_add_bivalent
-  have hb := A.bivalentCount_le_marks
+  have := A.edge_le_three_defect_add_bivalent
+  have := A.bivalentCount_le_marks
   omega
 
 theorem vertex_le_two_defect_add_marks :
     (V : ℤ) ≤ 2 * ((E : ℤ) - (V : ℤ)) + s := by
-  have h := A.vertex_le_two_defect_add_bivalent
-  have hb := A.bivalentCount_le_marks
+  have := A.vertex_le_two_defect_add_bivalent
+  have := A.bivalentCount_le_marks
   omega
-
-theorem deficit_identity :
-    3 * ((E : ℤ) - (V : ℤ)) + (A.bivalentCount : ℤ) - E =
-      ∑ v ∈ A.degreeData.higherVertices, ((A.map.toMultigraph.degree v : ℤ) - 3) := by
-  have h := A.degreeData.three_defect_add_bivalent_sub_edge_eq_sum
-  change 3 * A.degreeData.defect + (A.bivalentCount : ℤ) -
-    (A.map.toMultigraph.edgeCount : ℤ) = _ at h
-  rwa [A.defect_eq, A.edgeCount_eq] at h
 
 theorem trivalent_higher_iff_edge_eq :
     (∀ v, 3 ≤ A.map.toMultigraph.degree v → A.map.toMultigraph.degree v = 3) ↔
       (E : ℤ) = 3 * ((E : ℤ) - (V : ℤ)) + (A.bivalentCount : ℤ) := by
-  have h := A.degreeData.edge_eq_three_defect_add_bivalent_iff
-  change (A.map.toMultigraph.edgeCount : ℤ) =
-    3 * A.degreeData.defect + (A.bivalentCount : ℤ) ↔ _ at h
-  rw [A.edgeCount_eq, A.defect_eq] at h
-  exact h.symm
-
-/-- The old fully suppressed model embeds by retaining its actual flags. -/
-def ofFullySuppressed (B : MarkedMap E s V) : RetainedMarkedMap E s V where
-  map := B.map
-  marks := B.marks
-  connected := B.connected
-  vertexCount := B.vertexCount
-  halfedgeCount := B.halfedgeCount
-  minDegree v := Nat.le_trans (by decide : 2 ≤ 3) (B.minDegree v)
-  distinctMarks := B.distinctMarks
-  everyFaceMarked := B.everyFaceMarked
-  degreeTwoMarked v hv := by have h := B.minDegree v; omega
-
-/-- If no degree-two vertex remains, this is literally an old `MarkedMap`. -/
-def toFullySuppressed (hno : ∀ v, A.map.toMultigraph.degree v ≠ 2) :
-    MarkedMap E s V where
-  map := A.map
-  marks := A.marks
-  connected := A.connected
-  vertexCount := A.vertexCount
-  halfedgeCount := A.halfedgeCount
-  minDegree v := by have hm := A.minDegree v; have hn := hno v; omega
-  distinctMarks := A.distinctMarks
-  everyFaceMarked := A.everyFaceMarked
+  classical
+  let S := Finset.univ.filter (fun v : A.map.toMultigraph.Vertex => 3 ≤ A.map.toMultigraph.degree v)
+  have hterm : ∀ v ∈ S, 0 ≤ (A.map.toMultigraph.degree v : ℤ) - 3 :=
+    fun _ hv => A.deficitTerm_nonneg (Finset.mem_filter.mp hv).2
+  have hs := Finset.sum_eq_zero_iff_of_nonneg hterm
+  have hdef := A.deficit_identity
+  change _ = ∑ v ∈ S, ((A.map.toMultigraph.degree v : ℤ) - 3) at hdef
+  constructor
+  · intro h
+    have := hs.mpr (fun v hv => by simp [h v (Finset.mem_filter.mp hv).2])
+    omega
+  · intro h v hv
+    have := hs.mp (by omega) v (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hv⟩)
+    omega
 
 omit A in
 private theorem map_ext {α : Type*} {M N : FlagMap α}

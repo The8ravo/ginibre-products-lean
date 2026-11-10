@@ -1,4 +1,5 @@
-import GinibreProducts.Cumulants.PairingComponents
+import GinibreProducts.Cumulants.Finite
+import GinibreProducts.Cumulants.FaceConnectivity
 import Mathlib.Logic.Equiv.Prod
 
 /-!
@@ -134,36 +135,12 @@ theorem decoratedMatchingWeight_assemble (P : Finpartition t)
       ∏ B : P.parts, decoratedMatchingWeight edgeWeight (A B) := by
   classical
   unfold decoratedMatchingWeight
-  change (∏ x : FaceSlots S t,
-      if totalSlot x < totalSlot ((glueMatching P (fun B => (A B).1)).partner x) then
-        edgeWeight
-          (labelledSlot ((faceLabelsEquiv P).symm (fun B => (A B).2)) x)
-          (labelledSlot ((faceLabelsEquiv P).symm (fun B => (A B).2))
-            ((glueMatching P (fun B => (A B).1)).partner x)) else 1) = _
-  calc
-    _ = ∏ z : Σ B : P.parts, FaceSlots S B.1,
-        if totalSlot ((faceSlotsEquiv P).symm z) <
-            totalSlot ((glueMatching P (fun B => (A B).1)).partner
-              ((faceSlotsEquiv P).symm z)) then
-          edgeWeight
-            (labelledSlot ((faceLabelsEquiv P).symm (fun B => (A B).2))
-              ((faceSlotsEquiv P).symm z))
-            (labelledSlot ((faceLabelsEquiv P).symm (fun B => (A B).2))
-              ((glueMatching P (fun B => (A B).1)).partner
-                ((faceSlotsEquiv P).symm z))) else 1 := by
-      exact (Fintype.prod_equiv (faceSlotsEquiv (S := S) P).symm _ _
-        (fun _ => rfl)).symm
-    _ = ∏ B : P.parts, ∏ x : FaceSlots S B.1,
-        if totalSlot x < totalSlot ((A B).1.partner x) then
-          edgeWeight (labelledSlot (A B).2 x)
-            (labelledSlot (A B).2 ((A B).1.partner x)) else 1 := by
-      rw [Fintype.prod_sigma]
-      apply Fintype.prod_congr
-      intro B
-      apply Fintype.prod_congr
-      intro x
-      rw [faceSlotsEquiv_symm_apply, glueMatching_partner_blockEmbedding]
-      simp only [totalSlot_blockEmbedding, labelledSlot_assembled_block]
+  rw [← Fintype.prod_sigma']
+  symm
+  apply Fintype.prod_equiv (faceSlotsEquiv (S := S) P).symm
+  rintro ⟨B, x⟩
+  simp only [assembleDecoratedMatching, faceSlotsEquiv_symm_apply,
+    glueMatching_partner_blockEmbedding, totalSlot_blockEmbedding, labelledSlot_assembled_block]
 
 /-- A scalar factor determined independently by the label on each face. -/
 def faceLabelWeight (faceWeight : ∀ i, L i → R) (l : FaceLabels L t) : R :=
@@ -176,20 +153,11 @@ theorem faceLabelWeight_assemble (P : Finpartition t)
       ∏ B : P.parts, faceLabelWeight faceWeight (l B) := by
   classical
   unfold faceLabelWeight
-  calc
-    _ = ∏ z : Σ B : P.parts, B.1,
-        faceWeight (P.equivSigmaParts.symm z).1
-          (((faceLabelsEquiv P).symm l) (P.equivSigmaParts.symm z)) := by
-      exact (Fintype.prod_equiv P.equivSigmaParts.symm _ _ (fun _ => rfl)).symm
-    _ = ∏ B : P.parts, ∏ i : B.1, faceWeight i.1 (l B i) := by
-      rw [Fintype.prod_sigma]
-      apply Fintype.prod_congr
-      intro B
-      apply Fintype.prod_congr
-      intro i
-      change faceWeight i.1 (((faceLabelsEquiv P).symm l)
-        ⟨i.1, P.subset B.2 i.2⟩) = _
-      rw [faceLabelsEquiv_symm_apply_block]
+  rw [← Fintype.prod_sigma']
+  symm
+  apply Fintype.prod_equiv P.equivSigmaParts.symm
+  rintro ⟨B, i⟩
+  exact congrArg (faceWeight i.1) (faceLabelsEquiv_symm_apply_block P l B i).symm
 
 /-- Include a face-local factor, such as trace normalization or a closing constraint. -/
 def weightedDecoratedMatchingWeight
@@ -211,99 +179,6 @@ theorem weightedDecoratedMatchingWeight_assemble (P : Finpartition t)
   rw [faceLabelWeight_assemble, decoratedMatchingWeight_assemble, Finset.prod_mul_distrib]
 
 variable [∀ i, Fintype (L i)]
-
-omit [LinearOrder (Sigma S)] in
-/-- Sum any explicitly multiplicative decorated weight using the constructed decomposition. -/
-theorem sum_decoratedMatching_eq_partitionSum_of_assembly {R : Type*} [CommSemiring R]
-    (weight : ∀ u : Finset ι, DecoratedMatching S L u → R)
-    (hweight : ∀ (u : Finset ι) (P : Finpartition u)
-      (A : ∀ B : P.parts, DecoratedMatching S L B.1),
-      weight u (assembleDecoratedMatching P A) = ∏ B : P.parts, weight B.1 (A B))
-    (t : Finset ι) :
-    (∑ D : DecoratedMatching S L t, weight t D) =
-      partitionSum (fun u => ∑ D : ConnectedDecoratedMatching S L u,
-        weight u (forgetConnectedDecoration D)) t := by
-  classical
-  calc
-    (∑ D : DecoratedMatching S L t, weight t D) =
-        ∑ A : Σ P : Finpartition t, ∀ B : P.parts, ConnectedDecoratedMatching S L B.1,
-          weight t ((decoratedDecompositionEquiv S L t).symm A) := by
-      exact (Fintype.sum_equiv (decoratedDecompositionEquiv S L t).symm
-        (fun A => weight t ((decoratedDecompositionEquiv S L t).symm A))
-        (weight t) (fun _ => rfl)).symm
-    _ = ∑ P : Finpartition t,
-        ∑ A : ∀ B : P.parts, ConnectedDecoratedMatching S L B.1,
-          ∏ B : P.parts, weight B.1 (forgetConnectedDecoration (A B)) := by
-      rw [Fintype.sum_sigma]
-      apply Fintype.sum_congr
-      intro P
-      apply Fintype.sum_congr
-      intro A
-      rw [decoratedDecompositionEquiv_symm_apply, hweight]
-    _ = partitionSum (fun u => ∑ D : ConnectedDecoratedMatching S L u,
-        weight u (forgetConnectedDecoration D)) t := by
-      exact sum_component_assemblies (ConnectedDecoratedMatching S L)
-        (fun u D => weight u (forgetConnectedDecoration D)) t
-
-/-- The finite sum over actual decorated perfect matchings. -/
-def decoratedMatchingMoment {R : Type*} [CommSemiring R]
-    (edgeWeight : Sigma (fun i => L i × S i) → Sigma (fun i => L i × S i) → R)
-    (t : Finset ι) : R :=
-  ∑ D : DecoratedMatching S L t, decoratedMatchingWeight edgeWeight D
-
-/-- The same explicit weight, summed over decorated connected matchings. -/
-def connectedDecoratedMatchingSum {R : Type*} [CommSemiring R]
-    (edgeWeight : Sigma (fun i => L i × S i) → Sigma (fun i => L i × S i) → R)
-    (t : Finset ι) : R :=
-  ∑ D : ConnectedDecoratedMatching S L t,
-    decoratedMatchingWeight edgeWeight (forgetConnectedDecoration D)
-
-/-- The moment partition identity, derived from actual decorated matchings. -/
-theorem decoratedMatchingMoment_eq_partitionSum {R : Type*} [CommSemiring R]
-    (edgeWeight : Sigma (fun i => L i × S i) → Sigma (fun i => L i × S i) → R)
-    (t : Finset ι) :
-    decoratedMatchingMoment edgeWeight t =
-      partitionSum (connectedDecoratedMatchingSum edgeWeight) t := by
-  classical
-  unfold decoratedMatchingMoment
-  calc
-    (∑ D : DecoratedMatching S L t, decoratedMatchingWeight edgeWeight D) =
-        ∑ A : Σ P : Finpartition t, ∀ B : P.parts, ConnectedDecoratedMatching S L B.1,
-          decoratedMatchingWeight edgeWeight
-            ((decoratedDecompositionEquiv S L t).symm A) := by
-      exact (Fintype.sum_equiv (decoratedDecompositionEquiv S L t).symm
-        (fun A => decoratedMatchingWeight edgeWeight
-          ((decoratedDecompositionEquiv S L t).symm A))
-        (fun D => decoratedMatchingWeight edgeWeight D) (fun _ => rfl)).symm
-    _ = ∑ P : Finpartition t,
-        ∑ A : ∀ B : P.parts, ConnectedDecoratedMatching S L B.1,
-          ∏ B : P.parts, decoratedMatchingWeight edgeWeight
-            (forgetConnectedDecoration (A B)) := by
-      rw [Fintype.sum_sigma]
-      apply Fintype.sum_congr
-      intro P
-      apply Fintype.sum_congr
-      intro A
-      rw [decoratedDecompositionEquiv_symm_apply, decoratedMatchingWeight_assemble]
-    _ = partitionSum (connectedDecoratedMatchingSum edgeWeight) t := by
-      exact sum_component_assemblies (ConnectedDecoratedMatching S L)
-        (fun _ D => decoratedMatchingWeight edgeWeight (forgetConnectedDecoration D)) t
-
-theorem decoratedMatchingMoment_satisfies_relation {R : Type*} [CommSemiring R]
-    (edgeWeight : Sigma (fun i => L i × S i) → Sigma (fun i => L i × S i) → R) :
-    SatisfiesMomentCumulantRelation (decoratedMatchingMoment edgeWeight)
-      (connectedDecoratedMatchingSum edgeWeight) :=
-  decoratedMatchingMoment_eq_partitionSum edgeWeight
-
-/-- Actual decorated matching cumulants are exactly connected decorated sums. -/
-theorem jointCumulant_decoratedMatchingMoment_eq_connectedSum
-    {R : Type*} [CommRing R]
-    (edgeWeight : Sigma (fun i => L i × S i) → Sigma (fun i => L i × S i) → R)
-    (t : Finset ι) (ht : t.Nonempty) :
-    jointCumulant (decoratedMatchingMoment edgeWeight) t =
-      connectedDecoratedMatchingSum edgeWeight t := by
-  exact jointCumulant_eq_connectedWeight
-    (decoratedMatchingMoment_eq_partitionSum edgeWeight) t ht
 
 /-- Decorated matching moments including arbitrary factors local to individual faces. -/
 def weightedDecoratedMatchingMoment {R : Type*} [CommSemiring R]
@@ -345,27 +220,19 @@ theorem weightedDecoratedMatchingMoment_eq_partitionSum {R : Type*} [CommSemirin
     (t : Finset ι) :
     weightedDecoratedMatchingMoment faceWeight edgeWeight t =
       partitionSum (weightedConnectedDecoratedMatchingSum faceWeight edgeWeight) t := by
-  exact sum_decoratedMatching_eq_partitionSum_of_assembly
-    (fun _ => weightedDecoratedMatchingWeight faceWeight edgeWeight)
-    (fun _ P A => weightedDecoratedMatchingWeight_assemble P faceWeight edgeWeight A) t
+  classical
+  let e := decoratedDecompositionEquiv S L t
+  unfold weightedDecoratedMatchingMoment partitionSum
+  rw [← Fintype.sum_equiv e.symm
+    (fun A => weightedDecoratedMatchingWeight faceWeight edgeWeight (e.symm A))
+    (weightedDecoratedMatchingWeight faceWeight edgeWeight) (fun _ => rfl), Fintype.sum_sigma]
+  apply Fintype.sum_congr
+  intro P
+  simp only [e, decoratedDecompositionEquiv_symm_apply, weightedDecoratedMatchingWeight_assemble]
+  rw [partitionProduct, ← Finset.prod_attach P.parts]
+  exact (Fintype.prod_sum (fun (B : P.parts) (D : ConnectedDecoratedMatching S L B.1) =>
+    weightedDecoratedMatchingWeight faceWeight edgeWeight (forgetConnectedDecoration D))).symm
 
-theorem weightedDecoratedMatchingMoment_satisfies_relation {R : Type*} [CommSemiring R]
-    (faceWeight : ∀ i, L i → R)
-    (edgeWeight : Sigma (fun i => L i × S i) → Sigma (fun i => L i × S i) → R) :
-    SatisfiesMomentCumulantRelation (weightedDecoratedMatchingMoment faceWeight edgeWeight)
-      (weightedConnectedDecoratedMatchingSum faceWeight edgeWeight) :=
-  weightedDecoratedMatchingMoment_eq_partitionSum faceWeight edgeWeight
-
-/-- Cumulants, including arbitrary per-face factors, are actual connected sums. -/
-theorem jointCumulant_weightedDecoratedMatchingMoment_eq_connectedSum
-    {R : Type*} [CommRing R]
-    (faceWeight : ∀ i, L i → R)
-    (edgeWeight : Sigma (fun i => L i × S i) → Sigma (fun i => L i × S i) → R)
-    (t : Finset ι) (ht : t.Nonempty) :
-    jointCumulant (weightedDecoratedMatchingMoment faceWeight edgeWeight) t =
-      weightedConnectedDecoratedMatchingSum faceWeight edgeWeight t := by
-  exact jointCumulant_eq_connectedWeight
-    (weightedDecoratedMatchingMoment_eq_partitionSum faceWeight edgeWeight) t ht
 
 end
 

@@ -1,4 +1,5 @@
 import GinibreProducts.Ribbon.FirstArrival
+import Mathlib.Logic.Equiv.Fin.Basic
 
 /-!
 # Literal intervals in a first-arrival fibre
@@ -153,33 +154,23 @@ def deletedGapPoint (i : Fin (n - 1)) :
     (gapPoint p A b a n hfirst hend j).property, ?_⟩
   exact hfirst.avoid (i.val + 1) (by omega) (by omega)
 
-theorem deletedGapPoint_injective :
-    Function.Injective (deletedGapPoint p A b a n hfirst hend) := by
-  intro i j heq
-  have hval : (p^[i.val + 1]) b = (p^[j.val + 1]) b := congrArg Subtype.val heq
-  have heq' : (gapPoint p A b a n hfirst hend ⟨i.val, by omega⟩) =
-      gapPoint p A b a n hfirst hend ⟨j.val, by omega⟩ := Subtype.ext hval
-  have h := gapPoint_injective p A b a n hb hfirst hend heq'
-  exact Fin.ext (congrArg (fun z : Fin n => z.val) h)
-
-theorem deletedGapPoint_surjective :
-    Function.Surjective (deletedGapPoint p A b a n hfirst hend) := by
-  rintro ⟨x, hx, hxnot⟩
-  obtain ⟨i, hi⟩ := gapPoint_surjective p A b a n hb hfirst hend ⟨x, hx⟩
-  have hix : (p^[i.val + 1]) b = x := congrArg Subtype.val hi
-  have hlt : i.val + 1 < n := by
-    by_contra hnot
-    have heq : i.val + 1 = n := by omega
-    have hxmem : x ∈ A := by rw [← hix, heq]; exact hfirst.hit
-    exact hxnot hxmem
-  refine ⟨⟨i.val, by omega⟩, ?_⟩
-  exact Subtype.ext hix
-
 noncomputable def deletedGapEquiv :
-    Fin (n - 1) ≃ {x : α // Arrival p A x a ∧ x ∉ A} :=
-  Equiv.ofBijective (deletedGapPoint p A b a n hfirst hend)
-    ⟨deletedGapPoint_injective p A b a n hb hfirst hend,
-      deletedGapPoint_surjective p A b a n hb hfirst hend⟩
+    Fin (n - 1) ≃ {x : α // Arrival p A x a ∧ x ∉ A} := by
+  let full := gapEquiv p A b a n hb hfirst hend
+  have h (i : Fin n) : i.val < n - 1 ↔ (full i).val ∉ A := by
+    change i.val < n - 1 ↔ (p^[i.val + 1]) b ∉ A
+    constructor
+    · intro hi
+      exact hfirst.avoid (i.val + 1) (by omega) (by omega)
+    · intro hnot
+      by_contra hi
+      have hlast : i.val + 1 = n := by have := i.isLt; omega
+      exact hnot (hlast.symm ▸ hfirst.hit)
+  let restricted : Fin (n - 1) ≃ {x : α // Arrival p A x a ∧ x ∉ A} :=
+    (Fin.castLEquiv (Nat.sub_le n 1)).trans
+      ((full.subtypeEquiv (q := fun f : {x : α // Arrival p A x a} => f.val ∉ A) h).trans
+        (Equiv.subtypeSubtypeEquivSubtypeInter (fun x => Arrival p A x a) (fun x => x ∉ A)))
+  exact Equiv.ofBijective (deletedGapPoint p A b a n hfirst hend) restricted.bijective
 
 @[simp] theorem deletedGapEquiv_val (i : Fin (n - 1)) :
     (deletedGapEquiv p A b a n hb hfirst hend i).val = (p^[i.val + 1]) b := rfl

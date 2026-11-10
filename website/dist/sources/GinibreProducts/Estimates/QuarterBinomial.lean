@@ -257,8 +257,7 @@ private theorem one_add_linear_le_ratio_rpow (x p : ℝ)
   exact h
 
 /-- For exponent at least one, a single elementary comparison controls the
-entire growing-index coefficient sequence.  The factorial-strengthening below
-uses this lemma only for the four residue classes `4 ≤ s ≤ 7`. -/
+entire coefficient sequence. -/
 theorem generalizedQuarterCoeff_le_power_of_four_le (s n : ℕ)
     (hs : 4 ≤ s) (hn : 1 ≤ n) :
     generalizedQuarterCoeff s n ≤
@@ -318,137 +317,6 @@ theorem generalizedQuarterCoeff_le_power_of_four_le (s n : ℕ)
         rw [Real.div_rpow (by positivity) (by positivity)]
         have hpow : x ^ p ≠ 0 := (Real.rpow_pos_of_pos hx p).ne'
         field_simp [hpow]
-
-theorem generalizedQuarterCoeff_le_two_power_of_four_le (s n : ℕ)
-    (hs : 4 ≤ s) (hseven : s ≤ 7) :
-    generalizedQuarterCoeff s n ≤
-      2 * ((n : ℝ) + 1) ^ (((s : ℝ) / 4) - 1) := by
-  by_cases hn : n = 0
-  · subst n
-    simp [generalizedQuarterCoeff_zero]
-  · have hp : 0 ≤ ((s : ℝ) / 4) - 1 := by
-      have : (4 : ℝ) ≤ s := by exact_mod_cast hs
-      linarith
-    have hc : (s : ℝ) / 4 ≤ 2 := by
-      have : (s : ℝ) ≤ 7 := by exact_mod_cast hseven
-      linarith
-    have hpow : (n : ℝ) ^ (((s : ℝ) / 4) - 1) ≤
-        ((n : ℝ) + 1) ^ (((s : ℝ) / 4) - 1) :=
-      Real.rpow_le_rpow (Nat.cast_nonneg n) (by linarith) hp
-    calc
-      generalizedQuarterCoeff s n ≤
-          ((s : ℝ) / 4) * (n : ℝ) ^ (((s : ℝ) / 4) - 1) :=
-        generalizedQuarterCoeff_le_power_of_four_le s n hs
-          (Nat.one_le_iff_ne_zero.mpr hn)
-      _ ≤ 2 * ((n : ℝ) + 1) ^ (((s : ℝ) / 4) - 1) :=
-        (mul_le_mul_of_nonneg_right hc
-          (Real.rpow_nonneg (Nat.cast_nonneg n) _)).trans
-          (mul_le_mul_of_nonneg_left hpow (by norm_num))
-
-@[simp] theorem generalizedQuarterCoeff_four (n : ℕ) :
-    generalizedQuarterCoeff 4 n = 1 := by
-  norm_num [generalizedQuarterCoeff, Ring.multichoose_one]
-
-/-- Integer exponents recover ordinary multiset coefficients. -/
-theorem generalizedQuarterCoeff_four_mul (q n : ℕ) (hq : 1 ≤ q) :
-    generalizedQuarterCoeff (4 * q) n =
-      ((Nat.choose (n + q - 1) (q - 1) : ℕ) : ℝ) := by
-  have hc : (((4 * q : ℕ) : ℝ) / 4) = (q : ℝ) := by
-    push_cast
-    ring
-  have hcast : ((q + n - 1 : ℕ) : ℝ) = (q : ℝ) + (n : ℝ) - 1 := by
-    rw [Nat.cast_sub (by omega : 1 ≤ q + n)]
-    push_cast
-    ring
-  unfold generalizedQuarterCoeff
-  rw [hc, Ring.multichoose_eq, ← hcast, Ring.choose_natCast]
-  have hsum : q + n - 1 = n + (q - 1) := by omega
-  have hsum' : n + q - 1 = n + (q - 1) := by omega
-  rw [hsum, hsum', Nat.choose_symm_add]
-
-theorem generalizedQuarterCoeff_four_mul_mono (q i n : ℕ)
-    (hq : 1 ≤ q) (hin : i ≤ n) :
-    generalizedQuarterCoeff (4 * q) i ≤ generalizedQuarterCoeff (4 * q) n := by
-  rw [generalizedQuarterCoeff_four_mul q i hq,
-    generalizedQuarterCoeff_four_mul q n hq]
-  exact_mod_cast Nat.choose_le_choose (q - 1) (by omega : i + q - 1 ≤ n + q - 1)
-
-/-- The partial sum of a fractional coefficient sequence is another exact
-generalized binomial coefficient. -/
-theorem generalizedQuarterCoeff_partial_sum (r n : ℕ) :
-    (∑ i ∈ Finset.range (n + 1), generalizedQuarterCoeff r i) =
-      generalizedQuarterCoeff (r + 4) n := by
-  have h := generalizedQuarterCoeff_add r 4 n
-  simpa only [generalizedQuarterCoeff_four, mul_one] using h.symm
-
-/-- The integer part of the exponent carries a factorial denominator.  This
-bound remains effective when `q` grows with `n`, which is needed for the
-high-defect graph tail. -/
-theorem generalizedQuarterCoeff_factorial_bound
-    (q r n : ℕ) (hq : 1 ≤ q) (hr : r < 4) :
-    generalizedQuarterCoeff (4 * q + r) n ≤
-      2 * (((n + q : ℕ) : ℝ) ^ (q - 1) / ((q - 1).factorial : ℝ)) *
-        (((n + q : ℕ) : ℝ) ^ ((r : ℝ) / 4)) := by
-  have hsum :
-      (∑ i ∈ Finset.range (n + 1), generalizedQuarterCoeff r (n - i)) =
-        generalizedQuarterCoeff (r + 4) n := by
-    have hreflect :
-        (∑ i ∈ Finset.range (n + 1), generalizedQuarterCoeff r (n - i)) =
-          ∑ i ∈ Finset.range (n + 1), generalizedQuarterCoeff r i := by
-      simpa using Finset.sum_range_reflect (generalizedQuarterCoeff r) (n + 1)
-    exact hreflect.trans (generalizedQuarterCoeff_partial_sum r n)
-  have hconv : generalizedQuarterCoeff (4 * q + r) n ≤
-      generalizedQuarterCoeff (4 * q) n * generalizedQuarterCoeff (r + 4) n := by
-    rw [generalizedQuarterCoeff_add]
-    calc
-      (∑ i ∈ Finset.range (n + 1),
-          generalizedQuarterCoeff (4 * q) i * generalizedQuarterCoeff r (n - i)) ≤
-          ∑ i ∈ Finset.range (n + 1),
-            generalizedQuarterCoeff (4 * q) n * generalizedQuarterCoeff r (n - i) := by
-        apply Finset.sum_le_sum
-        intro i hi
-        exact mul_le_mul_of_nonneg_right
-          (generalizedQuarterCoeff_four_mul_mono q i n hq
-            (Nat.le_of_lt_succ (Finset.mem_range.mp hi)))
-          (generalizedQuarterCoeff_nonneg r (n - i))
-      _ = generalizedQuarterCoeff (4 * q) n *
-            (∑ i ∈ Finset.range (n + 1), generalizedQuarterCoeff r (n - i)) := by
-        rw [Finset.mul_sum]
-      _ = generalizedQuarterCoeff (4 * q) n * generalizedQuarterCoeff (r + 4) n := by
-        rw [hsum]
-  have hblock : generalizedQuarterCoeff (4 * q) n ≤
-      (((n + q : ℕ) : ℝ) ^ (q - 1)) / ((q - 1).factorial : ℝ) := by
-    rw [generalizedQuarterCoeff_four_mul q n hq]
-    have hchoose : ((Nat.choose (n + q - 1) (q - 1) : ℕ) : ℝ) ≤
-        (((n + q - 1 : ℕ) : ℝ) ^ (q - 1)) / ((q - 1).factorial : ℝ) :=
-      Nat.choose_le_pow_div (q - 1) (n + q - 1)
-    have hbase : ((n + q - 1 : ℕ) : ℝ) ≤ ((n + q : ℕ) : ℝ) := by
-      exact_mod_cast Nat.sub_le (n + q) 1
-    have hpow := pow_le_pow_left₀ (Nat.cast_nonneg (n + q - 1)) hbase (q - 1)
-    exact hchoose.trans (div_le_div_of_nonneg_right hpow (Nat.cast_nonneg _))
-  have hresidue : generalizedQuarterCoeff (r + 4) n ≤
-      2 * (((n + q : ℕ) : ℝ) ^ ((r : ℝ) / 4)) := by
-    have hsmall := generalizedQuarterCoeff_le_two_power_of_four_le
-      (r + 4) n (by omega) (by omega)
-    have hexp : (((r + 4 : ℕ) : ℝ) / 4) - 1 = (r : ℝ) / 4 := by
-      push_cast
-      ring
-    rw [hexp] at hsmall
-    have hbase : ((n : ℝ) + 1) ≤ ((n + q : ℕ) : ℝ) := by
-      have : n + 1 ≤ n + q := Nat.add_le_add_left hq n
-      exact_mod_cast this
-    have hpow := Real.rpow_le_rpow (by positivity : 0 ≤ (n : ℝ) + 1)
-      hbase (by positivity : 0 ≤ (r : ℝ) / 4)
-    exact hsmall.trans (mul_le_mul_of_nonneg_left hpow (by norm_num))
-  calc
-    generalizedQuarterCoeff (4 * q + r) n ≤
-        generalizedQuarterCoeff (4 * q) n * generalizedQuarterCoeff (r + 4) n := hconv
-    _ ≤ (((n + q : ℕ) : ℝ) ^ (q - 1) / ((q - 1).factorial : ℝ)) *
-          (2 * (((n + q : ℕ) : ℝ) ^ ((r : ℝ) / 4))) := by
-        exact mul_le_mul hblock hresidue
-          (generalizedQuarterCoeff_nonneg _ _) (by positivity)
-    _ = 2 * (((n + q : ℕ) : ℝ) ^ (q - 1) / ((q - 1).factorial : ℝ)) *
-          (((n + q : ℕ) : ℝ) ^ ((r : ℝ) / 4)) := by ring
 
 end
 

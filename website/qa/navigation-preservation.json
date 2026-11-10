@@ -1,9 +1,9 @@
 {
   "status": "passed",
   "scope": "Navigation annotations only; no Lean proof or mathematics edited",
-  "sourceSha256": "7731bc85bf03b612c17c5f20c9cd21ed2fcfc61036a2bf3780afa5af7f3824e3",
-  "annotatedSha256": "2a67d2ab1b5e6c26dec0a7aa1119d855675d6ab2af10741a71073b9db327034c",
-  "originalSha256": "b4eba58d9d0a53375027eba5ab668520e6674f4baece78e2a92a7a7745ba7951",
+  "sourceSha256": "0c252c2e29467ebbf52a9ce8e34275e34fd8d63b1755a85d3523c5af61bfdcb4",
+  "annotatedSha256": "82efdace9961b8b28cd1be20ed4637bb4d9aff1bc0e9104e142cf555d8926097",
+  "originalSha256": "fbe91cd42a91c3ca656d7bb04a3c9bec1c3f55311386a3a9ee179d02a2e1945c",
   "originalRecoveredByteExactly": true,
   "mathematicalContentChanged": false,
   "symbolCount": 25,

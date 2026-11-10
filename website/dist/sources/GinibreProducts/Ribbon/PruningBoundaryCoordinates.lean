@@ -37,11 +37,8 @@ def cornerOwnedFibreEquiv (h : H.orientation.StartFlag) :
     {f : F.orientation.StartFlag //
       t.corners (Quotient.mk F.map.cornerSetoid f.val) =
         Quotient.mk H.map.cornerSetoid h.val} ≃
-      {f : F.orientation.StartFlag // t.ownedStart f = h} where
-  toFun f := ⟨f.val, (t.ownedStart_eq_iff f.val h).mpr f.property⟩
-  invFun f := ⟨f.val, (t.ownedStart_eq_iff f.val h).mp f.property⟩
-  left_inv _ := Subtype.ext rfl
-  right_inv _ := Subtype.ext rfl
+      {f : F.orientation.StartFlag // t.ownedStart f = h} :=
+  Equiv.subtypeEquivRight fun f => (t.ownedStart_eq_iff f h).symm
 
 /-- The actual original boundary slots are partitioned into their ordered
 corner gaps, with no quotient by repeated colors or vertices. -/

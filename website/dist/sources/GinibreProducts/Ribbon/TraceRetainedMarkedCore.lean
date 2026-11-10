@@ -1,7 +1,6 @@
 import GinibreProducts.Ribbon.MarkedFlagSuppression
 import GinibreProducts.Ribbon.MarkedVertexStandardization
 import GinibreProducts.Ribbon.TraceCorePruning
-import GinibreProducts.Ribbon.TraceReducedCore
 import GinibreProducts.Ribbon.TracePeakMark
 import GinibreProducts.Ribbon.FlagConnectivity
 
@@ -273,61 +272,6 @@ theorem edge_range (h : ℕ) (hdef : (traceGraph K n M).defect = (h : ℤ)) :
     (Fintype.card D.retained.graph.Vertex : ℤ) = (h : ℤ) at hd
   rw [Finset.mem_Icc]
   constructor <;> omega
-
-/-- Forgetting the stopping rule gives further suppression to the old
-minimum-degree-three map, retaining the actual face equivalence. -/
-theorem exists_further_fullSuppression
-    (hpos : 0 < (traceGraph K n M).defect) :
-    ∃ R : FiniteOrientedRibbon, FlagSuppressionReduction D.retained R ∧
-      R.graph.Connected ∧ R.map.system.IsConnected ∧
-      (∀ v : R.graph.Vertex, 3 ≤ R.graph.degree v) ∧
-      R.graph.defect = D.retained.graph.defect ∧
-      Nonempty (D.retained.map.Face ≃ R.map.Face) := by
-  have hposD : 0 < D.retained.graph.defect := by rw [D.defect_eq]; exact hpos
-  obtain ⟨R, red, hconn, hflags, hmin, hdef, hface, _hv, _he⟩ :=
-    D.retained.exists_suppression_to_minDegree_three_with_faces
-      D.connected D.min_degree hposD
-      (D.retained.map.system_connected_of_toMultigraph_connected D.connected)
-  exact ⟨R, red, hconn, hflags, hmin, hdef, hface⟩
-
-/-- Appending a full suppression gives an old reduced core from the same
-original pruning and actual suppression history. -/
-def toTraceReducedCore (R : FiniteOrientedRibbon)
-    (red : FlagSuppressionReduction D.retained R)
-    (u : RibbonSuppressionTransport D.retained R) (hu : u.IsDegreeTwoSuppression)
-    (hconn : R.graph.Connected) (hmin : ∀ v, 3 ≤ R.graph.degree v) :
-    TraceReducedCore K n M where
-  pruning := D.pruning
-  reduced := R
-  reduction := D.reduction.forget.trans red
-  suppression := D.partialTransport.trans u
-  history := D.partialHistory.trans hu
-  connected := hconn
-  min_degree := hmin
-  defect_eq := red.defect_eq.trans D.defect_eq
-  vertex_bound := by
-    have hv := (R.graph.reducedDegreeData hmin).vertex_le_two_defect
-    change (Fintype.card R.graph.Vertex : ℤ) ≤ 2 * R.graph.defect at hv
-    rwa [red.defect_eq, D.defect_eq] at hv
-  edge_bound := by
-    have he := (R.graph.reducedDegreeData hmin).edge_le_three_defect
-    change (R.graph.edgeCount : ℤ) ≤ 3 * R.graph.defect at he
-    rwa [red.defect_eq, D.defect_eq] at he
-
-/-- The old convention for the moved mark is the same as suppressing the
-side that follows the retained marked corner. -/
-theorem toTraceReducedCore_mark (R : FiniteOrientedRibbon)
-    (red : FlagSuppressionReduction D.retained R)
-    (u : RibbonSuppressionTransport D.retained R) (hu : u.IsDegreeTwoSuppression)
-    (hconn : R.graph.Connected) (hmin : ∀ v, 3 ≤ R.graph.degree v) (j : Fin s) :
-    (D.toTraceReducedCore R red u hu hconn hmin).mark hK hn j =
-      (R.orientation.sideStartEquiv
-        (u.sides (Quotient.mk D.retained.map.sideSetoid (D.marks j)))).val := by
-  change (R.orientation.sideStartEquiv
-      (u.sides (D.pruning.transport.assignedReducedSide D.partialTransport
-        (Quotient.mk (traceFlagMap K n M).cornerSetoid
-          (tracePeakMark K n j hK (hn j)))))).val = _
-  rw [D.partialAssignedSide]
 
 end TraceRetainedMarkedCore
 end

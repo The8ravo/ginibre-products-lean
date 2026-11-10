@@ -1,4 +1,4 @@
-import GinibreProducts.Main.FullTraceTransfer
+import GinibreProducts.Main.TraceTransfer
 import GinibreProducts.Model.MatchedWindow
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.Topology.MetricSpace.Pseudo.Pi
@@ -27,37 +27,27 @@ variable {L : Filter I} {W : I → Set X} {f g h : I → X → E}
 theorem UniformlyCloseOn.symm (hfg : UniformlyCloseOn L W f g) :
     UniformlyCloseOn L W g f := by
   intro η hη
-  filter_upwards [hfg η hη] with N hN
-  intro x hx
+  filter_upwards [hfg η hη] with N hN x hx
   simpa only [norm_sub_rev] using hN x hx
 
 theorem UniformlyCloseOn.trans (hfg : UniformlyCloseOn L W f g)
     (hgh : UniformlyCloseOn L W g h) : UniformlyCloseOn L W f h := by
   intro η hη
-  filter_upwards [hfg (η / 2) (by positivity), hgh (η / 2) (by positivity)]
-    with N hN hN'
-  intro x hx
-  have htri : ‖f N x - h N x‖ ≤ ‖f N x - g N x‖ + ‖g N x - h N x‖ := by
-    calc
-      ‖f N x - h N x‖ = ‖(f N x - g N x) + (g N x - h N x)‖ := by
-        congr 1
-        abel
-      _ ≤ ‖f N x - g N x‖ + ‖g N x - h N x‖ := norm_add_le _ _
-  exact htri.trans_lt (by linarith [hN x hx, hN' x hx])
+  filter_upwards [hfg (η / 2) (half_pos hη), hgh (η / 2) (half_pos hη)]
+    with N hN hN' x hx
+  calc
+    ‖f N x - h N x‖ ≤ ‖f N x - g N x‖ + ‖g N x - h N x‖ := by
+      simpa only [dist_eq_norm] using dist_triangle (f N x) (g N x) (h N x)
+    _ < η := by linarith [hN x hx, hN' x hx]
 
 theorem UniformlyCloseOn.eventuallyBoundedOn (hfg : UniformlyCloseOn L W f g)
     (hg : EventuallyBoundedOn L W g) : EventuallyBoundedOn L W f := by
   obtain ⟨C, hC, hbound⟩ := hg
   refine ⟨1 + C, by positivity, ?_⟩
-  filter_upwards [hfg 1 zero_lt_one, hbound] with N hN hN'
-  intro x hx
+  filter_upwards [hfg 1 zero_lt_one, hbound] with N hN hN' x hx
   calc
     ‖f N x‖ ≤ ‖f N x - g N x‖ + ‖g N x‖ := by
-      calc
-        ‖f N x‖ = ‖(f N x - g N x) + g N x‖ := by
-          congr 1
-          abel
-        _ ≤ ‖f N x - g N x‖ + ‖g N x‖ := norm_add_le _ _
+      simpa only [dist_eq_norm, sub_zero] using dist_triangle (f N x) (g N x) 0
     _ ≤ 1 + C := add_le_add (hN x hx).le (hN' x hx)
 
 end UniformAssembly
@@ -109,10 +99,8 @@ theorem normalizedPowers_matched_eventually_dist_lt {K : ℕ → ℕ}
     ∀ᶠ N : ℕ in atTop, ∀ n : Fin r → ℕ,
       dist (normalizedPowers N (K N) n)
         (normalizedPowers N 1 (matchedPowers (K N) n)) < δ := by
-  filter_upwards [matchedPower_normalized_error_eventually_uniform hK hδ] with N hN
-  intro n
-  apply (dist_pi_lt_iff hδ).mpr
-  intro j
+  filter_upwards [matchedPower_normalized_error_eventually_uniform hK hδ] with N hN n
+  refine (dist_pi_lt_iff hδ).mpr fun j => ?_
   simpa only [normalizedPowers, matchedPowers, Real.dist_eq, abs_sub_comm]
     using hN (n j)
 
@@ -129,13 +117,39 @@ theorem profile_matched_uniformlyCloseOn {K : ℕ → ℕ}
   intro η hη
   obtain ⟨δ, hδ, hcontrol⟩ := Metric.uniformContinuousOn_iff.mp hu η hη
   filter_upwards [normalizedPowers_matched_eventually_dist_lt hK r hδ,
-    matchedPowers_eventually_powerWindow hK hε] with N hdist hwindow
-  intro n hn
+    matchedPowers_eventually_powerWindow hK hε] with N hdist hwindow n hn
   have hsource : normalizedPowers N (K N) n ∈ timeBox r (ε / 2) (M + 1) :=
     timeBox_mono (by linarith) (by linarith) (normalizedPowers_mem_timeBox hn)
   have htarget := normalizedPowers_mem_timeBox (hwindow n hn)
   simpa only [Real.dist_eq, Real.norm_eq_abs] using
     hcontrol _ hsource _ htarget (hdist n)
+
+/-- A shared continuous profile gives comparison on the matched window and a
+uniform bound on the original window. -/
+theorem profile_matched_bounds {K : ℕ → ℕ} (hK : sublinearFactors K)
+    {s : ℕ} {ε M : ℝ} (hε : 0 < ε) {P : (Fin s → ℝ) → ℝ}
+    {T : ℕ → ℕ → (Fin s → ℕ) → ℝ}
+    (hP : ContinuousOn P (positiveTimes s))
+    (hsource : UniformAssembly.UniformlyCloseOn atTop (tracePowerWindow K s ε M)
+      (fun N n => T N (K N) n) (fun N n => P (normalizedPowers N (K N) n)))
+    (hone : UniformAssembly.UniformlyCloseOn atTop
+      (tracePowerWindow (fun _ => 1) s (ε / 2) (M + 1))
+      (fun N n => T N 1 n) (fun N n => P (normalizedPowers N 1 n))) :
+    UniformAssembly.UniformlyCloseOn atTop (tracePowerWindow K s ε M)
+      (fun N n => T N (K N) n) (fun N n => T N 1 (matchedPowers (K N) n)) ∧
+    UniformAssembly.EventuallyBoundedOn atTop (tracePowerWindow K s ε M)
+      (fun N n => T N (K N) n) := by
+  have htarget : UniformAssembly.UniformlyCloseOn atTop (tracePowerWindow K s ε M)
+      (fun N n => T N 1 (matchedPowers (K N) n))
+      (fun N n => P (normalizedPowers N 1 (matchedPowers (K N) n))) := by
+    intro η hη
+    filter_upwards [hone η hη, matchedPowers_eventually_powerWindow hK hε] with N hb hw n hn
+      using hb _ (hw n hn)
+  have hfloor := profile_matched_uniformlyCloseOn hK hε (M := M)
+    (hP.mono (timeBox_subset_positiveTimes (half_pos hε)))
+  exact ⟨(hsource.trans hfloor).trans htarget.symm,
+    hsource.eventuallyBoundedOn (profile_eventuallyBoundedOn
+      (hP.mono (timeBox_subset_positiveTimes hε)))⟩
 
 end ProfileComparison
 end

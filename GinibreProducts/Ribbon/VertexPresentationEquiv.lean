@@ -190,13 +190,6 @@ theorem flagEquiv_r1 (f : α) :
       rw [O.trueRep_of_true f hs]
     · rw [O.flip1, hs]; rfl
 
-/-- The directed boundary step is carried to the same directed step in
-the presentation. Thus marked oriented face circuits are retained. -/
-theorem flagEquiv_faceNext (f : α) :
-    O.flagEquiv (M.r1 (M.r0 f)) =
-      O.presentation.cornerMove (O.presentation.edgeMove (O.flagEquiv f)) := by
-  rw [O.flagEquiv_r1, O.flagEquiv_r0]
-
 /-- The incidence-preserving equivalence to the extracted presentation. -/
 noncomputable def presentationIso : FlagIso M O.presentation.flagMap where
   equiv := O.flagEquiv
@@ -204,27 +197,9 @@ noncomputable def presentationIso : FlagIso M O.presentation.flagMap where
   map1 := O.flagEquiv_r1
   map2 := O.flagEquiv_r2
 
-noncomputable def faceEquiv : M.Face ≃ O.presentation.flagMap.Face :=
-  O.presentationIso.faceEquiv
-
-theorem face_iff (f g : α) :
-    M.faceSetoid f g ↔
-      O.presentation.flagMap.faceSetoid (O.flagEquiv f) (O.flagEquiv g) := by
-  constructor
-  · intro h
-    exact Quotient.exact (congrArg O.faceEquiv (Quotient.sound h))
-  · intro h
-    exact Quotient.exact (O.faceEquiv.injective (Quotient.sound h))
-
 /-- Original vertices correspond to actual cycles of the extracted rotation. -/
 noncomputable def vertexOrbitEquiv : M.Vertex ≃ O.presentation.RotationOrbit :=
   O.presentationIso.vertexEquiv.trans O.presentation.vertexEquiv
-
-theorem vertexOrbitEquiv_halfedge (d : M.Halfedge) :
-    O.vertexOrbitEquiv (M.halfedgeVertex d) =
-      Quotient.mk O.presentation.rotationSetoid d := by
-  induction d using Quotient.inductionOn with
-  | h f => rfl
 
 theorem card_vertex_orbit :
     Nat.card M.Vertex = Nat.card O.presentation.RotationOrbit :=
@@ -233,15 +208,6 @@ theorem card_vertex_orbit :
 theorem presentation_connected (hM : M.system.IsConnected) :
     O.presentation.IsConnected :=
   O.presentation.isConnected_iff_flagMap.mpr (O.presentationIso.isConnected_map hM)
-
-/-- Indexed marks are transported as full oriented flag occurrences. -/
-noncomputable def transportMarks {I : Type*} (marks : I → α) :
-    I → O.presentation.Flag := fun i => O.flagEquiv (marks i)
-
-theorem marks_face_iff {I : Type*} (marks : I → α) (i j : I) :
-    M.faceSetoid (marks i) (marks j) ↔ O.presentation.flagMap.faceSetoid
-      (O.transportMarks marks i) (O.transportMarks marks j) :=
-  O.face_iff _ _
 
 end VertexOrientation
 
@@ -261,9 +227,6 @@ noncomputable def chooseVertexOrientation [Finite α] : VertexOrientation M :=
 noncomputable def vertexPresentation [Finite α] : VertexPresentation.Data M.Halfedge :=
   M.chooseVertexOrientation.presentation
 
-noncomputable def vertexPresentationEquiv [Finite α] : α ≃ M.vertexPresentation.Flag :=
-  M.chooseVertexOrientation.flagEquiv
-
 noncomputable def vertexPresentationIso [Finite α] :
     FlagIso M M.vertexPresentation.flagMap := M.chooseVertexOrientation.presentationIso
 
@@ -275,23 +238,73 @@ theorem vertexPresentation_card_vertices [Finite α] :
     Nat.card M.vertexPresentation.RotationOrbit = Nat.card M.Vertex :=
   M.chooseVertexOrientation.card_vertex_orbit.symm
 
-theorem vertexPresentation_face_iff [Finite α] (f g : α) :
-    M.faceSetoid f g ↔ M.vertexPresentation.flagMap.faceSetoid
-      (M.vertexPresentationEquiv f) (M.vertexPresentationEquiv g) :=
-  M.chooseVertexOrientation.face_iff f g
-
-/-- Every finite flag map has an actual vertex-rotation presentation. No
-uniqueness modulo relabeling is asserted: local directions can be reversed. -/
-theorem exists_vertexPresentation [Finite α] :
-    ∃ (P : VertexPresentation.Data M.Halfedge) (e : α ≃ P.Flag),
-      (∀ f, e (M.r0 f) = P.edgeMove (e f)) ∧
-      (∀ f, e (M.r1 f) = P.cornerMove (e f)) ∧
-      (∀ f, e (M.r2 f) = P.halfedgeMove (e f)) :=
-  ⟨M.vertexPresentation, M.vertexPresentationEquiv,
-    M.chooseVertexOrientation.flagEquiv_r0,
-    M.chooseVertexOrientation.flagEquiv_r1,
-    M.chooseVertexOrientation.flagEquiv_r2⟩
-
 end FlagMap
+
+namespace VertexPresentation
+
+variable {D D' : Type*}
+
+/-- Conjugate a dart permutation along a change of label type. -/
+def transportPerm (e : D ≃ D') (q : Equiv.Perm D) : Equiv.Perm D' :=
+  (e.symm.trans q).trans e
+
+@[simp] theorem transportPerm_apply (e : D ≃ D') (q : Equiv.Perm D)
+    (d : D') : transportPerm e q d = e (q (e.symm d)) := rfl
+
+@[simp] theorem transportPerm_symm_apply (e : D ≃ D') (q : Equiv.Perm D)
+    (d : D') : (transportPerm e q).symm d = e (q.symm (e.symm d)) := rfl
+
+/-- Transport vertex rotation, edge pairing, and twists to new dart labels. -/
+def transportPresentation (e : D ≃ D') (P : Data D) : Data D' where
+  rotation := transportPerm e P.rotation
+  partner := transportPerm e P.partner
+  partner_involutive := by
+    intro d
+    simp only [transportPerm_apply, Equiv.symm_apply_apply]
+    rw [P.partner_involutive (e.symm d), Equiv.apply_symm_apply]
+  partner_free := by
+    intro d h
+    have h' : P.partner (e.symm d) = e.symm d := by
+      apply e.injective
+      simpa only [transportPerm_apply, Equiv.apply_symm_apply] using h
+    exact P.partner_free (e.symm d) h'
+  twist d := P.twist (e.symm d)
+  twist_partner := by
+    intro d
+    simp only [transportPerm_apply, Equiv.symm_apply_apply,
+      P.twist_partner]
+
+/-- The induced equivalence on both flags over a dart. -/
+def flagChart (e : D ≃ D') : D × Bool ≃ D' × Bool :=
+  e.prodCongr (Equiv.refl Bool)
+
+@[simp] theorem flagChart_apply (e : D ≃ D') (d : D) (b : Bool) :
+    flagChart e (d, b) = (e d, b) := rfl
+
+/-- Relabeling darts gives an isomorphism of the full three-involution flag
+maps, including twist data. -/
+def transportIso (e : D ≃ D') (P : Data D) :
+    FlagIso P.flagMap (transportPresentation e P).flagMap where
+  equiv := flagChart e
+  map0 := by
+    rintro ⟨d, b⟩
+    change (e (P.partner d), Bool.xor b (P.twist d)) =
+      (e (P.partner (e.symm (e d))),
+        Bool.xor b (P.twist (e.symm (e d))))
+    simp only [Equiv.symm_apply_apply]
+  map1 := by
+    rintro ⟨d, b⟩
+    cases b
+    · change (e (P.rotation.symm d), true) =
+        ((transportPerm e P.rotation).symm (e d), true)
+      simp only [transportPerm_symm_apply, Equiv.symm_apply_apply]
+    · change (e (P.rotation d), false) =
+        (transportPerm e P.rotation (e d), false)
+      simp only [transportPerm_apply, Equiv.symm_apply_apply]
+  map2 := by
+    rintro ⟨d, b⟩
+    rfl
+
+end VertexPresentation
 
 end GinibreProducts.Ribbon

@@ -1,5 +1,4 @@
 import GinibreProducts.Series.PartialContour
-import GinibreProducts.Series.ContourRootDecomposition
 
 /-!
 # Partial forced-spine gluing and its actual inverse
@@ -13,6 +12,43 @@ set_option autoImplicit false
 open scoped BigOperators
 
 namespace GinibreProducts.Series.TreeContour
+
+/-- Read a child of known positive size in the positive contour type. -/
+private def ginibreContourPositive {K d : ℕ} [NeZero K] {phase : ZMod (2 * K)}
+    (T : GinibreContour K phase d) (q : ℕ) (h : d = q + 1) :
+    NonemptyGinibreContour K (q + 1) phase := by
+  subst d
+  exact T
+
+private theorem ginibreContourPositive_heq {K d : ℕ} [NeZero K]
+    {phase : ZMod (2 * K)} (T : GinibreContour K phase d)
+    (q : ℕ) (h : d = q + 1) : HEq (ginibreContourPositive T q h) T := by
+  cases h
+  rfl
+
+private theorem ginibreContour_heq_zero {K d e : ℕ} [NeZero K]
+    {phase : ZMod (2 * K)} (T : GinibreContour K phase d)
+    (U : GinibreContour K phase e) (hd : d = 0) (he : e = 0) : HEq T U := by
+  subst d
+  subst e
+  change PUnit at T U
+  cases T
+  cases U
+  rfl
+
+private theorem ginibreChildLinear_partner_positive_val (K : ℕ) [NeZero K]
+    (phase : ZMod (2 * K)) (d : ℕ) (T : GinibreContour K phase d)
+    (q : ℕ) (h : d = q + 1) (a : Fin (2 * K * d)) :
+    ((ginibreChildLinear K phase d T).partner a).val =
+      ((ginibreContourPositive T q h).1.partner
+        (a.val : ZMod (2 * K * (q + 1)))).val := by
+  cases d with
+  | zero => omega
+  | succ d =>
+    have hq : q = d := by omega
+    subst q
+    cases h
+    rfl
 
 def castLinearMatching {L M : ℕ} (h : L = M) (T : LinearMatching L) : LinearMatching M := h ▸ T
 

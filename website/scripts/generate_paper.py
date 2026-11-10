@@ -54,7 +54,7 @@ def discover_default_inputs(site_dir: Path = SITE_DIR, home_dir: Path | None = N
 DEFAULT_TEX, DEFAULT_LEAN, DEFAULT_LAYOUT = discover_default_inputs()
 STATEMENTS = {"theorem", "proposition", "lemma", "definition", "corollary", "remark"}
 MATH_ENVS = {"equation", "equation*", "align", "align*", "gather", "gather*"}
-LAYOUT_COMMANDS = {"maketitle", "noindent", "medskip", "smallskip", "bigskip", "phantomsection", "FloatBarrier"}
+LAYOUT_COMMANDS = {"maketitle", "hfill", "noindent", "medskip", "smallskip", "bigskip", "phantomsection", "FloatBarrier"}
 
 
 def appendix_letter(number: int) -> str:
@@ -1026,7 +1026,8 @@ def generate(source_path: Path, lean_root: Path, output_path: Path, config_path:
     rendered = {node["_uid"]: parser.render(node) for node in root}
     abstract = next(node for node in root if node["kind"] == "abstract")
     abstract_html = "".join(parser.render(node) for node in abstract["children"])
-    sections, front_matter, current = [], [], None
+    sections, pre_abstract, front_matter, current = [], [], [], None
+    before_abstract = True
     for node in root:
         if node["kind"] == "heading" and node["level"] == 1:
             current = {"id": node["id"], "number": node["number"], "title": plain_text(node["title"]),
@@ -1038,8 +1039,10 @@ def generate(source_path: Path, lean_root: Path, output_path: Path, config_path:
             current["html"] += rendered[node["_uid"]] + "\n"
             current["blocks"].append({"id": node["id"], "kind": node["kind"], "source": node["source"],
                                       "html": rendered[node["_uid"]]})
-        elif node["kind"] != "abstract":
-            front_matter.append(rendered[node["_uid"]])
+        elif node["kind"] == "abstract":
+            before_abstract = False
+        else:
+            (pre_abstract if before_abstract else front_matter).append(rendered[node["_uid"]])
     toc = []
     for node in parser.nodes:
         if node["kind"] == "heading":
@@ -1114,6 +1117,7 @@ def generate(source_path: Path, lean_root: Path, output_path: Path, config_path:
              "renderTex": (r"\begin{aligned}" + parser.math_tex(n["tex"]) + r"\end{aligned}") if n["aligned"] else parser.math_tex(n["tex"]),
              "source": n["source"]} for n in parser.nodes if n["kind"] in {"equation", "display"}]
     result = {"schemaVersion": 1, "metadata": metadata, "abstractHtml": abstract_html,
+              "preAbstractHtml": "\n".join(pre_abstract),
               "frontMatterHtml": "\n".join(front_matter), "sections": sections,
               "toc": toc, "articleHtml": article_html, "labels": parser.label_map, "statements": statements,
               "proofs": [{"id": n["id"], "title": plain_text(n["title"]), "proofOf": n.get("proofOf"), "source": n["source"]}

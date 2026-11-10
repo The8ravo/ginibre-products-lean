@@ -56,19 +56,6 @@ theorem forget (red : MarkedFlagSuppressionReduction B marks C marksC) :
   | refl B marks => exact .refl B
   | step D E hcenter halive tail ih => exact .step D E hcenter ih
 
-/-- A single compatible witness retains the literal marked flags, all
-surviving corner and strip moves, boundary directions, and actual faces. -/
-theorem transport (red : MarkedFlagSuppressionReduction B marks C marksC) :
-    ∃ t : RibbonSuppressionTransport B C,
-      ∀ j, t.inclusion (marksC j) = marks j := by
-  induction red with
-  | refl B marks => exact ⟨RibbonSuppressionTransport.refl B, fun _ => rfl⟩
-  | step D E hcenter halive tail ih =>
-      obtain ⟨t, hmarks⟩ := ih
-      refine ⟨(FiniteOrientedRibbon.suppressionTransport _ D).trans t, ?_⟩
-      intro j
-      exact congrArg Subtype.val (hmarks j)
-
 /-- The incidence witnesses and the marked flags belong to the same
 actual suppression transport. -/
 theorem transport_with_degree_history
@@ -85,6 +72,13 @@ theorem transport_with_degree_history
         .suppress _ D E hcenter t ht, ?_⟩
       intro j
       exact congrArg Subtype.val (hmarks j)
+
+/-- The transport keeps the original indexed marks. -/
+theorem transport (red : MarkedFlagSuppressionReduction B marks C marksC) :
+    ∃ t : RibbonSuppressionTransport B C,
+      ∀ j, t.inclusion (marksC j) = marks j := by
+  obtain ⟨t, _, hmarks⟩ := red.transport_with_degree_history
+  exact ⟨t, hmarks⟩
 
 theorem mark_endpoint (red : MarkedFlagSuppressionReduction B marks C marksC)
     (j : Fin s) :
@@ -196,7 +190,7 @@ theorem exists_markPreserving_suppression {s : ℕ} (B : FiniteOrientedRibbon)
       exact ⟨v, hv, fun j hj => hnone ⟨j, hj⟩⟩
     obtain ⟨v, hv, hunmarked⟩ := hex
     have hhigh := B.graph.exists_degree_ge_three_of_minDegree_two_of_defect_pos hmin hpos
-    obtain ⟨D, hD, E, hE, _hiso, hconnD, hdef, _hface, _hsystem⟩ :=
+    obtain ⟨D, hD, E, hE, hconnD, hdef⟩ :=
       B.map.exists_degreeTwo_flagSuppression v hv hconn hhigh
     have hcenter : ∀ f, D.center f ↔
         (Quotient.mk B.map.vertexSetoid f : B.map.Vertex) = E.center := by
@@ -224,38 +218,6 @@ decreasing_by
   obtain ⟨f, hf⟩ := Quotient.exists_rep v
   have hremoved : D.center f := (hD f).mpr hf
   exact Fintype.card_subtype_lt (not_not.mpr hremoved)
-
-/-- The partially suppressed actual map retains minimum degree two,
-connectivity, every actual face, defect, and the exact marked corners. -/
-theorem exists_markPreserving_suppression_with_faces {s : ℕ}
-    (B : FiniteOrientedRibbon) (marks : Fin s → B.Flag)
-    (hconn : B.graph.Connected)
-    (hmin : ∀ v : B.graph.Vertex, 2 ≤ B.graph.degree v)
-    (hpos : 0 < B.graph.defect)
-    (hflags : B.map.system.IsConnected) :
-    ∃ (C : FiniteOrientedRibbon) (marksC : Fin s → C.Flag),
-      MarkedFlagSuppressionReduction B marks C marksC ∧
-      C.graph.Connected ∧ C.map.system.IsConnected ∧
-      (∀ v : C.graph.Vertex, 2 ≤ C.graph.degree v) ∧
-      (∀ v : C.graph.Vertex, C.graph.degree v = 2 →
-        ∃ j : Fin s, (Quotient.mk C.map.vertexSetoid (marksC j) : C.map.Vertex) = v) ∧
-      C.graph.defect = B.graph.defect ∧
-      Nonempty (B.map.Face ≃ C.map.Face) := by
-  obtain ⟨C, marksC, red, hmarked⟩ :=
-    B.exists_markPreserving_suppression marks hconn hmin hpos
-  exact ⟨C, marksC, red, red.forget.connected_result hconn,
-    red.forget.system_connected_result hflags, red.forget.minDegree_two_result hmin,
-    hmarked, red.forget.defect_eq, red.forget.face_equiv⟩
-
-/-- The retained model admits further ordinary suppression to the old
-minimum-degree-three model, with all actual face quotients preserved. -/
-theorem exists_further_fullSuppression (C : FiniteOrientedRibbon)
-    (hconn : C.graph.Connected)
-    (hmin : ∀ v : C.graph.Vertex, 2 ≤ C.graph.degree v)
-    (hpos : 0 < C.graph.defect) :
-    ∃ R : FiniteOrientedRibbon, FlagSuppressionReduction C R ∧
-      R.graph.Connected ∧ (∀ v : R.graph.Vertex, 3 ≤ R.graph.degree v) :=
-  C.exists_suppression_to_minDegree_three hconn hmin hpos
 
 end FiniteOrientedRibbon
 end

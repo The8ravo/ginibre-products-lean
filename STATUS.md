@@ -1,20 +1,22 @@
 # Ginibre products
 
-The November manuscript uses a transfer matrix on adjacent colors to reconstruct
-the chains between retained vertices. The marked corners remain in the diagram.
-The private reader, PDF, and TeX download use this author revision.
+`GinibreProducts.traceComparisonWithWishart` proves Theorem 1.1 and its
+uniform mixed-moment bounds. The public `mainTheorem` and `mainSupremum`
+use the retained endpoint proof in `Main/RetainedEndpointComparison.lean`.
 
-Theorem 1.1 is available as `GinibreProducts.traceComparisonWithWishart`,
-including both uniform moment bounds. It uses the historical trace-comparison
-proof. The latest Lean additions establish the edge transfer, the Raney
-coefficient at a marked corner, and the leading two-state color sum. The
-complete endpoint-assignment proof of reconstruction and the fixed-diagram
-limit in the new representation are not closed in Lean. Theorem 1.2 (joint GOE
-edge limit and Tracy–Widom law) has no closed Lean proof in this project.
+`Ribbon/RetainedEndpointKernel.lean` proves the endpoint coefficient
+formula for each actual Wick fibre. Each marked corner keeps its own
+grade. `Limits/RetainedEndpointDiagramLimit.lean` proves the uniform
+fixed-diagram limit. `Main/RetainedEndpointComparison.lean` proves
+the moderate-defect bound. The tree, cycle and high-defect estimates complete
+the comparison.
 
-The old main proof's 539 mathematical modules match the historical full build
-byte for byte. New and edited Lean files were checked against pinned imports
-from the historical build. The full project was not rebuilt for this revision.
+On November 10, 2026, all 395 project and audit modules were rebuilt from
+source without warnings. The audits of the trace comparison with both
+uniform moment bounds and the two original closed formulations list
+`propext`, `Classical.choice` and `Quot.sound`. The build receipt is
+`verification/main-completion-verified.json`. The joint singular-value
+limit and its Tracy–Widom consequence are proved in the manuscript.
 
 - Private reader: https://ginibre-products-paper.zouguangyi2001.chatgpt.site/
 - Private source repository: https://github.com/The8ravo/ginibre-products-lean

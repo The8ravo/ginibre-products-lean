@@ -1,5 +1,5 @@
 import GinibreProducts.Ribbon.SuppressionFirstReturn
-import GinibreProducts.Ribbon.ArrivalSegment
+import GinibreProducts.Ribbon.BoundaryGap
 
 /-!
 # The original high-degree carrier of an actual suppression
@@ -171,115 +171,8 @@ theorem IsDegreeTwoSuppression.high_survives {t : RibbonSuppressionTransport F H
     refine ⟨z, ?_⟩
     rw [vertexMap_trans, hz, hw]
 
-/-- The final minimum-degree-three vertex carrier is canonical inside the
-original minimum-degree-two graph. -/
-theorem IsDegreeTwoSuppression.vertex_range_iff {t : RibbonSuppressionTransport F H}
-    (history : t.IsDegreeTwoSuppression)
-    (_hminF : ∀ v, 2 ≤ F.graph.degree v) (hminH : ∀ v, 3 ≤ H.graph.degree v)
-    (v : F.map.Vertex) :
-    (∃ w, t.vertexMap w = v) ↔ 3 ≤ F.graph.degree v := by
-  constructor
-  · rintro ⟨w, rfl⟩
-    rw [← history.degree_eq]
-    exact hminH w
-  · intro hv
-    exact history.high_survives v (by omega)
-
-private theorem flag_in_range_of_vertex_in_range (t : RibbonSuppressionTransport F H)
-    (f : F.Flag) (h : ∃ v, t.vertexMap v = Quotient.mk F.map.vertexSetoid f) :
-    f ∈ Set.range t.inclusion := by
-  obtain ⟨v, hv⟩ := h
-  obtain ⟨g, rfl⟩ := Quotient.exists_rep v
-  have hrel : F.map.vertexSetoid (t.inclusion g) f := Quotient.exact hv
-  have stable : ∀ {x y : F.Flag}, F.map.vertexSetoid x y →
-      (x ∈ Set.range t.inclusion ↔ y ∈ Set.range t.inclusion) := by
-    intro x y hxy
-    change Relation.EqvGen (fun a b => F.map.r1 a = b ∨ F.map.r2 a = b) x y at hxy
-    induction hxy with
-    | rel x y h =>
-      rcases h with rfl | rfl
-      · exact (t.mem_range_inclusion_corner_iff x).symm
-      · constructor
-        · rintro ⟨g, rfl⟩
-          exact ⟨H.map.r2 g, t.strip g⟩
-        · rintro ⟨g, hg⟩
-          refine ⟨H.map.r2 g, ?_⟩
-          rw [t.strip, hg, F.map.involutive2]
-    | refl x => exact Iff.rfl
-    | symm x y _ ih => exact ih.symm
-    | trans x y z _ _ hxy hyz => exact hxy.trans hyz
-  exact (stable hrel).mp ⟨g, rfl⟩
-
-/-- Every flag at an original high-degree vertex survives, and no other
-flag survives. This is equality of actual flag occurrences. -/
-theorem IsDegreeTwoSuppression.flag_range_iff {t : RibbonSuppressionTransport F H}
-    (history : t.IsDegreeTwoSuppression)
-    (hminF : ∀ v, 2 ≤ F.graph.degree v) (hminH : ∀ v, 3 ≤ H.graph.degree v)
-    (f : F.Flag) :
-    f ∈ Set.range t.inclusion ↔
-      3 ≤ F.graph.degree (Quotient.mk F.map.vertexSetoid f) := by
-  rw [← history.vertex_range_iff hminF hminH]
-  constructor
-  · rintro ⟨g, rfl⟩
-    exact ⟨Quotient.mk H.map.vertexSetoid g, rfl⟩
-  · exact t.flag_in_range_of_vertex_in_range f
-
-theorem IsDegreeTwoSuppression.carrier_eq {t : RibbonSuppressionTransport F H}
-    {u : RibbonSuppressionTransport F J} (ht : t.IsDegreeTwoSuppression)
-    (hu : u.IsDegreeTwoSuppression) (hminF : ∀ v, 2 ≤ F.graph.degree v)
-    (hminH : ∀ v, 3 ≤ H.graph.degree v) (hminJ : ∀ v, 3 ≤ J.graph.degree v) :
-    Set.range t.inclusion = Set.range u.inclusion := by
-  ext f
-  exact (ht.flag_range_iff hminF hminH f).trans (hu.flag_range_iff hminF hminJ f).symm
-
-/-- The intermediate flags of an actual reduced edge are distinct original
-positions at degree-two vertices. Its terminal flag is the prescribed
-opposite end in the reduced map. -/
-theorem IsDegreeTwoSuppression.chain_ordered_positions
-    {t : RibbonSuppressionTransport F H} (history : t.IsDegreeTwoSuppression)
-    (hminF : ∀ v, 2 ≤ F.graph.degree v) (hminH : ∀ v, 3 ≤ H.graph.degree v)
-    (f : H.orientation.StartFlag) :
-    ∃ n : ℕ,
-      ((fun x => F.map.r0 (F.map.r1 x))^[n]) (F.map.r0 (t.inclusion f.val)) =
-        t.inclusion (H.map.r0 f.val) ∧
-      (∀ i : ℕ, i < n →
-        F.graph.degree (Quotient.mk F.map.vertexSetoid
-          (((fun x => F.map.r0 (F.map.r1 x))^[i])
-            (F.map.r0 (t.inclusion f.val)))) = 2) ∧
-      Function.Injective (fun i : Fin (n + 1) =>
-        ((fun x => F.map.r0 (F.map.r1 x))^[i.val]) (F.map.r0 (t.inclusion f.val))) := by
-  have harc := t.chain_firstArrival history.isSuppression.firstReturnCompatible f
-  obtain ⟨n, hend, havoid, hinj⟩ := harc.exists_ordered_segment
-  refine ⟨n, hend, ?_, hinj⟩
-  intro i hi
-  let g := ((fun x => F.map.r0 (F.map.r1 x))^[i]) (F.map.r0 (t.inclusion f.val))
-  have hlow := hminF (Quotient.mk F.map.vertexSetoid g)
-  have hnot : ¬ 3 ≤ F.graph.degree (Quotient.mk F.map.vertexSetoid g) := by
-    intro hhigh
-    exact havoid i hi ((history.flag_range_iff hminF hminH g).mpr hhigh)
-  change F.graph.degree (Quotient.mk F.map.vertexSetoid g) = 2
-  omega
-
-/-- Both incidence degree and boundary first-return data give one canonical
-flag map, without assuming that the chosen suppression orders agree. -/
-def reducedCoreFlagIso (t : RibbonSuppressionTransport F H)
-    (u : RibbonSuppressionTransport F J) (ht : t.IsDegreeTwoSuppression)
-    (hu : u.IsDegreeTwoSuppression) (hminF : ∀ v, 2 ≤ F.graph.degree v)
-    (hminH : ∀ v, 3 ≤ H.graph.degree v) (hminJ : ∀ v, 3 ≤ J.graph.degree v) :
-    FlagIso H.map J.map :=
-  t.sameCarrierFlagIso u (ht.carrier_eq hu hminF hminH hminJ)
-    ht.isSuppression hu.isSuppression
 
 end RibbonSuppressionTransport
-
-theorem FlagSuppressionReduction.sideTransport_with_degree_history
-    {F H : FiniteOrientedRibbon} (red : FlagSuppressionReduction F H) :
-    ∃ t : RibbonSuppressionTransport F H, t.IsDegreeTwoSuppression := by
-  induction red with
-  | refl F => exact ⟨RibbonSuppressionTransport.refl F, .refl F⟩
-  | @step F H D E hcenter tail ih =>
-    obtain ⟨t, ht⟩ := ih
-    exact ⟨(F.suppressionTransport D).trans t, .suppress F D E hcenter t ht⟩
 
 end
 end GinibreProducts.Ribbon

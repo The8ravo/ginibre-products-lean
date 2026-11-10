@@ -1,4 +1,5 @@
 import GinibreProducts.Estimates.Stirling
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Shifted binomial atoms for Fuss--Catalan coefficients
@@ -41,61 +42,46 @@ lemma fussBinomialMass_nonneg (K m ν : ℕ) : 0 ≤ fussBinomialMass K m ν := 
   unfold fussBinomialMass
   positivity
 
-private lemma fuss_choose_step (K m ν : ℕ) :
-    Nat.choose ((K + 1) * m + ν + 1) m * K ≤
-      Nat.choose ((K + 1) * m + ν) m * (K + 1) := by
-  let n := (K + 1) * m + ν
-  have hsub : n + 1 - m = K * m + ν + 1 := by
-    dsimp [n]
+/-- The adjacent-binomial identity for the shifted atom, without division by
+an atom that may vanish. -/
+theorem fussBinomialMass_succ_mul (K m j : ℕ) :
+    fussBinomialMass K m (j + 1) *
+        (((K : ℝ) + 1) * ((K : ℝ) * m + j + 1)) =
+      fussBinomialMass K m j * ((K : ℝ) * (((K : ℝ) + 1) * m + j + 1)) := by
+  have hsub : (K + 1) * m + j + 1 - m = K * m + j + 1 := by
     simp only [Nat.add_mul, Nat.one_mul]
     omega
-  have hchoose := Nat.choose_mul_succ_eq n m
+  have hchoose := Nat.choose_mul_succ_eq ((K + 1) * m + j) m
   rw [hsub] at hchoose
-  have hweight : K * (n + 1) ≤ (K + 1) * (K * m + ν + 1) := by
-    dsimp [n]
-    nlinarith
-  change Nat.choose (n + 1) m * K ≤ Nat.choose n m * (K + 1)
-  apply Nat.le_of_mul_le_mul_right ?_ (by omega : 0 < n + 1)
-  calc
-    (Nat.choose (n + 1) m * K) * (n + 1) =
-        Nat.choose (n + 1) m * (K * (n + 1)) := by ring
-    _ ≤ Nat.choose (n + 1) m * ((K + 1) * (K * m + ν + 1)) :=
-      Nat.mul_le_mul_left _ hweight
-    _ = (Nat.choose (n + 1) m * (K * m + ν + 1)) * (K + 1) := by ring
-    _ = (Nat.choose n m * (n + 1)) * (K + 1) := by rw [← hchoose]
-    _ = (Nat.choose n m * (K + 1)) * (n + 1) := by ring
+  have hchooseR : (Nat.choose ((K + 1) * m + j) m : ℝ) *
+      (((K : ℝ) + 1) * m + j + 1) =
+      (Nat.choose ((K + 1) * m + j + 1) m : ℝ) * ((K : ℝ) * m + j + 1) := by
+    exact_mod_cast hchoose
+  let q : ℝ := (K : ℝ) / ((K : ℝ) + 1)
+  have hq : q * ((K : ℝ) + 1) = K := div_mul_cancel₀ _ (by positivity)
+  have hstep : (Nat.choose ((K + 1) * m + j + 1) m : ℝ) * q *
+        (((K : ℝ) + 1) * ((K : ℝ) * m + j + 1)) =
+      (Nat.choose ((K + 1) * m + j) m : ℝ) * ((K : ℝ) * (((K : ℝ) + 1) * m + j + 1)) := by
+    linear_combination
+      ((Nat.choose ((K + 1) * m + j + 1) m : ℝ) * ((K : ℝ) * m + j + 1)) * hq -
+        (K : ℝ) * hchooseR
+  simp only [fussBinomialMass, ← Nat.add_assoc, pow_succ]
+  linear_combination ((1 / ((K : ℝ) + 1)) ^ m * q ^ (K * m + j)) * hstep
 
 /-- Adding one failure past the saddle cannot increase the atom. -/
 theorem fussBinomialMass_succ_le (K m ν : ℕ) (hK : 0 < K) :
     fussBinomialMass K m (ν + 1) ≤ fussBinomialMass K m ν := by
-  let n := (K + 1) * m + ν
-  let q : ℝ := (K : ℝ) / ((K : ℝ) + 1)
-  let w : ℝ := (1 / ((K : ℝ) + 1)) ^ m * q ^ (K * m + ν)
-  have hq : 0 < q := div_pos (Nat.cast_pos.mpr hK) (by positivity)
-  have hw : 0 ≤ w :=
-    mul_nonneg (by positivity) (pow_nonneg hq.le _)
-  have hratio : (Nat.choose (n + 1) m : ℝ) * q ≤ (Nat.choose n m : ℝ) := by
-    dsimp only [q]
-    rw [← mul_div_assoc]
-    apply (div_le_iff₀ (by positivity : 0 < (K : ℝ) + 1)).mpr
-    exact_mod_cast fuss_choose_step K m ν
-  calc
-    fussBinomialMass K m (ν + 1) =
-        ((Nat.choose (n + 1) m : ℝ) * q) * w := by
-      dsimp [fussBinomialMass, n, q, w]
-      simp only [Nat.add_assoc, pow_add, pow_one]
-      ring
-    _ ≤ (Nat.choose n m : ℝ) * w := mul_le_mul_of_nonneg_right hratio hw
-    _ = fussBinomialMass K m ν := by
-      dsimp [fussBinomialMass, n, q, w]
-      ring
+  have hK' : (0 : ℝ) < K := Nat.cast_pos.mpr hK
+  apply (mul_le_mul_iff_of_pos_right
+    (show 0 < ((K : ℝ) + 1) * ((K : ℝ) * m + ν + 1) by positivity)).mp
+  rw [fussBinomialMass_succ_mul]
+  apply mul_le_mul_of_nonneg_left _ (fussBinomialMass_nonneg K m ν)
+  nlinarith only [Nat.cast_nonneg (α := ℝ) ν]
 
 /-- Every right-shifted binomial atom is bounded by its saddle atom. -/
 theorem fussBinomialMass_le_zero (K m ν : ℕ) (hK : 0 < K) :
-    fussBinomialMass K m ν ≤ fussBinomialMass K m 0 := by
-  induction ν with
-  | zero => exact le_rfl
-  | succ ν ih => exact (fussBinomialMass_succ_le K m ν hK).trans ih
+    fussBinomialMass K m ν ≤ fussBinomialMass K m 0 :=
+  (antitone_nat_of_succ_le fun j => fussBinomialMass_succ_le K m j hK) (Nat.zero_le ν)
 
 /-- At zero shift the atom is the binomial coefficient times `rho^m`. -/
 theorem fussBinomialMass_zero_eq {K m : ℕ} (hK : 0 < K) :

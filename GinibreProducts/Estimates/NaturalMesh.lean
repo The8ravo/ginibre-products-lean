@@ -1,157 +1,49 @@
 import GinibreProducts.Estimates.UniformQuadrature
-import GinibreProducts.Estimates.NaturalMeshBounds
-import Mathlib.Topology.Order.Compact
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Topology.MetricSpace.ProperSpace
 import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
 
-/-!
-# A real scale sampled at its integer part
-
-The physical coordinate `m / a` is `(floor a / a) * (m / floor a)`.
-Both the small dilation and the regularizer `1 / a` can therefore be included
-among the compact parameters of the proved lattice quadrature theorem.
--/
+/-! Lattice quadrature at the integer part of a diverging real scale. -/
 
 set_option autoImplicit false
-open scoped BigOperators Pointwise Topology
-open MeasureTheory Filter Bornology
+open scoped Topology
+open MeasureTheory Filter
 
 namespace GinibreProducts.Estimates
 noncomputable section
 
-variable {P T J : Type*} [MetricSpace P] [CompactSpace P]
-  [MetricSpace T] [CompactSpace T]
+def naturalMeshIndex (a : ℝ) : ℕ := Nat.floor a
 
-/-- Uniform convergence on a compact product remains uniform in the first
-variable after the second variable is allowed to converge with the index. -/
-theorem tendstoUniformly_evaluate_movingParameter
-    (A : ℕ → P × T → ℝ) (B : P × T → ℝ)
-    (hA : TendstoUniformly A B atTop) (hB : Continuous B)
-    (l : Filter J) (n : J → ℕ) (hn : Tendsto n l atTop)
-    (c : J → T) (c₀ : T) (hc : Tendsto c l (𝓝 c₀)) :
-    TendstoUniformly (fun j p => A (n j) (p, c j))
-      (fun p => B (p, c₀)) l := by
-  have hUniform := CompactSpace.uniformContinuous_of_continuous hB
-  apply Metric.tendstoUniformly_iff.mpr
-  intro ε hε
-  have hApprox := hn.eventually (Metric.tendstoUniformly_iff.mp hA
-    (ε / 2) (half_pos hε))
-  obtain ⟨δ, hδ, hModulus⟩ :=
-    Metric.uniformContinuous_iff.mp hUniform (ε / 2) (half_pos hε)
-  have hClose := Metric.tendsto_nhds.mp hc δ hδ
-  filter_upwards [hApprox, hClose] with j hj hcj
-  intro p
-  have hPair : dist (p, c₀) (p, c j) < δ := by
-    simpa only [dist_prod_same_left, dist_comm] using hcj
-  calc
-    dist (B (p, c₀)) (A (n j) (p, c j)) ≤
-        dist (B (p, c₀)) (B (p, c j)) +
-          dist (B (p, c j)) (A (n j) (p, c j)) := dist_triangle _ _ _
-    _ < ε / 2 + ε / 2 := add_lt_add (hModulus hPair) (hj (p, c j))
-    _ = ε := add_halves ε
+def naturalMeshRatio (a : ℝ) : ℝ := (naturalMeshIndex a : ℝ) / a
 
-variable {ι : Type*} [Fintype ι]
+def naturalMeshRegularizer (a : ℝ) : ℝ := a⁻¹
 
-/-- Actual compact-domain lattice quadrature, with an independently converging
-compact parameter and any diverging sequence of natural mesh denominators. -/
-theorem tendstoUniformly_integerLatticeQuadrature_movingParameter
-    {s : Set (ι → ℝ)} (hs : IsCompact s)
-    (hsFrontier : volume (frontier s) = 0)
-    (F : (P × T) → (ι → ℝ) → ℝ)
-    (hF : Continuous (Function.uncurry F))
-    (l : Filter J) (n : J → ℕ) (hn : Tendsto n l atTop)
-    (c : J → T) (c₀ : T) (hc : Tendsto c l (𝓝 c₀)) :
-    TendstoUniformly
-      (fun j p => integerLatticeQuadrature s F (n j) (p, c j))
-      (fun p => ∫ z in s, F (p, c₀) z) l := by
-  have hQ := tendstoUniformly_integerLatticeQuadrature hs.isBounded hs.measurableSet
-    hsFrontier F hF
-  have hI : Continuous (fun q : P × T => ∫ z in s, F q z) :=
-    continuous_parametric_integral_of_continuous hF hs
-  exact tendstoUniformly_evaluate_movingParameter (integerLatticeQuadrature s F)
-    (fun q => ∫ z in s, F q z) hQ hI l n hn c c₀ hc
+theorem naturalMeshIndex_pos {a : ℝ} (ha : 2 ≤ a) :
+    0 < naturalMeshIndex a :=
+  Nat.floor_pos.mpr (by linarith)
 
-/-- A fixed compact rectangle for the real-scale dilation and regularizer. -/
-abbrev NaturalMeshParameters :=
-  ↥(Set.Icc (1 / 2 : ℝ) 1) × ↥(Set.Icc (0 : ℝ) 1)
+theorem naturalMeshIndex_lower {a : ℝ} (ha : 2 ≤ a) :
+    a / 2 ≤ (naturalMeshIndex a : ℝ) := by
+  have hfloor : a < (naturalMeshIndex a : ℝ) + 1 := Nat.lt_floor_add_one a
+  linarith
 
-def naturalMeshLimitParameters : NaturalMeshParameters :=
-  (⟨1, by norm_num⟩, ⟨0, by norm_num⟩)
+theorem tendsto_naturalMeshRatio_atTop :
+    Tendsto naturalMeshRatio atTop (𝓝 1) :=
+  tendsto_nat_floor_div_atTop
 
-/-- Clamping only makes the parameters total at small real scales.  At every
-scale at least two these are exactly `floor a / a` and `1 / a`. -/
-def naturalMeshParameters (a : ℝ) : NaturalMeshParameters :=
-  (⟨max (1 / 2) (min 1 (naturalMeshRatio a)), by
-      constructor
-      · exact le_max_left _ _
-      · exact max_le (by norm_num) (min_le_left _ _)⟩,
-    ⟨max 0 (min 1 (naturalMeshRegularizer a)), by
-      constructor
-      · exact le_max_left _ _
-      · exact max_le zero_le_one (min_le_left _ _)⟩)
-
-theorem naturalMeshParameters_eq {a : ℝ} (ha : 2 ≤ a) :
-    ((naturalMeshParameters a).1 : ℝ) = naturalMeshRatio a ∧
-      ((naturalMeshParameters a).2 : ℝ) = naturalMeshRegularizer a := by
-  have ha0 : 0 ≤ a := by linarith
-  have haPos : 0 < a := by linarith
-  have ha1 : 1 ≤ a := by linarith
-  constructor
-  · dsimp [naturalMeshParameters]
-    rw [min_eq_right (naturalMeshRatio_le_one haPos),
-      max_eq_right (naturalMeshRatio_ge_half ha)]
-  · dsimp [naturalMeshParameters]
-    rw [min_eq_right (naturalMeshRegularizer_le_one ha1),
-      max_eq_right (naturalMeshRegularizer_nonneg ha0)]
-
-/-- The change from integer-mesh coordinates to physical coordinates is exact. -/
 theorem naturalMesh_coordinate {a : ℝ} (ha : 2 ≤ a) (m : ℝ) :
     m / a = naturalMeshRatio a * (m / (naturalMeshIndex a : ℝ)) := by
   have hb : (naturalMeshIndex a : ℝ) ≠ 0 :=
     Nat.cast_ne_zero.mpr (Nat.ne_of_gt (naturalMeshIndex_pos ha))
-  have ha0 : a ≠ 0 := ne_of_gt (lt_of_lt_of_le (by norm_num : (0 : ℝ) < 2) ha)
+  have ha₀ : a ≠ 0 := by linarith
   unfold naturalMeshRatio
-  field_simp [hb, ha0]
+  field_simp [hb, ha₀]
 
-theorem naturalMeshParameters_tendsto :
-    Tendsto naturalMeshParameters atTop (𝓝 naturalMeshLimitParameters) := by
-  have hr : Tendsto (fun a : ℝ => (naturalMeshParameters a).1) atTop
-      (𝓝 naturalMeshLimitParameters.1) := by
-    apply tendsto_subtype_rng.mpr
-    have h := (tendsto_const_nhds (x := (1 / 2 : ℝ))).max
-      ((tendsto_const_nhds (x := (1 : ℝ))).min tendsto_naturalMeshRatio_atTop)
-    simpa only [naturalMeshParameters, naturalMeshLimitParameters,
-      min_self, max_eq_right (by norm_num : (1 / 2 : ℝ) ≤ 1)] using h
-  have hu : Tendsto (fun a : ℝ => (naturalMeshParameters a).2) atTop
-      (𝓝 naturalMeshLimitParameters.2) := by
-    apply tendsto_subtype_rng.mpr
-    have h := (tendsto_const_nhds (x := (0 : ℝ))).max
-      ((tendsto_const_nhds (x := (1 : ℝ))).min tendsto_naturalMeshRegularizer_atTop)
-    simpa only [naturalMeshParameters, naturalMeshLimitParameters,
-      min_eq_right zero_le_one, max_self] using h
-  exact hr.prodMk_nhds hu
-
-/-- Compact-parameter quadrature at the literal integer part of an arbitrary
-real scale tending to infinity, including its moving dilation and regularizer. -/
-theorem tendstoUniformly_naturalMeshQuadrature
-    {s : Set (ι → ℝ)} (hs : IsCompact s)
-    (hsFrontier : volume (frontier s) = 0)
-    (F : (P × NaturalMeshParameters) → (ι → ℝ) → ℝ)
-    (hF : Continuous (Function.uncurry F))
-    (l : Filter J) (a : J → ℝ) (ha : Tendsto a l atTop) :
-    TendstoUniformly
-      (fun j p => integerLatticeQuadrature s F (naturalMeshIndex (a j))
-        (p, naturalMeshParameters (a j)))
-      (fun p => ∫ z in s, F (p, naturalMeshLimitParameters) z) l :=
-  tendstoUniformly_integerLatticeQuadrature_movingParameter hs hsFrontier F hF l
-    (fun j => naturalMeshIndex (a j)) (tendsto_naturalMeshIndex_atTop.comp ha)
-    (fun j => naturalMeshParameters (a j)) naturalMeshLimitParameters
-    (naturalMeshParameters_tendsto.comp ha)
-
-/-- The same theorem with the literal physical dilation and regularizer.
-Clamping in the compact parameter type disappears eventually, as proved above. -/
+/-- The dilation and regularizer eventually lie in a compact neighborhood of
+their limit. Apply uniform quadrature and uniform continuity on that set. -/
 theorem tendstoUniformly_naturalMeshQuadrature_physical
+    {P J ι : Type*} [MetricSpace P] [CompactSpace P] [Fintype ι]
     {s : Set (ι → ℝ)} (hs : IsCompact s)
     (hsFrontier : volume (frontier s) = 0)
     (F : (P × (ℝ × ℝ)) → (ι → ℝ) → ℝ)
@@ -161,27 +53,31 @@ theorem tendstoUniformly_naturalMeshQuadrature_physical
       (fun j p => integerLatticeQuadrature s F (naturalMeshIndex (a j))
         (p, (naturalMeshRatio (a j), naturalMeshRegularizer (a j))))
       (fun p => ∫ z in s, F (p, (1, 0)) z) l := by
-  let H : (P × NaturalMeshParameters) → (ι → ℝ) → ℝ :=
-    fun q z => F (q.1, ((q.2.1 : ℝ), (q.2.2 : ℝ))) z
-  have hH : Continuous (Function.uncurry H) := by
-    have hmap : Continuous
-        (fun q : (P × NaturalMeshParameters) × (ι → ℝ) =>
-          ((q.1.1, ((q.1.2.1 : ℝ), (q.1.2.2 : ℝ))), q.2)) := by
-      fun_prop
-    refine (hF.comp hmap).congr ?_
-    rintro ⟨q, z⟩
-    rfl
-  have hUniform := tendstoUniformly_naturalMeshQuadrature hs hsFrontier H hH l a ha
-  have hEq : (fun j p => integerLatticeQuadrature s H (naturalMeshIndex (a j))
-      (p, naturalMeshParameters (a j))) =ᶠ[l]
-      (fun j p => integerLatticeQuadrature s F (naturalMeshIndex (a j))
-        (p, (naturalMeshRatio (a j), naturalMeshRegularizer (a j)))) := by
-    filter_upwards [ha.eventually (eventually_ge_atTop (2 : ℝ))] with j hj
-    funext p
-    dsimp [integerLatticeQuadrature, H]
-    rw [(naturalMeshParameters_eq hj).1, (naturalMeshParameters_eq hj).2]
-  apply (tendstoUniformly_congr hEq).mp
-  simpa only [H, naturalMeshLimitParameters] using hUniform
+  let c₀ : ℝ × ℝ := (1, 0)
+  let c (j : J) := (naturalMeshRatio (a j), naturalMeshRegularizer (a j))
+  have hc : Tendsto c l (𝓝 c₀) :=
+    (tendsto_naturalMeshRatio_atTop.comp ha).prodMk_nhds (tendsto_inv_atTop_zero.comp ha)
+  let C : Set (P × (ℝ × ℝ)) := Set.univ ×ˢ Metric.closedBall c₀ 1
+  have hC : IsCompact C := isCompact_univ.prod (isCompact_closedBall c₀ 1)
+  have hQ := tendstoUniformlyOn_integerLatticeQuadrature hC hs.isBounded hs.measurableSet
+    hsFrontier F hF
+  have hI : Continuous (fun q => ∫ z in s, F q z) :=
+    continuous_parametric_integral_of_continuous hF hs
+  have hn : Tendsto (fun j => naturalMeshIndex (a j)) l atTop :=
+    tendsto_nat_floor_atTop.comp ha
+  refine Metric.tendstoUniformly_iff.mpr fun ε hε => ?_
+  obtain ⟨δ, hδ, hmod⟩ := Metric.uniformContinuousOn_iff.mp
+    (hC.uniformContinuousOn_of_continuous hI.continuousOn) (ε / 2) (half_pos hε)
+  filter_upwards [hn.eventually (Metric.tendstoUniformlyOn_iff.mp hQ (ε / 2) (half_pos hε)),
+    hc.eventually (Metric.closedBall_mem_nhds c₀ zero_lt_one),
+    Metric.tendsto_nhds.mp hc δ hδ] with j hj hcj hclose
+  intro p
+  have h₀ : (p, c₀) ∈ C := ⟨Set.mem_univ _, Metric.mem_closedBall_self zero_le_one⟩
+  have h₁ : (p, c j) ∈ C := ⟨Set.mem_univ _, hcj⟩
+  have hpair : dist (p, c₀) (p, c j) < δ := by
+    simpa only [dist_prod_same_left, dist_comm] using hclose
+  exact (dist_triangle _ (∫ z in s, F (p, c j) z) _).trans_lt
+    (by simpa only [add_halves] using add_lt_add (hmod _ h₀ _ h₁ hpair) (hj _ h₁))
 
 end
 end GinibreProducts.Estimates

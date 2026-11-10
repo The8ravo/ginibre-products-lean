@@ -1,7 +1,10 @@
 import GinibreProducts.Ribbon.FlagSuppression
+import GinibreProducts.Ribbon.FlagConnectivity
 import GinibreProducts.Ribbon.IncidenceEquiv
 
-/-! The flag suppression and the incidence splice have the same actual vertices, darts, supporting-vertex map, and edge involution. The quotient equivalences below are induced by inclusion of surviving flags. -/
+/-! The surviving flag quotients identify the vertices and darts after a
+degree-two splice. These equivalences preserve degrees and determine the new
+defect. The flag retraction preserves connectivity. -/
 
 set_option autoImplicit false
 
@@ -126,20 +129,6 @@ theorem incidence_compat (v : M.Vertex)
   induction h using Quotient.inductionOn with
   | h f => rfl
 
-theorem halfedge_r1_ne_of_center (f : α) (hf : D.center f) :
-    (Quotient.mk M.halfedgeSetoid (M.r1 f) : M.Halfedge) ≠
-      Quotient.mk M.halfedgeSetoid f := by
-  intro h
-  have hh := Quotient.exact h
-  change M.r1 f = f ∨ M.r2 (M.r1 f) = f at hh
-  rcases hh with hh | hh
-  · exact M.free1 f hh
-  · have hs : M.r1 f = M.r2 f := by
-      have h' := congrArg M.r2 hh
-      rw [M.involutive2] at h'
-      exact h'
-    exact D.separated12 f hf hs
-
 end GinibreProducts.Ribbon.FlagMap.LocalSuppressionData
 
 
@@ -153,146 +142,26 @@ noncomputable instance aliveFintype : Fintype D.Alive := by
   classical
   exact inferInstance
 
-/-- On actual old halfedge classes, the flag splice is the incidence splice.
-The `r1` move exchanges the two ports because it cannot fix an incidence at
-the center and those two incidences exhaust the vertex. -/
-theorem raw0_halfedge_eq_rawFlip
-    (E : FiniteMultigraph.SuppressionData M.toMultigraph)
-    (hcenter : ∀ f, D.center f ↔
-      (Quotient.mk M.vertexSetoid f : M.Vertex) = E.center)
-    (f : α) :
-    (Quotient.mk M.halfedgeSetoid (D.raw0 f) : M.Halfedge) =
-      E.rawFlip (Quotient.mk M.halfedgeSetoid f) := by
-  classical
-  let q : α → M.toMultigraph.Dart :=
-    fun c => Quotient.mk M.halfedgeSetoid c
-  have hports (c : α) (hc : D.center c) :
-      q c = E.left ∨ q c = E.right :=
-    (E.incident (q c)).mp ((hcenter c).mp hc)
-  have hswapL (c : α) (hc : D.center c) (hl : q c = E.left) :
-      q (M.r1 c) = E.right := by
-    rcases hports (M.r1 c) ((D.stable1 c).mpr hc) with h | h
-    · exact (D.halfedge_r1_ne_of_center c hc (h.trans hl.symm)).elim
-    · exact h
-  have hswapR (c : α) (hc : D.center c) (hr : q c = E.right) :
-      q (M.r1 c) = E.left := by
-    rcases hports (M.r1 c) ((D.stable1 c).mpr hc) with h | h
-    · exact h
-    · exact (D.halfedge_r1_ne_of_center c hc (h.trans hr.symm)).elim
-  change q (D.raw0 f) = E.rawFlip (q f)
-  by_cases hc : D.center (M.r0 f)
-  · have hp := hports (M.r0 f) hc
-    change M.toMultigraph.edgeFlip (q f) = E.left ∨
-      M.toMultigraph.edgeFlip (q f) = E.right at hp
-    rcases hp with hl | hr
-    · calc
-        q (D.raw0 f) = q (M.r0 (M.r1 (M.r0 f))) :=
-          congrArg q (D.raw0_of_center f hc)
-        _ = M.toMultigraph.edgeFlip (q (M.r1 (M.r0 f))) := rfl
-        _ = M.toMultigraph.edgeFlip E.right :=
-          congrArg M.toMultigraph.edgeFlip (hswapL (M.r0 f) hc hl)
-        _ = E.rawFlip (q f) := by
-          simp only [FiniteMultigraph.SuppressionData.rawFlip, if_pos hl]
-    · have hnl : M.toMultigraph.edgeFlip (q f) ≠ E.left := by
-        rw [hr]
-        exact E.distinct.symm
-      calc
-        q (D.raw0 f) = q (M.r0 (M.r1 (M.r0 f))) :=
-          congrArg q (D.raw0_of_center f hc)
-        _ = M.toMultigraph.edgeFlip (q (M.r1 (M.r0 f))) := rfl
-        _ = M.toMultigraph.edgeFlip E.left :=
-          congrArg M.toMultigraph.edgeFlip (hswapR (M.r0 f) hc hr)
-        _ = E.rawFlip (q f) := by
-          simp only [FiniteMultigraph.SuppressionData.rawFlip,
-            if_neg hnl, if_pos hr]
-  · have hnl : M.toMultigraph.edgeFlip (q f) ≠ E.left := by
-      intro h
-      apply hc
-      exact (hcenter (M.r0 f)).mpr
-        ((E.incident (M.toMultigraph.edgeFlip (q f))).mpr (Or.inl h))
-    have hnr : M.toMultigraph.edgeFlip (q f) ≠ E.right := by
-      intro h
-      apply hc
-      exact (hcenter (M.r0 f)).mpr
-        ((E.incident (M.toMultigraph.edgeFlip (q f))).mpr (Or.inr h))
-    calc
-      q (D.raw0 f) = q (M.r0 f) :=
-        congrArg q (D.raw0_of_not_center f hc)
-      _ = M.toMultigraph.edgeFlip (q f) := rfl
-      _ = E.rawFlip (q f) := by
-        simp only [FiniteMultigraph.SuppressionData.rawFlip,
-          if_neg hnl, if_neg hnr]
-
-theorem halfedgeEquiv_flip
-    (E : FiniteMultigraph.SuppressionData M.toMultigraph)
-    (hcenter : ∀ f, D.center f ↔
-      (Quotient.mk M.vertexSetoid f : M.Vertex) = E.center)
-    (h : D.map.Halfedge) :
-    (D.halfedgeEquiv E.center hcenter (D.map.halfedgeFlip h)).val =
-      E.rawFlip (D.halfedgeEquiv E.center hcenter h).val := by
-  induction h using Quotient.inductionOn with
-  | h f =>
-      change (Quotient.mk M.halfedgeSetoid (D.raw0 f.val) : M.Halfedge) =
-        E.rawFlip (Quotient.mk M.halfedgeSetoid f.val)
-      exact D.raw0_halfedge_eq_rawFlip E hcenter f.val
-
-noncomputable def graphDartEquiv
-    (E : FiniteMultigraph.SuppressionData M.toMultigraph)
-    (hcenter : ∀ f, D.center f ↔
-      (Quotient.mk M.vertexSetoid f : M.Vertex) = E.center) :
-    D.map.Halfedge ≃ E.graph.Dart :=
-  D.halfedgeEquiv E.center hcenter
-
 noncomputable def graphVertexEquiv
     (E : FiniteMultigraph.SuppressionData M.toMultigraph)
     (hcenter : ∀ f, D.center f ↔
       (Quotient.mk M.vertexSetoid f : M.Vertex) = E.center) :
-    D.map.Vertex ≃ E.graph.Vertex :=
+    D.map.Vertex ≃ {w : M.Vertex // w ≠ E.center} :=
   D.vertexEquiv E.center hcenter
 
-theorem graphDartEquiv_flip
-    (E : FiniteMultigraph.SuppressionData M.toMultigraph)
-    (hcenter : ∀ f, D.center f ↔
-      (Quotient.mk M.vertexSetoid f : M.Vertex) = E.center)
-    (h : D.map.Halfedge) :
-    D.graphDartEquiv E hcenter (D.map.halfedgeFlip h) =
-      E.graph.edgeFlip (D.graphDartEquiv E hcenter h) := by
-  apply Subtype.ext
-  change (D.halfedgeEquiv E.center hcenter (D.map.halfedgeFlip h)).val =
-    E.rawFlip (D.halfedgeEquiv E.center hcenter h).val
-  exact D.halfedgeEquiv_flip E hcenter h
-
-theorem graph_incidence_compat
-    (E : FiniteMultigraph.SuppressionData M.toMultigraph)
-    (hcenter : ∀ f, D.center f ↔
-      (Quotient.mk M.vertexSetoid f : M.Vertex) = E.center)
-    (h : D.map.Halfedge) :
-    D.graphVertexEquiv E hcenter (D.map.halfedgeVertex h) =
-      E.graph.vertex (D.graphDartEquiv E hcenter h) := by
-  apply Subtype.ext
-  exact D.incidence_compat E.center hcenter h
-
-/-- The actual suppressed flag graph is isomorphic to the graph obtained
-by the already constructed incidence suppression. -/
-noncomputable def graphEquiv
-    (E : FiniteMultigraph.SuppressionData M.toMultigraph)
-    (hcenter : ∀ f, D.center f ↔
-      (Quotient.mk M.vertexSetoid f : M.Vertex) = E.center) :
-    FiniteMultigraph.IncidenceEquiv D.map.toMultigraph E.graph where
-  vertices := D.graphVertexEquiv E hcenter
-  darts := D.graphDartEquiv E hcenter
-  vertex_commutes := D.graph_incidence_compat E hcenter
-  flip_commutes := D.graphDartEquiv_flip E hcenter
-
-/-- These counts follow from the actual quotient equivalences. -/
 theorem map_card_vertex_add_one
     (E : FiniteMultigraph.SuppressionData M.toMultigraph)
     (hcenter : ∀ f, D.center f ↔
       (Quotient.mk M.vertexSetoid f : M.Vertex) = E.center) :
     Fintype.card D.map.toMultigraph.Vertex + 1 =
       Fintype.card M.toMultigraph.Vertex := by
-  rw [(D.graphEquiv E hcenter).card_vertex_eq]
-  exact E.graph_card_vertex_add_one
+  classical
+  letI : Fintype M.Vertex := M.toMultigraph.vertexFintype
+  letI : Fintype D.map.Vertex := D.map.toMultigraph.vertexFintype
+  letI : DecidableEq M.Vertex := M.toMultigraph.vertexDecidableEq
+  have hcard := Fintype.card_congr (D.graphVertexEquiv E hcenter)
+  exact (congrArg (fun n : ℕ => n + 1) hcard).trans
+    (M.toMultigraph.card_vertex_ne_add_one E.center)
 
 theorem map_card_dart_add_two
     (E : FiniteMultigraph.SuppressionData M.toMultigraph)
@@ -300,23 +169,22 @@ theorem map_card_dart_add_two
       (Quotient.mk M.vertexSetoid f : M.Vertex) = E.center) :
     Fintype.card D.map.toMultigraph.Dart + 2 =
       Fintype.card M.toMultigraph.Dart := by
-  rw [(D.graphEquiv E hcenter).card_dart_eq]
-  exact E.graph_card_dart_add_two
-
-theorem map_edgeCount_add_one
-    (E : FiniteMultigraph.SuppressionData M.toMultigraph)
-    (hcenter : ∀ f, D.center f ↔
-      (Quotient.mk M.vertexSetoid f : M.Vertex) = E.center) :
-    D.map.toMultigraph.edgeCount + 1 = M.toMultigraph.edgeCount := by
-  rw [(D.graphEquiv E hcenter).edgeCount_eq]
-  exact E.graph_edgeCount_add_one
+  classical
+  letI : Fintype M.Halfedge := M.toMultigraph.dartFintype
+  letI : Fintype D.map.Halfedge := D.map.toMultigraph.dartFintype
+  letI : DecidableEq M.Vertex := M.toMultigraph.vertexDecidableEq
+  have hcard := Fintype.card_congr (D.halfedgeEquiv E.center hcenter)
+  exact (congrArg (fun n : ℕ => n + 2) hcard).trans
+    (M.toMultigraph.card_dart_vertex_ne_add_two E.center E.left E.right E.distinct E.incident)
 
 theorem map_defect
     (E : FiniteMultigraph.SuppressionData M.toMultigraph)
     (hcenter : ∀ f, D.center f ↔
       (Quotient.mk M.vertexSetoid f : M.Vertex) = E.center) :
     D.map.toMultigraph.defect = M.toMultigraph.defect :=
-  (D.graphEquiv E hcenter).defect_eq.trans E.graph_defect
+  M.toMultigraph.defect_eq_of_card_vertex_add_one_of_card_dart_add_two
+    D.map.toMultigraph (D.map_card_vertex_add_one E hcenter)
+    (D.map_card_dart_add_two E hcenter)
 
 theorem map_degree
     (E : FiniteMultigraph.SuppressionData M.toMultigraph)
@@ -325,15 +193,41 @@ theorem map_degree
     (w : D.map.toMultigraph.Vertex) :
     D.map.toMultigraph.degree w =
       M.toMultigraph.degree (D.graphVertexEquiv E hcenter w).val := by
-  rw [(D.graphEquiv E hcenter).degree_eq, E.graph_degree]
-  rfl
+  classical
+  let e := D.halfedgeEquiv E.center hcenter
+  let v := D.graphVertexEquiv E hcenter
+  have hincidence (d : D.map.Halfedge) :
+      D.map.halfedgeVertex d = w ↔ M.halfedgeVertex (e d).val = (v w).val := by
+    rw [← D.incidence_compat E.center hcenter d]
+    exact ⟨fun h => congrArg (fun u => (v u).val) h,
+      fun h => v.injective (Subtype.ext h)⟩
+  unfold FiniteMultigraph.degree
+  apply Finset.card_bij (fun d _ => (e d).val)
+  · intro d hd
+    exact Finset.mem_filter.mpr
+      ⟨Finset.mem_univ _, (hincidence d).mp (Finset.mem_filter.mp hd).2⟩
+  · intro d _ d' _ h
+    exact e.injective (Subtype.ext h)
+  · intro d hd
+    have hv : M.halfedgeVertex d = (v w).val := (Finset.mem_filter.mp hd).2
+    let oldDart : {a : M.Halfedge // M.halfedgeVertex a ≠ E.center} :=
+      ⟨d, fun hc => (v w).property (hv.symm.trans hc)⟩
+    refine ⟨e.symm oldDart, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩,
+      congrArg Subtype.val (e.apply_symm_apply oldDart)⟩
+    apply (hincidence _).mpr
+    rw [e.apply_symm_apply]
+    exact hv
 
 theorem map_connected
     (E : FiniteMultigraph.SuppressionData M.toMultigraph)
     (hcenter : ∀ f, D.center f ↔
       (Quotient.mk M.vertexSetoid f : M.Vertex) = E.center)
-    (hconn : M.toMultigraph.Connected) : D.map.toMultigraph.Connected :=
-  (D.graphEquiv E hcenter).symm.connected_map (E.graph_connected hconn)
+    (hconn : M.toMultigraph.Connected) : D.map.toMultigraph.Connected := by
+  obtain ⟨f, hf⟩ := Quotient.exists_rep (M.toMultigraph.vertex (M.toMultigraph.edgeFlip E.left))
+  letI : Nonempty D.Alive :=
+    ⟨⟨f, fun hc => E.left_external (hf.symm.trans ((hcenter f).mp hc))⟩⟩
+  exact D.map.toMultigraph_connected
+    (D.map_system_connected (M.system_connected_of_toMultigraph_connected hconn))
 
 end GinibreProducts.Ribbon.FlagMap.LocalSuppressionData
 
@@ -341,8 +235,8 @@ namespace GinibreProducts.Ribbon.FlagMap
 
 variable {α : Type} (M : FlagMap α) [Fintype α]
 
-/-- Every actual degree-two vertex in the connected positive-defect sector
-admits the flag splice, with the exact incidence splice and face bijection. -/
+/-- Every degree-two vertex in the connected positive-defect sector admits
+the flag splice, preserving connectivity and defect. -/
 theorem exists_degreeTwo_flagSuppression (v : M.Vertex)
     (hdegree : M.toMultigraph.degree v = 2)
     (hconn : M.toMultigraph.Connected)
@@ -351,11 +245,8 @@ theorem exists_degreeTwo_flagSuppression (v : M.Vertex)
       (∀ f, D.center f ↔ (Quotient.mk M.vertexSetoid f : M.Vertex) = v) ∧
       ∃ E : FiniteMultigraph.SuppressionData M.toMultigraph,
         E.center = v ∧
-        Nonempty (FiniteMultigraph.IncidenceEquiv D.map.toMultigraph E.graph) ∧
         D.map.toMultigraph.Connected ∧
-        D.map.toMultigraph.defect = M.toMultigraph.defect ∧
-        Nat.card D.map.Face = Nat.card M.Face ∧
-        (M.system.IsConnected → D.map.system.IsConnected) := by
+        D.map.toMultigraph.defect = M.toMultigraph.defect := by
   let D := M.localSuppressionDataOfDegreeTwoConnectedHigh v hdegree hconn hhigh
   obtain ⟨E, hE⟩ :=
     M.toMultigraph.exists_suppressionData_of_degree_two_connected_high
@@ -366,39 +257,8 @@ theorem exists_degreeTwo_flagSuppression (v : M.Vertex)
     change ((Quotient.mk M.vertexSetoid f : M.Vertex) = v) ↔
       (Quotient.mk M.vertexSetoid f : M.Vertex) = E.center
     rw [hE]
-  refine ⟨D, (fun _ => Iff.rfl), E, hE, ⟨D.graphEquiv E hcenter⟩,
-    D.map_connected E hcenter hconn, D.map_defect E hcenter, ?_,
-    D.map_system_connected⟩
-  exact (Nat.card_congr D.faceEquiv).symm
-
-/-- A connected degree-two cycle can be contracted while another vertex
-remains, with the same actual incidence and face identifications. -/
-theorem exists_degreeTwo_flagSuppression_of_other (v : M.Vertex)
-    (hdegree : M.toMultigraph.degree v = 2)
-    (hconn : M.toMultigraph.Connected)
-    (hother : ∃ w : M.toMultigraph.Vertex, w ≠ v) :
-    ∃ D : M.LocalSuppressionData,
-      (∀ f, D.center f ↔ (Quotient.mk M.vertexSetoid f : M.Vertex) = v) ∧
-      ∃ E : FiniteMultigraph.SuppressionData M.toMultigraph,
-        E.center = v ∧
-        Nonempty (FiniteMultigraph.IncidenceEquiv D.map.toMultigraph E.graph) ∧
-        D.map.toMultigraph.Connected ∧
-        D.map.toMultigraph.defect = M.toMultigraph.defect ∧
-        Nat.card D.map.Face = Nat.card M.Face ∧
-        (M.system.IsConnected → D.map.system.IsConnected) := by
-  let D := M.localSuppressionDataOfDegreeTwoConnectedOther v hdegree hconn hother
-  obtain ⟨E, hE⟩ := M.toMultigraph.exists_suppressionData_of_degree_two v hdegree
-    (M.toMultigraph.external_of_degree_two_connected v hdegree hconn hother)
-  have hcenter : ∀ f, D.center f ↔
-      (Quotient.mk M.vertexSetoid f : M.Vertex) = E.center := by
-    intro f
-    change ((Quotient.mk M.vertexSetoid f : M.Vertex) = v) ↔
-      (Quotient.mk M.vertexSetoid f : M.Vertex) = E.center
-    rw [hE]
-  refine ⟨D, (fun _ => Iff.rfl), E, hE, ⟨D.graphEquiv E hcenter⟩,
-    D.map_connected E hcenter hconn, D.map_defect E hcenter, ?_,
-    D.map_system_connected⟩
-  exact (Nat.card_congr D.faceEquiv).symm
+  exact ⟨D, (fun _ => Iff.rfl), E, hE,
+    D.map_connected E hcenter hconn, D.map_defect E hcenter⟩
 
 end GinibreProducts.Ribbon.FlagMap
 

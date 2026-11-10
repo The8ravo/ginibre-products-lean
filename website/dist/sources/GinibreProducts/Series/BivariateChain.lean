@@ -6,7 +6,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Data.Real.Basic
 
 /-!
-# Independent variables and the positive chain split
+# Independent variables and chain entries
 
 The two-variable ring is an iterated formal power-series ring. The outer
 variable is `u` and the inner variable is `v`. Divided differences are defined
@@ -184,19 +184,13 @@ theorem chainContinuant_tail_difference {S : Type*} [CommRing S]
     (f - g) * ((f * g) ^ r * chainContinuant (K - r) f g) =
       f ^ (K + 1) * g ^ (K + 1) * (u * f ^ r - v * g ^ r) := by
   have he : r + (K - r + 1) = K + 1 := by omega
-  have hfp : f ^ r * f ^ (K - r + 1) = f ^ (K + 1) := by rw [← pow_add, he]
-  have hgp : g ^ r * g ^ (K - r + 1) = g ^ (K + 1) := by rw [← pow_add, he]
   calc
-    (f - g) * ((f * g) ^ r * chainContinuant (K - r) f g) =
-        (f * g) ^ r * ((f - g) * chainContinuant (K - r) f g) := by ring
-    _ = (f * g) ^ r *
-        (f ^ (K - r + 1) * (1 - g) + g ^ (K - r + 1) * (f - 1)) := by
-      rw [sub_mul_chainContinuant]
-    _ = (f ^ r * f ^ (K - r + 1)) * g ^ r * (1 - g) +
-        (g ^ r * g ^ (K - r + 1)) * f ^ r * (f - 1) := by rw [mul_pow]; ring
-    _ = f ^ (K + 1) * g ^ r * (1 - g) +
-        g ^ (K + 1) * f ^ r * (f - 1) := by rw [hfp, hgp]
+    _ = (f ^ r * f ^ (K - r + 1)) * (g ^ r * (1 - g)) +
+        (g ^ r * g ^ (K - r + 1)) * (f ^ r * (f - 1)) := by
+      rw [mul_left_comm, sub_mul_chainContinuant, mul_pow]
+      ring
     _ = _ := by
+      rw [← pow_add, ← pow_add, he]
       linear_combination -(g ^ (K + 1) * f ^ r) * hf + (f ^ (K + 1) * g ^ r) * hg
 
 section Domain
@@ -240,11 +234,10 @@ theorem bivariateFussDividedPower_continuant (K r : ℕ) (hr : r ≤ K) :
   change (f - g) * (chainContinuant K f g * d) =
     (f - g) * ((f * g) ^ r * chainContinuant (K - r) f g)
   calc
-    (f - g) * (chainContinuant K f g * d) =
-        ((f - g) * chainContinuant K f g) * d := by ring
-    _ = f ^ (K + 1) * g ^ (K + 1) * ((bivariateU - bivariateV) * d) := by rw [hc]; ring
-    _ = f ^ (K + 1) * g ^ (K + 1) * (bivariateU * f ^ r - bivariateV * g ^ r) := by rw [hd]
-    _ = _ := ht.symm
+    _ = f ^ (K + 1) * g ^ (K + 1) * ((bivariateU - bivariateV) * d) := by
+      rw [← mul_assoc, hc]
+      ring
+    _ = _ := by rw [hd, ht]
 
 theorem bivariateFussDividedPower_cofactor (K r : ℕ) (hr : r ≤ K) :
     bivariateDividedDifference (PowerSeries.X * fussCatalanSeriesOver R K ^ r) =
@@ -406,25 +399,6 @@ def bivariateFussMultiplier (K : ℕ) (a b : Fin K) : BivariateSeries R :=
     thetaLower (min a.val b.val + 1) (bivariateFussLeft K) (bivariateFussRight K) *
       thetaLower (max a.val b.val + 1) (bivariateFussLeft K) (bivariateFussRight K)
 
-/-- The positive chain-kernel decomposition, for the actual coefficientwise
-formal chain and the actual independent Fuss--Catalan variables. -/
-theorem bivariateFussChain_split (K : ℕ) (a b : Fin K) :
-    bivariateFussChain (R := R) K a b =
-      bivariateFussRegular K a b + bivariateFussMultiplier K a b * bivariateFussPsi K := by
-  rw [bivariateFussChain_entry, bivariateDividedDifference_X_mul,
-    bivariateDividedDifference_pow]
-  simp only [map_pow]
-  change (bivariateU * bivariateV) *
-      thetaLower (min a.val b.val + 1) (bivariateFussLeft K) (bivariateFussRight K) *
-        (bivariateFussLeft K ^ (max a.val b.val + 1) + bivariateV *
-          (thetaLower (max a.val b.val + 1) (bivariateFussLeft K) (bivariateFussRight K) *
-            bivariateDividedDifference (fussCatalanSeriesOver R K))) = _
-  unfold bivariateFussRegular bivariateFussMultiplier
-  have h := bivariateFussPsi_factor (R := R) K
-  linear_combination -((bivariateU * bivariateV) *
-    thetaLower (min a.val b.val + 1) (bivariateFussLeft K) (bivariateFussRight K) *
-      thetaLower (max a.val b.val + 1) (bivariateFussLeft K) (bivariateFussRight K)) * h
-
 end Domain
 
 section CriticalPolynomials
@@ -524,13 +498,8 @@ theorem chainRegularCriticalValue_row_bound (ρ τ : ℝ) (K : ℕ) (a : Fin K)
 theorem chainRegularCriticalValue_column_bound (ρ τ : ℝ) (K : ℕ) (b : Fin K)
     (hτ : 1 ≤ τ) (hscale : ρ * τ ^ K = 1 / ((K : ℝ) + 1)) :
     (∑ a : Fin K, chainRegularCriticalValue ρ τ a.val b.val) ≤ 1 := by
-  have hD : 0 < (K : ℝ) + 1 := add_pos_of_nonneg_of_pos (Nat.cast_nonneg _) zero_lt_one
-  calc
-    (∑ a : Fin K, chainRegularCriticalValue ρ τ a.val b.val) ≤
-        ∑ _a : Fin K, 1 / ((K : ℝ) + 1) :=
-      Finset.sum_le_sum fun a ha => (chainRegularCriticalValue_bounds ρ τ K a.val b.val hτ a.isLt b.isLt hscale).2
-    _ = (K : ℝ) / ((K : ℝ) + 1) := by simp [div_eq_mul_inv]
-    _ ≤ 1 := (div_le_one hD).2 (le_add_of_nonneg_right zero_le_one)
+  simpa only [chainRegularCriticalValue, min_comm b.val, Nat.add_comm b.val] using
+    chainRegularCriticalValue_row_bound ρ τ K b hτ hscale
 
 theorem chainRegularCriticalValue_total_bound (ρ τ : ℝ) (K : ℕ)
     (hτ : 1 ≤ τ) (hscale : ρ * τ ^ K = 1 / ((K : ℝ) + 1)) :
@@ -647,39 +616,6 @@ theorem bivariateFussPsi_nonnegative (K : ℕ) :
     BivariateCoeffNonnegative (bivariateFussPsi (R := R) K) := by
   exact BivariateCoeffNonnegative.v.mul
     ((SeriesCoeffNonnegative.X.mul ((SeriesCoeffNonnegative.fuss K).pow K)).dividedDifference)
-
-variable [IsDomain R]
-
-omit [IsDomain R] in
-theorem bivariateFussRegular_nonnegative (K : ℕ) (a b : Fin K) :
-    BivariateCoeffNonnegative (bivariateFussRegular (R := R) K a b) := by
-  have hf : BivariateCoeffNonnegative (bivariateFussLeft (R := R) K) :=
-    (SeriesCoeffNonnegative.fuss K).uMap
-  have hg : BivariateCoeffNonnegative (bivariateFussRight (R := R) K) :=
-    (SeriesCoeffNonnegative.fuss K).vMap
-  exact ((BivariateCoeffNonnegative.u.mul BivariateCoeffNonnegative.v).mul (hf.pow _)).mul
-    (hf.theta hg _)
-
-omit [IsDomain R] in
-theorem bivariateFussMultiplier_nonnegative (K : ℕ) (a b : Fin K) :
-    BivariateCoeffNonnegative (bivariateFussMultiplier (R := R) K a b) := by
-  have hf : BivariateCoeffNonnegative (bivariateFussLeft (R := R) K) :=
-    (SeriesCoeffNonnegative.fuss K).uMap
-  have hg : BivariateCoeffNonnegative (bivariateFussRight (R := R) K) :=
-    (SeriesCoeffNonnegative.fuss K).vMap
-  exact (((BivariateCoeffNonnegative.u.mul BivariateCoeffNonnegative.v).mul (hf.mul hg)).mul
-    (hf.theta hg _)).mul (hf.theta hg _)
-
-omit [IsDomain R] in
-theorem bivariateFussSingular_nonnegative (K : ℕ) (a b : Fin K) :
-    BivariateCoeffNonnegative
-      (bivariateFussMultiplier (R := R) K a b * bivariateFussPsi K) :=
-  (bivariateFussMultiplier_nonnegative K a b).mul (bivariateFussPsi_nonnegative K)
-
-theorem bivariateFussChain_nonnegative (K : ℕ) (a b : Fin K) :
-    BivariateCoeffNonnegative (bivariateFussChain (R := R) K a b) := by
-  rw [bivariateFussChain_split]
-  exact (bivariateFussRegular_nonnegative K a b).add (bivariateFussSingular_nonnegative K a b)
 
 end Ordered
 

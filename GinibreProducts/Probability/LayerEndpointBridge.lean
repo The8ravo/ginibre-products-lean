@@ -1,4 +1,5 @@
-import GinibreProducts.Probability.LayerCornerKernel
+import GinibreProducts.Probability.LayerCorners
+import Mathlib.Data.Setoid.Basic
 
 /-! # Original Wick vertices and adjacent layer components -/
 set_option autoImplicit false
@@ -8,63 +9,127 @@ namespace GinibreProducts.Probability.LayerMatchings
 noncomputable section
 open TraceExpansion
 
-section Presentation
-variable {L C : Type*}
-
-/-- A relation generated on a surjective presentation can be reflected by
-lifting its individual generators and checking the presentation's fibers. -/
-theorem generated_reflect (q : Setoid L) (r : C → C → Prop) (F : L → C)
-    (hsurj : Function.Surjective F)
-    (hkernel : ∀ u v, F u = F v → q.r u v)
-    (hlift : ∀ x y, r x y → ∃ u v, F u = x ∧ F v = y ∧ q.r u v)
-    {x y : C} (hxy : Relation.EqvGen r x y) :
-    ∀ u v, F u = x → F v = y → q.r u v := by
-  induction hxy with
-  | rel x y h =>
-      obtain ⟨u₀, v₀, hu₀, hv₀, huv₀⟩ := hlift x y h
-      intro u v hu hv
-      exact q.trans (hkernel u u₀ (hu.trans hu₀.symm))
-        (q.trans huv₀ (hkernel v₀ v (hv₀.trans hv.symm)))
-  | refl x =>
-      intro u v hu hv
-      exact hkernel u v (hu.trans hv.symm)
-  | symm x y _ ih =>
-      intro u v hu hv
-      exact q.symm (ih v u hv hu)
-  | trans x y z _ _ ih₁ ih₂ =>
-      intro u v hu hv
-      obtain ⟨w, hw⟩ := hsurj y
-      exact q.trans (ih₁ u w hu hw) (ih₂ w v hw hv)
-
-def presentationQuotientEquiv (q : Setoid L) (r : C → C → Prop) (F : L → C)
+/-- Map the presentation relation to the image, then use that every generator lifts. -/
+private def presentationQuotientEquiv {L C : Type*}
+    (q : Setoid L) (r : C → C → Prop) (F : L → C)
     (hmap : ∀ u v, q.r u v → Relation.EqvGen r (F u) (F v))
     (hsurj : Function.Surjective F)
     (hkernel : ∀ u v, F u = F v → q.r u v)
     (hlift : ∀ x y, r x y → ∃ u v, F u = x ∧ F v = y ∧ q.r u v) :
     Quotient q ≃ Quotient (Relation.EqvGen.setoid r) := by
+  let p := q.mapOfSurjective F (fun _ _ h => hkernel _ _ h) hsurj
+  letI : IsEquiv C p.r := p.iseqv.isEquiv
+  have hgen : ∀ ⦃x y⦄, r x y → p.r x y := by
+    intro x y h
+    obtain ⟨u, v, hu, hv, huv⟩ := hlift x y h
+    exact ⟨u, v, huv, hu, hv⟩
   let f : Quotient q → Quotient (Relation.EqvGen.setoid r) :=
-    Quotient.lift (fun u => Quotient.mk _ (F u))
-      (fun u v h => Quotient.sound (hmap u v h))
-  apply Equiv.ofBijective f
-  constructor
-  · intro a b
-    induction a using Quotient.inductionOn with
-    | _ u =>
-        induction b using Quotient.inductionOn with
-        | _ v =>
-            intro h
-            apply Quotient.sound
-            exact generated_reflect q r F hsurj hkernel hlift
-              (Quotient.exact h) u v rfl rfl
-  · intro c
-    induction c using Quotient.inductionOn with
-    | _ x =>
-        obtain ⟨u, hu⟩ := hsurj x
-        refine ⟨Quotient.mk _ u, ?_⟩
-        change Quotient.mk _ (F u) = Quotient.mk _ x
-        rw [hu]
+    Quotient.map F (fun {u v} h => hmap u v h)
+  refine Equiv.ofBijective f ⟨?_, Quotient.map_surjective (fun {u v} h => hmap u v h) hsurj⟩
+  intro a b
+  refine Quotient.inductionOn₂ a b fun u v h => ?_
+  have hr : Relation.EqvGen r (F u) (F v) := Quotient.exact h
+  have hrel : p.r (F u) (F v) := Relation.EqvGen.eqvGen_le (r' := p.r)
+    (fun {x y} h => hgen (x := x) (y := y) h) hr
+  obtain ⟨u₀, v₀, huv, hu, hv⟩ := hrel
+  exact Quotient.sound (q.trans (hkernel _ _ hu.symm) (q.trans huv (hkernel _ _ hv)))
 
-end Presentation
+private theorem layerCornerFiber_same_indices {B q r a b : ℕ}
+    (hB : 0 < B) (ha : a < B) (hb : b < B)
+    (h : B * q + a = B * r + b) : q = r ∧ a = b := by
+  have hrem := congrArg (fun x : ℕ => x % B) h
+  rw [Nat.mul_add_mod, Nat.mul_add_mod, Nat.mod_eq_of_lt ha, Nat.mod_eq_of_lt hb] at hrem
+  rw [hrem] at h
+  exact ⟨Nat.eq_of_mul_eq_mul_left hB (Nat.add_right_cancel h), hrem⟩
+
+private theorem layerCornerFiber_opposite_indices
+    {K q r a b : ℕ} (hK : 0 < K) (ha : a ≤ K) (hb : b ≤ K)
+    (h : 2 * K * q + a = 2 * K * r + (2 * K - b)) :
+    (q = r ∧ a = K ∧ b = K) ∨ (q = r + 1 ∧ a = 0 ∧ b = 0) := by
+  by_cases hz : b = 0
+  · subst b
+    have he : 2 * K * q + a = 2 * K * (r + 1) + 0 := by simpa [Nat.mul_add] using h
+    obtain ⟨hqr, ha₀⟩ := layerCornerFiber_same_indices (by omega) (by omega) (by omega) he
+    exact Or.inr ⟨hqr, ha₀, rfl⟩
+  · obtain ⟨hqr, hab⟩ := layerCornerFiber_same_indices (by omega) (by omega) (by omega) h
+    exact Or.inl ⟨hqr, by omega, by omega⟩
+
+private theorem layerCornerFiber_upper_related {H : Type*} (K : ℕ) (γ : Equiv.Perm H)
+    (η : Fin K → PerfectMatching (H × Bool)) (t : H) :
+    (LayerQuotient.endpointSetoid (matchingChain γ η)).r
+      (Fin.last K, (t, false)) (Fin.last K, (t, true)) := by
+  refine Relation.EqvGen.rel _ _ ⟨rfl, Or.inr ?_⟩
+  change (matchingChain γ η (Fin.last (K + 1))).partner (t, false) = (t, true)
+  simpa only [matchingChain_last] using (upperBoundaryMatching_plus t)
+
+private theorem layerCornerFiber_lower_related {H : Type*} (K : ℕ) (γ : Equiv.Perm H)
+    (η : Fin K → PerfectMatching (H × Bool)) (t : H) :
+    (LayerQuotient.endpointSetoid (matchingChain γ η)).r
+      (0, (t, true)) (0, (γ t, false)) := by
+  refine Relation.EqvGen.rel _ _ ⟨rfl, Or.inl ?_⟩
+  change (lowerBoundaryMatching γ).partner (t, true) = (γ t, false)
+  rfl
+
+private theorem factorNext_eq_of_val_succ {s : ℕ} (n : Fin s → ℕ)
+    (j : Fin s) (q r : Fin (n j)) (hqr : q.val = r.val + 1) :
+    factorNext n ⟨j, r⟩ = ⟨j, q⟩ := by
+  apply Sigma.ext
+  · rfl
+  · apply heq_of_eq
+    apply Fin.ext
+    change (finRotate (n j) r).val = q.val
+    rw [finRotate_val_general]
+    have hlast : r.val + 1 ≠ n j := by
+      have hq := q.isLt
+      omega
+    rw [if_neg hlast]
+    exact hqr.symm
+
+
+private theorem layerCornerFiber_opposite_related {s : ℕ} (K : ℕ)
+    (n : Fin s → ℕ) (η : Fin K → PerfectMatching (TraceFactors n × Bool))
+    (j : Fin s) (q r : Fin (n j)) (a b : Fin (K + 1))
+    (h : (q.val = r.val ∧ a.val = K ∧ b.val = K) ∨
+      (q.val = r.val + 1 ∧ a.val = 0 ∧ b.val = 0)) :
+    (LayerQuotient.endpointSetoid (matchingChain (factorNext n) η)).r
+      (a, (⟨j, q⟩, false)) (b, (⟨j, r⟩, true)) := by
+  rcases h with ⟨hqr, ha, hb⟩ | ⟨hqr, ha, hb⟩
+  · rw [show q = r from Fin.ext hqr, show a = Fin.last K from Fin.ext ha,
+      show b = Fin.last K from Fin.ext hb]
+    exact layerCornerFiber_upper_related K (factorNext n) η ⟨j, r⟩
+  · rw [show a = 0 from Fin.ext ha, show b = 0 from Fin.ext hb]
+    have hrel := layerCornerFiber_lower_related K (factorNext n) η ⟨j, r⟩
+    rw [factorNext_eq_of_val_succ n j q r hqr] at hrel
+    exact Relation.EqvGen.symm _ _ hrel
+
+/-- The two representations of a turn lie in the same endpoint class. -/
+private theorem layerCorner_fiber_related {s : ℕ} (K : ℕ) (hK : 0 < K)
+    (n : Fin s → ℕ) (η : Fin K → PerfectMatching (TraceFactors n × Bool))
+    (u v : Fin (K + 1) × (TraceFactors n × Bool))
+    (huv : layerCorner K n u = layerCorner K n v) :
+    (LayerQuotient.endpointSetoid (matchingChain (factorNext n) η)).r u v := by
+  rcases u with ⟨a, ⟨⟨j, q⟩, b⟩⟩
+  rcases v with ⟨c, ⟨⟨k, r⟩, d⟩⟩
+  have hface := congrArg (fun x : ExtendedTraceCorners K n => x.1) huv
+  cases hface
+  have hval := congrArg (fun x : ExtendedTraceCorners K n => x.2.val) huv
+  change 2 * K * q.val + (if b then 2 * K - a.val else a.val) =
+    2 * K * r.val + (if d then 2 * K - c.val else c.val) at hval
+  have ha : a.val ≤ K := Nat.le_of_lt_succ a.isLt
+  have hc : c.val ≤ K := Nat.le_of_lt_succ c.isLt
+  cases b <;> cases d
+  · change 2 * K * q.val + a.val = 2 * K * r.val + c.val at hval
+    obtain ⟨hqr, hac⟩ := layerCornerFiber_same_indices (by omega) (by omega) (by omega) hval
+    rw [show q = r from Fin.ext hqr, show a = c from Fin.ext hac]
+  · exact layerCornerFiber_opposite_related K n η j q r a c
+      (layerCornerFiber_opposite_indices hK ha hc hval)
+  · exact Relation.EqvGen.symm _ _ (layerCornerFiber_opposite_related K n η j r q c a
+      (layerCornerFiber_opposite_indices hK hc ha hval.symm))
+  · have h' : 2 * K * q.val + c.val = 2 * K * r.val + a.val := by
+      change 2 * K * q.val + (2 * K - a.val) = 2 * K * r.val + (2 * K - c.val) at hval
+      omega
+    obtain ⟨hqr, hca⟩ := layerCornerFiber_same_indices (by omega) (by omega) (by omega) h'
+    rw [show q = r from Fin.ext hqr, show c = a from Fin.ext hca]
 
 variable {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
   (M : {M : PerfectMatching (MixedTraceSlots K n) // WickQuotient.traceColorCompatible K n M})
@@ -153,11 +218,9 @@ theorem layer_step_maps (u v : Fin (K + 1) × (TraceFactors n × Bool))
 theorem layer_related_maps (u v : Fin (K + 1) × (TraceFactors n × Bool))
     (h : (LayerQuotient.endpointSetoid (actualMatchingChain K n M)).r u v) :
     TraceRelated K n M (layerCorner K n u) (layerCorner K n v) := by
-  induction h with
-  | rel u v h => exact layer_step_maps K n M u v h
-  | refl => exact Relation.EqvGen.refl _
-  | symm _ _ _ ih => exact Relation.EqvGen.symm _ _ ih
-  | trans _ _ _ _ _ ih₁ ih₂ => exact Relation.EqvGen.trans _ _ _ ih₁ ih₂
+  let p := Setoid.comap (layerCorner K n) (WickQuotient.traceEndpointSetoid K n M.val)
+  letI : IsEquiv _ p.r := p.iseqv.isEquiv
+  exact Relation.EqvGen.eqvGen_le (r' := p.r) (fun {u v} h => layer_step_maps K n M u v h) h
 
 theorem internal_row_layer_related (a : Fin K) (h : TraceFactors n × Bool) :
     (LayerQuotient.endpointSetoid (actualMatchingChain K n M)).r
@@ -228,7 +291,8 @@ def actualLayerVertexEquiv (hK : 0 < K) (hn : ∀ j, 0 < n j) :
     (WickQuotient.endpointRelation (finalCorner K n) (startCorner K n)
       (rowCorner K n) (colCorner K n) M.val)
     (layerCorner K n) (layer_related_maps K n M)
-    (layerCorner_surjective K n hn) (layerCorner_kernel_related K hK n M)
+    (layerCorner_surjective K n hn)
+    (layerCorner_fiber_related K hK n (actualLayerMatchingsEquiv K n M))
     (trace_generator_lifts K n M hn)
 
 /-- The color-index vertices of the actual Wick gluing are exactly the
@@ -261,14 +325,6 @@ theorem actual_sum_distance_eq_defect (hK : 0 < K) (hn : ∀ j, 0 < n j) :
   rw [LayerQuotient.vertexCount_eq,
     ← traceVertexCount_eq_alternating_sum K n M hK hn] at hd
   exact hd
-
-theorem traceVertexCount_eq_finite_alternating_sum (hK : 0 < K) (hn : ∀ j, 0 < n j) :
-    WickQuotient.traceVertexCount K n M.val =
-      ∑ a : Fin (K + 1), Tails.alternatingCycleCount
-        (actualFiniteMatchingChain K n M a.castSucc)
-        (actualFiniteMatchingChain K n M a.succ) := by
-  simpa only [actualFiniteMatchingChain, Tails.alternatingCycleCount_congr] using
-    traceVertexCount_eq_alternating_sum K n M hK hn
 
 theorem actual_finite_sum_distance_eq_defect (hK : 0 < K) (hn : ∀ j, 0 < n j) :
     (∑ a : Fin (K + 1),

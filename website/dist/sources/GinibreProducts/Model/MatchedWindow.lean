@@ -5,13 +5,10 @@ namespace GinibreProducts
 noncomputable section
 
 lemma sublinearFactors_one : sublinearFactors (fun _ : ℕ => 1) := by
-  constructor
-  · intro N hN
-    exact Nat.zero_lt_one
-  · have hinv :=
-      (tendsto_natCast_atTop_atTop : Tendsto (fun N : ℕ => (N : ℝ)) atTop atTop).inv_tendsto_atTop
-    change Tendsto (fun N : ℕ => (N : ℝ)⁻¹) atTop (𝓝 0) at hinv
-    simpa only [Nat.cast_one, one_div] using hinv
+  refine ⟨fun _ _ => Nat.one_pos, ?_⟩
+  have h := (tendsto_natCast_atTop_atTop (R := ℝ)).inv_tendsto_atTop
+  change Tendsto (fun N : ℕ => (N : ℝ)⁻¹) atTop (𝓝 0) at h
+  simpa only [Nat.cast_one, one_div] using h
 
 /-- The floor perturbation vanishes uniformly over every power. -/
 lemma matchedPower_normalized_error_eventually_uniform {K : ℕ → ℕ}
@@ -43,15 +40,9 @@ lemma matchedPowers_eventually_powerWindow {K : ℕ → ℕ}
   have hKpos := hK.1 N hN
   have hj := hn j
   have he := abs_lt.mp (matchedPower_normalized_error (n := n j) hN hKpos)
-  have hεerr : 1 / edgeScale N 1 < ε / 2 :=
-    herr.trans_le (min_le_left _ _)
-  have h1err : 1 / edgeScale N 1 < 1 :=
-    herr.trans_le (min_le_right _ _)
-  refine ⟨matchedPower_pos hKpos hj.1, ?_, ?_⟩
-  · change ε / 2 ≤ (matchedPower (K N) (n j) : ℝ) / edgeScale N 1
-    linarith [hj.2.1, he.1]
-  · change (matchedPower (K N) (n j) : ℝ) / edgeScale N 1 ≤ M + 1
-    linarith [hj.2.2, he.2]
+  obtain ⟨hεerr, h1err⟩ := lt_min_iff.mp herr
+  refine ⟨matchedPower_pos hKpos hj.1, ?_, ?_⟩ <;>
+    simp only [matchedPowers] <;> linarith [hj.2.1, hj.2.2, he.1, he.2]
 
 end
 end GinibreProducts

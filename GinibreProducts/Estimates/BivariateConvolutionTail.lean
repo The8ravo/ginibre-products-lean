@@ -1,6 +1,6 @@
-import GinibreProducts.Estimates.ChainCoefficientBounds
 import GinibreProducts.Estimates.SingularRegularStability
 import GinibreProducts.Estimates.SideWeightTail
+import Mathlib.Topology.Algebra.InfiniteSum.Ring
 
 /-!
 # Uniform large-shift bounds in a two-side singular convolution
@@ -38,12 +38,10 @@ convolution rectangle. -/
 theorem sideWeight_sub_add_sum_le (x v : ℕ) :
     (∑ i ∈ Finset.range (x + 1), sideWeight (x - i + v)) ≤
       3 * fractionalWeight (-1 / 2 : ℝ) v := by
-  have hReflect :
-      (∑ i ∈ Finset.range (x + 1), sideWeight (x - i + v)) =
-        ∑ i ∈ Finset.range (x + 1), sideWeight (i + v) := by
-    simpa using Finset.sum_range_reflect (fun u => sideWeight (u + v)) (x + 1)
-  rw [hReflect]
-  exact sideWeight_add_sum_le v x
+  calc
+    _ = ∑ i ∈ Finset.range (x + 1), sideWeight (i + v) := by
+      simpa using Finset.sum_range_reflect (fun i => sideWeight (i + v)) (x + 1)
+    _ ≤ _ := sideWeight_add_sum_le v x
 
 /-- A quarter of the total length suffices for the regular-kernel bound.
 The harmless constant sixteen avoids any fractional-power arithmetic. -/
@@ -63,25 +61,72 @@ theorem sideWeight_rectangle_endpoint_le (x y : ℕ) :
       sideWeight j * sideWeight (x - i + (y - j))) ≤
         66 * fractionalWeight (-1 / 2 : ℝ) y := by
   rw [Finset.sum_comm]
+  simp_rw [← Finset.mul_sum]
   calc
-    _ = ∑ j ∈ Finset.range (y + 1),
-        sideWeight j * (∑ i ∈ Finset.range (x + 1), sideWeight (x - i + (y - j))) := by
-      simp_rw [Finset.mul_sum]
     _ ≤ ∑ j ∈ Finset.range (y + 1),
-        sideWeight j * (3 * fractionalWeight (-1 / 2 : ℝ) (y - j)) := by
-      apply Finset.sum_le_sum
-      intro j _
-      exact mul_le_mul_of_nonneg_left (sideWeight_sub_add_sum_le x (y - j)) (sideWeight_nonneg j)
+        sideWeight j * (3 * fractionalWeight (-1 / 2 : ℝ) (y - j)) :=
+      Finset.sum_le_sum fun j _ =>
+        mul_le_mul_of_nonneg_left (sideWeight_sub_add_sum_le x (y - j)) (sideWeight_nonneg j)
     _ = 3 * (∑ j ∈ Finset.range (y + 1),
         sideWeight j * fractionalWeight (-1 / 2 : ℝ) (y - j)) := by
       rw [Finset.mul_sum]
-      apply Finset.sum_congr rfl
-      intro j _
-      ring
-    _ ≤ 3 * (22 * fractionalWeight (-1 / 2 : ℝ) y) :=
-      mul_le_mul_of_nonneg_left
-        (sideWeight_fractionalWeight_convolution_le (-1 / 2 : ℝ) (by norm_num) y) (by norm_num)
-    _ = _ := by ring
+      exact Finset.sum_congr rfl (fun _ _ => by ring)
+    _ ≤ _ := by
+      simpa only [← mul_assoc, show (3 : ℝ) * 22 = 66 by norm_num] using mul_le_mul_of_nonneg_left
+        (sideWeight_fractionalWeight_convolution_le (-1 / 2 : ℝ) (by norm_num) y)
+        (by norm_num : (0 : ℝ) ≤ 3)
+
+/-- Outside the square, at least one factor is in its one-dimensional tail. -/
+theorem sideProductCoefficientTail_bound (A : ℕ × ℕ → ℝ) (c : ℝ)
+    (hc : 0 ≤ c) (hA : ∀ p, 0 ≤ A p)
+    (hbound : ∀ p, A p ≤ c * (sideWeight p.1 * sideWeight p.2)) (M : ℕ) :
+    (∑' p : ℕ × ℕ, if M < p.1 ∨ M < p.2 then A p else 0) ≤
+      12 * c * ((M : ℝ) + 1) ^ (-(1 : ℝ) / 2) := by
+  let t (n : ℕ) := if M < n then sideWeight n else 0
+  have ht0 (n : ℕ) : 0 ≤ t n := by dsimp [t]; split <;> simp [sideWeight_nonneg]
+  have ht : Summable t := Summable.of_nonneg_of_le ht0
+    (fun n => by dsimp [t]; split <;> simp [sideWeight_nonneg]) summable_sideWeight
+  let L (p : ℕ × ℕ) := t p.1 * sideWeight p.2
+  let R (p : ℕ × ℕ) := sideWeight p.1 * t p.2
+  have hL : Summable L :=
+    ht.mul_of_nonneg summable_sideWeight ht0 sideWeight_nonneg
+  have hR : Summable R :=
+    summable_sideWeight.mul_of_nonneg ht sideWeight_nonneg ht0
+  let T (p : ℕ × ℕ) := if M < p.1 ∨ M < p.2 then A p else 0
+  have hT0 (p : ℕ × ℕ) : 0 ≤ T p := by dsimp [T]; split <;> simp [hA]
+  have hdom (p : ℕ × ℕ) : T p ≤ c * (L p + R p) := by
+    have hLp : 0 ≤ L p := mul_nonneg (ht0 _) (sideWeight_nonneg _)
+    have hRp : 0 ≤ R p := mul_nonneg (sideWeight_nonneg _) (ht0 _)
+    by_cases hp : M < p.1 ∨ M < p.2
+    · simp only [T, if_pos hp]
+      apply (hbound p).trans (mul_le_mul_of_nonneg_left ?_ hc)
+      rcases hp with h | h
+      · simpa only [L, t, if_pos h] using
+          (show L p ≤ L p + R p from le_add_of_nonneg_right hRp)
+      · simpa only [R, t, if_pos h] using
+          (show R p ≤ L p + R p from le_add_of_nonneg_left hLp)
+    · simp only [T, if_neg hp]
+      exact mul_nonneg hc (add_nonneg hLp hRp)
+  have hLR := (hL.add hR).mul_left c
+  have hT : Summable T := Summable.of_nonneg_of_le hT0 hdom hLR
+  let r := ((M : ℝ) + 1) ^ (-(1 : ℝ) / 2)
+  have hr : 0 ≤ r := Real.rpow_nonneg (by positivity) _
+  have hmassT : (∑' n, t n) ≤ 2 * r := sideWeight_tail_le M
+  have hmass := sideWeight_tsum_le_three
+  have hprod := mul_le_mul hmassT hmass (tsum_nonneg sideWeight_nonneg)
+    (mul_nonneg (by norm_num) hr)
+  calc
+    (∑' p, T p) ≤ ∑' p, c * (L p + R p) := hT.tsum_le_tsum hdom hLR
+    _ = c * ((∑' n, t n) * (∑' n, sideWeight n) +
+        (∑' n, sideWeight n) * (∑' n, t n)) := by
+      rw [tsum_mul_left, hL.tsum_add hR,
+        ht.tsum_mul_tsum summable_sideWeight hL,
+        summable_sideWeight.tsum_mul_tsum ht hR]
+    _ = c * ((∑' n, t n) * (∑' n, sideWeight n) +
+        (∑' n, t n) * (∑' n, sideWeight n)) := by ring
+    _ ≤ c * (2 * r * 3 + 2 * r * 3) :=
+      mul_le_mul_of_nonneg_left (add_le_add hprod hprod) hc
+    _ = _ := by dsimp [r]; ring
 
 private theorem rectangle_tail_mass_le (A : ℕ × ℕ → ℝ) {c : ℝ}
     (hc : 0 ≤ c) (hA : ∀ p, 0 ≤ A p)
@@ -92,22 +137,12 @@ private theorem rectangle_tail_mass_le (A : ℕ × ℕ → ℝ) {c : ℝ}
   let T : ℕ × ℕ → ℝ := fun p => if M < p.1 ∨ M < p.2 then A p else 0
   have hAs : Summable A := Summable.of_nonneg_of_le hA hBound
     ((summable_sideWeight.mul_of_nonneg summable_sideWeight sideWeight_nonneg sideWeight_nonneg).mul_left c)
-  have hTs : Summable T := by
-    apply Summable.of_nonneg_of_le _ _ hAs
-    · intro p
-      dsimp [T]
-      split <;> simp only [hA, le_refl]
-    · intro p
-      dsimp [T]
-      split <;> simp only [hA, le_refl]
-  have hT0 (p : ℕ × ℕ) : 0 ≤ T p := by
-    dsimp [T]
-    split <;> simp only [hA, le_refl]
-  have hFinite : (∑ i ∈ Finset.range (x + 1), ∑ j ∈ Finset.range (y + 1), T (i, j)) ≤
-      ∑' p : ℕ × ℕ, T p := by
-    rw [← Finset.sum_product]
-    exact hTs.sum_le_tsum _ (fun p _ => hT0 p)
-  exact hFinite.trans (sideProductCoefficientTail_bound A c hc hA hBound M)
+  have hTs : Summable T := (hAs.indicator {p : ℕ × ℕ | M < p.1 ∨ M < p.2}).congr
+    (fun p => by by_cases hp : M < p.1 ∨ M < p.2 <;> simp [T, hp])
+  change (∑ i ∈ Finset.range (x + 1), ∑ j ∈ Finset.range (y + 1), T (i, j)) ≤ _
+  rw [← Finset.sum_product (f := T)]
+  exact (hTs.sum_le_tsum _ (fun p _ => ite_nonneg (hA p) le_rfl)).trans
+    (sideProductCoefficientTail_bound A c hc hA hBound M)
 
 /-- A large shift is either controlled by its mass tail while the residual
 length stays large, or by one endpoint correction. -/
@@ -120,41 +155,37 @@ private theorem rectangle_tail_point_le (A : ℕ × ℕ → ℝ) {c : ℝ}
         (16 * c * sideWeight (x + y)) *
           (sideWeight j * sideWeight (x - i + (y - j)) +
             sideWeight i * sideWeight (x - i + (y - j))) := by
-  have hAi : 0 ≤ A (i, j) := hA (i, j)
-  have hwi : 0 ≤ sideWeight i := sideWeight_nonneg i
-  have hwj : 0 ≤ sideWeight j := sideWeight_nonneg j
-  have hwt : 0 ≤ sideWeight (x + y) := sideWeight_nonneg _
-  have hwr : 0 ≤ sideWeight (x - i + (y - j)) := sideWeight_nonneg _
-  have hExtra : 0 ≤ (16 * c * sideWeight (x + y)) *
-      (sideWeight j * sideWeight (x - i + (y - j)) +
-        sideWeight i * sideWeight (x - i + (y - j))) := by positivity
-  by_cases hTail : M < i ∨ M < j
-  · rw [if_pos hTail, if_pos hTail]
-    by_cases hRem : x + y + 1 ≤ 2 * (x - i + (y - j) + 1)
-    · have hw := sideWeight_le_four_mul hRem
-      have h := mul_le_mul_of_nonneg_left hw (hA (i, j))
-      nlinarith
+  let v := sideWeight (x - i + (y - j))
+  let w := sideWeight (x + y)
+  have hv : 0 ≤ v := sideWeight_nonneg _
+  have hw : 0 ≤ w := sideWeight_nonneg _
+  have hExtra : 0 ≤ (16 * c * w) * (sideWeight j * v + sideWeight i * v) :=
+    mul_nonneg (by positivity) (add_nonneg (mul_nonneg (sideWeight_nonneg j) hv)
+      (mul_nonneg (sideWeight_nonneg i) hv))
+  split_ifs with hTail
+  · by_cases hRem : x + y + 1 ≤ 2 * (x - i + (y - j) + 1)
+    · calc
+        A (i, j) * v ≤ A (i, j) * (4 * w) :=
+          mul_le_mul_of_nonneg_left (sideWeight_le_four_mul hRem) (hA _)
+        _ ≤ _ := by rw [mul_comm (A (i, j))]; exact le_add_of_nonneg_right hExtra
     · have hLarge : x + y + 1 ≤ 4 * (i + 1) ∨ x + y + 1 ≤ 4 * (j + 1) := by omega
-      have hAprod : A (i, j) * sideWeight (x - i + (y - j)) ≤
-          c * (sideWeight i * sideWeight j) * sideWeight (x - i + (y - j)) :=
-        mul_le_mul_of_nonneg_right (hBound (i, j)) (sideWeight_nonneg _)
-      rcases hLarge with hLarge | hLarge
-      · have hw := sideWeight_le_sixteen_mul hLarge
-        have h := mul_le_mul_of_nonneg_right hw
-          (mul_nonneg (mul_nonneg hc (sideWeight_nonneg j)) (sideWeight_nonneg (x - i + (y - j))))
-        have h0 : 0 ≤ (4 * sideWeight (x + y)) * A (i, j) := by positivity
-        have h1 : 0 ≤ (16 * c * sideWeight (x + y)) *
-            (sideWeight i * sideWeight (x - i + (y - j))) := by positivity
-        nlinarith
-      · have hw := sideWeight_le_sixteen_mul hLarge
-        have h := mul_le_mul_of_nonneg_right hw
-          (mul_nonneg (mul_nonneg hc (sideWeight_nonneg i)) (sideWeight_nonneg (x - i + (y - j))))
-        have h0 : 0 ≤ (4 * sideWeight (x + y)) * A (i, j) := by positivity
-        have h1 : 0 ≤ (16 * c * sideWeight (x + y)) *
-            (sideWeight j * sideWeight (x - i + (y - j))) := by positivity
-        nlinarith
-  · rw [if_neg hTail, if_neg hTail, mul_zero, zero_add]
-    exact hExtra
+      have endpoint (a b : ℕ) (ha : x + y + 1 ≤ 4 * (a + 1)) :
+          c * (sideWeight a * sideWeight b) * v ≤
+            (16 * c * w) * (sideWeight b * v + sideWeight a * v) := calc
+        _ = sideWeight a * (c * sideWeight b * v) := by ring
+        _ ≤ (16 * w) * (c * sideWeight b * v) :=
+          mul_le_mul_of_nonneg_right (sideWeight_le_sixteen_mul ha)
+            (mul_nonneg (mul_nonneg hc (sideWeight_nonneg b)) hv)
+        _ = (16 * c * w) * (sideWeight b * v) := by ring
+        _ ≤ _ := mul_le_mul_of_nonneg_left
+          (le_add_of_nonneg_right (mul_nonneg (sideWeight_nonneg a) hv)) (by positivity)
+      apply (mul_le_mul_of_nonneg_right (hBound (i, j)) hv).trans
+      refine le_trans ?_ (le_add_of_nonneg_left (mul_nonneg (by positivity : 0 ≤ 4 * w) (hA _)))
+      rcases hLarge with h | h
+      · exact endpoint i j h
+      · simpa only [mul_comm (sideWeight j) (sideWeight i),
+          add_comm (sideWeight i * v) (sideWeight j * v)] using endpoint j i h
+  · simpa only [mul_zero, zero_add] using hExtra
 
 /-- The singular coefficient convolution outside a fixed square has a
 uniform relative square-root tail, including both near-total-shift endpoints.
@@ -170,24 +201,16 @@ theorem rectangle_singular_convolution_tail_le (A : ℕ × ℕ → ℝ) {c : ℝ
   let w : ℝ := sideWeight (x + y)
   have hr : 0 ≤ r := Real.rpow_nonneg (by positivity) _
   have hw : 0 ≤ w := sideWeight_nonneg _
-  have hX : fractionalWeight (-1 / 2 : ℝ) x ≤ r := by
-    unfold fractionalWeight r
-    apply Real.rpow_le_rpow_of_nonpos (by positivity)
-    · exact_mod_cast Nat.add_le_add_right hx 1
-    · norm_num
-  have hY : fractionalWeight (-1 / 2 : ℝ) y ≤ r := by
-    unfold fractionalWeight r
-    apply Real.rpow_le_rpow_of_nonpos (by positivity)
-    · exact_mod_cast Nat.add_le_add_right hy 1
-    · norm_num
-  have hEndY : (∑ i ∈ Finset.range (x + 1), ∑ j ∈ Finset.range (y + 1),
-      sideWeight j * sideWeight (x - i + (y - j))) ≤ 66 * r :=
-    (sideWeight_rectangle_endpoint_le x y).trans
-      (mul_le_mul_of_nonneg_left hY (by norm_num))
+  have hEnd (a b : ℕ) (hb : M ≤ b) :
+      (∑ i ∈ Finset.range (a + 1), ∑ j ∈ Finset.range (b + 1),
+        sideWeight j * sideWeight (a - i + (b - j))) ≤ 66 * r := by
+    apply (sideWeight_rectangle_endpoint_le a b).trans
+    apply mul_le_mul_of_nonneg_left _ (by norm_num)
+    exact Real.rpow_le_rpow_of_nonpos (by positivity)
+      (by exact_mod_cast Nat.add_le_add_right hb 1) (by norm_num)
   have hEndX : (∑ i ∈ Finset.range (x + 1), ∑ j ∈ Finset.range (y + 1),
       sideWeight i * sideWeight (x - i + (y - j))) ≤ 66 * r := by
-    have h := (sideWeight_rectangle_endpoint_le y x).trans
-      (mul_le_mul_of_nonneg_left hX (by norm_num))
+    have h := hEnd y x hx
     rw [Finset.sum_comm] at h
     simpa only [Nat.add_comm] using h
   calc
@@ -214,7 +237,7 @@ theorem rectangle_singular_convolution_tail_le (A : ℕ × ℕ → ℝ) {c : ℝ
     _ ≤ (4 * w) * (12 * c * r) + (16 * c * w) * (66 * r + 66 * r) :=
       add_le_add
         (mul_le_mul_of_nonneg_left (rectangle_tail_mass_le A hc hA hBound M x y) (by positivity))
-        (mul_le_mul_of_nonneg_left (add_le_add hEndY hEndX) (by positivity))
+        (mul_le_mul_of_nonneg_left (add_le_add (hEnd x y hy) hEndX) (by positivity))
     _ = _ := by dsimp [w, r]; ring
 
 end

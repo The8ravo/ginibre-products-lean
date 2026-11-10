@@ -5,9 +5,9 @@ import Lean.Elab.Tactic.Omega
 /-!
 # Intervals cut out by contour chords
 
-These are actual consequences of noncrossing, rather than fields of a proposed
-decomposition.  They are used to cut the successive ascending-spine chords of a
-periodic colored tree into independently paired contour intervals.
+A noncrossing matching closes the intervals between nested chords. Cyclic
+order in the finite line coordinates lets the same results be used for
+partial and full periodic contours.
 -/
 
 namespace GinibreProducts.Series.TreeContour
@@ -29,41 +29,26 @@ theorem Contour.partner_injective (T : Contour L) : Function.Injective T.partner
 
 theorem Contour.partner_val_ne (T : Contour L) {a b : ZMod L}
     (h : a.val ≠ b.val) : (T.partner a).val ≠ (T.partner b).val := by
-  intro heq
-  have hab := T.partner_injective (ZMod.val_injective L heq)
-  exact h (congrArg ZMod.val hab)
+  simpa only [ne_eq, (ZMod.val_injective L).eq_iff, T.partner_injective.eq_iff] using h
+
+private theorem Contour.partner_val_eq_iff (T : Contour L) {a b : ZMod L} :
+    (T.partner a).val = b.val ↔ a.val = (T.partner b).val := by
+  simp only [(ZMod.val_injective L).eq_iff]
+  constructor <;> intro h <;> simpa only [T.involutive _] using congrArg T.partner h
 
 /-- An interior side is paired to another interior side of the same chord. -/
 theorem Contour.partner_mem_openInterval (T : Contour L) {a x : ZMod L}
     (hax : a.val < x.val) (hxp : x.val < (T.partner a).val) :
     a.val < (T.partner x).val ∧ (T.partner x).val < (T.partner a).val := by
-  have hneq := T.partner_val_ne (by omega : x.val ≠ a.val)
-  have hupper : (T.partner x).val < (T.partner a).val := by
+  refine ⟨?_, ?_⟩
+  · have hne : (T.partner x).val ≠ a.val := by rw [ne_eq, T.partner_val_eq_iff]; omega
     by_contra hbad
-    have hgt : (T.partner a).val < (T.partner x).val := by omega
-    exact T.noncrossing a x (crossing_of_val_order hax hxp hgt)
-  have hnotroot : (T.partner x).val ≠ a.val := by
-    intro heq
-    have heq' : T.partner x = a := ZMod.val_injective L heq
-    have hxa : x = T.partner a := by
-      simpa only [T.involutive x] using congrArg T.partner heq'
-    have := congrArg ZMod.val hxa
-    omega
-  have hlower : a.val < (T.partner x).val := by
+    apply T.noncrossing (T.partner x) a
+    simpa only [T.involutive x] using
+      crossing_of_val_order (by omega : (T.partner x).val < a.val) hax hxp
+  · have hne := T.partner_val_ne (by omega : x.val ≠ a.val)
     by_contra hbad
-    have hlt : (T.partner x).val < a.val := by omega
-    have hc : Crossing (T.partner x) x a (T.partner a) :=
-      crossing_of_val_order hlt hax hxp
-    have hn := T.noncrossing (T.partner x) a
-    rw [T.involutive x] at hn
-    exact hn hc
-  exact ⟨hlower, hupper⟩
-
-/-- Successive opening sides before their first mate have nested mates. -/
-theorem Contour.partner_nested (T : Contour L) {a b : ZMod L}
-    (hab : a.val < b.val) (hbp : b.val < (T.partner a).val) :
-    (T.partner b).val < (T.partner a).val :=
-  (T.partner_mem_openInterval hab hbp).2
+    exact T.noncrossing a x (crossing_of_val_order hax hxp (by omega))
 
 /-- Between the mates of two consecutive opening sides, the pairing is closed.
 The adjacency of the opening sides is the reason there is only one interval
@@ -76,23 +61,13 @@ theorem Contour.partner_mem_between_mates (T : Contour L) {a b x : ZMod L}
     (T.partner b).val < (T.partner x).val ∧
       (T.partner x).val < (T.partner a).val := by
   have houter := T.partner_mem_openInterval (by omega : a.val < x.val) hright
-  have hnotb : (T.partner x).val ≠ b.val := by
-    intro heq
-    have hpxb : T.partner x = b := ZMod.val_injective L heq
-    have hxeq : x = T.partner b := by
-      simpa only [T.involutive x] using congrArg T.partner hpxb
-    have := congrArg ZMod.val hxeq
-    omega
-  have hinnerlower : b.val < (T.partner x).val := by omega
-  have hneq : (T.partner x).val ≠ (T.partner b).val :=
-    T.partner_val_ne (by omega : x.val ≠ b.val)
-  have hlower : (T.partner b).val < (T.partner x).val := by
-    by_contra hbad
-    have hinnerupper : (T.partner x).val < (T.partner b).val := by omega
-    have hinner := T.partner_mem_openInterval hinnerlower hinnerupper
-    rw [T.involutive x] at hinner
-    omega
-  exact ⟨hlower, houter.2⟩
+  refine ⟨?_, houter.2⟩
+  have hnotb : (T.partner x).val ≠ b.val := by rw [ne_eq, T.partner_val_eq_iff]; omega
+  have hneq := T.partner_val_ne (by omega : x.val ≠ b.val)
+  by_contra hbad
+  have hinner := T.partner_mem_openInterval (a := b) (x := T.partner x) (by omega) (by omega)
+  rw [T.involutive x] at hinner
+  omega
 
 /-- The complementary open interval is also closed under pairing.
 The interval here is a literal interval of side occurrences after the chord,
@@ -101,23 +76,13 @@ so it does not identify two equal-colored corners.
 theorem Contour.partner_mem_tail (T : Contour L) {x : ZMod L}
     (hx : (T.partner 0).val < x.val) :
     (T.partner 0).val < (T.partner x).val := by
-  have hx0 : x.val ≠ 0 := by omega
-  have hpne0 : (T.partner x).val ≠ 0 := by
-    intro hpzero
-    have hpx : T.partner x = 0 := by
-      apply ZMod.val_injective L
-      simpa only [ZMod.val_zero] using hpzero
-    have hxeq : x = T.partner 0 := by
-      simpa only [T.involutive x] using congrArg T.partner hpx
-    have := congrArg ZMod.val hxeq
+  have hnotroot : (T.partner x).val ≠ (0 : ZMod L).val := by
+    rw [ne_eq, T.partner_val_eq_iff]
     omega
-  have hneq : (T.partner x).val ≠ (T.partner 0).val :=
-    T.partner_val_ne (by simpa only [ZMod.val_zero] using hx0)
+  have hneq := T.partner_val_ne (a := x) (b := 0) (by simp only [ZMod.val_zero]; omega)
   by_contra hbad
-  have hpinside : (T.partner x).val < (T.partner 0).val := by omega
-  have hpos : (0 : ZMod L).val < (T.partner x).val := by
-    simpa only [ZMod.val_zero] using Nat.pos_of_ne_zero hpne0
-  have hclosed := T.partner_mem_openInterval hpos hpinside
+  have hclosed := T.partner_mem_openInterval (a := 0) (x := T.partner x)
+    (by simp only [ZMod.val_zero] at *; omega) (by omega)
   rw [T.involutive x] at hclosed
   omega
 
@@ -130,16 +95,12 @@ theorem Contour.exists_adjacent_pair (T : Contour L) :
   let openings : Finset (ZMod L) :=
     Finset.univ.filter (fun a => a.val < (T.partner a).val)
   have hzero : (0 : ZMod L).val < (T.partner 0).val := by
-    have hne : (T.partner 0).val ≠ 0 := by
-      intro h
-      apply T.no_fixed 0
-      apply ZMod.val_injective L
-      simpa only [ZMod.val_zero] using h
-    simpa only [ZMod.val_zero] using Nat.pos_of_ne_zero hne
-  have hnonempty : openings.Nonempty :=
-    ⟨0, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hzero⟩⟩
-  obtain ⟨a, ha, hmax⟩ := Finset.exists_max_image openings ZMod.val hnonempty
-  have ha' : a.val < (T.partner a).val := (Finset.mem_filter.mp ha).2
+    rw [ZMod.val_zero, Nat.pos_iff_ne_zero, ne_eq, ZMod.val_eq_zero]
+    exact T.no_fixed 0
+  have mem_openings (a : ZMod L) : a ∈ openings ↔ a.val < (T.partner a).val := by
+    simp [openings]
+  obtain ⟨a, ha, hmax⟩ := Finset.exists_max_image openings ZMod.val ⟨0, (mem_openings 0).2 hzero⟩
+  have ha' := (mem_openings a).1 ha
   refine ⟨a, ?_⟩
   by_contra hnot
   have hgap : a.val + 1 < (T.partner a).val := by omega
@@ -149,12 +110,51 @@ theorem Contour.exists_adjacent_pair (T : Contour L) :
   have hinside := T.partner_mem_openInterval
     (by omega : a.val < x.val) (by omega : x.val < (T.partner a).val)
   have hxne : (T.partner x).val ≠ x.val := by
-    intro heq
-    exact T.no_fixed x (ZMod.val_injective L heq)
-  have hxopen : x.val < (T.partner x).val := by omega
-  have hxmem : x ∈ openings :=
-    Finset.mem_filter.mpr ⟨Finset.mem_univ _, hxopen⟩
-  have hmax' := hmax x hxmem
+    simpa only [ne_eq, (ZMod.val_injective L).eq_iff] using T.no_fixed x
+  have hmax' := hmax x ((mem_openings x).2 (by omega))
   omega
+
+/-- Natural-number coordinates for subtraction in a finite cyclic group. -/
+theorem val_sub_eq_if (a b : ZMod L) :
+    (a - b).val = if b.val ≤ a.val then a.val - b.val
+      else L - (b.val - a.val) := by
+  by_cases h : b.val ≤ a.val
+  · rw [if_pos h, ZMod.val_sub h]
+  · rw [if_neg h]
+    have hab : a.val < b.val := by omega
+    have hne : b - a ≠ 0 := sub_ne_zero.mpr (ne_of_apply_ne ZMod.val (ne_of_gt hab))
+    rw [← neg_sub b a, ZMod.neg_val, if_neg hne,
+      ZMod.val_sub (le_of_lt hab)]
+
+/-- Circular alternation is exactly the four possible linear cuts of the
+same ordered quadruple.  This form is useful when passing to a subinterval. -/
+theorem crossing_iff_val_order (a b c d : ZMod L) :
+    Crossing a b c d ↔
+      (a.val < c.val ∧ c.val < b.val ∧ b.val < d.val) ∨
+      (c.val < b.val ∧ b.val < d.val ∧ d.val < a.val) ∨
+      (b.val < d.val ∧ d.val < a.val ∧ a.val < c.val) ∨
+      (d.val < a.val ∧ a.val < c.val ∧ c.val < b.val) := by
+  have ha := a.val_lt
+  have hb := b.val_lt
+  have hc := c.val_lt
+  have hd := d.val_lt
+  simp only [Crossing, val_sub_eq_if]
+  split_ifs <;> omega
+
+variable {M : ℕ} [NeZero M]
+
+/-- An increasing embedding of side occurrences preserves their circular
+order, even though the two contours may have different lengths. -/
+theorem crossing_embedding_iff (e : ZMod M ↪ ZMod L)
+    (he : ∀ a b, (e a).val < (e b).val ↔ a.val < b.val)
+    (a b c d : ZMod M) :
+    Crossing (e a) (e b) (e c) (e d) ↔ Crossing a b c d := by
+  simp only [crossing_iff_val_order, he]
+
+theorem periodMap_apply_val (K m : ℕ) [NeZero K] [NeZero m]
+    (a : ZMod (2 * K * m)) :
+    periodMap K m a = (a.val : ZMod (2 * K)) := by
+  change (ZMod.cast a : ZMod (2 * K)) = _
+  exact ZMod.cast_eq_val a
 
 end GinibreProducts.Series.TreeContour

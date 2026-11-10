@@ -89,6 +89,7 @@ button svg, .header-link svg, .field-search svg, .global-search-field svg { widt
 .meta-divider { height: 10px; width: 1px; background: #dbe0e7; }
 
 .paper-article { font: 17px/1.88 var(--serif); color: #30353c; padding-bottom: 45px; overflow-wrap: break-word; }
+.paper-pre-abstract { text-align: right; }
 .paper-article .abstract { margin: 38px 0 47px; font-size: 15.5px; line-height: 1.85; }
 .paper-article .abstract-heading, .paper-article .abstract h2 { margin: 0 0 12px; padding: 0; border: 0; font: 10px var(--sans); color: #7d899a; letter-spacing: .13em; text-transform: uppercase; }
 .paper-article p { margin: 16px 0; }

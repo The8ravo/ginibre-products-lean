@@ -556,9 +556,13 @@
  pdfsubject={Joint fluctuations of the largest singular values of real Ginibre products}}
 \begin{document}
 \maketitle
+
+\hfill{\textit{In memory of Yandong Gu.}}
+
 \begin{abstract}
 Let $P_N$ be a product of $K$ independent $N\times N$ real Ginibre matrices. Suppose $K=K_N=o(N)$. The $k$ largest singular values of $P_N$ converge jointly, after centering and scaling, to the $k$ largest points of the GOE edge point process. In particular, the largest eigenvalue of $P_NP_N^\top$ has GOE Tracy--Widom fluctuations. The proof compares mixed moments of traces of high powers of $P_NP_N^\top$ with those for a square real Wishart matrix.
 \end{abstract}
+
 \noindent\textbf{Keywords.} Products of random matrices; real Ginibre ensemble; singular values; GOE edge statistics; Tracy--Widom law; high moments; ribbon graphs.
 \par\noindent\textbf{2020 Mathematics Subject Classification.} 60B20; 05C30; 60F05.
 
@@ -1648,12 +1652,15 @@ For complex rectangular Ginibre factors of widths $N_0,\ldots,N_K$, with $N_0$ t
 
 Gu and Liu~\cite{GL25} identified the transition for truncated Haar unitary matrices. For truncated Haar orthogonal matrices, Ahn~\cite{Ahn22} obtained critical moment limits. Can Haar integration~\cite{CS06} in place of Wick's formula give the joint law of the leading singular values at a regular upper edge?
 
+\paragraph{Least singular value.}
+For fixed $K$, the least squared singular values of complex Ginibre products have a Meijer $G$ hard-edge limit. This reduces to the Bessel process when $K=1$~\cite{KZ14}. Differential equations for the gap probabilities describe the distribution of the smallest point~\cite{Str14,WF17}. What is the corresponding limit for real square products with fixed $K\ge2$? For complex square products with $K,N\to\infty$, the unfolded hard-edge process tends to equally spaced points~\cite[Section~V]{ABK20}. Do real products have the same limit, and what are the fluctuations of the lowest log singular values?
+
+For a single Wishart matrix, increasing the dimension difference gives a Bessel--Airy transition~\cite{BF03,RR09}. Berezin and Strahov~\cite{BS26} obtained a transition from the extended Meijer $G$ kernel to the extended critical kernel. They first take the hard-edge limit, then let a common dimension difference grow with the number of factors proportional to it. For real rectangular products, how do $K$ and the differences $N_a-N_0$ determine the lower-edge limit? Under what conditions does it converge to the GOE Airy point process?
+
 \section*{AI disclosure}
-We chose to work with monomials in place of Chebyshev polynomials. Our idea was to compare the asymptotics of the diagram functions, which removed the need for exact identities that cancel the tree contributions. We also proposed using Raney numbers to count the attached trees and estimate the coefficients of the edge kernel.
+The authors proposed working with monomials and comparing the asymptotics of the diagram functions, following Okounkov~\cite{Okounkov}. This removed the need for exact identities that cancel the tree contributions, as in~\cite{LZ25,LZ26}. ChatGPT-5.6 then completed an earlier proof of the edge limit for products of complex Gaussian matrices using the language of constellations on orientable surfaces~\cite{Chapuy09}. That proof relied on the complex Gaussian structure and on each entry having variance one before normalization. At that stage, ChatGPT-5.6 was unable to extend the proof to real Gaussian matrices.
 
-A large language model completed an earlier proof of the edge limit for products of complex Gaussian matrices using the language of constellations on orientable surfaces~\cite{Chapuy09}. That proof relied on the complex Gaussian structure and on each entry having variance one before normalization. At that stage, GPT-5.6 was unable to extend the proof to real Gaussian matrices.
-
-We isolated the transfer-matrix method from the complex proof and rewrote the argument using polygon gluings and diagrams from the random matrix moment method. This formulation also accounts for the additional Wick pairings in the real case. Large language models helped substantially with rewriting the manuscript and simplifying the proofs. We take full responsibility for the proofs and all mathematical content of this paper.
+The authors isolated the transfer-matrix method from the complex proof and rewrote the argument using polygon gluings and diagrams from the random matrix moment method. This led to the proof for real Gaussian matrices. The authors also proposed using Raney numbers to count the attached trees and estimate the coefficients of the edge kernel. ChatGPT-6 introduced the edge kernel and helped substantially with rewriting the manuscript and simplifying the proofs. The authors take full responsibility for the proofs and all mathematical content of this paper.
 
 \begin{thebibliography}{99}
 \bibitem{Ahn22} A. Ahn, Fluctuations of $\beta$-Jacobi product processes, \emph{Probab. Theory Related Fields} \textbf{183} (2022), 57--123. \href{https://doi.org/10.1007/s00440-022-01109-0}{doi:10.1007/s00440-022-01109-0}.
@@ -1668,6 +1675,8 @@ We isolated the transfer-matrix method from the complex proof and rewrote the ar
 \bibitem{BBCC11} T. Banica, S. T. Belinschi, M. Capitaine and B. Collins, Free Bessel laws, \emph{Canad. J. Math.} \textbf{63} (2011), 3--37. \href{https://doi.org/10.4153/CJM-2010-060-6}{doi:10.4153/\allowbreak CJM-2010-060-6}.
 \bibitem{BBvH23} A. S. Bandeira, M. T. Boedihardjo and R. van Handel, Matrix concentration inequalities and free probability, \emph{Invent. Math.} \textbf{234} (2023), 419--487. \href{https://doi.org/10.1007/s00222-023-01204-6}{doi:10.1007/s00222-023-01204-6}.
 \bibitem{BQ16} Y. Benoist and J.-F. Quint, Central limit theorem for linear groups, \emph{Ann. Probab.} \textbf{44} (2016), 1308--1340. \href{https://doi.org/10.1214/15-AOP1002}{doi:10.1214/15-AOP1002}.
+\bibitem{BS26} S. Berezin and E. Strahov, Last-passage percolation and product-matrix ensembles, \emph{Ann. Henri Poincar\'e} (2026), published online. \href{https://doi.org/10.1007/s00023-026-01739-3}{doi:10.1007/s00023-026-01739-3}.
+\bibitem{BF03} A. Borodin and P. J. Forrester, Increasing subsequences and the hard-to-soft edge transition in matrix ensembles, \emph{J. Phys. A: Math. Gen.} \textbf{36} (2003), no. 12, 2963--2981. \href{https://doi.org/10.1088/0305-4470/36/12/307}{doi:10.1088/0305-4470/36/12/307}.
 \bibitem{CDM07} M. Capitaine and C. Donati-Martin, Strong asymptotic freeness for Wigner and Wishart matrices, \emph{Indiana Univ. Math. J.} \textbf{56} (2007), no. 2, 767--804. \href{https://doi.org/10.1512/iumj.2007.56.2886}{doi:10.1512/\allowbreak iumj.2007.56.2886}.
 \bibitem{Chapuy09} G. Chapuy, Asymptotic enumeration of constellations and related families of maps on orientable surfaces, \emph{Combin. Probab. Comput.} \textbf{18} (2009), no. 4, 477--516. \href{https://doi.org/10.1017/S0963548309009808}{doi:10.1017/\allowbreak S0963548309009808}.
 \bibitem{CN84} J. E. Cohen and C. M. Newman, The stability of large random matrices and their products, \emph{Ann. Probab.} \textbf{12} (1984), 283--310. \href{https://doi.org/10.1214/aop/1176993291}{doi:10.1214/\allowbreak aop/1176993291}.
@@ -1705,14 +1714,17 @@ We isolated the transfer-matrix method from the complex proof and rewrote the ar
 \bibitem{PS23} L. Pastur and V. Slavin, On random matrices arising in deep neural networks: General i.i.d. case, \emph{Random Matrices Theory Appl.} \textbf{12} (2023), 2250046. \href{https://doi.org/10.1142/S2010326322500460}{doi:10.1142/\allowbreak S2010326322500460}.
 \bibitem{Peche09} S. P\'ech\'e, Universality results for the largest eigenvalues of some sample covariance matrix ensembles, \emph{Probab. Theory Related Fields} \textbf{143} (2009), 481--516. \href{https://doi.org/10.1007/s00440-007-0133-7}{doi:10.1007/s00440-007-0133-7}.
 \bibitem{PZ11} K. A. Penson and K. \.Zyczkowski, Product of Ginibre matrices: Fuss--Catalan and Raney distributions, \emph{Phys. Rev. E} \textbf{83} (2011), 061118. \href{https://doi.org/10.1103/PhysRevE.83.061118}{doi:10.1103/PhysRevE.83.061118}.
+\bibitem{RR09} J. A. Ram\'irez and B. Rider, Diffusion at the random matrix hard edge, \emph{Comm. Math. Phys.} \textbf{288} (2009), no. 3, 887--906. \href{https://doi.org/10.1007/s00220-008-0712-1}{doi:10.1007/s00220-008-0712-1}.
 \bibitem{Schultz05} H. Schultz, Non-commutative polynomials of independent Gaussian random matrices: the real and symplectic cases, \emph{Probab. Theory Related Fields} \textbf{131} (2005), 261--309. \href{https://doi.org/10.1007/s00440-004-0366-7}{doi:10.1007/s00440-004-0366-7}.
 \bibitem{SS98} Ya. G. Sinai and A. B. Soshnikov, A refinement of Wigner's semicircle law in a neighborhood of the spectrum edge for random symmetric matrices, \emph{Funct. Anal. Appl.} \textbf{32} (1998), 114--131. \href{https://doi.org/10.1007/BF02482597}{doi:10.1007/BF02482597}.
 \bibitem{Sodin07} S. Sodin, Random matrices, nonbacktracking walks, and orthogonal polynomials, \emph{J. Math. Phys.} \textbf{48} (2007), 123503. \href{https://doi.org/10.1063/1.2819599}{doi:10.1063/1.2819599}.
 \bibitem{Sodin10} S. Sodin, The spectral edge of some random band matrices, \emph{Ann. of Math.} (2) \textbf{172} (2010), 2223--2251. \href{https://doi.org/10.4007/annals.2010.172.2223}{doi:10.4007/annals.2010.172.2223}.
 \bibitem{Sos99} A. Soshnikov, Universality at the edge of the spectrum in Wigner random matrices, \emph{Comm. Math. Phys.} \textbf{207} (1999), 697--733. \href{https://doi.org/10.1007/s002200050743}{doi:10.1007/s002200050743}.
 \bibitem{Sos02} A. Soshnikov, A note on universality of the distribution of the largest eigenvalues in certain sample covariance matrices, \emph{J. Stat. Phys.} \textbf{108} (2002), no. 5--6, 1033--1056. \href{https://doi.org/10.1023/A:1019739414239}{doi:10.1023/A:1019739414239}.
+\bibitem{Str14} E. Strahov, Differential equations for singular values of products of Ginibre random matrices, \emph{J. Phys. A: Math. Theor.} \textbf{47} (2014), no. 32, 325203. \href{https://doi.org/10.1088/1751-8113/47/32/325203}{doi:10.1088/1751-8113/47/32/325203}.
 \bibitem{TW96} C. A. Tracy and H. Widom, On orthogonal and symplectic matrix ensembles, \emph{Comm. Math. Phys.} \textbf{177} (1996), 727--754. \href{https://doi.org/10.1007/BF02099545}{doi:10.1007/BF02099545}.
 \bibitem{Tucci11} G. H. Tucci, Asymptotic products of independent Gaussian random matrices with correlated entries, \emph{Electron. Commun. Probab.} \textbf{16} (2011), 353--364. \href{https://doi.org/10.1214/ECP.v16-1635}{doi:10.1214/\allowbreak ECP.v16-1635}.
+\bibitem{WF17} N. S. Witte and P. J. Forrester, Singular values of products of Ginibre random matrices, \emph{Stud. Appl. Math.} \textbf{138} (2017), no. 2, 135--184. \href{https://doi.org/10.1111/sapm.12147}{doi:10.1111/sapm.12147}.
 \bibitem{XCZ26} Y. Xiang, K. Chen and Z. Zhang, Universality for products of random matrices with i.i.d. entries and the Fuss--Catalan number, preprint (2026), \href{https://arxiv.org/abs/2606.14450}{arXiv:2606.14450}.
 \bibitem{YBK88} Y. Q. Yin, Z. D. Bai and P. R. Krishnaiah, On the limit of the largest eigenvalue of the large dimensional sample covariance matrix, \emph{Probab. Theory Related Fields} \textbf{78} (1988), 509--521. \href{https://doi.org/10.1007/BF00353874}{doi:10.1007/BF00353874}.
 \end{thebibliography}

@@ -53,9 +53,7 @@ def pullFlag (f : (presentation q).Flag) : A.core.retained.Flag :=
 theorem pullFlag_endpoint (f : (presentation q).Flag) :
     A.core.retained.orientation.endpoint (A.pullFlag f) =
       (markedPresentationOrientation q).endpoint f := by
-  have hf := A.coreIso_endpoint (A.pullFlag f)
-  rw [A.coreIso_pullFlag] at hf
-  exact hf.symm
+  simpa only [coreIso_pullFlag] using (A.coreIso_endpoint (A.pullFlag f)).symm
 
 /-- This flag is still a literal occurrence of the original trace matching. -/
 def originalFlag (f : (presentation q).Flag) :
@@ -65,9 +63,7 @@ def originalFlag (f : (presentation q).Flag) :
 theorem originalFlag_endpoint (f : (presentation q).Flag) :
     (traceFiniteOrientedRibbon K n A.original.val.val.val).orientation.endpoint
         (A.originalFlag f) = (markedPresentationOrientation q).endpoint f := by
-  change (traceFiniteOrientedRibbon K n A.original.val.val.val).orientation.endpoint
-    (A.core.pruning.transport.inclusion (A.core.partialTransport.inclusion (A.pullFlag f))) = _
-  rw [← A.core.pruning.transport.orientation, ← A.core.partialTransport.orientation]
+  rw [originalFlag, ← A.core.pruning.transport.orientation, ← A.core.partialTransport.orientation]
   exact A.pullFlag_endpoint f
 
 theorem originalFlag_role (f : (presentation q).Flag) :
@@ -83,16 +79,11 @@ theorem retainedVertexLevel_pullFlag (f : (presentation q).Flag) :
     A.core.retainedVertexLevel
         (Quotient.mk A.core.retained.map.vertexSetoid (A.pullFlag f)) =
       A.vertexColors (Quotient.mk (presentation q).rotationSetoid f.1) := by
-  have hv := A.coreIso.vertexEquiv_mk (A.pullFlag f)
+  rcases f with ⟨d, b⟩
+  rw [vertexColors, ← (presentation q).vertexEquiv_mk d b, Equiv.symm_apply_apply]
+  have hv := A.coreIso.vertexEquiv_mk (A.pullFlag (d, b))
   rw [A.coreIso_pullFlag] at hv
-  have hp : (presentation q).vertexEquiv
-      (Quotient.mk (presentation q).flagMap.vertexSetoid f) =
-      Quotient.mk (presentation q).rotationSetoid f.1 := by
-    rcases f with ⟨d, b⟩
-    exact (presentation q).vertexEquiv_mk d b
-  change A.core.retainedVertexLevel _ = A.core.retainedVertexLevel
-    (A.coreIso.vertexEquiv.symm ((presentation q).vertexEquiv.symm _))
-  rw [← hp, Equiv.symm_apply_apply, ← hv, Equiv.symm_apply_apply]
+  rw [← hv, Equiv.symm_apply_apply]
 
 abbrev outwardLength (f : (presentation q).Flag) : ℕ :=
   A.core.outwardChainLength (A.pullFlag f)
@@ -112,16 +103,13 @@ theorem outwardWord_unitSteps (f : (presentation q).Flag) :
 @[simp] theorem outwardWord_zero (f : (presentation q).Flag) :
     A.outwardWord f 0 =
       A.vertexColors (Quotient.mk (presentation q).rotationSetoid f.1) := by
-  change A.core.outwardChainWord (A.pullFlag f) 0 = _
-  rw [A.core.outwardChainWord_zero]
-  exact A.retainedVertexLevel_pullFlag f
+  rw [outwardWord, A.core.outwardChainWord_zero, A.retainedVertexLevel_pullFlag]
 
 @[simp] theorem outwardWord_last (f : (presentation q).Flag) :
     A.outwardWord f (Fin.last (A.outwardLength f)) =
       A.vertexColors
         (Quotient.mk (presentation q).rotationSetoid ((presentation q).partner f.1)) := by
-  change A.core.outwardChainWord (A.pullFlag f) _ = _
-  rw [A.core.outwardChainWord_last, ← A.pullFlag_r0]
+  rw [outwardWord, A.core.outwardChainWord_last, ← A.pullFlag_r0]
   exact A.retainedVertexLevel_pullFlag ((presentation q).flagMap.r0 f)
 
 theorem outwardWord_one (f : (presentation q).Flag) :

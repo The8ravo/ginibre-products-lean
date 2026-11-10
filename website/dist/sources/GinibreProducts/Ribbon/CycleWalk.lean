@@ -188,37 +188,6 @@ theorem degreeTwoNext_not_sameCycle_turn
     exact even_power_ne_reflection (M.degreeTwoNext hdegree) M.halfedgeFlip
       (M.degreeTwoNext_flip_next hdegree) M.halfedgeFlip_free (n / 2) d heq
 
-theorem degreeTwoNext_not_sameCycle_flip
-    (hdegree : ∀ v, M.toMultigraph.degree v = 2) (d : M.Halfedge) :
-    ¬ (M.degreeTwoNext hdegree).SameCycle d (M.halfedgeFlip d) := by
-  intro h
-  apply M.degreeTwoNext_not_sameCycle_turn hdegree d
-  simpa only [M.degreeTwoNext_flip] using h.apply_right
-
-/-- Edge reversal reverses a directed orbit, rather than making a second
-visit within the same directed orbit. -/
-theorem degreeTwoNext_sameCycle_flip_iff
-    (hdegree : ∀ v, M.toMultigraph.degree v = 2) (d e : M.Halfedge) :
-    (M.degreeTwoNext hdegree).SameCycle d e ↔
-      (M.degreeTwoNext hdegree).SameCycle (M.halfedgeFlip d) (M.halfedgeFlip e) := by
-  letI : Fintype M.Halfedge := M.toMultigraph.dartFintype
-  constructor
-  · exact sameCycle_reflection _ _ (M.degreeTwoNext_flip_next hdegree)
-  · intro h
-    have hh := sameCycle_reflection _ _ (M.degreeTwoNext_flip_next hdegree) h
-    rw [M.halfedgeFlip_involutive d, M.halfedgeFlip_involutive e] at hh
-    exact hh
-
-/-- Reversing an actual incidence reverses every literal directed step. -/
-theorem degreeTwoNext_flip_pow
-    (hdegree : ∀ v, M.toMultigraph.degree v = 2) (n : ℕ) (d : M.Halfedge) :
-    M.halfedgeFlip (((M.degreeTwoNext hdegree) ^ n) d) =
-      ((M.degreeTwoNext hdegree) ^ n).symm (M.halfedgeFlip d) := by
-  apply ((M.degreeTwoNext hdegree) ^ n).injective
-  rw [Equiv.apply_symm_apply]
-  exact congrArg (fun q : Equiv.Perm M.Halfedge => q d)
-    (pow_reflection_pow _ _ (M.degreeTwoNext_flip_next hdegree) n)
-
 /-- Actual graph connectivity exhausts the two directed incidence orbits. -/
 theorem degreeTwoNext_sameCycle_or_turn
     (hdegree : ∀ v, M.toMultigraph.degree v = 2)
@@ -273,20 +242,6 @@ theorem degreeTwoNext_sameCycle_or_turn
     | tail h hadj ih => exact fun hv => hstep _ _ (ih hv) hadj
   exact hreach (hconn.2 (M.halfedgeVertex root) (M.halfedgeVertex d)) hroot d rfl
 
-theorem degreeTwoNext_sameCycle_or_flip
-    (hdegree : ∀ v, M.toMultigraph.degree v = 2)
-    (hconn : M.toMultigraph.Connected) (root d : M.Halfedge) :
-    (M.degreeTwoNext hdegree).SameCycle root d ∨
-      (M.degreeTwoNext hdegree).SameCycle (M.halfedgeFlip root) d := by
-  rcases M.degreeTwoNext_sameCycle_or_turn hdegree hconn root d with h | h
-  · exact Or.inl h
-  · have hstep : (M.degreeTwoNext hdegree).SameCycle (M.halfedgeFlip root)
-        (M.degreeTwoTurn hdegree root) := by
-      have hh := (Equiv.Perm.SameCycle.refl (M.degreeTwoNext hdegree)
-        (M.halfedgeFlip root)).apply_right
-      simpa only [M.degreeTwoNext_flip] using hh
-    exact Or.inr (hstep.trans h)
-
 /-- The actual directed orbit, including its one-loop singleton case. -/
 abbrev DegreeTwoOrbit (hdegree : ∀ v, M.toMultigraph.degree v = 2)
     (root : M.Halfedge) :=
@@ -298,22 +253,6 @@ noncomputable instance degreeTwoOrbitFintype
   classical
   letI : Fintype M.Halfedge := M.toMultigraph.dartFintype
   exact inferInstance
-
-/-- Literal edge reversal gives the opposite directed circuit, with itself
-as inverse; the two circuits are distinct by `degreeTwoNext_not_sameCycle_flip`. -/
-def degreeTwoOrbitReverseEquiv
-    (hdegree : ∀ v, M.toMultigraph.degree v = 2) (root : M.Halfedge) :
-    M.DegreeTwoOrbit hdegree root ≃
-      M.DegreeTwoOrbit hdegree (M.halfedgeFlip root) where
-  toFun d := ⟨M.halfedgeFlip d.val,
-    (M.degreeTwoNext_sameCycle_flip_iff hdegree root d.val).mp d.property⟩
-  invFun d := ⟨M.halfedgeFlip d.val, by
-    have hh := (M.degreeTwoNext_sameCycle_flip_iff hdegree
-      (M.halfedgeFlip root) d.val).mp d.property
-    rw [M.halfedgeFlip_involutive root] at hh
-    exact hh⟩
-  left_inv d := Subtype.ext (M.halfedgeFlip_involutive d.val)
-  right_inv d := Subtype.ext (M.halfedgeFlip_involutive d.val)
 
 /-- Each supporting vertex occurs exactly once on the actual directed orbit. -/
 noncomputable def degreeTwoOrbitVertexEquiv
@@ -350,42 +289,6 @@ noncomputable def degreeTwoOrbitVertexEquiv
     (hconn : M.toMultigraph.Connected) (root : M.Halfedge)
     (d : M.DegreeTwoOrbit hdegree root) :
     M.degreeTwoOrbitVertexEquiv hdegree hconn root d = M.halfedgeVertex d.val := rfl
-
-/-- Each actual edge occurs once as well: its other incidence belongs to
-the opposite directed orbit. -/
-noncomputable def degreeTwoOrbitEdgeEquiv
-    (hdegree : ∀ v, M.toMultigraph.degree v = 2)
-    (hconn : M.toMultigraph.Connected) (root : M.Halfedge) :
-    M.DegreeTwoOrbit hdegree root ≃ M.toMultigraph.Edge := by
-  refine Equiv.ofBijective
-    (fun d : M.DegreeTwoOrbit hdegree root => M.toMultigraph.edge d.val) ⟨?_, ?_⟩
-  · intro d e heq
-    apply Subtype.ext
-    rcases (M.toMultigraph.edge_eq_iff d.val e.val).mp heq with h | h
-    · exact h
-    · exfalso
-      apply M.degreeTwoNext_not_sameCycle_flip hdegree e.val
-      have hh := e.property.symm.trans d.property
-      change d.val = M.halfedgeFlip e.val at h
-      rw [h] at hh
-      exact hh
-  · intro q
-    induction q using Quotient.inductionOn with
-    | h d =>
-      rcases M.degreeTwoNext_sameCycle_or_flip hdegree hconn root d with h | h
-      · exact ⟨⟨d, h⟩, rfl⟩
-      · have hh := (M.degreeTwoNext_sameCycle_flip_iff hdegree
-          (M.halfedgeFlip root) d).mp h
-        have hr : (M.degreeTwoNext hdegree).SameCycle root (M.halfedgeFlip d) := by
-          rw [M.halfedgeFlip_involutive root] at hh
-          exact hh
-        exact ⟨⟨M.halfedgeFlip d, hr⟩, M.toMultigraph.edge_flip d⟩
-
-@[simp] theorem degreeTwoOrbitEdgeEquiv_apply
-    (hdegree : ∀ v, M.toMultigraph.degree v = 2)
-    (hconn : M.toMultigraph.Connected) (root : M.Halfedge)
-    (d : M.DegreeTwoOrbit hdegree root) :
-    M.degreeTwoOrbitEdgeEquiv hdegree hconn root d = M.toMultigraph.edge d.val := rfl
 
 /-- The order-preserving orbit coordinates are literal powers of the actual
 incidence successor, with no assumed cyclic-word representation. -/

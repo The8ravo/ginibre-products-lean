@@ -1,8 +1,6 @@
 import GinibreProducts.Series.ChainMatrix
 import GinibreProducts.Series.FussCatalan
-import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum
 
 /-!
 # Diagonal specialization of the chain determinant
@@ -36,11 +34,6 @@ theorem cycleTreeSeries_ne_zero (K : ℕ) : cycleTreeSeries K ≠ 0 := by
   rw [h] at hconst
   norm_num at hconst
 
-private theorem cycleX_ne_zero : (PowerSeries.X : PowerSeries ℚ) ≠ 0 := by
-  intro h
-  have hh := congrArg (PowerSeries.coeff 1) h
-  norm_num at hh
-
 /-- The diagonal tree equation supplies the scalar relation needed for the
 determinant calculation. -/
 theorem cycleTreeSeries_block_relation (K : ℕ) :
@@ -48,21 +41,9 @@ theorem cycleTreeSeries_block_relation (K : ℕ) :
       (cycleTreeSeries K * cycleTreeSeries K) ^ (K + 1) =
       cycleTreeSeries K * cycleTreeSeries K -
         (cycleTreeSeries K + cycleTreeSeries K) + 1 := by
-  let F := cycleTreeSeries K
-  have hF : PowerSeries.X * F ^ (K + 1) = F - 1 := by
-    have he := cycleTreeSeries_equation K
-    change F = 1 + PowerSeries.X * F ^ (K + 1) at he
-    linear_combination -he
-  change (PowerSeries.X * PowerSeries.X) * (F * F) ^ (K + 1) =
-    F * F - (F + F) + 1
-  rw [mul_pow]
-  calc
-    (PowerSeries.X * PowerSeries.X) *
-        (F ^ (K + 1) * F ^ (K + 1)) =
-        (PowerSeries.X * F ^ (K + 1)) *
-          (PowerSeries.X * F ^ (K + 1)) := by ring
-    _ = (F - 1) * (F - 1) := by rw [hF]
-    _ = F * F - (F + F) + 1 := by ring
+  have hF : X * cycleTreeSeries K ^ (K + 1) = cycleTreeSeries K - 1 := by
+    linear_combination -(cycleTreeSeries_equation K)
+  exact chainBlock_scalar_of_tree_equations K _ _ _ _ hF hF
 
 /-- Exact diagonal form of the block-chain determinant:
 `F_K(z)^K ((K+1)-K F_K(z))`. -/
@@ -76,7 +57,7 @@ theorem cycleDiagonal_chainDet (K : ℕ) :
         (((K + 1 : ℕ) : PowerSeries ℚ) -
           (K : PowerSeries ℚ) * cycleTreeSeries K) := by
   have hq : (PowerSeries.X * PowerSeries.X : PowerSeries ℚ) ≠ 0 :=
-    mul_ne_zero cycleX_ne_zero cycleX_ne_zero
+    mul_ne_zero X_ne_zero X_ne_zero
   have hp : cycleTreeSeries K * cycleTreeSeries K ≠ 0 :=
     mul_ne_zero (cycleTreeSeries_ne_zero K) (cycleTreeSeries_ne_zero K)
   rw [chainResolvent_det K (cycleTreeSeries K) (cycleTreeSeries K)

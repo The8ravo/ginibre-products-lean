@@ -2,7 +2,7 @@ import GinibreProducts.Ribbon.Flags
 import GinibreProducts.Ribbon.TraceBoundary
 import GinibreProducts.Probability.TraceIncidence
 import GinibreProducts.Probability.WickQuotient
-import GinibreProducts.Cumulants.FaceMap
+import Mathlib.Data.Setoid.Basic
 
 /-!
 # Signed flags of actual real Ginibre trace words
@@ -114,20 +114,12 @@ def traceEdgeColor {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
     (h : WickQuotient.traceColorCompatible K n M) :
     (traceFlagMap K n M).Edge → Fin K :=
   Quotient.lift (traceFlagColor K n) (by
-    intro f g hr
-    change Relation.EqvGen
-      (fun x y : MixedTraceSlots K n × Bool =>
-        (traceFlagMap K n M).r0 x = y ∨ (traceFlagMap K n M).r2 x = y) f g at hr
-    induction hr with
-    | rel x y hr =>
-        rcases hr with h0 | h2
-        · subst y
-          exact traceFlagColor_r0 K n M x
-        · subst y
-          exact (traceFlagColor_r2_of_compatible K n M h x).symm
-    | refl => rfl
-    | symm _ _ _ ih => exact ih.symm
-    | trans _ _ _ _ _ ih₁ ih₂ => exact ih₁.trans ih₂)
+    have hker : (traceFlagMap K n M).edgeSetoid ≤ Setoid.ker (traceFlagColor K n) := by
+      apply Setoid.eqvGen_le
+      rintro x y (rfl | rfl)
+      · exact (traceFlagColor_r0 K n M x).symm
+      · exact (traceFlagColor_r2_of_compatible K n M h x).symm
+    exact fun _ _ hxy => hker hxy)
 
 @[simp] theorem traceEdgeColor_mk {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
     (M : Probability.PerfectMatching (MixedTraceSlots K n))
@@ -144,20 +136,13 @@ def traceFlagFaceLabel {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
     (M : Probability.PerfectMatching (MixedTraceSlots K n)) :
     (traceFlagMap K n M).Face → Fin s :=
   Quotient.lift (fun f : MixedTraceSlots K n × Bool => f.1.1) (by
-    intro f g h
-    change Relation.EqvGen
-      (fun x y : MixedTraceSlots K n × Bool =>
-        (traceFlagMap K n M).r0 x = y ∨ (traceFlagMap K n M).r1 x = y) f g at h
-    induction h with
-    | rel x y h =>
-        rcases h with h | h
-        · subst y
-          exact traceFlagMap_r0_face K n M x
-        · subst y
-          exact (traceFlagMap_r1_face K n M x).symm
-    | refl => rfl
-    | symm _ _ _ ih => exact ih.symm
-    | trans _ _ _ _ _ ih₁ ih₂ => exact ih₁.trans ih₂)
+    have hker : (traceFlagMap K n M).faceSetoid ≤
+        Setoid.ker (fun f : MixedTraceSlots K n × Bool => f.1.1) := by
+      apply Setoid.eqvGen_le
+      rintro x y (rfl | rfl)
+      · exact (traceFlagMap_r0_face K n M x).symm
+      · exact (traceFlagMap_r1_face K n M x).symm
+    exact fun _ _ hxy => hker hxy)
 
 @[simp] theorem traceFlagFaceLabel_mk {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
     (M : Probability.PerfectMatching (MixedTraceSlots K n))
@@ -373,22 +358,13 @@ def traceFlagVertexToSignedVertex {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
   Quotient.lift
     (fun f : MixedTraceSlots K n × Bool =>
       Quotient.mk (signedTraceVertexSetoid K n M) (traceFlagCorner K n f)) (by
-    intro f g h
-    apply Quotient.sound
-    change Relation.EqvGen
-      (fun x y : MixedTraceSlots K n × Bool =>
-        (traceFlagMap K n M).r1 x = y ∨ (traceFlagMap K n M).r2 x = y) f g at h
-    induction h with
-    | rel x y h =>
-        rcases h with h | h
-        · subst y
-          exact traceFlagCorner_r1_related K n M x
-        · subst y
-          simpa only [traceFlagMap_r2] using traceFlagCorner_across_related K n M x
-    | refl => exact (signedTraceVertexSetoid K n M).refl _
-    | symm _ _ _ ih => exact (signedTraceVertexSetoid K n M).symm ih
-    | trans _ _ _ _ _ ih₁ ih₂ =>
-        exact (signedTraceVertexSetoid K n M).trans ih₁ ih₂)
+    have hrel : (traceFlagMap K n M).vertexSetoid ≤
+        Setoid.comap (traceFlagCorner K n) (signedTraceVertexSetoid K n M) := by
+      apply Setoid.eqvGen_le
+      rintro x y (rfl | rfl)
+      · exact traceFlagCorner_r1_related K n M x
+      · exact traceFlagCorner_across_related K n M x
+    exact fun _ _ hxy => Quotient.sound (hrel hxy))
 
 @[simp] theorem traceFlagVertexToSignedVertex_mk {s : ℕ}
     (K : ℕ) (n : Fin s → ℕ)
@@ -434,14 +410,6 @@ theorem signedTraceVertexCount_eq_traceVertexCount {s : ℕ}
   simp only [signedTraceVertexSetoid_eq_traceEndpointSetoid,
     WickQuotient.traceVertexCount]
 
-/-- Keep the given trace label on each individual polygon-side occurrence. -/
-def traceFace {s : ℕ} (K : ℕ) (n : Fin s → ℕ) :
-    MixedTraceSlots K n → Fin s := fun t => t.1
-
-def traceFaceMatching {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
-    (M : Probability.PerfectMatching (MixedTraceSlots K n)) :=
-  Cumulants.PairingComponents.matchingOfFaceMap (traceFace K n) M
-
 /-- Crossing a Wick strip joins the same two face labels as the literal
 matching edge, including for a twisted strip or a loop edge. -/
 def AcrossFaceAdjacent {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
@@ -449,43 +417,6 @@ def AcrossFaceAdjacent {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
     (a b : Fin s) : Prop :=
   ∃ f : MixedTraceSlots K n × Bool,
     f.1.1 = a ∧ ((traceSignedPairing K n M).across f).1.1 = b
-
-theorem traceFaceAdjacent_iff_across {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
-    (M : Probability.PerfectMatching (MixedTraceSlots K n))
-    (a b : Fin s) :
-    Cumulants.PairingComponents.FaceAdjacent (traceFaceMatching K n M) a b ↔
-      AcrossFaceAdjacent K n M a b := by
-  unfold traceFaceMatching
-  rw [Cumulants.PairingComponents.faceAdjacent_matchingOfFaceMap_iff]
-  constructor
-  · rintro ⟨t, ht1, ht2⟩
-    refine ⟨(t, false), ht1, ?_⟩
-    change (M.partner t).1 = b
-    exact ht2
-  · rintro ⟨f, hf1, hf2⟩
-    refine ⟨f.1, hf1, ?_⟩
-    change (M.partner f.1).1 = b at hf2
-    exact hf2
-
-/-- Connected components of face labels are generated by actual signed
-strip crossings.  Faces with no slots stay as isolated components. -/
-theorem traceFaceRelated_iff_acrossReachable {s : ℕ}
-    (K : ℕ) (n : Fin s → ℕ)
-    (M : Probability.PerfectMatching (MixedTraceSlots K n))
-    (a b : Fin s) :
-    Cumulants.PairingComponents.FaceRelated (traceFaceMatching K n M) a b ↔
-      Relation.EqvGen (AcrossFaceAdjacent K n M) a b := by
-  have hrel :
-      Cumulants.PairingComponents.FaceAdjacent (traceFaceMatching K n M) =
-        AcrossFaceAdjacent K n M := by
-    funext x y
-    exact propext (traceFaceAdjacent_iff_across K n M x y)
-  simp only [Cumulants.PairingComponents.FaceRelated, hrel]
-
-def traceFaceComponentPartition {s : ℕ}
-    (K : ℕ) (n : Fin s → ℕ)
-    (M : Probability.PerfectMatching (MixedTraceSlots K n)) :=
-  Cumulants.PairingComponents.componentPartition (traceFaceMatching K n M)
 
 end
 end GinibreProducts.Ribbon

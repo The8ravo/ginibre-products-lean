@@ -1,4 +1,5 @@
 import GinibreProducts.Probability.WickMatching
+import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Order.Partition.Finpartition
 
 /-!
@@ -159,6 +160,25 @@ def matchingAssemblyEquiv (P : Finpartition t) :
   invFun A := ⟨glueMatching P A, glueMatching_respects P A⟩
   left_inv M := Subtype.ext (glueMatching_restrictMatching P M.1 M.2)
   right_inv A := funext (restrictMatching_glueMatching P A)
+
+end
+
+section
+
+variable {ι : Type*} {S : ι → Type*} {t : Finset ι}
+
+/-- Forget that the face of a slot lies in the selected face set. -/
+def totalSlot (x : FaceSlots S t) : Sigma S := ⟨x.1.1, x.2⟩
+
+theorem totalSlot_injective : Function.Injective (totalSlot (S := S) (t := t)) := by
+  rintro ⟨⟨i, hi⟩, a⟩ ⟨⟨j, hj⟩, b⟩ h
+  cases h
+  rfl
+
+@[simp]
+theorem totalSlot_blockEmbedding [DecidableEq ι] (P : Finpartition t)
+    (B : P.parts) (x : FaceSlots S B.1) :
+    totalSlot (blockEmbedding P B x) = totalSlot x := rfl
 
 end
 

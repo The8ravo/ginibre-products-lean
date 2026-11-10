@@ -112,21 +112,12 @@ def traceVertexLevel {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
     (h : WickQuotient.traceColorCompatible K n M) :
     (traceFlagMap K n M).Vertex → Fin (K + 1) :=
   Quotient.lift (traceFlagLevel K n M) (by
-    intro f g hr
-    change Relation.EqvGen
-      (fun x y : MixedTraceSlots K n × Bool =>
-        (traceFlagMap K n M).r1 x = y ∨
-          (traceFlagMap K n M).r2 x = y) f g at hr
-    induction hr with
-    | rel x y hxy =>
-        rcases hxy with hxy | hxy
-        · subst y
-          exact (traceFlagLevel_r1 K n M x).symm
-        · subst y
-          exact (traceFlagLevel_r2_of_compatible K n M h x).symm
-    | refl => rfl
-    | symm _ _ _ ih => exact ih.symm
-    | trans _ _ _ _ _ ih₁ ih₂ => exact ih₁.trans ih₂)
+    have hker : (traceFlagMap K n M).vertexSetoid ≤ Setoid.ker (traceFlagLevel K n M) := by
+      apply Setoid.eqvGen_le
+      rintro x y (rfl | rfl)
+      · exact (traceFlagLevel_r1 K n M x).symm
+      · exact (traceFlagLevel_r2_of_compatible K n M h x).symm
+    exact fun _ _ hxy => hker hxy)
 
 @[simp] theorem traceVertexLevel_mk {s : ℕ}
     (K : ℕ) (n : Fin s → ℕ)

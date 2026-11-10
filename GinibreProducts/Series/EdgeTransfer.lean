@@ -103,10 +103,10 @@ def edgeKernel (K : ℕ) (s t : EdgeState K) : BivariateSeries R :=
 theorem edgeKernel_symm (K : ℕ) (s t : EdgeState K) :
     edgeKernel (R := R) K s t = edgeKernel K t s := by
   let A : Matrix (EdgeState K) (EdgeState K) (BivariateSeries R) := 1 - edgeTransfer K
-  let e : EdgeState K ≃ EdgeState K :=
-    ⟨reverseEdgeState, reverseEdgeState,
-      fun x => by rcases x with ⟨i, b⟩; cases b <;> rfl,
-      fun x => by rcases x with ⟨i, b⟩; cases b <;> rfl⟩
+  have hrev : Function.Involutive (reverseEdgeState (K := K)) := by
+    rintro ⟨i, b⟩
+    simp [reverseEdgeState]
+  let e := hrev.toPerm reverseEdgeState
   have ht (x y : EdgeState K) : edgeTransfer (R := R) K (e y) (e x) = edgeTransfer K x y := by
     rcases x with ⟨i, a⟩
     rcases y with ⟨j, b⟩
@@ -118,16 +118,14 @@ theorem edgeKernel_symm (K : ℕ) (s t : EdgeState K) :
     change (1 : Matrix (EdgeState K) (EdgeState K) (BivariateSeries R)) (e y) (e x) -
         edgeTransfer K (e y) (e x) =
       (1 : Matrix (EdgeState K) (EdgeState K) (BivariateSeries R)) x y - edgeTransfer K x y
-    have heq : e y = e x ↔ x = y :=
-      ⟨fun h => (e.injective h).symm, fun h => congrArg e h.symm⟩
+    have heq : e y = e x ↔ x = y := by rw [e.injective.eq_iff, eq_comm]
     simp only [ht, Matrix.one_apply, heq]
   have hInv : A⁻¹ = (A⁻¹)ᵀ.submatrix e e := by
     rw [Matrix.transpose_nonsing_inv, ← Matrix.inv_submatrix_equiv, he]
   have h := congrFun (congrFun hInv s) (e t)
   change edgeKernel K s t = A⁻¹ (e (e t)) (e s) at h
-  have hrev : e (e t) = t := by rcases t with ⟨i, b⟩; cases b <;> rfl
-  rw [hrev] at h
-  exact h
+  change edgeKernel K s t = A⁻¹ t (e s)
+  simpa only [show e (e t) = t from hrev t] using h
 
 private theorem edgeKernel_first_step (K : ℕ) (s t : EdgeState K) :
     edgeKernel (R := R) K s t =
@@ -146,37 +144,28 @@ private theorem sum_edge_step_pred {K : ℕ} (i : Fin K) (F : Fin K → Bivariat
     (∑ k : Fin K, if k.val + 1 = i.val then F k else 0) =
       if i.val = 0 then 0 else F ⟨i.val - 1, by omega⟩ := by
   classical
-  split
-  next h =>
-    apply Finset.sum_eq_zero
-    intro k _
-    rw [if_neg (by omega)]
-  next h =>
-    let pred : Fin K := ⟨i.val - 1, by omega⟩
-    have he (k : Fin K) : k.val + 1 = i.val ↔ k = pred := by
-      rw [Fin.ext_iff]
-      dsimp [pred]
-      omega
-    simp_rw [he]
-    simp [pred]
+  by_cases h : i.val = 0
+  · rw [if_pos h]
+    exact Finset.sum_eq_zero fun k _ => if_neg (by omega)
+  · rw [if_neg h]
+    simp_rw [show ∀ k : Fin K, k.val + 1 = i.val ↔ k = ⟨i.val - 1, by omega⟩ from
+      fun k => by
+        rw [Fin.ext_iff]
+        change k.val + 1 = i.val ↔ k.val = i.val - 1
+        omega]
+    simp
 
 private theorem sum_edge_step_succ {K : ℕ} (i : Fin K) (F : Fin K → BivariateSeries R) :
     (∑ k : Fin K, if i.val + 1 = k.val then F k else 0) =
       if h : i.val + 1 < K then F ⟨i.val + 1, h⟩ else 0 := by
   classical
-  split
-  next h =>
-    let succ : Fin K := ⟨i.val + 1, h⟩
-    have he (k : Fin K) : i.val + 1 = k.val ↔ k = succ := by
-      simp only [Fin.ext_iff, succ]
-      exact eq_comm
-    simp_rw [he]
-    simp [succ]
-  next h =>
-    apply Finset.sum_eq_zero
-    intro k _
-    have hk := k.isLt
-    rw [if_neg (by omega)]
+  by_cases h : i.val + 1 < K
+  · rw [dif_pos h]
+    simp_rw [show ∀ k : Fin K, i.val + 1 = k.val ↔ k = ⟨i.val + 1, h⟩ from
+      fun k => by rw [Fin.ext_iff]; exact eq_comm]
+    simp
+  · rw [dif_neg h]
+    exact Finset.sum_eq_zero fun k _ => if_neg (by have := k.isLt; omega)
 
 theorem edgeKernel_decreasing_step (K : ℕ) (i j : Fin K) :
     let w := bivariateFussLeft (R := R) K * bivariateFussRight K
@@ -221,12 +210,7 @@ private theorem edgeTransfer_const_pow_apply (K n : ℕ) (s t : EdgeState K)
     (((PowerSeries.constantCoeff : BivariateSeries R →+* PowerSeries R).mapMatrix
       (edgeTransfer K)) ^ n) s t = 0 := by
   induction n generalizing s t with
-  | zero =>
-    have hne : s ≠ t := by
-      intro he
-      subst t
-      omega
-    simp [hne]
+  | zero => simp [show s ≠ t by rintro rfl; omega]
   | succ n ih =>
     rw [pow_succ, Matrix.mul_apply]
     apply Finset.sum_eq_zero

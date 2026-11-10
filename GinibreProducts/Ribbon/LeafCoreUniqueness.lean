@@ -1,6 +1,6 @@
 import GinibreProducts.Ribbon.LeafCoreHistory
 import GinibreProducts.Ribbon.PruningCornerArrival
-import GinibreProducts.Ribbon.PruningHistoryInvariants
+import GinibreProducts.Ribbon.AttachedTreeFlagMap
 
 /-!
 # The canonical actual ribbon two-core

@@ -1,4 +1,5 @@
 import GinibreProducts.Ribbon.PruningCornerComponents
+import GinibreProducts.Ribbon.PruningHistory
 import GinibreProducts.Ribbon.TreeRibbon
 
 /-! Cutting an actual component outside the two-core keeps every flag of
@@ -87,100 +88,32 @@ theorem leafTransport_deletedStripOrientation (F : FiniteOrientedRibbon)
 
 end FiniteOrientedRibbon
 
-namespace FiniteMultigraph
+namespace RibbonPruningTransport
 
-variable (G : FiniteMultigraph)
+variable {F H : FiniteOrientedRibbon} {t : RibbonPruningTransport F H}
 
-/-- The actual canonical fold carries the corner contractions, original
-deleted-strip direction, and literal incidence naturality simultaneously. -/
-theorem exists_ribbon_after_reduction_oriented_natural {S T : Finset G.Vertex}
-    (red : G.LowDegreeReduction S T) :
-    ∀ (_hconn : G.IsInducedConnected S) (_htwo : G.IsTwoClosed T)
-      (_hne : T.Nonempty) (F : FiniteOrientedRibbon)
-      (e : IncidenceEquiv F.graph (G.inducedGraph S)),
-    ∃ H : FiniteOrientedRibbon,
-      ∃ eH : IncidenceEquiv H.graph (G.inducedGraph T),
-      ∃ t : RibbonPruningTransport F H,
-        t.IncidenceNaturality G e eH ∧ t.ContractsDeletedEdges ∧
-          t.ContractsDeletedSides ∧ t.DeletedStripOrientation := by
-  induction red with
-  | refl S =>
-      intro _ _ _ F e
-      exact ⟨F, e, RibbonPruningTransport.refl F,
-        RibbonPruningTransport.incidenceNaturality_refl F G e,
-        RibbonPruningTransport.contractsDeletedEdges_refl F,
-        RibbonPruningTransport.contractsDeletedSides_refl F,
-        RibbonPruningTransport.deletedStripOrientation_refl F⟩
-  | @delete S T v hv hlow tail ih =>
-      intro hconn htwo hne F e
-      have hTnext : T ⊆ G.deleteVertex S v := LowDegreeReduction.result_subset G tail
-      have hnext : (G.deleteVertex S v).Nonempty := by
-        obtain ⟨w, hw⟩ := hne
-        exact ⟨w, hTnext hw⟩
-      have hdegree : G.retainedDegree S v = 1 :=
-        G.retainedDegree_eq_one_of_isInducedConnected_of_lt_two
-          S v hconn hv hlow hnext
-      have hcurrent : F.graph.Connected :=
-        e.symm.connected_map (G.inducedGraph_connected S hconn)
-      let curv : F.graph.Vertex := e.vertices.symm ⟨v, hv⟩
-      have hcurdegree : F.graph.degree curv = 1 := by
-        rw [e.degree_eq, show e.vertices curv = ⟨v, hv⟩ from
-          e.vertices.apply_symm_apply _]
-        rw [G.inducedGraph_degree]
-        exact hdegree
-      have hTS : T ⊆ S := fun w hw => Finset.mem_of_mem_erase (hTnext hw)
-      have hhigh : ∃ w : F.graph.Vertex, 2 ≤ F.graph.degree w := by
-        obtain ⟨w, hw⟩ := hne
-        refine ⟨e.vertices.symm ⟨w, hTS hw⟩, ?_⟩
-        rw [e.degree_eq, e.vertices.apply_symm_apply, G.inducedGraph_degree]
-        exact (htwo w hw).trans (G.retainedDegree_mono hTS w)
-      obtain ⟨D, hD⟩ := F.map.exists_leafData_of_degree_one
-        curv hcurdegree hcurrent hhigh
-      have hDe : e.vertices (Quotient.mk F.map.vertexSetoid D.c) = ⟨v, hv⟩ := by
-        rw [hD]
-        exact e.vertices.apply_symm_apply _
-      let Fnext := F.removeLeaf D
-      let enext : IncidenceEquiv Fnext.graph (G.inducedGraph (G.deleteVertex S v)) :=
-        G.ribbonLeafIncidenceStep hv F e D hDe
-      have hconnNext : G.IsInducedConnected (G.deleteVertex S v) :=
-        G.isInducedConnected_delete_of_degree_lt_two S v hconn hv hlow hnext
-      obtain ⟨H, eH, tH, hNatural, hEdges, hSides, hOrientation⟩ :=
-        ih hconnNext htwo hne Fnext enext
-      exact ⟨H, eH, (F.leafTransport D).trans tH,
-        (G.ribbonLeafIncidenceStep_natural hv F e D hDe).trans hNatural,
-        (F.leafTransport_contractsDeletedEdges D).trans hEdges,
-        (F.leafTransport_contractsDeletedSides D).trans hSides,
-        (F.leafTransport_deletedStripOrientation D).trans hOrientation⟩
+/-- Corner contraction and strip orientation hold along the same actual leaf history. -/
+theorem IsLeafPruning.corner_orientation_invariants (history : t.IsLeafPruning) :
+    t.ContractsDeletedEdges ∧ t.ContractsDeletedSides ∧ t.DeletedStripOrientation := by
+  induction history with
+  | refl F =>
+      exact ⟨contractsDeletedEdges_refl F, contractsDeletedSides_refl F,
+        deletedStripOrientation_refl F⟩
+  | leaf F D tail _ ih =>
+      exact ⟨(F.leafTransport_contractsDeletedEdges D).trans ih.1,
+        (F.leafTransport_contractsDeletedSides D).trans ih.2.1,
+        (F.leafTransport_deletedStripOrientation D).trans ih.2.2⟩
 
-end FiniteMultigraph
+theorem IsLeafPruning.contractsDeletedEdges (history : t.IsLeafPruning) :
+    t.ContractsDeletedEdges := history.corner_orientation_invariants.1
 
-namespace FiniteOrientedRibbon
+theorem IsLeafPruning.contractsDeletedSides (history : t.IsLeafPruning) :
+    t.ContractsDeletedSides := history.corner_orientation_invariants.2.1
 
-theorem exists_ribbon_twoCore_oriented_natural (F : FiniteOrientedRibbon)
-    (hconn : F.graph.Connected) (hne : F.graph.twoCoreVertices.Nonempty) :
-    ∃ H : FiniteOrientedRibbon,
-      ∃ t : RibbonPruningTransport F H,
-      ∃ e : FiniteMultigraph.IncidenceEquiv H.graph
-          (F.graph.inducedGraph F.graph.twoCoreVertices),
-        t.IncidenceNaturality F.graph
-            (FiniteMultigraph.IncidenceEquiv.induced_univ F.graph) e ∧
-          t.ContractsDeletedEdges ∧ t.ContractsDeletedSides ∧
-          t.DeletedStripOrientation ∧
-          (∀ v, 2 ≤ H.graph.degree v) ∧ H.graph.defect = F.graph.defect := by
-  obtain ⟨H, e, t, hNatural, hEdges, hSides, hOrientation⟩ :=
-    F.graph.exists_ribbon_after_reduction_oriented_natural
-      F.graph.exists_reduction_to_twoCore
-      ((F.graph.connected_iff_isInducedConnected_univ).mp hconn)
-      F.graph.twoCore_isTwoClosed hne F
-      (FiniteMultigraph.IncidenceEquiv.induced_univ F.graph)
-  refine ⟨H, t, e, hNatural, hEdges, hSides, hOrientation, ?_, ?_⟩
-  · intro v
-    rw [e.degree_eq]
-    exact F.graph.inducedGraph_twoCore_minDegree (e.vertices v)
-  · exact e.defect_eq.trans (F.graph.inducedGraph_twoCore_defect
-      ((F.graph.connected_iff_isInducedConnected_univ).mp hconn) hne)
+theorem IsLeafPruning.deletedStripOrientation (history : t.IsLeafPruning) :
+    t.DeletedStripOrientation := history.corner_orientation_invariants.2.2
 
-end FiniteOrientedRibbon
+end RibbonPruningTransport
 
 end
 end GinibreProducts.Ribbon
@@ -805,73 +738,6 @@ def edgeToOldEquiv (F : FiniteOrientedRibbon) (hconn : F.graph.Connected)
         let q : (incidenceGraph F x).Dart := ⟨d, Or.inl hsource⟩
         exact ⟨(incidenceGraph F x).edge q, Subtype.ext hd⟩)
 
-def insertedEdgeSumEquiv (F : FiniteOrientedRibbon) (hconn : F.graph.Connected)
-    (hcore : F.graph.twoCoreVertices.Nonempty) (x : F.graph.Vertex)
-    (hx : x ∉ F.graph.twoCoreVertices) :
-    {e : F.graph.Edge // e ∈ oldEdgeSet F hconn hcore x hx} ≃
-      ({e : F.graph.Edge // e ∈ F.graph.inducedRetainedEdges (component F x)} ⊕ PUnit.{1}) where
-  toFun e := if h : e.val ∈ F.graph.inducedRetainedEdges (component F x) then
-    Sum.inl ⟨e.val, h⟩ else Sum.inr PUnit.unit
-  invFun v := match v with
-    | Sum.inl e => ⟨e.val, Finset.mem_insert_of_mem e.property⟩
-    | Sum.inr _ => ⟨F.graph.edge (F.graph.outsideCoreRootDart hconn hcore x hx),
-        Finset.mem_insert_self _ _⟩
-  left_inv e := by
-    classical
-    by_cases he : e.val ∈ F.graph.inducedRetainedEdges (component F x)
-    · simp only [dif_pos he]
-    · simp only [dif_neg he]
-      apply Subtype.ext
-      exact ((Finset.mem_insert.mp e.property).resolve_right he).symm
-  right_inv v := by
-    classical
-    rcases v with e | u
-    · simp only [dif_pos e.property]
-    · cases u
-      simp only [dif_neg (root_edge_not_internal F hconn hcore x hx)]
-
-private def edgeMapOfIncidence {G H : FiniteMultigraph}
-    (e : FiniteMultigraph.IncidenceEquiv G H) : G.Edge → H.Edge :=
-  Quotient.lift (fun d => H.edge (e.darts d)) (by
-    intro d q h
-    change d = q ∨ G.edgeFlip d = q at h
-    rcases h with rfl | rfl
-    · rfl
-    · rw [e.flip_commutes, H.edge_flip])
-
-private def edgeEquivOfIncidence {G H : FiniteMultigraph}
-    (e : FiniteMultigraph.IncidenceEquiv G H) : G.Edge ≃ H.Edge :=
-  Equiv.ofBijective (edgeMapOfIncidence e) (by
-    constructor
-    · intro a b
-      induction a using Quotient.inductionOn with
-      | h d =>
-          induction b using Quotient.inductionOn with
-          | h q =>
-              intro h
-              change H.edge (e.darts d) = H.edge (e.darts q) at h
-              apply (G.edge_eq_iff d q).mpr
-              rcases (H.edge_eq_iff (e.darts d) (e.darts q)).mp h with h | h
-              · exact Or.inl (e.darts.injective h)
-              · exact Or.inr (e.darts.injective (h.trans (e.flip_commutes q).symm))
-    · intro a
-      induction a using Quotient.inductionOn with
-      | h d =>
-          refine ⟨G.edge (e.darts.symm d), ?_⟩
-          change H.edge (e.darts (e.darts.symm d)) = H.edge d
-          rw [e.darts.apply_symm_apply])
-
-/-- Actual cut edge orbits consist of the original internal edge orbits
-and the single original attachment edge. Parallel edges are never collapsed. -/
-def edgeEquiv (F : FiniteOrientedRibbon) (hconn : F.graph.Connected)
-    (hcore : F.graph.twoCoreVertices.Nonempty) (x : F.graph.Vertex)
-    (hx : x ∉ F.graph.twoCoreVertices) :
-    (map F x).toMultigraph.Edge ≃ ((F.graph.inducedGraph (component F x)).Edge ⊕ PUnit.{1}) :=
-  (edgeEquivOfIncidence (incidenceEquiv F hconn hcore x hx)).trans
-    ((edgeToOldEquiv F hconn hcore x hx).trans
-      ((insertedEdgeSumEquiv F hconn hcore x hx).trans
-        (Equiv.sumCongr (F.graph.inducedEdgeEquiv (component F x)).symm (Equiv.refl PUnit.{1}))))
-
 theorem vertexCard (F : FiniteOrientedRibbon) (hconn : F.graph.Connected)
     (hcore : F.graph.twoCoreVertices.Nonempty) (x : F.graph.Vertex)
     (hx : x ∉ F.graph.twoCoreVertices) :
@@ -887,9 +753,10 @@ theorem edgeCount (F : FiniteOrientedRibbon) (hconn : F.graph.Connected)
     (hx : x ∉ F.graph.twoCoreVertices) :
     (map F x).toMultigraph.edgeCount = (F.graph.inducedGraph (component F x)).edgeCount + 1 := by
   classical
-  unfold FiniteMultigraph.edgeCount
-  rw [Fintype.card_congr (edgeEquiv F hconn hcore x hx)]
-  simp
+  rw [(incidenceEquiv F hconn hcore x hx).edgeCount_eq, F.graph.inducedGraph_edgeCount]
+  change Fintype.card (incidenceGraph F x).Edge = _
+  rw [Fintype.card_congr (edgeToOldEquiv F hconn hcore x hx), Fintype.card_coe,
+    oldEdgeSet, Finset.card_insert_of_notMem (root_edge_not_internal F hconn hcore x hx)]
 
 theorem defect (F : FiniteOrientedRibbon) (hconn : F.graph.Connected)
     (hcore : F.graph.twoCoreVertices.Nonempty) (x : F.graph.Vertex)
@@ -983,19 +850,6 @@ theorem ribbon_defect {F H : FiniteOrientedRibbon} {t : RibbonPruningTransport F
     (hcore : F.graph.twoCoreVertices.Nonempty) (x : F.graph.Vertex)
     (hx : x ∉ F.graph.twoCoreVertices) : (ribbon hNatural hOrientation x).graph.defect = -1 :=
   defect F hconn hcore x hx
-
-/-- The inherited oriented cut is an actual one-face ribbon tree. -/
-theorem ribbon_faceCard {F H : FiniteOrientedRibbon} {t : RibbonPruningTransport F H}
-    {e : FiniteMultigraph.IncidenceEquiv H.graph
-      (F.graph.inducedGraph F.graph.twoCoreVertices)}
-    (hNatural : t.IncidenceNaturality F.graph
-      (FiniteMultigraph.IncidenceEquiv.induced_univ F.graph) e)
-    (hOrientation : t.DeletedStripOrientation) (hconn : F.graph.Connected)
-    (hcore : F.graph.twoCoreVertices.Nonempty) (x : F.graph.Vertex)
-    (hx : x ∉ F.graph.twoCoreVertices) : Nat.card (ribbon hNatural hOrientation x).map.Face = 1 :=
-  (ribbon hNatural hOrientation x).tree_faceCard
-    (ribbon_connected hNatural hOrientation hconn hcore x hx)
-    (ribbon_defect hNatural hOrientation hconn hcore x hx)
 
 end
 end GinibreProducts.Ribbon.AttachedTreeFlagMap

@@ -52,9 +52,7 @@ def pairEndpoint (e : P.Pair) (b : Bool) : Dart :=
 /-- Passing to the partner exchanges the endpoint coordinate. -/
 @[simp] theorem partner_pairEndpoint (e : P.Pair) (b : Bool) :
     P.partner (P.pairEndpoint e b) = P.pairEndpoint e (!b) := by
-  cases b with
-  | false => rfl
-  | true => exact P.partner_involutive (P.pairRep e)
+  cases b <;> first | rfl | exact P.partner_involutive _
 
 theorem pairEndpoint_false_ne_true (e : P.Pair) :
     P.pairEndpoint e false ≠ P.pairEndpoint e true := by
@@ -68,22 +66,16 @@ theorem pairEndpoint_injective :
   have hef : e = f := by
     simpa only [pairOfDart_pairEndpoint] using congrArg P.pairOfDart h
   subst f
-  cases a <;> cases b
-  · rfl
-  · exact False.elim (P.pairEndpoint_false_ne_true e h)
-  · exact False.elim (P.pairEndpoint_false_ne_true e h.symm)
-  · rfl
+  cases a <;> cases b <;> try rfl
+  · exact (P.pairEndpoint_false_ne_true e h).elim
+  · exact (P.pairEndpoint_false_ne_true e h.symm).elim
 
 /-- Every dart equals the representative or its partner, as follows from
 the defining relation of its quotient class. -/
 theorem pairEndpoint_surjective :
     Function.Surjective (fun z : P.Pair × Bool => P.pairEndpoint z.1 z.2) := by
   intro d
-  have hrel : P.pairSetoid (P.pairRep (P.pairOfDart d)) d :=
-    Quotient.exact (P.pairOfDart_pairRep (P.pairOfDart d))
-  change P.pairRep (P.pairOfDart d) = d ∨
-    P.partner (P.pairRep (P.pairOfDart d)) = d at hrel
-  rcases hrel with h | h
+  rcases Quotient.exact (P.pairOfDart_pairRep (P.pairOfDart d)) with h | h
   · exact ⟨(P.pairOfDart d, false), h⟩
   · exact ⟨(P.pairOfDart d, true), h⟩
 
@@ -98,20 +90,14 @@ def pairEndpointEquiv : P.Pair × Bool ≃ Dart :=
 
 @[simp] theorem pairEndpointEquiv_symm_fst (d : Dart) :
     (P.pairEndpointEquiv.symm d).1 = P.pairOfDart d := by
-  calc
-    _ = P.pairOfDart
-        (P.pairEndpoint (P.pairEndpointEquiv.symm d).1
-          (P.pairEndpointEquiv.symm d).2) :=
-      (P.pairOfDart_pairEndpoint _ _).symm
-    _ = P.pairOfDart d :=
-      congrArg P.pairOfDart (P.pairEndpointEquiv.apply_symm_apply d)
+  have h := congrArg P.pairOfDart (P.pairEndpointEquiv.apply_symm_apply d)
+  change P.pairOfDart (P.pairEndpoint _ _) = _ at h
+  simpa only [pairOfDart_pairEndpoint] using h
 
 theorem card_dart_eq_two_mul_pair [Fintype Dart] [Fintype P.Pair] :
     Fintype.card Dart = 2 * Fintype.card P.Pair := by
-  calc
-    _ = Fintype.card (P.Pair × Bool) :=
-      (Fintype.card_congr P.pairEndpointEquiv).symm
-    _ = _ := by simp [Nat.mul_comm]
+  rw [← Fintype.card_congr P.pairEndpointEquiv]
+  simp [Nat.mul_comm]
 
 /-- A product over actual dart incidences is exactly the product of the
 two endpoint factors over actual partner-orbit edges. -/
@@ -119,27 +105,15 @@ theorem prod_darts_eq_prod_pair_endpoints {M : Type*} [CommMonoid M]
     [Fintype Dart] [Fintype P.Pair] (f : Dart → M) :
     (∏ d : Dart, f d) =
       ∏ e : P.Pair, f (P.pairEndpoint e false) * f (P.pairEndpoint e true) := by
-  calc
-    _ = ∏ z : P.Pair × Bool, f (P.pairEndpoint z.1 z.2) :=
-      (P.pairEndpointEquiv.prod_comp f).symm
-    _ = _ := by
-      rw [Fintype.prod_prod_type]
-      apply Finset.prod_congr rfl
-      intro e _
-      rw [Fintype.prod_bool, mul_comm]
+  rw [← P.pairEndpointEquiv.prod_comp f, Fintype.prod_prod_type]
+  simp only [pairEndpointEquiv_apply, Fintype.prod_bool, mul_comm]
 
 theorem sum_darts_eq_sum_pair_endpoints {M : Type*} [AddCommMonoid M]
     [Fintype Dart] [Fintype P.Pair] (f : Dart → M) :
     (∑ d : Dart, f d) =
       ∑ e : P.Pair, (f (P.pairEndpoint e false) + f (P.pairEndpoint e true)) := by
-  calc
-    _ = ∑ z : P.Pair × Bool, f (P.pairEndpoint z.1 z.2) :=
-      (P.pairEndpointEquiv.sum_comp f).symm
-    _ = _ := by
-      rw [Fintype.sum_prod_type]
-      apply Finset.sum_congr rfl
-      intro e _
-      rw [Fintype.sum_bool, add_comm]
+  rw [← P.pairEndpointEquiv.sum_comp f, Fintype.sum_prod_type]
+  simp only [pairEndpointEquiv_apply, Fintype.sum_bool, add_comm]
 
 end
 end GinibreProducts.Ribbon.VertexPresentation.Data

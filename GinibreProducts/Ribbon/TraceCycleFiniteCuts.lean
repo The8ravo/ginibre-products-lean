@@ -1,5 +1,4 @@
 import GinibreProducts.Ribbon.TraceZeroCore
-import GinibreProducts.Series.CycleCutFibreSums
 
 /-!
 # The actual finite matching and cut carriers for the exceptional sectors
@@ -35,14 +34,6 @@ theorem turns_pos (A : TraceZeroCore.Matching K n) : 0 < turns hs hK hn A :=
 abbrev Cuts (A : TraceZeroCore.Matching K n) (j : Fin s) :=
   TraceZeroCore.Cuts A hs hK hn j
 
-abbrev CutFibre (j : Fin s) (r : ℕ) :=
-  CycleCutFibreSums.CutFibre (fun A : TraceZeroCore.Matching K n => Cuts hs hK hn A j)
-    (turns hs hK hn) r
-
-theorem cuts_nonempty (A : TraceZeroCore.Matching K n) (j : Fin s) :
-    Nonempty (Cuts hs hK hn A j) :=
-  (TraceZeroCore.extract A hs hK hn).cycleTraceLowerCuts_nonempty A.2 hK hn j
-
 section OneFace
 
 variable {K n : ℕ} (hK : 0 < K) (hn : 0 < n)
@@ -56,7 +47,7 @@ abbrev OneCuts (A : OneMatching (K := K) (n := n)) :=
   Cuts (by decide) hK (fun _ => hn) A 0
 
 abbrev OneCutFibre (r : ℕ) :=
-  CycleCutFibreSums.CutFibre (OneCuts hK hn) (oneTurns hK hn) r
+  {p : (Σ A : OneMatching (K := K) (n := n), OneCuts hK hn A) // oneTurns hK hn p.1 = r}
 
 theorem oneTurns_pos (A : OneMatching (K := K) (n := n)) : 0 < oneTurns hK hn A :=
   turns_pos (by decide) hK (fun _ => hn) A
@@ -79,7 +70,7 @@ abbrev FalseCuts (A : TraceTwoFaceFalseMatching K n) :=
   Cuts (by decide) hK hn A.val 0
 
 abbrev FalseCutFibre (r : ℕ) :=
-  CycleCutFibreSums.CutFibre (FalseCuts hK hn) (falseTurns hK hn) r
+  {p : (Σ A : TraceTwoFaceFalseMatching K n, FalseCuts hK hn A) // falseTurns hK hn p.1 = r}
 
 theorem falseTurns_pos (A : TraceTwoFaceFalseMatching K n) : 0 < falseTurns hK hn A :=
   turns_pos (by decide) hK hn A.val

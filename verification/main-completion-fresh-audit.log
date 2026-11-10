@@ -1,4 +1,4 @@
-Checker slot: 2/12; checker PID: 10416
+Checker slot: 2/12; checker PID: 43132
 Checking Lean source: Audit/MainCompletion.lean
 'GinibreProducts.mainTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GinibreProducts.mainSupremum' depends on axioms: [propext, Classical.choice, Quot.sound]

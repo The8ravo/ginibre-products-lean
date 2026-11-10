@@ -104,23 +104,6 @@ theorem traceWordChart_eq_of_marks
     D.traceWordChart P color hletter = C :=
   TraceWordChart.chart_ext (D.slots_eq_of_marks hletter C hmarks)
 
-theorem matching_eq_of_marks
-    (hletter : ∀ x, (color x, P.transpose x) = ginibreLetter K (D.phase x))
-    (C : TraceWordChart P p K color D.powers)
-    (hmarks : ∀ j, C.slots (D.mark j) = D.markSlot j) :
-    (D.traceWordChart P color hletter).matching = C.matching :=
-  congrArg (fun E : TraceWordChart P p K color D.powers => E.matching)
-    (D.traceWordChart_eq_of_marks hletter C hmarks)
-
-/-- The comparison uses the same inverse-K predecessor, including its occurrence. -/
-theorem slots_start_of_marks
-    (hletter : ∀ x, (color x, P.transpose x) = ginibreLetter K (D.phase x))
-    (C : TraceWordChart P p K color D.powers)
-    (hmarks : ∀ j, C.slots (D.mark j) = D.markSlot j) (j : Fin s) :
-    C.slots ((p.symm^[K]) (D.mark j)) = D.zeroSlot j := by
-  rw [← D.slots_eq_of_marks hletter C hmarks]
-  exact D.slots_start P color hletter j
-
 /-- For arbitrary comparison powers, exact face labels and natural position K
 give equality after the proved power transport. No phase-only mark is used. -/
 theorem traceWordChart_heq_of_chart {n : Fin s → ℕ}

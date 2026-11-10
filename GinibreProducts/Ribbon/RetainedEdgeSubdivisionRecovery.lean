@@ -9,9 +9,23 @@ preserved by the recovered three-involution isomorphism.
 -/
 
 set_option autoImplicit false
+open scoped BigOperators
 
 namespace GinibreProducts.Ribbon.SignedPairing
 noncomputable section
+
+private theorem defect_pos_of_minDegree_two_of_exists_high (G : FiniteMultigraph)
+    (hmin : ∀ v, 2 ≤ G.degree v) (hhigh : ∃ v, 2 < G.degree v) :
+    0 < G.defect := by
+  obtain ⟨v, hv⟩ := hhigh
+  have hs : (∑ _w : G.Vertex, (2 : ℕ)) < ∑ w, G.degree w :=
+    Finset.sum_lt_sum (fun w _ => hmin w) ⟨v, Finset.mem_univ v, hv⟩
+  have hcard : 2 * Fintype.card G.Vertex < 2 * G.edgeCount := by
+    simpa only [Finset.sum_const, Finset.card_univ, smul_eq_mul, Nat.mul_comm,
+      G.handshaking] using hs
+  have hnat : Fintype.card G.Vertex < G.edgeCount := by omega
+  unfold FiniteMultigraph.defect
+  exact sub_pos.mpr (by exact_mod_cast hnat)
 
 variable {α : Type} [Fintype α] (P : SignedPairing α) (ℓ : α → ℕ)
     (hpairLength : ∀ a, ℓ (P.partner a) = ℓ a)
@@ -130,7 +144,7 @@ theorem edgeSubdivision_exists_marked_recovery {s : ℕ}
     ℓ hpairLength hpos next σ hσ hmin
   have hconnB := P.edgeSubdivision_graph_connected ℓ hpairLength hpos next σ hσ hc
   have hposB : 0 < B.graph.defect := by
-    apply FiniteMultigraph.defect_pos_of_minDegree_two_of_exists_high B.graph hminB
+    apply defect_pos_of_minDegree_two_of_exists_high B.graph hminB
     obtain ⟨v, hv⟩ :=
       (P.flagMap next).toMultigraph.exists_degree_ge_three_of_minDegree_two_of_defect_pos
         hmin hdef

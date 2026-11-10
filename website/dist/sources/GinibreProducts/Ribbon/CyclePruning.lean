@@ -1,65 +1,55 @@
-import GinibreProducts.Ribbon.RibbonPruning
-import GinibreProducts.Ribbon.CycleReduction
+import GinibreProducts.Ribbon.PruningHistory
+import GinibreProducts.Ribbon.CycleFlagModel
 
-/-!
-# The actual zero-defect ribbon core
-
-Pruning a connected zero-defect ribbon leaves a nonempty connected core.
-Its actual vertices all have degree two.  The face quotient transported
-through its leaf deletions and degree-two splices is therefore equivalent
-to either one point or two points.
--/
+/-! A connected zero-defect ribbon has one or two faces, according to
+the flag holonomy of its degree-two core. -/
 
 set_option autoImplicit false
+open scoped BigOperators
 
-namespace GinibreProducts.Ribbon.FiniteOrientedRibbon
+namespace GinibreProducts.Ribbon
 
-noncomputable section
+namespace FiniteMultigraph
 
-theorem exists_cycle_core (F : FiniteOrientedRibbon)
+/-- A zero-defect graph of minimum degree two has exact degree two at
+every vertex, by its actual incidence handshaking identity. -/
+theorem degree_eq_two_of_minDegree_two_of_defect_eq_zero
+    (G : FiniteMultigraph) (hmin : ∀ v : G.Vertex, 2 ≤ G.degree v)
+    (hdefect : G.defect = 0) (v : G.Vertex) : G.degree v = 2 := by
+  have he : G.edgeCount = Fintype.card G.Vertex := by
+    unfold defect at hdefect
+    omega
+  have hle : ∀ w ∈ (Finset.univ : Finset G.Vertex), (2 : ℕ) ≤ G.degree w :=
+    fun w _ => hmin w
+  have hsum : (∑ _ : G.Vertex, (2 : ℕ)) = ∑ w, G.degree w := by
+    rw [G.handshaking, he]
+    simp [Nat.mul_comm]
+  exact ((Finset.sum_eq_sum_iff_of_le hle).mp hsum v (Finset.mem_univ v)).symm
+
+end FiniteMultigraph
+
+namespace FiniteOrientedRibbon
+
+theorem zeroDefect_faceCard_eq_one_or_two (F : FiniteOrientedRibbon)
     (hconn : F.graph.Connected) (hdefect : F.graph.defect = 0) :
-    ∃ H : FiniteOrientedRibbon,
-      ∃ t : RibbonPruningTransport F H,
-      ∃ e : FiniteMultigraph.IncidenceEquiv H.graph
-          (F.graph.inducedGraph F.graph.twoCoreVertices),
-        (∀ v, (e.vertices v).val = t.vertexEmbedding v) ∧
-        (∀ h, (e.darts h).val = t.halfedgeEmbedding h) ∧
-        H.graph.Connected ∧ H.graph.defect = 0 ∧
-        (∀ v, H.graph.degree v = 2) := by
+    Nat.card F.map.Face = 1 ∨ Nat.card F.map.Face = 2 := by
   have hfull := (F.graph.connected_iff_isInducedConnected_univ).mp hconn
   have hmore : Fintype.card F.graph.Vertex ≤ F.graph.edgeCount := by
     unfold FiniteMultigraph.defect at hdefect
     omega
   have hne := F.graph.twoCoreVertices_nonempty_of_connected_edgeCard_ge_vertexCard
     hfull hmore
-  obtain ⟨H, t, e, hv, hd, hmin, hdef⟩ := F.exists_ribbon_twoCore_natural hconn hne
+  obtain ⟨H, t, e, _hv, _hd, _history, hmin, hdef⟩ :=
+    F.exists_ribbon_twoCore_with_history hconn hne
   have hconnH : H.graph.Connected :=
     e.symm.connected_map (F.graph.inducedGraph_connected _
       (F.graph.twoCore_isInducedConnected hfull hne))
   have hzero : H.graph.defect = 0 := hdef.trans hdefect
-  exact ⟨H, t, e, hv, hd, hconnH, hzero,
-    H.graph.degree_eq_two_of_minDegree_two_of_defect_eq_zero hmin hzero⟩
+  have hdegree := H.graph.degree_eq_two_of_minDegree_two_of_defect_eq_zero hmin hzero
+  obtain ⟨v⟩ := hconnH.1
+  obtain ⟨root, _⟩ := Quotient.exists_rep (show H.map.Vertex from v)
+  rw [Nat.card_congr t.faces, H.map.degreeTwoCycleFace_card hdegree hconnH root]
+  cases H.map.degreeTwoCycleHolonomy root <;> simp
 
-/-- Classification of the original face quotient, including all its pruned
-trees, by actual composed ribbon face equivalences. -/
-theorem zeroDefect_faceEquiv_bool_or_punit (F : FiniteOrientedRibbon)
-    (hconn : F.graph.Connected) (hdefect : F.graph.defect = 0) :
-    Nonempty (F.map.Face ≃ Bool) ∨ Nonempty (F.map.Face ≃ PUnit.{1}) := by
-  obtain ⟨H, t, _e, _hv, _hd, hc, _hz, hdegree⟩ := F.exists_cycle_core hconn hdefect
-  rcases H.cycle_face_equiv_bool_or_punit hc hdegree with he | he
-  · obtain ⟨e⟩ := he
-    exact Or.inl ⟨t.faces.trans e⟩
-  · obtain ⟨e⟩ := he
-    exact Or.inr ⟨t.faces.trans e⟩
-
-theorem zeroDefect_faceCard_eq_one_or_two (F : FiniteOrientedRibbon)
-    (hconn : F.graph.Connected) (hdefect : F.graph.defect = 0) :
-    Nat.card F.map.Face = 1 ∨ Nat.card F.map.Face = 2 := by
-  rcases F.zeroDefect_faceEquiv_bool_or_punit hconn hdefect with he | he
-  · obtain ⟨e⟩ := he
-    exact Or.inr ((Nat.card_congr e).trans (by simp))
-  · obtain ⟨e⟩ := he
-    exact Or.inl ((Nat.card_congr e).trans (by simp))
-
-end
-end GinibreProducts.Ribbon.FiniteOrientedRibbon
+end FiniteOrientedRibbon
+end GinibreProducts.Ribbon

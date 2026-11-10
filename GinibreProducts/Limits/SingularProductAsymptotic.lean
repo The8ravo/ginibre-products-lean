@@ -37,45 +37,50 @@ theorem normalizedBCoefficient_absolute_error {K m : ℕ}
   rw [hQuot, abs_div, abs_of_pos hB] at h
   exact (div_le_iff₀ hB).mp h
 
-/-- Replacing `m` by `m+1` in the singular kernel has a common relative error
-of order `1/m`.  This matches the safe kernel used in the literal lattice sum. -/
+private theorem singularPower_shift_error {a b : ℝ} (ha : 0 < a) (hb : 0 ≤ b)
+    (hab : b ≤ a) :
+    |a ^ (-3 / 2 : ℝ) - (a + b) ^ (-3 / 2 : ℝ)| ≤
+      (3 * b / a) * (a + b) ^ (-3 / 2 : ℝ) := by
+  have hab0 : 0 < a + b := add_pos_of_pos_of_nonneg ha hb
+  have h0 : 0 ≤ b / a := div_nonneg hb ha.le
+  have h1 : b / a ≤ 1 := (div_le_one ha).mpr hab
+  have hq : (a + b) / a = 1 + b / a := by rw [add_div, div_self ha.ne']
+  have hqge : 1 ≤ (a + b) / a := by rw [hq]; linarith
+  have hpow : ((a + b) / a) ^ (3 / 2 : ℝ) ≤ 1 + 3 * b / a := by
+    calc
+      _ ≤ ((a + b) / a) ^ (2 : ℝ) := Real.rpow_le_rpow_of_exponent_le hqge (by norm_num)
+      _ = ((a + b) / a) ^ 2 := Real.rpow_two _
+      _ ≤ _ := by
+        rw [hq, mul_div_assoc]
+        nlinarith [mul_le_mul_of_nonneg_left h1 h0]
+  have heq : a ^ (-3 / 2 : ℝ) = ((a + b) / a) ^ (3 / 2 : ℝ) * (a + b) ^ (-3 / 2 : ℝ) := by
+    rw [Real.div_rpow hab0.le ha.le]
+    simp only [show (-3 / 2 : ℝ) = -(3 / 2 : ℝ) by norm_num,
+      Real.rpow_neg ha.le, Real.rpow_neg hab0.le]
+    field_simp [(Real.rpow_pos_of_pos ha (3 / 2 : ℝ)).ne',
+      (Real.rpow_pos_of_pos hab0 (3 / 2 : ℝ)).ne']
+  have hle : (a + b) ^ (-3 / 2 : ℝ) ≤ a ^ (-3 / 2 : ℝ) :=
+    Real.rpow_le_rpow_of_nonpos ha (le_add_of_nonneg_right hb) (by norm_num)
+  rw [abs_of_nonneg (sub_nonneg.mpr hle), heq]
+  calc
+    _ ≤ (1 + 3 * b / a) * (a + b) ^ (-3 / 2 : ℝ) - (a + b) ^ (-3 / 2 : ℝ) :=
+      sub_le_sub_right (mul_le_mul_of_nonneg_right hpow (Real.rpow_nonneg hab0.le _)) _
+    _ = _ := by ring
+
+/-- Replacing `m` by `m+1` has relative error of order `1/m`. -/
 theorem raw_singularWeight_error {m : ℕ} (hm : 0 < m) :
     |(m : ℝ) ^ (-3 / 2 : ℝ) - sideWeight m| ≤
       (3 / (m : ℝ)) * sideWeight m := by
-  have hx : (0 : ℝ) < m := Nat.cast_pos.mpr hm
-  have hx1 : 0 < (m : ℝ) + 1 := by positivity
-  have hxge : (1 : ℝ) ≤ m := by exact_mod_cast hm
-  let q : ℝ := ((m : ℝ) + 1) / (m : ℝ)
-  have hqge : 1 ≤ q := (one_le_div hx).mpr (by linarith)
-  have hqEq : q = 1 + 1 / (m : ℝ) := by
-    dsimp [q]
-    field_simp [hx.ne']
-  have hi0 : 0 ≤ 1 / (m : ℝ) := by positivity
-  have hi1 : 1 / (m : ℝ) ≤ 1 := (div_le_one hx).mpr hxge
-  have hqSq : q ^ 2 ≤ 1 + 3 / (m : ℝ) := by
-    rw [hqEq]
-    have hiSq : (1 / (m : ℝ)) ^ 2 ≤ 1 / (m : ℝ) := by nlinarith
-    simp only [div_eq_mul_inv, one_mul] at hiSq ⊢
-    nlinarith
-  have hqPow : q ^ (3 / 2 : ℝ) ≤ 1 + 3 / (m : ℝ) := by
-    have h := Real.rpow_le_rpow_of_exponent_le hqge (by norm_num : (3 / 2 : ℝ) ≤ 2)
-    rw [Real.rpow_two] at h
-    exact h.trans hqSq
-  have hIdentity : (m : ℝ) ^ (-3 / 2 : ℝ) = q ^ (3 / 2 : ℝ) * sideWeight m := by
-    dsimp [q, sideWeight]
-    rw [Real.div_rpow hx1.le hx.le]
-    simp only [show (-3 / 2 : ℝ) = -(3 / 2 : ℝ) by norm_num,
-      Real.rpow_neg hx.le, Real.rpow_neg hx1.le]
-    field_simp [(Real.rpow_pos_of_pos hx (3 / 2 : ℝ)).ne',
-      (Real.rpow_pos_of_pos hx1 (3 / 2 : ℝ)).ne']
-  have hUpper : (m : ℝ) ^ (-3 / 2 : ℝ) ≤
-      (1 + 3 / (m : ℝ)) * sideWeight m := by
-    rw [hIdentity]
-    exact mul_le_mul_of_nonneg_right hqPow (sideWeight_nonneg m)
-  have hLower : sideWeight m ≤ (m : ℝ) ^ (-3 / 2 : ℝ) := by
-    exact Real.rpow_le_rpow_of_nonpos hx (by linarith) (by norm_num)
-  rw [abs_of_nonneg (sub_nonneg.mpr hLower)]
-  nlinarith
+  simpa only [sideWeight, mul_one] using singularPower_shift_error (Nat.cast_pos.mpr hm)
+    (by norm_num : (0 : ℝ) ≤ 1) (by exact_mod_cast hm : (1 : ℝ) ≤ m)
+
+/-- A bounded added shift gives a relative coefficient error. -/
+theorem sideWeight_add_error (u d : ℕ) (hdu : d ≤ u + 1) :
+    |sideWeight u - sideWeight (u + d)| ≤
+      (3 * (d : ℝ) / ((u : ℝ) + 1)) * sideWeight (u + d) := by
+  have h : (d : ℝ) ≤ (u : ℝ) + 1 := by exact_mod_cast hdu
+  simpa only [sideWeight, Nat.cast_add, add_right_comm (u : ℝ) (d : ℝ) 1] using
+    singularPower_shift_error (by positivity : 0 < (u : ℝ) + 1) (Nat.cast_nonneg d) h
 
 theorem raw_singularWeight_le_four {m : ℕ} (hm : 0 < m) :
     (m : ℝ) ^ (-3 / 2 : ℝ) ≤ 4 * sideWeight m := by

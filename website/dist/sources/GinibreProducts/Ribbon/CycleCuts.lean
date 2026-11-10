@@ -1,5 +1,4 @@
-import GinibreProducts.Ribbon.FlagSuppression
-import GinibreProducts.Ribbon.FlagConnectivity
+import GinibreProducts.Ribbon.CycleFlagModel
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.Fintype.Sigma
 
@@ -102,94 +101,22 @@ def degreeTwo_vertexCornerEquivBool (v : M.Vertex)
     · exact ⟨false, Subtype.ext h.symm⟩
     · exact ⟨true, Subtype.ext h.symm⟩
 
-theorem face_r2_of_all_degree_two
-    (hdegree : ∀ v : M.toMultigraph.Vertex, M.toMultigraph.degree v = 2)
-    {f g : α} (h : M.faceSetoid f g) :
-    M.faceSetoid (M.r2 f) (M.r2 g) := by
-  change Relation.EqvGen (fun f g => M.r0 f = g ∨ M.r1 f = g) f g at h
-  induction h with
-  | rel f g h =>
-      rcases h with rfl | rfl
-      · rw [← M.commute02 f]
-        exact M.face_r0 (M.r2 f)
-      · rw [← M.commute12_of_degree_two f (hdegree _)]
-        exact M.face_r1 (M.r2 f)
-  | refl f => exact M.faceSetoid.refl _
-  | symm f g _ ih => exact M.faceSetoid.symm ih
-  | trans f g h _ _ hfg hgh => exact M.faceSetoid.trans hfg hgh
-
-/-- The strip move acts on the actual face quotient of a degree-two core. -/
-def cycleFaceDeck
-    (hdegree : ∀ v : M.toMultigraph.Vertex, M.toMultigraph.degree v = 2) :
-    Equiv.Perm M.Face where
-  toFun := Quotient.map M.r2 (fun _ _ h => M.face_r2_of_all_degree_two hdegree h)
-  invFun := Quotient.map M.r2 (fun _ _ h => M.face_r2_of_all_degree_two hdegree h)
-  left_inv q := by
-    induction q using Quotient.inductionOn with
-    | h f =>
-        change Quotient.mk M.faceSetoid (M.r2 (M.r2 f)) = _
-        rw [M.involutive2 f]
-  right_inv q := by
-    induction q using Quotient.inductionOn with
-    | h f =>
-        change Quotient.mk M.faceSetoid (M.r2 (M.r2 f)) = _
-        rw [M.involutive2 f]
-
-/-- A fixed face of the deck involution already contains every flag. -/
-theorem cycleFaceDeck_fixed_subsingleton
-    (hconn : M.toMultigraph.Connected)
-    (hdegree : ∀ v : M.toMultigraph.Vertex, M.toMultigraph.degree v = 2)
-    (c : α) (hfix :
-      (Quotient.mk M.faceSetoid (M.r2 c) : M.Face) = Quotient.mk M.faceSetoid c) :
-    Subsingleton M.Face := by
-  let P : α → Prop := fun f =>
-    (Quotient.mk M.faceSetoid f : M.Face) = Quotient.mk M.faceSetoid c
-  have h2 : ∀ f, P f → P (M.r2 f) := by
-    intro f hf
-    exact (congrArg (M.cycleFaceDeck hdegree) hf).trans hfix
-  have hstep : ∀ {f g : α}, M.system.Step f g → (P f ↔ P g) := by
-    intro f g h
-    rcases h with ⟨i, rfl⟩
-    refine Fin.cases ?_ (Fin.cases ?_ (fun _ => ?_)) i
-    · have hface : (Quotient.mk M.faceSetoid f : M.Face) =
-          Quotient.mk M.faceSetoid (M.r0 f) := Quotient.sound (M.face_r0 f)
-      exact ⟨fun h => hface.symm.trans h, fun h => hface.trans h⟩
-    · have hface : (Quotient.mk M.faceSetoid f : M.Face) =
-          Quotient.mk M.faceSetoid (M.r1 f) := Quotient.sound (M.face_r1 f)
-      exact ⟨fun h => hface.symm.trans h, fun h => hface.trans h⟩
-    · constructor
-      · exact h2 f
-      · intro hf
-        have hh := h2 (M.r2 f) hf
-        rw [M.involutive2 f] at hh
-        exact hh
-  have hpres : ∀ {f g : α}, M.system.Connected f g → (P f ↔ P g) := by
-    intro f g hfull
-    change Relation.EqvGen M.system.Step f g at hfull
-    induction hfull with
-    | rel f g h => exact hstep h
-    | refl f => exact Iff.rfl
-    | symm f g _ ih => exact ih.symm
-    | trans f g h _ _ hfg hgh => exact hfg.trans hgh
-  have hall : ∀ f : α, P f := by
-    intro f
-    exact (hpres (M.system_connected_of_toMultigraph_connected hconn c f)).mp rfl
-  refine ⟨?_⟩
-  intro q r
-  induction q using Quotient.inductionOn with
-  | h f =>
-    induction r using Quotient.inductionOn with
-    | h g => exact (hall f).trans (hall g).symm
-
 theorem degreeTwo_corner_faces_ne_of_twoFaces
     (hconn : M.toMultigraph.Connected)
     (hdegree : ∀ v : M.toMultigraph.Vertex, M.toMultigraph.degree v = 2)
     (e : M.Face ≃ Bool) (c : α) :
     (Quotient.mk M.faceSetoid c : M.Face) ≠ Quotient.mk M.faceSetoid (M.r2 c) := by
   intro h
-  have hs := M.cycleFaceDeck_fixed_subsingleton hconn hdegree c h.symm
-  have hh : e.symm false = e.symm true := hs.elim _ _
-  exact Bool.false_ne_true (e.symm.injective hh)
+  have hall (q : M.Face) : q = Quotient.mk M.faceSetoid c := by
+    induction q using Quotient.inductionOn with
+    | h f =>
+      obtain ⟨⟨i, b, s⟩, hf⟩ := (M.degreeTwoCycleFlagEquiv hdegree hconn c).surjective f
+      rw [← hf]
+      have hs := Quotient.sound (M.degreeTwoCycleFlagAt_face hdegree c i.val b s)
+      cases s
+      · exact hs.symm
+      · exact hs.symm.trans h.symm
+  exact Bool.false_ne_true (e.symm.injective ((hall _).trans (hall _).symm))
 
 /-- For two faces, each actual vertex has exactly one corner on either face. -/
 def degreeTwo_vertexCornerFaceEquiv

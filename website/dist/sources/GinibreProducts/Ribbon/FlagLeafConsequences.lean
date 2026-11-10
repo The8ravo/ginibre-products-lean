@@ -76,4 +76,39 @@ theorem map_defect (hconn : M.toMultigraph.Connected) :
   unfold FiniteMultigraph.defect
   omega
 
+/-- Reattach a leaf by joining each original vertex to its projection onto the
+retained graph, then lift the path between the projections. -/
+theorem graph_connected_of_map_graph_connected
+    (hconn : D.map.toMultigraph.Connected) : M.toMultigraph.Connected := by
+  classical
+  let G := M.toMultigraph
+  let leaf : G.Vertex := Quotient.mk M.vertexSetoid D.c
+  let root : G.Vertex := Quotient.mk M.vertexSetoid D.x
+  have hroot : root ≠ leaf := D.vertex_ne_leaf_of_alive D.x_alive
+  let retained (v : G.Vertex) (hv : v ≠ leaf) : D.graph.Vertex :=
+    ⟨v, Finset.mem_erase.mpr ⟨hv, Finset.mem_univ _⟩⟩
+  let project (v : G.Vertex) : D.graph.Vertex :=
+    if h : v = leaf then retained root hroot else retained v h
+  let edge : G.Dart := Quotient.mk M.halfedgeSetoid D.c
+  have htarget : G.vertex (G.edgeFlip edge) = root :=
+    Quotient.sound (M.vertex_r1 D.a)
+  have hlink (v : G.Vertex) : G.Reachable v (project v).val ∧
+      G.Reachable (project v).val v := by
+    by_cases hv : v = leaf
+    · subst v
+      simp only [project, dif_pos rfl, retained]
+      exact ⟨Relation.ReflTransGen.single ⟨edge, rfl, htarget⟩,
+        Relation.ReflTransGen.single ⟨G.edgeFlip edge, htarget,
+          congrArg G.vertex (G.edgeFlip_edgeFlip edge)⟩⟩
+    · simp only [project, dif_neg hv, retained]
+      exact ⟨.refl, .refl⟩
+  refine ⟨⟨root⟩, fun u v => (hlink u).1.trans ?_⟩
+  have hpath : G.Reachable (project u).val (project v).val :=
+    Relation.ReflTransGen.lift (fun w : D.graph.Vertex => w.val)
+      (fun _ _ hab => by
+        obtain ⟨d, hd, hd'⟩ := hab
+        exact ⟨d.val, congrArg Subtype.val hd, congrArg Subtype.val hd'⟩)
+      _ _ ((D.graphEquiv.connected_map hconn).2 (project u) (project v))
+  exact hpath.trans (hlink v).2
+
 end GinibreProducts.Ribbon.FlagMap.LocalLeafData

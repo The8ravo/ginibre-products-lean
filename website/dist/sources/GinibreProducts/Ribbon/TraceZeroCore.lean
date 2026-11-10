@@ -1,6 +1,7 @@
+import GinibreProducts.Ribbon.CycleFaceOrientation
 import GinibreProducts.Ribbon.TraceCycleNormalization
 import GinibreProducts.Ribbon.TraceCycleReflection
-import GinibreProducts.Ribbon.PruningHistoryInvariants
+import GinibreProducts.Ribbon.AttachedTreeFlagMap
 
 /-!
 # The canonical actual zero-defect trace core
@@ -19,6 +20,18 @@ noncomputable section
 attribute [local instance] Classical.propDecidable
 
 open TraceExpansion Cumulants
+
+/-- The role is exactly the prescribed endpoint-role change across the
+actual strip, independent of which endpoint flag was used. -/
+private theorem trace_stripRoleDifference {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
+    (M : Probability.PerfectMatching (MixedTraceSlots K n)) (t : MixedTraceSlots K n) (b : Bool) :
+    (traceFiniteOrientedRibbon K n M).orientation.stripRoleDifference (t, b) =
+      tracePairRole K n M t := by
+  change Bool.xor b
+    (Bool.xor (Bool.xor b (traceTranspose K n t)) (traceTranspose K n (M.partner t))) =
+      Bool.xor (traceTranspose K n t) (traceTranspose K n (M.partner t))
+  cases b <;> cases traceTranspose K n t <;>
+    cases traceTranspose K n (M.partner t) <;> rfl
 
 namespace TraceCorePruning
 
@@ -263,14 +276,22 @@ theorem cycleRole_eq_crossPair {K : ℕ} {n : Fin 2 → ℕ}
     change t.1 = (M.partner t).1 at h
     rw [ht, hp] at h
     exact (by decide : (0 : Fin 2) ≠ 1) h
-  obtain ⟨g, hg⟩ := D.transport.cross_face_inclusion_exists
-    D.history.contractsDeletedEdges (t, false) hface
+  have hret : ∃ g, D.transport.inclusion g = (t, false) := by
+    by_contra h
+    apply hface
+    apply D.transport.faces.injective
+    have hc := congrArg D.core.map.cornerFace (D.history.contractsDeletedEdges (t, false) h)
+    rw [← D.transport.corner_face, ← D.transport.corner_face] at hc
+    exact hc
+  obtain ⟨g, hg⟩ := hret
   calc
     D.core.orientation.stripRoleDifference root.val =
         D.core.orientation.stripRoleDifference g :=
       D.core.orientation.stripRoleDifference_eq D.connected (D.cycle_degree_two hdef) _ _
     _ = (traceFiniteOrientedRibbon K n M).orientation.stripRoleDifference
-        (D.transport.inclusion g) := D.transport.stripRoleDifference_inclusion g
+        (D.transport.inclusion g) := by
+      unfold FaceOrientation.stripRoleDifference
+      rw [D.transport.orientation g, D.transport.orientation (D.core.map.r2 g), D.transport.strip]
     _ = tracePairRole K n M t := by rw [hg, trace_stripRoleDifference]
 
 theorem cycleRole_eq_twoFaceRole {K : ℕ} {n : Fin 2 → ℕ}

@@ -1,12 +1,16 @@
-import GinibreProducts.Series.CyclicDerivative
-import Mathlib.LinearAlgebra.Matrix.Adjugate
+import Mathlib.RingTheory.PowerSeries.Derivative
+import Mathlib.LinearAlgebra.Matrix.Trace
+import Lean.Elab.Tactic.Omega
+import Mathlib.Tactic.Ring
+import Mathlib.Algebra.DualNumber
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 
 /-!
-# Formal derivative of a finite determinant
+# Formal derivatives of matrix traces and determinants
 
 All derivatives here are coefficientwise derivatives of formal power series.
-The row formula is valid without invertibility.  The Jacobi formula uses an
-explicit right inverse, so its hypotheses remain meaningful over power series.
+Cyclicity gives the derivative of the trace of a matrix power.
+For Jacobi’s formula, apply the first-order determinant expansion over dual numbers.
 -/
 
 namespace GinibreProducts
@@ -14,105 +18,68 @@ namespace GinibreProducts
 noncomputable section
 
 open PowerSeries
-open scoped PowerSeries
+open scoped PowerSeries DualNumber
 
 variable {R : Type*} [CommRing R]
 
-private theorem derivative_finset_prod {α : Type*} [DecidableEq α]
-    (s : Finset α) (f : α → PowerSeries R) :
-    d⁄dX R (∏ i ∈ s, f i) =
-      ∑ i ∈ s, (∏ j ∈ s.erase i, f j) * d⁄dX R (f i) := by
-  classical
-  induction s using Finset.induction with
-  | empty => simp
-  | @insert a s ha ih =>
-      have hterm (i : α) (hi : i ∈ s) :
-          (∏ j ∈ (insert a s).erase i, f j) =
-            f a * ∏ j ∈ s.erase i, f j := by
-        have hai : a ≠ i := by
-          intro h
-          exact ha (h ▸ hi)
-        rw [Finset.erase_insert_of_ne hai,
-          Finset.prod_insert (fun h => ha (Finset.erase_subset i s h))]
-      simp only [Finset.prod_insert ha, (d⁄dX R).leibniz, smul_eq_mul,
-        Finset.sum_insert ha, Finset.erase_insert ha]
-      rw [ih]
-      have hsum :
-          (∑ i ∈ s,
-            (∏ j ∈ (insert a s).erase i, f j) * d⁄dX R (f i)) =
-          f a * (∑ i ∈ s,
-            (∏ j ∈ s.erase i, f j) * d⁄dX R (f i)) := by
-        rw [Finset.mul_sum]
-        apply Finset.sum_congr rfl
-        intro i hi
-        rw [hterm i hi]
-        ring
-      rw [hsum]
-      ring
-
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-private theorem det_row_leibniz (B : Matrix ι ι (PowerSeries R)) :
-    B.det = ∑ σ : Equiv.Perm ι,
-      ((Equiv.Perm.sign σ : ℤ) : PowerSeries R) * ∏ i, B i (σ i) := by
-  simpa only [Matrix.det_transpose, Matrix.transpose_apply] using
-    (Matrix.det_apply' B.transpose)
+/-- Entrywise formal derivative of a matrix of power series. -/
+def matrixCoeffDerivative (A : Matrix ι ι (PowerSeries R)) :
+    Matrix ι ι (PowerSeries R) :=
+  Matrix.of fun i j => d⁄dX R (A i j)
+omit [Fintype ι] [DecidableEq ι] in
 
-/-- Formal differentiation of a determinant, one row at a time. -/
-theorem derivative_matrix_det_eq_sum_updateRow
-    (B : Matrix ι ι (PowerSeries R)) :
-    d⁄dX R B.det =
-      ∑ i : ι, (B.updateRow i ((matrixCoeffDerivative B) i)).det := by
-  classical
-  rw [det_row_leibniz]
-  simp only [map_sum]
-  have hsign (σ : Equiv.Perm ι) :
-      d⁄dX R (((Equiv.Perm.sign σ : ℤ) : PowerSeries R)) = 0 :=
-    Derivation.map_intCast (d⁄dX R) _
-  simp only [(d⁄dX R).leibniz, hsign, mul_zero, add_zero, smul_eq_mul]
-  simp_rw [derivative_finset_prod]
-  simp_rw [Finset.mul_sum]
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro i _
-  rw [det_row_leibniz]
-  apply Finset.sum_congr rfl
-  intro σ _
-  have hprod :
-      (∏ j ∈ (Finset.univ : Finset ι).erase i, B j (σ j)) *
-          d⁄dX R (B i (σ i)) =
-        ∏ j : ι, (B.updateRow i ((matrixCoeffDerivative B) i)) j (σ j) := by
-    conv_rhs =>
-      rw [← Finset.insert_erase (Finset.mem_univ i)]
-      rw [Finset.prod_insert ((Finset.univ : Finset ι).notMem_erase i)]
-    simp only [Matrix.updateRow_self, matrixCoeffDerivative_apply]
-    have hsame :
-        (∏ j ∈ (Finset.univ : Finset ι).erase i,
-          (B.updateRow i ((matrixCoeffDerivative B) i)) j (σ j)) =
-        ∏ j ∈ (Finset.univ : Finset ι).erase i, B j (σ j) := by
-      apply Finset.prod_congr rfl
-      intro j hj
-      exact congrFun (Matrix.updateRow_ne (Finset.mem_erase.mp hj).1) (σ j)
-    rw [hsame]
-    ring
-  rw [← hprod]
+@[simp] theorem matrixCoeffDerivative_apply
+    (A : Matrix ι ι (PowerSeries R)) (i j : ι) :
+    matrixCoeffDerivative A i j = d⁄dX R (A i j) := rfl
 
-/-- The row derivative of a determinant is the trace pairing with the adjugate. -/
-theorem derivative_matrix_det_eq_trace_adjugate
-    (B : Matrix ι ι (PowerSeries R)) :
-    d⁄dX R B.det =
-      Matrix.trace (matrixCoeffDerivative B * B.adjugate) := by
-  rw [derivative_matrix_det_eq_sum_updateRow]
-  simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply]
+omit [DecidableEq ι] in
+/-- Matrix Leibniz rule for the entrywise formal derivative. -/
+private theorem matrixCoeffDerivative_mul
+    (A B : Matrix ι ι (PowerSeries R)) :
+    matrixCoeffDerivative (A * B) =
+      matrixCoeffDerivative A * B + A * matrixCoeffDerivative B := by
+  apply Matrix.ext
+  intro i j
+  simp only [matrixCoeffDerivative_apply, Matrix.mul_apply, Matrix.add_apply,
+    map_sum, Derivation.leibniz, smul_eq_mul]
+  rw [← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
-  intro i _
-  rw [← Matrix.cramer_transpose_apply (A := B) (b := (matrixCoeffDerivative B) i) i]
-  rw [Matrix.cramer_eq_adjugate_mulVec]
-  rw [← Matrix.adjugate_transpose]
-  simp only [Matrix.mulVec, dotProduct, Matrix.transpose_apply]
-  apply Finset.sum_congr rfl
-  intro j _
-  exact mul_comm _ _
+  intro k hk
+  ring
+
+private theorem trace_derivative_pow_mul
+    (A : Matrix ι ι (PowerSeries R)) (n m : ℕ) :
+    Matrix.trace (matrixCoeffDerivative (A ^ (n + 1)) * A ^ m) =
+      ((n + 1 : ℕ) : PowerSeries R) *
+        Matrix.trace (matrixCoeffDerivative A * A ^ (n + m)) := by
+  induction n generalizing m with
+  | zero => simp
+  | succ n ih =>
+      have hlast :
+          Matrix.trace (A ^ (n + 1) * matrixCoeffDerivative A * A ^ m) =
+            Matrix.trace (matrixCoeffDerivative A * A ^ (n + 1 + m)) := by
+        rw [Matrix.trace_mul_cycle, ← pow_add, Nat.add_comm m, Matrix.trace_mul_comm]
+      rw [pow_succ A (n + 1), matrixCoeffDerivative_mul, add_mul, Matrix.trace_add,
+        Matrix.mul_assoc, ← pow_succ' A m, ih, hlast]
+      rw [show n + (m + 1) = n + 1 + m by omega]
+      push_cast
+      ring
+
+/-- The derivative of a matrix power under the trace, by cyclicity. -/
+theorem derivative_matrix_trace_pow
+    (A : Matrix ι ι (PowerSeries R)) (n : ℕ) (hn : 0 < n) :
+    d⁄dX R (Matrix.trace (A ^ n)) =
+      (n : PowerSeries R) *
+        Matrix.trace (matrixCoeffDerivative A * A ^ (n - 1)) := by
+  obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn.ne'
+  have htrace : d⁄dX R (Matrix.trace (A ^ (n + 1))) =
+      Matrix.trace (matrixCoeffDerivative (A ^ (n + 1))) := by
+    simp only [Matrix.trace, Matrix.diag_apply, map_sum, matrixCoeffDerivative_apply]
+  rw [htrace]
+  simpa only [pow_zero, Matrix.mul_one, Nat.add_zero, Nat.succ_sub_one,
+    Nat.add_sub_cancel] using trace_derivative_pow_mul A n 0
 
 /-- Jacobi's formula with an explicit right inverse of the matrix. -/
 theorem derivative_det_of_mul_eq_one
@@ -120,13 +87,41 @@ theorem derivative_det_of_mul_eq_one
     (hBC : B * C = 1) :
     d⁄dX R B.det =
       B.det * Matrix.trace (matrixCoeffDerivative B * C) := by
-  have hadj : B.adjugate = B.det • C := by
-    calc
-      B.adjugate = B.adjugate * (B * C) := by rw [hBC, Matrix.mul_one]
-      _ = (B.adjugate * B) * C := by rw [Matrix.mul_assoc]
-      _ = B.det • C := by rw [Matrix.adjugate_mul, Matrix.smul_mul, Matrix.one_mul]
-  rw [derivative_matrix_det_eq_trace_adjugate, hadj,
-    Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul]
+  let lift : PowerSeries R →+* (PowerSeries R)[ε] :=
+    { toFun := fun x => ⟨x, d⁄dX R x⟩
+      map_zero' := by apply TrivSqZeroExt.ext <;> simp
+      map_one' := by apply TrivSqZeroExt.ext <;> simp
+      map_add' x y := by apply TrivSqZeroExt.ext <;> simp
+      map_mul' := by
+        intro x y
+        apply TrivSqZeroExt.ext
+        · rfl
+        · simp [Derivation.leibniz, smul_eq_mul, mul_comm] }
+  let inl : PowerSeries R →+* (PowerSeries R)[ε] :=
+    TrivSqZeroExt.inlHom (PowerSeries R) (PowerSeries R)
+  let M := inl.mapMatrix (C * matrixCoeffDerivative B)
+  have hmatrix :
+      lift.mapMatrix B =
+        inl.mapMatrix B * (1 + (ε : (PowerSeries R)[ε]) • M) := by
+    dsimp only [M]
+    rw [mul_add, Matrix.mul_one, Matrix.mul_smul, ← map_mul, ← Matrix.mul_assoc,
+      hBC, Matrix.one_mul]
+    apply Matrix.ext
+    intro i j
+    apply TrivSqZeroExt.ext <;>
+      simp [lift, inl, TrivSqZeroExt.inlHom, RingHom.mapMatrix_apply, Matrix.smul_apply,
+        smul_eq_mul]
+  have hdet : lift B.det = inl B.det *
+      (1 + Matrix.trace M * (ε : (PowerSeries R)[ε])) := by
+    rw [lift.map_det, hmatrix, Matrix.det_mul, ← inl.map_det,
+      Matrix.det_one_add_smul, DualNumber.eps_pow_two, mul_zero, add_zero]
+  have htrace : (Matrix.trace M).fst =
+      Matrix.trace (C * matrixCoeffDerivative B) := by
+    simp [M, Matrix.trace, Matrix.diag_apply, RingHom.mapMatrix_apply, inl,
+      TrivSqZeroExt.inlHom, TrivSqZeroExt.fst_sum]
+  have hsnd := congrArg TrivSqZeroExt.snd hdet
+  simpa [lift, inl, TrivSqZeroExt.inlHom, DualNumber.snd_mul, htrace,
+    Matrix.trace_mul_comm C] using hsnd
 
 /-- A matrix congruent to the identity modulo `X` has determinant with
 constant coefficient one. -/
@@ -134,30 +129,12 @@ theorem constantCoeff_det_one_sub
     (A : Matrix ι ι (PowerSeries R))
     (hA : ∀ i j, PowerSeries.constantCoeff (A i j) = 0) :
     PowerSeries.constantCoeff (Matrix.det (1 - A)) = 1 := by
-  have hmap :
-      (PowerSeries.constantCoeff : PowerSeries R →+* R).mapMatrix (1 - A) =
-        (1 : Matrix ι ι R) := by
-    have hAzero :
-        (PowerSeries.constantCoeff : PowerSeries R →+* R).mapMatrix A =
-          (0 : Matrix ι ι R) := by
-      ext i j
-      simpa only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.zero_apply]
-        using hA i j
-    rw [map_sub, map_one, hAzero, sub_zero]
-  calc
-    PowerSeries.constantCoeff (Matrix.det (1 - A)) =
-        Matrix.det ((PowerSeries.constantCoeff : PowerSeries R →+* R).mapMatrix
-          (1 - A)) :=
-      (PowerSeries.constantCoeff : PowerSeries R →+* R).map_det (1 - A)
-    _ = 1 := by rw [hmap, Matrix.det_one]
-
-/-- The determinant of a matrix congruent to the identity modulo `X` is a unit. -/
-theorem isUnit_det_one_sub
-    (A : Matrix ι ι (PowerSeries R))
-    (hA : ∀ i j, PowerSeries.constantCoeff (A i j) = 0) :
-    IsUnit (Matrix.det (1 - A)) := by
-  rw [PowerSeries.isUnit_iff_constantCoeff, constantCoeff_det_one_sub A hA]
-  exact isUnit_one
+  rw [RingHom.map_det, map_sub, map_one]
+  have hzero : (PowerSeries.constantCoeff : PowerSeries R →+* R).mapMatrix A = 0 := by
+    apply Matrix.ext
+    intro i j
+    exact hA i j
+  rw [hzero, sub_zero, Matrix.det_one]
 
 end
 

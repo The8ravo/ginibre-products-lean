@@ -19,17 +19,14 @@ noncomputable section
 namespace TraceExpansion
 
 /-- Endpoint reached after traversing every labelled edge. -/
-def terminalVertex {Index : Type*} : {m : ℕ} → Index → (Fin m → Index) → Index
-  | 0, i, _ => i
-  | _ + 1, _, labels => terminalVertex (labels 0) (Fin.tail labels)
+def terminalVertex {Index : Type*} {m : ℕ} (i : Index) (labels : Fin m → Index) : Index :=
+  (Fin.cons i labels : Fin (m + 1) → Index) (Fin.last m)
 
 /-- The coordinate read by each edge, in the original matrix order. -/
-def pathCoordinates {Index Coord : Type*} : {m : ℕ} →
-    (Fin m → Index → Index → Coord) → Index → (Fin m → Index) → (Fin m → Coord)
-  | 0, _, _, _ => Fin.elim0
-  | _ + 1, A, i, labels =>
-      Fin.cons (A 0 i (labels 0))
-        (pathCoordinates (Fin.tail A) (labels 0) (Fin.tail labels))
+def pathCoordinates {Index Coord : Type*} {m : ℕ}
+    (A : Fin m → Index → Index → Coord) (i : Index) (labels : Fin m → Index)
+    (t : Fin m) : Coord :=
+  A t ((Fin.cons i labels : Fin (m + 1) → Index) t.castSucc) (labels t)
 
 /-- A path weight is its closing delta times its coordinate monomial. -/
 theorem orderedPathWeight_eq_coordinateProduct
@@ -39,14 +36,8 @@ theorem orderedPathWeight_eq_coordinateProduct
     orderedPathWeight (fun a => Matrix.of (fun u v => w (A a u v))) i j labels =
       (if terminalVertex i labels = j then (1 : ℝ) else 0) *
         ∏ t, w (pathCoordinates A i labels t) := by
-  induction m generalizing i j with
-  | zero => simp [orderedPathWeight, terminalVertex]
-  | succ m ih =>
-      simp only [orderedPathWeight, terminalVertex, pathCoordinates, Matrix.of_apply]
-      rw [show Fin.tail (fun a => Matrix.of (fun u v => w (A a u v))) =
-        (fun a => Matrix.of (fun u v => w (Fin.tail A a u v))) from rfl, ih]
-      simp only [Fin.prod_univ_succ, Fin.cons_zero]
-      ac_rfl
+  rw [orderedPathWeight_eq_prod]
+  exact mul_comm _ _
 
 /-- All labels needed for one trace word, including its starting vertex. -/
 abbrev TraceLabels (N K n : ℕ) :=
@@ -68,42 +59,6 @@ theorem coordinateWordWeight_eq_coordinateProduct
       traceClosingDelta N K n labels * ∏ t, ω (traceCoordinates N K n labels t) := by
   exact orderedPathWeight_eq_coordinateProduct
     (fun a => letterCoordinate ((traceLetters K n).get a)) ω labels.1 labels.1 labels.2
-
-/-- Each labelled path term is integrable before finite sums are integrated. -/
-theorem integrable_coordinateWordWeight
-    (N K n : ℕ) (labels : TraceLabels N K n) :
-    Integrable (fun ω : Sample N K => coordinateWordWeight N K n ω labels)
-      (gaussianMeasure N K) := by
-  simp_rw [coordinateWordWeight_eq_coordinateProduct]
-  exact (integrable_model_coordinateMonomial N K _
-    (traceCoordinates N K n labels)).const_mul _
-
-/-- Wick's formula applied to one explicitly labelled ordered trace path. -/
-theorem integral_coordinateWordWeight_eq_sum_matchings
-    (N K n : ℕ) (labels : TraceLabels N K n) :
-    (∫ ω : Sample N K, coordinateWordWeight N K n ω labels ∂gaussianMeasure N K) =
-      traceClosingDelta N K n labels *
-        ∑ M : Probability.PerfectMatching (Fin (traceLetters K n).length),
-          Probability.realCoordinateMatchingWeight (traceCoordinates N K n labels) M := by
-  simp_rw [coordinateWordWeight_eq_coordinateProduct]
-  rw [integral_const_mul, integral_model_coordinateMonomial_eq_sum_matchings]
-
-/-- Exact finite single-trace formula, including every labelled real pairing. -/
-theorem integral_normalizedTrace_eq_sum_matchings (N K n : ℕ) :
-    (∫ ω : Sample N K, normalizedTrace N K n ω ∂gaussianMeasure N K) =
-      ((lambda K)⁻¹ ^ n * (Real.sqrt (N : ℝ))⁻¹ ^ (2 * K * n)) *
-        ∑ labels : TraceLabels N K n,
-          traceClosingDelta N K n labels *
-            ∑ M : Probability.PerfectMatching (Fin (traceLetters K n).length),
-              Probability.realCoordinateMatchingWeight (traceCoordinates N K n labels) M := by
-  simp_rw [normalizedTrace_eq_coordinateWordSum]
-  rw [integral_const_mul, integral_finsetSum]
-  · congr 1
-    apply Finset.sum_congr rfl
-    intro labels _
-    exact integral_coordinateWordWeight_eq_sum_matchings N K n labels
-  · intro labels _
-    exact integrable_coordinateWordWeight N K n labels
 
 /-- Slots from different traces remain distinct, even if their coordinates agree. -/
 abbrev MixedTraceSlots {s : ℕ} (K : ℕ) (n : Fin s → ℕ) :=

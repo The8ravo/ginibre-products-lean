@@ -1,3 +1,4 @@
+import GinibreProducts.Ribbon.ValleyFreeEnumeration
 import GinibreProducts.Ribbon.OpenChainCornerIntervals
 
 /-! Exact ordered corner lists of canonical increasing/decreasing segments. -/

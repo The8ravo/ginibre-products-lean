@@ -297,6 +297,11 @@
     }
     const article = $('paper-article');
     article.replaceChildren();
+    if (paper.preAbstractHtml) {
+      const preAbstract = node('div', 'paper-pre-abstract');
+      preAbstract.append(manuscriptFragment(paper.preAbstractHtml));
+      article.append(preAbstract);
+    }
     if (paper.abstractHtml) {
       const abstract = node('section', 'abstract');
       abstract.id = 'abstract';

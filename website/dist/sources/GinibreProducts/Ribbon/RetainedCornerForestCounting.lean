@@ -1,6 +1,7 @@
 import GinibreProducts.Ribbon.RetainedCornerForestDecoder
-import GinibreProducts.Ribbon.FixedCornerPointings
+import GinibreProducts.Ribbon.OwnedCornerSeries
 import GinibreProducts.Ribbon.RibbonContourRowEquiv
+import GinibreProducts.Series.FiberAllocations
 
 /-!
 # Exact counts with every retained marked corner fixed
@@ -13,11 +14,68 @@ Grading by corner peaks is finite at every prescribed face power vector.
 set_option autoImplicit false
 open scoped BigOperators
 
+namespace GinibreProducts.Ribbon
+noncomputable section
+open OwnedCornerSeries PowerSeries Series.TreeContour
+
+variable {A J : Type*} [Fintype A] [Fintype J]
+
+/-- Independent corner restorations with labelled points in fixed corners. -/
+abbrev FixedCornerPointings (K : ℕ) [NeZero K]
+    (phase : A → ZMod (2 * K)) (c : A → CornerFactors.Corner)
+    (n : A → ℕ) (markedCorner : J → A) :=
+  Sigma fun T : ((a : A) → CornerContourAtPeaks K (phase a) (c a) (n a)) =>
+    (j : J) → CornerMark K (phase (markedCorner j)) (c (markedCorner j))
+      (n (markedCorner j)) (T (markedCorner j))
+
+instance fixedCornerPointingsFintype (K : ℕ) [NeZero K]
+    (phase : A → ZMod (2 * K)) (c : A → CornerFactors.Corner)
+    (n : A → ℕ) (markedCorner : J → A) :
+    Fintype (FixedCornerPointings K phase c n markedCorner) := by
+  classical
+  unfold FixedCornerPointings
+  infer_instance
+
+/-- Each marked corner contributes its own grade; no whole-side factor
+is inserted. This remains valid when different labels share a corner. -/
+theorem natCard_fixedCornerPointings (K : ℕ) [NeZero K]
+    (phase : A → ZMod (2 * K)) (c : A → CornerFactors.Corner)
+    (n : A → ℕ) (markedCorner : J → A)
+    (hc : ∀ a, CornerFactors.Admissible K (c a)) :
+    Nat.card (FixedCornerPointings K phase c n markedCorner) =
+      (∏ j, n (markedCorner j)) *
+        ∏ a, coeff (n a) (CornerFactors.sideFactor K X (fussCatalanSeries K) (c a)) := by
+  classical
+  unfold FixedCornerPointings
+  rw [Nat.card_sigma]
+  calc
+    (∑ T : ((a : A) → CornerContourAtPeaks K (phase a) (c a) (n a)),
+      Nat.card ((j : J) → CornerMark K (phase (markedCorner j)) (c (markedCorner j))
+        (n (markedCorner j)) (T (markedCorner j)))) =
+      ∑ _T : ((a : A) → CornerContourAtPeaks K (phase a) (c a) (n a)),
+        (∏ j, n (markedCorner j)) := by
+      apply Finset.sum_congr rfl
+      intro T _
+      rw [Nat.card_pi]
+      apply Finset.prod_congr rfl
+      intro j _
+      exact natCard_cornerMark K _ _ _ _ (hc (markedCorner j))
+    _ = (∏ j, n (markedCorner j)) *
+        Nat.card ((a : A) → CornerContourAtPeaks K (phase a) (c a) (n a)) := by
+      simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
+        Nat.card_eq_fintype_card]
+      exact Nat.mul_comm _ _
+    _ = _ := by rw [natCard_cornerContourFamily K phase c n hc]
+
+end
+end GinibreProducts.Ribbon
+
 namespace GinibreProducts.Ribbon.RetainedCornerForestDecoder
 noncomputable section
 attribute [local instance] Classical.propDecidable
 
 open Series.TreeContour OwnedCornerSeries PowerSeries
+open GinibreProducts.Series.GradedFiniteProducts
 
 local instance startFintype (F : FiniteOrientedRibbon) :
     Fintype F.orientation.StartFlag := Fintype.ofFinite _
@@ -79,11 +137,7 @@ def packetEquivMarkedRows (A : Frame F s) (D : RibbonColoredContours.LevelData F
   left_inv P := by cases P; rfl
   right_inv R := by
     rcases R with ⟨R, marks⟩
-    have hR : (fun a => (⟨(R a).1, (R a).2⟩ : D.RowContour a)) = R := by
-      funext a
-      cases R a
-      rfl
-    exact Sigma.ext hR HEq.rfl
+    rfl
 
 abbrev MarkedGradedRows (A : Frame F s) (D : RibbonColoredContours.LevelData F K) :=
   Sigma fun G : ∀ a, D.GradedRowContour a =>
@@ -109,17 +163,6 @@ def preciseMarkPositionEquiv (A : Frame F s) (D : RibbonColoredContours.LevelDat
     rfl
   right_inv _ := rfl
 
-theorem preciseMarkPositionEquiv_position (A : Frame F s)
-    (D : RibbonColoredContours.LevelData F K) (R : ∀ a, D.RowContour a)
-    (j : Fin s)
-    (p : SignedPairing.OwnedBoundaryMark
-      (fun a => D.residualLength a (R a).1) D.incomingPhase (fun a => a) (A.mark j)) :
-    (preciseMarkPositionEquiv A D R j p).val.val = p.val.2.val := by
-  rcases p with ⟨⟨a, i⟩, ha, hi⟩
-  change a = A.mark j at ha
-  subst a
-  rfl
-
 def rowMarksEquiv (A : Frame F s) (D : RibbonColoredContours.LevelData F K)
     (R : ∀ a, D.RowContour a) (j : Fin s) :
     SignedPairing.OwnedBoundaryMark
@@ -129,19 +172,6 @@ def rowMarksEquiv (A : Frame F s) (D : RibbonColoredContours.LevelData F K)
           (D.rowContourEquiv (A.mark j) (R (A.mark j))).2 :=
   (preciseMarkPositionEquiv A D R j).trans
     (D.rowGradedMarkEquiv (A.mark j) (R (A.mark j)))
-
-theorem rowMarksEquiv_position (A : Frame F s)
-    (D : RibbonColoredContours.LevelData F K) (R : ∀ a, D.RowContour a)
-    (j : Fin s)
-    (p : SignedPairing.OwnedBoundaryMark
-      (fun a => D.residualLength a (R a).1) D.incomingPhase (fun a => a) (A.mark j)) :
-    cornerMarkPosition K (D.incomingPhase (A.mark j)) (D.corner (A.mark j))
-      (D.rowContourEquiv (A.mark j) (R (A.mark j))).1
-      (D.rowContourEquiv (A.mark j) (R (A.mark j))).2
-      (rowMarksEquiv A D R j p) = p.val.2.val :=
-  (D.rowGradedMarkEquiv_position (A.mark j) (R (A.mark j))
-    (preciseMarkPositionEquiv A D R j p)).trans
-    (preciseMarkPositionEquiv_position A D R j p)
 
 def markedRowsEquivGraded (A : Frame F s) (D : RibbonColoredContours.LevelData F K) :
     MarkedRows A D ≃ MarkedGradedRows A D :=
@@ -157,11 +187,7 @@ def gradedRowsEquivFixedCornerGrades (A : Frame F s)
   invFun G := ⟨fun a => ⟨G.1 a, G.2.1 a⟩, G.2.2⟩
   left_inv G := by
     rcases G with ⟨G, marks⟩
-    have hG : (fun a => (⟨(G a).1, (G a).2⟩ : D.GradedRowContour a)) = G := by
-      funext a
-      cases G a
-      rfl
-    exact Sigma.ext hG HEq.rfl
+    rfl
   right_inv G := by rcases G with ⟨m, T, marks⟩; rfl
 
 /-- No side grouping or secondary suppression enters this equivalence. -/
@@ -179,14 +205,6 @@ def packetEquivFixedCornerGrades (A : Frame F s)
     (packetEquivFixedCornerGrades A D P).1 a = Packet.rowGrades P a :=
   D.rowContourEquiv_grade a ⟨P.periods a, P.contours a⟩
 
-theorem packetEquivFixedCornerGrades_position (A : Frame F s)
-    (D : RibbonColoredContours.LevelData F K) (P : Packet A D) (j : Fin s) :
-    cornerMarkPosition K (D.incomingPhase (A.mark j)) (D.corner (A.mark j))
-      ((packetEquivFixedCornerGrades A D P).1 (A.mark j))
-      ((packetEquivFixedCornerGrades A D P).2.1 (A.mark j))
-      ((packetEquivFixedCornerGrades A D P).2.2 j) = (P.marks j).val.2.val :=
-  rowMarksEquiv_position A D (fun a => ⟨P.periods a, P.contours a⟩) j (P.marks j)
-
 theorem packetEquivFixedCornerGrades_face (A : Frame F s)
     (D : RibbonColoredContours.LevelData F K) (P : Packet A D) (j : Fin s) :
     (∑ a : {a : F.orientation.StartFlag // A.label a = j},
@@ -195,30 +213,7 @@ theorem packetEquivFixedCornerGrades_face (A : Frame F s)
   exact (Packet.powers_eq_sum_rowGrades P j).symm
 
 /-- The finite corner-grade lattice for the original prescribed trace powers. -/
-def CornerGrades (A : Frame F s) (n : Fin s → ℕ) :=
-  {m : F.orientation.StartFlag → ℕ //
-    ∀ j, (∑ a : {a : F.orientation.StartFlag // A.label a = j}, m a.val) = n j}
-
-theorem cornerGrade_le (A : Frame F s) (n : Fin s → ℕ) (m : CornerGrades A n)
-    (a : F.orientation.StartFlag) : m.val a ≤ n (A.label a) := by
-  calc
-    m.val a ≤ ∑ b : {b : F.orientation.StartFlag // A.label b = A.label a}, m.val b.val :=
-      Finset.single_le_sum (fun b _ => Nat.zero_le (m.val b.val))
-        (Finset.mem_univ (⟨a, rfl⟩ : {b : F.orientation.StartFlag // A.label b = A.label a}))
-    _ = _ := m.property (A.label a)
-
-instance cornerGradesFinite (A : Frame F s) (n : Fin s → ℕ) :
-    Finite (CornerGrades A n) := by
-  let f : CornerGrades A n → ((a : F.orientation.StartFlag) → Fin (n (A.label a) + 1)) :=
-    fun m a => ⟨m.val a, Nat.lt_succ_iff.mpr (cornerGrade_le A n m a)⟩
-  exact Finite.of_injective f (by
-    intro m₁ m₂ h
-    apply Subtype.ext
-    funext a
-    exact congrArg Fin.val (congrFun h a))
-
-instance cornerGradesFintype (A : Frame F s) (n : Fin s → ℕ) :
-    Fintype (CornerGrades A n) := Fintype.ofFinite _
+abbrev CornerGrades (A : Frame F s) (n : Fin s → ℕ) := FiberAllocation A.label n
 
 def packetAtEquivCornerGrades (A : Frame F s)
     (D : RibbonColoredContours.LevelData F K) (n : Fin s → ℕ) :

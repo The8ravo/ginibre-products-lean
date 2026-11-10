@@ -1,5 +1,6 @@
 import GinibreProducts.Ribbon.ActualMarkedVertexMap
-import GinibreProducts.Tails.ActualMapSurjection
+import GinibreProducts.Ribbon.VertexPresentationEquiv
+import GinibreProducts.Ribbon.FlagIsoDegree
 
 /-!
 Standardizing an actual retained-vertex map without changing its marks.
@@ -14,7 +15,6 @@ set_option autoImplicit false
 namespace GinibreProducts.Ribbon.ActualMapClass
 
 open VertexPresentation
-open GinibreProducts.Tails.ActualMapSurjection
 
 /-- Every finite actual retained-vertex map has a representative on standard
 flags.  All topological and marking conditions are supplied on the actual

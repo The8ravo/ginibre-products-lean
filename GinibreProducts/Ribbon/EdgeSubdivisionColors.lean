@@ -1,6 +1,7 @@
-import GinibreProducts.Ribbon.EdgeSubdivisionSector
+import GinibreProducts.Ribbon.EdgeSubdivisionVertices
+import GinibreProducts.Ribbon.EdgeSubdivisionOrder
 import GinibreProducts.Ribbon.RibbonColoredContours
-import GinibreProducts.Ribbon.OpenChainBlocks
+import GinibreProducts.Ribbon.ValleyFree
 import GinibreProducts.Decorations.PairEndpoints
 import GinibreProducts.Decorations.VertexCorners
 
@@ -14,6 +15,25 @@ coloring of the core is used only to present its strip holonomy.
 -/
 
 set_option autoImplicit false
+
+namespace GinibreProducts.Ribbon.FaceOrientation
+
+/-- The strip holonomy is the orientation role after crossing the strip. -/
+theorem startPairing_edgeHolonomy {α : Type*} {M : FlagMap α} (O : FaceOrientation M)
+    (S : RawEndpointColoring M) (a : O.StartFlag) :
+    (O.startPairing S).edgeHolonomy a = O.endpoint (M.r2 a.val) := by
+  unfold SignedPairing.edgeHolonomy
+  rw [O.startPairing_transpose S, O.startPairing_transpose S,
+    O.startPairing_partner_val S]
+  cases he : O.endpoint (M.r2 a.val) with
+  | false =>
+      rw [InvolutionPairColoring.start_of_false _ _ he, S.strip]
+      cases S.raw a.val <;> rfl
+  | true =>
+      rw [InvolutionPairColoring.start_of_true _ _ he, S.along, S.strip]
+      cases S.raw a.val <;> rfl
+
+end GinibreProducts.Ribbon.FaceOrientation
 
 namespace GinibreProducts.Ribbon.EdgeSubdivisionColors
 noncomputable section
@@ -137,17 +157,8 @@ theorem sidePositive (a : O.StartFlag) : 0 < D.sideLength O a :=
 def sideHeight (a : O.StartFlag) (i : ℕ) : ℕ := D.dartHeight a.val.1 i
 
 theorem coreHolonomy (a : O.StartFlag) :
-    (O.startPairing S).edgeHolonomy a = O.endpoint (P.flagMap.r2 a.val) := by
-  unfold SignedPairing.edgeHolonomy
-  rw [O.startPairing_transpose S, O.startPairing_transpose S,
-    O.startPairing_partner_val S]
-  cases he : O.endpoint (P.flagMap.r2 a.val) with
-  | false =>
-      rw [InvolutionPairColoring.start_of_false _ _ he, S.strip]
-      cases S.raw a.val <;> rfl
-  | true =>
-      rw [InvolutionPairColoring.start_of_true _ _ he, S.along, S.strip]
-      cases S.raw a.val <;> rfl
+    (O.startPairing S).edgeHolonomy a = O.endpoint (P.flagMap.r2 a.val) :=
+  O.startPairing_edgeHolonomy S a
 
 theorem partnerDart (a : O.StartFlag) :
     ((O.startPairing S).partner a).val.1 =
@@ -204,6 +215,14 @@ def sigma (s : EdgeSubdivisionSlots (D.sideLength O)) : Bool :=
 theorem sigma_eq_height_down (s : EdgeSubdivisionSlots (D.sideLength O)) :
     D.sigma O s = decide (D.sideHeight O s.1 (s.2.val + 1) < D.sideHeight O s.1 s.2.val) := rfl
 
+/-- A unit step is upward exactly when it is not downward. -/
+theorem sideHeight_up_iff_not_down (s : EdgeSubdivisionSlots (D.sideLength O)) :
+    D.sideHeight O s.1 s.2.val < D.sideHeight O s.1 (s.2.val + 1) ↔
+      ¬ D.sideHeight O s.1 (s.2.val + 1) < D.sideHeight O s.1 s.2.val := by
+  have h := D.dartHeight_unit s.1.val.1 s.2.val s.2.isLt
+  unfold sideHeight
+  omega
+
 theorem sigmaSigns :
     (O.startPairing S).EdgeSubdivisionSigns (D.sideLength O) (D.pairLength O S) (D.sigma O) := by
   intro s
@@ -211,13 +230,8 @@ theorem sigmaSigns :
   have ht : t.2.val = if (O.startPairing S).edgeHolonomy s.1 = true
       then D.sideLength O s.1 - 1 - s.2.val else s.2.val := rfl
   have hb := s.2.isLt
-  have hu := D.dartHeight_unit s.1.val.1 s.2.val hb
-  have h0 := D.pairedHeight O S s.1 t.2.val (by
-    rw [ht]
-    split_ifs <;> omega)
-  have h1 := D.pairedHeight O S s.1 (t.2.val + 1) (by
-    rw [ht]
-    split_ifs <;> omega)
+  have h0 := D.pairedHeight O S s.1 t.2.val (by rw [ht]; split_ifs <;> omega)
+  have h1 := D.pairedHeight O S s.1 (t.2.val + 1) (by rw [ht]; split_ifs <;> omega)
   change Bool.xor (D.sigma O s) (D.sigma O t) = _
   unfold sigma
   change Bool.xor
@@ -227,26 +241,16 @@ theorem sigmaSigns :
   rw [h0, h1]
   cases hh : (O.startPairing S).edgeHolonomy s.1 with
   | false =>
-      have ht' : t.2.val = s.2.val := by simpa only [hh, Bool.false_eq_true, if_false] using ht
-      simp only [Bool.false_eq_true, if_false, ht']
+      simp only [hh, Bool.false_eq_true, if_false] at ht
+      simp only [Bool.false_eq_true, if_false, ht]
       cases decide (D.sideHeight O s.1 (s.2.val + 1) < D.sideHeight O s.1 s.2.val) <;> rfl
   | true =>
-      have ht' : t.2.val = D.sideLength O s.1 - 1 - s.2.val := by
-        simpa only [hh, if_true] using ht
+      simp only [hh, if_true] at ht
       have hx : D.sideLength O s.1 - t.2.val = s.2.val + 1 := by omega
       have hy : D.sideLength O s.1 - (t.2.val + 1) = s.2.val := by omega
       simp only [if_true, hx, hy]
-      change D.sideHeight O s.1 (s.2.val + 1) = D.sideHeight O s.1 s.2.val + 1 ∨
-        D.sideHeight O s.1 s.2.val = D.sideHeight O s.1 (s.2.val + 1) + 1 at hu
-      rcases hu with hu | hu
-      · have hlt : D.sideHeight O s.1 s.2.val < D.sideHeight O s.1 (s.2.val + 1) := by omega
-        have hn : ¬ D.sideHeight O s.1 (s.2.val + 1) < D.sideHeight O s.1 s.2.val := by omega
-        simp only [hlt, hn, decide_true, decide_false]
-        rfl
-      · have hlt : D.sideHeight O s.1 (s.2.val + 1) < D.sideHeight O s.1 s.2.val := by omega
-        have hn : ¬ D.sideHeight O s.1 s.2.val < D.sideHeight O s.1 (s.2.val + 1) := by omega
-        simp only [hlt, hn, decide_true, decide_false]
-        rfl
+      rw [decide_eq_decide.mpr (D.sideHeight_up_iff_not_down O s), decide_not]
+      cases decide (D.sideHeight O s.1 (s.2.val + 1) < D.sideHeight O s.1 s.2.val) <;> rfl
 
 end Plan
 end

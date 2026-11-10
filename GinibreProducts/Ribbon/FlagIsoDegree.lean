@@ -1,4 +1,4 @@
-import GinibreProducts.Ribbon.FlagIso
+import GinibreProducts.Ribbon.FlagIsoIncidence
 
 /-!
 # Degrees are intrinsic to flag-map isomorphism
@@ -21,28 +21,8 @@ include e
 /-- Isomorphic flag maps have equal degree at corresponding vertices. -/
 theorem degree_eq (v : M.Vertex) :
     M.toMultigraph.degree v =
-      N.toMultigraph.degree (e.vertexEquiv v) := by
-  classical
-  unfold FiniteMultigraph.degree
-  apply Finset.card_bij (fun d _ => e.halfedgeEquiv d)
-  · intro d hd
-    have hv : M.halfedgeVertex d = v := (Finset.mem_filter.mp hd).2
-    apply Finset.mem_filter.mpr
-    refine ⟨Finset.mem_univ _, ?_⟩
-    change N.halfedgeVertex (e.halfedgeEquiv d) = e.vertexEquiv v
-    rw [← e.halfedgeVertex_compat, hv]
-  · intro d _ d' _ heq
-    exact e.halfedgeEquiv.injective heq
-  · intro y hy
-    have hy' : N.halfedgeVertex y = e.vertexEquiv v :=
-      (Finset.mem_filter.mp hy).2
-    have hx : M.halfedgeVertex (e.halfedgeEquiv.symm y) = v := by
-      apply e.vertexEquiv.injective
-      rw [e.halfedgeVertex_compat]
-      simpa only [Equiv.apply_symm_apply] using hy'
-    refine ⟨e.halfedgeEquiv.symm y,
-      Finset.mem_filter.mpr ⟨Finset.mem_univ _, hx⟩, ?_⟩
-    exact Equiv.apply_symm_apply _ _
+      N.toMultigraph.degree (e.vertexEquiv v) :=
+  e.incidenceEquiv.degree_eq v
 
 /-- Minimum degree three transports across any flag-map isomorphism. -/
 theorem minDegreeThree_map

@@ -36,80 +36,6 @@ def endLeafData_of_adjacent (P : SignedPairing α) (next : Equiv.Perm α) (a : �
 variable (P : SignedPairing α) (next : Equiv.Perm α) (ℓ : α → ℕ)
     (Q : ∀ a : α, SignedPairing (Fin (ℓ a)))
 
-theorem boundaryLast_ne_interior (b a : α) (i : Fin (ℓ a)) :
-    (⟨b, Fin.last (ℓ b)⟩ : BoundarySlots ℓ) ≠ ⟨a, i.castSucc⟩ := by
-  intro h
-  have hba := congrArg Sigma.fst h
-  change b = a at hba
-  subst b
-  have hv := congrArg (fun t : BoundarySlots ℓ => t.2.val) h
-  change ℓ a = i.val at hv
-  have := i.isLt
-  omega
-
-variable (a : α) (i : Fin (ℓ a))
-    (hadj : ((Q a).partner i).val = i.val + 1)
-
-include hadj in
-private theorem boundary_adjacent_step :
-    boundaryExpandNext ℓ next ⟨a, i.castSucc⟩ =
-      ⟨a, ((Q a).partner i).castSucc⟩ := by
-  rw [boundaryExpandNext_apply_interior]
-  apply congrArg (fun k : Fin (ℓ a + 1) => (⟨a, k⟩ : BoundarySlots ℓ))
-  exact Fin.ext hadj.symm
-
-include hadj in
-private theorem boundary_adjacent_not_short :
-    boundaryExpandNext ℓ next (boundaryExpandNext ℓ next ⟨a, i.castSucc⟩) ≠
-      ⟨a, i.castSucc⟩ := by
-  rw [boundary_adjacent_step next ℓ Q a i hadj, boundaryExpandNext_apply_interior]
-  intro h
-  have hv := congrArg (fun t : BoundarySlots ℓ => t.2.val) h
-  change ((Q a).partner i).val + 1 = i.val at hv
-  omega
-
-/-- The adjacent pair is an actual local flag leaf of the expanded map. -/
-def boundaryExpansionLeafData
-    (hsign : (Q a).transpose i ≠ (Q a).transpose ((Q a).partner i)) :
-    ((P.boundaryExpand ℓ Q).flagMap (boundaryExpandNext ℓ next)).LocalLeafData :=
-  endLeafData_of_adjacent (P.boundaryExpand ℓ Q) (boundaryExpandNext ℓ next)
-    ⟨a, i.castSucc⟩
-    (by rw [boundaryExpand_partner_interior, boundary_adjacent_step next ℓ Q a i hadj])
-    (by simpa only [boundaryExpand_partner_interior,
-      boundaryExpand_transpose_interior] using hsign)
-    (boundary_adjacent_not_short next ℓ Q a i hadj)
-
-@[simp] theorem boundaryExpansionLeafData_c
-    (hsign : (Q a).transpose i ≠ (Q a).transpose ((Q a).partner i)) :
-    (boundaryExpansionLeafData P next ℓ Q a i hadj hsign).c =
-      (⟨a, i.castSucc⟩, true) := rfl
-
-/-- Every retained original side survives this literal local leaf deletion. -/
-theorem boundaryExpansionLeafData_last_alive
-    (hsign : (Q a).transpose i ≠ (Q a).transpose ((Q a).partner i))
-    (b : α) (c : Bool) :
-    ¬ (boundaryExpansionLeafData P next ℓ Q a i hadj hsign).removed
-      (⟨b, Fin.last (ℓ b)⟩, c) := by
-  let D := boundaryExpansionLeafData P next ℓ Q a i hadj hsign
-  rw [D.removed_iff_signed_side ⟨a, i.castSucc⟩ rfl,
-    boundaryExpand_partner_interior]
-  exact not_or.mpr
-    ⟨boundaryLast_ne_interior ℓ b a i,
-      boundaryLast_ne_interior ℓ b a ((Q a).partner i)⟩
-
-/-- A nonempty noncrossing signed block supplies an actual legal leaf.
-No tree, core or pruning condition is assumed. -/
-theorem boundaryExpansion_exists_leaf
-    (hnc : ∀ a, (Q a).LinearNoncrossing)
-    (hsign : ∀ a, (Q a).OppositePartners)
-    (hne : ∃ a, 0 < ℓ a) :
-    ∃ D : ((P.boundaryExpand ℓ Q).flagMap (boundaryExpandNext ℓ next)).LocalLeafData,
-      ∀ b c, ¬ D.removed (⟨b, Fin.last (ℓ b)⟩, c) := by
-  obtain ⟨a, ha⟩ := hne
-  obtain ⟨i, hi⟩ := (Q a).linear_exists_adjacent ha (hnc a)
-  exact ⟨boundaryExpansionLeafData P next ℓ Q a i hi (hsign a i),
-    boundaryExpansionLeafData_last_alive P next ℓ Q a i hi (hsign a i)⟩
-
 section Zero
 
 variable (hzero : ∀ a, ℓ a = 0)
@@ -132,16 +58,6 @@ def boundaryCollapseEquiv : BoundarySlots ℓ ≃ α where
   right_inv _ := rfl
 
 include hzero in
-private theorem boundary_collapse_partner (t : BoundarySlots ℓ) :
-    ((P.boundaryExpand ℓ Q).partner t).1 = P.partner t.1 := by
-  rw [boundarySlot_eq_last_of_zero ℓ hzero t, boundaryExpand_partner_last]
-
-include hzero in
-private theorem boundary_collapse_transpose (t : BoundarySlots ℓ) :
-    (P.boundaryExpand ℓ Q).transpose t = P.transpose t.1 := by
-  rw [boundarySlot_eq_last_of_zero ℓ hzero t, boundaryExpand_transpose_last]
-
-include hzero in
 private theorem boundary_collapse_next (t : BoundarySlots ℓ) :
     (boundaryExpandNext ℓ next t).1 = next t.1 := by
   rw [boundarySlot_eq_last_of_zero ℓ hzero t, boundaryExpandNext_apply_last]
@@ -158,33 +74,6 @@ private theorem boundary_collapse_prev (t : BoundarySlots ℓ) :
     change i.val = 0
     omega
   rw [ht, boundaryExpandNext_symm_apply_zero]
-
-/-- With no interior slots the exact expanded map is the original signed
-core, through the literal face-label chart. -/
-def boundaryZeroFlagIso :
-    FlagIso ((P.boundaryExpand ℓ Q).flagMap (boundaryExpandNext ℓ next))
-      (P.flagMap next) where
-  equiv := Equiv.prodCongr (boundaryCollapseEquiv ℓ hzero) (Equiv.refl Bool)
-  map0 _ := rfl
-  map1 f := by
-    rcases f with ⟨t, b⟩
-    cases b with
-    | false =>
-        change (((boundaryExpandNext ℓ next).symm t).1, true) = (next.symm t.1, true)
-        rw [boundary_collapse_prev next ℓ hzero]
-    | true =>
-        change ((boundaryExpandNext ℓ next t).1, false) = (next t.1, false)
-        rw [boundary_collapse_next next ℓ hzero]
-  map2 f := by
-    rcases f with ⟨t, b⟩
-    change (((P.boundaryExpand ℓ Q).partner t).1,
-      Bool.xor (Bool.xor b ((P.boundaryExpand ℓ Q).transpose t))
-        ((P.boundaryExpand ℓ Q).transpose ((P.boundaryExpand ℓ Q).partner t))) =
-      (P.partner t.1, Bool.xor (Bool.xor b (P.transpose t.1)) (P.transpose (P.partner t.1)))
-    rw [boundary_collapse_partner P ℓ Q hzero,
-      boundary_collapse_transpose P ℓ Q hzero,
-      boundary_collapse_transpose P ℓ Q hzero,
-      boundary_collapse_partner P ℓ Q hzero]
 
 end Zero
 
@@ -474,54 +363,6 @@ theorem boundaryExpand_exists_leafPruning (P : SignedPairing β)
             (⟨(e.equiv f).1, Fin.last (ℓ (e.equiv f).1)⟩, (e.equiv f).2) :=
   BoundaryBlockData.exists_leafPruning P next ℓ (P.boundaryExpand ℓ Q)
     (boundaryExpand_blockData P ℓ Q hnc hsign)
-
-/-- The literal final inclusion includes all retained flags and no interior
-flag. This uses surjectivity of the actual terminal flag isomorphism. -/
-theorem boundaryPruning_inclusion_range_iff (P : SignedPairing β)
-    (next : Equiv.Perm β) (ℓ : β → ℕ) (R : SignedPairing (BoundarySlots ℓ))
-    {C : FiniteOrientedRibbon}
-    (t : RibbonPruningTransport (boundaryRibbon ℓ R next) C)
-    (e : FlagIso C.map (P.flagMap next))
-    (hi : ∀ f, t.inclusion f =
-      (⟨(e.equiv f).1, Fin.last (ℓ (e.equiv f).1)⟩, (e.equiv f).2))
-    (g : (boundaryRibbon ℓ R next).Flag) :
-    g ∈ Set.range t.inclusion ↔ g.1.2.val = ℓ g.1.1 := by
-  constructor
-  · rintro ⟨f, rfl⟩
-    rw [hi f]
-    rfl
-  · intro hg
-    refine ⟨e.equiv.symm (g.1.1, g.2), ?_⟩
-    rw [hi, e.equiv.apply_symm_apply]
-    apply Prod.ext
-    · apply boundarySlot_ext_of_face_val
-      · rfl
-      · exact hg.symm
-    · rfl
-
-/-- If the prescribed core has minimum degree two, the actual terminal
-ribbon does too. The generic pruning theorem itself needs no degree
-assumption on the prescribed finite core. -/
-theorem boundaryExpand_exists_leafPruning_minDegree (P : SignedPairing β)
-    (next : Equiv.Perm β) (ℓ : β → ℕ)
-    (Q : ∀ a, SignedPairing (Fin (ℓ a)))
-    (hnc : ∀ a, (Q a).LinearNoncrossing)
-    (hsign : ∀ a, (Q a).OppositePartners)
-    (hcore : ∀ v : (P.flagMap next).toMultigraph.Vertex,
-      2 ≤ (P.flagMap next).toMultigraph.degree v) :
-    ∃ C : FiniteOrientedRibbon,
-      ∃ t : RibbonPruningTransport (boundaryRibbon ℓ (P.boundaryExpand ℓ Q) next) C,
-        t.IsLeafPruning ∧ ∃ e : FlagIso C.map (P.flagMap next),
-          (∀ f, (e.equiv f).2 = C.orientation.endpoint f) ∧
-          (∀ f, t.inclusion f =
-            (⟨(e.equiv f).1, Fin.last (ℓ (e.equiv f).1)⟩, (e.equiv f).2)) ∧
-          ∀ v, 2 ≤ C.graph.degree v := by
-  obtain ⟨C, t, ht, e, he, hi⟩ := boundaryExpand_exists_leafPruning P next ℓ Q hnc hsign
-  refine ⟨C, t, ht, e, he, hi, ?_⟩
-  intro v
-  change 2 ≤ C.map.toMultigraph.degree v
-  rw [e.incidenceEquiv.degree_eq]
-  exact hcore (e.incidenceEquiv.vertices v)
 
 end FiniteFold
 

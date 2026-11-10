@@ -1,5 +1,5 @@
 import GinibreProducts.Ribbon.PruningCornerArrival
-import GinibreProducts.Ribbon.PruningHistoryInvariants
+import GinibreProducts.Ribbon.AttachedTreeFlagMap
 import GinibreProducts.Ribbon.PruningCorners
 import GinibreProducts.Ribbon.SuppressionSideNaturality
 

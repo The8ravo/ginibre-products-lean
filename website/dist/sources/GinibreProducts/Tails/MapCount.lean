@@ -3,7 +3,7 @@ import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.Combinatorics.Enumerative.Stirling
 import Mathlib.Tactic.Ring
 import Lean.Elab.Tactic.Omega
-import GinibreProducts.Ribbon.FlagOrbits
+import Mathlib.Logic.Relation
 
 /-!
 # Counting finite real ribbon-map descriptions
@@ -26,40 +26,25 @@ recurrence and supplies the `4 ^ E` in the manuscript's count. -/
 theorem stirlingFirst_mul_factorial_le_two_pow_factorial (n k : ℕ) :
     Nat.stirlingFirst n k * k.factorial ≤ 2 ^ n * n.factorial := by
   induction n generalizing k with
-  | zero =>
-      cases k with
-      | zero => simp [Nat.stirlingFirst_zero]
-      | succ k => simp [Nat.stirlingFirst_zero_succ]
+  | zero => cases k <;> simp
   | succ n ih =>
-      cases k with
-      | zero => simp [Nat.stirlingFirst_succ_zero]
-      | succ k =>
-          by_cases hk : k ≤ n
-          · have hfirst := ih (k + 1)
-            have hsecond := ih k
-            rw [Nat.stirlingFirst_succ_succ]
-            calc
-              (n * Nat.stirlingFirst n (k + 1) + Nat.stirlingFirst n k) *
-                  (k + 1).factorial =
-                  n * (Nat.stirlingFirst n (k + 1) * (k + 1).factorial) +
-                  (k + 1) * (Nat.stirlingFirst n k * k.factorial) := by
-                    rw [Nat.factorial_succ]
-                    ring
-              _ ≤ n * (2 ^ n * n.factorial) +
-                    (k + 1) * (2 ^ n * n.factorial) :=
-                  Nat.add_le_add (Nat.mul_le_mul_left n hfirst)
-                    (Nat.mul_le_mul_left (k + 1) hsecond)
-              _ = (n + (k + 1)) * (2 ^ n * n.factorial) := by ring
-              _ ≤ (2 * (n + 1)) * (2 ^ n * n.factorial) :=
-                  Nat.mul_le_mul_right _ (by omega)
-              _ = 2 ^ (n + 1) * (n + 1).factorial := by
-                    rw [pow_succ, Nat.factorial_succ]
-                    ring
-          · have hzero : Nat.stirlingFirst n (k + 1) = 0 :=
-              Nat.stirlingFirst_eq_zero_of_lt (by omega)
-            have hzero' : Nat.stirlingFirst n k = 0 :=
-              Nat.stirlingFirst_eq_zero_of_lt (by omega)
-            simp [Nat.stirlingFirst_succ_succ, hzero, hzero']
+    cases k with
+    | zero => simp
+    | succ k =>
+      have hsecond : (k + 1) * (Nat.stirlingFirst n k * k.factorial) ≤
+          (n + 1) * (2 ^ n * n.factorial) := by
+        by_cases hk : k ≤ n
+        · exact Nat.mul_le_mul (Nat.succ_le_succ hk) (ih k)
+        · simp [Nat.stirlingFirst_eq_zero_of_lt (lt_of_not_ge hk)]
+      rw [Nat.stirlingFirst_succ_succ]
+      calc
+        _ = n * (Nat.stirlingFirst n (k + 1) * (k + 1).factorial) +
+            (k + 1) * (Nat.stirlingFirst n k * k.factorial) := by
+          rw [Nat.add_mul, Nat.mul_assoc, Nat.factorial_succ k]
+          ac_rfl
+        _ ≤ (n + 1) * (2 ^ n * n.factorial) + (n + 1) * (2 ^ n * n.factorial) :=
+          add_le_add (Nat.mul_le_mul (Nat.le_succ n) (ih (k + 1))) hsecond
+        _ = _ := by rw [pow_succ, Nat.factorial_succ]; ring
 
 /-- At `2 E` labels the universal Stirling bound has the exact exponential
 form needed for real vertex-cycle descriptions. -/
@@ -112,35 +97,13 @@ theorem orbit_count_transfer
     (hlabeled : A * O ≤ R * P * T)
     (hfactorial : A ≤ U * B * C * H) :
     O ≤ U ^ 2 * H * T := by
-  have hprod : A * (O * (B * C)) ≤ A * (U * A * T) := by
-    calc
-      A * (O * (B * C)) = (A * O) * (B * C) := by ring
-      _ ≤ (R * P * T) * (B * C) := Nat.mul_le_mul_right _ hlabeled
-      _ = (R * C) * (P * B) * T := by ring
-      _ ≤ (U * A) * A * T := by
-        exact Nat.mul_le_mul_right T (Nat.mul_le_mul hrotation hpairing)
-      _ = A * (U * A * T) := by ring
-  have hcancelA : O * (B * C) ≤ U * A * T :=
-    Nat.le_of_mul_le_mul_left hprod hA
-  have hfinal : O * (B * C) ≤ (U ^ 2 * H * T) * (B * C) := by
-    calc
-      O * (B * C) ≤ U * A * T := hcancelA
-      _ ≤ U * (U * B * C * H) * T :=
-        Nat.mul_le_mul_right T (Nat.mul_le_mul_left U hfactorial)
-      _ = (U ^ 2 * H * T) * (B * C) := by ring
-  have hBC : 0 < B * C := Nat.mul_pos hB hC
-  exact Nat.le_of_mul_le_mul_left (by simpa only [Nat.mul_comm] using hfinal) hBC
-
-/-- Every generator-preserving relabeling of a connected flagged map which
-fixes a marked flag is the identity. This is the symmetry input for dividing
-the count of *labeled* marked descriptions by `(2E)!`. -/
-theorem rooted_flag_relabeling_rigid
-    {Index Flag : Type*} (S : Ribbon.PermutationSystem Index Flag)
-    (hS : S.IsConnected) (relabel : Equiv.Perm Flag)
-    (hcommute : ∀ i x, relabel (S.generator i x) =
-      S.generator i (relabel x))
-    (root : Flag) (hroot : relabel root = root) :
-    relabel = Equiv.refl Flag :=
-  S.automorphism_eq_refl_of_fixed hS relabel hcommute root hroot
+  refine Nat.le_of_mul_le_mul_left ?_ (Nat.mul_pos hA (Nat.mul_pos hB hC))
+  calc
+    A * (B * C) * O = (A * O) * (B * C) := by ac_rfl
+    _ ≤ (R * P * T) * (B * C) := Nat.mul_le_mul_right _ hlabeled
+    _ = (R * C) * (P * B) * T := by ac_rfl
+    _ ≤ (U * A) * A * T := Nat.mul_le_mul_right _ (Nat.mul_le_mul hrotation hpairing)
+    _ ≤ (U * A) * (U * B * C * H) * T := by gcongr
+    _ = A * (B * C) * (U ^ 2 * H * T) := by ring
 
 end GinibreProducts.Tails

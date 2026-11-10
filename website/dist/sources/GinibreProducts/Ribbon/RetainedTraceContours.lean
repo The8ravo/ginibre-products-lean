@@ -43,34 +43,6 @@ def levelDataContoursCongr {F : FiniteOrientedRibbon} {K : ℕ} [NeZero K]
     {D E : LevelData F K} (hD : D = E) (m : F.orientation.StartFlag → ℕ)
     (T : D.IndependentContours m) : E.IndependentContours m := hD ▸ T
 
-def levelDataWordChartCongr {F : FiniteOrientedRibbon} {K s : ℕ} [NeZero K]
-    {D E : LevelData F K} (hD : D = E) (m : F.orientation.StartFlag → ℕ)
-    (T : D.IndependentContours m) {n : Fin s → ℕ}
-    (C : TraceWordChart (D.expandedPairing m T)
-      (SignedPairing.boundaryExpandNext (fun a => D.residualLength a (m a))
-        F.orientation.boundaryStep) K
-      (SignedPairing.boundaryExpandColor (fun a => D.residualLength a (m a))
-        D.incomingPhase D.coreColor) n) :
-    TraceWordChart (E.expandedPairing m (levelDataContoursCongr hD m T))
-      (SignedPairing.boundaryExpandNext (fun a => E.residualLength a (m a))
-        F.orientation.boundaryStep) K
-      (SignedPairing.boundaryExpandColor (fun a => E.residualLength a (m a))
-        E.incomingPhase E.coreColor) n := by
-  subst E
-  exact C
-
-theorem levelDataWordChartCongr_matching {F : FiniteOrientedRibbon} {K s : ℕ} [NeZero K]
-    {D E : LevelData F K} (hD : D = E) (m : F.orientation.StartFlag → ℕ)
-    (T : D.IndependentContours m) {n : Fin s → ℕ}
-    (C : TraceWordChart (D.expandedPairing m T)
-      (SignedPairing.boundaryExpandNext (fun a => D.residualLength a (m a))
-        F.orientation.boundaryStep) K
-      (SignedPairing.boundaryExpandColor (fun a => D.residualLength a (m a))
-        D.incomingPhase D.coreColor) n) :
-    (levelDataWordChartCongr hD m T C).matching = C.matching := by
-  subst E
-  rfl
-
 variable {s K h : ℕ} [NeZero K] {n : Fin s → ℕ}
     {hs : 0 < s} {hK : 0 < K} {hn : ∀ j, 0 < n j} {hh : 0 < h}
     {q : ActualMapClass.RetainedMapIndex s h} (A : PresentedMatching hs hK hn hh q)

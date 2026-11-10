@@ -19,22 +19,15 @@ variable {α β : Type*} {M : FlagMap α} {N : FlagMap β}
 
 /-- A role-preserving chart acts on the actual start occurrences. -/
 def orientedStartEquiv (e : FlagIso M N) (O : FaceOrientation M) (Q : FaceOrientation N)
-    (hO : ∀ f, Q.endpoint (e.equiv f) = O.endpoint f) : O.StartFlag ≃ Q.StartFlag where
-  toFun f := ⟨e.equiv f.val, (hO f.val).trans f.property⟩
-  invFun f := ⟨e.equiv.symm f.val, by
-    rw [← hO (e.equiv.symm f.val), e.equiv.apply_symm_apply]
-    exact f.property⟩
-  left_inv f := Subtype.ext (e.equiv.symm_apply_apply f.val)
-  right_inv f := Subtype.ext (e.equiv.apply_symm_apply f.val)
+    (hO : ∀ f, Q.endpoint (e.equiv f) = O.endpoint f) : O.StartFlag ≃ Q.StartFlag :=
+  e.equiv.subtypeEquiv fun f => by rw [hO f]
 
 theorem orientedStartEquiv_boundaryStep (e : FlagIso M N)
     (O : FaceOrientation M) (Q : FaceOrientation N)
     (hO : ∀ f, Q.endpoint (e.equiv f) = O.endpoint f) (f : O.StartFlag) :
     e.orientedStartEquiv O Q hO (O.boundaryStep f) =
-      Q.boundaryStep (e.orientedStartEquiv O Q hO f) := by
-  apply Subtype.ext
-  change e.equiv (M.r1 (M.r0 f.val)) = N.r1 (N.r0 (e.equiv f.val))
-  rw [e.map1, e.map0]
+      Q.boundaryStep (e.orientedStartEquiv O Q hO f) :=
+  Subtype.ext (e.map_faceStep f.val)
 
 /-- Following-side ownership is natural on the actual corner occurrences. -/
 theorem sideEquiv_cornerFollowingSide (e : FlagIso M N)
@@ -65,9 +58,7 @@ theorem map_conjugate {α β : Type*} {p : α → α} {q : β → β}
   induction h with
   | here x hx => exact .here (e x) ((hset x).mp hx)
   | advance x hx tail ih =>
-    apply Arrival.advance (e x) (fun hin => hx ((hset x).mpr hin))
-    rw [← hstep x]
-    exact ih
+    exact .advance (e x) (fun hin => hx ((hset x).mpr hin)) (by simpa only [hstep] using ih)
 
 end FirstReturn.Arrival
 
@@ -83,12 +74,7 @@ theorem endpoint_naturality_of_inclusion (t : RibbonSuppressionTransport F H)
     (hO : ∀ f, G.orientation.endpoint (e.equiv f) = F.orientation.endpoint f)
     (hinc : ∀ f, e.equiv (t.inclusion f) = u.inclusion (d.equiv f)) (f : H.Flag) :
     J.orientation.endpoint (d.equiv f) = H.orientation.endpoint f := by
-  calc
-    J.orientation.endpoint (d.equiv f) = G.orientation.endpoint (u.inclusion (d.equiv f)) :=
-      u.orientation (d.equiv f)
-    _ = G.orientation.endpoint (e.equiv (t.inclusion f)) := congrArg _ (hinc f).symm
-    _ = F.orientation.endpoint (t.inclusion f) := hO (t.inclusion f)
-    _ = H.orientation.endpoint f := (t.orientation f).symm
+  rw [u.orientation, ← hinc, hO, t.orientation]
 
 /-- Canonical ordered-chain ownership is independent of the comparison chart. -/
 theorem sideOwner_naturality (t : RibbonSuppressionTransport F H)
@@ -103,17 +89,14 @@ theorem sideOwner_naturality (t : RibbonSuppressionTransport F H)
   let hD := t.endpoint_naturality_of_inclusion u e d hO hinc
   let D := d.orientedStartEquiv H.orientation J.orientation hD
   have hstart (g : H.orientation.StartFlag) :
-      E (t.startFlagEmbedding g) = u.startFlagEmbedding (D g) := by
-    apply Subtype.ext
-    exact hinc g.val
+      E (t.startFlagEmbedding g) = u.startFlagEmbedding (D g) := Subtype.ext (hinc g.val)
   have hset (x : F.orientation.StartFlag) :
       x ∈ Set.range t.startFlagEmbedding ↔ E x ∈ Set.range u.startFlagEmbedding := by
-    constructor
-    · rintro ⟨g, rfl⟩
-      exact ⟨D g, (hstart g).symm⟩
-    · rintro ⟨g, hg⟩
-      refine ⟨D.symm g, E.injective ?_⟩
-      rw [hstart, D.apply_symm_apply, hg]
+    have hrange : Set.range u.startFlagEmbedding = E '' Set.range t.startFlagEmbedding := by
+      rw [← Set.range_comp, show E ∘ t.startFlagEmbedding = u.startFlagEmbedding ∘ D from
+        funext hstart, D.surjective.range_comp]
+    change x ∈ Set.range t.startFlagEmbedding ↔ x ∈ Set.preimage E (Set.range u.startFlagEmbedding)
+    rw [hrange, Set.preimage_image_eq _ E.injective]
   have hE (x : F.orientation.StartFlag) :
       E (F.orientation.boundaryStep x) = G.orientation.boundaryStep (E x) :=
     e.orientedStartEquiv_boundaryStep F.orientation G.orientation hO x
@@ -123,9 +106,7 @@ theorem sideOwner_naturality (t : RibbonSuppressionTransport F H)
   have ha := (t.sideOwner_eq_iff ht f (t.sideOwner ht f)).mp rfl
   have hb := ha.map_conjugate E hE hset
   rw [hE, hstart, hDstep] at hb
-  have heq : u.sideOwner hu (E f) = D (t.sideOwner ht f) :=
-    (u.sideOwner_eq_iff hu (E f) (D (t.sideOwner ht f))).mpr hb
-  exact (congrArg Subtype.val heq).symm
+  exact (congrArg Subtype.val ((u.sideOwner_eq_iff hu (E f) _).mpr hb)).symm
 
 /-- The literal quotient side transports of two actual histories commute
 with their original and terminal charts. No side-count or owner premise is supplied. -/

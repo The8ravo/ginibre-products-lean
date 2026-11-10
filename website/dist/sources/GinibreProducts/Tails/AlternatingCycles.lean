@@ -1,5 +1,4 @@
 import GinibreProducts.Tails.MatchingInsertion
-import Mathlib.Algebra.Polynomial.Coeff
 import Mathlib.Logic.Relation
 import Mathlib.Data.Fintype.Card
 import Mathlib.Data.Fintype.Option
@@ -24,7 +23,6 @@ noncomputable section
 
 open Probability
 open Probability.WickMatching
-open Polynomial
 
 variable {S T U : Type*}
 
@@ -76,12 +74,9 @@ theorem alternatingRelated_map (η π : PerfectMatching S)
       AlternatingRelated η' π' (f a) (f b))
     {a b : S} (h : AlternatingRelated η π a b) :
     AlternatingRelated η' π' (f a) (f b) := by
-  induction h with
-  | rel a b hab => exact hf a b hab
-  | refl a => exact alternatingRelated_refl η' π' (f a)
-  | symm a b _ ih => exact alternatingRelated_symm η' π' ih
-  | trans a b c _ _ ihab ihbc =>
-      exact alternatingRelated_trans η' π' ihab ihbc
+  let r := Setoid.comap f (alternatingSetoid η' π')
+  haveI : IsEquiv S r.r := r.iseqv.isEquiv
+  exact Relation.EqvGen.eqvGen_le (r' := r.r) (fun {a b} => hf a b) h
 
 /-- Passing to quotients under a map of the two generated relations. -/
 def alternatingComponentMap (η π : PerfectMatching S)
@@ -90,10 +85,7 @@ def alternatingComponentMap (η π : PerfectMatching S)
       AlternatingRelated η' π' (f a) (f b)) :
     AlternatingComponent η π → AlternatingComponent η' π' :=
   Quotient.lift (fun a => Quotient.mk _ (f a))
-    (by
-      intro a b hab
-      exact Quotient.sound
-        (alternatingRelated_map η π η' π' f hf hab))
+    (fun _ _ h => Quotient.sound (alternatingRelated_map η π η' π' f hf h))
 
 @[simp] theorem alternatingComponentMap_mk (η π : PerfectMatching S)
     (η' π' : PerfectMatching T) (f : S → T)
@@ -116,63 +108,40 @@ def alternatingComponentEquivOfMaps
     AlternatingComponent η π ≃ AlternatingComponent η' π' where
   toFun := alternatingComponentMap η π η' π' f hf
   invFun := alternatingComponentMap η' π' η π g hg
-  left_inv := by
-    intro q
-    induction q using Quotient.inductionOn with
-    | _ a => exact Quotient.sound (hgf a)
-  right_inv := by
-    intro q
-    induction q using Quotient.inductionOn with
-    | _ b => exact Quotient.sound (hfg b)
+  left_inv q := Quotient.inductionOn q (fun a => Quotient.sound (hgf a))
+  right_inv q := Quotient.inductionOn q (fun b => Quotient.sound (hfg b))
 
 /-- Relabelling both matchings induces an equivalence of alternating cycles. -/
 def alternatingComponentCongr (e : S ≃ T) (η π : PerfectMatching S) :
     AlternatingComponent η π ≃
       AlternatingComponent (transportMatching e η) (transportMatching e π) :=
-  alternatingComponentEquivOfMaps η π
-    (transportMatching e η) (transportMatching e π) e e.symm
-    (by
-      intro a b h
-      rcases h with h | h
-      · subst b
-        simpa using alternatingRelated_left
-          (transportMatching e η) (transportMatching e π) (e a)
-      · subst b
-        simpa using alternatingRelated_right
-          (transportMatching e η) (transportMatching e π) (e a))
-    (by
-      intro a b h
-      rcases h with h | h
-      · apply Relation.EqvGen.rel
-        left
-        simpa [transportMatching] using congrArg e.symm h
-      · apply Relation.EqvGen.rel
-        right
-        simpa [transportMatching] using congrArg e.symm h)
-    (by intro a; simpa using alternatingRelated_refl η π a)
-    (by
-      intro b
-      simpa using
-        (alternatingRelated_refl
-          (transportMatching e η) (transportMatching e π) b))
+  Quotient.congr (ra := alternatingSetoid η π)
+    (rb := alternatingSetoid (transportMatching e η) (transportMatching e π)) e (by
+    intro a b
+    change AlternatingRelated η π a b ↔
+      AlternatingRelated (transportMatching e η) (transportMatching e π) (e a) (e b)
+    constructor
+    · exact alternatingRelated_map η π (transportMatching e η) (transportMatching e π) e
+        (fun _ _ h => .rel _ _ (by simpa [AlternatingStep] using h))
+    · intro h
+      have hback := alternatingRelated_map (transportMatching e η) (transportMatching e π)
+        η π e.symm (fun _ _ h => .rel _ _ (by
+          simpa only [AlternatingStep, transportMatching_partner, Equiv.apply_eq_iff_eq_symm_apply]
+            using h)) h
+      simpa only [Equiv.symm_apply_apply] using hback)
 
 theorem alternatingCycleCount_congr (e : S ≃ T) (η π : PerfectMatching S) :
     alternatingCycleCount (transportMatching e η) (transportMatching e π) =
-      alternatingCycleCount η π := by
-  unfold alternatingCycleCount
-  exact (Nat.card_congr (alternatingComponentCongr e η π)).symm
+      alternatingCycleCount η π :=
+  (Nat.card_congr (alternatingComponentCongr e η π)).symm
 
 /-- A function constant across each generating edge is constant on each
 alternating-cycle component. -/
 theorem alternatingRelated_eq_of_step (η π : PerfectMatching S)
     (f : S → U)
     (hf : ∀ a b, AlternatingStep η π a b → f a = f b)
-    {a b : S} (h : AlternatingRelated η π a b) : f a = f b := by
-  induction h with
-  | rel a b hab => exact hf a b hab
-  | refl a => rfl
-  | symm a b _ ih => exact ih.symm
-  | trans a b c _ _ ihab ihbc => exact ihab.trans ihbc
+    {a b : S} (h : AlternatingRelated η π a b) : f a = f b :=
+  congrArg (Quot.lift f hf) (Quot.eqvGen_sound h)
 
 /-- The canonical embedding of an old slot after adding two slots. -/
 def oldSlot (a : S) : Option (Option S) := some (some a)
@@ -183,13 +152,10 @@ def oldComponentIntoAddPair (η π : PerfectMatching S) :
       AlternatingComponent (addPair η) (addPair π) :=
   alternatingComponentMap η π (addPair η) (addPair π) oldSlot
     (by
-      intro a b h
-      rcases h with h | h
-      · subst b
-        simpa [oldSlot, addPair_eq_addOuterPair] using
+      rintro a b (rfl | rfl)
+      · simpa [oldSlot, addPair_eq_addOuterPair] using
           alternatingRelated_left (addPair η) (addPair π) (oldSlot a)
-      · subst b
-        simpa [oldSlot, addPair_eq_addOuterPair] using
+      · simpa [oldSlot, addPair_eq_addOuterPair] using
           alternatingRelated_right (addPair η) (addPair π) (oldSlot a))
 
 /-- Classify an enlarged slot as belonging to the fresh common pair or to
@@ -200,41 +166,15 @@ def addPairClassify (η π : PerfectMatching S) :
   | some none => none
   | some (some a) => some (Quotient.mk _ a)
 
-theorem addPairClassify_left_partner (η π : PerfectMatching S)
-    (a : Option (Option S)) :
-    addPairClassify η π ((addPair η).partner a) =
-      addPairClassify η π a := by
-  rcases a with _ | (_ | a)
-  · simp [addPairClassify, addPair_eq_addOuterPair]
-  · simp [addPairClassify, addPair_eq_addOuterPair]
-  · rw [addPair_eq_addOuterPair, addOuterPair_some_some]
-    change some (Quotient.mk _ (η.partner a)) = some (Quotient.mk _ a)
-    congr 1
-    exact Quotient.sound
-      (alternatingRelated_symm η π (alternatingRelated_left η π a))
-
-theorem addPairClassify_right_partner (η π : PerfectMatching S)
-    (a : Option (Option S)) :
-    addPairClassify η π ((addPair π).partner a) =
-      addPairClassify η π a := by
-  rcases a with _ | (_ | a)
-  · simp [addPairClassify, addPair_eq_addOuterPair]
-  · simp [addPairClassify, addPair_eq_addOuterPair]
-  · rw [addPair_eq_addOuterPair, addOuterPair_some_some]
-    change some (Quotient.mk _ (π.partner a)) = some (Quotient.mk _ a)
-    congr 1
-    exact Quotient.sound
-      (alternatingRelated_symm η π (alternatingRelated_right η π a))
-
-theorem addPairClassify_step (η π : PerfectMatching S)
+private theorem addPairClassify_step (η π : PerfectMatching S)
     (a b : Option (Option S))
     (h : AlternatingStep (addPair η) (addPair π) a b) :
     addPairClassify η π a = addPairClassify η π b := by
-  rcases h with h | h
-  · rw [← h]
-    exact (addPairClassify_left_partner η π a).symm
-  · rw [← h]
-    exact (addPairClassify_right_partner η π a).symm
+  rcases a with _ | (_ | a) <;> rcases h with rfl | rfl <;>
+    simp only [addPair_eq_addOuterPair, addOuterPair_none, addOuterPair_some_none,
+      addOuterPair_some_some, addPairClassify]
+  · exact congrArg some (Quotient.sound (alternatingRelated_left η π a))
+  · exact congrArg some (Quotient.sound (alternatingRelated_right η π a))
 
 /-- When both matchings acquire the same fresh pair, their new common pair
 forms exactly one additional alternating cycle. -/
@@ -242,12 +182,8 @@ def addPairComponentEquiv (η π : PerfectMatching S) :
     AlternatingComponent (addPair η) (addPair π) ≃
       Option (AlternatingComponent η π) where
   toFun :=
-    Quotient.lift (addPairClassify η π)
-      (by
-        intro a b h
-        exact alternatingRelated_eq_of_step
-          (addPair η) (addPair π) (addPairClassify η π)
-          (addPairClassify_step η π) h)
+    Quotient.lift (addPairClassify η π) (fun _ _ h => alternatingRelated_eq_of_step
+      (addPair η) (addPair π) (addPairClassify η π) (addPairClassify_step η π) h)
   invFun
     | none => Quotient.mk _ none
     | some q => oldComponentIntoAddPair η π q
@@ -260,12 +196,9 @@ def addPairComponentEquiv (η π : PerfectMatching S) :
         · exact Quotient.sound
             (alternatingRelated_left (addPair η) (addPair π) none)
         · rfl
-  right_inv := by
-    intro q
-    rcases q with _ | q
-    · rfl
-    · induction q using Quotient.inductionOn with
-      | _ a => rfl
+  right_inv
+    | none => rfl
+    | some q => Quotient.inductionOn q (fun _ => rfl)
 
 theorem alternatingCycleCount_addPair (η π : PerfectMatching S) [Finite S] :
     alternatingCycleCount (addPair η) (addPair π) =
@@ -302,20 +235,13 @@ theorem insertRetraction_right_partner (η π : PerfectMatching S) (x : S)
     AlternatingRelated η π (insertRetraction π x a)
       (insertRetraction π x ((insertAt π x).partner a)) := by
   rcases a with _ | (_ | a)
-  · simpa [insertRetraction, insertAt_partner_none] using
-      alternatingRelated_refl η π x
-  · simpa [insertRetraction, insertAt_partner_some_none] using
-      alternatingRelated_refl η π (π.partner x)
+  · simp [insertRetraction, alternatingRelated_refl]
+  · simp [insertRetraction, alternatingRelated_refl]
   · by_cases hax : a = x
-    · subst a
-      simpa [insertRetraction, insertAt_partner_old_x] using
-        alternatingRelated_refl η π x
+    · simp [hax, insertRetraction, alternatingRelated_refl]
     · by_cases ham : a = π.partner x
-      · subst a
-        simpa [insertRetraction, insertAt_partner_old_mate] using
-          alternatingRelated_refl η π (π.partner x)
-      · simpa [insertRetraction,
-          insertAt_partner_unchanged π x a hax ham] using
+      · simp [ham, insertRetraction, alternatingRelated_refl]
+      · simpa only [insertRetraction, insertAt_partner_unchanged π x a hax ham] using
           alternatingRelated_right η π a
 
 theorem insertRetraction_step (η π : PerfectMatching S) (x : S)
@@ -323,11 +249,9 @@ theorem insertRetraction_step (η π : PerfectMatching S) (x : S)
     (h : AlternatingStep (addPair η) (insertAt π x) a b) :
     AlternatingRelated η π (insertRetraction π x a)
       (insertRetraction π x b) := by
-  rcases h with h | h
-  · subst b
-    exact insertRetraction_left_partner η π x a
-  · subst b
-    exact insertRetraction_right_partner η π x a
+  rcases h with rfl | rfl
+  · exact insertRetraction_left_partner η π x a
+  · exact insertRetraction_right_partner η π x a
 
 /-- In the enlarged union of matchings, the opened old pair is connected by
 three edges: old \(x\), first new slot, second new slot, old \(\pi x\). -/
@@ -353,12 +277,10 @@ theorem oldSlot_related_insert (η π : PerfectMatching S) (x : S)
     (a b : S) (h : AlternatingStep η π a b) :
     AlternatingRelated (addPair η) (insertAt π x)
       (oldSlot a) (oldSlot b) := by
-  rcases h with h | h
-  · subst b
-    simpa [oldSlot, addPair_eq_addOuterPair] using
+  rcases h with rfl | rfl
+  · simpa [oldSlot, addPair_eq_addOuterPair] using
       alternatingRelated_left (addPair η) (insertAt π x) (oldSlot a)
-  · subst b
-    by_cases hax : a = x
+  · by_cases hax : a = x
     · subst a
       exact inserted_edge_related η π x
     · by_cases ham : a = π.partner x
@@ -394,66 +316,8 @@ def insertAtComponentEquiv (η π : PerfectMatching S) (x : S) :
 
 theorem alternatingCycleCount_insertAt (η π : PerfectMatching S) (x : S) :
     alternatingCycleCount (addPair η) (insertAt π x) =
-      alternatingCycleCount η π := by
-  unfold alternatingCycleCount
-  exact (Nat.card_congr (insertAtComponentEquiv η π x)).symm
-
-/-- The two-step walk determined by the product of the matching
-involutions, together with a single matching switch. -/
-def matchingPermutation (M : PerfectMatching S) : Equiv.Perm S where
-  toFun := M.partner
-  invFun := M.partner
-  left_inv := M.involutive
-  right_inv := M.involutive
-
-/-- A two-step permutation moves first along a `π` edge and then an
-`η` edge. -/
-def twoStepPermutation (η π : PerfectMatching S) : Equiv.Perm S :=
-  (matchingPermutation π).trans (matchingPermutation η)
-
-@[simp] theorem twoStepPermutation_apply (η π : PerfectMatching S) (a : S) :
-    twoStepPermutation η π a = η.partner (π.partner a) := rfl
-
-def ProductSwitchStep (η π : PerfectMatching S) (a b : S) : Prop :=
-  η.partner (π.partner a) = b ∨ η.partner a = b
-
-def ProductSwitchRelated (η π : PerfectMatching S) : S → S → Prop :=
-  Relation.EqvGen (ProductSwitchStep η π)
-
-theorem alternatingRelated_iff_productSwitchRelated
-    (η π : PerfectMatching S) (a b : S) :
-    AlternatingRelated η π a b ↔ ProductSwitchRelated η π a b := by
-  constructor
-  · intro h
-    induction h with
-    | rel a b hab =>
-        rcases hab with hη | hπ
-        · exact Relation.EqvGen.rel _ _ (Or.inr hη)
-        · subst b
-          have h₁ : ProductSwitchRelated η π a
-              (η.partner (π.partner a)) :=
-            Relation.EqvGen.rel _ _ (Or.inl rfl)
-          have h₂ : ProductSwitchRelated η π
-              (η.partner (π.partner a)) (π.partner a) :=
-            Relation.EqvGen.rel _ _ (Or.inr (η.involutive (π.partner a)))
-          exact Relation.EqvGen.trans _ _ _ h₁ h₂
-    | refl a => exact Relation.EqvGen.refl a
-    | symm a b _ ih => exact Relation.EqvGen.symm _ _ ih
-    | trans a b c _ _ ihab ihbc =>
-        exact Relation.EqvGen.trans _ _ _ ihab ihbc
-  · intro h
-    induction h with
-    | rel a b hab =>
-        rcases hab with hprod | hη
-        · subst b
-          exact alternatingRelated_trans η π
-            (alternatingRelated_right η π a)
-            (alternatingRelated_left η π (π.partner a))
-        · exact Relation.EqvGen.rel _ _ (Or.inl hη)
-    | refl a => exact Relation.EqvGen.refl a
-    | symm a b _ ih => exact Relation.EqvGen.symm _ _ ih
-    | trans a b c _ _ ihab ihbc =>
-        exact Relation.EqvGen.trans _ _ _ ihab ihbc
+      alternatingCycleCount η π :=
+  (Nat.card_congr (insertAtComponentEquiv η π x)).symm
 
 /-- Choose two distinct flags in each alternating component: a representative
 and its partner in the first matching. -/
@@ -468,35 +332,22 @@ theorem componentPairFlag_quotient (η π : PerfectMatching S)
   cases b
   · exact Quotient.out_eq q
   · change Quotient.mk _ (η.partner (Quotient.out q)) = q
-    calc
-      Quotient.mk _ (η.partner (Quotient.out q)) =
-          Quotient.mk _ (Quotient.out q) :=
-        Quotient.sound
-          (alternatingRelated_symm η π
-            (alternatingRelated_left η π (Quotient.out q)))
-      _ = q := Quotient.out_eq q
+    exact (Quotient.sound (alternatingRelated_symm η π
+      (alternatingRelated_left η π (Quotient.out q)))).trans (Quotient.out_eq q)
 
 theorem componentPairFlag_injective (η π : PerfectMatching S) :
     Function.Injective (componentPairFlag η π) := by
-  intro q r h
-  obtain ⟨q, b⟩ := q
-  obtain ⟨r, c⟩ := r
+  rintro ⟨q, b⟩ ⟨r, c⟩ h
   have hqr : q = r := by
-    have hq := componentPairFlag_quotient η π (q, b)
-    have hr := componentPairFlag_quotient η π (r, c)
-    have heq :=
-      congrArg (fun z : S => Quotient.mk (alternatingSetoid η π) z) h
-    exact hq.symm.trans (heq.trans hr)
+    change @Eq (Quotient (alternatingSetoid η π)) q r
+    simpa only [componentPairFlag_quotient] using
+      congrArg (Quotient.mk (alternatingSetoid η π)) h
   subst r
-  have hbc : b = c := by
-    cases b <;> cases c
-    · rfl
-    · exact False.elim ((η.no_fixed (Quotient.out q))
-        (by simpa [componentPairFlag] using h.symm))
-    · exact False.elim ((η.no_fixed (Quotient.out q))
-        (by simpa [componentPairFlag] using h))
-    · rfl
-  exact congrArg (fun z => (q, z)) hbc
+  cases b <;> cases c
+  · rfl
+  · exact (η.no_fixed (Quotient.out q) (by simpa [componentPairFlag] using h.symm)).elim
+  · exact (η.no_fixed (Quotient.out q) (by simpa [componentPairFlag] using h)).elim
+  · rfl
 
 /-- Every alternating component contains at least two slots. -/
 theorem two_mul_alternatingCycleCount_le_card (η π : PerfectMatching S)
@@ -516,49 +367,5 @@ theorem alternatingCycleCount_le_pairs (η π : PerfectMatching S)
   rw [Nat.card_eq_fintype_card, hcard] at h
   omega
 
-/-- The actual matching row polynomial for an arbitrary reference matching
-on (2p) slots. The exponent is the number of lost alternating cycles. -/
-def matchingRowPolynomial (p : ℕ) {S : Type*} [Fintype S]
-    (η : PerfectMatching S) : ℝ[X] :=
-  ∑ π : PerfectMatching S, Polynomial.X ^
-    (p - alternatingCycleCount η π)
-
-/-- A recursive labelled set with (p) distinguished pairs. -/
-def CanonicalPairSlots : ℕ → Type
-  | 0 => Fin 0
-  | p + 1 => Option (Option (CanonicalPairSlots p))
-
-@[reducible] def canonicalPairSlotsFintype :
-    (p : ℕ) → Fintype (CanonicalPairSlots p)
-  | 0 => by
-      dsimp [CanonicalPairSlots]
-      infer_instance
-  | p + 1 => by
-      change Fintype (Option (Option (CanonicalPairSlots p)))
-      letI : Fintype (CanonicalPairSlots p) := canonicalPairSlotsFintype p
-      infer_instance
-
-instance (p : ℕ) : Fintype (CanonicalPairSlots p) :=
-  canonicalPairSlotsFintype p
-
-theorem card_canonicalPairSlots (p : ℕ) :
-    Fintype.card (CanonicalPairSlots p) = 2 * p := by
-  induction p with
-  | zero => simp [CanonicalPairSlots]
-  | succ p ih =>
-      change Fintype.card (Option (Option (CanonicalPairSlots p))) = 2 * (p + 1)
-      simp only [Fintype.card_option, ih]
-      omega
-
-/-- The canonical reference is the matching of each newly adjoined pair. -/
-def canonicalReferenceMatching : (p : ℕ) → PerfectMatching (CanonicalPairSlots p)
-  | 0 => emptyMatching
-  | p + 1 => addPair (canonicalReferenceMatching p)
-
-/-- The complete row sum for the canonical reference pairing. -/
-def canonicalMatchingRowPolynomial (p : ℕ) : ℝ[X] :=
-  matchingRowPolynomial p (canonicalReferenceMatching p)
-
 end
 end GinibreProducts.Tails
-

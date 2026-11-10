@@ -108,14 +108,5 @@ theorem integral_simplexQuarterEnvelope_scaling {L : ℝ} (hL : 0 < L) :
   rw [heq]
   exact integral_simplexHomogeneousPullback _ hL
 
-theorem integral_simplexQuarterEnvelope_of_pos_le {L : ℝ} (hL : 0 < L) :
-    (∫ z : I → ℝ, simplexQuarterEnvelope L z) ≤
-      L ^ ((Fintype.card I : ℝ) / 4 - 3 / 4) *
-        ((simplexPivotLower I) ^ (-3 / 4 : ℝ) *
-          (Fintype.card (Option I) : ℝ) * (4 : ℝ) ^ Fintype.card I) := by
-  rw [integral_simplexQuarterEnvelope_scaling hL]
-  exact mul_le_mul_of_nonneg_left integral_simplexQuarterEnvelope_le
-    (Real.rpow_nonneg hL.le _)
-
 end
 end GinibreProducts.Estimates

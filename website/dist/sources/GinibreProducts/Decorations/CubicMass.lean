@@ -28,52 +28,26 @@ theorem sum_range_cast (n : ℕ) :
       push_cast
       ring
 
-/-- Sum of squares, with subtraction and division in the reals. -/
-theorem sum_range_cast_sq (n : ℕ) :
-    (∑ c ∈ Finset.range n, (c : ℝ) ^ 2) =
-      (n : ℝ) * ((n : ℝ) - 1) * (2 * (n : ℝ) - 1) / 6 := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-      rw [Finset.sum_range_succ, ih]
-      push_cast
-      ring
-
 /-- The polynomial convolution that enters the color sum. -/
 theorem sum_color_product (K : ℕ) :
     (∑ c ∈ Finset.range (K + 1), (c : ℝ) * ((K : ℝ) - c)) =
       (K : ℝ) * ((K : ℝ) - 1) * ((K : ℝ) + 1) / 6 := by
-  calc
-    _ = (K : ℝ) * (∑ c ∈ Finset.range (K + 1), (c : ℝ)) -
-        (∑ c ∈ Finset.range (K + 1), (c : ℝ) ^ 2) := by
-          rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
-          apply Finset.sum_congr rfl
-          intro c hc
-          ring
-    _ = _ := by
-      rw [sum_range_cast, sum_range_cast_sq]
+  induction K with
+  | zero => simp
+  | succ K ih =>
+      rw [Finset.sum_range_succ]
+      simp only [sub_self, mul_zero, add_zero, Nat.cast_succ]
+      have step (c : ℕ) :
+          (c : ℝ) * ((K : ℝ) + 1 - c) = (c : ℝ) * ((K : ℝ) - c) + c := by
+        ring
+      simp_rw [step]
+      rw [Finset.sum_add_distrib, ih, sum_range_cast]
       push_cast
       ring
 
 /-- The summed local weight after the eight first-step sign cases are combined. -/
 noncomputable def cubicVertexColorWeight (K c : ℕ) : ℝ :=
   1 + 3 * (c : ℝ) * ((K : ℝ) - c) / (K : ℝ)
-
-/-- The eight sign choices simplify to the quadratic local color weight.
-
-The four displayed terms collect the all-minus, all-plus, and the two families
-of mixed signs, each of which has multiplicity three.
--/
-theorem cubic_sign_mass (K c : ℕ) (hK : 0 < K) :
-    (c : ℝ) ^ 3 / (K : ℝ) ^ 3 +
-      ((K : ℝ) - c) ^ 3 / (K : ℝ) ^ 3 +
-      3 * ((K : ℝ) + 1) * (c : ℝ) ^ 2 * ((K : ℝ) - c) / (K : ℝ) ^ 3 +
-      3 * ((K : ℝ) + 1) * (c : ℝ) * ((K : ℝ) - c) ^ 2 / (K : ℝ) ^ 3 =
-      cubicVertexColorWeight K c := by
-  have hk : (K : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hK)
-  unfold cubicVertexColorWeight
-  field_simp
-  ring
 
 /-- Exact one-vertex color mass for every positive number of factors. -/
 theorem cubic_vertex_color_mass (K : ℕ) (hK : 0 < K) :

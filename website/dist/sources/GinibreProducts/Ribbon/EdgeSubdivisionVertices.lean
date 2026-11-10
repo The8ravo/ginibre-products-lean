@@ -1,6 +1,7 @@
 import GinibreProducts.Ribbon.EdgeSubdivision
 import GinibreProducts.Ribbon.FlagSuppressionSquare
 import GinibreProducts.Ribbon.CornerStripEmbedding
+import GinibreProducts.Ribbon.PruningTransport
 
 /-! # Actual retained vertices and internal degree-two vertices of a subdivision -/
 
@@ -74,6 +75,16 @@ variable (P : SignedPairing α) (ℓ : α → ℕ)
 
 def edgeSubdivisionMap : FlagMap (EdgeSubdivisionSlots ℓ × Bool) :=
   (P.edgeSubdivisionPairing ℓ hpairLength σ).flagMap (edgeSubdivisionNext ℓ hpos next)
+
+/-- The expanded ribbon with the literal face orientation of its subdivision word. -/
+def edgeSubdivisionRibbon {α : Type} [Fintype α] (P : SignedPairing α) (ℓ : α → ℕ)
+    (hpairLength : ∀ a, ℓ (P.partner a) = ℓ a)
+    (hpos : ∀ a, 0 < ℓ a) (next : Equiv.Perm α)
+    (σ : EdgeSubdivisionSlots ℓ → Bool) : FiniteOrientedRibbon :=
+  FiniteOrientedRibbon.ofMap
+    (P.edgeSubdivisionMap ℓ hpairLength hpos next σ)
+    ((P.edgeSubdivisionPairing ℓ hpairLength σ).faceOrientation
+      (edgeSubdivisionNext ℓ hpos next))
 
 def edgeSubdivisionCornerStripEmbedding : CornerStripEmbedding (P.flagMap next)
     (P.edgeSubdivisionMap ℓ hpairLength hpos next σ) where
@@ -297,35 +308,6 @@ theorem edgeSubdivision_degree_of_not_endpoint (f : EdgeSubdivisionSlots ℓ × 
       have := i.isLt
       omega
     exact P.edgeSubdivision_internal_degree ℓ hpairLength hpos next σ hσ a i hi
-
-include hσ in
-theorem edgeSubdivision_minDegree_two
-    (hmin : ∀ v, 3 ≤ (P.flagMap next).toMultigraph.degree v) :
-    ∀ v, 2 ≤ (P.edgeSubdivisionMap ℓ hpairLength hpos next σ).toMultigraph.degree v := by
-  intro v
-  induction v using Quotient.inductionOn with
-  | h f =>
-    by_cases hf : f ∈ Set.range (edgeSubdivisionFlagEmbedding ℓ hpos)
-    · obtain ⟨g, rfl⟩ := hf
-      rw [← P.edgeSubdivision_endpoint_degree ℓ hpairLength hpos next σ hσ]
-      exact Nat.le_trans (by decide) (hmin _)
-    · rw [P.edgeSubdivision_degree_of_not_endpoint ℓ hpairLength hpos next σ hσ f hf]
-
-include hσ in
-theorem edgeSubdivision_high_iff_endpoint
-    (hmin : ∀ v, 3 ≤ (P.flagMap next).toMultigraph.degree v)
-    (f : EdgeSubdivisionSlots ℓ × Bool) :
-    3 ≤ (P.edgeSubdivisionMap ℓ hpairLength hpos next σ).toMultigraph.degree
-      (Quotient.mk (P.edgeSubdivisionMap ℓ hpairLength hpos next σ).vertexSetoid f) ↔
-      f ∈ Set.range (edgeSubdivisionFlagEmbedding ℓ hpos) := by
-  constructor
-  · intro hd
-    by_contra hf
-    rw [P.edgeSubdivision_degree_of_not_endpoint ℓ hpairLength hpos next σ hσ f hf] at hd
-    omega
-  · rintro ⟨g, rfl⟩
-    rw [← P.edgeSubdivision_endpoint_degree ℓ hpairLength hpos next σ hσ]
-    exact hmin _
 
 end Finite
 

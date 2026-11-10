@@ -58,13 +58,11 @@ theorem connected_generator (i : Index) (x : Flag) :
 theorem connected_map (T : PermutationSystem Index Other) (f : Flag → Other)
     (hf : ∀ i x, f (S.generator i x) = T.generator i (f x))
     {x y : Flag} (h : S.Connected x y) : T.Connected (f x) (f y) := by
-  induction h with
-  | rel x y h =>
-      rcases h with ⟨i, rfl⟩
-      exact Relation.EqvGen.rel _ _ ⟨i, (hf i x).symm⟩
-  | refl x => exact T.connected_refl (f x)
-  | symm x y _ ih => exact T.connected_symm ih
-  | trans x y z _ _ hxy hyz => exact T.connected_trans hxy hyz
+  letI : IsEquiv Other T.Connected := T.orbitSetoid.iseqv.isEquiv
+  refine Relation.EqvGen.eqvGen_le (r := S.Step)
+    (r' := Function.onFun T.Connected f) ?_ h
+  rintro a _ ⟨i, rfl⟩
+  exact Relation.EqvGen.rel _ _ ⟨i, (hf i a).symm⟩
 
 /-- Agreement of two commuting functions propagates along a generated orbit. -/
 theorem agreement_iff_of_connected (T : PermutationSystem Index Other)
@@ -75,8 +73,7 @@ theorem agreement_iff_of_connected (T : PermutationSystem Index Other)
   induction h with
   | rel x y h =>
       rcases h with ⟨i, rfl⟩
-      rw [hf, hg]
-      exact (T.generator i).injective.eq_iff.symm
+      simp only [hf, hg, (T.generator i).injective.eq_iff]
   | refl x => exact Iff.rfl
   | symm x y _ ih => exact ih.symm
   | trans x y z _ _ hxy hyz => exact hxy.trans hyz
@@ -98,21 +95,15 @@ def Automorphism :=
 theorem automorphism_eval_injective (hS : S.IsConnected) (x : Flag) :
     Function.Injective (fun e : S.Automorphism => e.val x) := by
   intro e f h
-  apply Subtype.ext
-  apply Equiv.ext
-  intro y
-  exact (S.agreement_iff_of_connected S e.val f.val e.property f.property
-    (hS x y)).mp h
+  exact Subtype.ext (Equiv.coe_fn_injective
+    (S.hom_ext hS S e.val f.val e.property f.property x h))
 
 /-- An automorphism fixing one flag of a connected system fixes every flag. -/
 theorem automorphism_eq_refl_of_fixed (hS : S.IsConnected)
     (e : Equiv.Perm Flag)
     (he : ∀ i x, e (S.generator i x) = S.generator i (e x))
-    (x : Flag) (hx : e x = x) : e = Equiv.refl Flag := by
-  apply Equiv.ext
-  intro y
-  exact (S.agreement_iff_of_connected S e id he (fun _ _ => rfl)
-    (hS x y)).mp hx
+    (x : Flag) (hx : e x = x) : e = Equiv.refl Flag :=
+  Equiv.coe_fn_injective (S.hom_ext hS S e id he (fun _ _ => rfl) x hx)
 
 /-- The number of automorphisms is at most the number of flags. -/
 theorem card_automorphism_le [Fintype Flag] [Fintype S.Automorphism]

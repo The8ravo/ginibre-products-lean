@@ -1,6 +1,6 @@
-import GinibreProducts.Ribbon.TraceWeightConnected
-import GinibreProducts.Main.FullTraceTransfer
-import GinibreProducts.Model.MatchedWindow
+import GinibreProducts.Ribbon.TraceWeight
+import GinibreProducts.Ribbon.TraceConnected
+import GinibreProducts.Main.ProfileComparison
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Data.Int.Interval
 
@@ -30,13 +30,9 @@ def defectTerm {s : ℕ} (N K : ℕ) (n : Fin s → ℕ) (h : ℤ) : ℝ :=
   (lambda K)⁻¹ ^ (∑ j, n j) *
     ((connectedGraphDefectCount K n h : ℝ) * (N : ℝ) ^ (-h))
 
-/-- The actual tree and cycle sectors and every positive defect through `H`. -/
+/-- The exact normalized contribution from all defects through `H`. -/
 def lowCutoff {s : ℕ} (H N K : ℕ) (n : Fin s → ℕ) : ℝ :=
-  (lambda K)⁻¹ ^ (∑ j, n j) *
-    ((connectedGraphDefectCount K n (-1) : ℝ) * (N : ℝ) +
-      (connectedGraphDefectCount K n 0 : ℝ) +
-      ∑ h ∈ Finset.Icc 1 H,
-        (connectedGraphDefectCount K n (h : ℤ) : ℝ) * (N : ℝ) ^ (-(h : ℤ)))
+  ∑ h ∈ Finset.Icc (-1 : ℤ) (H : ℤ), defectTerm N K n h
 
 /-- The literal remaining finite defect image.  The threshold is strict. -/
 def imageTail {s : ℕ} (H N K : ℕ) (n : Fin s → ℕ) : ℝ :=
@@ -74,110 +70,38 @@ theorem imageTail_eq_ge_succ {s : ℕ} (H N K : ℕ) (n : Fin s → ℕ) :
   unfold imageTail
   congr 2
 
-theorem lowCutoff_eq_defectTerms {s : ℕ} (H N K : ℕ) (n : Fin s → ℕ) :
-    lowCutoff H N K n = defectTerm N K n (-1) + defectTerm N K n 0 +
-      ∑ h ∈ Finset.Icc 1 H, defectTerm N K n (h : ℤ) := by
-  simp only [lowCutoff, defectTerm, mul_add, Finset.mul_sum, neg_neg,
-    zpow_one, neg_zero, zpow_zero, mul_one]
-
-theorem lowCutoff_nonneg {s : ℕ} (H N K : ℕ) (n : Fin s → ℕ)
-    (hK : 0 < K) : 0 ≤ lowCutoff H N K n := by
-  rw [lowCutoff_eq_defectTerms]
-  exact add_nonneg (add_nonneg (defectTerm_nonneg N K n (-1) hK)
-    (defectTerm_nonneg N K n 0 hK))
-    (Finset.sum_nonneg fun h _ => defectTerm_nonneg N K n (h : ℤ) hK)
-
-/-- Filling in absent low defects by zero gives the complete natural interval. -/
-theorem lowPositiveSum_eq_natural_interval {s : ℕ} (H N K : ℕ) (n : Fin s → ℕ) :
-    (∑ h ∈ (connectedGraphDefectImage K n).filter
-        (fun h => 0 < h ∧ h ≤ (H : ℤ)),
-      (connectedGraphDefectCount K n h : ℝ) * (N : ℝ) ^ (-h)) =
-      ∑ h ∈ Finset.Icc 1 H,
-        (connectedGraphDefectCount K n (h : ℤ) : ℝ) * (N : ℝ) ^ (-(h : ℤ)) := by
-  classical
-  let F : ℤ → ℝ := fun h =>
-    (connectedGraphDefectCount K n h : ℝ) * (N : ℝ) ^ (-h)
-  have hfill : (∑ h ∈ (connectedGraphDefectImage K n).filter
-      (fun h => 0 < h ∧ h ≤ (H : ℤ)), F h) =
-      ∑ h ∈ Finset.Icc (1 : ℤ) (H : ℤ), F h := by
-    apply Finset.sum_subset
-    · intro h hh
-      obtain ⟨_, hlo, hhi⟩ := Finset.mem_filter.mp hh
-      exact Finset.mem_Icc.mpr ⟨by omega, hhi⟩
-    · intro h hh hnot
-      have himage : h ∉ connectedGraphDefectImage K n := by
-        intro hm
-        apply hnot
-        have hb := Finset.mem_Icc.mp hh
-        exact Finset.mem_filter.mpr ⟨hm, by omega, hb.2⟩
-      simp only [F, defectCount_eq_zero_of_not_mem_image K n himage,
-        Nat.cast_zero, zero_mul]
-  change (∑ h ∈ (connectedGraphDefectImage K n).filter
-    (fun h => 0 < h ∧ h ≤ (H : ℤ)), F h) =
-      ∑ h ∈ Finset.Icc 1 H, F (h : ℤ)
-  rw [hfill]
-  apply Finset.sum_bij (fun h _ => h.toNat)
-  · intro h hh
-    simp only [Finset.mem_Icc] at hh ⊢
-    omega
-  · intro a ha b hb hab
-    simp only [Finset.mem_Icc] at ha hb
-    omega
-  · intro h hh
-    refine ⟨(h : ℤ), ?_, by simp⟩
-    simp only [Finset.mem_Icc] at hh ⊢
-    omega
-  · intro h hh
-    have hb := Finset.mem_Icc.mp hh
-    have heq : ((h.toNat : ℕ) : ℤ) = h := by omega
-    rw [heq]
-
-theorem positiveDefectSum_eq_low_add_tail {s : ℕ}
-    (H N K : ℕ) (n : Fin s → ℕ) :
-    (∑ h ∈ (connectedGraphDefectImage K n).filter (fun h => 0 < h),
-      (connectedGraphDefectCount K n h : ℝ) * (N : ℝ) ^ (-h)) =
-      (∑ h ∈ Finset.Icc 1 H,
-        (connectedGraphDefectCount K n (h : ℤ) : ℝ) * (N : ℝ) ^ (-(h : ℤ))) +
-      ∑ h ∈ (connectedGraphDefectImage K n).filter (fun h => (H : ℤ) < h),
-        (connectedGraphDefectCount K n h : ℝ) * (N : ℝ) ^ (-h) := by
-  classical
-  let S := (connectedGraphDefectImage K n).filter (fun h => 0 < h)
-  let F : ℤ → ℝ := fun h =>
-    (connectedGraphDefectCount K n h : ℝ) * (N : ℝ) ^ (-h)
-  have hlow : S.filter (fun h => h ≤ (H : ℤ)) =
-      (connectedGraphDefectImage K n).filter (fun h => 0 < h ∧ h ≤ (H : ℤ)) := by
-    ext h
-    simp [S, and_assoc]
-  have hhigh : S.filter (fun h => ¬ h ≤ (H : ℤ)) =
-      (connectedGraphDefectImage K n).filter (fun h => (H : ℤ) < h) := by
-    ext h
-    simp only [S, Finset.mem_filter, not_le]
-    constructor
-    · rintro ⟨⟨hm, _⟩, hh⟩
-      exact ⟨hm, hh⟩
-    · rintro ⟨hm, hh⟩
-      exact ⟨⟨hm, (Int.natCast_nonneg H).trans_lt hh⟩, hh⟩
-  have hsplit := (Finset.sum_filter_add_sum_filter_not S
-    (fun h => h ≤ (H : ℤ)) F).symm
-  rw [hlow, hhigh] at hsplit
-  exact hsplit.trans (congrArg (fun t : ℝ => t +
-    ∑ h ∈ (connectedGraphDefectImage K n).filter (fun h => (H : ℤ) < h), F h)
-      (lowPositiveSum_eq_natural_interval H N K n))
-
-/-- The original Gaussian connected Wick sum is exactly its finite cutoff
-plus the literal high-defect image. -/
+/-- Split the exact grouped Wick sum at `H`, filling in absent defects by zero. -/
 theorem traceConnectedSum_eq_lowCutoff_add_imageTail {s : ℕ}
     (H N K : ℕ) (n : Fin s → ℕ)
     (hs : 0 < s) (hN : 0 < N) (hK : 0 < K) (hn : ∀ j, 0 < n j) :
     Cumulants.traceConnectedSum N K n Finset.univ =
       lowCutoff H N K n + imageTail H N K n := by
-  have hu : (Finset.univ : Finset (Fin s)).Nonempty :=
-    ⟨⟨0, hs⟩, Finset.mem_univ _⟩
+  let S := connectedGraphDefectImage K n
+  let F := defectTerm N K n
+  have hfill : (∑ h ∈ S.filter (fun h => h ≤ (H : ℤ)), F h) =
+      ∑ h ∈ Finset.Icc (-1 : ℤ) (H : ℤ), F h := by
+    apply Finset.sum_subset
+    · intro h hh
+      obtain ⟨him, hle⟩ := Finset.mem_filter.mp hh
+      refine Finset.mem_Icc.mpr ⟨?_, hle⟩
+      change h ∈ connectedGraphDefectImage K n at him
+      unfold connectedGraphDefectImage at him
+      obtain ⟨M, _, rfl⟩ := Finset.mem_image.mp him
+      exact traceGraph_defect_ge_neg_one_of_traceMatchingConnected K n M.1.1 hs
+        (traceWordLength_pos_of_pos K n hK hn) M.1.2
+    · intro h hh hnot
+      have him : h ∉ connectedGraphDefectImage K n := fun hm =>
+        hnot (Finset.mem_filter.mpr ⟨hm, (Finset.mem_Icc.mp hh).2⟩)
+      simp [F, defectTerm, defectCount_eq_zero_of_not_mem_image K n him]
+  have hu : (Finset.univ : Finset (Fin s)).Nonempty := ⟨⟨0, hs⟩, Finset.mem_univ _⟩
   rw [← Cumulants.jointCumulant_traceSubsetMoment_eq_connectedSum N K n Finset.univ hu,
-    jointCumulant_eq_tree_cycle_positive_defects N K n hs hN hK hn,
-    positiveDefectSum_eq_low_add_tail H N K n]
-  simp only [lowCutoff, imageTail]
-  ring
+    jointCumulant_eq_grouped_graph_defect_sum N K n hs hN hK hn]
+  unfold lowCutoff imageTail
+  simp only [Finset.mul_sum]
+  change (∑ h ∈ S, F h) = (∑ h ∈ Finset.Icc (-1 : ℤ) (H : ℤ), F h) +
+    ∑ h ∈ S.filter (fun h => (H : ℤ) < h), F h
+  rw [← Finset.sum_filter_add_sum_filter_not S (fun h => h ≤ (H : ℤ)) F, hfill]
+  simp only [not_le]
 
 theorem traceConnectedSum_sub_lowCutoff_eq_imageTail {s : ℕ}
     (H N K : ℕ) (n : Fin s → ℕ)
@@ -194,13 +118,6 @@ theorem norm_traceConnectedSum_sub_lowCutoff {s : ℕ}
       imageTail H N K n := by
   rw [traceConnectedSum_sub_lowCutoff_eq_imageTail H N K n hs hN hK hn,
     Real.norm_eq_abs, abs_of_nonneg (imageTail_nonneg H N K n hK)]
-
-theorem lowCutoff_le_traceConnectedSum {s : ℕ}
-    (H N K : ℕ) (n : Fin s → ℕ)
-    (hs : 0 < s) (hN : 0 < N) (hK : 0 < K) (hn : ∀ j, 0 < n j) :
-    lowCutoff H N K n ≤ Cumulants.traceConnectedSum N K n Finset.univ := by
-  rw [traceConnectedSum_eq_lowCutoff_add_imageTail H N K n hs hN hK hn]
-  exact le_add_of_nonneg_right (imageTail_nonneg H N K n hK)
 
 theorem imageTail_antitone {s : ℕ} (N K : ℕ) (n : Fin s → ℕ) (hK : 0 < K) :
     Antitone (fun H => imageTail H N K n) := by
@@ -234,7 +151,7 @@ private theorem eventuallyBoundedOn_add {I X : Type*} {L : Filter I}
   intro n hn
   exact (norm_add_le _ _).trans (add_le_add (hN n hn) (hN' n hn))
 
-private theorem eventuallyBoundedOn_finset_sum {I X D : Type*} {L : Filter I}
+theorem eventuallyBoundedOn_finset_sum {I X D : Type*} {L : Filter I}
     {W : I → Set X} (S : Finset D) (a : D → I → X → ℝ)
     (ha : ∀ h ∈ S, EventuallyBoundedOn L W (a h)) :
     EventuallyBoundedOn L W (fun N n => ∑ h ∈ S, a h N n) := by
@@ -258,12 +175,9 @@ theorem lowCutoff_uniformlyCloseOn_of_fixedDefects
     UniformlyCloseOn atTop (tracePowerWindow K s ε M)
       (fun N n => lowCutoff H N (K N) n)
       (fun N n => lowCutoff H N 1 (matchedPowers (K N) n)) := by
-  have hsum := uniformlyCloseOn_finset_sum (Finset.Icc 1 H)
-    (fun h N n => defectTerm N (K N) n (h : ℤ))
-    (fun h N n => defectTerm N 1 (matchedPowers (K N) n) (h : ℤ))
-    (fun h _ => hfixed (h : ℤ) (by omega))
-  simpa only [lowCutoff_eq_defectTerms] using
-    ((hfixed (-1) (by omega)).add (hfixed 0 (by omega))).add hsum
+  unfold lowCutoff
+  exact uniformlyCloseOn_finset_sum (Finset.Icc (-1 : ℤ) (H : ℤ)) _ _
+    (fun h hh => hfixed h (Finset.mem_Icc.mp hh).1)
 
 theorem lowCutoff_eventuallyBoundedOn_of_fixedDefects
     {K : ℕ → ℕ} {s : ℕ} {ε M : ℝ}
@@ -272,24 +186,9 @@ theorem lowCutoff_eventuallyBoundedOn_of_fixedDefects
         (fun N n => defectTerm N (K N) n h)) (H : ℕ) :
     EventuallyBoundedOn atTop (tracePowerWindow K s ε M)
       (fun N n => lowCutoff H N (K N) n) := by
-  have hsum := eventuallyBoundedOn_finset_sum (Finset.Icc 1 H)
-    (fun h N n => defectTerm N (K N) n (h : ℤ))
-    (fun h _ => hfixed (h : ℤ) (by omega))
-  simpa only [lowCutoff_eq_defectTerms] using eventuallyBoundedOn_add
-    (eventuallyBoundedOn_add (hfixed (-1) (by omega)) (hfixed 0 (by omega))) hsum
-
-theorem lowCutoff_matched_eventuallyBoundedOn_of_fixedDefects
-    {K : ℕ → ℕ} {s : ℕ} {ε M : ℝ}
-    (hfixed : ∀ h : ℤ, -1 ≤ h →
-      EventuallyBoundedOn atTop (tracePowerWindow K s ε M)
-        (fun N n => defectTerm N 1 (matchedPowers (K N) n) h)) (H : ℕ) :
-    EventuallyBoundedOn atTop (tracePowerWindow K s ε M)
-      (fun N n => lowCutoff H N 1 (matchedPowers (K N) n)) := by
-  have hsum := eventuallyBoundedOn_finset_sum (Finset.Icc 1 H)
-    (fun h N n => defectTerm N 1 (matchedPowers (K N) n) (h : ℤ))
-    (fun h _ => hfixed (h : ℤ) (by omega))
-  simpa only [lowCutoff_eq_defectTerms] using eventuallyBoundedOn_add
-    (eventuallyBoundedOn_add (hfixed (-1) (by omega)) (hfixed 0 (by omega))) hsum
+  unfold lowCutoff
+  exact eventuallyBoundedOn_finset_sum (Finset.Icc (-1 : ℤ) (H : ℤ)) _
+    (fun h hh => hfixed h (Finset.mem_Icc.mp hh).1)
 
 /-- Fixed finite-cutoff comparison and separate actual image tails compare
 the full connected Gaussian trace sums. -/
@@ -353,38 +252,51 @@ theorem fullConnected_eventuallyBoundedOn_of_truncations
         (lowCutoff H N (K N) n)
     _ ≤ 1 + C := add_le_add htail' (hbound n hn)
 
-theorem fullConnected_matched_eventuallyBoundedOn_of_truncations
-    {K : ℕ → ℕ} (hK : sublinearFactors K) {s : ℕ} (hs : 0 < s)
-    {ε M : ℝ} (hε : 0 < ε)
-    (hfinite : ∀ H : ℕ, EventuallyBoundedOn atTop (tracePowerWindow K s ε M)
-      (fun N n => lowCutoff H N 1 (matchedPowers (K N) n)))
-    (htail : UniformImageTails (fun _ => 1) s (ε / 2) (M + 1)) :
-    EventuallyBoundedOn atTop (tracePowerWindow K s ε M)
-      (fun N n => Cumulants.traceConnectedSum N 1
-        (matchedPowers (K N) n) Finset.univ) := by
-  obtain ⟨H, hH⟩ := htail 1 zero_lt_one
-  obtain ⟨C, hC, hbound⟩ := hfinite H
-  refine ⟨1 + C, by positivity, ?_⟩
-  filter_upwards [hH H le_rfl, hbound, matchedPowers_eventually_powerWindow hK hε,
-    eventually_gt_atTop 0] with N htail hbound hwindow hN
+/-- Pass the connected comparison to the moment partition formula. -/
+private theorem wishartComparisonUniform_of_fullConnectedSums
+    (K : ℕ → ℕ) (s : ℕ) (ε M : ℝ)
+    (hclose : ∀ r : ℕ, 0 < r → r ≤ s →
+      UniformlyCloseOn atTop (tracePowerWindow K r ε M)
+        (fun N n => Cumulants.traceConnectedSum N (K N) n Finset.univ)
+        (fun N n => Cumulants.traceConnectedSum N 1
+          (matchedPowers (K N) n) Finset.univ))
+    (hbound : ∀ r : ℕ, 0 < r → r ≤ s →
+      EventuallyBoundedOn atTop (tracePowerWindow K r ε M)
+        (fun N n => Cumulants.traceConnectedSum N (K N) n Finset.univ)) :
+    WishartComparisonUniform K s ε M := by
+  classical
+  have hcard (B : Finset (Fin s)) : B.card ≤ s := by
+    simpa only [Fintype.card_fin] using Finset.card_le_univ B
+  have hblock (B : Finset (Fin s)) (hB : B.Nonempty) :
+      UniformlyCloseOn atTop (tracePowerWindow K s ε M)
+        (fun N n => Cumulants.traceConnectedSum N (K N) n B)
+        (fun N n => Cumulants.traceConnectedSum N 1 (matchedPowers (K N) n) B) := by
+    let e : Fin B.card ≃ B := B.equivFin.symm
+    intro η hη
+    filter_upwards [hclose B.card (Finset.card_pos.mpr hB) (hcard B) η hη] with N hN
+    intro n hn
+    rw [Cumulants.traceConnectedSum_subset_relabeling N (K N) n B e hB,
+      Cumulants.traceConnectedSum_subset_relabeling N 1 (matchedPowers (K N) n) B e hB]
+    exact hN (fun a => n (e a).1) (powerWindow_reindex hn (fun a => (e a).1))
+  have hblockBound (B : Finset (Fin s)) (hB : B.Nonempty) :=
+    traceConnectedSum_subset_eventuallyBoundedOn hB (hbound B.card (Finset.card_pos.mpr hB) (hcard B))
+  have hsum := uniformlyCloseOn_finset_sum
+    (Finset.univ : Finset (Finpartition (Finset.univ : Finset (Fin s))))
+    (fun P N n => Cumulants.partitionProduct (Cumulants.traceConnectedSum N (K N) n) P)
+    (fun P N n => Cumulants.partitionProduct
+      (Cumulants.traceConnectedSum N 1 (matchedPowers (K N) n)) P) (by
+        intro P _
+        exact uniformlyCloseOn_finset_prod P.parts _ _
+          (fun B hB => hblock B (P.nonempty_of_mem_parts hB))
+          (fun B hB => hblockBound B (P.nonempty_of_mem_parts hB))
+          (fun B hB => (hblock B (P.nonempty_of_mem_parts hB)).symm.eventuallyBoundedOn
+            (hblockBound B (P.nonempty_of_mem_parts hB))))
+  apply (wishartComparisonUniform_iff_uniformlyCloseOn K s ε M).mpr
+  intro η hη
+  filter_upwards [hsum η hη] with N hN
   intro n hn
-  have hw := hwindow n hn
-  have he := norm_traceConnectedSum_sub_lowCutoff H N 1 (matchedPowers (K N) n)
-    hs hN Nat.zero_lt_one (fun j => (hw j).1)
-  have htail' : ‖Cumulants.traceConnectedSum N 1 (matchedPowers (K N) n) Finset.univ -
-      lowCutoff H N 1 (matchedPowers (K N) n)‖ ≤ 1 := by
-    rw [he]
-    exact (htail _ hw).le
-  calc
-    ‖Cumulants.traceConnectedSum N 1 (matchedPowers (K N) n) Finset.univ‖ ≤
-        ‖Cumulants.traceConnectedSum N 1 (matchedPowers (K N) n) Finset.univ -
-          lowCutoff H N 1 (matchedPowers (K N) n)‖ +
-          ‖lowCutoff H N 1 (matchedPowers (K N) n)‖ := by
-      simpa only [sub_add_cancel] using norm_add_le
-        (Cumulants.traceConnectedSum N 1 (matchedPowers (K N) n) Finset.univ -
-          lowCutoff H N 1 (matchedPowers (K N) n))
-        (lowCutoff H N 1 (matchedPowers (K N) n))
-    _ ≤ 1 + C := add_le_add htail' (hbound n hn)
+  rw [mixedTraceMoment_eq_partitionSum, mixedTraceMoment_eq_partitionSum]
+  exact hN n hn
 
 /-- Direct finite-defect assembly for the actual moments.  Its remaining
 analytic inputs concern individual exact defect sectors and actual tails. -/
@@ -397,9 +309,6 @@ theorem wishartComparisonUniform_of_fixedDefects
     (hboundK : ∀ r : ℕ, 0 < r → r ≤ s → ∀ h : ℤ, -1 ≤ h →
       EventuallyBoundedOn atTop (tracePowerWindow K r ε M)
         (fun N n => defectTerm N (K N) n h))
-    (hboundOne : ∀ r : ℕ, 0 < r → r ≤ s → ∀ h : ℤ, -1 ≤ h →
-      EventuallyBoundedOn atTop (tracePowerWindow K r ε M)
-        (fun N n => defectTerm N 1 (matchedPowers (K N) n) h))
     (htailK : ∀ r : ℕ, 0 < r → r ≤ s → UniformImageTails K r ε M)
     (htailOne : ∀ r : ℕ, 0 < r → r ≤ s →
       UniformImageTails (fun _ => 1) r (ε / 2) (M + 1)) :
@@ -413,10 +322,6 @@ theorem wishartComparisonUniform_of_fixedDefects
     exact fullConnected_eventuallyBoundedOn_of_truncations hK hr
       (lowCutoff_eventuallyBoundedOn_of_fixedDefects (hboundK r hr hrs))
       (htailK r hr hrs)
-  · intro r hr hrs
-    exact fullConnected_matched_eventuallyBoundedOn_of_truncations hK hr hε
-      (lowCutoff_matched_eventuallyBoundedOn_of_fixedDefects (hboundOne r hr hrs))
-      (htailOne r hr hrs)
 
 end
 end GinibreProducts.DefectTruncation

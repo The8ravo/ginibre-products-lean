@@ -14,130 +14,13 @@ noncomputable section
 
 /-! # Trace and edge expansions
 
-This file records the finite algebra that precedes Wick's formula.  The
-recursive quantity `pathSum M n i j` is the total weight of length-`n` paths
-from `i` to `j`.  The recursion is deliberately oriented so that it agrees
-definitionally with right multiplication by `M`.
+The ordered matrix product is expanded over independent vertex labels, with
+a terminal equality closing each trace.
 -/
 
 namespace TraceExpansion
 
 variable {Index R : Type*}
-
-section MatrixPaths
-
-variable [Fintype Index] [DecidableEq Index] [Semiring R]
-
-/-- Total weight of all length-`n` directed paths from `i` to `j`.
-
-For `n = 0` the only path is the empty path, whose endpoints must agree.  At
-the successor step we sum over the penultimate vertex. -/
-def pathSum (M : Matrix Index Index R) : ℕ → Index → Index → R
-  | 0, i, j => if i = j then 1 else 0
-  | n + 1, i, j => ∑ k, pathSum M n i k * M k j
-
-@[simp] theorem pathSum_zero (M : Matrix Index Index R) (i j : Index) :
-    pathSum M 0 i j = if i = j then 1 else 0 := rfl
-
-@[simp] theorem pathSum_zero_same (M : Matrix Index Index R) (i : Index) :
-    pathSum M 0 i i = 1 := by
-  simp [pathSum]
-
-theorem pathSum_zero_of_ne (M : Matrix Index Index R) {i j : Index} (h : i ≠ j) :
-    pathSum M 0 i j = 0 := by
-  simp [pathSum, h]
-
-@[simp] theorem pathSum_succ (M : Matrix Index Index R) (n : ℕ) (i j : Index) :
-    pathSum M (n + 1) i j = ∑ k, pathSum M n i k * M k j := rfl
-
-/-- Weight of a concretely labelled path.  The tuple is stored from the final
-vertex backwards: its first entry is the penultimate vertex.  This convention
-makes splitting off `Fin.cons` coincide exactly with `pathSum_succ`. -/
-def reversedPathWeight (M : Matrix Index Index R) :
-    {n : ℕ} → Index → Index → (Fin n → Index) → R
-  | 0, i, j, _ => if i = j then 1 else 0
-  | _n + 1, i, j, labels =>
-      reversedPathWeight M i (labels 0) (Fin.tail labels) * M (labels 0) j
-
-omit [Fintype Index] in
-@[simp] theorem reversedPathWeight_zero (M : Matrix Index Index R) (i j : Index)
-    (labels : Fin 0 → Index) :
-    reversedPathWeight M i j labels = if i = j then 1 else 0 := rfl
-
-omit [Fintype Index] in
-@[simp] theorem reversedPathWeight_cons (M : Matrix Index Index R) (n : ℕ)
-    (i j k : Index) (labels : Fin n → Index) :
-    reversedPathWeight M i j (Fin.cons k labels) =
-      reversedPathWeight M i k labels * M k j := by
-  simp [reversedPathWeight]
-
-/-- Fully explicit finite-label version of the recursive path sum. -/
-theorem pathSum_eq_sum_reversedPathWeight (M : Matrix Index Index R)
-    (n : ℕ) (i j : Index) :
-    pathSum M n i j =
-      ∑ labels : Fin n → Index, reversedPathWeight M i j labels := by
-  induction n generalizing i j with
-  | zero =>
-      simp [pathSum, reversedPathWeight]
-  | succ n ih =>
-      rw [pathSum_succ]
-      simp_rw [ih]
-      simp_rw [Finset.sum_mul]
-      rw [← Fintype.sum_prod_type']
-      apply Fintype.sum_equiv (Fin.consEquiv (fun _ : Fin (n + 1) => Index))
-      intro pair
-      rcases pair with ⟨k, labels⟩
-      change reversedPathWeight M i k labels * M k j =
-        reversedPathWeight M i j (Fin.cons k labels)
-      exact (reversedPathWeight_cons M n i j k labels).symm
-
-/-- The recursive path sum is exactly the corresponding matrix-power entry. -/
-theorem pathSum_eq_pow_apply (M : Matrix Index Index R) (n : ℕ) (i j : Index) :
-    pathSum M n i j = (M ^ n) i j := by
-  induction n generalizing i j with
-  | zero =>
-      simp [pathSum, Matrix.one_apply]
-  | succ n ih =>
-      simp only [pathSum_succ, pow_succ, Matrix.mul_apply]
-      apply Finset.sum_congr rfl
-      intro k _
-      rw [ih i k]
-
-/-- Sum of the weights of all closed length-`n` paths, with the initial label
-included in the finite sum. -/
-def closedPathSum (M : Matrix Index Index R) (n : ℕ) : R :=
-  ∑ i, pathSum M n i i
-
-/-- The trace of a matrix power is the finite sum over closed labelled paths. -/
-theorem trace_pow_eq_closedPathSum (M : Matrix Index Index R) (n : ℕ) :
-    Matrix.trace (M ^ n) = closedPathSum M n := by
-  simp only [Matrix.trace, Matrix.diag_apply, closedPathSum, pathSum_eq_pow_apply]
-
-/-- Expanded form of `trace_pow_eq_closedPathSum`, convenient for rewriting
-under an outer expectation or another linear functional. -/
-theorem trace_pow_eq_sum_pathSum (M : Matrix Index Index R) (n : ℕ) :
-    Matrix.trace (M ^ n) = ∑ i, pathSum M n i i :=
-  trace_pow_eq_closedPathSum M n
-
-/-- A trace is a literal finite sum over a starting label and a tuple of the
-remaining (reverse-ordered) path labels. -/
-theorem trace_pow_eq_sum_reversedPathWeight (M : Matrix Index Index R) (n : ℕ) :
-    Matrix.trace (M ^ n) =
-      ∑ i, ∑ labels : Fin n → Index, reversedPathWeight M i i labels := by
-  rw [trace_pow_eq_sum_pathSum]
-  apply Finset.sum_congr rfl
-  intro i _
-  exact pathSum_eq_sum_reversedPathWeight M n i i
-
-/-- Product-type packaging of the preceding labelled closed-path sum. -/
-theorem trace_pow_eq_sum_closedPathLabels (M : Matrix Index Index R) (n : ℕ) :
-    Matrix.trace (M ^ n) =
-      ∑ labelData : Index × (Fin n → Index),
-        reversedPathWeight M labelData.1 labelData.1 labelData.2 := by
-  rw [trace_pow_eq_sum_reversedPathWeight]
-  exact (Fintype.sum_prod_type'
-    (fun i labels => reversedPathWeight M i i labels)).symm
-end MatrixPaths
 
 section OrderedMatrices
 
@@ -166,19 +49,6 @@ theorem ordered_product_entry {n : ℕ} (A : Fin n → Matrix Index Index R)
       simp only [Fin.consEquiv_apply, orderedPathWeight, Fin.cons_zero]
       simp only [Finset.mul_sum]
       rfl
-
-/-- Trace expansion for a literal ordered list of matrix factors. -/
-theorem trace_list_prod_eq_sum_orderedPathWeight
-    (L : List (Matrix Index Index R)) :
-    Matrix.trace L.prod =
-      ∑ i, ∑ labels : Fin L.length → Index,
-        orderedPathWeight (fun a => L.get a) i i labels := by
-  unfold Matrix.trace
-  apply Finset.sum_congr rfl
-  intro i _
-  change L.prod i i = _
-  simpa only [List.get_eq_getElem, List.ofFn_getElem] using
-    (ordered_product_entry (fun a => L.get a) i i)
 
 theorem trace_ordered_product_eq_sum_closedPathLabels {n : ℕ}
     (A : Fin n → Matrix Index Index R) :
@@ -354,16 +224,6 @@ theorem normalizedTrace_eq_coordinateWordSum (N K n : ℕ) (ω : Sample N K) :
   rw [trace_pow_eq_coordinateWordSum]
   exact (mul_assoc _ _ _).symm
 
-theorem mixedTraceIntegrand_eq_coordinateWordSums {s : ℕ} (N K : ℕ)
-    (n : Fin s → ℕ) (ω : Sample N K) :
-    mixedTraceIntegrand N K n ω =
-      ∏ j, (((lambda K)⁻¹ ^ n j *
-        (Real.sqrt (N : ℝ))⁻¹ ^ (2 * K * n j)) *
-          ∑ labelData : Fin N × (Fin (traceLetters K (n j)).length → Fin N),
-            coordinateWordWeight N K (n j) ω labelData) := by
-  unfold mixedTraceIntegrand
-  simp_rw [normalizedTrace_eq_coordinateWordSum]
-
 /-- Fully expanded finite sum for a product of normalized traces. -/
 theorem mixedTraceIntegrand_eq_sum_coordinateMonomials {s : ℕ} (N K : ℕ)
     (n : Fin s → ℕ) (ω : Sample N K) :
@@ -373,8 +233,9 @@ theorem mixedTraceIntegrand_eq_sum_coordinateMonomials {s : ℕ} (N K : ℕ)
         ∑ labels : ∀ j : Fin s,
             Fin N × (Fin (traceLetters K (n j)).length → Fin N),
           ∏ j, coordinateWordWeight N K (n j) ω (labels j) := by
-  rw [mixedTraceIntegrand_eq_coordinateWordSums, Finset.prod_mul_distrib,
-    Fintype.prod_sum]
+  unfold mixedTraceIntegrand
+  simp_rw [normalizedTrace_eq_coordinateWordSum]
+  rw [Finset.prod_mul_distrib, Fintype.prod_sum]
 
 end TraceExpansion
 end

@@ -1,9 +1,8 @@
 {
   "status": "passed",
   "pages": 33,
-  "authorSourceSha256": "b4eba58d9d0a53375027eba5ab668520e6674f4baece78e2a92a7a7745ba7951",
-  "pdfSha256": "c71c3b14ffad478dad35f85ef843be87a0232a3223da5dab26c36ee7a84506ad",
-  "editorCompile": "passed",
+  "authorSourceSha256": "fbe91cd42a91c3ca656d7bb04a3c9bec1c3f55311386a3a9ee179d02a2e1945c",
+  "pdfSha256": "72a8462ec2b18dd8266c18d6c66a2765820d96cd7816867fe426caac3f0ddaef",
   "latexPdfCompile": "passed",
   "figures": {
     "color-path.svg": "a4d92c53cab2f08bbd2001b3f74a9d6bf7f6c0d8c800a044910f4c3f8e1082ca",

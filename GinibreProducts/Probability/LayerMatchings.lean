@@ -2,6 +2,7 @@ import GinibreProducts.Probability.WickQuotient
 import GinibreProducts.Probability.TraceSlotLayers
 import GinibreProducts.Tails.AlternatingCycles
 import Mathlib.Logic.Equiv.Fin.Rotate
+import Mathlib.Data.Setoid.Basic
 
 /-! # Independent real matchings in successive matrix layers
 
@@ -20,73 +21,36 @@ open WickMatching
 
 variable {A H S : Type*}
 
-abbrev PreservesLayer (M : PerfectMatching (A × H)) : Prop :=
-  ∀ x, (M.partner x).1 = x.1
-
-/-- Glue the independently chosen matching in each layer. -/
-def familyMatching (η : A → PerfectMatching H) : PerfectMatching (A × H) where
-  partner x := (x.1, (η x.1).partner x.2)
-  involutive x := by
-    rcases x with ⟨a, x⟩
-    exact congrArg (fun z => (a, z)) ((η a).involutive x)
-  no_fixed x := by
-    intro h
-    exact (η x.1).no_fixed x.2 (congrArg Prod.snd h)
-
-theorem familyMatching_preserves (η : A → PerfectMatching H) :
-    PreservesLayer (familyMatching η) := fun _ => rfl
-
-/-- Restrict a layer-preserving matching to a particular layer. -/
-def restrictLayer (M : PerfectMatching (A × H)) (hM : PreservesLayer M)
-    (a : A) : PerfectMatching H where
-  partner x := (M.partner (a, x)).2
-  involutive x := by
-    have hp : (a, (M.partner (a, x)).2) = M.partner (a, x) :=
-      Prod.ext (hM (a, x)).symm rfl
-    change (M.partner (a, (M.partner (a, x)).2)).2 = x
-    rw [hp, M.involutive]
-  no_fixed x := by
-    intro hx
-    exact M.no_fixed (a, x) (Prod.ext (hM (a, x)) hx)
-
-/-- A genuine restriction/gluing equivalence, with no count identity assumed. -/
-def independentLayersEquiv :
-    {M : PerfectMatching (A × H) // PreservesLayer M} ≃
-      (A → PerfectMatching H) where
-  toFun M := restrictLayer M.val M.property
-  invFun η := ⟨familyMatching η, familyMatching_preserves η⟩
-  left_inv M := by
+/-- A fibre of the layer coordinate, indexed by the common slot type. -/
+private def layerFiberEquiv (e : S ≃ A × H) (a : A) :
+    {t : S // (e t).1 = a} ≃ H where
+  toFun t := (e t).2
+  invFun h := ⟨e.symm (a, h), congrArg Prod.fst (e.apply_symm_apply (a, h))⟩
+  left_inv t := by
     apply Subtype.ext
-    apply perfectMatching_ext
-    rintro ⟨a, x⟩
-    exact Prod.ext (M.property (a, x)).symm rfl
-  right_inv η := by
-    funext a
-    apply perfectMatching_ext
-    intro x
-    rfl
+    apply e.injective
+    rw [Equiv.apply_symm_apply]
+    exact Prod.ext t.property.symm rfl
+  right_inv h := congrArg Prod.snd (e.apply_symm_apply (a, h))
 
-/-- Transport color preservation to the first coordinate of a product. -/
-def colorProductMatchingEquiv (e : S ≃ A × H) :
-    {M : PerfectMatching S // WickQuotient.ColorCompatible (fun t => (e t).1) M} ≃
-      {M : PerfectMatching (A × H) // PreservesLayer M} where
-  toFun M := ⟨transportMatching e M.val, by
-    intro z
-    change (e (M.val.partner (e.symm z))).1 = z.1
-    have hc := M.property (e.symm z)
-    change (e (e.symm z)).1 = (e (M.val.partner (e.symm z))).1 at hc
-    simpa only [e.apply_symm_apply] using hc.symm⟩
-  invFun M := ⟨transportMatching e.symm M.val, by
-    intro t
-    change (e t).1 = (e (e.symm (M.val.partner (e t)))).1
-    rw [e.apply_symm_apply, M.property (e t)]⟩
-  left_inv M := Subtype.ext (transportMatching_symm_transport e M.val)
-  right_inv M := Subtype.ext (transportMatching_transport_symm e M.val)
-
+/-- Restrict a colour-compatible matching to each fibre of its layer coordinate. -/
 def colorIndependentLayersEquiv (e : S ≃ A × H) :
     {M : PerfectMatching S // WickQuotient.ColorCompatible (fun t => (e t).1) M} ≃
       (A → PerfectMatching H) :=
-  (colorProductMatchingEquiv e).trans independentLayersEquiv
+  (Equiv.subtypeEquivRight (fun _ => forall_congr' (fun _ => eq_comm))).trans
+    ((coordinateMatchingEquiv (fun t => (e t).1)).trans
+      (Equiv.piCongrRight (fun a => perfectMatchingCongr (layerFiberEquiv e a))))
+
+private theorem colorIndependentLayersEquiv_apply_partner (e : S ≃ A × H)
+    (M : {M : PerfectMatching S // WickQuotient.ColorCompatible (fun t => (e t).1) M})
+    (a : A) (h : H) :
+    (colorIndependentLayersEquiv e M a).partner h =
+      (e (M.val.partner (e.symm (a, h)))).2 := rfl
+
+private theorem colorIndependentLayersEquiv_symm_partner (e : S ≃ A × H)
+    (F : A → PerfectMatching H) (t : S) :
+    ((colorIndependentLayersEquiv e).symm F).val.partner t =
+      e.symm ((e t).1, (F (e t).1).partner (e t).2) := rfl
 
 /-- At the upper turn, the two signs of the same factor are joined. -/
 def upperBoundaryMatching : PerfectMatching (H × Bool) where
@@ -175,13 +139,10 @@ def actualColorProductEquiv {s : ℕ} (K : ℕ) (n : Fin s → ℕ) :
     {M : PerfectMatching (TraceExpansion.MixedTraceSlots K n) //
       WickQuotient.traceColorCompatible K n M} ≃
     {M : PerfectMatching (TraceExpansion.MixedTraceSlots K n) //
-      WickQuotient.ColorCompatible (fun t => (TraceExpansion.traceSlotLayersEquiv K n t).1) M} where
-  toFun M := ⟨M.val, fun t => by
-    simpa only [TraceExpansion.traceSlotLayersEquiv_color] using M.property t⟩
-  invFun M := ⟨M.val, fun t => by
-    simpa only [TraceExpansion.traceSlotLayersEquiv_color] using M.property t⟩
-  left_inv _ := Subtype.ext rfl
-  right_inv _ := Subtype.ext rfl
+      WickQuotient.ColorCompatible (fun t => (TraceExpansion.traceSlotLayersEquiv K n t).1) M} :=
+  Equiv.subtypeEquivRight (fun _ => by
+    simp only [WickQuotient.traceColorCompatible, WickQuotient.ColorCompatible,
+      TraceExpansion.traceSlotLayersEquiv_color])
 
 /-- The actual color-compatible real Wick matching is equivalent to one
 independently chosen perfect matching on the signed factors in each layer. -/
@@ -236,20 +197,6 @@ def actualFiniteMatchingChain {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
     (a : Fin (K + 2)) : PerfectMatching (Fin (∑ j, n j) × Bool) :=
   transportMatching (signedFactorLabelsEquiv n) (actualMatchingChain K n M a)
 
-@[simp] theorem actualFiniteMatchingChain_lower {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
-    (M : {M : PerfectMatching (TraceExpansion.MixedTraceSlots K n) //
-      WickQuotient.traceColorCompatible K n M}) (t : Fin (∑ j, n j)) :
-    (actualFiniteMatchingChain K n M 0).partner (t, true) = (finiteFactorNext n t, false) := by
-  simp [actualFiniteMatchingChain, actualMatchingChain, matchingChain_zero,
-    transportMatching, signedFactorLabelsEquiv, lowerBoundaryMatching, finiteFactorNext]
-
-@[simp] theorem actualFiniteMatchingChain_upper {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
-    (M : {M : PerfectMatching (TraceExpansion.MixedTraceSlots K n) //
-      WickQuotient.traceColorCompatible K n M}) (t : Fin (∑ j, n j)) :
-    (actualFiniteMatchingChain K n M (Fin.last (K + 1))).partner (t, false) = (t, true) := by
-  simp [actualFiniteMatchingChain, actualMatchingChain, matchingChain_last,
-    transportMatching, signedFactorLabelsEquiv, upperBoundaryMatching]
-
 @[simp] theorem actualFiniteMatchingChain_middle {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
     (M : {M : PerfectMatching (TraceExpansion.MixedTraceSlots K n) //
       WickQuotient.traceColorCompatible K n M}) (a : Fin K) :
@@ -283,63 +230,35 @@ def endpointSetoid : Setoid (Fin (K + 1) × H) := Relation.EqvGen.setoid (Step �
 
 abbrev Vertex := Quotient (endpointSetoid η)
 
-theorem related_iff (u v : Fin (K + 1) × H) :
-    (endpointSetoid η).r u v ↔
-      u.1 = v.1 ∧ Tails.AlternatingRelated (η u.1.castSucc) (η u.1.succ) u.2 v.2 := by
-  constructor
-  · intro h
-    induction h with
-    | rel u v h => exact ⟨h.1, Relation.EqvGen.rel _ _ h.2⟩
-    | refl u => exact ⟨rfl, Relation.EqvGen.refl _⟩
-    | symm u v _ ih =>
-        rcases u with ⟨a, x⟩
-        rcases v with ⟨b, y⟩
-        obtain ⟨h, hxy⟩ := ih
-        cases h
-        exact ⟨rfl, Relation.EqvGen.symm _ _ hxy⟩
-    | trans u v w _ _ ih₁ ih₂ =>
-        rcases u with ⟨a, x⟩
-        rcases v with ⟨b, y⟩
-        rcases w with ⟨c, z⟩
-        obtain ⟨h₁, hxy⟩ := ih₁
-        obtain ⟨h₂, hyz⟩ := ih₂
-        cases h₁
-        cases h₂
-        exact ⟨rfl, Relation.EqvGen.trans _ _ _ hxy hyz⟩
-  · rcases u with ⟨a, x⟩
-    rcases v with ⟨b, y⟩
-    rintro ⟨hab, h⟩
-    cases hab
-    change Tails.AlternatingRelated (η a.castSucc) (η a.succ) x y at h
-    induction h with
-    | rel x y h => exact Relation.EqvGen.rel _ _ ⟨rfl, h⟩
-    | refl x => exact Relation.EqvGen.refl _
-    | symm x y _ ih => exact Relation.EqvGen.symm _ _ ih
-    | trans x y z _ _ ih₁ ih₂ => exact Relation.EqvGen.trans _ _ _ ih₁ ih₂
-
-/-- Vertex classes in a layered chain are precisely adjacent alternating
-components, with their layer retained. -/
+/-- The generated endpoint relation is the kernel of the adjacent-component map. -/
 def vertexEquiv : Vertex η ≃
-    (Σ a : Fin (K + 1), Tails.AlternatingComponent (η a.castSucc) (η a.succ)) where
-  toFun := Quotient.lift
-    (fun u => ⟨u.1, Quotient.mk _ u.2⟩)
-    (by
-      intro u v h
-      obtain ⟨hab, hxy⟩ := (related_iff η u v).mp h
-      rcases u with ⟨a, x⟩
-      rcases v with ⟨b, y⟩
-      cases hab
-      exact congrArg (Sigma.mk a) (Quotient.sound hxy))
-  invFun q :=
-    Quotient.lift (fun x => Quotient.mk _ (q.1, x))
-      (by intro x y h; exact Quotient.sound ((related_iff η _ _).mpr ⟨rfl, h⟩)) q.2
-  left_inv q := by
-    induction q using Quotient.inductionOn with
-    | _ u => rfl
-  right_inv q := by
-    rcases q with ⟨a, q⟩
-    induction q using Quotient.inductionOn with
-    | _ x => rfl
+    (Σ a : Fin (K + 1), Tails.AlternatingComponent (η a.castSucc) (η a.succ)) := by
+  let component (u : Fin (K + 1) × H) :
+      Σ a : Fin (K + 1), Tails.AlternatingComponent (η a.castSucc) (η a.succ) :=
+    ⟨u.1, Quotient.mk _ u.2⟩
+  have hle : endpointSetoid η ≤ Setoid.ker component := by
+    apply Setoid.eqvGen_le
+    rintro ⟨a, x⟩ ⟨b, y⟩ ⟨hab, hxy⟩
+    cases hab
+    exact congrArg (Sigma.mk a) (Quotient.sound (Relation.EqvGen.rel _ _ hxy))
+  have hker : ∀ u v, (endpointSetoid η).r u v ↔ (Setoid.ker component).r u v := by
+    rintro ⟨a, x⟩ ⟨b, y⟩
+    refine ⟨Setoid.le_def.mp hle, ?_⟩
+    intro h
+    have hab : a = b := congrArg Sigma.fst h
+    cases hab
+    have hxy : Tails.AlternatingRelated (η a.castSucc) (η a.succ) x y := by
+      apply @Quotient.exact H (Tails.alternatingSetoid (η a.castSucc) (η a.succ)) x y
+      exact sigma_mk_injective (β := fun i : Fin (K + 1) =>
+        Tails.AlternatingComponent (η i.castSucc) (η i.succ)) h
+    let lift : Quot (Tails.AlternatingStep (η a.castSucc) (η a.succ)) → Quot (Step η) :=
+      Quot.map (fun z => (a, z)) (fun {_ _} hz => ⟨rfl, hz⟩)
+    exact Quot.eqvGen_exact (congrArg lift (Quot.eqvGen_sound hxy))
+  have hsurj : Function.Surjective component := by
+    rintro ⟨a, q⟩
+    obtain ⟨x, rfl⟩ := Quotient.exists_rep q
+    exact ⟨(a, x), rfl⟩
+  exact (Quotient.congrRight hker).trans (Setoid.quotientKerEquivOfSurjective component hsurj)
 
 theorem vertexCount_eq [Finite H] :
     Nat.card (Vertex η) =

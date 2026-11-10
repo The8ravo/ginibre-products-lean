@@ -12,52 +12,25 @@ variable {α β : Type} {M : FlagMap α} {N : FlagMap β} (e : FlagIso M N)
 
 def pullSuppressionData (D : N.LocalSuppressionData) : M.LocalSuppressionData where
   center f := D.center (e.equiv f)
-  stable1 f := by
-    rw [e.map1]
-    exact D.stable1 _
-  stable2 f := by
-    rw [e.map2]
-    exact D.stable2 _
-  external f hf := by
-    rw [e.map0]
-    exact D.external _ hf
-  commute12 f hf := by
-    apply e.equiv.injective
-    simp only [e.map1, e.map2]
-    exact D.commute12 _ hf
-  separated12 f hf h := by
-    apply D.separated12 _ hf
-    have hh := congrArg e.equiv h
-    simpa only [e.map1, e.map2] using hh
+  stable1 f := by simpa only [e.map1] using D.stable1 (e.equiv f)
+  stable2 f := by simpa only [e.map2] using D.stable2 (e.equiv f)
+  external f hf := by simpa only [e.map0] using D.external (e.equiv f) hf
+  commute12 f hf := e.equiv.injective (by simpa only [e.map1, e.map2] using D.commute12 _ hf)
+  separated12 f hf h := D.separated12 _ hf (by simpa only [e.map1, e.map2] using congrArg e.equiv h)
 
 @[simp] theorem pullSuppressionData_center (D : N.LocalSuppressionData) (f : α) :
     (e.pullSuppressionData D).center f ↔ D.center (e.equiv f) := Iff.rfl
 
 def pullSuppressionAliveEquiv (D : N.LocalSuppressionData) :
-    (e.pullSuppressionData D).Alive ≃ D.Alive where
-  toFun f := ⟨e.equiv f.val, f.property⟩
-  invFun f := ⟨e.equiv.symm f.val, by
-    change ¬ D.center (e.equiv (e.equiv.symm f.val))
-    simpa only [e.equiv.apply_symm_apply] using f.property⟩
-  left_inv f := Subtype.ext (e.equiv.symm_apply_apply f.val)
-  right_inv f := Subtype.ext (e.equiv.apply_symm_apply f.val)
+    (e.pullSuppressionData D).Alive ≃ D.Alive :=
+  e.equiv.subtypeEquivOfSubtype (p := fun f => ¬ D.center f)
 
 theorem pullSuppressionData_raw0 (D : N.LocalSuppressionData) (f : α) :
     e.equiv ((e.pullSuppressionData D).raw0 f) = D.raw0 (e.equiv f) := by
   classical
-  by_cases hc : D.center (N.r0 (e.equiv f))
-  · have hc' : (e.pullSuppressionData D).center (M.r0 f) := by
-      change D.center (e.equiv (M.r0 f))
-      rw [e.map0]
-      exact hc
-    rw [(e.pullSuppressionData D).raw0_of_center f hc', D.raw0_of_center _ hc]
-    simp only [e.map0, e.map1]
-  · have hc' : ¬ (e.pullSuppressionData D).center (M.r0 f) := by
-      change ¬ D.center (e.equiv (M.r0 f))
-      rw [e.map0]
-      exact hc
-    rw [(e.pullSuppressionData D).raw0_of_not_center f hc', D.raw0_of_not_center _ hc]
-    exact e.map0 f
+  by_cases h : D.center (N.r0 (e.equiv f))
+  · simp [FlagMap.LocalSuppressionData.raw0, e.map0, e.map1, h]
+  · simp [FlagMap.LocalSuppressionData.raw0, e.map0, h]
 
 /-- The actual new endpoint, corner, and strip moves all commute with the chart. -/
 def pullSuppressionFlagIso (D : N.LocalSuppressionData) :
@@ -79,13 +52,17 @@ private theorem supportingVertex_pull_iff (d : M.toMultigraph.Dart)
     (v : N.toMultigraph.Vertex) :
     M.toMultigraph.vertex d = e.vertexEquiv.symm v ↔
       N.toMultigraph.vertex (e.halfedgeEquiv d) = v := by
-  constructor
-  · intro h
-    exact (e.halfedgeVertex_compat d).symm.trans
-      ((congrArg e.vertexEquiv h).trans (e.vertexEquiv.apply_symm_apply v))
-  · intro h
-    exact e.vertexEquiv.injective ((e.halfedgeVertex_compat d).trans
-      (h.trans (e.vertexEquiv.apply_symm_apply v).symm))
+  change M.halfedgeVertex d = e.vertexEquiv.symm v ↔ N.halfedgeVertex (e.halfedgeEquiv d) = v
+  rw [e.vertexEquiv.eq_symm_apply, e.halfedgeVertex_compat]
+
+private theorem supportingVertex_flip_pull_iff (d : N.toMultigraph.Dart)
+    (v : N.toMultigraph.Vertex) :
+    M.toMultigraph.vertex (M.toMultigraph.edgeFlip (e.halfedgeEquiv.symm d)) =
+      e.vertexEquiv.symm v ↔ N.toMultigraph.vertex (N.toMultigraph.edgeFlip d) = v := by
+  rw [e.supportingVertex_pull_iff]
+  change N.halfedgeVertex (e.halfedgeEquiv (M.halfedgeFlip (e.halfedgeEquiv.symm d))) = v ↔
+    N.halfedgeVertex (N.halfedgeFlip d) = v
+  rw [e.halfedgeFlip_compat, e.halfedgeEquiv.apply_symm_apply]
 
 /-- The exact two incidences and their external endpoints pull back with
 the same flag isomorphism as the local splice. -/
@@ -97,31 +74,10 @@ def pullSuppressionIncidence (E : FiniteMultigraph.SuppressionData N.toMultigrap
   distinct h := E.distinct (e.halfedgeEquiv.symm.injective h)
   incident d := by
     rw [e.supportingVertex_pull_iff, E.incident]
-    constructor
-    · rintro (h | h)
-      · exact Or.inl (e.halfedgeEquiv.injective
-          (h.trans (e.halfedgeEquiv.apply_symm_apply E.left).symm))
-      · exact Or.inr (e.halfedgeEquiv.injective
-          (h.trans (e.halfedgeEquiv.apply_symm_apply E.right).symm))
-    · rintro (rfl | rfl)
-      · exact Or.inl (e.halfedgeEquiv.apply_symm_apply E.left)
-      · exact Or.inr (e.halfedgeEquiv.apply_symm_apply E.right)
-  left_external h := by
-    apply E.left_external
-    have hh := (e.supportingVertex_pull_iff
-      (M.toMultigraph.edgeFlip (e.halfedgeEquiv.symm E.left)) E.center).mp h
-    change N.halfedgeVertex
-      (e.halfedgeEquiv (M.halfedgeFlip (e.halfedgeEquiv.symm E.left))) = E.center at hh
-    rw [e.halfedgeFlip_compat, e.halfedgeEquiv.apply_symm_apply] at hh
-    exact hh
-  right_external h := by
-    apply E.right_external
-    have hh := (e.supportingVertex_pull_iff
-      (M.toMultigraph.edgeFlip (e.halfedgeEquiv.symm E.right)) E.center).mp h
-    change N.halfedgeVertex
-      (e.halfedgeEquiv (M.halfedgeFlip (e.halfedgeEquiv.symm E.right))) = E.center at hh
-    rw [e.halfedgeFlip_compat, e.halfedgeEquiv.apply_symm_apply] at hh
-    exact hh
+    exact or_congr (e.halfedgeEquiv.apply_eq_iff_eq_symm_apply (x := d) (y := E.left))
+      (e.halfedgeEquiv.apply_eq_iff_eq_symm_apply (x := d) (y := E.right))
+  left_external h := E.left_external ((e.supportingVertex_flip_pull_iff E.left E.center).mp h)
+  right_external h := E.right_external ((e.supportingVertex_flip_pull_iff E.right E.center).mp h)
 
 theorem pullSuppressionIncidence_center (D : N.LocalSuppressionData)
     (E : FiniteMultigraph.SuppressionData N.toMultigraph)
@@ -131,15 +87,7 @@ theorem pullSuppressionIncidence_center (D : N.LocalSuppressionData)
       (Quotient.mk M.vertexSetoid f : M.Vertex) = (e.pullSuppressionIncidence E).center := by
   change D.center (e.equiv f) ↔
     (Quotient.mk M.vertexSetoid f : M.Vertex) = e.vertexEquiv.symm E.center
-  rw [hcenter]
-  constructor
-  · intro h
-    apply e.vertexEquiv.injective
-    rw [e.vertexEquiv.apply_symm_apply]
-    exact h
-  · intro h
-    have hh := congrArg e.vertexEquiv h
-    simpa only [e.vertexEquiv_mk, e.vertexEquiv.apply_symm_apply] using hh
+  rw [hcenter, e.vertexEquiv.eq_symm_apply, e.vertexEquiv_mk]
 
 end Incidence
 end

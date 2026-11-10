@@ -2,8 +2,7 @@ import GinibreProducts.Estimates.QuarterBinomial
 import GinibreProducts.Estimates.SingularConvolution
 
 /-! Exact generalized-binomial majorants for singular face convolutions.
-The first bound is valid for every number of singular factors.  The second
-retains the factorial denominator needed when that number grows. -/
+The bound is valid for every number of singular factors. -/
 
 set_option autoImplicit false
 
@@ -44,68 +43,6 @@ theorem singularFaceConvolution_le_generalizedQuarterCoeff (s n : ℕ) :
       _ = 4 ^ (s + 1) * generalizedQuarterCoeff (s + 1) n := by
         rw [← generalizedQuarterCoeff_add 1 s n]
         simp only [Nat.add_comm]
-
-/-- Growing-factor estimate with an explicit factorial denominator.
-The residue `r` is the number of unmatched quarter exponents, and is less
-than four. -/
-theorem singularFaceConvolution_factorial_bound
-    (q r n : ℕ) (hq : 1 ≤ q) (hr : r < 4) :
-    singularFaceConvolution (4 * q + r) n ≤
-      2 * (4 : ℝ) ^ (4 * q + r) *
-        (((n + q : ℕ) : ℝ) ^ (q - 1) / ((q - 1).factorial : ℝ)) *
-          (((n + q : ℕ) : ℝ) ^ ((r : ℝ) / 4)) := by
-  have hgen := generalizedQuarterCoeff_factorial_bound q r n hq hr
-  have hfirst := singularFaceConvolution_le_generalizedQuarterCoeff
-    (4 * q + r) n
-  have hmul := mul_le_mul_of_nonneg_left hgen
-    (pow_nonneg (by norm_num : (0 : ℝ) ≤ 4) (4 * q + r))
-  calc
-    singularFaceConvolution (4 * q + r) n ≤
-        (4 : ℝ) ^ (4 * q + r) * generalizedQuarterCoeff (4 * q + r) n := hfirst
-    _ ≤ (4 : ℝ) ^ (4 * q + r) *
-          (2 * (((n + q : ℕ) : ℝ) ^ (q - 1) / ((q - 1).factorial : ℝ)) *
-            (((n + q : ℕ) : ℝ) ^ ((r : ℝ) / 4))) := hmul
-    _ = 2 * (4 : ℝ) ^ (4 * q + r) *
-          (((n + q : ℕ) : ℝ) ^ (q - 1) / ((q - 1).factorial : ℝ)) *
-            (((n + q : ℕ) : ℝ) ^ ((r : ℝ) / 4)) := by ring
-
-/-- The same estimate in the shifted envelope used by the regular-side
-stability theorem.  Every parameter in this inequality is explicit. -/
-theorem singularFaceConvolution_shifted_factorial_bound
-    (q r n : ℕ) (hq : 1 ≤ q) (hr : r < 4) :
-    singularFaceConvolution (4 * q + r) n ≤
-      (2 * (4 : ℝ) ^ (4 * q + r) / ((q - 1).factorial : ℝ)) *
-        shiftedFractionalWeight q ((q : ℝ) - 1 + (r : ℝ) / 4) n := by
-  let B : ℝ := ((n + q : ℕ) : ℝ)
-  have hB : 0 < B := by
-    dsimp [B]
-    exact_mod_cast (by omega : 0 < n + q)
-  have hexp : B ^ (q - 1) * B ^ ((r : ℝ) / 4) =
-      B ^ ((q : ℝ) - 1 + (r : ℝ) / 4) := by
-    calc
-      B ^ (q - 1) * B ^ ((r : ℝ) / 4) =
-          B ^ (((q - 1 : ℕ) : ℝ)) * B ^ ((r : ℝ) / 4) := by
-            rw [Real.rpow_natCast]
-      _ = B ^ (((q - 1 : ℕ) : ℝ) + (r : ℝ) / 4) :=
-        (Real.rpow_add hB _ _).symm
-      _ = B ^ ((q : ℝ) - 1 + (r : ℝ) / 4) := by
-        congr 1
-        rw [Nat.cast_sub hq]
-        norm_num
-  have hraw := singularFaceConvolution_factorial_bound q r n hq hr
-  change singularFaceConvolution (4 * q + r) n ≤
-    2 * (4 : ℝ) ^ (4 * q + r) * (B ^ (q - 1) / ((q - 1).factorial : ℝ)) *
-      B ^ ((r : ℝ) / 4) at hraw
-  calc
-    singularFaceConvolution (4 * q + r) n ≤
-        2 * (4 : ℝ) ^ (4 * q + r) * (B ^ (q - 1) / ((q - 1).factorial : ℝ)) *
-          B ^ ((r : ℝ) / 4) := hraw
-    _ = (2 * (4 : ℝ) ^ (4 * q + r) / ((q - 1).factorial : ℝ)) *
-          (B ^ (q - 1) * B ^ ((r : ℝ) / 4)) := by ring
-    _ = (2 * (4 : ℝ) ^ (4 * q + r) / ((q - 1).factorial : ℝ)) *
-          shiftedFractionalWeight q ((q : ℝ) - 1 + (r : ℝ) / 4) n := by
-      rw [hexp]
-      simp only [shiftedFractionalWeight, B, Nat.cast_add]
 
 end
 

@@ -29,11 +29,8 @@ lemma one_le_factorSuccessorRatio_le_two {K : ℕ} (hK : 0 < K) :
       ((K : ℝ) + 1) / (K : ℝ) ≤ 2 := by
   have hk : (0 : ℝ) < K := Nat.cast_pos.mpr hK
   have hk1 : (1 : ℝ) ≤ K := by exact_mod_cast hK
-  constructor
-  · apply (le_div_iff₀ hk).mpr
-    linarith
-  · apply (div_le_iff₀ hk).mpr
-    linarith
+  rw [le_div_iff₀ hk, div_le_iff₀ hk]
+  constructor <;> linarith
 
 /-- The dimension ratio multiplied by the three-halves power of the edge scale
 lies between the fixed constants `sqrt 2` and `4`. -/
@@ -42,10 +39,7 @@ lemma factorRatio_mul_edgeScale_threeHalves_bounds {N K : ℕ}
     Real.sqrt 2 ≤ (((K : ℝ) + 1) / (N : ℝ)) * edgeScale N K ^ (3 / 2 : ℝ) ∧
       (((K : ℝ) + 1) / (N : ℝ)) * edgeScale N K ^ (3 / 2 : ℝ) ≤ 4 := by
   have ha := edgeScale_pos hN hK
-  have hb : 0 < ((K : ℝ) + 1) / (N : ℝ) := by positivity
-  have hr : 0 ≤ (((K : ℝ) + 1) / (N : ℝ)) *
-      edgeScale N K ^ (3 / 2 : ℝ) :=
-    (mul_pos hb (Real.rpow_pos_of_pos ha _)).le
+  have hr : 0 ≤ (((K : ℝ) + 1) / (N : ℝ)) * edgeScale N K ^ (3 / 2 : ℝ) := by positivity
   have hpow : (edgeScale N K ^ (3 / 2 : ℝ)) ^ 2 = edgeScale N K ^ 3 := by
     rw [← Real.rpow_natCast, ← Real.rpow_mul ha.le]
     norm_num
@@ -73,24 +67,9 @@ theorem factorRatio_edgeScale_bounds {N K : ℕ} (hN : 0 < N) (hK : 0 < K) :
       ((K : ℝ) + 1) / (N : ℝ) ≤
         4 * edgeScale N K ^ (-3 / 2 : ℝ) := by
   have ha := edgeScale_pos hN hK
-  have ht : 0 ≤ edgeScale N K ^ (-3 / 2 : ℝ) := (Real.rpow_pos_of_pos ha _).le
-  have hinv : edgeScale N K ^ (3 / 2 : ℝ) *
-      edgeScale N K ^ (-3 / 2 : ℝ) = 1 := by
-    rw [← Real.rpow_add ha]
-    norm_num
-  have hid : ((((K : ℝ) + 1) / (N : ℝ)) * edgeScale N K ^ (3 / 2 : ℝ)) *
-      edgeScale N K ^ (-3 / 2 : ℝ) = ((K : ℝ) + 1) / (N : ℝ) := by
-    rw [mul_assoc, hinv, mul_one]
-  obtain ⟨hlo, hhi⟩ := factorRatio_mul_edgeScale_threeHalves_bounds hN hK
-  constructor
-  · calc
-      _ ≤ ((((K : ℝ) + 1) / (N : ℝ)) * edgeScale N K ^ (3 / 2 : ℝ)) *
-          edgeScale N K ^ (-3 / 2 : ℝ) := mul_le_mul_of_nonneg_right hlo ht
-      _ = _ := hid
-  · calc
-      _ = ((((K : ℝ) + 1) / (N : ℝ)) * edgeScale N K ^ (3 / 2 : ℝ)) *
-          edgeScale N K ^ (-3 / 2 : ℝ) := hid.symm
-      _ ≤ _ := mul_le_mul_of_nonneg_right hhi ht
+  have hp : 0 < edgeScale N K ^ (3 / 2 : ℝ) := by positivity
+  simpa only [neg_div, Real.rpow_neg ha.le, ← div_eq_mul_inv, div_le_iff₀ hp, le_div_iff₀ hp] using
+    factorRatio_mul_edgeScale_threeHalves_bounds hN hK
 
 end
 end GinibreProducts

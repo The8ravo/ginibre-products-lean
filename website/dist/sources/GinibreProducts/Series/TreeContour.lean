@@ -13,9 +13,7 @@ an independently marked corner.  Compatibility with a periodic colored word
 is transported at the same time.
 
 `GinibreContour` uses the literal triangular color word, with opposite arrows
-on paired sides.  Its zero-period member is the single trivial tree.  The
-equivalence with the ordered trees in `DecoratedTrees` and the first-branch
-spine decomposition are separate obligations; neither is assumed here.
+on paired sides.  Its zero-period member is the single trivial tree.
 -/
 
 set_option autoImplicit false

@@ -1,7 +1,7 @@
-import GinibreProducts.Ribbon.CyclePacketWordRigidity
 import GinibreProducts.Ribbon.CyclePacketRoot
 import GinibreProducts.Ribbon.BoundaryExpansionChartUniqueness
 import GinibreProducts.Ribbon.PartialSignedContours
+import GinibreProducts.Ribbon.FlagConnectivity
 
 /-! # All actual packet data are determined by the original rooted matching -/
 
@@ -74,18 +74,6 @@ theorem traceChart_mark_index (j : Fin (faceCount τ)) :
   rcases P with ⟨N, W, p, hlower, hpowers⟩
   subst n
   exact p.chosen_mark_index j
-
-/-- The full inverse circuit, including all inserted occurrences, takes
-the chosen peak back to position zero on its original labelled face. -/
-theorem traceChart_start (j : Fin (faceCount τ)) :
-    P.traceChart.slots
-      (((boundaryExpandNext (P.word.length τ P.packet.sizes)
-        (P.word.orientation τ).boundaryStep).symm^[K]) (P.packet.marks j).val) =
-      (traceFaceMark K n j
-        (traceWordLength_pos_of_pos K n (NeZero.pos K) P.powers_pos j)).1 := by
-  rcases P with ⟨N, W, p, hlower, hpowers⟩
-  subst n
-  exact p.chart_start j
 
 end RootedPacketAt
 
@@ -173,6 +161,20 @@ private theorem packet_eq_of_originalFlags {N : ℕ} (W : HeightWord K N)
   cases hmarks
   rfl
 
+/-- Compare two cycle charts in the same extraction of the original matching. -/
+private theorem compareExtractedCycles
+    {A B : TraceZeroCore.Matching K n} {α β : Type}
+    {C : FlagMap α} {D : FlagMap β} (h : A = B) (hn : ∀ j, 0 < n j)
+    (e : FlagIso C (TraceZeroCore.extract A (RootedPacketAt.faceCount_pos (τ := τ)) (NeZero.pos K) hn).core.map)
+    (g : FlagIso D (TraceZeroCore.extract B (RootedPacketAt.faceCount_pos (τ := τ)) (NeZero.pos K) hn).core.map) :
+    ∃ i : FlagIso C D, ∀ f,
+      (TraceZeroCore.extract B (RootedPacketAt.faceCount_pos (τ := τ)) (NeZero.pos K) hn).transport.inclusion
+        (g.equiv (i.equiv f)) =
+      (TraceZeroCore.extract A (RootedPacketAt.faceCount_pos (τ := τ)) (NeZero.pos K) hn).transport.inclusion
+        (e.equiv f) := by
+  subst B
+  exact ⟨e.trans g.symm, fun f => congrArg _ (g.equiv.apply_symm_apply (e.equiv f))⟩
+
 namespace RootedPacketAt
 
 variable (P Q : RootedPacketAt K τ n)
@@ -182,21 +184,56 @@ recovered from the matching and the literal chosen lower-root occurrence. -/
 theorem ext_of_matching_root (hM : P.matching = Q.matching)
     (hroot : P.originalFlag (CycleClosure.cycleRoot P.word.length_pos) =
       Q.originalFlag (CycleClosure.cycleRoot Q.word.length_pos)) : P = Q := by
-  have hN := P.length_eq_of_matching Q hM
-  have hW := P.word_heq_of_matching_root Q hM hroot
-  have hflags := P.originalFlag_congr_of_root Q hM hroot
+  have hzero : P.zeroMatching = Q.zeroMatching :=
+    Subtype.ext (Subtype.ext (Subtype.ext hM))
+  obtain ⟨i, hi⟩ := compareExtractedCycles hzero P.powers_pos
+    P.canonicalCycleIso Q.canonicalCycleIso
+  have hflagsImage (f : CycleFlagCoordinates.Flag P.length) :
+      Q.originalFlag (i.equiv f) = P.originalFlag f :=
+    (Q.canonicalCycleIso_inclusion (i.equiv f)).symm.trans
+      ((hi f).trans (P.canonicalCycleIso_inclusion f))
+  have hN := Fintype.card_congr i.incidenceEquiv.vertices
+  rw [CycleClosure.cycleMap_vertex_card, CycleClosure.cycleMap_vertex_card] at hN
   rcases P with ⟨N, W, p, hl, hp⟩
   rcases Q with ⟨N', V, q, hl', hq⟩
   change N = N' at hN
   subst N'
-  have hword : W = V := eq_of_heq hW
+  let P : RootedPacketAt K τ n := ⟨N, W, p, hl, hp⟩
+  let Q : RootedPacketAt K τ n := ⟨N, V, q, hl', hq⟩
+  let root := CycleClosure.cycleRoot W.length_pos
+  have hfixed : i.equiv root = root := by
+    apply Q.canonicalCycleIso.equiv.injective
+    apply Q.canonical.transport.inclusion.injective
+    rw [Q.canonicalCycleIso_inclusion, Q.canonicalCycleIso_inclusion, hflagsImage]
+    exact hroot
+  have hid := (CycleClosure.cycleMap W.length_pos τ).automorphism_eq_refl_of_fixed
+    ((CycleClosure.cycleMap W.length_pos τ).system_connected_of_toMultigraph_connected
+      (CycleClosure.cycleMap_connected W.length_pos τ)) i.equiv i.map0 i.map1 i.map2 root hfixed
+  have hflags (f : CycleFlagCoordinates.Flag N) : Q.originalFlag f = P.originalFlag f := by
+    have hf := Equiv.congr_fun hid f
+    change i.equiv f = f at hf
+    exact (congrArg Q.originalFlag hf).symm.trans (hflagsImage f)
+  have hword : W = V := by
+    have hcolors : W.colors = V.colors := by
+      funext z
+      letI : NeZero N := ⟨Nat.ne_of_gt W.length_pos⟩
+      let j : Fin N := ⟨z.val, ZMod.val_lt z⟩
+      have hlevel : (W.level j).val = (V.level j).val := by
+        let f : CycleFlagCoordinates.Flag N := (j, false, false)
+        calc
+          _ = traceFlagLevelNat K n P.matching (P.originalFlag f) :=
+            (P.originalFlag_level f).symm
+          _ = traceFlagLevelNat K n Q.matching (Q.originalFlag f) := by
+            rw [hflags, hM]
+          _ = _ := Q.originalFlag_level f
+      apply Fin.ext
+      simpa only [HeightWord.level, HeightWord.position, j, ZMod.natCast_zmod_val] using hlevel
+    cases W
+    cases V
+    cases hcolors
+    rfl
   subst V
-  have hflags' : ∀ f : CycleFlagCoordinates.Flag N,
-      RootedPacketAt.originalFlag (⟨N, W, q, hl, hq⟩ : RootedPacketAt K τ n) f =
-      RootedPacketAt.originalFlag (⟨N, W, p, hl, hp⟩ : RootedPacketAt K τ n) f := by
-    intro f
-    exact hflags f
-  have hpacket := packet_eq_of_originalFlags W hl p q hp hq hM hflags'
+  have hpacket := packet_eq_of_originalFlags W hl p q hp hq hM hflags
   cases hpacket
   rfl
 

@@ -8,7 +8,7 @@ import GinibreProducts.Ribbon.SuppressionSubdivisionExtraction
 One actual outward chain is selected per paired edge.  The same suppression
 history forces the other raw-side word and the reversed word at the other
 graph endpoint.  Consequently the independent subdivision recovers every
-original chain height and every individual retained raw endpoint sign.
+original chain height.
 -/
 
 set_option autoImplicit false
@@ -72,18 +72,8 @@ private def pairHolonomy (a : A.core.retained.orientation.StartFlag) : Bool :=
   (A.core.retained.orientation.startPairing A.reducedRaw).edgeHolonomy a
 
 private theorem pairHolonomy_eq (a : A.core.retained.orientation.StartFlag) :
-    A.pairHolonomy a = A.core.retained.orientation.endpoint (A.core.retained.map.r2 a.val) := by
-  unfold pairHolonomy SignedPairing.edgeHolonomy
-  rw [FaceOrientation.startPairing_transpose, FaceOrientation.startPairing_transpose,
-    FaceOrientation.startPairing_partner_val]
-  cases he : A.core.retained.orientation.endpoint (A.core.retained.map.r2 a.val) with
-  | false =>
-      rw [InvolutionPairColoring.start_of_false _ _ he, A.reducedRaw.strip]
-      cases A.reducedRaw.raw a.val <;> rfl
-  | true =>
-      rw [InvolutionPairColoring.start_of_true _ _ he, A.reducedRaw.along,
-        A.reducedRaw.strip]
-      cases A.reducedRaw.raw a.val <;> rfl
+    A.pairHolonomy a = A.core.retained.orientation.endpoint (A.core.retained.map.r2 a.val) :=
+  A.core.retained.orientation.startPairing_edgeHolonomy A.reducedRaw a
 
 private theorem pairedWidth (a : A.core.retained.orientation.StartFlag) :
     A.core.openLength (A.pairedStart a) = A.core.openLength a :=
@@ -399,70 +389,6 @@ theorem wordPlan_dartHeight_eq_outwardWord (d : (representative q).map.Halfedge)
           (presentation q).pairEndpoint e true :=
         (presentation q).partner_pairEndpoint e false
       exact hp.symm.trans (congrArg (fun d => (A.outwardWord (d, b)).extend i) he)
-
-private theorem traceRaw_eq_levels (f : MixedTraceSlots K n × Bool) :
-    A.originalRaw.raw f =
-      decide (traceFlagLevelNat K n A.original.val.val.val
-        ((traceFlagMap K n A.original.val.val.val).r0 f) <
-          traceFlagLevelNat K n A.original.val.val.val f) := by
-  rcases f with ⟨a, b⟩
-  change Bool.xor b (traceTranspose K n a) =
-    decide ((slotColor K n a).val + Bool.toNat (Bool.xor (!b) (traceTranspose K n a)) <
-      (slotColor K n a).val + Bool.toNat (Bool.xor b (traceTranspose K n a)))
-  cases b <;> cases traceTranspose K n a <;> simp
-
-private theorem prunedRaw_eq_levels (f : A.core.pruning.core.Flag) :
-    A.prunedRaw.raw f =
-      decide ((A.core.coreFlagLevel (A.core.pruning.core.map.r0 f)).val <
-        (A.core.coreFlagLevel f).val) := by
-  change A.originalRaw.raw (A.core.pruning.transport.inclusion f) =
-    decide ((A.core.pruning.transport.traceVertexLevel A.core.pruning.compatible
-      (Quotient.mk _ (A.core.pruning.core.map.r0 f))).val <
-        (A.core.pruning.transport.traceVertexLevel A.core.pruning.compatible
-          (Quotient.mk _ f)).val)
-  rw [A.core.pruning.transport.traceVertexLevel_mk,
-    A.core.pruning.transport.traceVertexLevel_mk, A.core.pruning.transport.along]
-  exact A.traceRaw_eq_levels (A.core.pruning.transport.inclusion f)
-
-/-- The original individual raw sign is recovered from the actual outward
-word at that same retained flag. -/
-theorem originalRaw_eq_outwardWord (f : (presentation q).Flag) :
-    ((traceSignedPairing K n A.original.val.val.val).rawColoring (traceNext K n)).raw
-        (A.originalFlag f) =
-      decide ((A.outwardWord f).extend 1 < (A.outwardWord f).extend 0) := by
-  change A.prunedRaw.raw (A.core.partialTransport.inclusion (A.pullFlag f)) =
-    decide ((A.core.outwardChainWord (A.pullFlag f)).extend 1 <
-      (A.core.outwardChainWord (A.pullFlag f)).extend 0)
-  rw [A.prunedRaw_eq_levels, A.core.outwardChainWord_one, Word.extend_zero,
-    A.core.outwardChainWord_zero, A.core.retainedVertexLevel_mk]
-
-/-- Every inserted raw endpoint equals the individual original raw role,
-including either Boolean flag and either graph endpoint. -/
-theorem wordPlan_raw_endpoint
-    (O : FaceOrientation (presentation q).flagMap)
-    (S : RawEndpointColoring (presentation q).flagMap)
-    (d : (representative q).map.Halfedge) (b : Bool) :
-    (A.wordPlan.levelData O S).rawColoring.raw (A.wordPlan.endpointEmbedding O S (d, b)) =
-      ((traceSignedPairing K n A.original.val.val.val).rawColoring (traceNext K n)).raw
-        (A.originalFlag (d, b)) := by
-  rw [A.wordPlan.raw_eq_outwardSign O S]
-  unfold EdgeSubdivisionColors.Plan.outwardSign
-  have hpos : 0 < A.wordPlan.dartLength d := A.wordPlan.positive _
-  rw [A.wordPlan_dartHeight_eq_outwardWord d b 1 hpos,
-    A.wordPlan_dartHeight_eq_outwardWord d b 0 (Nat.zero_le _),
-    ← A.originalRaw_eq_outwardWord (d, b)]
-
-theorem wordPlan_endpoint_level
-    (O : FaceOrientation (presentation q).flagMap)
-    (S : RawEndpointColoring (presentation q).flagMap)
-    (f : (presentation q).Flag) :
-    (A.wordPlan.levelData O S).level
-        (Quotient.mk (A.wordPlan.subdivision O S).map.vertexSetoid
-          (A.wordPlan.endpointEmbedding O S f)) =
-      A.core.retainedVertexLevel
-        (Quotient.mk A.core.retained.map.vertexSetoid (A.pullFlag f)) := by
-  rw [A.wordPlan.levelData_endpoint O S]
-  exact (A.retainedVertexLevel_pullFlag f).symm
 
 end
 end GinibreProducts.Ribbon.TraceRetainedClassFibre.PresentedMatching

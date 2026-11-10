@@ -1,5 +1,5 @@
 import GinibreProducts.Ribbon.FirstReturn
-import GinibreProducts.Ribbon.DirectEnumeration
+import GinibreProducts.Ribbon.ValleyFreeEnumeration
 import Mathlib.Data.Fintype.Lattice
 import Mathlib.Data.ZMod.Basic
 
@@ -318,22 +318,6 @@ theorem arc_exists_unique_canonicalBlock {c : ZMod L → Fin (K + 1)}
   have huLength := arcLength_eq_canonicalLength hc z
   unfold canonicalLength at hjLength huLength
   omega
-
-/-- Direct enumeration identifies one actual internal upper-turn occurrence. -/
-theorem arc_exists_unique_upperTurn {c : ZMod L → Fin (K + 1)}
-    (hc : CyclicUnitSteps c) (z : lowerSet c) :
-    ∃! q : ℕ, q + 2 ≤ arcLength c z ∧ UpperTurn (arcColor c z) q := by
-  have hmax := upperColor_gt_endpoints hc z
-  have hends : arcColor c z 0 < (upperColor hc z).val ∧
-      arcColor c z (arcLength c z) < (upperColor hc z).val := by
-    simpa only [arcColor_zero, arcColor_end] using max_lt_iff.mp hmax
-  obtain ⟨q, hq, hturn⟩ :=
-    (ValleyFree.exists_upperTurn_iff_endpoint_peak_lt (arc_valleyFree hc z)
-      (arc_unitSteps hc z) (upperColor_hasPeak hc z)).mpr hends
-  refine ⟨q, ⟨hq, hturn⟩, ?_⟩
-  intro r hr
-  exact ValleyFree.upperTurn_unique (arc_valleyFree hc z) (arc_unitSteps hc z)
-    hr.1 hq hr.2 hturn
 
 /-- A single retained lower turn returns after exactly the original circuit
 length, even for a periodic colour word. -/

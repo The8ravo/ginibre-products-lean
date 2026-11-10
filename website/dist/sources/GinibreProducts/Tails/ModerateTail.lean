@@ -88,34 +88,5 @@ theorem moderateMajorant_finite_tail {C : ℝ} (hC : 0 ≤ C) (s : ℕ)
     Finset.sum_nonneg fun h _ => moderateMajorant_nonneg hC s h
   simpa only [Real.norm_eq_abs, abs_of_nonneg hnonneg] using hsmall
 
-/-- The same cutoff controls every finite coefficient family bounded above
-by the majorant. Nonnegativity of the family is not needed for this upper bound. -/
-theorem moderateMajorant_dominated_finite_tail {C : ℝ} (hC : 0 ≤ C) (s : ℕ)
-    {η : ℝ} (hη : 0 < η) :
-    ∃ H : ℕ, 1 ≤ H ∧ ∀ (a : ℕ → ℝ) (t : Finset ℕ),
-      (∀ h ∈ t, H ≤ h) →
-      (∀ h ∈ t, a h ≤ moderateMajorant C s h) →
-      (∑ h ∈ t, a h) < η := by
-  obtain ⟨H, hH, htail⟩ := moderateMajorant_finite_tail hC s hη
-  refine ⟨H, hH, fun a t ht ha => ?_⟩
-  exact lt_of_le_of_lt (Finset.sum_le_sum ha) (htail t ht)
-
-/-- An arbitrary finite support may be filtered to `H ≤ h ≤ 6p`. The cutoff
-precedes `p`, the support, and the coefficient family. -/
-theorem moderateMajorant_dominated_moderate_tail {C : ℝ} (hC : 0 ≤ C) (s : ℕ)
-    {η : ℝ} (hη : 0 < η) :
-    ∃ H : ℕ, 1 ≤ H ∧ ∀ (p : ℕ) (a : ℕ → ℝ) (t : Finset ℕ),
-      (∀ h ∈ t, H ≤ h → h ≤ 6 * p → a h ≤ moderateMajorant C s h) →
-      (∑ h ∈ t.filter (fun h => H ≤ h ∧ h ≤ 6 * p), a h) < η := by
-  classical
-  obtain ⟨H, hH, htail⟩ := moderateMajorant_dominated_finite_tail hC s hη
-  refine ⟨H, hH, fun p a t ha => ?_⟩
-  apply htail a (t.filter fun h => H ≤ h ∧ h ≤ 6 * p)
-  · intro h hh
-    exact (Finset.mem_filter.1 hh).2.1
-  · intro h hh
-    obtain ⟨hht, hHh, hhp⟩ := Finset.mem_filter.1 hh
-    exact ha h hht hHh hhp
-
 end
 end GinibreProducts.Tails

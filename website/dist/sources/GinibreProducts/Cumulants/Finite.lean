@@ -10,7 +10,7 @@ prove that Gaussian Wick diagrams factor over their connected components. The
 last theorem identifies cumulants with connected weights only **after** that
 factorization is independently supplied.
 
-The uniqueness and component-assembly arguments adapt the earlier
+The uniqueness argument adapts the earlier
 `GaussianIRMFormalization/Cumulants.lean` development. The recursive construction
 and its inverse partition identity are proved here from finite subset induction.
 -/
@@ -56,22 +56,9 @@ theorem eq_indiscrete_of_self_mem {ι : Type*} [DecidableEq ι]
     {t : Finset ι} (ht : t.Nonempty) (P : Finpartition t) (hmem : t ∈ P.parts) :
     P = Finpartition.indiscrete ht.ne_empty := by
   ext B
-  constructor
-  · intro hB
-    have hsub := P.subset hB
-    have hdisj := P.disjoint hB hmem
-    by_cases hEq : B = t
-    · simp [hEq]
-    · have hdt : Disjoint B t := hdisj hEq
-      have hEmpty : B = ∅ := by
-        apply Finset.subset_empty.mp
-        intro x hx
-        exfalso
-        exact (Finset.disjoint_left.mp hdt hx) (hsub hx)
-      exact (P.ne_empty hB hEmpty).elim
-  · intro hB
-    have hEq : B = t := by simpa using hB
-    simpa [hEq] using hmem
+  simp only [Finpartition.indiscrete_parts, Finset.mem_singleton]
+  exact ⟨fun hB => P.disjoint.eq_of_le hB hmem (P.ne_bot hB) (P.le hB),
+    fun hB => hB.symm ▸ hmem⟩
 
 /-- Every block in a nontrivial partition is a strict subset. -/
 theorem ssubset_of_mem_parts_of_ne_indiscrete {ι : Type*} [DecidableEq ι]
@@ -186,72 +173,6 @@ theorem jointCumulant_satisfies_relation
     subst t
     rw [hzero, partitionSum_empty]
 
-/-- Existence and uniqueness with the conventional empty cumulant equal to
-zero. Without that convention, the partition relation cannot determine the
-empty cumulant because partition blocks are nonempty. -/
-theorem existsUnique_cumulant
-    {ι R : Type*} [DecidableEq ι] [CommRing R]
-    (moment : Finset ι → R) (hzero : moment ∅ = 1) :
-    ∃! kappa : Finset ι → R,
-      kappa ∅ = 0 ∧ SatisfiesMomentCumulantRelation moment kappa := by
-  refine ⟨jointCumulant moment,
-    ⟨jointCumulant_empty moment, jointCumulant_satisfies_relation moment hzero⟩, ?_⟩
-  intro kappa hk
-  funext t
-  by_cases ht : t.Nonempty
-  · exact momentCumulant_unique_nonempty hk.2
-      (jointCumulant_satisfies_relation moment hzero) t ht
-  · have hte : t = ∅ := Finset.not_nonempty_iff_eq_empty.mp ht
-    subst t
-    rw [hk.1, jointCumulant_empty]
-
-/-- In the other direction, constructing moments by the partition formula and
-then taking cumulants recovers every nonempty block weight. Thus the recursive
-construction is a two-sided inverse with the empty-value convention excluded. -/
-theorem jointCumulant_partitionSum_eq
-    {ι R : Type*} [DecidableEq ι] [CommRing R]
-    (w : Finset ι → R) (t : Finset ι) (ht : t.Nonempty) :
-    jointCumulant (partitionSum w) t = w t := by
-  apply momentCumulant_unique_nonempty
-    (jointCumulant_satisfies_relation (partitionSum w) (partitionSum_empty w))
-    (show SatisfiesMomentCumulantRelation (partitionSum w) w from fun _ => rfl)
-    t ht
-
-/-- An abstract diagram assembly: a partition of the marked set and one chosen
-connected component on each block. This is only a generic finite type. -/
-def ComponentAssembly {ι : Type*} [DecidableEq ι]
-    (Connected : Finset ι → Type*) (t : Finset ι) :=
-  Σ P : Finpartition t, ∀ B : P.parts, Connected B.1
-
-/-- Finite distributivity turns independent component choices into a partition
-sum of connected weights. -/
-theorem sum_component_assemblies
-    {ι R : Type*} [DecidableEq ι] [CommSemiring R]
-    (Connected : Finset ι → Type*) [∀ B, Fintype (Connected B)]
-    (weight : ∀ B, Connected B → R) (t : Finset ι) :
-    (∑ P : Finpartition t,
-        ∑ A : ∀ B : P.parts, Connected B.1,
-          ∏ B : P.parts, weight B.1 (A B)) =
-      partitionSum (fun B => ∑ C : Connected B, weight B C) t := by
-  classical
-  unfold partitionSum partitionProduct
-  apply Fintype.sum_congr
-  intro P
-  rw [← Finset.prod_attach P.parts (fun B => ∑ C : Connected B, weight B C)]
-  exact (Fintype.prod_sum (fun B : P.parts => weight B.1)).symm
-
-/-- Conditional connected-component identification. To apply this to the
-manuscript's traces one still has to prove the Gaussian Wick expansion and its
-connected-component factorization, represented explicitly by `hcomponents`. -/
-theorem cumulant_eq_connectedWeight
-    {ι R : Type*} [DecidableEq ι] [CommSemiring R] [IsRightCancelAdd R]
-    {moment kappa connectedWeight : Finset ι → R}
-    (hmoment : SatisfiesMomentCumulantRelation moment kappa)
-    (hcomponents : ∀ t, moment t = partitionSum connectedWeight t)
-    (t : Finset ι) (ht : t.Nonempty) :
-    kappa t = connectedWeight t :=
-  momentCumulant_unique_nonempty hmoment hcomponents t ht
-
 /-- The canonical cumulant is the connected weight whenever an independently
 proved component expansion holds. The expansion itself enforces the empty
 moment normalization. -/
@@ -262,7 +183,7 @@ theorem jointCumulant_eq_connectedWeight
     (t : Finset ι) (ht : t.Nonempty) :
     jointCumulant moment t = connectedWeight t := by
   have hzero : moment ∅ = 1 := (hcomponents ∅).trans (partitionSum_empty _)
-  exact cumulant_eq_connectedWeight
+  exact momentCumulant_unique_nonempty
     (jointCumulant_satisfies_relation moment hzero) hcomponents t ht
 
 end

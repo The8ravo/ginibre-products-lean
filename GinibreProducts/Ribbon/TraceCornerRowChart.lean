@@ -1,5 +1,5 @@
 import GinibreProducts.Ribbon.TraceCornerRows
-import GinibreProducts.Ribbon.TraceForestRecovery
+import GinibreProducts.Ribbon.TraceOwnedExpansionMarks
 import GinibreProducts.Ribbon.TraceForestNaturality
 import GinibreProducts.Ribbon.TraceWordChartTransport
 import GinibreProducts.Ribbon.RibbonContourNaturality
@@ -22,6 +22,33 @@ open TraceExpansion Series.TreeContour SignedPairing
 
 variable {s K : ℕ} [NeZero K] {n : Fin s → ℕ}
     {M : Probability.PerfectMatching (MixedTraceSlots K n)} (D : TraceCorePruning K n M)
+
+local instance recoveryCoreStartFintype : Fintype D.core.orientation.StartFlag :=
+  Fintype.ofFinite _
+
+private def expansionContoursColorChart :
+    TraceWordChart
+      (SignedPairing.boundaryExpandPartialPairing
+        D.transport.traceExpansionCorePairing D.transport.expansionLength
+        D.transport.traceExpansionPhase D.expansionContour)
+      (SignedPairing.boundaryExpandNext D.transport.expansionLength
+        D.core.orientation.boundaryStep)
+      K (SignedPairing.boundaryExpandColor D.transport.expansionLength
+        D.transport.traceExpansionPhase D.transport.traceExpansionCoreColor) n :=
+  TraceWordChart.congrColor
+    (D.transport.traceExpansionColor_eq_boundaryExpandColor D.history.contractsDeletedSides)
+    D.expansionContoursWordChart
+
+private theorem expansionContoursColorChart_slots :
+    D.expansionContoursColorChart.slots =
+      D.transport.traceExpansionSlots D.history.contractsDeletedSides := by
+  rw [expansionContoursColorChart, TraceWordChart.congrColor_slots,
+    D.expansionContoursWordChart_slots]
+
+private theorem expansionContoursColorChart_matching :
+    D.expansionContoursColorChart.matching = M := by
+  rw [expansionContoursColorChart, TraceWordChart.congrColor_matching]
+  exact D.expansionContours_original_matching
 
 /-- A row occurrence keeps its actual gap owner and natural position. -/
 def rowSlotEquiv :

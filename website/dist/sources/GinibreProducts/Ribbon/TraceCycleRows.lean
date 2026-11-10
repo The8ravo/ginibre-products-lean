@@ -126,23 +126,6 @@ theorem cycleRowContours_heq (x : CycleColoredContours.Coordinate D.cycleVertexC
     HEq (D.cycleRowContours hdef root hδ x) (D.expansionContour (C x)) :=
   cycleContourCongr_heq _ _ _
 
-omit hδ in
-private theorem cycleContourCongr_partner {phase phase' : ZMod (2 * K)} {L L' : ℕ}
-    (hp : phase = phase') (hL : L = L') (T : PartialGinibreContour K phase L)
-    (i : Fin L) :
-    ((cycleContourCongr hp hL T).val.partner (Fin.cast hL i)).val =
-      (T.val.partner i).val := by
-  subst phase'
-  subst L'
-  rfl
-
-theorem cycleRowContours_partner_val (x : CycleColoredContours.Coordinate D.cycleVertexCount)
-    (i : Fin (D.transport.expansionLength (C x))) :
-    ((D.cycleRowContours hdef root hδ x).val.partner
-      (Fin.cast (D.cycleRow_length hdef root hδ x) i)).val =
-        ((D.expansionContour (C x)).val.partner i).val :=
-  cycleContourCongr_partner _ _ _ _
-
 theorem cycleRow_length_start (a : ((W).orientation τ).StartFlag) :
     (W).length τ (D.cycleRowSizes hdef root hδ) a = D.transport.expansionLength (E a) := by
   obtain ⟨x, rfl⟩ := ((W).startEquiv τ).surjective a
@@ -202,10 +185,6 @@ def cycleRowSlotEquiv :
     D.cycleRowSlotEquiv hdef root hδ ⟨a, i⟩ =
       ⟨E a, Fin.cast (congrArg (fun L => L + 1)
         (D.cycleRow_length_start hdef root hδ a)) i⟩ := rfl
-
-@[simp] theorem cycleRowSlotEquiv_position
-    (x : BoundarySlots ((W).length τ (D.cycleRowSizes hdef root hδ))) :
-    (D.cycleRowSlotEquiv hdef root hδ x).2.val = x.2.val := rfl
 
 theorem cycleRowSlotEquiv_last (a : ((W).orientation τ).StartFlag) :
     D.cycleRowSlotEquiv hdef root hδ

@@ -37,21 +37,19 @@ structure Coordinates (D : TraceCorePruning K n M)
   contours : W.IndependentContours sizes
   oldSlots : BoundarySlots (W.length τ sizes) ≃ BoundarySlots D.transport.expansionLength
   oldSlots_block : ∀ x, (oldSlots x).1 = coreStart x.1
-  oldSlots_position : ∀ x, (oldSlots x).2.val = x.2.val
-  oldSlots_next : ∀ x,
-    oldSlots (boundaryExpandNext (W.length τ sizes) (W.orientation τ).boundaryStep x) =
-      boundaryExpandNext D.transport.expansionLength D.core.orientation.boundaryStep (oldSlots x)
   oldSlots_phase : ∀ x,
     boundaryExpandPhase (W.length τ sizes) (W.phase τ) x =
       boundaryExpandPhase D.transport.expansionLength D.transport.traceExpansionPhase (oldSlots x)
-  oldSlots_last : ∀ a,
-    oldSlots ⟨a, Fin.last (W.length τ sizes a)⟩ =
-      ⟨coreStart a, Fin.last (D.transport.expansionLength (coreStart a))⟩
-  original_partner : ∀ x,
-    M.partner (D.transport.traceExpansionSlots D.history.contractsDeletedSides (oldSlots x)) =
-      D.transport.traceExpansionSlots D.history.contractsDeletedSides
-        (oldSlots ((boundaryExpandPartialPairing (W.corePairing τ) (W.length τ sizes)
-          (W.phase τ) (W.contours τ sizes contours)).partner x))
+  chart : TraceWordChart
+    (boundaryExpandPartialPairing (W.corePairing τ) (W.length τ sizes) (W.phase τ)
+      (W.contours τ sizes contours))
+    (boundaryExpandNext (W.length τ sizes) (W.orientation τ).boundaryStep)
+    K (boundaryExpandColor (W.length τ sizes) (W.phase τ) (W.coreColor τ)) n
+  chart_slots : chart.slots =
+    oldSlots.trans (D.transport.traceExpansionSlots D.history.contractsDeletedSides)
+  chart_matching : chart.matching = M
+  chart_last : ∀ a, chart.slots ⟨a, Fin.last (W.length τ sizes a)⟩ =
+    (D.transport.inclusion (coreStart a).val).1
 
 end
 end GinibreProducts.Ribbon.TraceCycleForward
@@ -80,15 +78,11 @@ def cycleExtractionCoordinates (τ : Bool) (hτ : D.cycleHolonomy root = τ) :
     contours := D.cycleRowContours hdef root hδ
     oldSlots := D.cycleRowSlotEquiv hdef root hδ
     oldSlots_block := fun _ => rfl
-    oldSlots_position := D.cycleRowSlotEquiv_position hdef root hδ
-    oldSlots_next := D.cycleRowSlotEquiv_next hdef root hδ
     oldSlots_phase := D.cycleRowSlotEquiv_phase hdef root hδ
-    oldSlots_last := D.cycleRowSlotEquiv_last hdef root hδ
-    original_partner := by
-      intro x
-      have h := (D.cycleOriginalWordChart hdef root hδ).matching_partner_image x
-      rw [D.cycleOriginalWordChart_matching hdef root hδ] at h
-      exact h }
+    chart := D.cycleOriginalWordChart hdef root hδ
+    chart_slots := rfl
+    chart_matching := D.cycleOriginalWordChart_matching hdef root hδ
+    chart_last := D.cycleOriginalSlots_last hdef root hδ }
 
 omit [NeZero K] in
 theorem cycleHeightWord_lower_count :
@@ -116,7 +110,7 @@ namespace Coordinates
 variable (C : Coordinates D root W τ)
 
 def slots : BoundarySlots (W.length τ C.sizes) ≃ MixedTraceSlots K n :=
-  C.oldSlots.trans (D.transport.traceExpansionSlots D.history.contractsDeletedSides)
+  C.chart.slots
 
 def labels (hn : ∀ j, 0 < n j) : Fin (faceCount τ) ≃ Fin s :=
   (faceEquivFin W τ).symm.trans
@@ -132,6 +126,7 @@ theorem core_label (hn : ∀ j, 0 < n j) (a : (W.orientation τ).StartFlag) :
 
 theorem slots_label (hn : ∀ j, 0 < n j) (x : BoundarySlots (W.length τ C.sizes)) :
     (C.slots x).1 = C.labels hn (faceLabel W τ x.1) := by
+  rw [slots, C.chart_slots]
   change (D.transport.traceExpansionSlots D.history.contractsDeletedSides (C.oldSlots x)).1 = _
   rw [D.transport.traceExpansionSlots_label, C.oldSlots_block]
   exact (C.core_label hn x.1).symm
@@ -142,34 +137,6 @@ theorem labels_root (hn : ∀ j, 0 < n j) :
   have h := C.core_label hn (W.startEquiv τ (⟨0, W.length_pos⟩, false))
   rw [faceLabel_root, C.coreStart_root] at h
   exact h
-
-theorem slots_next (x : BoundarySlots (W.length τ C.sizes)) :
-    C.slots (boundaryExpandNext (W.length τ C.sizes) (W.orientation τ).boundaryStep x) =
-      traceNext K n (C.slots x) := by
-  change D.transport.traceExpansionSlots D.history.contractsDeletedSides (C.oldSlots _) = _
-  rw [C.oldSlots_next]
-  exact (D.transport.tracePruningWordChart D.history.contractsDeletedEdges
-    D.history.contractsDeletedSides D.history.firstReturnCompatible).next_image _
-
-theorem slots_phase (x : BoundarySlots (W.length τ C.sizes)) :
-    boundaryExpandPhase (W.length τ C.sizes) (W.phase τ) x = traceSlotPhase K n (C.slots x) := by
-  rw [C.oldSlots_phase, D.transport.traceExpansionPhase_original D.history.contractsDeletedSides]
-  rfl
-
-def chart :
-    TraceWordChart
-      (boundaryExpandPartialPairing (W.corePairing τ) (W.length τ C.sizes) (W.phase τ)
-        (W.contours τ C.sizes C.contours))
-      (boundaryExpandNext (W.length τ C.sizes) (W.orientation τ).boundaryStep)
-      K (boundaryExpandColor (W.length τ C.sizes) (W.phase τ) (W.coreColor τ)) n where
-  slots := C.slots
-  next_image := C.slots_next
-  letter_image x := by
-    rw [W.expanded_letter, C.slots_phase]
-    exact (traceSlotLetter_eq_ginibreLetter K n (NeZero.pos K) _).symm
-
-theorem chart_matching : C.chart.matching = M :=
-  C.chart.matching_unique M C.original_partner
 
 /-- The original first-block peak, pulled back as a full gap occurrence. -/
 def peak (hn : ∀ j, 0 < n j) (j : Fin (faceCount τ)) : BoundarySlots (W.length τ C.sizes) :=
@@ -183,6 +150,7 @@ theorem peak_label (hn : ∀ j, 0 < n j) (j : Fin (faceCount τ)) :
     faceLabel W τ (C.peak hn j).1 = j := by
   apply (C.labels hn).injective
   have h := C.slots_label hn (C.peak hn j)
+  rw [slots, C.chart_slots] at h
   change (D.transport.traceExpansionSlots D.history.contractsDeletedSides
     (C.oldSlots (C.peak hn j))).1 = _ at h
   rw [C.peak_original hn j, D.expandedPeak_slots_face] at h
@@ -202,38 +170,13 @@ def packet (hn : ∀ j, 0 < n j) : Packet W τ where
   contours := C.contours
   marks := C.marks hn
 
-theorem packet_mark_original (hn : ∀ j, 0 < n j) (j : Fin (faceCount τ)) :
-    C.oldSlots ((C.packet hn).marks j).val = D.expandedPeak hn (C.labels hn j) :=
-  C.peak_original hn j
-
 theorem packet_mark_position (hn : ∀ j, 0 < n j) (j : Fin (faceCount τ)) :
     (C.slots ((C.packet hn).marks j).val).2.val = K := by
+  rw [slots, C.chart_slots]
   change (D.transport.traceExpansionSlots D.history.contractsDeletedSides
     (C.oldSlots (C.peak hn j))).2.val = K
   rw [C.peak_original hn j]
   exact D.expandedPeak_slots_val hn _
-
-private theorem inverse_iterate {α β : Type*} (e : α ≃ β)
-    (p : Equiv.Perm α) (q : Equiv.Perm β) (h : ∀ x, e (p x) = q (e x))
-    (m : ℕ) (x : α) : e ((p.symm^[m]) x) = (q.symm^[m]) (e x) := by
-  have hi : ∀ y, e (p.symm y) = q.symm (e y) := by
-    intro y
-    apply q.injective
-    rw [q.apply_symm_apply, ← h, p.apply_symm_apply]
-  induction m with
-  | zero => rfl
-  | succ m ih => rw [Function.iterate_succ_apply', hi, ih, Function.iterate_succ_apply']
-
-theorem packet_start_original (hn : ∀ j, 0 < n j) (j : Fin (faceCount τ))
-    (hlen : 0 < (traceLetters K (n (C.labels hn j))).length) :
-    C.slots
-      (((boundaryExpandNext (W.length τ C.sizes) (W.orientation τ).boundaryStep).symm^[K])
-        ((C.packet hn).marks j).val) =
-      (traceFaceMark K n (C.labels hn j) hlen).1 := by
-  change D.transport.traceExpansionSlots D.history.contractsDeletedSides (C.oldSlots _) = _
-  rw [inverse_iterate C.oldSlots _ _ C.oldSlots_next K,
-    C.packet_mark_original hn j]
-  exact D.expandedPeak_inverse_start_slots hn _ hlen
 
 end Coordinates
 
@@ -335,13 +278,6 @@ theorem rooted_matching (hn : ∀ j, 0 < n j)
   exact (chart_cast_matching (C.packet_sigmaChart hn hroot)
     (C.packet_powers hn hroot)).trans C.chart_matching
 
-theorem slots_last (a : (W.orientation τ).StartFlag) :
-    C.slots ⟨a, Fin.last (W.length τ C.sizes a)⟩ = (D.transport.inclusion (C.coreStart a).val).1 := by
-  change (D.transport.expansionStartEquiv D.history.contractsDeletedSides
-    (C.oldSlots _)).val.1 = _
-  rw [C.oldSlots_last, D.transport.expansionStartEquiv_last]
-  rfl
-
 /-- The decoded canonical root is the same original retained flag. -/
 theorem rooted_original_root (hn : ∀ j, 0 < n j)
     (hroot : D.transport.traceFaceLabel (Quotient.mk D.core.map.faceSetoid root.val) = faceZero τ)
@@ -350,10 +286,7 @@ theorem rooted_original_root (hn : ∀ j, 0 < n j)
       D.transport.inclusion root.val := by
   let a : (W.orientation τ).StartFlag := W.startEquiv τ (⟨0, W.length_pos⟩, false)
   have hrep : (corePresentation W τ).equiv (CycleClosure.cycleRoot W.length_pos) =
-      (a, false) := by
-    have hs := (W.orientation τ).literalStartPairingFlagIso_symm_start (W.rawColoring τ) a
-    change (corePresentation W τ).equiv.symm (a, false) = CycleClosure.cycleRoot W.length_pos at hs
-    rw [← hs, Equiv.apply_symm_apply]
+      (a, false) := corePresentation_start a
   have hret : (C.packet hn).retainedFlag (CycleClosure.cycleRoot W.length_pos) =
       (⟨a, Fin.last (W.length τ C.sizes a)⟩, false) := by
     unfold Packet.retainedFlag
@@ -363,8 +296,8 @@ theorem rooted_original_root (hn : ∀ j, 0 < n j)
     ((C.packet hn).chart.literalFlagIso.equiv
       ((C.packet hn).retainedFlag (CycleClosure.cycleRoot W.length_pos)))) = _
   rw [chart_cast_flag (C.packet_sigmaChart hn hroot), hret, TraceWordChart.literalFlagIso_apply]
-  change (C.slots ⟨a, Fin.last (W.length τ C.sizes a)⟩, false) = _
-  rw [C.slots_last]
+  change (C.chart.slots ⟨a, Fin.last (W.length τ C.sizes a)⟩, false) = _
+  rw [C.chart_last]
   have hstart : C.coreStart a = root := C.coreStart_root
   rw [hstart]
   apply Prod.ext

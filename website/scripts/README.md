@@ -243,12 +243,11 @@ per face, and the leading graphs satisfy `|E| = 3h + s`. The auxiliary
 fully contracted graph, grouped count and side-multiplicity notation are
 absent from the current manuscript and navigation key.
 
-`Ribbon.RetainedTracePacket.natCard_fibre` gives the exact retained-`Γ`
-matching-fibre count through independent chain, tree and prescribed-corner
-marked-position data, with both inverse laws preserving the original
-matching. This raw-plan identity does not by itself establish the paper's
-compact endpoint-decoration/`M`-matrix reindexing or individual-`Γ`
-asymptotic. The closed main proof retains internal regrouping.
+`Ribbon.RetainedTracePacket.natCard_fibre_eq_endpointDiagramCount` gives the
+exact retained-diagram count through endpoint assignments and side coefficients.
+`endpointSectorDiagram_limit` and `retainedEndpointModerateDominated` give
+the fixed-diagram limit and moderate-defect bound used by the closed
+comparison proof.
 
 Correspondence notes distinguish full statements, raw-plan identities
 and local coefficient or critical-mass results. Current scope and source
@@ -270,7 +269,6 @@ The current PDF is compiled from the same author baseline. The online TeX
 contains reversible Lean navigation annotations; stripping them recovers
 that baseline byte for byte.
 
-For the current cleanup, the author requested no repeat Lean build.
-After rebuilding the source index, `publish_previous_verification.py --project PATH`
-restores the clearly labelled previous record using `qa/author-source-continuity.json`.
-It compares source bytes only and does not claim a fresh build of the current closure.
+For the current revision, `build_proof_data.py` verifies the November 10
+receipt against the current Lean source and audit logs before publishing
+the full-build record. The earlier verification records remain historical.

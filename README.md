@@ -22,7 +22,9 @@ count or asymptotic comparison hypothesis remains in either theorem.
 the Gaussian expectation and uniformity definitions, and audits both
 proofs. They use only `propext`, `Classical.choice`, and `Quot.sound`.
 The proof uses no admissions, added mathematical axioms, or native-evaluation
-trust extensions.
+trust extensions. The root `Audit.lean` also checks the manuscript theorem
+with its uniform moment bounds, the exact counts, the fixed-diagram limit,
+and the uniform diagram bound.
 
 ## Reproduce the final verification
 
@@ -83,21 +85,12 @@ lists the verified project's import order.
 
 ## Manuscript and Lean alignment
 
-The November manuscript uses a transfer matrix on adjacent colors to reconstruct
-the chains between retained vertices. The marked corners remain in the diagram.
-The private reader, PDF, and TeX download use this author revision.
+The manuscript uses an edge kernel on outward color states. The diagram
+retains its marked corners and marked degree-two vertices.
 
-Theorem 1.1 is available as `GinibreProducts.traceComparisonWithWishart`,
-including both uniform moment bounds. It uses the historical trace-comparison
-proof. The latest Lean additions establish the edge transfer, the Raney
-coefficient at a marked corner, and the leading two-state color sum. The
-complete endpoint-assignment proof of reconstruction and the fixed-diagram
-limit in the new representation are not closed in Lean. Theorem 1.2 (joint GOE
-edge limit and Tracy–Widom law) has no closed Lean proof in this project.
-
-The old main proof's 539 mathematical modules match the historical full build
-byte for byte. New and edited Lean files were checked against pinned imports
-from the historical build. The full project was not rebuilt for this revision.
+`GinibreProducts.traceComparisonWithWishart` proves Theorem 1.1, including
+the two uniform moment bounds. See `STATUS.md` for the scope of the
+endpoint reconstruction and the fixed-diagram limits.
 
 ## Proof organization
 
@@ -107,8 +100,9 @@ from the historical build. The full project was not rebuilt for this revision.
 - `Series` and `Decorations`: exact tree, cycle, chain and forest counts.
 - `Estimates`, `Limits` and `Tails`: uniform coefficient estimates, fixed-map
   limits and complete defect-tail bounds.
-- `Main/ActualPositiveCounts.lean` and `Exceptional/ActualCycleCounts.lean`:
-  unconditional original matching counts feeding the final theorem.
+- `Main/RetainedEndpointComparison.lean` uses the exact endpoint count,
+  the retained-diagram limit and the uniform defect bounds to prove Theorem 1.1.
+  `Exceptional/ActualCycleCounts.lean` supplies the cycle counts.
 
 The root project contains the required proof closure. `development` retains
 additional development sources and historical checks; its exploratory files

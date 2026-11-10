@@ -1,12 +1,13 @@
-import GinibreProducts.Ribbon.EdgeSubdivisionSector
+import GinibreProducts.Ribbon.EdgeSubdivisionVertices
+import GinibreProducts.Ribbon.EdgeSubdivisionOrder
 import GinibreProducts.Ribbon.SuppressionHighCarrier
 
-/-! # Actual suppression recovers the prescribed subdivided core
+import Mathlib.Logic.Equiv.Set
 
-The high-degree carrier is the literal first-start/last-end carrier of
-the explicit construction. Uniqueness of positive first return then
-identifies the suppressed side move with the prescribed core side move.
-Individual auxiliary core signs are not part of this comparison.
+/-! # Identifying the suppressed carrier of a subdivision
+
+The literal surviving flags determine the identification. Boundary first return
+then identifies the side involution with that of the prescribed core.
 -/
 
 set_option autoImplicit false
@@ -24,64 +25,17 @@ variable {α : Type} [Fintype α] (P : SignedPairing α) (ℓ : α → ℕ)
 variable {C : FiniteOrientedRibbon}
     (t : RibbonSuppressionTransport (P.edgeSubdivisionRibbon ℓ hpairLength hpos next σ) C)
 
-include hσ in
-theorem edgeSubdivision_recovered_carrier (ht : t.IsDegreeTwoSuppression)
-    (hmin : ∀ v, 3 ≤ (P.flagMap next).toMultigraph.degree v)
-    (hminC : ∀ v, 3 ≤ C.graph.degree v) :
-    Set.range t.inclusion = Set.range (edgeSubdivisionFlagEmbedding ℓ hpos) := by
-  ext f
-  exact (ht.flag_range_iff
-    (P.edgeSubdivision_minDegree_two ℓ hpairLength hpos next σ hσ hmin) hminC f).trans
-    (P.edgeSubdivision_high_iff_endpoint ℓ hpairLength hpos next σ hσ hmin f)
-
 variable (hcarrier : Set.range t.inclusion = Set.range (edgeSubdivisionFlagEmbedding ℓ hpos))
 
-private def edgeSubdivisionCoreMap (f : C.Flag) : P.Flag :=
-  Classical.choose (show ∃ g, edgeSubdivisionFlagEmbedding ℓ hpos g = t.inclusion f from
-    by
-      change t.inclusion f ∈ Set.range (edgeSubdivisionFlagEmbedding ℓ hpos)
-      rw [← hcarrier]
-      exact ⟨f, rfl⟩)
-
-private theorem edgeSubdivisionCoreMap_spec (f : C.Flag) :
-    edgeSubdivisionFlagEmbedding ℓ hpos
-      (edgeSubdivisionCoreMap P ℓ hpairLength hpos next σ t hcarrier f) = t.inclusion f :=
-  Classical.choose_spec (show ∃ g, edgeSubdivisionFlagEmbedding ℓ hpos g = t.inclusion f from
-    by
-      change t.inclusion f ∈ Set.range (edgeSubdivisionFlagEmbedding ℓ hpos)
-      rw [← hcarrier]
-      exact ⟨f, rfl⟩)
-
-private def edgeSubdivisionCoreInverse (g : P.Flag) : C.Flag :=
-  Classical.choose (show ∃ f, t.inclusion f = edgeSubdivisionFlagEmbedding ℓ hpos g from
-    by
-      change edgeSubdivisionFlagEmbedding ℓ hpos g ∈ Set.range t.inclusion
-      rw [hcarrier]
-      exact ⟨g, rfl⟩)
-
-private theorem edgeSubdivisionCoreInverse_spec (g : P.Flag) :
-    t.inclusion (edgeSubdivisionCoreInverse P ℓ hpairLength hpos next σ t hcarrier g) =
-      edgeSubdivisionFlagEmbedding ℓ hpos g :=
-  Classical.choose_spec (show ∃ f, t.inclusion f = edgeSubdivisionFlagEmbedding ℓ hpos g from
-    by
-      change edgeSubdivisionFlagEmbedding ℓ hpos g ∈ Set.range t.inclusion
-      rw [hcarrier]
-      exact ⟨g, rfl⟩)
-
-def edgeSubdivisionCoreEquiv : C.Flag ≃ P.Flag where
-  toFun := edgeSubdivisionCoreMap P ℓ hpairLength hpos next σ t hcarrier
-  invFun := edgeSubdivisionCoreInverse P ℓ hpairLength hpos next σ t hcarrier
-  left_inv f := t.inclusion.injective
-    ((edgeSubdivisionCoreInverse_spec P ℓ hpairLength hpos next σ t hcarrier _).trans
-      (edgeSubdivisionCoreMap_spec P ℓ hpairLength hpos next σ t hcarrier f))
-  right_inv g := (edgeSubdivisionFlagEmbedding ℓ hpos).injective
-    ((edgeSubdivisionCoreMap_spec P ℓ hpairLength hpos next σ t hcarrier _).trans
-      (edgeSubdivisionCoreInverse_spec P ℓ hpairLength hpos next σ t hcarrier g))
+def edgeSubdivisionCoreEquiv : C.Flag ≃ P.Flag :=
+  ((Equiv.ofInjective t.inclusion t.inclusion.injective).trans (Equiv.setCongr hcarrier)).trans
+    (Equiv.ofInjective (edgeSubdivisionFlagEmbedding ℓ hpos)
+      (edgeSubdivisionFlagEmbedding ℓ hpos).injective).symm
 
 theorem edgeSubdivisionCoreEquiv_inclusion (f : C.Flag) :
     edgeSubdivisionFlagEmbedding ℓ hpos
       (edgeSubdivisionCoreEquiv P ℓ hpairLength hpos next σ t hcarrier f) = t.inclusion f :=
-  edgeSubdivisionCoreMap_spec P ℓ hpairLength hpos next σ t hcarrier f
+  Equiv.apply_ofInjective_symm (edgeSubdivisionFlagEmbedding ℓ hpos).injective _
 
 theorem edgeSubdivisionCoreEquiv_endpoint (f : C.Flag) :
     (edgeSubdivisionCoreEquiv P ℓ hpairLength hpos next σ t hcarrier f).2 =
@@ -219,26 +173,6 @@ def edgeSubdivisionCoreFlagIso (ht : t.FirstReturnCompatible) : FlagIso C.map (P
   map1 := edgeSubdivisionCoreEquiv_corner P ℓ hpairLength hpos next σ t hcarrier
   map2 := edgeSubdivisionCoreEquiv_strip P ℓ hpairLength hpos next σ hσ t hcarrier
 
-include hσ in
-theorem edgeSubdivision_exists_recovery
-    (hc : (P.flagMap next).toMultigraph.Connected)
-    (hmin : ∀ v, 3 ≤ (P.flagMap next).toMultigraph.degree v) :
-    ∃ C : FiniteOrientedRibbon,
-      ∃ t : RibbonSuppressionTransport (P.edgeSubdivisionRibbon ℓ hpairLength hpos next σ) C,
-        t.IsDegreeTwoSuppression ∧ C.graph.Connected ∧ (∀ v, 3 ≤ C.graph.degree v) ∧
-        ∃ e : FlagIso C.map (P.flagMap next),
-          (∀ f, (e.equiv f).2 = C.orientation.endpoint f) ∧
-          ∀ f, t.inclusion f = edgeSubdivisionFlagEmbedding ℓ hpos (e.equiv f) := by
-  obtain ⟨C, red, hconnC, hminC⟩ :=
-    P.edgeSubdivision_exists_actual_suppression ℓ hpairLength hpos next σ hσ hc hmin
-  obtain ⟨t, ht⟩ := red.sideTransport_with_degree_history
-  let hcarrier := P.edgeSubdivision_recovered_carrier ℓ hpairLength hpos next σ hσ t ht hmin hminC
-  refine ⟨C, t, ht, hconnC, hminC,
-    edgeSubdivisionCoreFlagIso P ℓ hpairLength hpos next σ hσ t hcarrier
-      ht.isSuppression.firstReturnCompatible, ?_, ?_⟩
-  · exact edgeSubdivisionCoreEquiv_endpoint P ℓ hpairLength hpos next σ t hcarrier
-  · intro f
-    exact (edgeSubdivisionCoreEquiv_inclusion P ℓ hpairLength hpos next σ t hcarrier f).symm
 
 end
 

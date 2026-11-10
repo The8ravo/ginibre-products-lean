@@ -3,9 +3,8 @@ import GinibreProducts.Ribbon.RibbonPruning
 import GinibreProducts.Ribbon.CoreForest
 
 /-! Actual pruning contracts the corners of each deleted strip. These local
-equations compose with literal flag inclusion. We keep them in the canonical
-low-degree pruning fold together with incidence naturality, and then show
-that all corners in an outside-core component have the same image. -/
+equations compose with literal flag inclusion and identify all corners
+in each component outside the core. -/
 
 set_option autoImplicit false
 
@@ -134,101 +133,6 @@ theorem leafTransport_contractsDeletedSides : (F.leafTransport D).ContractsDelet
     by_contra halive
     exact hf ⟨⟨f, halive⟩, rfl⟩
   exact D.cornerFromOld_r0_of_removed hremoved
-
-end FiniteOrientedRibbon
-
-namespace FiniteMultigraph
-
-variable (G : FiniteMultigraph)
-
-/-- The actual ribbon fold keeps both deleted-strip contraction equations
-and incidence naturality. They are proved at each deletion, rather than
-assumed of an arbitrary pruning transport. -/
-theorem exists_ribbon_after_reduction_contracting_natural {S T : Finset G.Vertex}
-    (red : G.LowDegreeReduction S T) :
-    ∀ (_hconn : G.IsInducedConnected S) (_htwo : G.IsTwoClosed T)
-      (_hne : T.Nonempty) (F : FiniteOrientedRibbon)
-      (e : IncidenceEquiv F.graph (G.inducedGraph S)),
-    ∃ H : FiniteOrientedRibbon,
-      ∃ eH : IncidenceEquiv H.graph (G.inducedGraph T),
-      ∃ t : RibbonPruningTransport F H,
-        t.IncidenceNaturality G e eH ∧ t.ContractsDeletedEdges ∧
-          t.ContractsDeletedSides := by
-  induction red with
-  | refl S =>
-      intro _ _ _ F e
-      exact ⟨F, e, RibbonPruningTransport.refl F,
-        RibbonPruningTransport.incidenceNaturality_refl F G e,
-        RibbonPruningTransport.contractsDeletedEdges_refl F,
-        RibbonPruningTransport.contractsDeletedSides_refl F⟩
-  | @delete S T v hv hlow tail ih =>
-      intro hconn htwo hne F e
-      have hTnext : T ⊆ G.deleteVertex S v := LowDegreeReduction.result_subset G tail
-      have hnext : (G.deleteVertex S v).Nonempty := by
-        obtain ⟨w, hw⟩ := hne
-        exact ⟨w, hTnext hw⟩
-      have hdegree : G.retainedDegree S v = 1 :=
-        G.retainedDegree_eq_one_of_isInducedConnected_of_lt_two
-          S v hconn hv hlow hnext
-      have hcurrent : F.graph.Connected :=
-        e.symm.connected_map (G.inducedGraph_connected S hconn)
-      let curv : F.graph.Vertex := e.vertices.symm ⟨v, hv⟩
-      have hcurdegree : F.graph.degree curv = 1 := by
-        rw [e.degree_eq, show e.vertices curv = ⟨v, hv⟩ from
-          e.vertices.apply_symm_apply _]
-        rw [G.inducedGraph_degree]
-        exact hdegree
-      have hTS : T ⊆ S := fun w hw => Finset.mem_of_mem_erase (hTnext hw)
-      have hhigh : ∃ w : F.graph.Vertex, 2 ≤ F.graph.degree w := by
-        obtain ⟨w, hw⟩ := hne
-        refine ⟨e.vertices.symm ⟨w, hTS hw⟩, ?_⟩
-        rw [e.degree_eq, e.vertices.apply_symm_apply, G.inducedGraph_degree]
-        exact (htwo w hw).trans (G.retainedDegree_mono hTS w)
-      obtain ⟨D, hD⟩ := F.map.exists_leafData_of_degree_one
-        curv hcurdegree hcurrent hhigh
-      have hDe : e.vertices (Quotient.mk F.map.vertexSetoid D.c) = ⟨v, hv⟩ := by
-        rw [hD]
-        exact e.vertices.apply_symm_apply _
-      let Fnext := F.removeLeaf D
-      let enext : IncidenceEquiv Fnext.graph (G.inducedGraph (G.deleteVertex S v)) :=
-        G.ribbonLeafIncidenceStep hv F e D hDe
-      have hconnNext : G.IsInducedConnected (G.deleteVertex S v) :=
-        G.isInducedConnected_delete_of_degree_lt_two S v hconn hv hlow hnext
-      obtain ⟨H, eH, tH, hNatural, hEdges, hSides⟩ :=
-        ih hconnNext htwo hne Fnext enext
-      exact ⟨H, eH, (F.leafTransport D).trans tH,
-        (G.ribbonLeafIncidenceStep_natural hv F e D hDe).trans hNatural,
-        (F.leafTransport_contractsDeletedEdges D).trans hEdges,
-        (F.leafTransport_contractsDeletedSides D).trans hSides⟩
-
-end FiniteMultigraph
-
-namespace FiniteOrientedRibbon
-
-/-- Canonical pruning with its actual surviving incidence maps and deleted
-strip contractions, including the integer defect and minimum-degree facts. -/
-theorem exists_ribbon_twoCore_contracting_natural (F : FiniteOrientedRibbon)
-    (hconn : F.graph.Connected) (hne : F.graph.twoCoreVertices.Nonempty) :
-    ∃ H : FiniteOrientedRibbon,
-      ∃ t : RibbonPruningTransport F H,
-      ∃ e : FiniteMultigraph.IncidenceEquiv H.graph
-          (F.graph.inducedGraph F.graph.twoCoreVertices),
-        t.IncidenceNaturality F.graph
-            (FiniteMultigraph.IncidenceEquiv.induced_univ F.graph) e ∧
-          t.ContractsDeletedEdges ∧ t.ContractsDeletedSides ∧
-          (∀ v, 2 ≤ H.graph.degree v) ∧ H.graph.defect = F.graph.defect := by
-  obtain ⟨H, e, t, hNatural, hEdges, hSides⟩ :=
-    F.graph.exists_ribbon_after_reduction_contracting_natural
-      F.graph.exists_reduction_to_twoCore
-      ((F.graph.connected_iff_isInducedConnected_univ).mp hconn)
-      F.graph.twoCore_isTwoClosed hne F
-      (FiniteMultigraph.IncidenceEquiv.induced_univ F.graph)
-  refine ⟨H, t, e, hNatural, hEdges, hSides, ?_, ?_⟩
-  · intro v
-    rw [e.degree_eq]
-    exact F.graph.inducedGraph_twoCore_minDegree (e.vertices v)
-  · exact e.defect_eq.trans (F.graph.inducedGraph_twoCore_defect
-      ((F.graph.connected_iff_isInducedConnected_univ).mp hconn) hne)
 
 end FiniteOrientedRibbon
 

@@ -1,4 +1,8 @@
 import GinibreProducts
 import Audit.MainCompletion
-import Audit.MarkedVertices
-import Audit.DirectMarked
+
+#print axioms GinibreProducts.traceComparisonWithWishart
+#print axioms GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre_eq_endpointDiagramCount
+#print axioms GinibreProducts.RetainedDiagramComparison.defectTerm_eq_sum_endpointDiagramCounts
+#print axioms GinibreProducts.Limits.RetainedGraphIntegral.endpointSectorDiagram_limit
+#print axioms GinibreProducts.RetainedDiagramComparison.retainedEndpointModerateDominated

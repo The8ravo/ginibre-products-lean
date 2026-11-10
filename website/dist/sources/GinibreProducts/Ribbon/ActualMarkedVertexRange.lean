@@ -1,5 +1,4 @@
 import GinibreProducts.Ribbon.ActualMarkedVertexMap
-import GinibreProducts.Ribbon.Euler
 
 /-!
 Intrinsic finite ranges for the actual retained-vertex map classes.
@@ -40,14 +39,6 @@ theorem faceCount_eq : Nat.card A.map.Face = s := by
     Nat.card A.map.Face = Nat.card (Fin s) :=
       (Nat.card_congr A.markedFaceEquiv).symm
     _ = s := by simp
-
-theorem face_le_defect_add_two (hdefect : V + h = E) : s ≤ h + 2 := by
-  by_cases hs : 0 < s
-  · have heuler := A.map.euler_le A.connected (A.marks ⟨0, hs⟩)
-    rw [A.vertexCount, A.faceCount_eq, A.map.natCard_edge_eq_edgeCount,
-      A.edgeCount_eq] at heuler
-    omega
-  · omega
 
 theorem edge_range_with_bivalent (hdefect : V + h = E) (hpos : 0 < h) :
     h + 1 ≤ E ∧ E ≤ 3 * h + A.bivalentCount := by

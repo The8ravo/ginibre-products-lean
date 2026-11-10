@@ -72,37 +72,18 @@ theorem singularSideWeight_convolution_le (n : ℕ) :
     (∑ i ∈ Finset.range (n + 1),
       singularSideWeight i * sideWeight (n - i)) ≤
         22 * singularSideWeight n := by
-  have hreflect :
-      (∑ i ∈ Finset.range (n + 1), sideWeight (n - i)) =
-        ∑ i ∈ Finset.range (n + 1), sideWeight i := by
+  have hreflect : (∑ i ∈ Finset.range (n + 1), sideWeight (n - i)) =
+      ∑ i ∈ Finset.range (n + 1), sideWeight i := by
     simpa using Finset.sum_range_reflect sideWeight (n + 1)
-  calc
-    _ ≤ ∑ i ∈ Finset.range (n + 1),
-        (2 * singularSideWeight n * sideWeight (n - i) +
-          4 * sideWeight n * singularSideWeight i) := by
-      apply Finset.sum_le_sum
-      intro i hi
-      exact singularSideWeight_mul_sideWeight_le n i
-        (Nat.le_of_lt_succ (Finset.mem_range.mp hi))
-    _ = 2 * singularSideWeight n *
-        (∑ i ∈ Finset.range (n + 1), sideWeight i) +
-        4 * sideWeight n *
-          (∑ i ∈ Finset.range (n + 1), singularSideWeight i) := by
-      rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum,
-        hreflect]
-    _ ≤ 2 * singularSideWeight n * 3 +
-        4 * sideWeight n *
-          (4 * ((n : ℝ) + 1) ^ ((1 : ℝ) / 4)) := by
-      exact add_le_add
-        (mul_le_mul_of_nonneg_left (sum_sideWeight_le_three n)
-          (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2)
-            (singularSideWeight_nonneg n)))
-        (mul_le_mul_of_nonneg_left (sum_singularSideWeight_le n)
-          (mul_nonneg (by norm_num : (0 : ℝ) ≤ 4)
-            (sideWeight_nonneg n)))
-    _ ≤ 22 * singularSideWeight n := by
-      have h := sideWeight_mul_quarter_le_singular n
-      nlinarith
+  have hpoint := Finset.sum_le_sum (s := Finset.range (n + 1)) (fun i hi =>
+    singularSideWeight_mul_sideWeight_le n i (Nat.le_of_lt_succ (Finset.mem_range.mp hi)))
+  simp only [Finset.sum_add_distrib, ← Finset.mul_sum, hreflect] at hpoint
+  refine hpoint.trans ?_
+  have hregular := mul_le_mul_of_nonneg_left (sum_sideWeight_le_three n)
+    (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) (singularSideWeight_nonneg n))
+  have hsingular := mul_le_mul_of_nonneg_left (sum_singularSideWeight_le n)
+    (mul_nonneg (by norm_num : (0 : ℝ) ≤ 4) (sideWeight_nonneg n))
+  exact (add_le_add hregular hsingular).trans (by nlinarith [sideWeight_mul_quarter_le_singular n])
 
 /-- Every exponent at least `-3/4` obeys the same absolute regular-convolution
 bound. In particular this covers `e = ℓ/4 - 1` for every `ℓ ≥ 1`. -/
@@ -111,55 +92,28 @@ theorem fractionalWeight_convolution_le (e : ℝ)
     (∑ i ∈ Finset.range (n + 1),
       fractionalWeight e i * sideWeight (n - i)) ≤
         22 * fractionalWeight e n := by
-  let d : ℝ := e + 3 / 4
+  let d := e + 3 / 4
   have hd : 0 ≤ d := by dsimp [d]; linarith
-  have hdecomp (i : ℕ) :
-      fractionalWeight e i =
-        singularSideWeight i * fractionalWeight d i := by
-    have hp : 0 < (i : ℝ) + 1 := by positivity
+  have hdecomp (i : ℕ) : fractionalWeight e i = fractionalWeight d i * singularSideWeight i := by
     unfold fractionalWeight singularSideWeight
-    calc
-      ((i : ℝ) + 1) ^ e = ((i : ℝ) + 1) ^ (-(3 : ℝ) / 4 + d) := by
-        congr 1
-        dsimp [d]
-        ring
-      _ = _ := Real.rpow_add hp _ _
-  have hmono (i : ℕ) (hi : i ≤ n) :
-      fractionalWeight d i ≤ fractionalWeight d n := by
-    unfold fractionalWeight
-    apply Real.rpow_le_rpow (by positivity)
-    · exact_mod_cast Nat.add_le_add_right hi 1
-    · exact hd
+    rw [← Real.rpow_add (by positivity : 0 < (i : ℝ) + 1)]
+    congr 1
+    dsimp [d]
+    ring
   calc
-    _ = ∑ i ∈ Finset.range (n + 1),
-        (singularSideWeight i * fractionalWeight d i) *
-          sideWeight (n - i) := by
-      apply Finset.sum_congr rfl
-      intro i _
-      rw [hdecomp i]
-    _ ≤ ∑ i ∈ Finset.range (n + 1),
-        (singularSideWeight i * fractionalWeight d n) *
-          sideWeight (n - i) := by
-      apply Finset.sum_le_sum
-      intro i hi
+    _ = ∑ i ∈ Finset.range (n + 1), fractionalWeight d i *
+        (singularSideWeight i * sideWeight (n - i)) := by simp_rw [hdecomp, mul_assoc]
+    _ ≤ ∑ i ∈ Finset.range (n + 1), fractionalWeight d n *
+        (singularSideWeight i * sideWeight (n - i)) := Finset.sum_le_sum fun i hi => by
+      have hin := Nat.le_of_lt_succ (Finset.mem_range.mp hi)
       exact mul_le_mul_of_nonneg_right
-        (mul_le_mul_of_nonneg_left
-          (hmono i (Nat.le_of_lt_succ (Finset.mem_range.mp hi)))
-          (singularSideWeight_nonneg i))
-        (sideWeight_nonneg _)
-    _ = fractionalWeight d n *
-          (∑ i ∈ Finset.range (n + 1),
-            singularSideWeight i * sideWeight (n - i)) := by
-      rw [Finset.mul_sum]
-      apply Finset.sum_congr rfl
-      intro i _
-      ring
+        (Real.rpow_le_rpow (by positivity) (by exact_mod_cast Nat.add_le_add_right hin 1) hd)
+        (mul_nonneg (singularSideWeight_nonneg _) (sideWeight_nonneg _))
+    _ = fractionalWeight d n * (∑ i ∈ Finset.range (n + 1),
+        singularSideWeight i * sideWeight (n - i)) := (Finset.mul_sum ..).symm
     _ ≤ fractionalWeight d n * (22 * singularSideWeight n) :=
-      mul_le_mul_of_nonneg_left (singularSideWeight_convolution_le n)
-        (fractionalWeight_pos d n).le
-    _ = 22 * fractionalWeight e n := by
-      rw [hdecomp n]
-      ring
+      mul_le_mul_of_nonneg_left (singularSideWeight_convolution_le n) (fractionalWeight_pos d n).le
+    _ = _ := by rw [hdecomp n]; ring
 
 /-- The same estimate in the order used when a regular side is prepended to a
 face convolution. -/
@@ -168,23 +122,13 @@ theorem sideWeight_fractionalWeight_convolution_le (e : ℝ)
     (∑ i ∈ Finset.range (n + 1),
       sideWeight i * fractionalWeight e (n - i)) ≤
         22 * fractionalWeight e n := by
-  have hreflect :
-      (∑ i ∈ Finset.range (n + 1),
-        sideWeight (n - i) * fractionalWeight e (n - (n - i))) =
-      ∑ i ∈ Finset.range (n + 1),
-        sideWeight i * fractionalWeight e (n - i) := by
-    simpa using Finset.sum_range_reflect
-      (fun i => sideWeight i * fractionalWeight e (n - i)) (n + 1)
   calc
-    _ = ∑ i ∈ Finset.range (n + 1),
-        sideWeight (n - i) * fractionalWeight e (n - (n - i)) := hreflect.symm
-    _ = ∑ i ∈ Finset.range (n + 1),
-        fractionalWeight e i * sideWeight (n - i) := by
-      apply Finset.sum_congr rfl
-      intro i hi
-      have hin : i ≤ n := Nat.le_of_lt_succ (Finset.mem_range.mp hi)
-      rw [Nat.sub_sub_self hin]
-      ring
+    _ = ∑ i ∈ Finset.range (n + 1), sideWeight (n - i) * fractionalWeight e (n - (n - i)) := by
+      simpa using (Finset.sum_range_reflect (fun i => sideWeight i * fractionalWeight e (n - i))
+        (n + 1)).symm
+    _ = ∑ i ∈ Finset.range (n + 1), fractionalWeight e i * sideWeight (n - i) := by
+      refine Finset.sum_congr rfl fun i hi => ?_
+      rw [Nat.sub_sub_self (Nat.le_of_lt_succ (Finset.mem_range.mp hi)), mul_comm]
     _ ≤ _ := fractionalWeight_convolution_le e he n
 
 end

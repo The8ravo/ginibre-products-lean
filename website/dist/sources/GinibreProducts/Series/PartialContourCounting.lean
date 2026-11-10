@@ -47,8 +47,7 @@ theorem card_rawPartialContourForest_upper_marks {K r m : ℕ} [NeZero K]
     {beta : ZMod (2 * K)} (F : RawPartialContourForest K r beta m) :
     Fintype.card (PUnit ⊕ Sigma fun j : Fin (r + 1) =>
       FullColorKMark K (beta + (j.val : ZMod (2 * K))) (F.1.val j)) = m + 1 := by
-  rw [Fintype.card_sum, Fintype.card_punit, card_rawPartialContourForest_marks]
-  omega
+  simp only [Fintype.card_sum, Fintype.card_punit, card_rawPartialContourForest_marks, Nat.add_comm]
 
 theorem card_pointedRawPartialContourForest (K r m : ℕ) [NeZero K]
     (beta : ZMod (2 * K)) :
@@ -57,17 +56,8 @@ theorem card_pointedRawPartialContourForest (K r m : ℕ) [NeZero K]
         FullColorKMark K (beta + (j.val : ZMod (2 * K))) (F.1.val j)) =
       m * coeff m (fussCatalanSeries K ^ (r + 1)) := by
   rw [Fintype.card_sigma]
-  calc
-    (∑ F : RawPartialContourForest K r beta m,
-      Fintype.card (Sigma fun j : Fin (r + 1) =>
-        FullColorKMark K (beta + (j.val : ZMod (2 * K))) (F.1.val j))) =
-        ∑ _F : RawPartialContourForest K r beta m, m := by
-      apply Finset.sum_congr rfl
-      intro F hF
-      exact card_rawPartialContourForest_marks F
-    _ = m * Fintype.card (RawPartialContourForest K r beta m) := by
-      simp [Nat.mul_comm]
-    _ = _ := by rw [card_rawPartialContourForest]
+  simp only [card_rawPartialContourForest_marks, Finset.sum_const, Finset.card_univ,
+    Nat.nsmul_eq_mul, card_rawPartialContourForest, Nat.mul_comm]
 
 theorem card_pointedUpperRawPartialContourForest (K r m : ℕ) [NeZero K]
     (beta : ZMod (2 * K)) :
@@ -76,17 +66,8 @@ theorem card_pointedUpperRawPartialContourForest (K r m : ℕ) [NeZero K]
         FullColorKMark K (beta + (j.val : ZMod (2 * K))) (F.1.val j)) =
       (m + 1) * coeff m (fussCatalanSeries K ^ (r + 1)) := by
   rw [Fintype.card_sigma]
-  calc
-    (∑ F : RawPartialContourForest K r beta m,
-      Fintype.card (PUnit ⊕ Sigma fun j : Fin (r + 1) =>
-        FullColorKMark K (beta + (j.val : ZMod (2 * K))) (F.1.val j))) =
-        ∑ _F : RawPartialContourForest K r beta m, (m + 1) := by
-      apply Finset.sum_congr rfl
-      intro F hF
-      exact card_rawPartialContourForest_upper_marks F
-    _ = (m + 1) * Fintype.card (RawPartialContourForest K r beta m) := by
-      simp [Nat.mul_comm]
-    _ = _ := by rw [card_rawPartialContourForest]
+  simp only [card_rawPartialContourForest_upper_marks, Finset.sum_const, Finset.card_univ,
+    Nat.nsmul_eq_mul, card_rawPartialContourForest, Nat.mul_comm]
 
 @[simp] theorem partialFullContourEquiv_partner_image (K q : ℕ) [NeZero K]
     (phase : ZMod (2 * K))
@@ -126,8 +107,7 @@ theorem card_markedMonotonePartialContour (K m : ℕ) [NeZero K]
     (phase : ZMod (2 * K)) :
     Fintype.card (PartialGinibreContour K phase (2 * K * m) ×
       FullColorKMark K phase m) = m * coeff m (fussCatalanSeries K) := by
-  rw [Fintype.card_prod, card_fullColorKMark, card_monotonePartialContour]
-  exact Nat.mul_comm _ _
+  rw [Fintype.card_prod, card_fullColorKMark, card_monotonePartialContour, Nat.mul_comm]
 
 /-- The lower partial word has no fixed peak on its skeleton. -/
 theorem card_lowerPartialContour (K i m : ℕ) [NeZero K] (hi : i < K) :
@@ -186,9 +166,7 @@ def UpperPartialAtPeaks (K i : ℕ) [NeZero K] : ℕ → Type
   | m + 1 => UpperPartialContour K i m
 
 instance (K i n : ℕ) [NeZero K] : Fintype (UpperPartialAtPeaks K i n) := by
-  cases n with
-  | zero => unfold UpperPartialAtPeaks; infer_instance
-  | succ m => unfold UpperPartialAtPeaks; infer_instance
+  cases n <;> dsimp [UpperPartialAtPeaks] <;> infer_instance
 
 /-- The whole upper family has the literal corner factor `X*F^(K-i+1)`. -/
 theorem card_upperPartialAtPeaks (K i n : ℕ) [NeZero K]
@@ -205,9 +183,7 @@ def PointedUpperPartialAtPeaks (K i : ℕ) [NeZero K] : ℕ → Type
   | m + 1 => UpperMarkedPartialContour K i m
 
 instance (K i n : ℕ) [NeZero K] : Fintype (PointedUpperPartialAtPeaks K i n) := by
-  cases n with
-  | zero => unfold PointedUpperPartialAtPeaks; infer_instance
-  | succ m => unfold PointedUpperPartialAtPeaks; infer_instance
+  cases n <;> dsimp [PointedUpperPartialAtPeaks] <;> infer_instance
 
 theorem card_pointedUpperPartialAtPeaks (K i n : ℕ) [NeZero K]
     (hi0 : 0 < i) (hiK : i ≤ K) :

@@ -1,4 +1,6 @@
-import GinibreProducts.Estimates.SimplexMajorant
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Mathlib.MeasureTheory.Integral.Pi
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 
@@ -35,7 +37,10 @@ theorem integral_boxQuarterKernel (L : I → ℝ) (hL : ∀ i, 0 ≤ L i) :
   apply Finset.prod_congr rfl
   intro i _
   rw [integral_indicator measurableSet_Ioo]
-  exact GinibreProducts.setIntegral_quarterPower (hL i)
+  rw [← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le (hL i),
+    integral_rpow (Or.inl (by norm_num : (-1 : ℝ) < -(3 : ℝ) / 4))]
+  norm_num
+  ring
 omit [DecidableEq I] in
 
 theorem boxQuarterKernel_of_mem (L : I → ℝ) {z : I → ℝ}

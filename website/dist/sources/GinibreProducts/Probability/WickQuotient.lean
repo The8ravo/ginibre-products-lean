@@ -1,7 +1,7 @@
 import GinibreProducts.Probability.TraceWick
 import GinibreProducts.Probability.TraceIncidence
-import GinibreProducts.Probability.MatchingIndicators
-import GinibreProducts.Pairings.QuotientAssignments
+import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
+import Mathlib.Data.Fintype.Pi
 import Mathlib.Logic.Relation
 
 /-! # Counting Wick-compatible endpoint assignments
@@ -45,7 +45,8 @@ instance endpointQuotientFintype [Fintype Vertex]
 theorem respects_endpointSetoid_iff
     (closeLeft closeRight : Boundary → Vertex) (row col : Slot → Vertex)
     (M : Probability.PerfectMatching Slot) {A : Type*} (f : Vertex → A) :
-    Pairings.Respects (endpointSetoid closeLeft closeRight row col M) f ↔
+    (∀ u v, (endpointSetoid closeLeft closeRight row col M).r u v →
+      f u = f v) ↔
       (∀ b, f (closeLeft b) = f (closeRight b)) ∧
         (∀ t, f (row t) = f (row (M.partner t))) ∧
           (∀ t, f (col t) = f (col (M.partner t))) := by
@@ -54,16 +55,10 @@ theorem respects_endpointSetoid_iff
     refine ⟨fun b => h _ _ (Relation.EqvGen.rel _ _ (Or.inl ⟨b, rfl, rfl⟩)),
       fun t => h _ _ (Relation.EqvGen.rel _ _ (Or.inr (Or.inl ⟨t, rfl, rfl⟩))),
       fun t => h _ _ (Relation.EqvGen.rel _ _ (Or.inr (Or.inr ⟨t, rfl, rfl⟩)))⟩
-  · rintro ⟨hclose, hrow, hcol⟩ u v huv
-    induction huv with
-    | rel u v h =>
-        rcases h with ⟨b, rfl, rfl⟩ | ⟨t, rfl, rfl⟩ | ⟨t, rfl, rfl⟩
-        · exact hclose b
-        · exact hrow t
-        · exact hcol t
-    | refl => rfl
-    | symm _ _ _ ih => exact ih.symm
-    | trans _ _ _ _ _ ih₁ ih₂ => exact ih₁.trans ih₂
+  · rintro ⟨hclose, hrow, hcol⟩
+    exact Setoid.eqvGen_le (s := Setoid.ker f) (by
+      rintro _ _ (⟨b, rfl, rfl⟩ | ⟨t, rfl, rfl⟩ | ⟨t, rfl, rfl⟩)
+      exacts [hclose b, hrow t, hcol t])
 
 abbrev ColorCompatible (color : Slot → Color) (M : Probability.PerfectMatching Slot) : Prop :=
   ∀ t, color t = color (M.partner t)
@@ -80,13 +75,7 @@ theorem incidenceCoordinate_constraints_iff
       ColorCompatible color M ∧
         (∀ t, f (row t) = f (row (M.partner t))) ∧
           (∀ t, f (col t) = f (col (M.partner t))) := by
-  constructor
-  · intro h
-    exact ⟨fun t => congrArg Prod.fst (h t),
-      fun t => congrArg (fun p => p.2.1) (h t),
-      fun t => congrArg (fun p => p.2.2) (h t)⟩
-  · rintro ⟨hc, hr, hk⟩ t
-    exact Prod.ext (hc t) (Prod.ext (hr t) (hk t))
+  simp only [incidenceCoordinate, Prod.mk.injEq, forall_and, ColorCompatible]
 
 def closingWeight [Fintype Boundary] (N : ℕ)
     (closeLeft closeRight : Boundary → Vertex) (f : Vertex → Fin N) : ℝ :=
@@ -105,25 +94,43 @@ theorem closingWeight_mul_matchingWeight
     closingWeight N closeLeft closeRight f *
       Probability.realCoordinateMatchingWeight (incidenceCoordinate N color row col f) M =
         if ColorCompatible color M then
-          Pairings.constraintIndicatorReal (endpointSetoid closeLeft closeRight row col M) f
+          if ∀ u v, (endpointSetoid closeLeft closeRight row col M).r u v →
+            f u = f v then 1 else 0
         else 0 := by
   classical
   unfold closingWeight
-  rw [Probability.prod_indicator_eq_ite_forall,
+  rw [Fintype.prod_boole,
     Probability.realCoordinateMatchingWeight_eq_indicator, indicator_mul]
   have hiff :
       ((∀ b, f (closeLeft b) = f (closeRight b)) ∧
         (∀ t, incidenceCoordinate N color row col f t =
           incidenceCoordinate N color row col f (M.partner t))) ↔
       (ColorCompatible color M ∧
-        Pairings.Respects (endpointSetoid closeLeft closeRight row col M) f) := by
+        ∀ u v, (endpointSetoid closeLeft closeRight row col M).r u v →
+          f u = f v) := by
     rw [incidenceCoordinate_constraints_iff, respects_endpointSetoid_iff]
-    constructor
-    · rintro ⟨ha, hb, hc, hd⟩
-      exact ⟨hb, ha, hc, hd⟩
-    · rintro ⟨ha, hb, hc, hd⟩
-      exact ⟨hb, ha, hc, hd⟩
-  simp only [hiff, Pairings.constraintIndicatorReal, ite_and]
+    tauto
+  simp only [hiff, ite_and]
+
+/-- Each endpoint class independently receives one matrix index. -/
+private theorem sum_endpointLabels [Fintype Vertex]
+    (r : Setoid Vertex) [Fintype (Quotient r)] (N : ℕ) :
+    (∑ f : Vertex → Fin N, if ∀ u v, r.r u v → f u = f v then (1 : ℝ) else 0) =
+      (N : ℝ) ^ Fintype.card (Quotient r) := by
+  classical
+  let respects (f : Vertex → Fin N) := ∀ u v, r.r u v → f u = f v
+  let e : {f // respects f} ≃ (Quotient r → Fin N) :=
+    { toFun := fun f => Quotient.lift f.val f.property
+      invFun := fun g => ⟨fun v => g (Quotient.mk r v),
+        fun _ _ h => congrArg g (Quotient.sound h)⟩
+      left_inv := fun f => Subtype.ext rfl
+      right_inv := fun g => funext fun q => Quotient.inductionOn q (fun _ => rfl) }
+  have hcard : Fintype.card {f // respects f} = N ^ Fintype.card (Quotient r) := by
+    rw [Fintype.card_congr e]
+    simp [Fintype.card_pi]
+  change (∑ f : Vertex → Fin N, if respects f then (1 : ℝ) else 0) = _
+  rw [← Nat.cast_pow, ← hcard, Fintype.card_subtype, Finset.card_filter]
+  simp only [Nat.cast_sum, Nat.cast_ite, Nat.cast_one, Nat.cast_zero]
 
 /-- For a fixed color-compatible real matching, the vertex-label sum is
 exactly one free choice in `Fin N` for each endpoint equivalence class. -/
@@ -142,52 +149,11 @@ theorem sum_closingWeight_mul_matchingWeight
   simp_rw [closingWeight_mul_matchingWeight]
   by_cases h : ColorCompatible color M
   · simp only [if_pos h]
-    exact Pairings.sum_constraint_indicator_real_fin _ N
+    rw [← sum_endpointLabels (endpointSetoid closeLeft closeRight row col M) N]
+    apply Finset.sum_congr rfl
+    intro f _
+    split_ifs <;> rfl
   · simp [h]
-
-/-- The order of the finite label and matching sums may be exchanged, then
-each matching is evaluated by its endpoint quotient. -/
-theorem sum_assignments_sum_matchings
-    [Fintype Vertex] [Fintype Boundary] [Fintype Slot] [LinearOrder Slot]
-    [DecidableEq Color]
-    (N : ℕ) (closeLeft closeRight : Boundary → Vertex)
-    (color : Slot → Color) (row col : Slot → Vertex) :
-    (∑ f : Vertex → Fin N, closingWeight N closeLeft closeRight f *
-      ∑ M : Probability.PerfectMatching Slot,
-        Probability.realCoordinateMatchingWeight (incidenceCoordinate N color row col f) M) =
-      ∑ M : Probability.PerfectMatching Slot,
-        if ColorCompatible color M then
-          (N : ℝ) ^ Fintype.card (Quotient (endpointSetoid closeLeft closeRight row col M))
-        else 0 := by
-  classical
-  simp_rw [Finset.mul_sum]
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro M _
-  exact sum_closingWeight_mul_matchingWeight N closeLeft closeRight color row col M
-
-/-- The same quotient count with an additional matching predicate, for
-example connectedness of the induced face matching. -/
-theorem sum_assignments_sum_matchings_subtype
-    [Fintype Vertex] [Fintype Boundary] [Fintype Slot] [LinearOrder Slot]
-    [DecidableEq Color]
-    (N : ℕ) (closeLeft closeRight : Boundary → Vertex)
-    (color : Slot → Color) (row col : Slot → Vertex)
-    (p : Probability.PerfectMatching Slot → Prop) :
-    (∑ f : Vertex → Fin N, closingWeight N closeLeft closeRight f *
-      ∑ M : {M : Probability.PerfectMatching Slot // p M},
-        Probability.realCoordinateMatchingWeight (incidenceCoordinate N color row col f) M.val) =
-      ∑ M : {M : Probability.PerfectMatching Slot // p M},
-        if ColorCompatible color M.val then
-          (N : ℝ) ^ Fintype.card (Quotient
-            (endpointSetoid closeLeft closeRight row col M.val))
-        else 0 := by
-  classical
-  simp_rw [Finset.mul_sum]
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro M _
-  exact sum_closingWeight_mul_matchingWeight N closeLeft closeRight color row col M.val
 
 /-- Collapse the exact scalar coefficient without requiring `N > 0`. -/
 theorem traceNormalization_eq {s : ℕ} (N K : ℕ) (n : Fin s → ℕ) :
@@ -278,21 +244,9 @@ theorem mixedTraceLabelSum_eq_quotient_sum {s : ℕ}
       ∑ M : Probability.PerfectMatching (MixedTraceSlots K n),
         if traceColorCompatible K n M then (N : ℝ) ^ traceVertexCount K n M else 0 := by
   classical
-  simp_rw [mixedTraceClosingDelta_eq_closingWeight,
-    mixedTraceCoordinates_eq_incidenceCoordinate]
-  rw [(mixedTraceLabelsEquiv N K n).sum_comp
-    (fun assign => closingWeight N (finalCorner K n) (startCorner K n) assign *
-      ∑ M : Probability.PerfectMatching (MixedTraceSlots K n),
-        Probability.realCoordinateMatchingWeight
-          (incidenceCoordinate N (slotColor K n) (rowCorner K n) (colCorner K n) assign) M)]
-  convert sum_assignments_sum_matchings N (finalCorner K n) (startCorner K n)
-    (slotColor K n) (rowCorner K n) (colCorner K n) using 1
-  apply Finset.sum_congr
-  · ext f
-    simp
-  · intro f _
-    rfl
-  all_goals rfl
+  simp_rw [Finset.mul_sum]
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun M _ => sum_traceLabels_matchingWeight N K n M
 
 /-- Exact Wick quotient formula for the original mixed Gaussian trace moment.
 The power of `N` is derived from the quotient of labelled endpoints, rather
