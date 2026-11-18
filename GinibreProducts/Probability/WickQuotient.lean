@@ -118,19 +118,11 @@ private theorem sum_endpointLabels [Fintype Vertex]
     (∑ f : Vertex → Fin N, if ∀ u v, r.r u v → f u = f v then (1 : ℝ) else 0) =
       (N : ℝ) ^ Fintype.card (Quotient r) := by
   classical
-  let respects (f : Vertex → Fin N) := ∀ u v, r.r u v → f u = f v
-  let e : {f // respects f} ≃ (Quotient r → Fin N) :=
-    { toFun := fun f => Quotient.lift f.val f.property
-      invFun := fun g => ⟨fun v => g (Quotient.mk r v),
-        fun _ _ h => congrArg g (Quotient.sound h)⟩
-      left_inv := fun f => Subtype.ext rfl
-      right_inv := fun g => funext fun q => Quotient.inductionOn q (fun _ => rfl) }
-  have hcard : Fintype.card {f // respects f} = N ^ Fintype.card (Quotient r) := by
-    rw [Fintype.card_congr e]
-    simp [Fintype.card_pi]
-  change (∑ f : Vertex → Fin N, if respects f then (1 : ℝ) else 0) = _
-  rw [← Nat.cast_pow, ← hcard, Fintype.card_subtype, Finset.card_filter]
-  simp only [Nat.cast_sum, Nat.cast_ite, Nat.cast_one, Nat.cast_zero]
+  have hrespect (f : Vertex → Fin N) : (∀ u v, r u v → f u = f v) ↔ r ≤ Setoid.ker f := .rfl
+  simp_rw [hrespect]
+  rw [Finset.sum_boole, ← Nat.cast_pow, ← Fintype.card_subtype,
+    Fintype.card_congr (Setoid.liftEquiv (β := Fin N) r), Fintype.card_fun,
+    Fintype.card_fin]
 
 /-- For a fixed color-compatible real matching, the vertex-label sum is
 exactly one free choice in `Fin N` for each endpoint equivalence class. -/

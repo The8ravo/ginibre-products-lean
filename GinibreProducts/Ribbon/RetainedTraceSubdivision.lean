@@ -1,5 +1,4 @@
 import GinibreProducts.Ribbon.RetainedTraceWordPlan
-import GinibreProducts.Ribbon.RetainedTraceSubdivisionBase
 
 /-!
 # Inserting the actual independent positive edge words
@@ -21,18 +20,6 @@ open RetainedTracePacket
 variable {s K h : ℕ} {n : Fin s → ℕ}
     {hs : 0 < s} {hK : 0 < K} {hn : ∀ j, 0 < n j}
     {q : ActualMapClass.RetainedMapIndex s h} (A : PresentedMatching hs hK hn q)
-
-/-- This is the restriction of the same original individual trace roles. -/
-def subdivisionRaw : RawEndpointColoring A.core.pruning.core.map :=
-  A.core.pruning.transport.restrictRaw
-    ((traceSignedPairing K n A.original.val.val.val).rawColoring (traceNext K n))
-
-private def subdivisionReducedRaw : RawEndpointColoring A.core.retained.map where
-  raw f := (RetainedTracePacket.auxiliaryRaw q A.wordPlan).raw (A.coreIso.equiv f)
-  along f := by
-    rw [A.coreIso.map0, (RetainedTracePacket.auxiliaryRaw q A.wordPlan).along]
-  strip f := by
-    rw [A.coreIso.map2, (RetainedTracePacket.auxiliaryRaw q A.wordPlan).strip]
 
 /-- A directed core start is carried by the existing marked flag chart. -/
 def subdivisionStartEquiv :
@@ -282,23 +269,20 @@ theorem subdivisionIso_level (f : (RetainedTracePacket.ribbon q A.wordPlan).Flag
       A.core.coreFlagLevel (A.subdivisionIso.equiv f) := by
   rcases f with ⟨⟨a, i⟩, b⟩
   apply Fin.ext
-  cases b with
-  | false =>
-      rw [A.subdivisionIso_start]
-      change A.wordPlan.sideHeight (markedPresentationOrientation q) a i.val = _
-      exact (A.subdivision_sideHeight a i.val (Nat.le_of_lt i.isLt)).trans
-        (A.core.openLevelWord_extend _ _ ((Nat.le_of_lt i.isLt).trans
-          (Nat.le_of_eq (A.subdivision_sideLength a))))
-  | true =>
-      rw [A.subdivisionIso_end]
-      change A.wordPlan.sideHeight (markedPresentationOrientation q) a (i.val + 1) = _
-      have hi : i.val + 1 ≤ A.wordPlan.sideLength (markedPresentationOrientation q) a := by
-        have := i.isLt
-        omega
-      have he := (A.subdivision_sideHeight a (i.val + 1) hi).trans
-        (A.core.openLevelWord_extend _ _ (hi.trans (Nat.le_of_eq (A.subdivision_sideLength a))))
-      rw [A.core.openStart_succ, A.core.coreFlagLevel_boundaryStep] at he
-      exact he
+  have hi' : i.val < A.core.openLength (A.subdivisionStartEquiv a) :=
+    i.isLt.trans_le (Nat.le_of_eq (A.subdivision_sideLength a))
+  have hi : i.val + b.toNat ≤ A.wordPlan.sideLength (markedPresentationOrientation q) a := by
+    cases b
+    · exact i.isLt.le
+    · exact i.isLt
+  have hb : (if b then 1 else 0) = b.toNat := by cases b <;> rfl
+  change A.wordPlan.sideHeight (markedPresentationOrientation q) a (i.val + if b then 1 else 0) = _
+  rw [hb, A.subdivision_sideHeight a _ hi, A.core.openLevelWord_extend_endpoint _ _ hi' b]
+  cases b
+  · rw [A.subdivisionIso_start]
+    rfl
+  · rw [A.subdivisionIso_end]
+    rfl
 
 private theorem subdivisionRaw_eq_levels (f : A.core.pruning.core.Flag) :
     A.subdivisionRaw.raw f = decide

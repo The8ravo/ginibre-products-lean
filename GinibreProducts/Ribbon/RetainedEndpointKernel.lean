@@ -3,7 +3,7 @@ import GinibreProducts.Ribbon.RetainedCornerForestDecoder
 import GinibreProducts.Ribbon.RetainedEndpointCorners
 import GinibreProducts.Ribbon.EndpointAssignments
 import GinibreProducts.Series.ChainCriticalMass
-import GinibreProducts.Series.FiberAllocations
+import GinibreProducts.Series.RetainedCornerAbsorption
 
 /-! Exact endpoint-assignment expansion of the actual retained Wick fibre. -/
 
@@ -58,11 +58,8 @@ theorem diagramPart_label (a : DiagramRows q D) :
 theorem coordinateMark_mem_range (a : DiagramRows q D) :
     a ∈ Set.range (coordinateMark q D) ↔
       diagramRows q D a ∈ Set.range (frame hs q D).mark := by
-  constructor
-  · rintro ⟨j, rfl⟩
-    exact ⟨j, diagramRows_mark q D hs j⟩
-  · rintro ⟨j, hj⟩
-    exact ⟨j, (diagramRows q D).injective ((diagramRows_mark q D hs j).symm.trans hj)⟩
+  simp only [Set.mem_range, diagramRows_mark q D hs, coordinateMark,
+    Equiv.apply_eq_iff_eq]
 
 def unpointedCornerSeries (a : (ribbon q D).orientation.StartFlag) : PowerSeries ℕ :=
   CornerFactors.sideFactor K X (fussCatalanSeries K) ((levels q D).corner a)
@@ -80,37 +77,28 @@ theorem coordinateSeries_eq (a : DiagramRows q D) :
 def planPartSeries (b : DiagramPart q) : PowerSeries ℕ :=
   ∏ a : {a : DiagramRows q D // diagramPart q D a = b}, coordinateSeries q D a.val
 
-private def retainedRowEquiv (p : (presentation q).Pair × Bool) :
-    Unit ≃ {a : DiagramRows q D // diagramPart q D a = Sum.inl p} where
-  toFun _ := ⟨⟨p, none⟩, rfl⟩
-  invFun _ := ()
-  left_inv x := by cases x; rfl
-  right_inv a := by
-    rcases a with ⟨⟨p', (_ | i)⟩, ha⟩
-    · have hp : p' = p := Sum.inl.inj ha
-      subst p'
-      rfl
-    · change (Sum.inr p' : DiagramPart q) = Sum.inl p at ha
-      cases ha
+private def rowsByPart :
+    (Σ b : DiagramPart q, b.elim (fun _ => Unit) (fun p => Fin (D.length p.1 - 1))) ≃
+      DiagramRows q D where
+  toFun
+    | ⟨.inl p, _⟩ => ⟨p, none⟩
+    | ⟨.inr p, i⟩ => ⟨p, some i⟩
+  invFun
+    | ⟨p, none⟩ => ⟨.inl p, ()⟩
+    | ⟨p, some i⟩ => ⟨.inr p, i⟩
+  left_inv := by rintro ⟨p | p, i⟩ <;> rfl
+  right_inv := by rintro ⟨p, _ | i⟩ <;> rfl
 
-private def internalRowsEquiv (p : (presentation q).Pair × Bool) :
-    Fin (D.length p.1 - 1) ≃ {a : DiagramRows q D // diagramPart q D a = Sum.inr p} :=
-  Equiv.ofBijective (fun i => ⟨⟨p, some i⟩, rfl⟩) (by
-    constructor
-    · intro i j h
-      have h' := congrArg Subtype.val h
-      exact Option.some.inj (eq_of_heq (Sigma.ext_iff.mp h').2)
-    · rintro ⟨⟨p', (_ | i)⟩, ha⟩
-      · change (Sum.inl p' : DiagramPart q) = Sum.inr p at ha
-        cases ha
-      · have hp : p' = p := Sum.inr.inj ha
-        subst p'
-        exact ⟨i, rfl⟩)
+private def partRowsEquiv (b : DiagramPart q) :
+    b.elim (fun _ => Unit) (fun p => Fin (D.length p.1 - 1)) ≃
+      {a : DiagramRows q D // diagramPart q D a = b} :=
+  (Equiv.sigmaSubtype b).symm.trans
+    ((rowsByPart q D).subtypeEquiv (by rintro ⟨p | p, i⟩ <;> rfl))
 
 theorem planPartSeries_retained (p : (presentation q).Pair × Bool) :
     planPartSeries q D (Sum.inl p) = coordinateSeries q D ⟨p, none⟩ := by
   unfold planPartSeries
-  rw [← Fintype.prod_equiv (retainedRowEquiv q D p) (fun _ => coordinateSeries q D ⟨p, none⟩)
+  rw [← Fintype.prod_equiv (show Unit ≃ _ from partRowsEquiv q D (.inl p)) (fun _ => coordinateSeries q D ⟨p, none⟩)
     (fun a => coordinateSeries q D a.val) (fun _ => rfl)]
   simp
 
@@ -122,7 +110,7 @@ theorem planPartSeries_internal (p : (presentation q).Pair × Bool) :
             (D.baseHeight p.1 (i.val + 2))) := by
   unfold planPartSeries
   symm
-  apply Fintype.prod_equiv (internalRowsEquiv q D p)
+  apply Fintype.prod_equiv (show Fin (D.length p.1 - 1) ≃ _ from partRowsEquiv q D (.inr p))
   intro i
   change _ = coordinateSeries q D ⟨p, some i⟩
   have hm : (⟨p, some i⟩ : DiagramRows q D) ∉ Set.range (coordinateMark q D) := by
@@ -145,28 +133,18 @@ theorem natCard_plan_eq_parts (n : Fin s → ℕ) :
   let A := frame hs q D
   let e := fiberAllocationCongr (diagramRows q D) (partLabel q ∘ diagramPart q D)
     A.label (diagramPart_label q D hs) n
-  rw [RetainedCornerForestDecoder.natCard_packetAt]
-  calc
-    _ = ∑ m : FiberAllocation A.label n,
-        ∏ a : (ribbon q D).orientation.StartFlag,
-          coeff (m.val a) (pointedFactors A.mark (unpointedCornerSeries q D) a) := by
-      apply Finset.sum_congr rfl
-      intro m _
-      symm
-      exact prod_coeff_pointedFactors A.mark
-        (fun i j hij => (A.mark_label i).symm.trans
-          ((congrArg A.label hij).trans (A.mark_label j)))
-        (unpointedCornerSeries q D) m.val
-    _ = ∑ m : FiberAllocation (partLabel q ∘ diagramPart q D) n,
-        ∏ a : DiagramRows q D, coeff (m.val a) (coordinateSeries q D a) := by
-      apply Fintype.sum_equiv e.symm
-      intro m
-      symm
-      apply Fintype.prod_equiv (diagramRows q D)
-      intro a
-      rw [coordinateSeries_eq q D hs]
-      rfl
-    _ = _ := sum_fiberAllocations_group (diagramPart q D) (partLabel q) n (coordinateSeries q D)
+  unfold planPartSeries
+  rw [RetainedCornerForestDecoder.natCard_packetAt,
+    ← sum_fiberAllocations_group (diagramPart q D) (partLabel q) n (coordinateSeries q D)]
+  apply Fintype.sum_equiv e.symm
+  intro m
+  refine (prod_coeff_pointedFactors A.mark (Function.LeftInverse.injective A.mark_label)
+    (unpointedCornerSeries q D) m.val).symm.trans ?_
+  symm
+  apply Fintype.prod_equiv (diagramRows q D)
+  intro a
+  rw [coordinateSeries_eq q D hs]
+  rfl
 
 end
 
@@ -243,20 +221,11 @@ private theorem pathCorner_fromHeights {m : ℕ} {u v : EdgeState K}
     CornerFactors.fromHeights (p.word.val.extend i.val) (p.word.val.extend (i.val + 1))
       (p.word.val.extend (i.val + 2)) =
         edgeTransitionCorner (p.val i.castSucc) (p.val i.succ) := by
-  have h0 : p.word.val.extend i.val = (p.val i.castSucc).sourceColor.val := by
-    change p.colors.extend i.castSucc.castSucc.val = _
-    rw [p.colors.extend_fin i.castSucc.castSucc, p.colors_castSucc]
-  have h1 : p.word.val.extend (i.val + 1) = (p.val i.castSucc).targetColor.val := by
-    change p.colors.extend i.castSucc.succ.val = _
-    rw [p.colors.extend_fin i.castSucc.succ, p.colors_succ]
-  have h2 : p.word.val.extend (i.val + 2) = (p.val i.succ).targetColor.val := by
-    change p.colors.extend i.succ.succ.val = _
-    rw [p.colors.extend_fin i.succ.succ, p.colors_succ]
-  rw [h0, h1, h2, CornerFactors.fromHeights, state_up]
-  have hd : decide ((p.val i.succ).targetColor.val <
-      (p.val i.castSucc).targetColor.val) = !(p.val i.succ).2 := by
-    rw [p.property.2.2 i, state_down]
-  rw [hd]
+  change CornerFactors.fromHeights (p.colors.extend i.castSucc.castSucc.val)
+    (p.colors.extend i.castSucc.succ.val) (p.colors.extend i.succ.succ.val) = _
+  simp only [ColorChain.Word.extend_fin, EdgePath.colors_castSucc, EdgePath.colors_succ,
+    CornerFactors.fromHeights]
+  rw [state_up, p.property.2.2 i, state_down, ← p.property.2.2 i]
   rcases p.val i.castSucc with ⟨j, b⟩
   rcases p.val i.succ with ⟨k, c⟩
   cases b <;> cases c <;> rfl
@@ -293,8 +262,8 @@ theorem sum_pathCoeff_eq_kernel (B x y : ℕ) (u v : EdgeState K)
   rw [← sum_boundedEndpointPath_eq_edgeKernel K B x y u v hB]
   apply Finset.sum_congr rfl
   intro w _
-  have hw := pathCoeff_path x y (boundedEndpointPathEquiv K B u v w)
-  rwa [Equiv.symm_apply_apply] at hw
+  simpa only [Equiv.symm_apply_apply] using
+    pathCoeff_path x y (boundedEndpointPathEquiv K B u v w)
 
 variable [NeZero K]
 variable (hs : 0 < s) (n : Fin s → ℕ)
@@ -369,20 +338,15 @@ theorem natCard_fibre_eq_endpointDiagramCount (hK : 0 < K) (hn : ∀ j, 0 < n j)
   rw [natCard_fibre_eq_bounded q hs n hK hn B
       (fun D e => (hB₀ D e).trans_le (Nat.le_add_right _ _)), Nat.cast_sum]
   calc
-    _ = ∑ AW : (Σ A : EndpointAssignment P K, A.BoundedPaths B),
-        (Nat.card (Forests q hs n (Plan.ofEndpointPaths AW.1 (fun e => (AW.2 e).val))) : ℝ) := by
+    _ = ∑ A : EndpointAssignment P K, ∑ W : A.BoundedPaths B,
+        (Nat.card (Forests q hs n (Plan.ofEndpointPaths A (fun e => (W e).val))) : ℝ) := by
+      rw [← Fintype.sum_sigma']
       let E : Plan.BoundedPlan P K B ≃ Σ A : EndpointAssignment P K, A.BoundedPaths B :=
         Plan.equivEndpointAssignmentsBounded B
       apply Fintype.sum_equiv E
       intro D
-      have h := congrArg Subtype.val (E.symm_apply_apply D)
-      change Plan.ofEndpointPaths (E D).1 (fun e => ((E D).2 e).val) = D.val at h
-      rw [h]
-    _ = ∑ A : EndpointAssignment P K, ∑ W : A.BoundedPaths B,
-        (Nat.card (Forests q hs n (Plan.ofEndpointPaths A (fun e => (W e).val))) : ℝ) :=
-      Fintype.sum_sigma' (ι := EndpointAssignment P K) (α := fun A => A.BoundedPaths B)
-        (M := ℝ) (fun A W =>
-          (Nat.card (Forests q hs n (Plan.ofEndpointPaths A (fun e => (W e).val))) : ℝ))
+      exact congrArg (fun D : Plan.BoundedPlan P K B => (Nat.card (Forests q hs n D.val) : ℝ))
+        (E.symm_apply_apply D).symm
     _ = _ := by
       unfold endpointDiagramCount
       apply Finset.sum_congr rfl
@@ -411,6 +375,74 @@ theorem connectedGraphDefectCount_eq_sum_endpointDiagramCounts
       ∑ q : RetainedMapIndex s h, endpointDiagramCount (K := K) q n := by
   rw [TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres hs hK hn, Nat.cast_sum]
   exact Finset.sum_congr rfl fun q _ => natCard_fibre_eq_endpointDiagramCount q hs n hK hn
+
+end
+
+/-! The exact endpoint diagram coefficient with every mark kept separate. -/
+
+noncomputable section
+attribute [local instance] Classical.propDecidable
+
+open ActualMapClass EdgeSubdivisionColors PowerSeries
+open GinibreProducts.Series.GradedFiniteProducts
+
+variable {s h K : ℕ} (q : RetainedMapIndex s h)
+local notation "P" => presentation q
+
+local instance endpointAbsorbHalfedgeFintype :
+    Fintype (representative q).map.Halfedge :=
+  (representative q).map.toMultigraph.dartFintype
+
+def endpointSideLabel : (P).Pair × Bool → Fin s :=
+  sideLabel q ∘ pairSideRows q
+
+@[simp] theorem endpointSideLabel_diagramMark (r : Fin s) :
+    endpointSideLabel q (diagramMark q r) = r := by
+  unfold endpointSideLabel diagramMark
+  simp only [Function.comp_apply, Equiv.apply_symm_apply]
+  exact faceLabels_mark q r
+
+theorem diagramMark_injective : Function.Injective (diagramMark q) :=
+  Function.LeftInverse.injective (endpointSideLabel_diagramMark q)
+
+def endpointCornerSeries (A : EndpointAssignment P K) (p : (P).Pair × Bool) : PowerSeries ℝ :=
+  PowerSeries.map (Nat.castRingHom ℝ) (retainedSeries q A p)
+
+def endpointEdgeSeries (A : EndpointAssignment P K) (e : (P).Pair) : BivariateSeries ℝ :=
+  edgeKernel K (A.state ((P).pairEndpoint e false)) (A.state ((P).pairEndpoint e true))
+
+def attachedEndpointEdgeSeries (A : EndpointAssignment P K) (e : (P).Pair) : BivariateSeries ℝ :=
+  absorbedEdgeKernel (diagramMark q) (endpointCornerSeries q A) (endpointEdgeSeries q A) e
+
+variable (n : Fin s → ℕ)
+
+/-- A face allocation has one explicit marked-corner degree and independent
+degrees for each actual strip side. -/
+abbrev MarkedSideAllocation :=
+  FiberAllocation (Sum.elim id (endpointSideLabel q)) n
+
+def absorbedEndpointDiagramCount : ℝ :=
+  ∑ A : EndpointAssignment P K, ∑ m : MarkedSideAllocation q n,
+    (∏ r, coeff (m.val (.inl r)) (endpointCornerSeries q A (diagramMark q r))) *
+      ∏ e : (P).Pair, bivariateCoeff (m.val (.inr (e, false))) (m.val (.inr (e, true)))
+        (attachedEndpointEdgeSeries q A e)
+
+theorem endpointDiagramCount_eq_absorbed :
+    endpointDiagramCount (K := K) q n = absorbedEndpointDiagramCount (K := K) q n := by
+  classical
+  unfold endpointDiagramCount absorbedEndpointDiagramCount
+  apply Finset.sum_congr rfl
+  intro A _
+  have hlabel : retainedAllocationLabel (diagramMark q) (endpointSideLabel q) =
+      Sum.elim id (endpointSideLabel q) := by
+    funext p
+    cases p <;> simp [retainedAllocationLabel, endpointSideLabel_diagramMark]
+  have hh := sum_absorb_retainedCorners (diagramMark q) (diagramMark_injective q)
+    (endpointSideLabel q) n (endpointCornerSeries q A) (endpointEdgeSeries q A)
+  rw [hlabel] at hh
+  simp only [partLabel, endpointSideLabel, cornerCoefficient, endpointCornerSeries,
+    PowerSeries.coeff_map, Nat.coe_castRingHom, endpointEdgeSeries, attachedEndpointEdgeSeries] at hh ⊢
+  convert hh using 1 <;> congr
 
 end
 end GinibreProducts.Ribbon.RetainedTracePacket

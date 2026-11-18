@@ -80,13 +80,10 @@ theorem exists_suppressionData_of_degree_two_connected_high
     (G : FiniteMultigraph) (v : G.Vertex) (hdegree : G.degree v = 2)
     (hconn : G.Connected) (hhigh : ∃ w : G.Vertex, 3 ≤ G.degree w) :
     ∃ D : SuppressionData G, D.center = v := by
-  apply G.exists_suppressionData_of_degree_two v hdegree
-  apply G.external_of_degree_two_connected v hdegree hconn
+  refine G.exists_suppressionData_of_degree_two v hdegree
+    (G.external_of_degree_two_connected v hdegree hconn ?_)
   obtain ⟨w, hw⟩ := hhigh
-  refine ⟨w, ?_⟩
-  intro heq
-  rw [heq, hdegree] at hw
-  omega
+  exact ⟨w, fun h => by simp [h, hdegree] at hw⟩
 
 /-- Removing the chosen vertex removes exactly one vertex. -/
 theorem card_vertex_ne_add_one (G : FiniteMultigraph) (v : G.Vertex) :
@@ -181,10 +178,8 @@ theorem raw0_survives (f : α) (_hf : ¬ D.center f) :
     ¬ D.center (D.raw0 f) := by
   classical
   by_cases hc : D.center (M.r0 f)
-  · rw [D.raw0_of_center f hc]
-    exact D.external _ ((D.stable1 _).mpr hc)
-  · rw [D.raw0_of_not_center f hc]
-    exact hc
+  · simpa only [D.raw0_of_center f hc] using D.external _ ((D.stable1 _).mpr hc)
+  · simpa only [D.raw0_of_not_center f hc] using hc
 
 theorem raw0_involutive (f : α) (hf : ¬ D.center f) :
     D.raw0 (D.raw0 f) = f := by
@@ -192,58 +187,35 @@ theorem raw0_involutive (f : α) (hf : ¬ D.center f) :
   by_cases hc : D.center (M.r0 f)
   · have hback : M.r0 (D.raw0 f) = M.r1 (M.r0 f) := by
       rw [D.raw0_of_center f hc, M.involutive0]
-    have hcenter : D.center (M.r0 (D.raw0 f)) := by
-      rw [hback]
-      exact (D.stable1 _).mpr hc
+    have hcenter : D.center (M.r0 (D.raw0 f)) := hback.symm ▸ (D.stable1 _).mpr hc
     rw [D.raw0_of_center _ hcenter, hback, M.involutive1, M.involutive0]
   · have hback : M.r0 (D.raw0 f) = f := by
       rw [D.raw0_of_not_center f hc, M.involutive0]
-    have hcenter : ¬ D.center (M.r0 (D.raw0 f)) := by
-      rw [hback]
-      exact hf
-    rw [D.raw0_of_not_center _ hcenter, hback]
+    simp only [D.raw0_of_not_center _ (hback.symm ▸ hf), hback]
 
 theorem raw0_free (f : α) : D.raw0 f ≠ f := by
-  classical
   intro heq
   by_cases hc : D.center (M.r0 f)
-  · rw [D.raw0_of_center f hc] at heq
-    have hfix : M.r1 (M.r0 f) = M.r0 f := by
-      have hh := congrArg M.r0 heq
-      rw [M.involutive0] at hh
-      exact hh
-    exact M.free1 _ hfix
-  · rw [D.raw0_of_not_center f hc] at heq
-    exact M.free0 _ heq
+  · apply M.free1 (M.r0 f)
+    apply M.r0.injective
+    rwa [M.involutive0, ← D.raw0_of_center f hc]
+  · exact M.free0 _ ((D.raw0_of_not_center f hc).symm.trans heq)
 
 theorem raw0_commute2 (f : α) :
     D.raw0 (M.r2 f) = M.r2 (D.raw0 f) := by
-  classical
+  have hc₂ : D.center (M.r0 (M.r2 f)) ↔ D.center (M.r0 f) := by
+    rw [M.commute02, D.stable2]
   by_cases hc : D.center (M.r0 f)
-  · have hc2 : D.center (M.r0 (M.r2 f)) := by
-      rw [M.commute02 f]
-      exact (D.stable2 _).mpr hc
-    rw [D.raw0_of_center _ hc2, D.raw0_of_center _ hc,
-      M.commute02 f, D.commute12 _ hc]
-    exact M.commute02 _
-  · have hc2 : ¬ D.center (M.r0 (M.r2 f)) := by
-      rw [M.commute02 f, D.stable2]
-      exact hc
-    rw [D.raw0_of_not_center _ hc2, D.raw0_of_not_center _ hc]
-    exact M.commute02 _
+  · rw [D.raw0_of_center _ (hc₂.mpr hc), D.raw0_of_center _ hc,
+      M.commute02 f, D.commute12 _ hc, M.commute02]
+  · rw [D.raw0_of_not_center _ (mt hc₂.mp hc), D.raw0_of_not_center _ hc, M.commute02]
 
 theorem raw0_separated2 (f : α) : D.raw0 f ≠ M.r2 f := by
-  classical
   intro heq
   by_cases hc : D.center (M.r0 f)
-  · rw [D.raw0_of_center f hc] at heq
-    have hbad : M.r1 (M.r0 f) = M.r2 (M.r0 f) := by
-      have hh := congrArg M.r0 heq
-      rw [M.involutive0, M.commute02 f] at hh
-      exact hh
-    exact D.separated12 _ hc hbad
-  · rw [D.raw0_of_not_center f hc] at heq
-    exact M.separated02 f heq
+  · apply D.separated12 _ hc
+    rw [← M.commute02 f, ← heq, D.raw0_of_center f hc, M.involutive0]
+  · exact M.separated02 f ((D.raw0_of_not_center f hc).symm.trans heq)
 
 def r1 : Equiv.Perm D.Alive where
   toFun f := ⟨M.r1 f.val, fun hc => f.property ((D.stable1 _).mp hc)⟩
@@ -325,50 +297,35 @@ theorem old_face_of_new_face {f g : D.Alive}
 /-- An old edge step either remains an edge step or retracts to one flag. -/
 theorem retract_face_r0 (f : α) :
     D.map.faceSetoid (D.retract f) (D.retract (M.r0 f)) := by
-  classical
+  have retract_eq (a b : α) (h : (D.retract a).val = (D.retract b).val) :
+      D.map.faceSetoid (D.retract a) (D.retract b) :=
+    (Subtype.ext h) ▸ D.map.faceSetoid.refl _
   by_cases hf : D.center f
-  · have hg : ¬ D.center (M.r0 f) := D.external f hf
-    have heq : D.retract (M.r0 f) = D.retract f := by
-      apply Subtype.ext
-      rw [D.retract_val_of_not_center _ hg, D.retract_val_of_center _ hf]
-    simpa only [heq] using D.map.faceSetoid.refl (D.retract f)
+  · apply retract_eq
+    simp only [D.retract_val_of_center f hf, D.retract_val_of_not_center _ (D.external f hf)]
   · by_cases hg : D.center (M.r0 f)
-    · have heq : D.retract (M.r0 f) = D.retract f := by
-        apply Subtype.ext
-        rw [D.retract_val_of_center _ hg,
-          D.retract_val_of_not_center _ hf, M.involutive0]
-      simpa only [heq] using D.map.faceSetoid.refl (D.retract f)
-    · have heq : D.map.r0 (D.retract f) = D.retract (M.r0 f) := by
-        apply Subtype.ext
+    · apply retract_eq
+      simp only [D.retract_val_of_not_center f hf, D.retract_val_of_center _ hg, M.involutive0 f]
+    · have h : D.map.r0 (D.retract f) = D.retract (M.r0 f) := Subtype.ext (by
         change D.raw0 (D.retract f).val = (D.retract (M.r0 f)).val
-        rw [D.retract_val_of_not_center _ hf,
-          D.raw0_of_not_center _ hg, D.retract_val_of_not_center _ hg]
-      rw [← heq]
-      exact D.map.face_r0 _
+        simp only [D.retract_val_of_not_center f hf, D.raw0_of_not_center f hg,
+          D.retract_val_of_not_center _ hg])
+      simpa only [h] using D.map.face_r0 (D.retract f)
 
 /-- At the removed vertex, an old corner retracts to the new edge. -/
 theorem retract_face_r1 (f : α) :
     D.map.faceSetoid (D.retract f) (D.retract (M.r1 f)) := by
-  classical
   by_cases hf : D.center f
-  · have hg : D.center (M.r1 f) := (D.stable1 f).mpr hf
-    have hback : D.center (M.r0 (M.r0 f)) := by
-      rw [M.involutive0]
-      exact hf
-    have heq : D.map.r0 (D.retract f) = D.retract (M.r1 f) := by
-      apply Subtype.ext
+  · have hback : D.center (M.r0 (M.r0 f)) := (M.involutive0 f).symm ▸ hf
+    have h : D.map.r0 (D.retract f) = D.retract (M.r1 f) := Subtype.ext (by
       change D.raw0 (D.retract f).val = (D.retract (M.r1 f)).val
-      rw [D.retract_val_of_center _ hf, D.raw0_of_center _ hback,
-        M.involutive0, D.retract_val_of_center _ hg]
-    rw [← heq]
-    exact D.map.face_r0 _
-  · have hg : ¬ D.center (M.r1 f) := fun h => hf ((D.stable1 f).mp h)
-    have heq : D.map.r1 (D.retract f) = D.retract (M.r1 f) := by
-      apply Subtype.ext
+      simp only [D.retract_val_of_center f hf, D.raw0_of_center _ hback, M.involutive0 f,
+        D.retract_val_of_center _ ((D.stable1 f).mpr hf)])
+    simpa only [h] using D.map.face_r0 (D.retract f)
+  · have h : D.map.r1 (D.retract f) = D.retract (M.r1 f) := Subtype.ext (by
       change M.r1 (D.retract f).val = (D.retract (M.r1 f)).val
-      rw [D.retract_val_of_not_center _ hf, D.retract_val_of_not_center _ hg]
-    rw [← heq]
-    exact D.map.face_r1 _
+      simp only [D.retract_val_of_not_center f hf, D.retract_val_of_not_center _ (mt (D.stable1 f).mp hf)])
+    simpa only [h] using D.map.face_r1 (D.retract f)
 
 theorem new_face_of_old_face {f g : α} (h : M.faceSetoid f g) :
     D.map.faceSetoid (D.retract f) (D.retract g) := by
@@ -393,18 +350,8 @@ noncomputable def faceFromOld : M.Face → D.map.Face :=
 noncomputable def faceEquiv : M.Face ≃ D.map.Face where
   toFun := D.faceFromOld
   invFun := D.faceToOld
-  left_inv q := by
-    induction q using Quotient.inductionOn with
-    | h f =>
-      change Quotient.mk M.faceSetoid (D.retract f).val =
-        Quotient.mk M.faceSetoid f
-      exact Quotient.sound (M.faceSetoid.symm (D.old_face_retract f))
-  right_inv q := by
-    induction q using Quotient.inductionOn with
-    | h f =>
-      change Quotient.mk D.map.faceSetoid (D.retract f.val) =
-        Quotient.mk D.map.faceSetoid f
-      rw [D.retract_alive f]
+  left_inv q := Quotient.inductionOn q fun f => Quotient.sound (M.faceSetoid.symm (D.old_face_retract f))
+  right_inv q := Quotient.inductionOn q fun f => congrArg (Quotient.mk D.map.faceSetoid) (D.retract_alive f)
 
 /-!
 Full flag connectivity uses the same retraction: the `r0` and `r1` cases are
@@ -467,18 +414,14 @@ theorem commute12_of_degree_two (c : α)
     M.r1 (M.r2 c) = M.r2 (M.r1 c) := by
   have hvertex : M.toMultigraph.vertex (Quotient.mk M.halfedgeSetoid (M.r1 (M.r2 c))) =
       Quotient.mk M.vertexSetoid c :=
-    Quotient.sound (M.vertexSetoid.symm
-      (M.vertexSetoid.trans (M.vertex_r2 c) (M.vertex_r1 (M.r2 c))))
+    (Quotient.sound ((M.vertexSetoid.trans (M.vertex_r2 c) (M.vertex_r1 (M.r2 c))))).symm
   rcases (M.incident_iff_pair_of_degree_two c hdegree _).mp hvertex with h | h
   · rcases (M.halfedge_mk_eq_iff _ _).mp h with h | h
-    · have he : M.r2 c = M.r1 c := by
-        simpa only [M.involutive1 (M.r2 c)] using congrArg M.r1 h
-      exact (M.r1_ne_r2_of_degree_two c hdegree he.symm).elim
-    · exact (M.free1 (M.r2 c) (by
-        simpa only [M.involutive2 (M.r1 (M.r2 c))] using congrArg M.r2 h)).elim
+    · exact (M.r1_ne_r2_of_degree_two c hdegree (M.involutive1.eq_iff.mp h).symm).elim
+    · exact (M.free1 _ (M.involutive2.eq_iff.mp h)).elim
   · rcases (M.halfedge_mk_eq_iff _ _).mp h with h | h
     · exact (M.free2 c (M.r1.injective h)).elim
-    · simpa only [M.involutive2 (M.r1 (M.r2 c))] using congrArg M.r2 h
+    · exact M.involutive2.eq_iff.mp h
 
 /-- Connectivity and a surviving high-degree vertex rule out center loops,
 so every center flag leaves the vertex under `r0`. -/
@@ -488,16 +431,12 @@ theorem flag_exit_of_degree_two_connected_high (v : M.Vertex)
     (hhigh : ∃ w : M.toMultigraph.Vertex, 3 ≤ M.toMultigraph.degree w) :
     ∀ f : α, (Quotient.mk M.vertexSetoid f : M.Vertex) = v →
       (Quotient.mk M.vertexSetoid (M.r0 f) : M.Vertex) ≠ v := by
-  have hother : ∃ w : M.toMultigraph.Vertex, w ≠ v := by
-    obtain ⟨w, hw⟩ := hhigh
-    refine ⟨w, ?_⟩
-    intro heq
-    rw [heq, hdegree] at hw
-    omega
-  have hexternal := M.toMultigraph.external_of_degree_two_connected
-    v hdegree hconn hother
+  obtain ⟨w, hw⟩ := hhigh
+  have hother : ∃ w : M.toMultigraph.Vertex, w ≠ v :=
+    ⟨w, fun h => by simp [h, hdegree] at hw⟩
   intro f hf
-  exact hexternal (Quotient.mk M.halfedgeSetoid f) hf
+  exact M.toMultigraph.external_of_degree_two_connected v hdegree hconn hother
+    (Quotient.mk M.halfedgeSetoid f) hf
 
 /-- Pointwise degree-two algebra supplies all local splice hypotheses.  The
 externality premise is exactly the conclusion of the previous theorem. -/
@@ -508,25 +447,11 @@ noncomputable def localSuppressionDataOfDegreeTwo (v : M.Vertex)
       (Quotient.mk M.vertexSetoid (M.r0 f) : M.Vertex) ≠ v) :
     M.LocalSuppressionData where
   center f := (Quotient.mk M.vertexSetoid f : M.Vertex) = v
-  stable1 f := by
-    have heq : (Quotient.mk M.vertexSetoid (M.r1 f) : M.Vertex) =
-        Quotient.mk M.vertexSetoid f :=
-      Quotient.sound (M.vertexSetoid.symm (M.vertex_r1 f))
-    rw [heq]
-  stable2 f := by
-    have heq : (Quotient.mk M.vertexSetoid (M.r2 f) : M.Vertex) =
-        Quotient.mk M.vertexSetoid f :=
-      Quotient.sound (M.vertexSetoid.symm (M.vertex_r2 f))
-    rw [heq]
+  stable1 f := by rw [← Quotient.sound (M.vertex_r1 f)]
+  stable2 f := by rw [← Quotient.sound (M.vertex_r2 f)]
   external := hexternal
-  commute12 f hf := by
-    apply M.commute12_of_degree_two f
-    rw [hf]
-    exact hdegree
-  separated12 f hf := by
-    apply M.r1_ne_r2_of_degree_two f
-    rw [hf]
-    exact hdegree
+  commute12 f hf := M.commute12_of_degree_two f (hf.symm ▸ hdegree)
+  separated12 f hf := M.r1_ne_r2_of_degree_two f (hf.symm ▸ hdegree)
 
 noncomputable def localSuppressionDataOfDegreeTwoConnectedHigh (v : M.Vertex)
     (hdegree : M.toMultigraph.degree v = 2)

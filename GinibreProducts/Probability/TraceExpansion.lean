@@ -138,10 +138,8 @@ theorem traceLetters_prod (N K n : ℕ) (ω : Sample N K) :
       gramMatrix N K ω ^ n := by
   induction n with
   | zero => simp [traceLetters]
-  | succ n ih =>
-      simp only [traceLetters, List.map_append, List.prod_append,
-        gramLetters_prod, ih]
-      exact (pow_succ' (gramMatrix N K ω) n).symm
+  | succ n ih => simp only [traceLetters, List.map_append, List.prod_append,
+      gramLetters_prod, ih, pow_succ']
 
 @[simp] theorem length_gramLetters (K : ℕ) :
     (gramLetters K).length = 2 * K := by
@@ -176,16 +174,10 @@ theorem trace_pow_eq_coordinateWordSum (N K n : ℕ) (ω : Sample N K) :
     simpa only [A, List.get_eq_getElem, List.ofFn_getElem_eq_map] using
       traceLetters_prod N K n ω
   rw [← hword, trace_ordered_product_eq_sum_closedPathLabels]
-  have hA : A = fun a => Matrix.of (fun i j => (Real.sqrt (N : ℝ))⁻¹ *
-      (Matrix.of (fun u v =>
-        ω (letterCoordinate ((traceLetters K n).get a) u v))) i j) := by
-    funext a i j
-    exact letterMatrix_apply N K ω _ i j
-  rw [hA]
-  simp_rw [orderedPathWeight_mul_const]
-  rw [← Finset.mul_sum]
-  conv_lhs => arg 1; rw [length_traceLetters]
-  rfl
+  simp_rw [show A = fun a => Matrix.of (fun i j => (Real.sqrt (N : ℝ))⁻¹ *
+    (Matrix.of (fun u v => ω (letterCoordinate ((traceLetters K n).get a) u v))) i j)
+      from funext fun a => Matrix.ext fun i j => letterMatrix_apply N K ω _ i j,
+    orderedPathWeight_mul_const, ← Finset.mul_sum, length_traceLetters, coordinateWordWeight]
 
 /-- The source normalization is retained explicitly in the finite word expansion. -/
 theorem normalizedTrace_eq_coordinateWordSum (N K n : ℕ) (ω : Sample N K) :

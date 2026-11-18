@@ -285,11 +285,9 @@ instance {B : ℕ} [Finite Dart] [Finite P.RotationOrbit] [Finite P.Pair] :
 /-- A finite family of realized plans fits in one transition bound. -/
 theorem exists_transition_bound {S : Type*} [Finite S] [Finite P.Pair]
     (D : S → Plan P K) : ∃ B, ∀ s e, (D s).length e - 1 < B := by
-  letI : Fintype S := Fintype.ofFinite S
-  letI : Fintype P.Pair := Fintype.ofFinite P.Pair
-  let f : S × P.Pair → ℕ := fun p => (D p.1).length p.2 - 1
-  refine ⟨(Finset.univ.sup f) + 1, fun s e => ?_⟩
-  exact Nat.lt_succ_of_le (Finset.le_sup (f := f) (Finset.mem_univ (s, e)))
+  obtain ⟨B, hB⟩ := (Set.finite_range (fun x : S × P.Pair =>
+    (D x.1).length x.2 - 1)).bddAbove
+  exact ⟨B + 1, fun s e => Nat.lt_succ_of_le (hB ⟨(s, e), rfl⟩)⟩
 
 end Plan
 

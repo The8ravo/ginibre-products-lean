@@ -29,10 +29,9 @@ theorem planStartEquiv_mark (j : Fin s) :
   change A.subdivisionIso.equiv (RetainedTracePacket.endpointEmbedding q A.wordPlan
     (markedPresentationMarks q j)) = (A.core.pruning.expandedPeak hn j).1.val
   rw [A.subdivisionIso_endpointEmbedding]
-  have hmark : A.pullFlag (markedPresentationMarks q j) = A.core.marks j := by
-    apply A.coreIso.equiv.injective
-    rw [A.coreIso_pullFlag, A.coreIso_mark]
-  rw [hmark, A.core.partialMarks]
+  rw [show A.pullFlag (markedPresentationMarks q j) = A.core.marks j from
+    A.coreIso.equiv.injective ((A.coreIso_pullFlag _).trans (A.coreIso_mark j).symm),
+    A.core.partialMarks]
   exact (A.core.pruning.expandedPeak_coreMark hn j).symm
 
 theorem planLabel_eq
@@ -90,27 +89,6 @@ end
 noncomputable section
 
 open TraceExpansion RibbonColoredContours RetainedTracePacket
-
-private theorem ownedChart_heq_of_chart
-    {α : Type} [Fintype α] {β : Type*} {K s : ℕ} [NeZero K]
-    {P : SignedPairing α} {next : Equiv.Perm α} {ℓ : α → ℕ}
-    {phase : α → ZMod (2 * K)} {coreColor : α → Fin K}
-    {owner : α → β} {marked : Fin s → β}
-    (B : SignedPairing.OwnedBoundaryDecoder P next ℓ phase coreColor owner marked)
-    (T : ∀ a, Series.TreeContour.PartialGinibreContour K (phase a) (ℓ a))
-    (marks : SignedPairing.OwnedBoundaryMarkChoices ℓ phase owner marked)
-    {n : Fin s → ℕ}
-    (C : TraceWordChart (SignedPairing.boundaryExpandPartialPairing P ℓ phase T)
-      (SignedPairing.boundaryExpandNext ℓ next) K
-      (SignedPairing.boundaryExpandColor ℓ phase coreColor) n)
-    (hlabel : ∀ x, (C.slots x).1 = (B.data marks).label x)
-    (hmarks : ∀ j, (C.slots ((B.data marks).mark j)).2.val = K) :
-    HEq (B.chart T marks) C := by
-  exact (B.data marks).traceWordChart_heq_of_chart
-    (P := SignedPairing.boundaryExpandPartialPairing P ℓ phase T)
-    (color := SignedPairing.boundaryExpandColor ℓ phase coreColor)
-    (SignedPairing.boundaryExpand_letter P ℓ phase coreColor T B.terminal)
-    C hlabel hmarks
 
 /-- The row-coordinate transport preserves the full boundary data after
 identifying the source levels with their pullback. -/
@@ -200,41 +178,28 @@ theorem packet_powers : A.packet.powers = n :=
   A.packet.forests.data.powers_eq_of_chart A.planWordChart A.planWordChart_label
 
 theorem packet_chart_heq : HEq A.packet.forests.chart A.planWordChart := by
-  have hmarks : ∀ j, (A.planWordChart.slots (A.packet.forests.data.mark j)).2.val = K := by
-    intro j
-    change (A.planWordChart.slots (A.packet.forests.marks j).val).2.val = K
-    rw [A.planWordChart_slots, A.packet_mark_original]
-    exact A.core.pruning.expandedPeak_slots_val hn j
-  exact ownedChart_heq_of_chart
-    ((RetainedTracePacket.frame hs q A.wordPlan).decoder
-      (RetainedTracePacket.levels q A.wordPlan) A.planPeriods)
-    A.planContours A.planMarks A.planWordChart A.planWordChart_label hmarks
+  let D := RetainedTracePacket.levels q A.wordPlan
+  let B := (RetainedTracePacket.frame hs q A.wordPlan).decoder D A.planPeriods
+  change HEq (B.chart A.planContours A.planMarks) A.planWordChart
+  refine (B.data A.planMarks).traceWordChart_heq_of_chart
+    (P := D.expandedPairing A.planPeriods A.planContours)
+    (color := SignedPairing.boundaryExpandColor _ D.incomingPhase D.coreColor)
+    (SignedPairing.boundaryExpand_letter _ _ _ _ A.planContours B.terminal)
+    A.planWordChart A.planWordChart_label fun j => ?_
+  change (A.planWordChart.slots (A.packet.forests.marks j).val).2.val = K
+  rw [A.planWordChart_slots, A.packet_mark_original]
+  exact A.core.pruning.expandedPeak_slots_val hn j
 
 theorem packet_decode_eq_original :
     (⟨A.packet.powers, A.packet.matching⟩ :
       Σ m : Fin s → ℕ, Probability.PerfectMatching (MixedTraceSlots K m)) =
       ⟨n, A.original.val.val.val⟩ := by
-  let Q := (RetainedTracePacket.levels q A.wordPlan).expandedPairing A.planPeriods A.planContours
-  let p := SignedPairing.boundaryExpandNext
-    (fun a => (RetainedTracePacket.levels q A.wordPlan).residualLength a (A.planPeriods a))
-    (RetainedTracePacket.ribbon q A.wordPlan).orientation.boundaryStep
-  let color := SignedPairing.boundaryExpandColor
-    (fun a => (RetainedTracePacket.levels q A.wordPlan).residualLength a (A.planPeriods a))
-    (RetainedTracePacket.levels q A.wordPlan).incomingPhase
-    (RetainedTracePacket.levels q A.wordPlan).coreColor
-  have hc :
-      (⟨A.packet.powers, A.packet.forests.chart⟩ :
-        Σ m : Fin s → ℕ, TraceWordChart Q p K color m) =
-      ⟨n, A.planWordChart⟩ := Sigma.ext A.packet_powers A.packet_chart_heq
-  have hm := congrArg
-    (fun x : Σ m : Fin s → ℕ, TraceWordChart Q p K color m =>
-      (⟨x.1, x.2.matching⟩ :
-        Σ m : Fin s → ℕ, Probability.PerfectMatching (MixedTraceSlots K m))) hc
-  change (⟨A.packet.powers, A.packet.matching⟩ :
-      Σ m : Fin s → ℕ, Probability.PerfectMatching (MixedTraceSlots K m)) =
-    ⟨n, A.planWordChart.matching⟩ at hm
-  rw [A.planWordChart_matching] at hm
-  exact hm
+  rw [← A.planWordChart_matching]
+  have h : (⟨A.packet.powers, A.packet.forests.chart⟩ :
+      Σ m : Fin s → ℕ, TraceWordChart _ _ K _ m) = ⟨n, A.planWordChart⟩ :=
+    Sigma.ext A.packet_powers A.packet_chart_heq
+  exact congrArg (fun x => (⟨x.1, x.2.matching⟩ :
+    Σ m : Fin s → ℕ, Probability.PerfectMatching (MixedTraceSlots K m))) h
 
 def packetAt : RetainedTracePacket.PacketAt hs q K n := ⟨A.packet, A.packet_powers⟩
 

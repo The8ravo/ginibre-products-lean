@@ -170,33 +170,17 @@ abbrev Vertex := Quotient (endpointSetoid η)
 
 /-- The generated endpoint relation is the kernel of the adjacent-component map. -/
 def vertexEquiv : Vertex η ≃
-    (Σ a : Fin (K + 1), Tails.AlternatingComponent (η a.castSucc) (η a.succ)) := by
-  let component (u : Fin (K + 1) × H) :
-      Σ a : Fin (K + 1), Tails.AlternatingComponent (η a.castSucc) (η a.succ) :=
-    ⟨u.1, Quotient.mk _ u.2⟩
-  have hle : endpointSetoid η ≤ Setoid.ker component := by
-    apply Setoid.eqvGen_le
-    rintro ⟨a, x⟩ ⟨b, y⟩ ⟨hab, hxy⟩
-    cases hab
-    exact congrArg (Sigma.mk a) (Quotient.sound (Relation.EqvGen.rel _ _ hxy))
-  have hker : ∀ u v, (endpointSetoid η).r u v ↔ (Setoid.ker component).r u v := by
-    rintro ⟨a, x⟩ ⟨b, y⟩
-    refine ⟨Setoid.le_def.mp hle, ?_⟩
-    intro h
-    have hab : a = b := congrArg Sigma.fst h
-    cases hab
-    have hxy : Tails.AlternatingRelated (η a.castSucc) (η a.succ) x y := by
-      apply @Quotient.exact H (Tails.alternatingSetoid (η a.castSucc) (η a.succ)) x y
-      exact sigma_mk_injective (β := fun i : Fin (K + 1) =>
-        Tails.AlternatingComponent (η i.castSucc) (η i.succ)) h
-    let lift : Quot (Tails.AlternatingStep (η a.castSucc) (η a.succ)) → Quot (Step η) :=
-      Quot.map (fun z => (a, z)) (fun {_ _} hz => ⟨rfl, hz⟩)
-    exact Quot.eqvGen_exact (congrArg lift (Quot.eqvGen_sound hxy))
-  have hsurj : Function.Surjective component := by
-    rintro ⟨a, q⟩
-    obtain ⟨x, rfl⟩ := Quotient.exists_rep q
-    exact ⟨(a, x), rfl⟩
-  exact (Quotient.congrRight hker).trans (Setoid.quotientKerEquivOfSurjective component hsurj)
+    (Σ a : Fin (K + 1), Tails.AlternatingComponent (η a.castSucc) (η a.succ)) where
+  toFun := Quotient.lift (fun u => ⟨u.1, Quotient.mk _ u.2⟩) <| Setoid.eqvGen_le (s := Setoid.ker _)
+    (by
+      rintro ⟨a, x⟩ ⟨b, y⟩ ⟨rfl, h⟩
+      exact congrArg (Sigma.mk a) (Quotient.sound (Relation.EqvGen.rel _ _ h)))
+  invFun x :=
+    Quotient.map (fun h : H => (x.1, h)) (by
+      apply Setoid.eqvGen_le (s := Setoid.comap (fun h => (x.1, h)) (endpointSetoid η))
+      exact fun _ _ h => Relation.EqvGen.rel _ _ ⟨rfl, h⟩) x.2
+  left_inv q := Quotient.inductionOn q fun ⟨_, _⟩ => rfl
+  right_inv := fun ⟨a, q⟩ => Quotient.inductionOn q fun _ => rfl
 
 theorem vertexCount_eq [Finite H] :
     Nat.card (Vertex η) =

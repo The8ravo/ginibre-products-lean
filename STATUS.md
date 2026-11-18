@@ -11,7 +11,7 @@ fixed-diagram limit. `Main/RetainedEndpointComparison.lean` proves
 the moderate-defect bound. The tree, cycle and high-defect estimates complete
 the comparison.
 
-The current 254-module proof passed the warning-free incremental build.
+The current 239-module proof passed the warning-free incremental build.
 The trace comparison, both uniform moment bounds, and the two original closed
 formulations retain their statements. The axiom audits list `propext`,
 `Classical.choice` and `Quot.sound`. The current build checkpoint is

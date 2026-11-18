@@ -92,14 +92,13 @@ instance : MulAction (Equiv.Perm Dart) (MarkedData Dart s) where
   one_smul := relabel_refl
   mul_smul := relabel_mul
 
-private theorem flagRelabel_generator (p : Equiv.Perm Dart) (P : Data Dart)
-    (i : Fin 3) (f : Dart × Bool) :
-    flagRelabel p (P.flagSystem.generator i f) =
-      (relabelPresentation p P).flagSystem.generator i (flagRelabel p f) := by
-  rw [P.flagSystem_eq_system, (relabelPresentation p P).flagSystem_eq_system]
-  change (transportIso p P).equiv (P.flagMap.system.generator i f) =
-    (transportPresentation p P).flagMap.system.generator i ((transportIso p P).equiv f)
-  exact (transportIso p P).map_generator i f
+/-- The flag isomorphism to a presentation identified by relabeling its darts. -/
+def transportIsoTo (p : Equiv.Perm Dart) (P Q : Data Dart)
+    (h : transportPresentation p P = Q) : Ribbon.FlagIso P.flagMap Q.flagMap where
+  equiv := flagChart p
+  map0 := h ▸ (transportIso p P).map0
+  map1 := h ▸ (transportIso p P).map1
+  map2 := h ▸ (transportIso p P).map2
 
 /-- Relabeling preserves connectedness of the three-move flag system. -/
 theorem relabelPresentation_connected (p : Equiv.Perm Dart)
@@ -123,16 +122,11 @@ theorem relabel_eq_one_of_fixed_mark (p : Equiv.Perm Dart)
     congrArg MarkedData.presentation hfixed
   have hmark : flagRelabel p (M.marks j) = M.marks j :=
     congrArg (fun L : MarkedData Dart s => L.marks j) hfixed
-  have hcommute : ∀ i f,
-      flagRelabel p (M.presentation.flagSystem.generator i f) =
-        M.presentation.flagSystem.generator i (flagRelabel p f) := by
-    intro i f
-    have h := flagRelabel_generator p M.presentation i f
-    rw [hP] at h
-    exact h
+  let iso := transportIsoTo p M.presentation M.presentation hP
   have hflag : flagRelabel p = Equiv.refl (Dart × Bool) :=
-    M.presentation.flagSystem.automorphism_eq_refl_of_fixed
-      hconnected (flagRelabel p) hcommute (M.marks j) hmark
+    M.presentation.flagMap.automorphism_eq_refl_of_fixed
+      (M.presentation.isConnected_iff_flagMap.mp hconnected)
+      iso.equiv iso.map0 iso.map1 iso.map2 (M.marks j) hmark
   exact Equiv.ext fun d =>
     congrArg (fun q : Equiv.Perm (Dart × Bool) => (q (d, false)).1) hflag
 

@@ -1,5 +1,4 @@
-import GinibreProducts.Series.BivariateChain
-import GinibreProducts.Series.LagrangeFuss
+import GinibreProducts.Series.BivariateEuler
 import GinibreProducts.Series.CycleLog
 import GinibreProducts.Exceptional.CycleCoefficients
 import Mathlib.RingTheory.PowerSeries.Binomial
@@ -30,38 +29,22 @@ private theorem coeff_euler {R : Type*} [CommRing R] (n : ℕ) (f : PowerSeries 
     coeff n (euler f) = (n : R) * coeff n f := by
   cases n <;> simp [euler, coeff_succ_X_mul, coeff_derivative, mul_comm]
 
-private def innerEulerLinear : BivariateSeries ℚ →ₗ[ℚ] BivariateSeries ℚ where
-  toFun f := PowerSeries.mk (fun n => euler (coeff n f))
-  map_add' f g := by
-    apply PowerSeries.ext
-    intro n
-    simp [euler, mul_add]
-  map_smul' r f := by
-    apply PowerSeries.ext
-    intro n
-    simp [euler]
-
-private theorem coeff_innerEulerLinear (n : ℕ) (f : BivariateSeries ℚ) :
-    coeff n (innerEulerLinear f) = euler (coeff n f) := by
-  change coeff n (PowerSeries.mk fun i => euler (coeff i f)) = _
-  rw [coeff_mk]
-
 private def innerEuler : Derivation ℚ (BivariateSeries ℚ) (BivariateSeries ℚ) :=
-  Derivation.mk' innerEulerLinear (by
-    intro f g
-    apply PowerSeries.ext
-    intro n
-    rw [smul_eq_mul, smul_eq_mul, mul_comm g (innerEulerLinear f)]
-    simp only [map_add, coeff_innerEulerLinear, coeff_mul, euler, map_sum, Finset.mul_sum]
-    rw [← Finset.sum_add_distrib]
-    apply Finset.sum_congr rfl
-    intro p _
-    simp only [Derivation.leibniz, smul_eq_mul]
-    ring)
+  Derivation.mk'
+    { toFun := bivariateEulerV
+      map_add' := map_add bivariateEulerV
+      map_smul' := fun r f => by
+        apply PowerSeries.ext
+        intro n
+        simp [coeff_bivariateEulerV] }
+    (by
+      intro f g
+      change bivariateEulerV (f * g) = f * bivariateEulerV g + g * bivariateEulerV f
+      simpa only [add_comm, mul_comm g] using bivariateEulerV_mul f g)
 
 private theorem coeff_innerEuler (n : ℕ) (f : BivariateSeries ℚ) :
     coeff n (innerEuler f) = euler (coeff n f) :=
-  coeff_innerEulerLinear n f
+  coeff_bivariateEulerV f n
 
 private theorem innerEuler_derivative (f : BivariateSeries ℚ) :
     innerEuler (derivative (PowerSeries ℚ) f) =
@@ -152,31 +135,11 @@ private theorem cycleBivariateDeterminant_relation (K : ℕ) :
   exact sub_mul_chainContinuant_of_tree_equation _ _ K _ _
     (bivariateFussLeft_tree (R := ℚ) K) (bivariateFussRight_tree (R := ℚ) K)
 
-private theorem fuss_diff_nonzero (K : ℕ) :
-    (bivariateFussLeft (R := ℚ) K - bivariateFussRight K) ≠ 0 := by
-  intro h
-  have he := congrArg (bivariateCoeff 1 0) h
-  simp [bivariateCoeff, bivariateFussLeft, bivariateFussRight, bivariateUMap, bivariateVMap] at he
-
 private theorem cycleBivariateDeterminant_outerConstant (K : ℕ) :
     constantCoeff (cycleBivariateDeterminant K) = 1 := by
-  let F := fussCatalanSeriesOver ℚ K
-  have h := congrArg constantCoeff (cycleBivariateDeterminant_relation K)
-  have hF := fussCatalanSeriesOver_equation ℚ K
-  change F = 1 + X * F ^ (K + 1) at hF
-  have hprod : X * F ^ (K + 1) ≠ 0 :=
-    mul_ne_zero PowerSeries.X_ne_zero (pow_ne_zero _ (by
-      intro hz
-      have ht : constantCoeff F = 1 := by simp [F]
-      simp [hz] at ht))
-  have hnz : 1 - F ≠ 0 := by
-    rw [show 1 - F = -(X * F ^ (K + 1)) by linear_combination -hF]
-    exact neg_ne_zero.mpr hprod
-  apply mul_left_cancel₀ hnz
-  simp only [map_mul, map_pow, map_sub, constantCoeff_bivariateFussLeft, one_pow, one_mul,
-    bivariateFussRight, bivariateVMap, constantCoeff_C, bivariateU, bivariateV,
-    constantCoeff_X, zero_sub] at h
-  linear_combination h + hF
+  exact chainContinuant_map_eq_one_of_left (bivariateFussLeft (R := ℚ) K)
+    (bivariateFussRight K) K (constantCoeff : BivariateSeries ℚ →+* PowerSeries ℚ)
+    (constantCoeff_bivariateFussLeft K)
 
 /-- The scalar series `(F-1)/(1-K(F-1))`, with its unit inverse in the
 power-series ring. -/
@@ -222,48 +185,20 @@ private theorem coeff_fussEulerRatio (K n : ℕ) (hn : 0 < n) :
     coeff n (fussEulerRatio K) =
       (((K + 1) * n).choose n : ℚ) / (K + 1 : ℚ) := by
   let F := fussCatalanSeriesOver ℚ K
-  let B : PowerSeries ℚ := 1 + X
-  let H := logOf B
-  have hF : constantCoeff F = 1 := by simp [F]
-  have hFn : F ≠ 0 := by intro hz; simp [hz] at hF
-  have ht : euler (logOf F) = fussEulerRatio K := by
-    apply mul_right_cancel₀ hFn
-    rw [euler, mul_assoc, Series.derivative_logOf_mul_self_general _ hF]
-    change euler F = _
-    rw [euler_fussCatalanSeries]
-    ring
-  have hs : HasSubst (F - 1) := HasSubst.of_constantCoeff_zero' (by simp [hF])
-  have hsub : H.subst (F - 1) = logOf F := by
-    rw [← Series.logOf_subst_general B _ (by simp [B]) (by simp [hF])]
-    have hB : B.subst (F - 1) = F := by
-      simp [B, ← coe_substAlgHom hs, substAlgHom_X]
-    rw [hB]
-  have hlog : derivative ℚ H * B = 1 := by
-    rw [Series.derivative_logOf_mul_self_general B (by simp [B])]
-    simp [B]
-  let d := (K + 1) * n - 1
-  have hd : d + 1 = (K + 1) * n := Nat.sub_add_cancel (Nat.mul_pos (Nat.succ_pos K) hn)
-  have hp : derivative ℚ H * B ^ ((K + 1) * n) = B ^ d := by
-    rw [← hd, pow_succ', ← mul_assoc, hlog, one_mul]
-  have hl := lagrange_cycleTreeSeries K n H hn
-  change (n : ℚ) * coeff n (H.subst (F - 1)) =
-    coeff (n - 1) (derivative ℚ H * B ^ ((K + 1) * n)) at hl
-  rw [hsub, hp] at hl
-  rw [← ht, coeff_euler, hl]
-  have hbin : coeff (n - 1) (B ^ d) = (d.choose (n - 1) : ℚ) := by
-    change coeff (n - 1) ((1 + X : PowerSeries ℚ) ^ d) = _
-    rw [← PowerSeries.binomialSeries_nat (R := ℚ) (A := ℚ) d, PowerSeries.binomialSeries_coeff]
-    simp [Ring.choose_natCast]
-  rw [hbin]
-  have hchoose : ((d + 1 : ℕ) : ℚ) * (d.choose (n - 1) : ℚ) =
-      (((d + 1).choose n : ℕ) : ℚ) * (n : ℚ) := by
-    exact_mod_cast (by simpa only [Nat.sub_add_cancel hn] using
-      Nat.add_one_mul_choose_eq d (n - 1))
-  rw [hd] at hchoose
-  push_cast at hchoose
+  have h : C (K + 1 : ℚ) * fussEulerRatio K = F - 1 + C (K : ℚ) * euler F := by
+    rw [show euler F = F * fussEulerRatio K from euler_fussCatalanSeries K]
+    have hratio := fussEulerRatio_mul K
+    change (1 - (K : PowerSeries ℚ) * (F - 1)) * fussEulerRatio K = F - 1 at hratio
+    simp only [map_add, map_natCast, map_one]
+    linear_combination hratio
+  have hh := congrArg (coeff n) h
+  rw [coeff_C_mul] at hh
+  simp only [coeff_C_mul, map_add, map_sub, coeff_one, if_neg hn.ne', sub_zero,
+    coeff_euler, F, coeff_fussCatalanSeriesOver] at hh
+  have hw := congrArg (fun m : ℕ => (m : ℚ)) (fussCatalanCoefficient_weighted K n)
+  push_cast at hw
   apply (eq_div_iff (by positivity : (K + 1 : ℚ) ≠ 0)).2
-  apply mul_right_cancel₀ (by positivity : (n : ℚ) ≠ 0)
-  linear_combination hchoose
+  linear_combination hh + hw
 
 /-- The total Euler derivative removes the mixed logarithm's denominator
 `n+m`, leaving a product of the two scalar Euler ratios. -/
@@ -320,7 +255,7 @@ private theorem cycleDeterminant_euler (K : ℕ) :
   have hdne : D ≠ 0 := by intro he; simp [he] at hc
   have hl := totalEuler_neg_log_mul D hc
   change totalEuler (-logOf D) = k * c * (p * q)
-  apply mul_left_cancel₀ (mul_ne_zero (fuss_diff_nonzero K) hdne)
+  apply mul_left_cancel₀ (mul_ne_zero (bivariateFuss_sub_ne_zero K) hdne)
   linear_combination (f - g) * hl - hd + D * hquot + (1 + c * (p + q)) * hrel
 
 private theorem bivariateCoeff_fussEulerRatio (K n m : ℕ) :

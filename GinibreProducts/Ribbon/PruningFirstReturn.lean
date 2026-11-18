@@ -1,5 +1,5 @@
 import GinibreProducts.Ribbon.PruningHistory
-import GinibreProducts.Ribbon.FlagLeafFirstReturn
+import GinibreProducts.Ribbon.FlagLeafFaces
 import GinibreProducts.Ribbon.FirstReturn
 import GinibreProducts.Ribbon.FlagIso
 
@@ -13,6 +13,97 @@ permutation and all three flag moves.
 -/
 
 set_option autoImplicit false
+
+namespace GinibreProducts.Ribbon.FlagMap.LocalLeafData
+
+variable {α : Type*} {M : FlagMap α} (D : M.LocalLeafData)
+
+def startFlagEmbedding (O : FaceOrientation M) :
+    (D.faceOrientation O).StartFlag ↪ O.StartFlag where
+  toFun f := ⟨f.val.val, f.property⟩
+  inj' f g h := by
+    apply Subtype.ext
+    apply Subtype.ext
+    exact congrArg (fun q : O.StartFlag => q.val) h
+
+theorem mem_range_startFlagEmbedding_iff (O : FaceOrientation M) (f : O.StartFlag) :
+    (∃ g, D.startFlagEmbedding O g = f) ↔ ¬ D.removed f.val := by
+  constructor
+  · rintro ⟨g, rfl⟩
+    exact g.val.property
+  · intro hf
+    exact ⟨⟨⟨f.val, hf⟩, f.property⟩, rfl⟩
+
+theorem not_mem_range_startFlagEmbedding_of_removed (O : FaceOrientation M)
+    (f : O.StartFlag) (hf : D.removed f.val) :
+    ¬ ∃ g, D.startFlagEmbedding O g = f := by
+  intro h
+  exact ((D.mem_range_startFlagEmbedding_iff O f).mp h) hf
+
+/-- The leaf excursion skips exactly two old side starts; elsewhere the next
+old side start survives immediately. -/
+theorem boundaryStep_nextHit (O : FaceOrientation M)
+    (f : (D.faceOrientation O).StartFlag) :
+    FirstReturn.NextHit O.boundaryStep (Set.range (D.startFlagEmbedding O))
+      (D.startFlagEmbedding O f)
+      (D.startFlagEmbedding O ((D.faceOrientation O).boundaryStep f)) := by
+  let e := D.startFlagEmbedding O
+  let s := O.boundaryStep
+  let a := e f
+  let z := e ((D.faceOrientation O).boundaryStep f)
+  change FirstReturn.NextHit s (Set.range e) a z
+  have hz : z ∈ Set.range e := ⟨_, rfl⟩
+  by_cases h : M.r0 f.val.val = D.x ∨ M.r0 f.val.val = D.y
+  · have he : s (s (s a)) = z := by
+      apply Subtype.ext
+      change M.r1 (M.r0 (M.r1 (M.r0 (M.r1 (M.r0 f.val.val))))) =
+        D.raw1 (M.r0 f.val.val)
+      rcases h with hx | hy
+      · simp only [hx, D.r1_x, D.r0_a, D.r1_c, D.r0_tip, D.raw1_x, y]
+      · rw [hy, D.r1_y, D.r0_b, D.r1_tip, D.raw1_y]
+        rfl
+    have h₁ : s a ∉ Set.range e := by
+      apply D.not_mem_range_startFlagEmbedding_of_removed O
+      change D.removed (M.r1 (M.r0 f.val.val))
+      rcases h with hx | hy
+      · simp [removed, hx]
+      · simp [removed, hy]
+    have h₂ : s (s a) ∉ Set.range e := by
+      apply D.not_mem_range_startFlagEmbedding_of_removed O
+      change D.removed (M.r1 (M.r0 (M.r1 (M.r0 f.val.val))))
+      rcases h with hx | hy
+      · simp [removed, hx]
+      · simp [removed, hy]
+    rw [← he] at hz ⊢
+    exact .skip a h₁ (.skip _ h₂ (.step _ hz))
+  · have he : s a = z := Subtype.ext <|
+      (D.raw1_eq_r1_of_ne (fun h => f.val.property ((D.removed_r0_iff _).mp h))
+        (not_or.mp h).1 (not_or.mp h).2).symm
+    rw [← he] at hz ⊢
+    exact .step _ hz
+
+/-- The actual next surviving occurrence is the least positive old iterate
+that survives.  The return time is one or three, with all occurrences kept. -/
+theorem boundaryStep_first_return (O : FaceOrientation M)
+    (f : (D.faceOrientation O).StartFlag) :
+    ∃ n : ℕ, 0 < n ∧
+      D.startFlagEmbedding O ((D.faceOrientation O).boundaryStep f) =
+        (O.boundaryStep^[n]) (D.startFlagEmbedding O f) ∧
+      ∀ k : ℕ, 0 < k → k < n →
+        ¬ ∃ g, D.startFlagEmbedding O g =
+          (O.boundaryStep^[k]) (D.startFlagEmbedding O f) := by
+  have h : FirstReturn.Arrival O.boundaryStep (Set.range (D.startFlagEmbedding O))
+      (O.boundaryStep (D.startFlagEmbedding O f))
+      (D.startFlagEmbedding O ((D.faceOrientation O).boundaryStep f)) :=
+    D.boundaryStep_nextHit O f
+  obtain ⟨n, hn, havoid⟩ := h.length_certificate
+  refine ⟨n + 1, Nat.succ_pos n, ?_, ?_⟩
+  · simpa only [Function.iterate_succ_apply] using hn.symm
+  · intro k hk hkn
+    obtain ⟨i, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hk.ne'
+    simpa only [Function.iterate_succ_apply, Set.mem_range] using havoid i (by omega)
+
+end GinibreProducts.Ribbon.FlagMap.LocalLeafData
 
 namespace GinibreProducts.Ribbon
 namespace FiniteOrientedRibbon
@@ -177,23 +268,8 @@ theorem FirstReturnCompatible.trans {a : RibbonPruningTransport F H}
   exact h
 
 theorem firstReturnCompatible_leaf (F : FiniteOrientedRibbon)
-    (D : F.map.LocalLeafData) : (F.leafTransport D).FirstReturnCompatible := by
-  intro f
-  obtain ⟨n, hn, heq, havoid⟩ := D.boundaryStep_first_return F.orientation f
-  have hfirst : FirstReturn.IsFirst F.orientation.boundaryStep
-      (Set.range (F.leafTransport D).startFlagEmbedding)
-      ((F.leafTransport D).startFlagEmbedding f) n := by
-    refine ⟨hn, ?_, ?_⟩
-    · exact ⟨(F.removeLeaf D).orientation.boundaryStep f, heq⟩
-    · intro i hi hin
-      exact havoid i hi hin
-  have h := hfirst.nextHit
-  change (F.leafTransport D).startFlagEmbedding
-    ((F.removeLeaf D).orientation.boundaryStep f) =
-      (F.orientation.boundaryStep^[n])
-        ((F.leafTransport D).startFlagEmbedding f) at heq
-  rw [← heq] at h
-  exact h
+    (D : F.map.LocalLeafData) : (F.leafTransport D).FirstReturnCompatible :=
+  D.boundaryStep_nextHit F.orientation
 
 theorem IsLeafPruning.firstReturnCompatible {t : RibbonPruningTransport F H}
     (history : t.IsLeafPruning) : t.FirstReturnCompatible := by

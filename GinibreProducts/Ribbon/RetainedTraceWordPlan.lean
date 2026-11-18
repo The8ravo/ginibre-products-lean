@@ -1,5 +1,7 @@
-import GinibreProducts.Ribbon.RetainedTraceSideCharts
-import GinibreProducts.Ribbon.EdgeSubdivisionEndpointColors
+import GinibreProducts.Ribbon.RetainedTracePresentation
+import GinibreProducts.Ribbon.RetainedTraceSuppressionWords
+import GinibreProducts.Ribbon.MarkedFlagIsoUniqueness
+import GinibreProducts.Ribbon.RetainedTraceSubdivisionBase
 import GinibreProducts.Ribbon.SuppressionSubdivisionExtraction
 
 /-!
@@ -24,6 +26,91 @@ variable {s K h : ℕ} {n : Fin s → ℕ}
     {hs : 0 < s} {hK : 0 < K} {hn : ∀ j, 0 < n j}
     {q : ActualMapClass.RetainedMapIndex s h} (A : PresentedMatching hs hK hn q)
 
+abbrev core : TraceRetainedMarkedCore K n A.original.val.val.val hK hn :=
+  reduction hs hK hn A.original
+
+def coreIso : FlagIso A.core.retained.map (presentation q).flagMap :=
+  A.chart.val.trans (presentationChart q)
+
+@[simp] theorem coreIso_mark (j : Fin s) :
+    A.coreIso.equiv (A.core.marks j) = markedPresentationMarks q j := by
+  change (presentationChart q).equiv (A.chart.val.equiv (A.core.marks j)) = _
+  rw [A.chart.property j]
+  rfl
+
+theorem coreIso_endpoint (f : A.core.retained.Flag) :
+    (markedPresentationOrientation q).endpoint (A.coreIso.equiv f) =
+      A.core.retained.orientation.endpoint f := by
+  exact orientation_compat q A.core.retained.map
+    A.core.retained.orientation A.core.marks A.core.everyFace_marked A.core.mark_endpoint
+    A.coreIso A.coreIso_mark f
+
+/-- An arbitrary canonical raw flag has one actual reduced inverse image. -/
+def pullFlag (f : (presentation q).Flag) : A.core.retained.Flag :=
+  A.coreIso.equiv.symm f
+
+@[simp] theorem coreIso_pullFlag (f : (presentation q).Flag) :
+    A.coreIso.equiv (A.pullFlag f) = f := A.coreIso.equiv.apply_symm_apply f
+
+@[simp] theorem pullFlag_r0 (f : (presentation q).Flag) :
+    A.pullFlag ((presentation q).flagMap.r0 f) =
+      A.core.retained.map.r0 (A.pullFlag f) := A.coreIso.symm.map0 f
+
+@[simp] theorem pullFlag_r1 (f : (presentation q).Flag) :
+    A.pullFlag ((presentation q).flagMap.r1 f) =
+      A.core.retained.map.r1 (A.pullFlag f) := A.coreIso.symm.map1 f
+
+@[simp] theorem pullFlag_r2 (f : (presentation q).Flag) :
+    A.pullFlag ((presentation q).flagMap.r2 f) =
+      A.core.retained.map.r2 (A.pullFlag f) := A.coreIso.symm.map2 f
+
+theorem pullFlag_endpoint (f : (presentation q).Flag) :
+    A.core.retained.orientation.endpoint (A.pullFlag f) =
+      (markedPresentationOrientation q).endpoint f := by
+  simpa only [coreIso_pullFlag] using (A.coreIso_endpoint (A.pullFlag f)).symm
+
+/-- The canonical vertex colours are the original retained vertex levels. -/
+def vertexColors (v : (presentation q).RotationOrbit) : Fin (K + 1) :=
+  A.core.retainedVertexLevel
+    (A.coreIso.vertexEquiv.symm ((presentation q).vertexEquiv.symm v))
+
+theorem retainedVertexLevel_pullFlag (f : (presentation q).Flag) :
+    A.core.retainedVertexLevel
+        (Quotient.mk A.core.retained.map.vertexSetoid (A.pullFlag f)) =
+      A.vertexColors (Quotient.mk (presentation q).rotationSetoid f.1) := by
+  rcases f with ⟨d, b⟩
+  rw [vertexColors, ← (presentation q).vertexEquiv_mk d b, Equiv.symm_apply_apply]
+  have hv := A.coreIso.vertexEquiv_mk (A.pullFlag (d, b))
+  rw [A.coreIso_pullFlag] at hv
+  rw [← hv, Equiv.symm_apply_apply]
+
+abbrev outwardLength (f : (presentation q).Flag) : ℕ :=
+  A.core.outwardChainLength (A.pullFlag f)
+
+theorem outwardLength_pos (f : (presentation q).Flag) : 0 < A.outwardLength f :=
+  A.core.outwardChainLength_pos (A.pullFlag f)
+
+/-- The direction may reverse: it is fixed by the actual raw endpoint role,
+not by any assumed relation between a Boolean edge coordinate and a start. -/
+def outwardWord (f : (presentation q).Flag) : Word K (A.outwardLength f) :=
+  A.core.outwardChainWord (A.pullFlag f)
+
+@[simp] theorem outwardWord_zero (f : (presentation q).Flag) :
+    A.outwardWord f 0 =
+      A.vertexColors (Quotient.mk (presentation q).rotationSetoid f.1) := by
+  rw [outwardWord, A.core.outwardChainWord_zero, A.retainedVertexLevel_pullFlag]
+
+@[simp] theorem outwardWord_last (f : (presentation q).Flag) :
+    A.outwardWord f (Fin.last (A.outwardLength f)) =
+      A.vertexColors
+        (Quotient.mk (presentation q).rotationSetoid ((presentation q).partner f.1)) := by
+  rw [outwardWord, A.core.outwardChainWord_last, ← A.pullFlag_r0]
+  exact A.retainedVertexLevel_pullFlag ((presentation q).flagMap.r0 f)
+
+def outwardUnitWord (f : (presentation q).Flag) :
+    OpenChainBlocks.UnitWords K (A.outwardLength f) := A.core.outwardUnitWord (A.pullFlag f)
+
+
 /-- Only one positive path per actual paired edge is part of the plan. -/
 def wordPlan : EdgeSubdivisionColors.Plan (presentation q) K :=
   EdgeSubdivisionColors.Plan.ofPaths A.vertexColors
@@ -46,39 +133,30 @@ def wordPlan : EdgeSubdivisionColors.Plan (presentation q) K :=
 @[simp] theorem wordPlan_word (e : (presentation q).Pair) :
     A.wordPlan.word e = A.outwardUnitWord ((presentation q).pairEndpoint e false, false) := rfl
 
-private def originalRaw : RawEndpointColoring (traceFlagMap K n A.original.val.val.val) :=
-  (traceSignedPairing K n A.original.val.val.val).rawColoring (traceNext K n)
+/-- This is the restriction of the same original individual trace roles. -/
+def subdivisionRaw : RawEndpointColoring A.core.pruning.core.map :=
+  A.core.pruning.transport.restrictRaw
+    ((traceSignedPairing K n A.original.val.val.val).rawColoring (traceNext K n))
 
-private def prunedRaw : RawEndpointColoring A.core.pruning.core.map :=
-  A.core.pruning.transport.restrictRaw A.originalRaw
-
-/-- This auxiliary core coloring only names the strip algebra. Its signs
-are not substituted for the original individual trace signs. -/
-private def auxiliaryRaw : RawEndpointColoring (presentation q).flagMap where
-  raw f := A.wordPlan.endpointBit f.1
-  along f := A.wordPlan.endpointBit_partner f.1
-  strip _ := rfl
-
-private def reducedRaw : RawEndpointColoring A.core.retained.map where
-  raw f := A.auxiliaryRaw.raw (A.coreIso.equiv f)
-  along f := by rw [A.coreIso.map0, A.auxiliaryRaw.along]
-  strip f := by rw [A.coreIso.map2, A.auxiliaryRaw.strip]
+/-- The pullback of the auxiliary strip roles through the marked core chart. -/
+def subdivisionReducedRaw : RawEndpointColoring A.core.retained.map where
+  raw f := (RetainedTracePacket.auxiliaryRaw q A.wordPlan).raw (A.coreIso.equiv f)
+  along f := by
+    rw [A.coreIso.map0, (RetainedTracePacket.auxiliaryRaw q A.wordPlan).along]
+  strip f := by
+    rw [A.coreIso.map2, (RetainedTracePacket.auxiliaryRaw q A.wordPlan).strip]
 
 private def pairedStart (a : A.core.retained.orientation.StartFlag) :
     A.core.retained.orientation.StartFlag :=
-  (A.core.retained.orientation.startPairing A.reducedRaw).partner a
+  (A.core.retained.orientation.startPairing A.subdivisionReducedRaw).partner a
 
 private def pairHolonomy (a : A.core.retained.orientation.StartFlag) : Bool :=
-  (A.core.retained.orientation.startPairing A.reducedRaw).edgeHolonomy a
-
-private theorem pairHolonomy_eq (a : A.core.retained.orientation.StartFlag) :
-    A.pairHolonomy a = A.core.retained.orientation.endpoint (A.core.retained.map.r2 a.val) :=
-  A.core.retained.orientation.startPairing_edgeHolonomy A.reducedRaw a
+  (A.core.retained.orientation.startPairing A.subdivisionReducedRaw).edgeHolonomy a
 
 private theorem pairedWidth (a : A.core.retained.orientation.StartFlag) :
     A.core.openLength (A.pairedStart a) = A.core.openLength a :=
   A.core.partialTransport.extractedWidth_partner A.core.partialHistory.isSuppression
-    A.prunedRaw A.reducedRaw a
+    A.subdivisionRaw A.subdivisionReducedRaw a
 
 private theorem coreLevel_r2 (f : A.core.pruning.core.Flag) :
     A.core.coreFlagLevel (A.core.pruning.core.map.r2 f) = A.core.coreFlagLevel f := by
@@ -88,29 +166,20 @@ private theorem coreLevel_r2 (f : A.core.pruning.core.Flag) :
 
 private def intervalIso :=
   A.core.partialTransport.intervalFlagIso A.core.partialHistory.isSuppression.firstReturnCompatible
-    A.core.partialHistory.isSuppression.everyStartArrives A.prunedRaw
+    A.core.partialHistory.isSuppression.everyStartArrives A.subdivisionRaw
 
-private theorem intervalLevel_start (a : A.core.retained.orientation.StartFlag)
-    (i : Fin (A.core.openLength a)) :
-    (A.core.coreFlagLevel (A.intervalIso.equiv (⟨a, i⟩, false))).val =
-      (A.core.openLevelWord a).extend i.val := by
+private theorem intervalLevel (x : EdgeSubdivisionSlots A.core.partialTransport.returnWidth)
+    (b : Bool) :
+    (A.core.coreFlagLevel (A.intervalIso.equiv (x, b))).val =
+      (A.core.openLevelWord x.1).extend (x.2.val + b.toNat) := by
+  rcases x with ⟨a, i⟩
+  rw [A.core.openLevelWord_extend_endpoint a i.val i.isLt b]
   unfold intervalIso
-  rw [A.core.partialTransport.intervalFlagIso_start,
-    A.core.partialTransport.sideIntervalChart_apply]
-  exact (A.core.openLevelWord_extend a i.val (Nat.le_of_lt i.isLt)).symm
-
-private theorem intervalLevel_end (a : A.core.retained.orientation.StartFlag)
-    (i : Fin (A.core.openLength a)) :
-    (A.core.coreFlagLevel (A.intervalIso.equiv (⟨a, i⟩, true))).val =
-      (A.core.openLevelWord a).extend (i.val + 1) := by
-  unfold intervalIso
-  rw [A.core.partialTransport.intervalFlagIso_end,
-    A.core.partialTransport.sideIntervalChart_apply]
-  calc
-    _ = (A.core.coreFlagLevel (A.core.openStart a (i.val + 1)).val).val := by
-      rw [A.core.openStart_succ]
-      exact (congrArg Fin.val (A.core.coreFlagLevel_boundaryStep (A.core.openStart a i.val))).symm
-    _ = _ := (A.core.openLevelWord_extend a (i.val + 1) (by have := i.isLt; omega)).symm
+  cases b
+  · rw [A.core.partialTransport.intervalFlagIso_start, A.core.partialTransport.sideIntervalChart_apply]
+    rfl
+  · rw [A.core.partialTransport.intervalFlagIso_end, A.core.partialTransport.sideIntervalChart_apply]
+    rfl
 
 /-- Use a segment and its endpoint role to cover every vertex of a paired
 chain, including the terminal vertex. -/
@@ -121,25 +190,18 @@ private theorem pairedHeight (a : A.core.retained.orientation.StartFlag) (i : �
       (A.core.openLevelWord a).extend i := by
   let t := A.core.partialTransport
   let ht := A.core.partialHistory.isSuppression
-  let R := t.intervalPairing ht.firstReturnCompatible ht.everyStartArrives A.prunedRaw
-  let P := A.core.retained.orientation.startPairing A.reducedRaw
-  let hw := t.extractedWidth_partner ht A.prunedRaw A.reducedRaw
+  let R := t.intervalPairing ht.firstReturnCompatible ht.everyStartArrives A.subdivisionRaw
+  let P := A.core.retained.orientation.startPairing A.subdivisionReducedRaw
+  let hw := t.extractedWidth_partner ht A.subdivisionRaw A.subdivisionReducedRaw
   have across (x : EdgeSubdivisionSlots t.returnWidth) (b : Bool) :
       R.across (x, b) =
         (P.edgeSubdivisionMate t.returnWidth hw x, Bool.xor b (P.edgeHolonomy x.1)) := by
     have hR : R = P.edgeSubdivisionPairing t.returnWidth hw R.transpose :=
-      (t.extractedPairing_eq ht A.prunedRaw A.reducedRaw).symm
+      (t.extractedPairing_eq ht A.subdivisionRaw A.subdivisionReducedRaw).symm
     exact (congrArg (fun Q : SignedPairing (EdgeSubdivisionSlots t.returnWidth) =>
       (Q.across (x, b) : EdgeSubdivisionSlots t.returnWidth × Bool)) hR).trans
         (P.edgeSubdivisionPairing_across _ _ _
-          (t.extractedSigns ht A.prunedRaw A.reducedRaw) x b)
-  have level (x : EdgeSubdivisionSlots t.returnWidth) (b : Bool) :
-      (A.core.coreFlagLevel (A.intervalIso.equiv (x, b))).val =
-        (A.core.openLevelWord x.1).extend (x.2.val + b.toNat) := by
-    rcases x with ⟨z, k⟩
-    cases b
-    · exact A.intervalLevel_start z k
-    · exact A.intervalLevel_end z k
+          (t.extractedSigns ht A.subdivisionRaw A.subdivisionReducedRaw) x b)
   have atSlot (k : Fin (A.core.openLength a)) (b : Bool) :
       (A.core.openLevelWord (A.pairedStart a)).extend
           (if A.pairHolonomy a then A.core.openLength a - (k.val + b.toNat) else k.val + b.toNat) =
@@ -148,7 +210,7 @@ private theorem pairedHeight (a : A.core.retained.orientation.StartFlag) (i : �
     have h := A.intervalIso.map2 (x, b)
     change A.intervalIso.equiv (R.across (x, b)) = _ at h
     have h := congrArg (fun f => (A.core.coreFlagLevel f).val) h
-    rw [across, A.coreLevel_r2, level, level] at h
+    rw [across, A.coreLevel_r2, A.intervalLevel, A.intervalLevel] at h
     change (A.core.openLevelWord (A.pairedStart a)).extend
       ((if A.pairHolonomy a then A.core.openLength a - 1 - k.val else k.val) +
         (Bool.xor b (A.pairHolonomy a)).toNat) = _ at h
@@ -165,14 +227,9 @@ private theorem pairedHeight (a : A.core.retained.orientation.StartFlag) (i : �
 
 private theorem normalizedStart_strip (f : A.core.retained.Flag) :
     A.core.retained.orientation.normalizedStart (A.core.retained.map.r2 f) =
-      A.pairedStart (A.core.retained.orientation.normalizedStart f) := by
-  let O := A.core.retained.orientation
-  let M := A.core.retained.map
-  change O.sideStartEquiv (Quotient.mk M.sideSetoid (M.r2 f)) =
-    (O.startPairing A.reducedRaw).partner (O.sideStartEquiv (Quotient.mk M.sideSetoid f))
-  apply O.sideStartEquiv.symm.injective
-  rw [Equiv.symm_apply_apply, O.startPairing_partner_side, Equiv.symm_apply_apply]
-  rfl
+      A.pairedStart (A.core.retained.orientation.normalizedStart f) :=
+  congrArg Prod.fst
+    ((A.core.retained.orientation.literalStartPairingFlagIso A.subdivisionReducedRaw).map2 f)
 
 private theorem coreLength_r0 (f : A.core.retained.Flag) :
     A.core.outwardChainLength (A.core.retained.map.r0 f) = A.core.outwardChainLength f := by
@@ -210,44 +267,29 @@ private theorem coreWord_r0 (f : A.core.retained.Flag) (i : ℕ)
   congr 1
   omega
 
-private theorem coreWord_strip_start (a : A.core.retained.orientation.StartFlag) (i : ℕ)
-    (hi : i ≤ A.core.openLength a) :
-    (A.core.outwardChainWord (A.core.retained.map.r2 a.val)).extend i =
-      (A.core.outwardChainWord a.val).extend i := by
-  have ha : i ≤ A.core.outwardChainLength a.val := by
-    simpa only [TraceRetainedMarkedCore.outwardChainLength,
-      A.core.retained.orientation.normalizedStart_start] using hi
-  rw [A.coreWord_extend _ i (by rwa [A.coreLength_r2]), A.coreWord_extend _ i ha,
-    ← A.pairHolonomy_eq, A.normalizedStart_strip, A.core.retained.orientation.normalizedStart_start]
-  simpa only [a.property, Bool.false_eq_true, if_false, TraceRetainedMarkedCore.outwardChainLength,
-    A.normalizedStart_strip, A.core.retained.orientation.normalizedStart_start, A.pairedWidth]
-    using A.pairedHeight a i hi
-
 private theorem coreWord_r2 (f : A.core.retained.Flag) (i : ℕ)
     (hi : i ≤ A.core.outwardChainLength f) :
     (A.core.outwardChainWord (A.core.retained.map.r2 f)).extend i =
       (A.core.outwardChainWord f).extend i := by
-  cases hf : A.core.retained.orientation.endpoint f with
-  | false =>
-      let a : A.core.retained.orientation.StartFlag := ⟨f, hf⟩
-      apply A.coreWord_strip_start a i
-      have ha : A.core.retained.orientation.normalizedStart f = a :=
-        Subtype.ext (InvolutionPairColoring.start_of_false _ _ hf)
-      simpa only [TraceRetainedMarkedCore.outwardChainLength, ha] using hi
-  | true =>
-      let a : A.core.retained.orientation.StartFlag :=
-        ⟨A.core.retained.map.r0 f, by rw [A.core.retained.orientation.along, hf]; rfl⟩
-      have hf' : A.core.retained.map.r0 a.val = f := A.core.retained.map.involutive0 f
-      have hia : i ≤ A.core.outwardChainLength a.val := by
-        rwa [← A.coreLength_r0 a.val, hf']
-      rw [← hf', ← A.core.retained.map.commute02, A.coreWord_r0 _ i (by rwa [A.coreLength_r2]),
-        A.coreWord_r0 a.val i hia]
-      have harg := congrArg (fun L => L - i) (A.coreLength_r2 a.val)
-      exact (congrArg (fun j => (A.core.outwardChainWord (A.core.retained.map.r2 a.val)).extend j)
-        harg).trans (A.coreWord_strip_start a _ (by
-          simpa only [TraceRetainedMarkedCore.outwardChainLength,
-            A.core.retained.orientation.normalizedStart_start] using Nat.sub_le
-              (A.core.outwardChainLength a.val) i))
+  let O := A.core.retained.orientation
+  let M := A.core.retained.map
+  let a := O.normalizedStart f
+  let L := A.core.openLength a
+  have hrole : O.endpoint (M.r2 f) = Bool.xor (O.endpoint f) (A.pairHolonomy a) := by
+    let P := O.startPairing A.subdivisionReducedRaw
+    have h := congrArg Prod.snd ((O.literalStartPairingFlagIso A.subdivisionReducedRaw).map2 f)
+    change O.endpoint (M.r2 f) =
+      Bool.xor (Bool.xor (O.endpoint f) (P.transpose a)) (P.transpose (P.partner a)) at h
+    simpa only [Bool.xor_assoc, pairHolonomy, SignedPairing.edgeHolonomy] using h
+  rw [A.coreWord_extend _ i (by rwa [A.coreLength_r2]), A.coreWord_extend _ i hi,
+    A.coreLength_r2, A.normalizedStart_strip, hrole]
+  change (A.core.openLevelWord (A.pairedStart a)).extend
+    (if Bool.xor (O.endpoint f) (A.pairHolonomy a) then L - i else i) =
+      (A.core.openLevelWord a).extend (if O.endpoint f then L - i else i)
+  refine (congrArg (A.core.openLevelWord (A.pairedStart a)).extend ?_).trans
+    (A.pairedHeight a _ (by split <;> omega))
+  change i ≤ L at hi
+  cases O.endpoint f <;> cases A.pairHolonomy a <;> simp <;> omega
 
 theorem outwardLength_bool (d : (representative q).map.Halfedge) (b : Bool) :
     A.outwardLength (d, b) = A.outwardLength (d, false) := by

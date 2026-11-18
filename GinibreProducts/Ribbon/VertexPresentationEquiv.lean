@@ -225,21 +225,11 @@ def transportPerm (e : D ≃ D') (q : Equiv.Perm D) : Equiv.Perm D' :=
 def transportPresentation (e : D ≃ D') (P : Data D) : Data D' where
   rotation := transportPerm e P.rotation
   partner := transportPerm e P.partner
-  partner_involutive := by
-    intro d
-    simp only [transportPerm_apply, Equiv.symm_apply_apply]
-    rw [P.partner_involutive (e.symm d), Equiv.apply_symm_apply]
-  partner_free := by
-    intro d h
-    have h' : P.partner (e.symm d) = e.symm d := by
-      apply e.injective
-      simpa only [transportPerm_apply, Equiv.apply_symm_apply] using h
-    exact P.partner_free (e.symm d) h'
+  partner_involutive d := by
+    simp [P.partner_involutive (e.symm d)]
+  partner_free d h := P.partner_free _ (e.apply_eq_iff_eq_symm_apply.mp h)
   twist d := P.twist (e.symm d)
-  twist_partner := by
-    intro d
-    simp only [transportPerm_apply, Equiv.symm_apply_apply,
-      P.twist_partner]
+  twist_partner d := by simp [P.twist_partner]
 
 /-- The induced equivalence on both flags over a dart. -/
 def flagChart (e : D ≃ D') : D × Bool ≃ D' × Bool :=
@@ -255,22 +245,11 @@ def transportIso (e : D ≃ D') (P : Data D) :
   equiv := flagChart e
   map0 := by
     rintro ⟨d, b⟩
-    change (e (P.partner d), Bool.xor b (P.twist d)) =
-      (e (P.partner (e.symm (e d))),
-        Bool.xor b (P.twist (e.symm (e d))))
-    simp only [Equiv.symm_apply_apply]
+    simp [VertexPresentation.Data.flagMap, transportPresentation]
   map1 := by
     rintro ⟨d, b⟩
-    cases b
-    · change (e (P.rotation.symm d), true) =
-        ((transportPerm e P.rotation).symm (e d), true)
-      simp only [transportPerm_symm_apply, Equiv.symm_apply_apply]
-    · change (e (P.rotation d), false) =
-        (transportPerm e P.rotation (e d), false)
-      simp only [transportPerm_apply, Equiv.symm_apply_apply]
-  map2 := by
-    rintro ⟨d, b⟩
-    rfl
+    cases b <;> simp [VertexPresentation.Data.flagMap, transportPresentation]
+  map2 := fun ⟨_, _⟩ => rfl
 
 end VertexPresentation
 

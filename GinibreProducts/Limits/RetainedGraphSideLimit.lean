@@ -33,30 +33,22 @@ private theorem cutoffIntegral_cauchy_bound {ε M : ℝ} (hε : 0 < ε) (hεM : 
   intro η θ hη hηε hθ hθε x hx
   let n (a : ℝ) (r : Fin s) : ℕ := ⌊a * x r⌋₊
   let p (a : ℝ) (r : Fin s) : ℝ := (n a r : ℝ) / a
-  have hsample : ∀ᶠ a : ℝ in atTop, 2 ≤ a ∧ ∀ r, x r - 1 / a ≤ p a r ∧ p a r ≤ x r := by
-    filter_upwards [eventually_ge_atTop (2 : ℝ)] with a ha
-    have ha0 : 0 < a := by linarith
-    refine ⟨ha, fun r => ⟨?_, ?_⟩⟩
-    · apply (le_div_iff₀ ha0).mpr
-      rw [sub_mul, div_mul_cancel₀ _ ha0.ne']
-      dsimp [n]
-      linarith [Nat.lt_floor_add_one (a * x r)]
-    · apply (div_le_iff₀ ha0).mpr
-      rw [mul_comm (x r) a]
-      exact Nat.floor_le (mul_nonneg ha0.le (hε.le.trans (hx r).1))
+  have hp : Tendsto p atTop (𝓝 x) :=
+    tendsto_pi_nhds.mpr fun r => by
+      simpa only [p, n, mul_comm] using tendsto_nat_floor_mul_div_atTop (hε.le.trans (hx r).1)
   have hwin : ∀ᶠ a : ℝ in atTop, ∀ r, ε / 2 ≤ p a r ∧ p a r ≤ M := by
-    filter_upwards [hsample, eventually_ge_atTop (2 / ε)] with a ha hbig r
-    have hsmall : 1 / a ≤ ε / 2 := (div_le_iff₀ (by linarith [ha.1] : 0 < a)).mpr
-      (by nlinarith [(div_le_iff₀ hε).mp hbig])
-    exact ⟨by linarith [(ha.2 r).1, (hx r).1], (ha.2 r).2.trans (hx r).2⟩
+    have hlow : ∀ᶠ a : ℝ in atTop, ∀ r, ε / 2 ≤ p a r :=
+      eventually_all.mpr fun r =>
+        (((tendsto_pi_nhds.mp hp) r).eventually
+          (Ioi_mem_nhds (show ε / 2 < x r by linarith [(hx r).1]))).mono fun _ h => h.le
+    filter_upwards [hlow, eventually_gt_atTop (0 : ℝ)] with a hlow ha r
+    refine ⟨hlow r, ?_⟩
+    apply (div_le_iff₀ ha).mpr
+    calc
+      (n a r : ℝ) ≤ a * x r := Nat.floor_le (by positivity [hε.le.trans (hx r).1])
+      _ ≤ M * a := by rw [mul_comm M a]; gcongr; exact (hx r).2
   have hinv : Tendsto (fun a : ℝ => 1 / a) atTop (𝓝 0) := by
     simpa only [one_div] using (tendsto_inv_atTop_zero : Tendsto (fun a : ℝ => a⁻¹) atTop (𝓝 0))
-  have hp : Tendsto p atTop (𝓝 x) := by
-    refine tendsto_pi_nhds.mpr fun r => tendsto_iff_dist_tendsto_zero.mpr ?_
-    apply squeeze_zero' (.of_forall fun _ => dist_nonneg) _ hinv
-    filter_upwards [hsample] with a ha
-    rw [Real.dist_eq, abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr (ha.2 r).2)]
-    linarith [(ha.2 r).1]
   have hcut {τ : ℝ} (hτ : 0 < τ) :
       Tendsto (fun a => normalizedCutoffSum A τ a (n a)) atTop
         (𝓝 (cutoffIntegral A τ (2 * M + 1) x)) := by
@@ -74,14 +66,14 @@ private theorem cutoffIntegral_cauchy_bound {ε M : ℝ} (hε : 0 < ε) (hεM : 
       D * ((2 * η) ^ (1 / 4 : ℝ) + (2 * θ) ^ (1 / 4 : ℝ)) := by
     apply le_of_tendsto_of_tendsto ((hcut hθ).sub (hcut hη)).abs
       (((hpow η).add (hpow θ)).const_mul D)
-    filter_upwards [hsample, hwin] with a ha hw
-    have ha0 : 0 < a := by linarith [ha.1]
+    filter_upwards [eventually_ge_atTop (2 : ℝ), hwin] with a ha hw
+    have ha0 : 0 < a := by linarith [ha]
     have hb {τ : ℝ} (hτ : 0 < τ) (hτε : τ ≤ ε / 8) :
         |normalizedMarkedGraphSum A a (n a) - normalizedCutoffSum A τ a (n a)| ≤
           D * (2 * τ + 1 / a) ^ (1 / 4 : ℝ) := by
       rw [one_div]
       exact (abs_normalizedMarkedGraphSum_sub_cutoff_le_boundary A hτ ha0 (n a)).trans
-        (hbound (n a) (by linarith [ha.1]) (by positivity) (by linarith)
+        (hbound (n a) (by linarith [ha]) (by positivity) (by linarith)
           (fun r => (hw r).1) (fun r => (hw r).2))
     calc
       _ ≤ |normalizedCutoffSum A θ a (n a) - normalizedMarkedGraphSum A a (n a)| +

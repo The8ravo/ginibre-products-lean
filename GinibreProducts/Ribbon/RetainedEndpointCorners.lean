@@ -22,21 +22,14 @@ def sideOfPair (p : P.Pair × Bool) : P.flagMap.Side :=
 
 theorem sideOfPair_injective : Function.Injective (sideOfPair P) := by
   rintro ⟨e, a⟩ ⟨f, b⟩ h
-  have hr := Quotient.exact h
-  change (P.pairRep e, a) = (P.pairRep f, b) ∨
-    P.edgeMove (P.pairRep e, a) = (P.pairRep f, b) at hr
-  rcases hr with hr | hr
-  · have hef : e = f := by
-      simpa only [VertexPresentation.Data.pairOfDart_pairRep] using
-        congrArg P.pairOfDart (congrArg Prod.fst hr)
-    have hab : a = b := congrArg (fun z : Dart × Bool => z.2) hr
-    exact Prod.ext hef hab
-  · have hrep : P.partner (P.pairRep e) = P.pairRep f := congrArg Prod.fst hr
-    have hef : e = f := by
-      simpa only [VertexPresentation.Data.pairOfDart_partner,
-        VertexPresentation.Data.pairOfDart_pairRep] using congrArg P.pairOfDart hrep
-    subst f
-    exact False.elim (P.partner_free (P.pairRep e) hrep)
+  have hef : e = f := by
+    have he := congrArg (fun side => P.edgeEquiv (P.flagMap.sideEdge side)) h
+    change P.pairOfDart (P.pairRep e) = P.pairOfDart (P.pairRep f) at he
+    simpa only [VertexPresentation.Data.pairOfDart_pairRep] using he
+  subst f
+  rcases Quotient.exact h with hr | hr
+  · exact Prod.ext rfl (congrArg (fun flag : Dart × Bool => flag.2) hr)
+  · exact (P.partner_free _ (congrArg Prod.fst hr)).elim
 
 theorem sideOfPair_surjective : Function.Surjective (sideOfPair P) := by
   intro q
@@ -54,11 +47,10 @@ theorem sideOfPair_surjective : Function.Surjective (sideOfPair P) := by
       change P.partner (P.pairRep e) = d at hd
       subst d
       apply Quotient.sound
-      apply Or.inr
+      refine Or.inr ?_
       change (P.partner (P.pairRep e),
-        Bool.xor (Bool.xor b (P.twist (P.pairRep e))) (P.twist (P.pairRep e))) =
-          (P.partner (P.pairRep e), b)
-      cases b <;> cases P.twist (P.pairRep e) <;> rfl
+        Bool.xor (Bool.xor b (P.twist (P.pairRep e))) (P.twist (P.pairRep e))) = _
+      simp only [Bool.xor_assoc, Bool.xor_self, Bool.xor_false]
 
 /-- A literal bijection with the actual side quotient; no side chart is
 assumed. The Boolean is a side coordinate at the chosen orbit representative. -/
@@ -187,10 +179,7 @@ theorem sideRows_previous (a : (O).StartFlag) (i : Fin (D.sideLength O a))
       ((Pairing).startFlagEquiv Next ⟨a, ⟨i.val - 1, by omega⟩⟩)
   rw [boundaryStep_startFlag, edgeSubdivisionNext_interior _ _ _ a _ hc]
   congr 1
-  apply edgeSubdivisionSlot_ext
-  · rfl
-  · change i.val = i.val - 1 + 1
-    omega
+  exact edgeSubdivisionSlot_ext rfl (by change i.val = i.val - 1 + 1; omega)
 
 /-- Both ends of a retained corner use the same literal incidence signs as
 the endpoint assignment. The two half-edges of a loop are still distinct. -/
@@ -231,15 +220,11 @@ variable (hs : 0 < s)
 
 theorem sideRows_label (a : (O).StartFlag) (i : Fin (D.sideLength O a)) :
     (frame hs q D).label (sideRows q D ⟨a, i⟩) = sideLabel q a := by
-  rw [← sideRows_iterate]
-  have label_iterate (a : (ribbon q D).orientation.StartFlag) (n : ℕ) :
-      (frame hs q D).label (((ribbon q D).orientation.boundaryStep^[n]) a) =
-        (frame hs q D).label a := by
-    induction n with
-    | zero => rfl
-    | succ n ih =>
-      rw [Function.iterate_succ_apply', (frame hs q D).label_next, ih]
-  rw [label_iterate]
+  let A := frame hs q D
+  have hl := congrFun (Function.iterate_invariant (funext A.label_next) i.val)
+    (sideRows q D (edgeSubdivisionFirst Len (D.sidePositive O) a))
+  simp only [Function.comp_apply] at hl
+  rw [← sideRows_iterate, hl]
   let R := recovery hs q D
   change faceLabels q (R.iso.faceEquiv (R.transport.faces (Quotient.mk _
     (sideRows q D (edgeSubdivisionFirst (D.sideLength O) (D.sidePositive O) a)).val))) =

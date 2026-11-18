@@ -46,24 +46,15 @@ lemma bCoefficientLeading_eq_prefactor {K m : ℕ} (hK : 0 < K) (hm : 0 < m) :
   have hk : (0 : ℝ) < K := Nat.cast_pos.mpr hK
   have hmR : (0 : ℝ) < m := Nat.cast_pos.mpr hm
   have hk1 : (0 : ℝ) < (K : ℝ) + 1 := by positivity
-  have hleft : 0 ≤ bCoefficientLeading K m := (bCoefficientLeading_pos hK hm).le
-  have hright : 0 ≤ bCoefficientPrefactor K * (m : ℝ) ^ (-3 / 2 : ℝ) :=
-    mul_nonneg (bCoefficientPrefactor_pos hK).le (Real.rpow_nonneg hmR.le _)
-  apply (sq_eq_sq₀ hleft hright).mp
-  have hleadSq : bCoefficientLeading K m ^ 2 =
-      (K : ℝ) / (2 * Real.pi * ((K : ℝ) + 1) ^ 3 * (m : ℝ) ^ 3) := by
-    unfold bCoefficientLeading
-    rw [mul_pow, div_pow, Real.sq_sqrt (by positivity)]
-    push_cast
-    field_simp [hk.ne', hmR.ne', hk1.ne', Real.pi_ne_zero]
-  have hmPow : ((m : ℝ) ^ (-3 / 2 : ℝ)) ^ 2 = ((m : ℝ) ^ 3)⁻¹ := by
-    rw [show (-3 / 2 : ℝ) = -(3 / 2 : ℝ) by ring,
-      Real.rpow_neg hmR.le, inv_pow, rpow_threeHalves_sq hmR.le]
-  have hrightSq : (bCoefficientPrefactor K * (m : ℝ) ^ (-3 / 2 : ℝ)) ^ 2 =
-      (K : ℝ) / (2 * Real.pi * ((K : ℝ) + 1) ^ 3 * (m : ℝ) ^ 3) := by
-    rw [mul_pow, bCoefficientPrefactor_sq hK, hmPow]
-    field_simp [hk.ne', hmR.ne', hk1.ne', Real.pi_ne_zero]
-  rw [hleadSq, hrightSq]
+  apply (sq_eq_sq₀ (bCoefficientLeading_pos hK hm).le
+    (mul_nonneg (bCoefficientPrefactor_pos hK).le (Real.rpow_nonneg hmR.le _))).mp
+  rw [mul_pow, bCoefficientPrefactor_sq hK,
+    show (-3 / 2 : ℝ) = -(3 / 2 : ℝ) by ring, Real.rpow_neg hmR.le, inv_pow,
+    rpow_threeHalves_sq hmR.le]
+  unfold bCoefficientLeading
+  rw [mul_pow, div_pow, Real.sq_sqrt (by positivity)]
+  push_cast
+  field_simp [hk.ne', hmR.ne', hk1.ne', Real.pi_ne_zero]
 
 /-- Cancellation for one unit of positive defect. -/
 lemma trivalent_cancellation_one {K : ℕ} (hK : 0 < K) :
@@ -109,12 +100,9 @@ theorem trivalent_dimensional_cancellation {N K : ℕ}
       _ = bCoefficientPrefactor K ^ 3 * (((K : ℝ) + 1) ^ 2 / 2) ^ 2 *
           alpha K ^ (3 / 2 : ℝ) := by field_simp [hne]
       _ = _ := trivalent_cancellation_one hK
-  have halpha : edgeScale N K ^ (3 * (h : ℝ) / 2) =
-      (edgeScale N K ^ (3 / 2 : ℝ)) ^ h := by
-    rw [← Real.rpow_mul_natCast (edgeScale_pos hN hK).le]
-    congr 1
-    ring
-  rw [halpha, pow_mul, pow_mul, ← mul_pow, ← mul_pow, ← mul_pow, hbase]
+  rw [show 3 * (h : ℝ) / 2 = (3 / 2 : ℝ) * h by ring,
+    Real.rpow_mul_natCast (edgeScale_pos hN hK).le, pow_mul, pow_mul,
+    ← mul_pow, ← mul_pow, ← mul_pow, hbase]
 
 /-- The complete leading normalization in the negative-power notation of the
 fixed-graph theorem. -/

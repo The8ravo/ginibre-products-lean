@@ -78,6 +78,12 @@ theorem bivariateEulerV_mul (f g : BivariateSeries R) :
   intro i
   by_cases hi : i = 0 <;> simp [bivariateVMap, coeff_C, hi]
 
+/-- The outer derivative commutes with embedding a one-variable series. -/
+theorem derivative_bivariateUMap (F : PowerSeries R) :
+    derivative (PowerSeries R) (bivariateUMap F) = bivariateUMap (derivative R F) := by
+  ext n
+  simp [bivariateUMap, coeff_derivative]
+
 variable {ι : Type*}
 
 def matrixEulerV (A : Matrix ι ι (BivariateSeries R)) : Matrix ι ι (BivariateSeries R) :=

@@ -67,13 +67,6 @@ theorem UniformlyCloseOn.refl (f : I → X → E) : UniformlyCloseOn L W f f := 
   intro ε hε
   exact Filter.Eventually.of_forall fun n x hx => by simpa using hε
 
-theorem UniformlyCloseOn.add (h : UniformlyCloseOn L W f g)
-    (h' : UniformlyCloseOn L W f' g') :
-    UniformlyCloseOn L W (fun n x => f n x + f' n x)
-      (fun n x => g n x + g' n x) :=
-  close_iff_isLittleO.mpr <| by
-    simpa only [add_sub_add_comm] using (close_iff_isLittleO.mp h).add (close_iff_isLittleO.mp h')
-
 theorem uniformlyCloseOn_finset_sum {D : Type*} (s : Finset D)
     (a b : D → I → X → E) (h : ∀ i ∈ s, UniformlyCloseOn L W (a i) (b i)) :
     UniformlyCloseOn L W (fun n x => ∑ i ∈ s, a i n x) (fun n x => ∑ i ∈ s, b i n x) :=
@@ -95,26 +88,8 @@ theorem UniformlyCloseOn.eventuallyBoundedOn (hfg : UniformlyCloseOn L W f g)
   bounded_iff_isBigO.mpr <|
     (close_iff_isLittleO.mp hfg).isBigO.congr_of_sub.mpr (bounded_iff_isBigO.mp hg)
 
-/-- Finite comparison and a common small-tail cutoff imply uniform comparison.
-The cutoff may depend on the tolerance; its eventual threshold is uniform in `x`.
-This is a conditional application lemma, not a claim that diagram inputs hold. -/
-theorem uniformlyCloseOn_of_truncations
-    (p q : ℕ → I → X → E)
-    (hfinite : ∀ k, UniformlyCloseOn L W (p k) (q k))
-    (htails : ∀ ε : ℝ, 0 < ε → ∃ k : ℕ,
-      ∀ᶠ n in L, ∀ x ∈ W n,
-        ‖f n x - p k n x‖ < ε ∧ ‖g n x - q k n x‖ < ε) :
-    UniformlyCloseOn L W f g := by
-  intro ε hε
-  obtain ⟨k, hk⟩ := htails (ε / 3) (by positivity)
-  filter_upwards [hk, hfinite k (ε / 3) (by positivity)] with n hn hmid
-  intro x hx
-  have htriangle := dist_triangle4 (f n x) (p k n x) (q k n x) (g n x)
-  simp only [dist_eq_norm, norm_sub_rev (q k n x) (g n x)] at htriangle
-  linarith [(hn x hx).1, (hn x hx).2, hmid x hx]
-
-/-- Separate tail estimates with all sufficiently large cutoffs supply the
-common cutoff required by `uniformlyCloseOn_of_truncations`. -/
+/-- A fixed cutoff chosen from the two small-tail estimates supplies uniform
+comparison of the two original families. -/
 theorem uniformlyCloseOn_of_separate_truncations
     (p q : ℕ → I → X → E)
     (hfinite : ∀ k, UniformlyCloseOn L W (p k) (q k))
@@ -123,25 +98,23 @@ theorem uniformlyCloseOn_of_separate_truncations
     (htailG : ∀ ε : ℝ, 0 < ε → ∃ K : ℕ, ∀ k ≥ K,
       ∀ᶠ n in L, ∀ x ∈ W n, ‖g n x - q k n x‖ < ε) :
     UniformlyCloseOn L W f g := by
-  apply uniformlyCloseOn_of_truncations p q hfinite
   intro ε hε
-  obtain ⟨KF, hKF⟩ := htailF ε hε
-  obtain ⟨KG, hKG⟩ := htailG ε hε
-  refine ⟨max KF KG, ?_⟩
-  filter_upwards [hKF _ (le_max_left _ _), hKG _ (le_max_right _ _)] with n hn hn'
-  exact fun x hx => ⟨hn x hx, hn' x hx⟩
+  have hthird : 0 < ε / 3 := by positivity
+  obtain ⟨KF, hKF⟩ := htailF (ε / 3) hthird
+  obtain ⟨KG, hKG⟩ := htailG (ε / 3) hthird
+  let k := max KF KG
+  filter_upwards [hKF k (le_max_left _ _), hfinite k (ε / 3) hthird,
+    hKG k (le_max_right _ _)] with n hf hp hg
+  intro x hx
+  have htriangle := dist_triangle4 (f n x) (p k n x) (q k n x) (g n x)
+  simp only [dist_eq_norm, norm_sub_rev (q k n x) (g n x)] at htriangle
+  linarith [hf x hx, hp x hx, hg x hx]
 
 end Additive
 
 section Multiplicative
 variable [NormedRing E] {L : Filter I} {W : I → Set X}
 variable {f g f' g' : I → X → E}
-
-theorem EventuallyBoundedOn.mul (hf : EventuallyBoundedOn L W f)
-    (hg : EventuallyBoundedOn L W g) :
-    EventuallyBoundedOn L W (fun n x => f n x * g n x) :=
-  bounded_iff_isBigO.mpr <| by
-    simpa only [mul_one] using (bounded_iff_isBigO.mp hf).mul (bounded_iff_isBigO.mp hg)
 
 /-- A bounded product comparison, with two cross-factor norm bounds. -/
 theorem UniformlyCloseOn.mul (h : UniformlyCloseOn L W f g)

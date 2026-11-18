@@ -39,22 +39,18 @@ variable {F H J : FiniteOrientedRibbon}
 private theorem old_vertex_of_new (t : RibbonSuppressionTransport F H)
     {f g : H.Flag} (h : H.map.vertexSetoid f g) :
     F.map.vertexSetoid (t.inclusion f) (t.inclusion g) := by
-  change Relation.EqvGen (fun a b => H.map.r1 a = b ∨ H.map.r2 a = b) f g at h
-  induction h with
-  | rel f g h =>
-    rcases h with rfl | rfl
-    · rw [t.corner]
-      exact F.map.vertex_r1 (t.inclusion f)
-    · rw [t.strip]
-      exact F.map.vertex_r2 (t.inclusion f)
-  | refl f => exact F.map.vertexSetoid.refl _
-  | symm f g _ ih => exact F.map.vertexSetoid.symm ih
-  | trans f g k _ _ hfg hgk => exact F.map.vertexSetoid.trans hfg hgk
+  refine Setoid.eqvGen_le (s := .comap t.inclusion F.map.vertexSetoid) ?_ h
+  rintro a b (rfl | rfl)
+  · change F.map.vertexSetoid (t.inclusion a) (t.inclusion (H.map.r1 a))
+    rw [t.corner]
+    exact F.map.vertex_r1 _
+  · change F.map.vertexSetoid (t.inclusion a) (t.inclusion (H.map.r2 a))
+    rw [t.strip]
+    exact F.map.vertex_r2 _
 
 /-- The original supporting vertex of each surviving vertex. -/
 def vertexMap (t : RibbonSuppressionTransport F H) : H.map.Vertex → F.map.Vertex :=
-  Quotient.lift (fun f => Quotient.mk F.map.vertexSetoid (t.inclusion f))
-    (fun _ _ h => Quotient.sound (t.old_vertex_of_new h))
+  Quotient.map t.inclusion (fun _ _ h => t.old_vertex_of_new h)
 
 @[simp] theorem vertexMap_mk (t : RibbonSuppressionTransport F H) (f : H.Flag) :
     t.vertexMap (Quotient.mk H.map.vertexSetoid f) =

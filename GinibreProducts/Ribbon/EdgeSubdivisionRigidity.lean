@@ -1,5 +1,5 @@
 import GinibreProducts.Ribbon.EdgeSubdivisionVertices
-import GinibreProducts.Ribbon.SuppressionOmittedSquares
+import GinibreProducts.Ribbon.SuppressionFirstReturn
 import GinibreProducts.Ribbon.SuppressionHighCarrier
 
 /-! # A literal endpoint chart forces every paired chain coordinate
@@ -64,12 +64,9 @@ theorem across_initial (a : α) (n : ℕ) (hn : n < ℓ a) (hm : n < ℓ (P.part
       rw [edgeSubdivisionNext_interior ℓ hpos next a i hn]
     have hstep : R.across (⟨a, ⟨n + 1, hn⟩⟩, false) =
         M.r1 (M.r0 (R.across (⟨a, i⟩, false))) := by
-      calc
-        R.across (⟨a, ⟨n + 1, hn⟩⟩, false) = M.r2 (M.r1 (⟨a, i⟩, true)) :=
-          congrArg M.r2 ht.symm
-        _ = M.r1 (M.r2 (⟨a, i⟩, true)) := (H.internal a i hn).symm
-        _ = M.r1 (M.r0 (R.across (⟨a, i⟩, false))) :=
-          congrArg M.r1 (M.commute02 (⟨a, i⟩, false)).symm
+      change M.r2 (⟨a, ⟨n + 1, hn⟩⟩, false) = _
+      rw [← ht, ← H.internal a i hn]
+      exact congrArg M.r1 (M.commute02 (⟨a, i⟩, false)).symm
     rw [hstep, ih (by omega) (by omega)]
     cases hd : P.edgeHolonomy a with
     | false =>
@@ -87,12 +84,9 @@ theorem across_initial (a : α) (n : ℕ) (hn : n < ℓ a) (hm : n < ℓ (P.part
         (⟨P.partner a, j⟩ : EdgeSubdivisionSlots ℓ), true) = _
       rw [edgeSubdivisionNext_symm_interior ℓ hpos next (P.partner a)
         j hj]
-      apply Prod.ext
-      · apply edgeSubdivisionSlot_ext
-        · rfl
-        · change ℓ (P.partner a) - 1 - n - 1 = ℓ (P.partner a) - 1 - (n + 1)
-          omega
-      · rfl
+      refine Prod.ext (edgeSubdivisionSlot_ext rfl ?_) rfl
+      change ℓ (P.partner a) - 1 - n - 1 = ℓ (P.partner a) - 1 - (n + 1)
+      omega
 
 include H in
 theorem pairLength_of_le (a : α) (hle : ℓ a ≤ ℓ (P.partner a)) :
@@ -110,20 +104,16 @@ theorem pairLength_of_le (a : α) (hle : ℓ a ≤ ℓ (P.partner a)) :
     (M.commute02 (edgeSubdivisionLast ℓ hpos a, false)).trans hend
   change M.r0 (R.across (⟨a, ⟨ℓ a - 1, hn⟩⟩, false)) = _ at hflip
   rw [hstart] at hflip
-  cases hd : P.edgeHolonomy a with
-  | false =>
-    simp only [hd, Bool.false_eq_true, if_false, Bool.xor_false] at hflip
+  have hpos_a := hpos a
+  have hpos_b := hpos (P.partner a)
+  cases hd : P.edgeHolonomy a
+  · simp only [hd, Bool.false_eq_true, if_false, Bool.xor_false] at hflip
     have hv := congrArg (fun f : EdgeSubdivisionSlots ℓ × Bool => f.1.2.val) hflip
     change ℓ a - 1 = ℓ (P.partner a) - 1 at hv
-    have := hpos a
-    have := hpos (P.partner a)
     omega
-  | true =>
-    simp only [hd, if_true, Bool.xor_true, Bool.not_true] at hflip
+  · simp only [hd, if_true, Bool.xor_true, Bool.not_true] at hflip
     have hv := congrArg (fun f : EdgeSubdivisionSlots ℓ × Bool => f.1.2.val) hflip
     change ℓ (P.partner a) - 1 - (ℓ a - 1) = 0 at hv
-    have := hpos a
-    have := hpos (P.partner a)
     omega
 
 include H in
@@ -141,21 +131,10 @@ theorem across (s : EdgeSubdivisionSlots ℓ) :
   rcases s with ⟨a, i⟩
   have hm : i.val < ℓ (P.partner a) := by rw [H.pairLength a]; exact i.isLt
   have h := H.across_initial a i.val i.isLt hm
-  cases hd : P.edgeHolonomy a
-  · simp only [hd, Bool.false_eq_true, if_false] at h
-    rw [h]
-    apply Prod.ext
-    · apply edgeSubdivisionSlot_ext
-      · rfl
-      · simp [edgeSubdivisionMate_val, hd]
-    · rfl
-  · simp only [hd, if_true] at h
-    rw [h]
-    apply Prod.ext
-    · apply edgeSubdivisionSlot_ext
-      · rfl
-      · simp [edgeSubdivisionMate_val, hd, H.pairLength]
-    · rfl
+  cases hd : P.edgeHolonomy a <;>
+    simp only [hd, Bool.false_eq_true, if_false, if_true] at h <;>
+    rw [h] <;>
+    exact Prod.ext (edgeSubdivisionSlot_ext rfl (by simp [edgeSubdivisionMate_val, hd, H.pairLength])) rfl
 
 theorem partner (s : EdgeSubdivisionSlots ℓ) :
     R.partner s = P.edgeSubdivisionMate ℓ H.pairLength s :=

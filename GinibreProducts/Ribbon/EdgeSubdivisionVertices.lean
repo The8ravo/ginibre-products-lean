@@ -1,11 +1,117 @@
 import GinibreProducts.Ribbon.EdgeSubdivision
-import GinibreProducts.Ribbon.FlagSuppressionSquare
+import GinibreProducts.Ribbon.FlagSuppressionGraph
 import GinibreProducts.Ribbon.CornerStripEmbedding
 import GinibreProducts.Ribbon.PruningTransport
 
 /-! # Actual retained vertices and internal degree-two vertices of a subdivision -/
 
 set_option autoImplicit false
+
+namespace GinibreProducts.Ribbon.FlagMap
+
+noncomputable section
+
+variable {α : Type*} (M : FlagMap α)
+
+def SuppressionSquare (c f : α) : Prop :=
+  f = c ∨ f = M.r1 c ∨ f = M.r2 c ∨ f = M.r1 (M.r2 c)
+
+theorem suppressionSquare_r1 (c f : α) (hf : M.SuppressionSquare c f) :
+    M.SuppressionSquare c (M.r1 f) := by
+  have hinv (x : α) : M.r1 (M.r1 x) = x := M.involutive1 x
+  rcases hf with rfl | rfl | rfl | rfl <;> simp [SuppressionSquare, hinv]
+
+theorem suppressionSquare_r2 (c : α) (hc : M.r1 (M.r2 c) = M.r2 (M.r1 c))
+    (f : α) (hf : M.SuppressionSquare c f) : M.SuppressionSquare c (M.r2 f) := by
+  have hinv (x : α) : M.r2 (M.r2 x) = x := M.involutive2 x
+  rcases hf with rfl | rfl | rfl | rfl <;> simp [SuppressionSquare, hc, hinv]
+
+theorem suppressionSquare_iff_vertex (c : α)
+    (hc : M.r1 (M.r2 c) = M.r2 (M.r1 c)) (f : α) :
+    M.SuppressionSquare c f ↔ M.vertexSetoid c f := by
+  constructor
+  · rintro (rfl | rfl | rfl | rfl)
+    · exact M.vertexSetoid.refl _
+    · exact M.vertex_r1 c
+    · exact M.vertex_r2 c
+    · exact M.vertexSetoid.trans (M.vertex_r2 c) (M.vertex_r1 (M.r2 c))
+  · intro h
+    have hs : Setoid.ker (M.SuppressionSquare c) c f := by
+      refine Setoid.eqvGen_le ?_ h
+      rintro x y (rfl | rfl) <;> apply propext
+      · exact ⟨M.suppressionSquare_r1 c x, fun hx => by
+          simpa only [M.involutive1 x] using M.suppressionSquare_r1 _ _ hx⟩
+      · exact ⟨M.suppressionSquare_r2 c hc x, fun hx => by
+          simpa only [M.involutive2 x] using M.suppressionSquare_r2 _ hc _ hx⟩
+    exact (Iff.of_eq hs).mp (Or.inl rfl)
+
+theorem suppressionSquare_iff_mk (c : α)
+    (hc : M.r1 (M.r2 c) = M.r2 (M.r1 c)) (f : α) :
+    M.SuppressionSquare c f ↔
+      (Quotient.mk M.vertexSetoid f : M.Vertex) = Quotient.mk M.vertexSetoid c := by
+  rw [M.suppressionSquare_iff_vertex c hc f]
+  exact ⟨fun h => (Quotient.sound h).symm, fun h => M.vertexSetoid.symm (Quotient.exact h)⟩
+
+/-- Four different original side occurrences make every opposite flag
+external to the square. -/
+theorem suppressionSquare_external_of_label {β : Type*} (label : α → β)
+    (h0 : ∀ f, label (M.r0 f) = label f) (c : α)
+    (hinj : ∀ f, M.SuppressionSquare c f → ∀ g, M.SuppressionSquare c g →
+      label f = label g → f = g) :
+    ∀ f, M.SuppressionSquare c f → ¬ M.SuppressionSquare c (M.r0 f) := by
+  intro f hf hg
+  exact M.free0 f (hinj (M.r0 f) hg f hf (h0 f))
+
+end
+
+section Finite
+
+variable {α : Type} (M : FlagMap α) [Fintype α]
+    (c : α) (hc : M.r1 (M.r2 c) = M.r2 (M.r1 c)) (hs : M.r1 c ≠ M.r2 c)
+    (he : ∀ f, M.SuppressionSquare c f → ¬ M.SuppressionSquare c (M.r0 f))
+
+/-- The same square supplies the literal incidence splice, with its two
+distinct incident halfedges and actual external ports. -/
+noncomputable def squareSuppressionIncidence : FiniteMultigraph.SuppressionData M.toMultigraph where
+  center := Quotient.mk M.vertexSetoid c
+  left := Quotient.mk M.halfedgeSetoid c
+  right := Quotient.mk M.halfedgeSetoid (M.r1 c)
+  distinct h := by
+    rcases (M.halfedge_mk_eq_iff c (M.r1 c)).mp h with h | h
+    · exact M.free1 c h.symm
+    · exact hs h.symm
+  incident d := by
+    induction d using Quotient.inductionOn with
+    | h f =>
+      constructor
+      · intro hv
+        have hf := (M.suppressionSquare_iff_mk c hc f).mpr hv
+        rcases hf with rfl | rfl | rfl | rfl
+        · exact Or.inl rfl
+        · exact Or.inr rfl
+        · exact Or.inl (Quotient.sound (Or.inr (M.involutive2 c)))
+        · exact Or.inr (Quotient.sound (Or.inr (by rw [hc, M.involutive2])))
+      · rintro (h | h)
+        · rw [h]
+          rfl
+        · rw [h]
+          exact (Quotient.sound (M.vertex_r1 c)).symm
+  left_external h := he c (Or.inl rfl) ((M.suppressionSquare_iff_mk c hc (M.r0 c)).mpr h)
+  right_external h := he (M.r1 c) (Or.inr (Or.inl rfl))
+    ((M.suppressionSquare_iff_mk c hc (M.r0 (M.r1 c))).mpr h)
+
+include hc hs he in
+theorem squareSuppression_degree :
+    M.toMultigraph.degree (Quotient.mk M.vertexSetoid c) = 2 := by
+  classical
+  let E := M.squareSuppressionIncidence c hc hs he
+  unfold FiniteMultigraph.degree
+  rw [← Fintype.card_subtype]
+  exact M.toMultigraph.card_incident_eq_two E.center E.left E.right E.distinct E.incident
+
+end Finite
+
+end GinibreProducts.Ribbon.FlagMap
 
 namespace GinibreProducts.Ribbon.SignedPairing
 

@@ -18,49 +18,30 @@ variable {s K : ℕ} [NeZero K]
     {D : RibbonColoredContours.LevelData F K} (P : Packet A D)
 
 omit [NeZero K] in
-private theorem coreColor_startLevel (a : F.orientation.StartFlag) :
-    (D.coreColor a).val + (D.down a).toNat = (D.startLevel a).val := by
-  rw [D.coreColor_min_vertexLevels]
-  cases hd : D.down a with
-  | false =>
-    have h := (D.down_eq_false_iff a).mp hd
-    simp only [Bool.toNat_false, Nat.add_zero]
-    exact Nat.min_eq_left (by omega)
-  | true =>
-    have h := (D.down_eq_true_iff a).mp hd
-    simp only [Bool.toNat_true]
-    rw [Nat.min_eq_right (by omega)]
-    exact h.symm
-
-omit [NeZero K] in
-private theorem coreColor_endLevel (a : F.orientation.StartFlag) :
+private theorem coreColor_endpointLevels (a : F.orientation.StartFlag) :
+    (D.coreColor a).val + (D.down a).toNat = (D.startLevel a).val ∧
     (D.coreColor a).val + (!(D.down a)).toNat = (D.endLevel a).val := by
   rw [D.coreColor_min_vertexLevels]
   cases hd : D.down a with
   | false =>
     have h := (D.down_eq_false_iff a).mp hd
-    simp only [Bool.not_false, Bool.toNat_true]
+    simp only [Bool.toNat_false, Bool.not_false, Bool.toNat_true, Nat.add_zero]
     rw [Nat.min_eq_left (by omega)]
-    exact h.symm
+    exact ⟨rfl, h.symm⟩
   | true =>
     have h := (D.down_eq_true_iff a).mp hd
-    simp only [Bool.not_true, Bool.toNat_false, Nat.add_zero]
-    exact Nat.min_eq_right (by omega)
+    simp only [Bool.toNat_true, Bool.not_true, Bool.toNat_false, Nat.add_zero]
+    rw [Nat.min_eq_right (by omega)]
+    exact ⟨h.symm, rfl⟩
 
 /-- The decoded trace level at every retained last-slot flag is the
 prescribed original core level, including both endpoint roles. -/
 theorem retainedFlag_traceLevel (f : F.Flag) :
     traceFlagLevelNat K P.powers P.matching (P.expansionIso.equiv (P.retainedFlag f)) =
       (D.flagLevel f).val := by
-  let c := P.corePresentation
-  obtain ⟨⟨a, b⟩, rfl⟩ := c.equiv.symm.surjective f
-  change traceFlagLevelNat K P.powers P.matching
-    (P.expansionIso.equiv
-      (⟨(c.equiv (c.equiv.symm (a, b))).1,
-        Fin.last (D.residualLength (c.equiv (c.equiv.symm (a, b))).1
-          (P.periods (c.equiv (c.equiv.symm (a, b))).1))⟩,
-        (c.equiv (c.equiv.symm (a, b))).2)) = _
-  rw [c.equiv.apply_symm_apply]
+  obtain ⟨⟨a, b⟩, rfl⟩ := P.corePresentation.equiv.symm.surjective f
+  unfold retainedFlag
+  rw [P.corePresentation.equiv.apply_symm_apply]
   change traceFlagLevelNat K P.powers P.matching
     (P.chart.slots ⟨a, Fin.last (D.residualLength a (P.periods a))⟩, b) =
       (D.flagLevel ((F.orientation.literalStartPairingFlagIso D.rawColoring).equiv.symm (a, b))).val
@@ -79,11 +60,11 @@ theorem retainedFlag_traceLevel (f : F.Flag) :
   | false =>
     rw [traceFlagLevelNat_start_eq, FaceOrientation.literalStartPairingFlagIso_symm_start]
     exact (congrArg₂ (fun (c : Fin K) (t : Bool) => c.val + t.toNat) hcolor htranspose).trans
-      (coreColor_startLevel (D := D) a)
+      (coreColor_endpointLevels (D := D) a).1
   | true =>
     rw [traceFlagLevelNat_end_eq, FaceOrientation.literalStartPairingFlagIso_symm_end]
     exact (congrArg₂ (fun (c : Fin K) (t : Bool) => c.val + (!t).toNat) hcolor htranspose).trans
-      (coreColor_endLevel (D := D) a)
+      (coreColor_endpointLevels (D := D) a).2
 
 end RetainedCornerForestDecoder.Packet
 
@@ -213,11 +194,8 @@ theorem presented_subdivision_original
     ((ribbon q (P.presented).wordPlan).map.system_connected_of_toMultigraph_connected
       (frame hs q (P.presented).wordPlan).connected)
     (markedPresentationMarks q ⟨0, hs⟩)
-  have h := P.presentedToPlan_original ((P.presented).subdivisionIso.equiv f)
-  change _ = P.forests.expansionIso.equiv
-    (P.forests.retainedFlag ((P.presentedSubdivisionIso).equiv f)) at h
-  rw [hI] at h
-  exact h
+  exact (P.presentedToPlan_original ((P.presented).subdivisionIso.equiv f)).trans
+    (congrArg (P.forests.expansionIso.equiv ∘ P.forests.retainedFlag) (Equiv.congr_fun hI f))
 
 end RetainedTracePacket.Packet
 

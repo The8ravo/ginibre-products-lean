@@ -82,34 +82,19 @@ def refl (F : FiniteOrientedRibbon) : RibbonPruningTransport F F where
 /-- Composition is performed on the actual flags and corner occurrences. -/
 def trans (a : RibbonPruningTransport F H) (b : RibbonPruningTransport H J) :
     RibbonPruningTransport F J where
-  inclusion :=
-    ⟨fun f => a.inclusion (b.inclusion f),
-      fun _ _ h => b.inclusion.injective (a.inclusion.injective h)⟩
-  along f := by
-    change a.inclusion (b.inclusion (J.map.r0 f)) = F.map.r0 (a.inclusion (b.inclusion f))
-    rw [b.along, a.along]
-  strip f := by
-    change a.inclusion (b.inclusion (J.map.r2 f)) = F.map.r2 (a.inclusion (b.inclusion f))
-    rw [b.strip, a.strip]
-  orientation f := by
-    change J.orientation.endpoint f = F.orientation.endpoint (a.inclusion (b.inclusion f))
-    rw [b.orientation, a.orientation]
-  vertex_relation f g :=
-    (b.vertex_relation f g).trans (a.vertex_relation _ _)
+  inclusion := b.inclusion.trans a.inclusion
+  along f := by simp only [Function.Embedding.coe_trans, Function.comp_apply, b.along, a.along]
+  strip f := by simp only [Function.Embedding.coe_trans, Function.comp_apply, b.strip, a.strip]
+  orientation f := (b.orientation f).trans (a.orientation (b.inclusion f))
+  vertex_relation f g := (b.vertex_relation f g).trans (a.vertex_relation _ _)
   faces := a.faces.trans b.faces
   corners := b.corners ∘ a.corners
-  corner_face c := by
-    change b.faces (a.faces (F.map.cornerFace c)) =
-      J.map.cornerFace (b.corners (a.corners c))
-    rw [a.corner_face, b.corner_face]
+  corner_face c := by simp only [Equiv.trans_apply, Function.comp_apply, a.corner_face, b.corner_face]
   face_inclusion f := by
-    change b.faces (a.faces (Quotient.mk F.map.faceSetoid
-      (a.inclusion (b.inclusion f)))) = Quotient.mk J.map.faceSetoid f
-    rw [a.face_inclusion, b.face_inclusion]
+    simp only [Equiv.trans_apply, Function.Embedding.coe_trans, Function.comp_apply,
+      a.face_inclusion, b.face_inclusion]
   corner_inclusion f := by
-    change b.corners (a.corners (Quotient.mk F.map.cornerSetoid
-      (a.inclusion (b.inclusion f)))) = Quotient.mk J.map.cornerSetoid f
-    rw [a.corner_inclusion, b.corner_inclusion]
+    simp only [Function.Embedding.coe_trans, Function.comp_apply, a.corner_inclusion, b.corner_inclusion]
 
 /-- The retained strip pairs are precisely their old pairs.  Injectivity of
 the flag inclusion prevents a new halfedge from being identified with another. -/
@@ -118,40 +103,20 @@ theorem halfedge_relation_iff (a : RibbonPruningTransport F H) (f g : H.Flag) :
       F.map.halfedgeSetoid (a.inclusion f) (a.inclusion g) := by
   change (f = g ∨ H.map.r2 f = g) ↔
     (a.inclusion f = a.inclusion g ∨ F.map.r2 (a.inclusion f) = a.inclusion g)
-  constructor
-  · rintro (h | h)
-    · exact Or.inl (congrArg a.inclusion h)
-    · exact Or.inr ((a.strip f).symm.trans (congrArg a.inclusion h))
-  · rintro (h | h)
-    · exact Or.inl (a.inclusion.injective h)
-    · exact Or.inr (a.inclusion.injective ((a.strip f).trans h))
+  rw [← a.strip, a.inclusion.injective.eq_iff, a.inclusion.injective.eq_iff]
 
 /-- The actual old vertex occupied by a surviving flag. -/
 def vertexEmbedding (a : RibbonPruningTransport F H) : H.map.Vertex ↪ F.map.Vertex :=
-  ⟨Quotient.lift (fun f => Quotient.mk F.map.vertexSetoid (a.inclusion f))
-    (by
-      intro f g h
-      exact Quotient.sound ((a.vertex_relation f g).mp h)), by
-    intro v w h
-    induction v using Quotient.inductionOn with
-    | h f =>
-      induction w using Quotient.inductionOn with
-      | h g =>
-        exact Quotient.sound ((a.vertex_relation f g).mpr (Quotient.exact h))⟩
+  ⟨Quotient.map a.inclusion (fun {f g} h => (a.vertex_relation f g).mp h),
+    fun v w => Quotient.inductionOn₂ v w fun f g h =>
+      Quotient.sound ((a.vertex_relation f g).mpr (Quotient.exact h))⟩
 
 /-- The old halfedge represented by each surviving strip pair. -/
 def halfedgeEmbedding (a : RibbonPruningTransport F H) :
     H.map.Halfedge ↪ F.map.Halfedge :=
-  ⟨Quotient.lift (fun f => Quotient.mk F.map.halfedgeSetoid (a.inclusion f))
-    (by
-      intro f g h
-      exact Quotient.sound ((a.halfedge_relation_iff f g).mp h)), by
-    intro v w h
-    induction v using Quotient.inductionOn with
-    | h f =>
-      induction w using Quotient.inductionOn with
-      | h g =>
-        exact Quotient.sound ((a.halfedge_relation_iff f g).mpr (Quotient.exact h))⟩
+  ⟨Quotient.map a.inclusion (fun {f g} h => (a.halfedge_relation_iff f g).mp h),
+    fun d q => Quotient.inductionOn₂ d q fun f g h =>
+      Quotient.sound ((a.halfedge_relation_iff f g).mpr (Quotient.exact h))⟩
 
 @[simp] theorem vertexEmbedding_mk (a : RibbonPruningTransport F H) (f : H.Flag) :
     a.vertexEmbedding (Quotient.mk H.map.vertexSetoid f) =

@@ -84,19 +84,16 @@ theorem sideIntervalChart_next (s : EdgeSubdivisionSlots t.returnWidth) :
       t.sideIntervalChart_apply, t.sideIntervalChart_apply]
     exact Function.iterate_succ_apply' _ _ _
   · have hlast : (⟨a, i⟩ : EdgeSubdivisionSlots t.returnWidth) =
-        edgeSubdivisionLast t.returnWidth t.returnWidth_pos a := by
-      apply edgeSubdivisionSlot_ext
-      · rfl
-      · have := i.isLt
+        edgeSubdivisionLast t.returnWidth t.returnWidth_pos a :=
+      edgeSubdivisionSlot_ext rfl (by
         change i.val = t.returnWidth a - 1
-        omega
+        have := i.isLt
+        omega)
     rw [hlast, edgeSubdivisionNext_last, t.sideIntervalChart_first, t.sideIntervalChart_apply]
-    have he : t.returnWidth a - 1 + 1 = t.returnWidth a := by
-      have := t.returnWidth_pos a
-      omega
-    have hend := t.returnWidth_end hfirst a
-    rw [← he, Function.iterate_succ_apply'] at hend
-    exact hend.symm
+    simp only [edgeSubdivisionLast]
+    rw [← Function.iterate_succ_apply' (F.orientation.boundaryStep : _ → _) (t.returnWidth a - 1),
+      Nat.succ_eq_add_one, Nat.sub_add_cancel (t.returnWidth_pos a)]
+    exact (t.returnWidth_end hfirst a).symm
 
 theorem sideIntervalChart_permCongr_next :
     (t.sideIntervalChart hfirst ht).permCongr
@@ -117,59 +114,28 @@ theorem intervalPairing_relabel (R : RawEndpointColoring F.map) :
     (t.intervalPairing hfirst ht R).relabel (t.sideIntervalChart hfirst ht) =
       F.orientation.startPairing R := by
   apply SignedPairing.ext_partner_transpose
-  · apply Equiv.ext
-    intro a
-    change t.sideIntervalChart hfirst ht
-      ((t.sideIntervalChart hfirst ht).symm
-        ((F.orientation.startPairing R).partner
-          (t.sideIntervalChart hfirst ht ((t.sideIntervalChart hfirst ht).symm a)))) = _
-    rw [Equiv.apply_symm_apply, Equiv.apply_symm_apply]
+  · ext a
+    simp only [intervalPairing, relabel, Equiv.permCongr_apply, Equiv.symm_symm,
+      Equiv.apply_symm_apply]
   · funext a
-    change (F.orientation.startPairing R).transpose
-      (t.sideIntervalChart hfirst ht ((t.sideIntervalChart hfirst ht).symm a)) = _
-    rw [Equiv.apply_symm_apply]
+    simp only [intervalPairing, relabel, Equiv.symm_symm, Equiv.apply_symm_apply]
 
 def intervalPairingFlagIso (R : RawEndpointColoring F.map) :
     FlagIso ((t.intervalPairing hfirst ht R).flagMap
       (edgeSubdivisionNext t.returnWidth t.returnWidth_pos H.orientation.boundaryStep))
       ((F.orientation.startPairing R).flagMap F.orientation.boundaryStep) where
   equiv := Equiv.prodCongr (t.sideIntervalChart hfirst ht) (Equiv.refl Bool)
-  map0 f := by
-    let q := Equiv.prodCongr (t.sideIntervalChart hfirst ht) (Equiv.refl Bool)
-    have h := ((t.intervalPairing hfirst ht R).relabelFlagIso
-      (t.sideIntervalChart hfirst ht)
-      (edgeSubdivisionNext t.returnWidth t.returnWidth_pos H.orientation.boundaryStep)).map0 f
-    change q (((t.intervalPairing hfirst ht R).flagMap
-      (edgeSubdivisionNext t.returnWidth t.returnWidth_pos H.orientation.boundaryStep)).r0 f) =
-      (((t.intervalPairing hfirst ht R).relabel (t.sideIntervalChart hfirst ht)).flagMap
-        ((t.sideIntervalChart hfirst ht).permCongr
-          (edgeSubdivisionNext t.returnWidth t.returnWidth_pos H.orientation.boundaryStep))).r0 (q f) at h
-    rw [t.intervalPairing_relabel hfirst ht R, t.sideIntervalChart_permCongr_next] at h
-    exact h
+  map0 f := rfl
   map1 f := by
-    let q := Equiv.prodCongr (t.sideIntervalChart hfirst ht) (Equiv.refl Bool)
-    have h := ((t.intervalPairing hfirst ht R).relabelFlagIso
-      (t.sideIntervalChart hfirst ht)
+    have h := ((t.intervalPairing hfirst ht R).relabelFlagIso (t.sideIntervalChart hfirst ht)
       (edgeSubdivisionNext t.returnWidth t.returnWidth_pos H.orientation.boundaryStep)).map1 f
-    change q (((t.intervalPairing hfirst ht R).flagMap
-      (edgeSubdivisionNext t.returnWidth t.returnWidth_pos H.orientation.boundaryStep)).r1 f) =
-      (((t.intervalPairing hfirst ht R).relabel (t.sideIntervalChart hfirst ht)).flagMap
-        ((t.sideIntervalChart hfirst ht).permCongr
-          (edgeSubdivisionNext t.returnWidth t.returnWidth_pos H.orientation.boundaryStep))).r1 (q f) at h
-    rw [t.intervalPairing_relabel hfirst ht R, t.sideIntervalChart_permCongr_next] at h
-    exact h
+    dsimp only [SignedPairing.relabelFlagIso] at h
+    rwa [t.intervalPairing_relabel hfirst ht R, t.sideIntervalChart_permCongr_next] at h
   map2 f := by
-    let q := Equiv.prodCongr (t.sideIntervalChart hfirst ht) (Equiv.refl Bool)
-    have h := ((t.intervalPairing hfirst ht R).relabelFlagIso
-      (t.sideIntervalChart hfirst ht)
+    have h := ((t.intervalPairing hfirst ht R).relabelFlagIso (t.sideIntervalChart hfirst ht)
       (edgeSubdivisionNext t.returnWidth t.returnWidth_pos H.orientation.boundaryStep)).map2 f
-    change q (((t.intervalPairing hfirst ht R).flagMap
-      (edgeSubdivisionNext t.returnWidth t.returnWidth_pos H.orientation.boundaryStep)).r2 f) =
-      (((t.intervalPairing hfirst ht R).relabel (t.sideIntervalChart hfirst ht)).flagMap
-        ((t.sideIntervalChart hfirst ht).permCongr
-          (edgeSubdivisionNext t.returnWidth t.returnWidth_pos H.orientation.boundaryStep))).r2 (q f) at h
-    rw [t.intervalPairing_relabel hfirst ht R, t.sideIntervalChart_permCongr_next] at h
-    exact h
+    dsimp only [SignedPairing.relabelFlagIso] at h
+    rwa [t.intervalPairing_relabel hfirst ht R, t.sideIntervalChart_permCongr_next] at h
 
 def intervalFlagIso (R : RawEndpointColoring F.map) :
     FlagIso ((t.intervalPairing hfirst ht R).flagMap
@@ -206,13 +172,8 @@ theorem intervalFlagIso_endpoint (R : RawEndpointColoring F.map)
 theorem intervalFlagIso_first (R : RawEndpointColoring F.map) (a : H.orientation.StartFlag) :
     (t.intervalFlagIso hfirst ht R).equiv
       (edgeSubdivisionFirst t.returnWidth t.returnWidth_pos a, false) = t.inclusion a.val := by
-  calc
-    _ = (t.sideIntervalChart hfirst ht
-        (edgeSubdivisionFirst t.returnWidth t.returnWidth_pos a)).val :=
-      t.intervalFlagIso_start hfirst ht R _
-    _ = (t.startFlagEmbedding a).val :=
-      congrArg Subtype.val (t.sideIntervalChart_first hfirst ht a)
-    _ = t.inclusion a.val := rfl
+  rw [t.intervalFlagIso_start, t.sideIntervalChart_first]
+  rfl
 
 theorem intervalFlagIso_last (R : RawEndpointColoring F.map) (a : H.orientation.StartFlag) :
     (t.intervalFlagIso hfirst ht R).equiv
@@ -221,16 +182,10 @@ theorem intervalFlagIso_last (R : RawEndpointColoring F.map) (a : H.orientation.
   rw [t.intervalFlagIso_end]
   apply F.map.r1.injective
   rw [← t.corner]
-  have hend := t.returnWidth_end hfirst a
-  have he : t.returnWidth a - 1 + 1 = t.returnWidth a := by
-    have := t.returnWidth_pos a
-    omega
-  rw [← he, Function.iterate_succ_apply'] at hend
-  have hv := congrArg Subtype.val hend
-  change F.map.r1 (F.map.r0
-    ((F.orientation.boundaryStep^[t.returnWidth a - 1]) (t.startFlagEmbedding a)).val) =
-      t.inclusion (H.map.r1 (H.map.r0 a.val)) at hv
-  simpa only [t.sideIntervalChart_apply, edgeSubdivisionLast] using hv
+  have hv := t.sideIntervalChart_next hfirst ht
+    (edgeSubdivisionLast t.returnWidth t.returnWidth_pos a)
+  rw [edgeSubdivisionNext_last, t.sideIntervalChart_first] at hv
+  exact congrArg Subtype.val hv.symm
 
 theorem intervalFlagIso_endpoints (R : RawEndpointColoring F.map)
     (S : RawEndpointColoring H.map) (f : H.orientation.StartFlag × Bool) :

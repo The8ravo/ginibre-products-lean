@@ -48,15 +48,14 @@ theorem continuousAt_oneFaceTreeCriticalProfile {x : ℝ} (hx : 0 < x) :
 theorem continuousOn_treeCriticalProfile (s : ℕ) :
     ContinuousOn (treeCriticalProfile s) (positiveTimes s) := by
   unfold treeCriticalProfile
-  by_cases hsone : s = 1
+  split_ifs with hsone
   · subst s
     simp only [Fin.sum_univ_one]
     intro x hx
     exact ((continuousAt_oneFaceTreeCriticalProfile (hx 0)).comp'
       (f := fun y : Fin 1 → ℝ => y 0) (x := x)
       (continuous_apply 0).continuousAt).continuousWithinAt
-  · simp only [if_neg hsone]
-    exact continuousOn_const
+  · exact continuousOn_const
 
 /-- The actual tree term converges uniformly to its common profile, with
 no counting identity or analytic convergence assumption supplied. -/
@@ -111,14 +110,11 @@ def cycleCriticalProfile (s : ℕ) (x : Fin s → ℝ) : ℝ :=
 theorem continuousOn_cycleCriticalProfile (s : ℕ) :
     ContinuousOn (cycleCriticalProfile s) (positiveTimes s) := by
   unfold cycleCriticalProfile
-  by_cases hsone : s = 1
-  · simp only [if_pos hsone]
-    exact continuousOn_const
-  · by_cases hstwo : s = 2
-    · subst s
-      exact twoFaceCycleCriticalProfile_continuousOn
-    · simp only [if_neg hsone, dif_neg hstwo]
-      exact continuousOn_const
+  split_ifs with hsone hstwo
+  · exact continuousOn_const
+  · subst s
+    exact twoFaceCycleCriticalProfile_continuousOn
+  · exact continuousOn_const
 
 open Ribbon in
 /-- The zero-defect sector vanishes when there are at least three positive faces. -/

@@ -1,6 +1,6 @@
 import GinibreProducts.Ribbon.EdgeSubdivision
 import GinibreProducts.Ribbon.FirstReturn
-import GinibreProducts.Ribbon.FlagConnectivity
+import GinibreProducts.Ribbon.FlagMultigraph
 import GinibreProducts.Ribbon.FaceOrientation
 
 /-! # Literal path order and connectivity in an edge subdivision

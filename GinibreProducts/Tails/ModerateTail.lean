@@ -41,25 +41,19 @@ theorem moderateMajorant_eventually_le_geometric {C : ℝ} (hC : 0 ≤ C) (s : �
       (tendsto_atTop_add_const_right atTop 1
         (tendsto_natCast_atTop_atTop (R := ℝ)))
   filter_upwards [hexp, hroot.eventually_ge_atTop (2 * C)] with h hexp hroot
-  have hbpos : (0 : ℝ) < (h : ℝ) + 1 := by positivity
-  have hbnonneg : (0 : ℝ) ≤ (h : ℝ) + 1 := hbpos.le
-  have hone : (1 : ℝ) ≤ (h : ℝ) + 1 := by
-    linarith [Nat.cast_nonneg (α := ℝ) h]
-  have hexp' : -(h : ℝ) / 2 + 3 * (s : ℝ) / 2 + 2 ≤
-      (-(1 / 4 : ℝ)) * (h : ℝ) := by linarith
-  have hbase : C * ((h : ℝ) + 1) ^ (-(1 / 4 : ℝ)) ≤ (1 / 2 : ℝ) := by
-    rw [Real.rpow_neg hbnonneg, ← div_eq_mul_inv]
-    apply (div_le_iff₀ (Real.rpow_pos_of_pos hbpos (1 / 4 : ℝ))).2
+  let b := (h : ℝ) + 1
+  have hb : 0 < b := by dsimp [b]; positivity
+  have hbase : C * b ^ (-(1 / 4 : ℝ)) ≤ (1 / 2 : ℝ) := by
+    rw [Real.rpow_neg hb.le, ← div_eq_mul_inv, div_le_iff₀ (by positivity)]
+    change 2 * C ≤ b ^ (1 / 4 : ℝ) at hroot
     linarith
   calc
-    moderateMajorant C s h ≤
-        C ^ h * ((h : ℝ) + 1) ^ ((-(1 / 4 : ℝ)) * (h : ℝ)) :=
-      mul_le_mul_of_nonneg_left
-        (Real.rpow_le_rpow_of_exponent_le hone hexp') (pow_nonneg hC h)
-    _ = (C * ((h : ℝ) + 1) ^ (-(1 / 4 : ℝ))) ^ h := by
-      rw [Real.rpow_mul_natCast hbnonneg, mul_pow]
-    _ ≤ (1 / 2 : ℝ) ^ h :=
-      pow_le_pow_left₀ (mul_nonneg hC (Real.rpow_nonneg hbnonneg _)) hbase h
+    moderateMajorant C s h ≤ C ^ h * b ^ (-(1 / 4 : ℝ) * (h : ℝ)) := by
+      apply mul_le_mul_of_nonneg_left _ (pow_nonneg hC h)
+      exact Real.rpow_le_rpow_of_exponent_le (le_add_of_nonneg_left (Nat.cast_nonneg h))
+        (by linarith)
+    _ = (C * b ^ (-(1 / 4 : ℝ))) ^ h := by rw [Real.rpow_mul_natCast hb.le, mul_pow]
+    _ ≤ (1 / 2 : ℝ) ^ h := pow_le_pow_left₀ (by positivity) hbase h
 
 /-- Summability holds for every nonnegative constant, including `C = 0`. -/
 theorem moderateMajorant_summable {C : ℝ} (hC : 0 ≤ C) (s : ℕ) :

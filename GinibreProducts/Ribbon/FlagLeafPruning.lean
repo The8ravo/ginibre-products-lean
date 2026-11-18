@@ -113,20 +113,12 @@ theorem removed_r2_of_removed {f : α} (hf : D.removed f) :
   · exact Or.inr (Or.inr (Or.inl D.r2_b))
 
 theorem removed_r0_iff (f : α) : D.removed (M.r0 f) ↔ D.removed f := by
-  constructor
-  · intro h
-    have hh := D.removed_r0_of_removed h
-    rw [M.involutive0 f] at hh
-    exact hh
-  · exact D.removed_r0_of_removed
+  exact ⟨fun h => M.involutive0 f ▸ D.removed_r0_of_removed h,
+    D.removed_r0_of_removed⟩
 
 theorem removed_r2_iff (f : α) : D.removed (M.r2 f) ↔ D.removed f := by
-  constructor
-  · intro h
-    have hh := D.removed_r2_of_removed h
-    rw [M.involutive2 f] at hh
-    exact hh
-  · exact D.removed_r2_of_removed
+  exact ⟨fun h => M.involutive2 f ▸ D.removed_r2_of_removed h,
+    D.removed_r2_of_removed⟩
 
 /-- Swap the old boundary partner `b` with the surviving corner end `x`. -/
 noncomputable def spliceSwap : Equiv.Perm α := by
@@ -150,19 +142,14 @@ theorem spliceSwap_apply [DecidableEq α] (f : α) :
 theorem spliceSwap_of_ne {f : α} (hb : f ≠ D.b) (hx : f ≠ D.x) :
     D.spliceSwap f = f := by
   classical
-  rw [D.spliceSwap_apply]
-  simp only [if_neg hb, if_neg hx]
+  exact Equiv.swap_apply_of_ne_of_ne hb hx
 
 theorem spliceSwap_involutive : Function.Involutive D.spliceSwap := by
   classical
-  intro f
-  exact Equiv.swap_apply_self D.b D.x f
+  exact Equiv.swap_apply_self D.b D.x
 
-theorem spliceSwap_symm : D.spliceSwap.symm = D.spliceSwap := by
-  apply Equiv.ext
-  intro f
-  apply D.spliceSwap.injective
-  rw [Equiv.apply_symm_apply, D.spliceSwap_involutive]
+theorem spliceSwap_symm : D.spliceSwap.symm = D.spliceSwap :=
+  Function.Involutive.symm_eq_self_of_involutive _ D.spliceSwap_involutive
 
 /-- Conjugation preserves both involutivity and the absence of fixed flags. -/
 noncomputable def raw1 : Equiv.Perm α :=
@@ -222,18 +209,13 @@ theorem raw1_free (f : α) : D.raw1 f ≠ f := by
 
 theorem raw1_eq_r1_of_ne {f : α} (hf : ¬ D.removed f)
     (hx : f ≠ D.x) (hy : f ≠ D.y) : D.raw1 f = M.r1 f := by
+  have ha : f ≠ D.a := fun h => hf (Or.inr (Or.inr (Or.inl h)))
   have hb : f ≠ D.b := fun h => hf (Or.inr (Or.inr (Or.inr h)))
-  have hrb : M.r1 f ≠ D.b := by
-    intro h
-    have hh := congrArg M.r1 h
-    rw [M.involutive1] at hh
-    exact hy hh
-  have hrx : M.r1 f ≠ D.x := by
-    intro h
-    have hh := congrArg M.r1 h
-    rw [M.involutive1, D.r1_x] at hh
-    exact hf (Or.inr (Or.inr (Or.inl hh)))
-  rw [D.raw1_apply, D.spliceSwap_of_ne hb hx, D.spliceSwap_of_ne hrb hrx]
+  rw [D.raw1_apply, D.spliceSwap_of_ne hb hx]
+  apply D.spliceSwap_of_ne
+  · exact mt M.involutive1.eq_iff.mp hy
+  · intro h
+    exact ha (by simpa only [D.r1_x] using M.involutive1.eq_iff.mp h)
 
 theorem removed_raw1_of_removed {f : α} (hf : D.removed f) :
     D.removed (D.raw1 f) := by
@@ -243,31 +225,22 @@ theorem removed_raw1_of_removed {f : α} (hf : D.removed f) :
   · exact Or.inr (Or.inr (Or.inr D.raw1_a))
   · exact Or.inr (Or.inr (Or.inl D.raw1_b))
 
-theorem removed_raw1_iff (f : α) : D.removed (D.raw1 f) ↔ D.removed f := by
-  constructor
-  · intro h
-    have hh := D.removed_raw1_of_removed h
-    rw [D.raw1_involutive f] at hh
-    exact hh
-  · exact D.removed_raw1_of_removed
+theorem removed_raw1_iff (f : α) : D.removed (D.raw1 f) ↔ D.removed f :=
+  ⟨fun h => D.raw1_involutive f ▸ D.removed_raw1_of_removed h,
+    D.removed_raw1_of_removed⟩
 
-def r0 : Equiv.Perm D.Alive where
-  toFun f := ⟨M.r0 f.val, fun h => f.property ((D.removed_r0_iff _).mp h)⟩
-  invFun f := ⟨M.r0 f.val, fun h => f.property ((D.removed_r0_iff _).mp h)⟩
-  left_inv f := Subtype.ext (M.involutive0 f.val)
-  right_inv f := Subtype.ext (M.involutive0 f.val)
+private def restrictInvolution (p : Equiv.Perm α) (hp : Function.Involutive p)
+    (h : ∀ f, D.removed (p f) ↔ D.removed f) : Equiv.Perm D.Alive :=
+  Function.Involutive.toPerm
+    (fun f => ⟨p f.val, fun hr => f.property ((h _).mp hr)⟩)
+    (fun f => Subtype.ext (hp f.val))
 
-noncomputable def r1 : Equiv.Perm D.Alive where
-  toFun f := ⟨D.raw1 f.val, fun h => f.property ((D.removed_raw1_iff _).mp h)⟩
-  invFun f := ⟨D.raw1 f.val, fun h => f.property ((D.removed_raw1_iff _).mp h)⟩
-  left_inv f := Subtype.ext (D.raw1_involutive f.val)
-  right_inv f := Subtype.ext (D.raw1_involutive f.val)
+def r0 : Equiv.Perm D.Alive := D.restrictInvolution M.r0 M.involutive0 D.removed_r0_iff
 
-def r2 : Equiv.Perm D.Alive where
-  toFun f := ⟨M.r2 f.val, fun h => f.property ((D.removed_r2_iff _).mp h)⟩
-  invFun f := ⟨M.r2 f.val, fun h => f.property ((D.removed_r2_iff _).mp h)⟩
-  left_inv f := Subtype.ext (M.involutive2 f.val)
-  right_inv f := Subtype.ext (M.involutive2 f.val)
+noncomputable def r1 : Equiv.Perm D.Alive :=
+  D.restrictInvolution D.raw1 D.raw1_involutive D.removed_raw1_iff
+
+def r2 : Equiv.Perm D.Alive := D.restrictInvolution M.r2 M.involutive2 D.removed_r2_iff
 
 /-- The actual pruned map, after deleting the four leaf-edge flags. -/
 noncomputable def map : FlagMap D.Alive where
@@ -289,13 +262,7 @@ noncomputable def retract (f : α) : D.Alive := by
   classical
   exact if h : f = D.c ∨ f = D.a then ⟨D.x, D.x_alive⟩
     else if h' : f = D.tip ∨ f = D.b then ⟨D.y, D.y_alive⟩
-    else ⟨f, by
-      intro hf
-      rcases hf with hf | hf | hf | hf
-      · exact h (Or.inl hf)
-      · exact h' (Or.inl hf)
-      · exact h (Or.inr hf)
-      · exact h' (Or.inr hf)⟩
+    else ⟨f, by unfold removed; tauto⟩
 
 @[simp] theorem retract_val_c : (D.retract D.c).val = D.x := by
   classical
@@ -316,18 +283,33 @@ noncomputable def retract (f : α) : D.Alive := by
 theorem retract_val_of_alive {f : α} (hf : ¬ D.removed f) :
     (D.retract f).val = f := by
   classical
-  have h : ¬ (f = D.c ∨ f = D.a) := by
-    rintro (h | h)
-    · exact hf (Or.inl h)
-    · exact hf (Or.inr (Or.inr (Or.inl h)))
-  have h' : ¬ (f = D.tip ∨ f = D.b) := by
-    rintro (h | h)
-    · exact hf (Or.inr (Or.inl h))
-    · exact hf (Or.inr (Or.inr (Or.inr h)))
+  have h : ¬ (f = D.c ∨ f = D.a) := by unfold removed at hf; tauto
+  have h' : ¬ (f = D.tip ∨ f = D.b) := by unfold removed at hf; tauto
   simp only [retract, dif_neg h, dif_neg h']
 
 theorem retract_alive (f : D.Alive) : D.retract f.val = f :=
   Subtype.ext (D.retract_val_of_alive f.property)
+
+/-- An old corner either collapses to one flag or becomes a new corner. -/
+theorem retract_corner_r1 (f : α) :
+    D.map.cornerSetoid (D.retract f) (D.retract (M.r1 f)) := by
+  change D.retract f = D.retract (M.r1 f) ∨ D.map.r1 (D.retract f) = D.retract (M.r1 f)
+  simp only [Subtype.ext_iff]
+  change (D.retract f).val = (D.retract (M.r1 f)).val ∨
+    D.raw1 (D.retract f).val = (D.retract (M.r1 f)).val
+  by_cases hf : D.removed f
+  · rcases hf with rfl | rfl | rfl | rfl
+    · simp
+    · simp
+    · simp [show M.r1 D.a = D.x from rfl, D.retract_val_of_alive D.x_alive]
+    · simp [show M.r1 D.b = D.y from rfl, D.retract_val_of_alive D.y_alive]
+  rcases eq_or_ne f D.x with rfl | hx
+  · simp [D.retract_val_of_alive D.x_alive]
+  rcases eq_or_ne f D.y with rfl | hy
+  · simp [D.retract_val_of_alive D.y_alive]
+  have he := D.raw1_eq_r1_of_ne hf hx hy
+  have hr : ¬ D.removed (M.r1 f) := by rwa [← he, D.removed_raw1_iff]
+  exact .inr (by rw [D.retract_val_of_alive hf, D.retract_val_of_alive hr, he])
 
 theorem old_face_retract (f : α) : M.faceSetoid f (D.retract f).val := by
   classical

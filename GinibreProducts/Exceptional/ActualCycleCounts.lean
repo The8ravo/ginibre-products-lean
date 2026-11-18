@@ -1,4 +1,3 @@
-import GinibreProducts.Ribbon.BivalentLoopEndpointChart
 import GinibreProducts.Ribbon.BivalentOneFaceEndpoint
 import GinibreProducts.Ribbon.AnnulusEndpointEvaluation
 
