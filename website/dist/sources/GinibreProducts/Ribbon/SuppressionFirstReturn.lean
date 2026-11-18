@@ -220,3 +220,24 @@ end RibbonSuppressionTransport
 
 end
 end GinibreProducts.Ribbon
+
+namespace GinibreProducts.Ribbon.RibbonSuppressionTransport
+
+variable {F H : FiniteOrientedRibbon}
+
+theorem IsSuppression.commute12_of_not_range
+    {t : RibbonSuppressionTransport F H} (ht : t.IsSuppression)
+    (f : F.Flag) (hf : f ∉ Set.range t.inclusion) :
+    F.map.r1 (F.map.r2 f) = F.map.r2 (F.map.r1 f) := by
+  induction ht with
+  | refl F => exact (hf ⟨f, rfl⟩).elim
+  | suppress F D tail _ ih =>
+    by_cases hc : D.center f
+    · exact D.commute12 f hc
+    · let g : D.Alive := ⟨f, hc⟩
+      have hg : g ∉ Set.range tail.inclusion := by
+        rintro ⟨x, hx⟩
+        exact hf ⟨x, congrArg Subtype.val hx⟩
+      exact congrArg Subtype.val (ih g hg)
+
+end GinibreProducts.Ribbon.RibbonSuppressionTransport

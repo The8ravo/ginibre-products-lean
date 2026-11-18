@@ -22,17 +22,11 @@ variable {α β : Type*} {M : FlagMap α} {N : FlagMap β} (e : CornerStripEmbed
 
 theorem vertex_map {f g : α} (h : M.vertexSetoid f g) :
     N.vertexSetoid (e.embedding f) (e.embedding g) := by
-  change Relation.EqvGen (fun a b => M.r1 a = b ∨ M.r2 a = b) f g at h
-  induction h with
-  | rel f g h =>
-    rcases h with rfl | rfl
-    · rw [e.corner]
-      exact N.vertex_r1 (e.embedding f)
-    · rw [e.strip]
-      exact N.vertex_r2 (e.embedding f)
-  | refl _ => exact N.vertexSetoid.refl _
-  | symm _ _ _ ih => exact N.vertexSetoid.symm ih
-  | trans _ _ _ _ _ hfg hgh => exact N.vertexSetoid.trans hfg hgh
+  letI : IsEquiv β N.vertexSetoid := N.vertexSetoid.iseqv.isEquiv
+  refine Relation.EqvGen.eqvGen_le (r' := Function.onFun N.vertexSetoid e.embedding) ?_ h
+  rintro f _ (rfl | rfl)
+  · simpa only [Function.onFun, e.corner] using N.vertex_r1 (e.embedding f)
+  · simpa only [Function.onFun, e.strip] using N.vertex_r2 (e.embedding f)
 
 theorem range_corner_iff (f : β) :
     N.r1 f ∈ Set.range e.embedding ↔ f ∈ Set.range e.embedding := by
@@ -91,31 +85,20 @@ theorem vertex_reflect {f g : α} (h : N.vertexSetoid (e.embedding f) (e.embeddi
     M.vertexSetoid f g := (e.vertex_lift h).2 f g rfl rfl
 
 def vertexEmbedding : M.Vertex ↪ N.Vertex :=
-  ⟨Quotient.lift (fun f => Quotient.mk N.vertexSetoid (e.embedding f))
-    (fun _ _ h => Quotient.sound (e.vertex_map h)), by
-    intro v w h
-    induction v using Quotient.inductionOn with
-    | h f =>
-      induction w using Quotient.inductionOn with
-      | h g => exact Quotient.sound (e.vertex_reflect (Quotient.exact h))⟩
+  ⟨Quotient.map e.embedding (fun {_ _} h => e.vertex_map h),
+    fun v w => Quotient.inductionOn₂ v w fun _ _ h =>
+      Quotient.sound (e.vertex_reflect (Quotient.exact h))⟩
+
+private theorem halfedge_relation (f g : α) :
+    M.halfedgeSetoid f g ↔ N.halfedgeSetoid (e.embedding f) (e.embedding g) := by
+  change (f = g ∨ M.r2 f = g) ↔
+    (e.embedding f = e.embedding g ∨ N.r2 (e.embedding f) = e.embedding g)
+  rw [← e.strip, e.embedding.injective.eq_iff, e.embedding.injective.eq_iff]
 
 def halfedgeEmbedding : M.Halfedge ↪ N.Halfedge :=
-  ⟨Quotient.lift (fun f => Quotient.mk N.halfedgeSetoid (e.embedding f))
-    (by
-      intro f g h
-      apply Quotient.sound
-      rcases h with h | h
-      · exact Or.inl (congrArg e.embedding h)
-      · exact Or.inr ((e.strip f).symm.trans (congrArg e.embedding h))), by
-    intro d q h
-    induction d using Quotient.inductionOn with
-    | h f =>
-      induction q using Quotient.inductionOn with
-      | h g =>
-        apply Quotient.sound
-        rcases Quotient.exact h with h | h
-        · exact Or.inl (e.embedding.injective h)
-        · exact Or.inr (e.embedding.injective ((e.strip f).trans h))⟩
+  ⟨Quotient.map e.embedding (fun {f g} h => (e.halfedge_relation f g).mp h),
+    fun v w => Quotient.inductionOn₂ v w fun f g h =>
+      Quotient.sound ((e.halfedge_relation f g).mpr (Quotient.exact h))⟩
 
 @[simp] theorem vertexEmbedding_mk (f : α) :
     e.vertexEmbedding (Quotient.mk M.vertexSetoid f) =

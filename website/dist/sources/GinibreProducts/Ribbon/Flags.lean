@@ -110,29 +110,17 @@ def halfedgeEdge : M.Halfedge → M.Edge :=
 
 /-- Exchange the two half-edges of an edge. The quotient is valid because
 the endpoint and strip involutions commute. -/
-def halfedgeFlip : Equiv.Perm M.Halfedge where
-  toFun := Quotient.map M.r0 (by
-    intro f g h
-    rcases h with rfl | rfl
+def halfedgeFlip : Equiv.Perm M.Halfedge :=
+  let flip : M.Halfedge → M.Halfedge := Quotient.map M.r0 (by
+    rintro f _ (rfl | rfl)
     · exact Or.inl rfl
     · exact Or.inr (M.commute02 f).symm)
-  invFun := Quotient.map M.r0 (by
-    intro f g h
-    rcases h with rfl | rfl
-    · exact Or.inl rfl
-    · exact Or.inr (M.commute02 f).symm)
-  left_inv h := by
-    refine Quotient.inductionOn h ?_
-    intro f
-    change Quotient.mk M.halfedgeSetoid (M.r0 (M.r0 f)) =
-      Quotient.mk M.halfedgeSetoid f
-    rw [M.involutive0 f]
-  right_inv h := by
-    refine Quotient.inductionOn h ?_
-    intro f
-    change Quotient.mk M.halfedgeSetoid (M.r0 (M.r0 f)) =
-      Quotient.mk M.halfedgeSetoid f
-    rw [M.involutive0 f]
+  Function.Involutive.toPerm flip (by
+    intro d
+    induction d using Quotient.inductionOn with
+    | h f =>
+      change Quotient.mk M.halfedgeSetoid (M.r0 (M.r0 f)) = Quotient.mk M.halfedgeSetoid f
+      rw [M.involutive0 f])
 
 theorem halfedgeFlip_involutive : Function.Involutive M.halfedgeFlip :=
   M.halfedgeFlip.left_inv
@@ -254,34 +242,19 @@ The input Boolean is the polygon endpoint and is reversed on transposed letters.
 def rawEndpoint (f : P.Flag) : Bool := Bool.xor f.2 (P.transpose f.1)
 
 /-- Exchange the endpoints while staying on the same polygon side. -/
-def along : Equiv.Perm P.Flag where
-  toFun f := (f.1, !f.2)
-  invFun f := (f.1, !f.2)
-  left_inv f := by cases f with | mk e b => cases b <;> rfl
-  right_inv f := by cases f with | mk e b => cases b <;> rfl
+def along : Equiv.Perm P.Flag :=
+  Function.Involutive.toPerm (fun f => (f.1, !f.2)) (by rintro ⟨e, b⟩; simp)
 
 /-- Align matrix arrows, retaining both polygon-side occurrences. -/
-def across : Equiv.Perm P.Flag where
-  toFun f := (P.partner f.1,
-    Bool.xor (Bool.xor f.2 (P.transpose f.1)) (P.transpose (P.partner f.1)))
-  invFun f := (P.partner f.1,
-    Bool.xor (Bool.xor f.2 (P.transpose f.1)) (P.transpose (P.partner f.1)))
-  left_inv f := by
-    rcases f with ⟨e, b⟩
-    change (P.partner (P.partner e),
-      Bool.xor (Bool.xor (Bool.xor (Bool.xor b (P.transpose e))
-        (P.transpose (P.partner e))) (P.transpose (P.partner e)))
-        (P.transpose (P.partner (P.partner e)))) = (e, b)
-    rw [P.involutive e]
-    cases b <;> cases P.transpose e <;> cases P.transpose (P.partner e) <;> rfl
-  right_inv f := by
-    rcases f with ⟨e, b⟩
-    change (P.partner (P.partner e),
-      Bool.xor (Bool.xor (Bool.xor (Bool.xor b (P.transpose e))
-        (P.transpose (P.partner e))) (P.transpose (P.partner e)))
-        (P.transpose (P.partner (P.partner e)))) = (e, b)
-    rw [P.involutive e]
-    cases b <;> cases P.transpose e <;> cases P.transpose (P.partner e) <;> rfl
+def across : Equiv.Perm P.Flag :=
+  Function.Involutive.toPerm
+    (fun f => (P.partner f.1,
+      Bool.xor (Bool.xor f.2 (P.transpose f.1)) (P.transpose (P.partner f.1))))
+    (by
+      rintro ⟨e, b⟩
+      apply Prod.ext (P.involutive e)
+      simp only [P.involutive e]
+      cases b <;> cases P.transpose e <;> cases P.transpose (P.partner e) <;> rfl)
 
 @[simp] theorem along_apply (e : α) (b : Bool) :
     P.along (e, b) = (e, !b) := rfl
@@ -335,15 +308,10 @@ theorem across_of_opposite_sign (e : α) (b : Bool)
     simp_all [across_apply]
 
 /-- `next` traverses every polygon in its prescribed face orientation. -/
-def around (next : Equiv.Perm α) : Equiv.Perm P.Flag where
-  toFun f := if f.2 then (next f.1, false) else (next.symm f.1, true)
-  invFun f := if f.2 then (next f.1, false) else (next.symm f.1, true)
-  left_inv f := by
-    rcases f with ⟨e, b⟩
-    cases b <;> simp
-  right_inv f := by
-    rcases f with ⟨e, b⟩
-    cases b <;> simp
+def around (next : Equiv.Perm α) : Equiv.Perm P.Flag :=
+  Function.Involutive.toPerm
+    (fun f => if f.2 then (next f.1, false) else (next.symm f.1, true))
+    (by rintro ⟨e, b⟩; cases b <;> simp)
 
 @[simp] theorem around_start (next : Equiv.Perm α) (e : α) :
     P.around next (e, false) = (next.symm e, true) := rfl

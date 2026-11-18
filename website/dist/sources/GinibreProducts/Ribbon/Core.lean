@@ -1,5 +1,4 @@
 import GinibreProducts.Ribbon.Multigraph
-import Mathlib.Tactic.Push
 
 /-! The canonical two-core of an incidence multigraph is the greatest induced
 vertex set of minimum degree two. Legal pruning terminates at it, independently
@@ -24,12 +23,8 @@ def retainedDegree (S : Finset G.Vertex) (v : G.Vertex) : ℕ :=
 theorem retainedDegree_mono {S T : Finset G.Vertex} (hST : S ⊆ T)
     (v : G.Vertex) :
     G.retainedDegree S v ≤ G.retainedDegree T v := by
-  unfold retainedDegree
-  apply Finset.card_le_card
-  intro h hh
-  simp only [retainedHalfEdgesAt, Finset.mem_filter, Finset.mem_univ,
-    true_and] at hh ⊢
-  exact ⟨hh.1, hST hh.2⟩
+  unfold retainedDegree retainedHalfEdgesAt
+  exact Finset.card_le_card (Finset.monotone_filter_right _ fun _ _ hh => ⟨hh.1, hST hh.2⟩)
 
 /-- Every retained vertex has internal degree at least two. -/
 def IsTwoClosed (S : Finset G.Vertex) : Prop :=
@@ -117,18 +112,14 @@ theorem exists_terminal_reduction_from (S : Finset G.Vertex) :
     ∃ T : Finset G.Vertex,
       G.LowDegreeReduction S T ∧ G.IsTwoClosed T := by
   classical
-  by_cases hclosed : G.IsTwoClosed S
-  · exact ⟨S, .refl S, hclosed⟩
-  · unfold IsTwoClosed at hclosed
-    push Not at hclosed
-    obtain ⟨v, hv, hlow⟩ := hclosed
-    obtain ⟨T, hred, hterminal⟩ :=
-      exists_terminal_reduction_from (G.deleteVertex S v)
-    exact ⟨T, .delete v hv hlow hred, hterminal⟩
-termination_by S.card
-decreasing_by
-  simpa [FiniteMultigraph.deleteVertex] using
-    Finset.card_erase_lt_of_mem hv
+  induction S using Finset.eraseInduction with
+  | H S ih =>
+      by_cases hclosed : G.IsTwoClosed S
+      · exact ⟨S, .refl S, hclosed⟩
+      · obtain ⟨v, hv⟩ := not_forall.mp hclosed
+        obtain ⟨hmem, hlow⟩ := Classical.not_imp.mp hv
+        obtain ⟨T, hred, hterminal⟩ := ih v hmem
+        exact ⟨T, .delete v hmem (lt_of_not_ge hlow) hred, hterminal⟩
 
 /-- In particular, there exists a legal deletion sequence from the full
 vertex set to the canonical two-core. -/
@@ -273,27 +264,19 @@ variable (G : FiniteMultigraph)
 /-- Edges whose two incidence vertices lie in the retained vertex set. -/
 noncomputable def inducedRetainedEdges (S : Finset G.Vertex) : Finset G.Edge := by
   classical
-  exact Finset.univ.filter fun e => ∀ d : G.Dart, G.edge d = e → G.vertex d ∈ S
+  exact Finset.univ.filter fun e => (G.edgeEnds e).toFinset ⊆ S
 
 theorem mem_inducedRetainedEdges_edge (S : Finset G.Vertex) (d : G.Dart) :
     G.edge d ∈ G.inducedRetainedEdges S ↔
       G.vertex d ∈ S ∧ G.vertex (G.edgeFlip d) ∈ S := by
   classical
-  simp only [inducedRetainedEdges, Finset.mem_filter, Finset.mem_univ, true_and]
-  constructor
-  · intro h
-    exact ⟨h d rfl, h (G.edgeFlip d) (G.edge_flip d)⟩
-  · rintro ⟨hd, hf⟩ e he
-    rcases (G.edge_eq_iff e d).mp he with rfl | rfl
-    · exact hd
-    · exact hf
+  simp [inducedRetainedEdges, Sym2.toFinset_mk_eq, Finset.insert_subset_iff]
 
 theorem inducedRetainedEdges_mono {S T : Finset G.Vertex} (hST : S ⊆ T) :
     G.inducedRetainedEdges S ⊆ G.inducedRetainedEdges T := by
   classical
-  intro e he
-  simp only [inducedRetainedEdges, Finset.mem_filter, Finset.mem_univ, true_and] at he ⊢
-  exact fun d hd => hST (he d hd)
+  unfold inducedRetainedEdges
+  exact Finset.monotone_filter_right _ fun _ _ he => he.trans hST
 
 @[simp] theorem inducedRetainedEdges_univ :
     G.inducedRetainedEdges Finset.univ = Finset.univ := by
@@ -377,12 +360,11 @@ theorem delete_edgeVertex_balance
       (G.inducedRetainedEdges (G.deleteVertex S v)).card + S.card := by
   have hdegree := G.retainedDegree_eq_one_of_isInducedConnected_of_lt_two
     S v hconn hv hlow hnonempty
-  have hedge := Finset.card_sdiff_add_card_eq_card
-    (G.inducedRetainedEdges_mono (Finset.erase_subset v S))
-  have hremoved := G.card_removedEdges_eq_one_of_retainedDegree_eq_one S v hv hdegree
-  unfold deleteVertex at hremoved ⊢
-  rw [hremoved] at hedge
-  have hvertex := Finset.card_erase_add_one hv
+  have hsubset : G.inducedRetainedEdges (G.deleteVertex S v) ⊆ G.inducedRetainedEdges S :=
+    G.inducedRetainedEdges_mono (Finset.erase_subset v S)
+  have hedge := Finset.card_sdiff_add_card_eq_card hsubset
+  rw [G.card_removedEdges_eq_one_of_retainedDegree_eq_one S v hv hdegree] at hedge
+  have hvertex : (G.deleteVertex S v).card + 1 = S.card := Finset.card_erase_add_one hv
   omega
 
 namespace LowDegreeReduction
@@ -476,13 +458,7 @@ theorem inducedGraph_edgeCount (S : Finset G.Vertex) :
 
 @[simp] theorem inducedRetainedEdges_empty : G.inducedRetainedEdges ∅ = ∅ := by
   classical
-  apply Finset.eq_empty_iff_forall_notMem.mpr
-  intro e
-  induction e using Quotient.inductionOn with
-  | h d =>
-    change G.edge d ∉ G.inducedRetainedEdges ∅
-    rw [G.mem_inducedRetainedEdges_edge]
-    simp
+  simp [inducedRetainedEdges]
 
 /-- Pruning preserves the integer edge--vertex defect on a nonempty connected core. -/
 theorem inducedTwoCore_defect
@@ -519,10 +495,8 @@ theorem inducedRetainedEdges_eq_empty_of_delete_empty_low
     (hempty : G.deleteVertex S v = ∅) (hlow : G.retainedDegree S v < 2) :
     G.inducedRetainedEdges S = ∅ := by
   classical
-  have hS : S = {v} := by
-    rcases (Finset.erase_eq_empty_iff S v).mp hempty with h | h
-    · simp [h] at hv
-    · exact h
+  have hS := ((Finset.erase_eq_empty_iff S v).mp hempty).resolve_left
+    (Finset.ne_empty_of_mem hv)
   apply Finset.eq_empty_iff_forall_notMem.mpr
   intro e he
   obtain ⟨d, rfl⟩ := Quotient.exists_rep e

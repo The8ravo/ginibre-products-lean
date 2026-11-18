@@ -1,5 +1,5 @@
 import GinibreProducts.Ribbon.RibbonColoredContours
-import GinibreProducts.Ribbon.SuppressionSideNaturality
+import GinibreProducts.Ribbon.SuppressionSideIntervals
 
 /-!
 # Literal contour transport under an oriented flag isomorphism

@@ -1,3 +1,4 @@
+import GinibreProducts.Series.BivariateEuler
 import GinibreProducts.Series.EdgePath
 import Mathlib.RingTheory.PowerSeries.Derivative
 import Mathlib.RingTheory.PowerSeries.Evaluation
@@ -62,11 +63,6 @@ theorem coeff_bivariateDiagonal (F : BivariateSeries R) (n : ℕ) :
     bivariateDiagonal (bivariateV (R := R)) = X :=
   bivariateDiagonal_bivariateVMap X
 
-
-private theorem derivative_bivariateUMap (F : PowerSeries R) :
-    derivative (PowerSeries R) (bivariateUMap F) = bivariateUMap (derivative R F) := by
-  ext n
-  simp [bivariateUMap, coeff_derivative]
 
 private theorem diagonal_euler_separated (F : PowerSeries R) :
     (2 : PowerSeries R) * bivariateDiagonal

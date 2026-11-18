@@ -1,4 +1,5 @@
 import Mathlib.Data.Fintype.Pi
+import Mathlib.Data.Fintype.Sigma
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Finite.Defs
 import Lean.Elab.Tactic.Omega
@@ -256,27 +257,11 @@ theorem Word.length_le_four_mul {K L : ℕ} (w : Word K L)
 /-- All words with a fixed upper bound on their edge lengths. -/
 def BoundedWords (K B : ℕ) := {q : Σ L : ℕ, Word K L // q.1 ≤ B}
 
-private def boundedWordsCode {K B : ℕ} (q : BoundedWords K B) :
-    Fin (B + 1) × (Fin (B + 1) → Fin (K + 1)) :=
-  (⟨q.val.1, by have h := q.property; omega⟩,
-    fun i => q.val.2 ⟨min i.val q.val.1, by omega⟩)
-
-private theorem boundedWordsCode_injective {K B : ℕ} :
-    Function.Injective (boundedWordsCode (K := K) (B := B)) := by
-  rintro ⟨⟨m, u⟩, hm⟩ ⟨⟨n, v⟩, hn⟩ h
-  have hmn : m = n := congrArg (fun z => z.1.val) h
-  subst n
-  apply Subtype.ext
-  apply congrArg (Sigma.mk m)
-  funext i
-  have hi : i.val ≤ m := by have hit := i.isLt; omega
-  have hm' : m ≤ B := hm
-  have hiB : i.val < B + 1 := by omega
-  have hh := congrFun (congrArg Prod.snd h) ⟨i.val, hiB⟩
-  simpa only [boundedWordsCode, Nat.min_eq_left hi] using hh
-
-instance boundedWords_finite (K B : ℕ) : Finite (BoundedWords K B) :=
-  Finite.of_injective boundedWordsCode boundedWordsCode_injective
+instance boundedWords_finite (K B : ℕ) : Finite (BoundedWords K B) := by
+  let encode (q : BoundedWords K B) : Σ k : Fin (B + 1), Word K k :=
+    ⟨⟨q.val.1, Nat.lt_succ_of_le q.property⟩, q.val.2⟩
+  refine Finite.of_injective encode (fun x y h => Subtype.ext ?_)
+  exact congrArg (fun z : Σ k : Fin (B + 1), Word K k => (⟨z.1.val, z.2⟩ : Σ L, Word K L)) h
 
 /-- All finite unit chains with no lower turn; the length is not bounded in
 this definition.  Its finiteness follows from the proved length bound. -/

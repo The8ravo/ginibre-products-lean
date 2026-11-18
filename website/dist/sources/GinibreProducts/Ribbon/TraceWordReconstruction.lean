@@ -18,6 +18,11 @@ noncomputable section
 
 open TraceExpansion
 
+/-- The face label and the position within that face determine a trace slot. -/
+theorem mixedTraceSlots_ext {s K : ℕ} {n : Fin s → ℕ} {x y : MixedTraceSlots K n}
+    (hface : x.1 = y.1) (hval : x.2.val = y.2.val) : x = y :=
+  Sigma.ext hface ((Fin.heq_ext_iff (congrArg (fun j => (traceLetters K (n j)).length) hface)).mpr hval)
+
 namespace SignedPairing
 
 def toPerfectMatching {α : Type*} (P : SignedPairing α) : Probability.PerfectMatching α where

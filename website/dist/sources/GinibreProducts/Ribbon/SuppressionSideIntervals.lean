@@ -95,19 +95,8 @@ theorem sideOwner_eq_iff (t : RibbonSuppressionTransport F H) (ht : t.EveryStart
     t.sideOwner ht f = g ↔
       FirstReturn.Arrival F.orientation.boundaryStep (Set.range t.startFlagEmbedding)
         (F.orientation.boundaryStep f) (t.startFlagEmbedding (H.orientation.boundaryStep g)) := by
-  constructor
-  · intro h
-    have heq : t.arrivalStart ht (F.orientation.boundaryStep f) =
-        H.orientation.boundaryStep g := by
-      have hh := congrArg H.orientation.boundaryStep h
-      simpa only [sideOwner, Equiv.apply_symm_apply] using hh
-    rw [← heq]
-    exact t.arrivalStart_spec ht _
-  · intro h
-    have heq := t.arrivalStart_eq_of_certificate ht _ (H.orientation.boundaryStep g) h
-    change H.orientation.boundaryStep.symm
-      (t.arrivalStart ht (F.orientation.boundaryStep f)) = g
-    rw [heq, H.orientation.boundaryStep.symm_apply_apply]
+  rw [sideOwner, Equiv.symm_apply_eq]
+  exact ⟨fun h => h ▸ t.arrivalStart_spec ht _, t.arrivalStart_eq_of_certificate ht _ _⟩
 
 @[simp] theorem sideOwner_embedded (t : RibbonSuppressionTransport F H)
     (hfirst : t.FirstReturnCompatible) (ht : t.EveryStartArrives)
@@ -138,12 +127,9 @@ private def arrivalSideFibreEquiv (t : RibbonSuppressionTransport F H)
     {x : F.orientation.StartFlag //
       FirstReturn.Arrival F.orientation.boundaryStep (Set.range t.startFlagEmbedding)
         x (t.startFlagEmbedding (H.orientation.boundaryStep g))} ≃
-      {f : F.orientation.StartFlag // t.sideOwner ht f = g} where
-  toFun x := ⟨F.orientation.boundaryStep.symm x.val, (t.sideOwner_eq_iff ht _ g).mpr (by
-    simpa only [Equiv.apply_symm_apply] using x.property)⟩
-  invFun f := ⟨F.orientation.boundaryStep f.val, (t.sideOwner_eq_iff ht _ g).mp f.property⟩
-  left_inv x := Subtype.ext (F.orientation.boundaryStep.apply_symm_apply x.val)
-  right_inv f := Subtype.ext (F.orientation.boundaryStep.symm_apply_apply f.val)
+      {f : F.orientation.StartFlag // t.sideOwner ht f = g} :=
+  F.orientation.boundaryStep.symm.subtypeEquiv fun x => by
+    rw [t.sideOwner_eq_iff, Equiv.apply_symm_apply]
 
 /-- Every original side in the fibre appears once at its actual forward
 distance from the retained initial side. -/
@@ -168,3 +154,42 @@ def sideIntervalEquiv (t : RibbonSuppressionTransport F H)
 
 end
 end GinibreProducts.Ribbon.RibbonSuppressionTransport
+
+namespace GinibreProducts.Ribbon
+noncomputable section
+
+namespace FlagIso
+
+variable {α β : Type*} {M : FlagMap α} {N : FlagMap β}
+
+/-- A role-preserving chart acts on the actual start occurrences. -/
+def orientedStartEquiv (e : FlagIso M N) (O : FaceOrientation M) (Q : FaceOrientation N)
+    (hO : ∀ f, Q.endpoint (e.equiv f) = O.endpoint f) : O.StartFlag ≃ Q.StartFlag :=
+  e.equiv.subtypeEquiv fun f => by rw [hO f]
+
+theorem orientedStartEquiv_boundaryStep (e : FlagIso M N)
+    (O : FaceOrientation M) (Q : FaceOrientation N)
+    (hO : ∀ f, Q.endpoint (e.equiv f) = O.endpoint f) (f : O.StartFlag) :
+    e.orientedStartEquiv O Q hO (O.boundaryStep f) =
+      Q.boundaryStep (e.orientedStartEquiv O Q hO f) :=
+  Subtype.ext (e.map_faceStep f.val)
+
+end FlagIso
+
+namespace FirstReturn.Arrival
+
+/-- An actual conjugating chart transports every skipped original step. -/
+theorem map_conjugate {α β : Type*} {p : α → α} {q : β → β}
+    {A : Set α} {B : Set β} (e : α ≃ β)
+    (hstep : ∀ x, e (p x) = q (e x))
+    (hset : ∀ x, x ∈ A ↔ e x ∈ B) {x y : α} (h : Arrival p A x y) :
+    Arrival q B (e x) (e y) := by
+  induction h with
+  | here x hx => exact .here (e x) ((hset x).mp hx)
+  | advance x hx tail ih =>
+    exact .advance (e x) (fun hin => hx ((hset x).mpr hin)) (by simpa only [hstep] using ih)
+
+end FirstReturn.Arrival
+
+end
+end GinibreProducts.Ribbon

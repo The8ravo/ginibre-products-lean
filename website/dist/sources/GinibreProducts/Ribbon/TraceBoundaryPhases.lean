@@ -31,9 +31,8 @@ def traceSlotPhase {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
 private theorem tracePhase_natCast_finRotate {L : ℕ} [NeZero L]
     (u : Fin L) :
     ((finRotate L u).val : ZMod L) = (u.val : ZMod L) + 1 := by
-  rw [finRotate_apply, Fin.val_add, ZMod.natCast_mod, Nat.cast_add]
-  congr 1
-  simp only [Fin.val_one', ZMod.natCast_mod, Nat.cast_one]
+  simp only [finRotate_apply, Fin.val_add, Fin.val_one', ZMod.natCast_mod, Nat.cast_add,
+    Nat.cast_one]
 
 private theorem tracePhase_finRotate_of_dvd {L P : ℕ} [NeZero L]
     (h : P ∣ L) (u : Fin L) :
@@ -50,8 +49,7 @@ theorem traceSlotPhase_traceNext {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
   rcases t with ⟨j, u⟩
   haveI : NeZero (traceLetters K (n j)).length := u.neZero
   have hdiv : 2 * K ∣ (traceLetters K (n j)).length := by
-    rw [length_traceLetters]
-    exact dvd_mul_right (2 * K) (n j)
+    simpa only [length_traceLetters] using dvd_mul_right (2 * K) (n j)
   change ((finRotate (traceLetters K (n j)).length u).val : ZMod (2 * K)) =
     (u.val : ZMod (2 * K)) + 1
   exact tracePhase_finRotate_of_dvd hdiv u
@@ -81,9 +79,8 @@ theorem traceFlagLevelNat_start_eq {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
     (t : MixedTraceSlots K n) :
     traceFlagLevelNat K n M (t, false) =
       (slotColor K n t).val + (traceTranspose K n t).toNat := by
-  change (slotColor K n t).val +
-    Bool.toNat (Bool.xor false (traceTranspose K n t)) = _
-  rw [Bool.false_xor]
+  simp only [traceFlagLevelNat, SignedPairing.rawEndpoint, Bool.false_xor]
+  rfl
 
 /-- Level after the literal matrix letter. -/
 theorem traceFlagLevelNat_end_eq {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
@@ -93,7 +90,7 @@ theorem traceFlagLevelNat_end_eq {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
       (slotColor K n t).val + (!(traceTranspose K n t)).toNat := by
   change (slotColor K n t).val +
     Bool.toNat (Bool.xor true (traceTranspose K n t)) = _
-  cases traceTranspose K n t <;> rfl
+  rw [Bool.true_xor]
 
 theorem traceFlagLevelNat_ascending_iff {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
     (M : Probability.PerfectMatching (MixedTraceSlots K n))
@@ -126,19 +123,11 @@ theorem traceSlotPhase_eq_signed_startLevel {s : ℕ}
   rcases (traceSlotLayersEquiv K n).symm.surjective t with
     ⟨⟨a, ⟨⟨j, q⟩, b⟩⟩, rfl⟩
   rw [traceSlotPhase_layers]
-  cases b with
-  | false =>
-      simp only [traceFlagLevelNat_start_eq, traceTranspose, slotColor,
-        slotLetter_traceSlotLayersEquiv_symm, Bool.toNat_false, Nat.add_zero,
-        Bool.false_eq_true, ↓reduceIte]
-  | true =>
-      simp only [traceFlagLevelNat_start_eq, traceTranspose, slotColor,
-        slotLetter_traceSlotLayersEquiv_symm, Bool.toNat_true,
-        ↓reduceIte]
-      have ha := a.isLt
-      have hsub : 2 * K - 1 - a.val = 2 * K - (a.val + 1) := by omega
-      have hle : a.val + 1 ≤ 2 * K := by omega
-      rw [hsub, Nat.cast_sub hle, ZMod.natCast_self, zero_sub]
+  have hle : a.val + 1 ≤ 2 * K := by have := a.isLt; omega
+  rw [show 2 * K - 1 - a.val = 2 * K - (a.val + 1) by omega]
+  cases b <;> simp only [traceFlagLevelNat_start_eq, traceTranspose, slotColor,
+    slotLetter_traceSlotLayersEquiv_symm, Bool.toNat_false, Bool.toNat_true, Nat.add_zero,
+    Nat.cast_sub hle, ZMod.natCast_self, zero_sub, Bool.false_eq_true, ↓reduceIte]
 
 theorem traceSlotPhase_eq_startLevel_of_ascending {s : ℕ}
     (K : ℕ) (n : Fin s → ℕ)
@@ -147,8 +136,8 @@ theorem traceSlotPhase_eq_startLevel_of_ascending {s : ℕ}
     (hup : traceFlagLevelNat K n M (t, true) =
       traceFlagLevelNat K n M (t, false) + 1) :
     traceSlotPhase K n t = (traceFlagLevelNat K n M (t, false) : ZMod (2 * K)) := by
-  have ht := (traceFlagLevelNat_ascending_iff K n M t).mp hup
-  rw [traceSlotPhase_eq_signed_startLevel K n M t, ht]; rfl
+  simp [traceSlotPhase_eq_signed_startLevel K n M t,
+    (traceFlagLevelNat_ascending_iff K n M t).mp hup]
 
 theorem traceSlotPhase_eq_neg_startLevel_of_descending {s : ℕ}
     (K : ℕ) (n : Fin s → ℕ)
@@ -157,8 +146,8 @@ theorem traceSlotPhase_eq_neg_startLevel_of_descending {s : ℕ}
     (hdown : traceFlagLevelNat K n M (t, false) =
       traceFlagLevelNat K n M (t, true) + 1) :
     traceSlotPhase K n t = -(traceFlagLevelNat K n M (t, false) : ZMod (2 * K)) := by
-  have ht := (traceFlagLevelNat_descending_iff K n M t).mp hdown
-  rw [traceSlotPhase_eq_signed_startLevel K n M t, ht]; rfl
+  simp [traceSlotPhase_eq_signed_startLevel K n M t,
+    (traceFlagLevelNat_descending_iff K n M t).mp hdown]
 
 theorem traceSlotPhase_add_one_eq_endLevel_of_ascending {s : ℕ}
     (K : ℕ) (n : Fin s → ℕ)
@@ -168,8 +157,8 @@ theorem traceSlotPhase_add_one_eq_endLevel_of_ascending {s : ℕ}
       traceFlagLevelNat K n M (t, false) + 1) :
     traceSlotPhase K n t + 1 = (traceFlagLevelNat K n M (t, true) : ZMod (2 * K)) := by
   rw [traceSlotPhase_eq_startLevel_of_ascending K n M t hup]
-  have hh := congrArg (fun m : ℕ => (m : ZMod (2 * K))) hup
-  simpa only [Nat.cast_add, Nat.cast_one] using hh.symm
+  simpa only [Nat.cast_add, Nat.cast_one] using
+    congrArg (fun m : ℕ => (m : ZMod (2 * K))) hup.symm
 
 theorem traceSlotPhase_add_one_eq_neg_endLevel_of_descending {s : ℕ}
     (K : ℕ) (n : Fin s → ℕ)
@@ -178,9 +167,7 @@ theorem traceSlotPhase_add_one_eq_neg_endLevel_of_descending {s : ℕ}
     (hdown : traceFlagLevelNat K n M (t, false) =
       traceFlagLevelNat K n M (t, true) + 1) :
     traceSlotPhase K n t + 1 = -(traceFlagLevelNat K n M (t, true) : ZMod (2 * K)) := by
-  rw [traceSlotPhase_eq_neg_startLevel_of_descending K n M t hdown,
-    hdown, Nat.cast_add, Nat.cast_one]
-  abel
+  simp [traceSlotPhase_eq_neg_startLevel_of_descending K n M t hdown, hdown]
 
 /-- The actual before-letter flags in the prescribed trace-face direction. -/
 abbrev TraceBoundaryStartFlag {s : ℕ} (K : ℕ) (n : Fin s → ℕ)
@@ -222,8 +209,8 @@ theorem traceBoundaryPhase_boundaryStep_iterate {s : ℕ}
   induction m with
   | zero => simp
   | succ m ih =>
-      rw [Function.iterate_succ_apply', traceBoundaryPhase_boundaryStep K n M hK, ih]
-      simp only [Nat.cast_succ, add_assoc]
+      rw [Function.iterate_succ_apply', traceBoundaryPhase_boundaryStep K n M hK, ih,
+        Nat.cast_succ, add_assoc]
 
 theorem traceBoundaryLetter_eq_ginibreLetter {s : ℕ}
     (K : ℕ) (n : Fin s → ℕ)
@@ -238,9 +225,8 @@ theorem traceBoundaryColorTranspose_eq_ginibreLetter {s : ℕ}
     (M : Probability.PerfectMatching (MixedTraceSlots K n)) (hK : 0 < K)
     (f : TraceBoundaryStartFlag K n M) :
     (slotColor K n f.val.1, traceTranspose K n f.val.1) =
-      @ginibreLetter K ⟨Nat.ne_of_gt hK⟩ (traceBoundaryPhase K n M f) := by
-  change slotLetter K n f.val.1 = _
-  exact traceBoundaryLetter_eq_ginibreLetter K n M hK f
+      @ginibreLetter K ⟨Nat.ne_of_gt hK⟩ (traceBoundaryPhase K n M f) :=
+  traceBoundaryLetter_eq_ginibreLetter K n M hK f
 
 /-- The actual quotient-vertex level at the start of this occurrence. -/
 def traceBoundaryStartLevel {s : ℕ} (K : ℕ) (n : Fin s → ℕ)

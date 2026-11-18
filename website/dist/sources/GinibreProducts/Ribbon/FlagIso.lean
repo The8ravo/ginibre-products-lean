@@ -19,12 +19,6 @@ private theorem twoMove_map {α β : Type*}
   · exact Relation.EqvGen.rel _ _ (Or.inl (hp a).symm)
   · exact Relation.EqvGen.rel _ _ (Or.inr (hq a).symm)
 
-private theorem inverse_commute {α β : Type*} (e : α ≃ β)
-    (p : α → α) (q : β → β) (h : ∀ x, e (p x) = q (e x)) (y : β) :
-    e.symm (q y) = p (e.symm y) := by
-  apply e.injective
-  simp only [e.apply_symm_apply, h]
-
 private def twoMoveEquiv {α β : Type*}
     (p q : Equiv.Perm α) (u v : Equiv.Perm β) (e : α ≃ β)
     (hp : ∀ x, e (p x) = u (e x)) (hq : ∀ x, e (q x) = v (e x)) :
@@ -35,7 +29,8 @@ private def twoMoveEquiv {α β : Type*}
     · exact twoMove_map p q u v e hp hq
     · intro h
       have hh := twoMove_map u v p q e.symm
-        (inverse_commute e p u hp) (inverse_commute e q v hq) h
+        (Function.Semiconj.inverse_left hp e.left_inv e.right_inv)
+        (Function.Semiconj.inverse_left hq e.left_inv e.right_inv) h
       simpa only [e.symm_apply_apply] using hh)
 
 private def involutionEquiv {α β : Type*}
@@ -67,15 +62,15 @@ def refl (M : FlagMap α) : FlagIso M M where
 
 def symm (e : FlagIso M N) : FlagIso N M where
   equiv := e.equiv.symm
-  map0 := inverse_commute e.equiv M.r0 N.r0 e.map0
-  map1 := inverse_commute e.equiv M.r1 N.r1 e.map1
-  map2 := inverse_commute e.equiv M.r2 N.r2 e.map2
+  map0 := Function.Semiconj.inverse_left e.map0 e.equiv.left_inv e.equiv.right_inv
+  map1 := Function.Semiconj.inverse_left e.map1 e.equiv.left_inv e.equiv.right_inv
+  map2 := Function.Semiconj.inverse_left e.map2 e.equiv.left_inv e.equiv.right_inv
 
 def trans (e : FlagIso M N) (f : FlagIso N P) : FlagIso M P where
   equiv := e.equiv.trans f.equiv
-  map0 x := (congrArg f.equiv (e.map0 x)).trans (f.map0 (e.equiv x))
-  map1 x := (congrArg f.equiv (e.map1 x)).trans (f.map1 (e.equiv x))
-  map2 x := (congrArg f.equiv (e.map2 x)).trans (f.map2 (e.equiv x))
+  map0 := Function.Semiconj.trans e.map0 f.map0
+  map1 := Function.Semiconj.trans e.map1 f.map1
+  map2 := Function.Semiconj.trans e.map2 f.map2
 
 variable (e : FlagIso M N)
 

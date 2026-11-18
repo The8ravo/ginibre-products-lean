@@ -4,7 +4,7 @@ import GinibreProducts.Ribbon.FlagIsoDegree
 import GinibreProducts.Ribbon.MarkedFlagSuppression
 import GinibreProducts.Ribbon.TraceCorePruning
 import GinibreProducts.Ribbon.TracePeakMark
-import GinibreProducts.Ribbon.FlagConnectivity
+import GinibreProducts.Ribbon.FlagMultigraph
 
 set_option autoImplicit false
 

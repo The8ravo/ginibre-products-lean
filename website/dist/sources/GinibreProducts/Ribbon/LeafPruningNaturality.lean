@@ -48,30 +48,15 @@ def pullLeafData (D : N.LocalLeafData) : M.LocalLeafData where
   change e.equiv (M.r1 (M.r0 (e.equiv.symm D.c))) = N.r1 (N.r0 D.c)
   rw [e.map1, e.map0, e.equiv.apply_symm_apply]
 
-private theorem eq_image_iff (x y : α) (z : β) (hy : e.equiv y = z) :
-    x = y ↔ e.equiv x = z :=
-  ⟨fun h => (congrArg e.equiv h).trans hy,
-    fun h => e.equiv.injective (h.trans hy.symm)⟩
-
 theorem pullLeafData_removed_iff (D : N.LocalLeafData) (f : α) :
     (e.pullLeafData D).removed f ↔ D.removed (e.equiv f) := by
-  have hc := e.eq_image_iff f (e.pullLeafData D).c D.c (e.pullLeafData_c D)
-  have ht := e.eq_image_iff f (e.pullLeafData D).tip D.tip (e.pullLeafData_tip D)
-  have ha := e.eq_image_iff f (e.pullLeafData D).a D.a (e.pullLeafData_a D)
-  have hb := e.eq_image_iff f (e.pullLeafData D).b D.b (e.pullLeafData_b D)
-  simp only [FlagMap.LocalLeafData.removed, hc, ht, ha, hb]
+  simp only [FlagMap.LocalLeafData.removed, ← e.equiv.injective.eq_iff,
+    e.pullLeafData_c, e.pullLeafData_tip, e.pullLeafData_a, e.pullLeafData_b]
 
 /-- The surviving original flags are carried to exactly the surviving image
 flags, retaining the original inclusion in the ambient carriers. -/
-def pullLeafAliveEquiv (D : N.LocalLeafData) : (e.pullLeafData D).Alive ≃ D.Alive where
-  toFun f := ⟨e.equiv f.val, fun h => f.property ((e.pullLeafData_removed_iff D f.val).mpr h)⟩
-  invFun f := ⟨e.equiv.symm f.val, by
-    intro h
-    apply f.property
-    have hh := (e.pullLeafData_removed_iff D (e.equiv.symm f.val)).mp h
-    simpa only [e.equiv.apply_symm_apply] using hh⟩
-  left_inv f := Subtype.ext (e.equiv.symm_apply_apply f.val)
-  right_inv f := Subtype.ext (e.equiv.apply_symm_apply f.val)
+def pullLeafAliveEquiv (D : N.LocalLeafData) : (e.pullLeafData D).Alive ≃ D.Alive :=
+  e.equiv.subtypeEquiv (fun f => not_congr (e.pullLeafData_removed_iff D f))
 
 theorem pullLeafData_spliceSwap (D : N.LocalLeafData) (f : α) :
     e.equiv ((e.pullLeafData D).spliceSwap f) = D.spliceSwap (e.equiv f) := by
@@ -120,16 +105,10 @@ theorem IsLeafPruning.transfer
       intro A e hO
       let L' := e.pullLeafData L
       let e' : FlagIso (A.removeLeaf L').map (B.removeLeaf L).map := e.pullLeafFlagIso L
-      have hO' : ∀ f,
-          (B.removeLeaf L).orientation.endpoint (e'.equiv f) =
-            (A.removeLeaf L').orientation.endpoint f := by
-        intro f
-        exact hO f.val
-      obtain ⟨D, u, hu, d, hd, hinc⟩ := ih (A.removeLeaf L') e' hO'
+      obtain ⟨D, u, hu, d, hd, hinc⟩ := ih (A.removeLeaf L') e' (fun f => hO f.val)
       refine ⟨D, (A.leafTransport L').trans u,
         IsLeafPruning.leaf A L' u hu, d, hd, ?_⟩
-      intro f
-      exact congrArg Subtype.val (hinc f)
+      exact fun f => congrArg Subtype.val (hinc f)
 
 end RibbonPruningTransport
 

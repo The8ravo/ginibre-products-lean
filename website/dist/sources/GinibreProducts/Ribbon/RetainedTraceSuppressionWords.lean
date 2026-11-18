@@ -83,6 +83,17 @@ theorem openLevelWord_extend (a : D.retained.orientation.StartFlag) (i : ℕ)
     (D.openLevelWord a).extend i = (D.coreFlagLevel (D.openStart a i).val).val := by
   simp only [Word.extend, openLevelWord, Nat.min_eq_left hi]
 
+theorem openLevelWord_extend_endpoint (a : D.retained.orientation.StartFlag) (i : ℕ)
+    (hi : i < D.openLength a) (b : Bool) :
+    (D.openLevelWord a).extend (i + b.toNat) =
+      (D.coreFlagLevel (if b then D.pruning.core.map.r0 (D.openStart a i).val
+        else (D.openStart a i).val)).val := by
+  cases b
+  · exact D.openLevelWord_extend a i hi.le
+  · rw [Bool.toNat_true, D.openLevelWord_extend a (i + 1) hi,
+      D.openStart_succ, D.coreFlagLevel_boundaryStep]
+    rfl
+
 theorem openLevelWord_unitSteps (a : D.retained.orientation.StartFlag) :
     UnitSteps (D.openLevelWord a).extend (D.openLength a) := by
   intro i hi

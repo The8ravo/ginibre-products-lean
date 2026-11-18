@@ -52,53 +52,6 @@ theorem old_face_of_new_face {f g : D.Alive}
       · exact M.face_r0 f.val
       · exact D.old_face_raw1 f) h
 
-/-- An old corner either collapses to one flag or becomes a new corner.
-This is stronger than the corresponding assertion about face paths. -/
-theorem retract_corner_r1 (f : α) :
-    D.map.cornerSetoid (D.retract f) (D.retract (M.r1 f)) := by
-  classical
-  change D.retract f = D.retract (M.r1 f) ∨
-    D.map.r1 (D.retract f) = D.retract (M.r1 f)
-  by_cases hf : D.removed f
-  · rcases hf with rfl | rfl | rfl | rfl
-    · apply Or.inr
-      apply Subtype.ext
-      change D.raw1 (D.retract D.c).val = (D.retract (M.r1 D.c)).val
-      rw [D.r1_c, D.retract_val_c, D.retract_val_tip, D.raw1_x]
-    · apply Or.inr
-      apply Subtype.ext
-      change D.raw1 (D.retract D.tip).val = (D.retract (M.r1 D.tip)).val
-      rw [D.r1_tip, D.retract_val_tip, D.retract_val_c, D.raw1_y]
-    · apply Or.inl
-      apply Subtype.ext
-      change (D.retract D.a).val = (D.retract D.x).val
-      rw [D.retract_val_a, D.retract_val_of_alive D.x_alive]
-    · apply Or.inl
-      apply Subtype.ext
-      change (D.retract D.b).val = (D.retract D.y).val
-      rw [D.retract_val_b, D.retract_val_of_alive D.y_alive]
-  · by_cases hx : f = D.x
-    · subst f
-      apply Or.inl
-      apply Subtype.ext
-      rw [D.r1_x, D.retract_val_of_alive D.x_alive, D.retract_val_a]
-    · by_cases hy : f = D.y
-      · subst f
-        apply Or.inl
-        apply Subtype.ext
-        rw [D.r1_y, D.retract_val_of_alive D.y_alive, D.retract_val_b]
-      · have hraw : D.raw1 f = M.r1 f := D.raw1_eq_r1_of_ne hf hx hy
-        have hrf : ¬ D.removed (M.r1 f) := by
-          intro hr
-          apply hf
-          apply (D.removed_raw1_iff f).mp
-          rw [hraw]
-          exact hr
-        apply Or.inr
-        apply Subtype.ext
-        change D.raw1 (D.retract f).val = (D.retract (M.r1 f)).val
-        rw [D.retract_val_of_alive hf, D.retract_val_of_alive hrf, hraw]
-
 /-- Retracting an old corner preserves its supporting face. -/
 theorem retract_face_r1 (f : α) :
     D.map.faceSetoid (D.retract f) (D.retract (M.r1 f)) := by
@@ -113,25 +66,18 @@ theorem retract_face_r1 (f : α) :
 /-- An old side either collapses to one retained flag or remains a side. -/
 theorem retract_side_r0 (f : α) :
     D.map.sideSetoid (D.retract f) (D.retract (M.r0 f)) := by
-  classical
-  change D.retract f = D.retract (M.r0 f) ∨
-    D.map.r0 (D.retract f) = D.retract (M.r0 f)
+  change D.retract f = D.retract (M.r0 f) ∨ D.map.r0 (D.retract f) = D.retract (M.r0 f)
+  simp only [Subtype.ext_iff]
+  change (D.retract f).val = (D.retract (M.r0 f)).val ∨
+    M.r0 (D.retract f).val = (D.retract (M.r0 f)).val
   by_cases hf : D.removed f
-  · apply Or.inl
-    apply Subtype.ext
-    rcases hf with rfl | rfl | rfl | rfl
-    · change (D.retract D.c).val = (D.retract D.a).val
-      rw [D.retract_val_c, D.retract_val_a]
-    · rw [D.r0_tip, D.retract_val_tip, D.retract_val_b]
-    · rw [D.r0_a, D.retract_val_a, D.retract_val_c]
-    · rw [D.r0_b, D.retract_val_b, D.retract_val_tip]
-  · have hrf : ¬ D.removed (M.r0 f) := by
-      intro h
-      exact hf ((D.removed_r0_iff f).mp h)
-    apply Or.inr
-    apply Subtype.ext
-    change M.r0 (D.retract f).val = (D.retract (M.r0 f)).val
-    rw [D.retract_val_of_alive hf, D.retract_val_of_alive hrf]
+  · rcases hf with rfl | rfl | rfl | rfl
+    · simp [show M.r0 D.c = D.a from rfl]
+    · simp
+    · simp
+    · simp
+  exact .inr (by rw [D.retract_val_of_alive hf,
+    D.retract_val_of_alive (mt (D.removed_r0_iff f).mp hf)])
 
 theorem retract_face_r0 (f : α) :
     D.map.faceSetoid (D.retract f) (D.retract (M.r0 f)) := by

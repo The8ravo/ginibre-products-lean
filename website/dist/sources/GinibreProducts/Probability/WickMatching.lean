@@ -49,14 +49,8 @@ namespace WickMatching
 def transportMatching {S T : Type*} (e : S ≃ T)
     (M : PerfectMatching S) : PerfectMatching T where
   partner y := e (M.partner (e.symm y))
-  involutive y := by
-    dsimp
-    rw [e.symm_apply_apply, M.involutive, e.apply_symm_apply]
-  no_fixed y := by
-    intro h
-    apply M.no_fixed (e.symm y)
-    apply e.injective
-    simpa using h
+  involutive y := by simp [M.involutive (e.symm y)]
+  no_fixed y h := M.no_fixed (e.symm y) (by simpa using congrArg e.symm h)
 
 @[simp] theorem transportMatching_partner {S T : Type*} (e : S ≃ T)
     (M : PerfectMatching S) (y : T) :
@@ -98,15 +92,9 @@ def addOuterPair {S : Type*} (M : PerfectMatching S) :
     | some none => none
     | some (some x) => some (some (M.partner x))
   involutive x := by
-    rcases x with _ | (_ | x)
-    · rfl
-    · rfl
-    · exact congrArg (fun y => some (some y)) (M.involutive x)
-  no_fixed x := by
-    rcases x with _ | (_ | x)
-    · simp
-    · simp
-    · simpa using M.no_fixed x
+    rcases x with _ | (_ | x) <;> try rfl
+    simp [M.involutive x]
+  no_fixed x := by rcases x with _ | (_ | x) <;> simp [M.no_fixed]
 
 @[simp] theorem addOuterPair_none {S : Type*} (M : PerfectMatching S) :
     (addOuterPair M).partner none = some none := rfl
@@ -128,9 +116,7 @@ def addOuterPairAnchored {S : Type*} (M : PerfectMatching S) :
 
 theorem anchored_partner_some_none {S : Type*} (K : AnchoredMatching S) :
     K.1.partner (some none) = none := by
-  have h := K.1.involutive none
-  rw [K.2] at h
-  exact h
+  simpa only [K.2] using K.1.involutive none
 
 private theorem anchored_partner_residual_exists {S : Type*}
     (K : AnchoredMatching S) (x : S) :

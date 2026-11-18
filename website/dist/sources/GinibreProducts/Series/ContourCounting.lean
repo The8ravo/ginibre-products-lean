@@ -150,40 +150,26 @@ private theorem card_residue_interval (M n t r : ℕ) (hM : 0 < M)
     (hr : r < M) (ht : t ≤ M) :
     Fintype.card {i : Fin (M * n + t) // i.val % M = r} =
       n + if r < t then 1 else 0 := by
+  have range_iff (q : ℕ) : r + M * q < M * n + t ↔ q < n + if r < t then 1 else 0 := by
+    rcases lt_trichotomy q n with hlt | rfl | hgt
+    · have h := Nat.mul_le_mul_left M (Nat.succ_le_of_lt hlt)
+      rw [Nat.mul_succ] at h
+      split <;> omega
+    · split <;> omega
+    · have h := Nat.mul_le_mul_left M (Nat.succ_le_of_lt hgt)
+      rw [Nat.mul_succ] at h
+      split <;> omega
   let e : {i : Fin (M * n + t) // i.val % M = r} ≃ Fin (n + if r < t then 1 else 0) :=
-    { toFun := fun i => ⟨i.val.val / M, by
-        have hi := i.val.isLt
-        have hd := Nat.mod_add_div i.val.val M
-        rw [i.property] at hd
-        by_cases hrt : r < t
-        · rw [if_pos hrt]
-          by_contra! hq
-          have hm := Nat.mul_le_mul_left M hq
-          rw [Nat.mul_add, Nat.mul_one] at hm
-          omega
-        · rw [if_neg hrt, Nat.add_zero]
-          by_contra! hq
-          have hm := Nat.mul_le_mul_left M hq
-          omega⟩
-      invFun := fun q => ⟨⟨r + M * q.val, by
-        have hq := q.isLt
-        by_cases h : q.val < n
-        · have hm := Nat.mul_le_mul_left M (Nat.succ_le_iff.mpr h)
-          rw [Nat.mul_succ] at hm
-          omega
-        · by_cases hrt : r < t
-          · have hq' : q.val < n + 1 := by
-              simpa only [if_pos hrt] using hq
-            rw [show q.val = n by omega]
-            omega
-          · simp only [if_neg hrt, Nat.add_zero] at hq
-            exact (h hq).elim⟩, by
+    { toFun := fun i => ⟨i.val.val / M, (range_iff _).mp (by
+        have hi := Nat.mod_add_div i.val.val M
+        rw [i.property] at hi
+        exact hi.trans_lt i.val.isLt)⟩
+      invFun := fun q => ⟨⟨r + M * q.val, (range_iff _).mpr q.isLt⟩, by
         change (r + M * q.val) % M = r
         rw [Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hr]⟩
       left_inv := fun i => Subtype.ext (Fin.ext (by
         change r + M * (i.val.val / M) = i.val.val
-        exact (congrArg (fun r => r + M * (i.val.val / M)) i.property.symm).trans
-          (Nat.mod_add_div _ _)))
+        simpa only [i.property] using Nat.mod_add_div i.val.val M))
       right_inv := fun q => Fin.ext (by
         change (r + M * q.val) / M = q.val
         rw [Nat.add_mul_div_left _ _ hM, Nat.div_eq_of_lt hr, Nat.zero_add]) }

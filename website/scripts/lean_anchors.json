@@ -373,7 +373,7 @@
     }
   },
   {
-    "file": "GinibreProducts/Main/DefectTails.lean",
+    "file": "GinibreProducts/Main/RetainedEndpointComparison.lean",
     "name": "uniformImageTails_of_eventuallyModerateDominated",
     "labels": [
       "thm:ft-uniform-tail"

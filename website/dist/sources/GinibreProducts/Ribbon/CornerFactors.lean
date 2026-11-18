@@ -194,14 +194,8 @@ theorem sidePieceFactor_eq_counts (K : ℕ) (z f : R) (cs : List Corner) :
 
 theorem pieceFactor_eq_counts (K : ℕ) (u v f g : R) (cs : List Corner) :
     pieceFactor K u v f g cs =
-      (u * v) ^ upperCount cs * (f * g) ^ exposedCount K cs := by
-  induction cs with
-  | nil => simp [pieceFactor]
-  | cons c cs ih =>
-      change pairFactor K u v f g c * pieceFactor K u v f g cs = _
-      rw [ih]
-      simp only [upperCount_cons, exposedCount_cons, pairFactor, pow_add]
-      exact mul_mul_mul_comm _ _ _ _
+      (u * v) ^ upperCount cs * (f * g) ^ exposedCount K cs :=
+  sidePieceFactor_eq_counts K (u * v) (f * g) cs
 
 /-- Both sides use the same corner occurrence list, with independent tree
 choices and independent variables. -/

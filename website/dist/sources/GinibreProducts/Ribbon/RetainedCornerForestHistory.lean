@@ -1,6 +1,6 @@
 import GinibreProducts.Ribbon.RetainedCornerForestDecoder
 import GinibreProducts.Ribbon.PruningCornerArrival
-import GinibreProducts.Ribbon.SuppressionSideNaturality
+import GinibreProducts.Ribbon.SuppressionSideIntervals
 import GinibreProducts.Ribbon.BoundaryExpansionPruning
 import GinibreProducts.Ribbon.BoundaryExpansionReturn
 import GinibreProducts.Ribbon.TraceWordReconstruction
@@ -66,6 +66,14 @@ def retainedFlag (f : F.Flag) : P.expandedRibbon.Flag :=
       (P.periods (P.corePresentation.equiv f).1))⟩,
     (P.corePresentation.equiv f).2)
 
+theorem retainedFlag_start (a : F.orientation.StartFlag) :
+    P.retainedFlag a.val = (⟨a, Fin.last (D.residualLength a (P.periods a))⟩, false) := by
+  have h : P.corePresentation.equiv a.val = (a, false) := by
+    rw [← F.orientation.literalStartPairingFlagIso_symm_start D.rawColoring a]
+    exact P.corePresentation.equiv.apply_symm_apply _
+  unfold retainedFlag
+  rw [h]
+
 /-- A pruning of the decoded trace with its exact surviving packet slots. -/
 structure TraceHistory (P : Packet A D) where
   terminal : FiniteOrientedRibbon
@@ -126,21 +134,12 @@ theorem traceHistory_minDegree (hmin : ∀ v, 2 ≤ F.graph.degree v)
   rw [P.coreIso.incidenceEquiv.degree_eq]
   exact hmin (P.coreIso.incidenceEquiv.vertices v)
 
-private theorem mixedTraceSlot_ext {r K : ℕ} {n : Fin r → ℕ}
-    {x y : MixedTraceSlots K n}
-    (hface : x.1 = y.1) (hval : x.2.val = y.2.val) : x = y := by
-  rcases x with ⟨j, i⟩
-  rcases y with ⟨k, v⟩
-  change j = k at hface
-  subst k
-  exact congrArg (fun w => (toLex ⟨j, w⟩ : MixedTraceSlots K n)) (Fin.ext hval)
-
 /-- The decoder chooses the first original upper-turn occurrence in each
 labelled face, including its full natural position. -/
 theorem chosen_mark_slot (j : Fin s) :
     P.chart.slots (P.marks j).val =
       tracePeakSideAtBlock K P.powers j (NeZero.pos K) ⟨0, P.powers_pos j⟩ := by
-  apply mixedTraceSlot_ext
+  apply mixedTraceSlots_ext
   · exact (P.chosen_mark_face j).trans
       (tracePeakSideAtBlock_face K P.powers j (NeZero.pos K) ⟨0, P.powers_pos j⟩).symm
   · calc
@@ -178,15 +177,7 @@ theorem traceHistory_marked_corner (j : Fin s) :
     have he : P.coreIso.equiv (d.symm a).val = a.val :=
       congrArg Subtype.val (d.apply_symm_apply a)
     rw [he]
-    change P.expansionIso.equiv (P.retainedFlag a.val) =
-      P.expansionIso.equiv (⟨a, Fin.last (ℓ a)⟩, false)
-    apply congrArg P.expansionIso.equiv
-    have hcore : P.corePresentation.equiv a.val = (a, false) := by
-      apply P.corePresentation.equiv.symm.injective
-      rw [P.corePresentation.equiv.symm_apply_apply]
-      exact (F.orientation.literalStartPairingFlagIso_symm_start D.rawColoring a).symm
-    unfold retainedFlag
-    rw [hcore]
+    exact congrArg P.expansionIso.equiv (P.retainedFlag_start a)
   have hrange : Set.range P.traceHistory.transport.startFlagEmbedding =
       c '' boundaryRetainedSet ℓ := by
     rw [← d.symm.surjective.range_comp P.traceHistory.transport.startFlagEmbedding]

@@ -41,14 +41,10 @@ private theorem twice_minusPlusCount_le_card (sign : α → Bool) (next : α →
     intro i hi hnext
     obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hnext
     exact (Finset.mem_filter.mp hj).2.2 (Finset.mem_filter.mp hi).2.1
-  calc
-    2 * minusPlusCount sign next = turns.card + (turns.image next).card := by
-      change 2 * turns.card = _
-      rw [Finset.card_image_of_injective _ hinj, two_mul]
-    _ = (turns ∪ turns.image next).card := (Finset.card_union_of_disjoint hdisjoint).symm
-    _ ≤ Fintype.card α := by
-      simpa only [Finset.card_univ] using Finset.card_le_card (Finset.subset_univ
-        (turns ∪ turns.image next))
+  have h := Finset.card_le_card (Finset.subset_univ (turns ∪ turns.image next))
+  rw [Finset.card_union_of_disjoint hdisjoint, Finset.card_image_of_injective _ hinj,
+    ← two_mul, Finset.card_univ] at h
+  exact h
 
 end
 
@@ -80,9 +76,8 @@ private theorem local_transition_bound {α : Type} [Fintype α]
   obtain ⟨d, hd⟩ := hnonempty
   obtain ⟨hs, ht⟩ := (Finset.mem_filter.mp hd).2
   have hne : d ≠ next d := fun he => ht (he ▸ hs)
-  have hcover : ({d, next d} : Finset α) = Finset.univ := by
-    apply Finset.eq_of_subset_of_card_le (Finset.subset_univ _)
-    simp [Finset.card_pair hne, htwo]
+  have hcover : ({d, next d} : Finset α) = Finset.univ :=
+    Finset.eq_univ_of_card _ (by rw [Finset.card_pair hne, htwo])
   have honly (u : α) : u = d ∨ u = next d := by
     have hu : u ∈ ({d, next d} : Finset α) := hcover ▸ Finset.mem_univ u
     simpa only [Finset.mem_insert, Finset.mem_singleton] using hu
@@ -320,13 +315,10 @@ theorem markedCornerIndicator_startFlag {s : ℕ} {O : FaceOrientation P.flagMap
     (marks : Fin s → O.StartFlag) (a : O.StartFlag) :
     P.markedCornerIndicator (fun j => (marks j).val) (P.cornerDart a.val) = true ↔
       a ∈ Set.range marks := by
-  rw [markedCornerIndicator_eq_true]
-  constructor
-  · rintro ⟨j, hj⟩
-    refine ⟨j, O.cornerStartEquiv.symm.injective (P.cornerEquiv.injective ?_)⟩
-    exact hj
-  · rintro ⟨j, rfl⟩
-    exact ⟨j, rfl⟩
+  rw [markedCornerIndicator_eq_true, Set.mem_range]
+  have hinj : Function.Injective (fun b : O.StartFlag => P.cornerDart b.val) :=
+    P.cornerEquiv.injective.comp O.cornerStartEquiv.symm.injective
+  exact exists_congr fun j => hinj.eq_iff
 
 end
 end GinibreProducts.Ribbon.VertexPresentation.Data

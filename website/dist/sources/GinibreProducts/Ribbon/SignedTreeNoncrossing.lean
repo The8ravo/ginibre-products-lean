@@ -28,59 +28,63 @@ def cyclicNext (N : ℕ) : Equiv.Perm (ZMod N) := (Equiv.subRight 1).symm
 
 @[simp] theorem cyclicNext_apply (N : ℕ) (x : ZMod N) : cyclicNext N x = x + 1 := rfl
 
+section SurvivorPositions
+variable [NeZero M]
+
+/-- The actual surviving positions after the prefix pair, in increasing
+order in the translated boundary. -/
+def cyclicSurvivorPosition : ZMod M ↪ ZMod (2 + M) where
+  toFun x := ((x.val + 2 : ℕ) : ZMod (2 + M))
+  inj' x y h := by
+    apply ZMod.val_injective M
+    have hx : x.val + 2 < 2 + M := by have := x.val_lt; omega
+    have hy : y.val + 2 < 2 + M := by have := y.val_lt; omega
+    have hh := congrArg ZMod.val h
+    rw [ZMod.val_natCast_of_lt hx, ZMod.val_natCast_of_lt hy] at hh
+    omega
+
+@[simp] theorem cyclicSurvivorPosition_val (x : ZMod M) :
+    (cyclicSurvivorPosition x).val = x.val + 2 :=
+  ZMod.val_natCast_of_lt (by have := x.val_lt; omega)
+
+private theorem cyclicSurvivorPosition_range :
+    Set.range (cyclicSurvivorPosition (M := M)) = {z | 2 ≤ z.val} := by
+  ext z
+  change (∃ x : ZMod M, cyclicSurvivorPosition x = z) ↔ 2 ≤ z.val
+  constructor
+  · rintro ⟨x, rfl⟩
+    rw [cyclicSurvivorPosition_val]
+    omega
+  · intro hz
+    have hlt : z.val - 2 < M := by have := z.val_lt; omega
+    refine ⟨((z.val - 2 : ℕ) : ZMod M), ZMod.val_injective _ ?_⟩
+    rw [cyclicSurvivorPosition_val, ZMod.val_natCast_of_lt hlt, Nat.sub_add_cancel hz]
+
+end SurvivorPositions
+
 variable (P : SignedPairing (ZMod (2 + M))) (a : ZMod (2 + M))
     (hpair : P.partner a = a + 1)
 
 include hpair
 
-theorem cyclicSurvivor_offset_ge_two (s : P.SurvivingSide a) :
-    2 ≤ (s.val - a).val := by
-  by_contra! h
-  rcases (show (s.val - a).val = 0 ∨ (s.val - a).val = 1 by omega) with h₀ | h₁
-  · exact s.property.1 (sub_eq_zero.mp ((ZMod.val_eq_zero _).mp h₀))
-  · have hoff : s.val - a = 1 :=
-      ZMod.val_injective _ (h₁.trans (ZMod.val_one'' (by omega)).symm)
-    exact s.property.2 (calc
-      s.val = 1 + a := sub_eq_iff_eq_add.mp hoff
-      _ = P.partner a := (add_comm (1 : ZMod (2 + M)) a).trans hpair.symm)
-
-/-- Delete positions zero and one after translating the actual first side
-to zero.  No occurrence or supporting vertex is identified. -/
-def cyclicSurvivorEquiv [NeZero M] : P.SurvivingSide a ≃ ZMod M where
-  toFun s := ((s.val - a).val - 2 : ℕ)
-  invFun b := ⟨a + ((b.val + 2 : ℕ) : ZMod (2 + M)), by
-    have hval := ZMod.val_natCast_of_lt (n := 2 + M)
-      (show b.val + 2 < 2 + M by have := b.val_lt; omega)
-    constructor
-    · intro h
-      have hz : a + (((b.val + 2 : ℕ) : ZMod (2 + M))) = a + 0 := by
-        simpa only [add_zero] using h
-      have hv := congrArg ZMod.val (add_left_cancel hz)
-      rw [hval, ZMod.val_zero] at hv
-      omega
-    · intro h
-      have hv := congrArg ZMod.val (add_left_cancel (h.trans hpair))
-      rw [hval, ZMod.val_one'' (by omega)] at hv
-      omega⟩
-  left_inv s := by
-    apply Subtype.ext
-    have hlow := P.cyclicSurvivor_offset_ge_two a hpair s
-    have hhigh := (s.val - a).val_lt
-    have hb : (s.val - a).val - 2 < M := by omega
-    change a + (((((s.val - a).val - 2 : ℕ) : ZMod M).val + 2 : ℕ) :
-      ZMod (2 + M)) = s.val
-    rw [ZMod.val_natCast_of_lt hb, Nat.sub_add_cancel hlow, ZMod.natCast_zmod_val]
-    abel
-  right_inv b := by
-    have hb : b.val + 2 < 2 + M := by have := b.val_lt; omega
-    change ((((a + (((b.val + 2 : ℕ) : ZMod (2 + M))) - a).val - 2 : ℕ) :
-      ZMod M)) = b
-    rw [add_sub_cancel_left, ZMod.val_natCast_of_lt hb]
-    simp only [Nat.add_sub_cancel, ZMod.natCast_zmod_val]
+/-- Translate the first deleted side to zero and read the remaining positions
+through the shifted embedding. -/
+def cyclicSurvivorEquiv [NeZero M] : P.SurvivingSide a ≃ ZMod M := by
+  let e := Equiv.ofInjective (cyclicSurvivorPosition (M := M))
+    (cyclicSurvivorPosition (M := M)).injective
+  refine ((Equiv.subRight a).subtypeEquiv (fun z => ?_)).trans e.symm
+  change (z ≠ a ∧ z ≠ P.partner a) ↔ z - a ∈ Set.range cyclicSurvivorPosition
+  have hzero : (z - a).val = 0 ↔ z = a := (ZMod.val_eq_zero _).trans sub_eq_zero
+  have hone : (z - a).val = 1 ↔ z = a + 1 :=
+    (ZMod.val_eq_one (by omega) _).trans (by rw [sub_eq_iff_eq_add, add_comm 1 a])
+  simp only [hpair, ne_eq, ← hzero, ← hone, cyclicSurvivorPosition_range, Set.mem_setOf_eq]
+  omega
 
 @[simp] theorem cyclicSurvivorEquiv_symm_val [NeZero M] (b : ZMod M) :
     ((P.cyclicSurvivorEquiv a hpair).symm b).val =
-      a + (((b.val + 2 : ℕ) : ZMod (2 + M))) := rfl
+      a + (((b.val + 2 : ℕ) : ZMod (2 + M))) := by
+  change ((b.val + 2 : ℕ) : ZMod (2 + M)) + a = _
+  exact add_comm _ _
 
 /-- The restricted original pairing in the literal coordinates of the
 smaller cyclic boundary. -/
@@ -99,7 +103,9 @@ theorem cyclicSurvivor_partner [NeZero M] (b : ZMod M) :
   rw [e.apply_symm_apply] at h
   have hh := congrArg (fun z => (e.symm z).val) h
   rw [e.symm_apply_apply] at hh
-  exact hh.symm
+  change (e.symm ((P.cyclicSurvivingPairing a hpair).partner b)).val =
+    P.partner (e.symm b).val at hh
+  simpa only [e, cyclicSurvivorEquiv_symm_val] using hh.symm
 
 /-- The prescribed successor is transported literally, including the wrap
 from the old last surviving side to the first surviving side. -/
@@ -125,11 +131,8 @@ theorem cyclicSurvivor_next [NeZero M]
     simp only [Nat.zero_add, Nat.cast_ofNat, add_assoc, one_add_one_eq_two]
   · rw [Nat.mod_eq_of_lt (show b.val + 1 < M by omega)]
     have hne : a + (((b.val + 1 + 2 : ℕ) : ZMod (2 + M))) ≠ a := by
-      intro h
-      have hzero : (((b.val + 1 + 2 : ℕ) : ZMod (2 + M))) = 0 :=
-        add_left_cancel (show a + _ = a + 0 by simpa only [add_zero] using h)
-      have hv := congrArg ZMod.val hzero
-      rw [ZMod.val_natCast_of_lt (by omega), ZMod.val_zero] at hv
+      simp only [ne_eq, add_eq_left, ZMod.natCast_eq_zero_iff, Nat.dvd_iff_mod_eq_zero,
+        Nat.mod_eq_of_lt (show b.val + 1 + 2 < 2 + M by omega)]
       omega
     rw [if_neg hne]
 
@@ -187,11 +190,8 @@ theorem graph_connected_of_cyclic_boundary {N : ℕ} [NeZero N]
     · exact S.connected_generator 0 (a, false)
   apply (Q.flagMap (cyclicNext N)).toMultigraph_connected
   rintro ⟨a, u⟩ ⟨b, v⟩
-  have h : a + ((b - a).val : ZMod N) = b := by
-    rw [ZMod.natCast_zmod_val]
-    abel
-  have middle : S.Connected (a, false) (b, false) := by
-    simpa only [h] using reachable a (b - a).val
+  have middle := reachable a (b - a).val
+  rw [ZMod.natCast_zmod_val, add_comm a (b - a), sub_add_cancel] at middle
   exact S.connected_trans (S.connected_symm (flip a u))
     (S.connected_trans middle (flip b v))
 
@@ -218,22 +218,6 @@ local instance : NeZero (2 + M) := ⟨by omega⟩
 
 variable (P : SignedPairing (ZMod (2 + M))) (a : ZMod (2 + M))
     (hpair : P.partner a = a + 1)
-
-/-- The actual surviving positions after the prefix pair, in increasing
-order in the translated boundary. -/
-def cyclicSurvivorPosition : ZMod M ↪ ZMod (2 + M) where
-  toFun x := ((x.val + 2 : ℕ) : ZMod (2 + M))
-  inj' x y h := by
-    apply ZMod.val_injective M
-    have hx : x.val + 2 < 2 + M := by have := x.val_lt; omega
-    have hy : y.val + 2 < 2 + M := by have := y.val_lt; omega
-    have hh := congrArg ZMod.val h
-    rw [ZMod.val_natCast_of_lt hx, ZMod.val_natCast_of_lt hy] at hh
-    omega
-
-@[simp] theorem cyclicSurvivorPosition_val (x : ZMod M) :
-    (cyclicSurvivorPosition x).val = x.val + 2 :=
-  ZMod.val_natCast_of_lt (by have := x.val_lt; omega)
 
 theorem cyclicSurvivorPosition_strict (x y : ZMod M) :
     (cyclicSurvivorPosition x).val < (cyclicSurvivorPosition y).val ↔
@@ -274,28 +258,23 @@ theorem noncrossing_of_cyclicSurvivor
     simp only [R, cyclicRotatedPairing_partner, zero_add, hpair, add_sub_cancel_left]
   have hone : R.partner 1 = 0 := by simpa only [hzero] using R.involutive 0
   have hv1 : (1 : ZMod (2 + M)).val = 1 := ZMod.val_one'' (by omega)
-  have survivor (z : ZMod (2 + M)) (hz : 2 ≤ z.val) :
-      ∃ x : ZMod M, cyclicSurvivorPosition x = z := by
-    have hzlt := z.val_lt
-    have hlt : z.val - 2 < M := by omega
-    refine ⟨((z.val - 2 : ℕ) : ZMod M), ZMod.val_injective _ ?_⟩
-    rw [cyclicSurvivorPosition_val, ZMod.val_natCast_of_lt hlt]
-    omega
   have hrot : ∀ b c, ¬ Crossing b (R.partner b) c (R.partner c) := by
     apply noncrossing_of_linear R.partner R.involutive
     intro b c ⟨hbc, hcp, hpp⟩
     have hb : 2 ≤ b.val := by
       by_contra! hsmall
       rcases (show b.val = 0 ∨ b.val = 1 by omega) with hz | ho
-      · have he : b = 0 := ZMod.val_injective _ (by simpa only [ZMod.val_zero] using hz)
-        subst b
+      · obtain rfl := (ZMod.val_eq_zero b).mp hz
         simp only [ZMod.val_zero, hzero, hv1] at hbc hcp
         omega
-      · have he : b = 1 := ZMod.val_injective _ (by simpa only [hv1] using ho)
-        subst b
+      · obtain rfl := (ZMod.val_eq_one (by omega) b).mp ho
         simp only [hone, ZMod.val_zero, Nat.not_lt_zero] at hcp
-    obtain ⟨x, rfl⟩ := survivor b hb
-    obtain ⟨y, rfl⟩ := survivor c (by omega)
+    obtain ⟨x, rfl⟩ : b ∈ Set.range (cyclicSurvivorPosition (M := M)) := by
+      rwa [cyclicSurvivorPosition_range]
+    obtain ⟨y, rfl⟩ : c ∈ Set.range (cyclicSurvivorPosition (M := M)) := by
+      rw [cyclicSurvivorPosition_range]
+      change 2 ≤ c.val
+      omega
     simp only [R, P.cyclicRotatedPairing_survivor a hpair, cyclicSurvivorPosition_val]
       at hbc hcp hpp
     exact hn x y (crossing_of_val_order (by omega) (by omega) (by omega))
@@ -373,58 +352,14 @@ theorem cyclic_edgeCount_mul_two :
     Nat.card_eq_fintype_card, ZMod.card] at h
   exact h
 
-/-- Both contour properties follow by removing the same actual leaf. -/
-theorem contour_conditions_of_tree {N : ℕ} [NeZero N] (P : SignedPairing (ZMod N))
-    (hconn : (P.flagMap (cyclicNext N)).toMultigraph.Connected)
-    (hdefect : (P.flagMap (cyclicNext N)).toMultigraph.defect = -1) :
-    (∀ a, P.transpose a ≠ P.transpose (P.partner a)) ∧
-      (∀ a c, ¬ Crossing a (P.partner a) c (P.partner c)) := by
-  have hcard := P.cyclic_edgeCount_mul_two
-  have hpos : 0 < N := NeZero.pos N
-  by_cases hsmall : N ≤ 3
-  · have hedge : (P.flagMap (cyclicNext N)).toMultigraph.edgeCount = 1 := by omega
-    refine ⟨fun a => ((P.leaf_corner_end_iff (cyclicNext N) a).mp
-      ((P.flagMap (cyclicNext N)).tree_oneEdge_r1_eq_r2 hconn hdefect hedge (a, true))).2, ?_⟩
-    intro a c h
-    have hd := (P.partner c - a).val_lt
-    unfold Crossing at h
-    omega
-  · obtain ⟨m, rfl⟩ : ∃ m : ℕ, N = 2 + m := Nat.exists_eq_add_of_le (by omega : 2 ≤ N)
-    letI : NeZero m := ⟨by omega⟩
-    let G := (P.flagMap (cyclicNext (2 + m))).toMultigraph
-    have hcard' : G.edgeCount * 2 = 2 + m := P.cyclic_edgeCount_mul_two
-    obtain ⟨v, hv⟩ := G.exists_degree_one_of_connected_of_defect_eq_neg_one
-      hconn hdefect (by omega)
-    have hhigh := G.exists_degree_ge_two_of_defect_eq_neg_one hdefect (by omega)
-    obtain ⟨D, _⟩ := (P.flagMap (cyclicNext (2 + m))).exists_leafData_of_degree_one
-      v hv hconn hhigh
-    obtain ⟨D, a, hc⟩ := D.exists_end_presentation
-    obtain ⟨hpair, hsign⟩ := D.signed_end_pair a hc
-    let e := cyclicSurvivorIncidence hpair D hc
-    obtain ⟨hs, hn⟩ := contour_conditions_of_tree (P.cyclicSurvivingPairing a hpair)
-      (e.connected_map (D.map_graph_connected hconn))
-      (e.defect_eq.symm.trans ((D.map_defect hconn).trans hdefect))
-    exact ⟨(cyclicSurvivingPairing_opposite_iff hpair).mpr ⟨hs, hsign⟩,
-      P.noncrossing_of_cyclicSurvivor a hpair hn⟩
-termination_by N
-decreasing_by omega
-
 private theorem defect_two_sides
     (Q : SignedPairing (ZMod 2))
     (hsign : ∀ a, Q.transpose a ≠ Q.transpose (Q.partner a)) :
     (Q.flagMap (cyclicNext 2)).toMultigraph.defect = -1 := by
   classical
   let G := (Q.flagMap (cyclicNext 2)).toMultigraph
-  have hpair : ∀ a : ZMod 2, Q.partner a = a + 1 := by
-    intro a
-    have ha := a.val_lt
-    have hp := (Q.partner a).val_lt
-    have hne : (Q.partner a).val ≠ a.val := by
-      intro h
-      exact Q.free a (ZMod.val_injective 2 h)
-    apply ZMod.val_injective 2
-    rw [ZMod.val_add, show (1 : ZMod 2).val = 1 from rfl]
-    omega
+  have hbits : ∀ a b : ZMod 2, b ≠ a → b = a + 1 := by decide
+  have hpair (a : ZMod 2) : Q.partner a = a + 1 := hbits a _ (Q.free a)
   have hmove : ∀ f, (Q.flagMap (cyclicNext 2)).r1 f =
       (Q.flagMap (cyclicNext 2)).r2 f := by
     rintro ⟨a, b⟩
@@ -438,62 +373,90 @@ private theorem defect_two_sides
     | true =>
         rw [Q.around_end, Q.across_of_opposite_sign a true (hsign a), hpair a]
         rfl
-  have hdegree : ∀ v : G.Vertex, G.degree v = 1 := by
-    intro v
-    obtain ⟨f, rfl⟩ := Quotient.exists_rep v
-    exact (Q.flagMap (cyclicNext 2)).degree_eq_one_of_r1_eq_r2 f (hmove f)
-  have hsum : (∑ v : G.Vertex, G.degree v) = Fintype.card G.Vertex := by
-    simp [hdegree]
+  have hdegree (v : G.Vertex) : G.degree v = 1 :=
+    Quotient.inductionOn v fun f =>
+      (Q.flagMap (cyclicNext 2)).degree_eq_one_of_r1_eq_r2 f (hmove f)
   have hh := G.handshaking
-  rw [hsum] at hh
-  have he : G.edgeCount = 1 := by
-    have h := Q.cyclic_edgeCount_mul_two
-    change G.edgeCount * 2 = 2 at h
-    omega
+  simp [hdegree] at hh
+  have he := Q.cyclic_edgeCount_mul_two
+  change G.edgeCount * 2 = 2 at he
   change (G.edgeCount : ℤ) - Fintype.card G.Vertex = -1
   omega
 
-/-- Removing an adjacent pair from a contour preserves its graph defect. -/
+private theorem exists_signed_adjacent_of_tree_or_contour
+    {m : ℕ} [NeZero m] (P : SignedPairing (ZMod (2 + m)))
+    (h : (P.flagMap (cyclicNext (2 + m))).toMultigraph.defect = -1 ∨
+      ((∀ a, P.transpose a ≠ P.transpose (P.partner a)) ∧
+        (∀ a c, ¬ Crossing a (P.partner a) c (P.partner c)))) :
+    ∃ a, P.partner a = a + 1 ∧ P.transpose a ≠ P.transpose (P.partner a) := by
+  rcases h with ht | ⟨hs, hn⟩
+  · let M := P.flagMap (cyclicNext (2 + m))
+    have he := P.cyclic_edgeCount_mul_two
+    change M.toMultigraph.edgeCount * 2 = 2 + m at he
+    have hm := NeZero.pos m
+    have hc := P.graph_connected_of_cyclic_boundary
+    obtain ⟨v, hv⟩ := M.toMultigraph.exists_degree_one_of_connected_of_defect_eq_neg_one
+      hc ht (by omega)
+    have hhigh := M.toMultigraph.exists_degree_ge_two_of_defect_eq_neg_one ht (by omega)
+    obtain ⟨D, _⟩ := M.exists_leafData_of_degree_one v hv hc hhigh
+    obtain ⟨D, a, ha⟩ := D.exists_end_presentation
+    exact ⟨a, D.signed_end_pair a ha⟩
+  · let T : Contour (2 + m) := ⟨P.partner, P.involutive, P.free, hn⟩
+    obtain ⟨a, ha⟩ := T.exists_adjacent_pair
+    refine ⟨a, ?_, hs a⟩
+    rw [← ZMod.natCast_zmod_val (P.partner a)]
+    change (P.partner a).val = a.val + 1 at ha
+    rw [ha, Nat.cast_add, Nat.cast_one, ZMod.natCast_zmod_val]
+
+/-- Deleting the same oppositely signed adjacent pair preserves both sides. -/
+theorem tree_iff_contour_conditions {N : ℕ} [NeZero N] (P : SignedPairing (ZMod N)) :
+    (P.flagMap (cyclicNext N)).toMultigraph.defect = -1 ↔
+      (∀ a, P.transpose a ≠ P.transpose (P.partner a)) ∧
+        (∀ a c, ¬ Crossing a (P.partner a) c (P.partner c)) := by
+  have he := P.cyclic_edgeCount_mul_two
+  have hpos := NeZero.pos N
+  by_cases hsmall : N ≤ 3
+  · have hn : N = 2 := by omega
+    subst N
+    refine ⟨fun ht => ⟨?_, ?_⟩, fun h => defect_two_sides P h.1⟩
+    · intro a
+      exact ((P.leaf_corner_end_iff (cyclicNext 2) a).mp
+        ((P.flagMap (cyclicNext 2)).tree_oneEdge_r1_eq_r2
+          P.graph_connected_of_cyclic_boundary ht (by omega) (a, true))).2
+    · intro a c h
+      have hd := (P.partner c - a).val_lt
+      unfold Crossing at h
+      omega
+  · obtain ⟨m, rfl⟩ : ∃ m : ℕ, N = 2 + m := Nat.exists_eq_add_of_le (by omega : 2 ≤ N)
+    letI : NeZero m := ⟨by omega⟩
+    by_cases h : (P.flagMap (cyclicNext (2 + m))).toMultigraph.defect = -1 ∨
+        ((∀ a, P.transpose a ≠ P.transpose (P.partner a)) ∧
+          (∀ a c, ¬ Crossing a (P.partner a) c (P.partner c)))
+    · obtain ⟨a, hpair, hs⟩ := exists_signed_adjacent_of_tree_or_contour P h
+      let D := P.endLeafData_of_cyclic_adjacent a hpair hs
+      let e := cyclicSurvivorIncidence hpair D (show D.c = (a, true) from rfl)
+      have hdef := (D.map_defect P.graph_connected_of_cyclic_boundary).symm.trans e.defect_eq
+      rw [hdef, cyclicSurvivingPairing_opposite_iff hpair, and_iff_left hs]
+      exact (tree_iff_contour_conditions (P.cyclicSurvivingPairing a hpair)).trans
+        (and_congr_right fun _ => ⟨P.noncrossing_of_cyclicSurvivor a hpair,
+          P.noncrossing_cyclicSurvivor a hpair⟩)
+    · tauto
+termination_by N
+decreasing_by omega
+
+theorem contour_conditions_of_tree {N : ℕ} [NeZero N] (P : SignedPairing (ZMod N))
+    (_hconn : (P.flagMap (cyclicNext N)).toMultigraph.Connected)
+    (hdefect : (P.flagMap (cyclicNext N)).toMultigraph.defect = -1) :
+    (∀ a, P.transpose a ≠ P.transpose (P.partner a)) ∧
+      (∀ a c, ¬ Crossing a (P.partner a) c (P.partner c)) :=
+  P.tree_iff_contour_conditions.mp hdefect
+
 theorem defect_eq_neg_one_of_contour_conditions {N : ℕ} [NeZero N]
     (P : SignedPairing (ZMod N))
     (hsign : ∀ a, P.transpose a ≠ P.transpose (P.partner a))
     (hn : ∀ a c, ¬ Crossing a (P.partner a) c (P.partner c)) :
-    (P.flagMap (cyclicNext N)).toMultigraph.defect = -1 := by
-  have hcard := P.cyclic_edgeCount_mul_two
-  have hpos : 0 < N := NeZero.pos N
-  by_cases hsmall : N ≤ 3
-  · have heq : N = 2 := by omega
-    subst N
-    exact defect_two_sides P hsign
-  · obtain ⟨m, rfl⟩ : ∃ m : ℕ, N = 2 + m := Nat.exists_eq_add_of_le (by omega : 2 ≤ N)
-    letI : NeZero m := ⟨by omega⟩
-    let T : Contour (2 + m) := ⟨P.partner, P.involutive, P.free, hn⟩
-    obtain ⟨a, ha⟩ := T.exists_adjacent_pair
-    have hpair : P.partner a = a + 1 := by
-      rw [← ZMod.natCast_zmod_val (P.partner a)]
-      change (P.partner a).val = a.val + 1 at ha
-      rw [ha, Nat.cast_add, Nat.cast_one, ZMod.natCast_zmod_val]
-    let D := P.endLeafData_of_cyclic_adjacent a hpair (hsign a)
-    let e := cyclicSurvivorIncidence hpair D (show D.c = (a, true) from rfl)
-    have hdef := defect_eq_neg_one_of_contour_conditions (P.cyclicSurvivingPairing a hpair)
-      ((cyclicSurvivingPairing_opposite_iff hpair).mp hsign).1
-      (P.noncrossing_cyclicSurvivor a hpair hn)
-    exact (D.map_defect P.graph_connected_of_cyclic_boundary).symm.trans
-      (e.defect_eq.trans hdef)
-termination_by N
-decreasing_by omega
-
-/-- The exact generic tree/contour acceptance criterion on a nonempty
-literal cyclic boundary.  Connectivity holds for every such pairing. -/
-theorem tree_iff_contour_conditions :
-    (P.flagMap (cyclicNext N)).toMultigraph.defect = -1 ↔
-      (∀ a, P.transpose a ≠ P.transpose (P.partner a)) ∧
-        (∀ a c, ¬ Crossing a (P.partner a) c (P.partner c)) := by
-  constructor
-  · intro h
-    exact P.contour_conditions_of_tree P.graph_connected_of_cyclic_boundary h
-  · rintro ⟨hsign, hn⟩
-    exact P.defect_eq_neg_one_of_contour_conditions hsign hn
+    (P.flagMap (cyclicNext N)).toMultigraph.defect = -1 :=
+  P.tree_iff_contour_conditions.mpr ⟨hsign, hn⟩
 
 end
 end GinibreProducts.Ribbon.SignedPairing

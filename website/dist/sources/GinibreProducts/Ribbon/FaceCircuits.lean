@@ -34,15 +34,11 @@ theorem normalizedStart_sameCycle_r1 (f : α) :
     O.boundaryStep.SameCycle (O.normalizedStart f) (O.normalizedStart (M.r1 f)) := by
   have hrefl := Equiv.Perm.SameCycle.refl O.boundaryStep (O.normalizedStart f)
   cases hf : O.endpoint f
-  · have h : O.normalizedStart (M.r1 f) = O.boundaryStep.symm (O.normalizedStart f) :=
-      Subtype.ext (by simp [normalizedStart, InvolutionPairColoring.start, O.corner, hf])
-    rw [h]
-    exact hrefl.symm_apply_right
-  · have h : O.normalizedStart (M.r1 f) = O.boundaryStep (O.normalizedStart f) :=
-      Subtype.ext (by simpa [normalizedStart, InvolutionPairColoring.start, O.corner, hf]
-        using (M.involutive0 f).symm)
-    rw [h]
-    exact hrefl.apply_right
+  · convert hrefl.symm_apply_right using 1
+    exact Subtype.ext (by simp [normalizedStart, InvolutionPairColoring.start, O.corner, hf])
+  · convert hrefl.apply_right using 1
+    exact Subtype.ext (by simpa [normalizedStart, InvolutionPairColoring.start, O.corner, hf]
+      using (M.involutive0 f).symm)
 
 theorem sameCycle_normalizedStart_of_face {f g : α} (h : M.faceSetoid f g) :
     O.boundaryStep.SameCycle (O.normalizedStart f) (O.normalizedStart g) := by

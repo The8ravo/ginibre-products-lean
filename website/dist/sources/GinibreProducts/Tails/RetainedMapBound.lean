@@ -34,18 +34,14 @@ private theorem card_matchings_mul_factorial_le (E : ℕ) :
 
 private noncomputable def matchingPerms (n : ℕ) : Finset (Equiv.Perm (Fin n)) := by
   classical
-  exact Finset.univ.filter fun σ => Function.Involutive σ ∧ ∀ i, σ i ≠ i
+  exact Finset.univ.image (fun M : Probability.PerfectMatching (Fin n) =>
+    Function.Involutive.toPerm M.partner M.involutive)
 
 private theorem matchingPerms_card_le (n : ℕ) :
     (matchingPerms n).card ≤ Fintype.card (Probability.PerfectMatching (Fin n)) := by
   classical
-  let encode (p : matchingPerms n) : Probability.PerfectMatching (Fin n) :=
-    ⟨p.1, (Finset.mem_filter.mp p.2).2.1, (Finset.mem_filter.mp p.2).2.2⟩
-  have he : Function.Injective encode := by
-    intro p q hpq
-    exact Subtype.ext (Equiv.ext fun i =>
-      congrArg (fun M : Probability.PerfectMatching (Fin n) => M.partner i) hpq)
-  simpa only [Fintype.card_coe] using Fintype.card_le_of_injective encode he
+  unfold matchingPerms
+  exact Finset.card_image_le.trans_eq Finset.card_univ
 
 private def connectedWithVertexCount (E s V : ℕ) :
     InvariantPredicate (Fin (2 * E)) s where
@@ -74,13 +70,6 @@ private noncomputable def labeledMap : RestrictedData (connectedWithVertexCount 
         (Nat.card_congr (flagIso A).vertexEquiv).symm).trans A.vertexCount⟩⟩
 
 end
-
-private def transportIsoTo {D : Type*} (p : Equiv.Perm D) (P Q : VertexPresentation.Data D)
-    (h : transportPresentation p P = Q) : FlagIso P.flagMap Q.flagMap where
-  equiv := flagChart p
-  map0 := h ▸ (transportIso p P).map0
-  map1 := h ▸ (transportIso p P).map1
-  map2 := h ▸ (transportIso p P).map2
 
 private theorem retainedCard_le_signedCard {E s V : ℕ} :
     Nat.card (RetainedClasses E s V) ≤ Nat.card (SignedMapClasses (connectedWithVertexCount E s V)) := by
@@ -125,8 +114,9 @@ theorem card_retainedClasses_le (E s V h : ℕ)
     rw [mem_rotationSet]
     exact M.2.2
   · intro M
-    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,
-      M.1.presentation.partner_involutive, M.1.presentation.partner_free⟩
+    exact Finset.mem_image.mpr
+      ⟨⟨M.1.presentation.partner, M.1.presentation.partner_involutive,
+        M.1.presentation.partner_free⟩, Finset.mem_univ _, Equiv.ext fun _ => rfl⟩
   · exact (Nat.mul_le_mul_right _ (matchingPerms_card_le _)).trans
       (card_matchings_mul_factorial_le E)
 

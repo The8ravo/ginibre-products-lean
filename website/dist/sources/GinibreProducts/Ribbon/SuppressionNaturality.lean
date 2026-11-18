@@ -30,9 +30,8 @@ def pullSuppressionAliveEquiv (D : N.LocalSuppressionData) :
 theorem pullSuppressionData_raw0 (D : N.LocalSuppressionData) (f : α) :
     e.equiv ((e.pullSuppressionData D).raw0 f) = D.raw0 (e.equiv f) := by
   classical
-  by_cases h : D.center (N.r0 (e.equiv f))
-  · simp [FlagMap.LocalSuppressionData.raw0, e.map0, e.map1, h]
-  · simp [FlagMap.LocalSuppressionData.raw0, e.map0, h]
+  simp only [FlagMap.LocalSuppressionData.raw0, pullSuppressionData_center, e.map0]
+  split <;> simp only [e.map0, e.map1]
 
 /-- The actual new endpoint, corner, and strip moves all commute with the chart. -/
 def pullSuppressionFlagIso (D : N.LocalSuppressionData) :
@@ -80,6 +79,7 @@ def pullSuppressionIncidence (E : FiniteMultigraph.SuppressionData N.toMultigrap
       (e.halfedgeEquiv.apply_eq_iff_eq_symm_apply (x := d) (y := E.right))
   left_external h := E.left_external ((e.supportingVertex_flip_pull_iff E.left E.center).mp h)
   right_external h := E.right_external ((e.supportingVertex_flip_pull_iff E.right E.center).mp h)
+
 
 theorem pullSuppressionIncidence_center (D : N.LocalSuppressionData)
     (E : FiniteMultigraph.SuppressionData N.toMultigraph)
@@ -134,21 +134,11 @@ theorem IsDegreeTwoSuppression.transfer
     intro A e hO
     let L' := e.pullSuppressionData L
     let E' := e.pullSuppressionIncidence E
-    have hcenter' : ∀ f, L'.center f ↔
-        (Quotient.mk A.map.vertexSetoid f : A.map.Vertex) = E'.center :=
-      e.pullSuppressionIncidence_center L E hcenter
-    let e' : FlagIso (A.suppress L').map (B.suppress L).map :=
-      e.pullSuppressionFlagIso L
-    have hO' : ∀ f,
-        (B.suppress L).orientation.endpoint (e'.equiv f) =
-          (A.suppress L').orientation.endpoint f := by
-      intro f
-      exact hO f.val
-    obtain ⟨D, u, hu, d, hd, hinc⟩ := ih (A.suppress L') e' hO'
-    refine ⟨D, (A.suppressionTransport L').trans u,
-      IsDegreeTwoSuppression.suppress A L' E' hcenter' u hu, d, hd, ?_⟩
-    intro f
-    exact congrArg Subtype.val (hinc f)
+    let e' : FlagIso (A.suppress L').map (B.suppress L).map := e.pullSuppressionFlagIso L
+    obtain ⟨D, u, hu, d, hd, hinc⟩ := ih (A.suppress L') e' (fun f => hO f.val)
+    exact ⟨D, (A.suppressionTransport L').trans u,
+      IsDegreeTwoSuppression.suppress A L' E' (e.pullSuppressionIncidence_center L E hcenter) u hu,
+      d, hd, fun f => congrArg Subtype.val (hinc f)⟩
 
 end
 end GinibreProducts.Ribbon.RibbonSuppressionTransport

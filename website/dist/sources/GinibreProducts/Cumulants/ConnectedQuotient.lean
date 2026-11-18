@@ -38,11 +38,8 @@ local instance {s : ℕ} (K : ℕ) (n : Fin s → ℕ) :
 
 /-- Remove the redundant proof that a trace face lies in the full face set. -/
 def fullTraceSlotEquiv {s : ℕ} (K : ℕ) (n : Fin s → ℕ) :
-    FullTraceFaceSlots K n ≃ MixedTraceSlots K n where
-  toFun := totalSlot
-  invFun x := ⟨⟨x.1, Finset.mem_univ _⟩, x.2⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
+    FullTraceFaceSlots K n ≃ MixedTraceSlots K n :=
+  Equiv.sigmaCongrLeft (β := TraceFaceSlots K n) (Equiv.subtypeUnivEquiv Finset.mem_univ)
 
 /-- Connectivity of an original trace matching means connectivity of its
 actual matching-edge relation on the marked faces. -/
@@ -63,14 +60,11 @@ instance traceConnectedMatchingFintype {s : ℕ} (K : ℕ) (n : Fin s → ℕ) :
 inverse partner-map identities supplied by actual matching transport. -/
 def fullTraceConnectedMatchingEquiv {s : ℕ} (K : ℕ) (n : Fin s → ℕ) :
     ConnectedMatching (TraceFaceSlots K n) (Finset.univ : Finset (Fin s)) ≃
-      TraceConnectedMatching K n where
-  toFun M := ⟨transportMatching (fullTraceSlotEquiv K n) M.1, by
-    unfold TraceMatchingConnected
+      TraceConnectedMatching K n :=
+  (perfectMatchingCongr (fullTraceSlotEquiv K n)).subtypeEquiv fun M => by
+    change Connected M ↔ Connected
+      (transportMatching (fullTraceSlotEquiv K n).symm (transportMatching (fullTraceSlotEquiv K n) M))
     rw [transportMatching_symm_transport]
-    exact M.2⟩
-  invFun M := ⟨transportMatching (fullTraceSlotEquiv K n).symm M.1, M.2⟩
-  left_inv M := Subtype.ext (transportMatching_symm_transport (fullTraceSlotEquiv K n) M.1)
-  right_inv M := Subtype.ext (transportMatching_transport_symm (fullTraceSlotEquiv K n) M.1)
 
 /-- The same proof-removal operation for independently chosen path labels. -/
 private def fullTraceLabelsEquiv {s : ℕ} (N K : ℕ) (n : Fin s → ℕ) :

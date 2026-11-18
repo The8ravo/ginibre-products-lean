@@ -191,11 +191,7 @@ theorem returnPoint_nextHit (p : Equiv.Perm α) (A : Set α) (x : A) :
 omit [Finite α] in
 theorem inverse_iterate_after {p : Equiv.Perm α} (x : α) {i n : ℕ}
     (hi : i ≤ n) : (p.symm^[i]) ((p^[n]) x) = (p^[n - i]) x := by
-  have heq : (p^[n]) x = (p^[i]) ((p^[n - i]) x) := by
-    rw [← Function.iterate_add_apply]
-    congr 1
-    omega
-  rw [heq]
+  conv_lhs => rw [← Nat.add_sub_of_le hi, Function.iterate_add_apply]
   exact (p.left_inv.iterate i) _
 
 omit [Finite α] in
@@ -289,14 +285,9 @@ omit hend in
 private theorem no_repeat {i j : ℕ} (hi : 0 < i) (hij : i < j) (hj : j ≤ n) :
     (p^[i]) b ≠ (p^[j]) b := by
   intro heq
-  have hcycle : (p^[j - i]) b = b := by
-    apply p.injective.iterate i
-    rw [← Function.iterate_add_apply]
-    have hsum : i + (j - i) = j := by omega
-    rw [hsum]
-    exact heq.symm
-  have hnot := hfirst.avoid (j - i) (by omega) (by omega)
-  exact hnot (hcycle.symm ▸ hb)
+  have hcycle : (p^[j - i]) b = b := p.injective.iterate i (by
+    simpa only [← Function.iterate_add_apply, Nat.add_sub_of_le hij.le] using heq.symm)
+  exact hfirst.avoid (j - i) (by omega) (by omega) (hcycle.symm ▸ hb)
 
 theorem gapPoint_injective :
     Function.Injective (gapPoint p A b a n hfirst hend) := by
@@ -324,15 +315,11 @@ theorem gapPoint_surjective :
   let i : Fin n := ⟨n - k - 1, by omega⟩
   refine ⟨i, ?_⟩
   apply Subtype.ext
-  have hxback : (p.symm^[k]) a = x.val := by
-    exact (congrArg (fun z : α => (p.symm^[k]) z) hk.symm).trans
-      ((p.left_inv.iterate k) x.val)
-  have hsplit : (p.symm^[k]) a = (p^[n - k]) b := by
-    rw [← hend]
-    exact inverse_iterate_after b hkn.le
   change (p^[i.val + 1]) b = x.val
-  have hi : i.val + 1 = n - k := by dsimp [i]; omega
-  rw [hi, ← hsplit, hxback]
+  rw [show i.val + 1 = n - k by dsimp [i]; omega,
+    ← inverse_iterate_after b hkn.le, hend]
+  conv_lhs => rw [← hk]
+  exact (p.left_inv.iterate k) x.val
 
 /-- The complete arrival fibre is one literal half-open/half-closed gap. -/
 noncomputable def gapEquiv : Fin n ≃ {x : α // Arrival p A x a} :=

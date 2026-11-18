@@ -97,11 +97,9 @@ lemma edgeScale_matchRatio {N K : ℕ} (hK : 0 < K) :
 lemma matchedPower_normalized_error {N K n : ℕ} (hN : 0 < N) (hK : 0 < K) :
     |(matchedPower K n : ℝ) / edgeScale N 1 - (n : ℝ) / edgeScale N K| <
       1 / edgeScale N 1 := by
-  have hsK := edgeScale_pos hN hK
   have hs1 := edgeScale_pos hN Nat.one_pos
   have hid : (matchRatio K * (n : ℝ)) / edgeScale N 1 = (n : ℝ) / edgeScale N K := by
-    rw [div_eq_div_iff hs1.ne' hsK.ne', ← edgeScale_matchRatio (N := N) hK]
-    ring
+    rw [← edgeScale_matchRatio (N := N) hK, mul_div_mul_left _ _ (matchRatio_pos hK).ne']
   rw [← hid, ← sub_div, abs_div, abs_of_pos hs1]
   exact div_lt_div_of_pos_right (matchedPower_error hK) hs1
 

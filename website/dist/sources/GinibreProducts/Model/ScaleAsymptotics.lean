@@ -1,4 +1,5 @@
 import GinibreProducts.Model.Scales
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Topology.Algebra.Order.Field
 import Mathlib.Tactic.Ring
 
@@ -35,11 +36,9 @@ lemma edgeScale_tendsto_atTop {K : ℕ → ℕ} (hK : sublinearFactors K) :
         (sublinearFactors_tendsto_reciprocal_ratio hK))
     filter_upwards [eventually_gt_atTop 0] with N hN
     exact ratio_sq_le_edgeScale_cube (hK.1 N hN)
-  apply tendsto_atTop.2
-  intro b
-  filter_upwards [hcube.eventually_ge_atTop (b ^ 3), eventually_gt_atTop 0] with N hb hN
-  exact le_of_pow_le_pow_left₀ (by norm_num : (3 : ℕ) ≠ 0)
-    (edgeScale_pos hN (hK.1 N hN)).le hb
+  refine ((tendsto_rpow_atTop (by norm_num : 0 < (3 : ℝ)⁻¹)).comp hcube).congr' ?_
+  filter_upwards [eventually_gt_atTop 0] with N hN
+  exact Real.pow_rpow_inv_natCast (edgeScale_pos hN (hK.1 N hN)).le (by decide)
 
 lemma edgeScale_inv_tendsto_zero {K : ℕ → ℕ} (hK : sublinearFactors K) :
     Tendsto (fun N : ℕ => (edgeScale N (K N))⁻¹) atTop (𝓝 0) :=

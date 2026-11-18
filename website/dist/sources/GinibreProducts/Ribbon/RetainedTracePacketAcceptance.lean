@@ -56,27 +56,17 @@ def canonicalIso : FlagIso P.suppression.terminal.map (presentation q).flagMap :
 
 theorem canonicalIso_suppressionMark (j : Fin s) :
     P.canonicalIso.equiv (P.suppressionMark j) = markedPresentationMarks q j := by
-  change (recovery hs q P.plan).iso.equiv
-    (P.suppression.toFrame.equiv (P.suppression.toFrame.equiv.symm
-      ((recovery hs q P.plan).marks j))) = _
-  rw [P.suppression.toFrame.equiv.apply_symm_apply]
-  exact (recovery hs q P.plan).mark_iso j
+  simpa only [canonicalIso, FlagIso.trans, Equiv.trans_apply, suppressionMark, Equiv.apply_symm_apply]
+    using (recovery hs q P.plan).mark_iso j
 
 theorem suppression_degreeTwoMarked (v : P.suppression.terminal.graph.Vertex)
     (hv : P.suppression.terminal.graph.degree v = 2) :
     ∃ j : Fin s, (Quotient.mk P.suppression.terminal.map.vertexSetoid
       (P.suppressionMark j) : P.suppression.terminal.map.Vertex) = v := by
-  have hw : (recovery hs q P.plan).terminal.graph.degree
-      (P.suppression.toFrame.vertexEquiv v) = 2 := by
-    exact (P.suppression.toFrame.degree_eq v).symm.trans hv
+  have hw := (P.suppression.toFrame.degree_eq v).symm.trans hv
   obtain ⟨j, hj⟩ := (recovery hs q P.plan).degreeTwoMarked _ hw
   refine ⟨j, P.suppression.toFrame.vertexEquiv.injective ?_⟩
-  rw [P.suppression.toFrame.vertexEquiv_mk]
-  change Quotient.mk (recovery hs q P.plan).terminal.map.vertexSetoid
-    (P.suppression.toFrame.equiv (P.suppression.toFrame.equiv.symm
-      ((recovery hs q P.plan).marks j))) = _
-  rw [P.suppression.toFrame.equiv.apply_symm_apply]
-  exact hj
+  simpa only [FlagIso.vertexEquiv_mk, suppressionMark, Equiv.apply_symm_apply] using hj
 
 /-- The prescribed retained mark is the actual image of the original peak corner. -/
 theorem coreIso_peakCorner_start (j : Fin s) :
@@ -89,24 +79,15 @@ theorem coreIso_peakCorner_start (j : Fin s) :
   let c := P.forests.traceHistory.transport.corners
     (Quotient.mk P.forests.ribbon.map.cornerSetoid
       (tracePeakMark K P.powers j (NeZero.pos K) (P.powers_pos j)))
-  let a : (ribbon q P.plan).orientation.StartFlag :=
-    ⟨P.forests.coreIso.equiv
-      (P.forests.traceHistory.terminal.orientation.cornerStartEquiv c).val,
-      (P.forests.coreIso_endpoint _).trans
-        (P.forests.traceHistory.terminal.orientation.cornerStartEquiv c).property⟩
-  have hc : (ribbon q P.plan).orientation.cornerStartEquiv.symm a =
-      (ribbon q P.plan).orientation.cornerStartEquiv.symm ((frame hs q P.plan).mark j) := by
-    change Quotient.mk (ribbon q P.plan).map.cornerSetoid
-      (P.forests.coreIso.equiv
-        (P.forests.traceHistory.terminal.orientation.cornerStartEquiv c).val) = _
-    rw [← FlagIso.cornerEquiv_mk]
-    have hstart := P.forests.traceHistory.terminal.orientation.cornerStartEquiv.symm_apply_apply c
-    change (Quotient.mk P.forests.traceHistory.terminal.map.cornerSetoid
-      (P.forests.traceHistory.terminal.orientation.cornerStartEquiv c).val :
-        P.forests.traceHistory.terminal.map.Corner) = c at hstart
-    rw [hstart]
-    exact P.forests.traceHistory_marked_corner j
-  exact congrArg Subtype.val ((ribbon q P.plan).orientation.cornerStartEquiv.symm.injective hc)
+  let O := P.forests.traceHistory.terminal.orientation
+  let Q := (ribbon q P.plan).orientation
+  let e := P.forests.coreIso.orientedStartEquiv O Q P.forests.coreIso_endpoint
+  change (e (O.cornerStartEquiv c)).val = _
+  refine congrArg Subtype.val (Q.cornerStartEquiv.symm.injective ?_)
+  change Quotient.mk (ribbon q P.plan).map.cornerSetoid
+    (P.forests.coreIso.equiv (O.cornerStartEquiv c).val) = _
+  rw [← FlagIso.cornerEquiv_mk, ← FaceOrientation.cornerStartEquiv_symm_apply, Equiv.symm_apply_apply]
+  exact P.forests.traceHistory_marked_corner j
 
 theorem suppression_mark_preserved (j : Fin s) :
     P.suppression.transport.inclusion (P.suppressionMark j) =
@@ -116,11 +97,8 @@ theorem suppression_mark_preserved (j : Fin s) :
             (tracePeakMark K P.powers j (NeZero.pos K) (P.powers_pos j))))).val := by
   apply P.forests.coreIso.equiv.injective
   rw [P.suppression.inclusion, P.coreIso_peakCorner_start]
-  change (recovery hs q P.plan).transport.inclusion
-    (P.suppression.toFrame.equiv (P.suppression.toFrame.equiv.symm
-      ((recovery hs q P.plan).marks j))) = _
-  rw [P.suppression.toFrame.equiv.apply_symm_apply,
-    (recovery hs q P.plan).inclusion_eq, (recovery hs q P.plan).mark_iso j]
+  rw [suppressionMark, Equiv.apply_symm_apply, (recovery hs q P.plan).inclusion_eq,
+    (recovery hs q P.plan).mark_iso j]
   rfl
 
 theorem classIndex_eq :

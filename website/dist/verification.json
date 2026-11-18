@@ -1,8 +1,8 @@
 {
   "status": "incrementally-verified",
-  "checkedUtc": "2026-11-10T23:09:15Z",
+  "checkedUtc": "2026-11-18T15:29:12Z",
   "compilerExitCode": 0,
-  "modulesVerified": 254,
+  "modulesVerified": 239,
   "auditedClosedTargets": 2,
   "permittedAxioms": [
     "Classical.choice",
@@ -11,7 +11,7 @@
   ],
   "mathlibRevision": "520045ab14e26149ee970e2e617ca04b09bde5d6",
   "sourceClosureFreshlyBuilt": false,
-  "modulesReused": 225,
+  "modulesReused": 166,
   "warningsAsErrors": true,
   "warningCount": 0,
   "literalStatementChecksPassed": true,

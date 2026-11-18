@@ -27,11 +27,6 @@ theorem edgeTransitionCorner_reverse_left {K : ℕ} (s t : EdgeState K) :
   rcases t with ⟨j, b⟩
   cases a <;> cases b <;> rfl
 
-private theorem derivative_bivariateUMap (f : PowerSeries R) :
-    derivative (PowerSeries R) (bivariateUMap f) = bivariateUMap (derivative R f) := by
-  ext n j
-  simp [bivariateUMap, coeff_derivative, coeff_map]
-
 private theorem eulerU_sideFactors (f g : PowerSeries R) :
     X * derivative (PowerSeries R) (bivariateUMap f * bivariateVMap g) =
       bivariateUMap (X * derivative R f) * bivariateVMap g := by

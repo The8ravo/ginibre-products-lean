@@ -94,12 +94,8 @@ theorem distinctMarks_result
   obtain ⟨t, hm⟩ := red.transport
   intro i j hij hface
   apply hdistinct i j hij
-  apply Quotient.exact
-  apply t.faces.injective
-  have hi := t.face_inclusion (marksC i)
-  have hj := t.face_inclusion (marksC j)
-  rw [hm] at hi hj
-  exact hi.trans ((Quotient.sound hface).trans hj.symm)
+  exact Quotient.exact (t.faces.injective (by
+    simpa only [← hm i, ← hm j, t.face_inclusion] using Quotient.sound hface))
 
 theorem everyFaceMarked_result
     (red : MarkedFlagSuppressionReduction B marks C marksC)
@@ -108,12 +104,8 @@ theorem everyFaceMarked_result
   obtain ⟨t, hm⟩ := red.transport
   intro f
   obtain ⟨j, hj⟩ := hcover (t.inclusion f)
-  refine ⟨j, Quotient.exact ?_⟩
-  have h := congrArg t.faces (Quotient.sound hj)
-  rw [t.face_inclusion] at h
-  have hmj := t.face_inclusion (marksC j)
-  rw [hm] at hmj
-  exact h.trans hmj
+  exact ⟨j, Quotient.exact (by
+    simpa only [← hm j, t.face_inclusion] using congrArg t.faces (Quotient.sound hj))⟩
 
 /-- The retained supporting vertices are exactly the old high vertices
 and the vertices carrying the indexed marked corners. -/
@@ -166,15 +158,8 @@ theorem exists_markPreserving_suppression {s : ℕ} (B : FiniteOrientedRibbon)
   by_cases hmarked : ∀ v : B.graph.Vertex, B.graph.degree v = 2 →
       ∃ j : Fin s, (Quotient.mk B.map.vertexSetoid (marks j) : B.map.Vertex) = v
   · exact ⟨B, marks, .refl B marks, hmarked⟩
-  · have hex : ∃ v : B.graph.Vertex, B.graph.degree v = 2 ∧
-        ∀ j : Fin s, (Quotient.mk B.map.vertexSetoid (marks j) : B.map.Vertex) ≠ v := by
-      by_contra hn
-      apply hmarked
-      intro v hv
-      by_contra hnone
-      apply hn
-      exact ⟨v, hv, fun j hj => hnone ⟨j, hj⟩⟩
-    obtain ⟨v, hv, hunmarked⟩ := hex
+  · push Not at hmarked
+    obtain ⟨v, hv, hunmarked⟩ := hmarked
     let j : Fin s := ⟨0, hs⟩
     have hother : ∃ w : B.graph.Vertex, w ≠ v :=
       ⟨Quotient.mk B.map.vertexSetoid (marks j), hunmarked j⟩

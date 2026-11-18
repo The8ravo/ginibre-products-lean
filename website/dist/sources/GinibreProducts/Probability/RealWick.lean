@@ -215,15 +215,10 @@ theorem integral_coordinateProduct_eq_sum_matchings
 @[simp] theorem integral_coordinate_sq
     {Coord : Type*} [Fintype Coord] (c : Coord) :
     (∫ w : FiniteGaussianSample Coord, w c ^ 2 ∂finiteGaussianLaw Coord) = 1 := by
-  have hLaw : HasLaw (fun w : FiniteGaussianSample Coord => w c)
-      (gaussianReal 0 1) (finiteGaussianLaw Coord) :=
-    ⟨(measurable_pi_apply c).aemeasurable, finiteGaussianLaw_map_coord c⟩
-  calc
-    (∫ w : FiniteGaussianSample Coord, w c ^ 2 ∂finiteGaussianLaw Coord) =
-        ∫ x : ℝ, x ^ 2 ∂gaussianReal 0 1 := by
-      simpa only [Function.comp_def] using
-        hLaw.integral_comp (f := fun x : ℝ => x ^ 2) (by fun_prop)
-    _ = 1 := by simpa using integral_pow_standardGaussian_recurrence 0
+  have h : (∫ x : ℝ, x ^ 2 ∂gaussianReal 0 1) = 1 := by
+    simpa using integral_pow_standardGaussian_recurrence 0
+  rwa [← finiteGaussianLaw_map_coord c, integral_map (measurable_pi_apply c).aemeasurable
+    (by fun_prop)] at h
 
 end
 end GinibreProducts.Probability

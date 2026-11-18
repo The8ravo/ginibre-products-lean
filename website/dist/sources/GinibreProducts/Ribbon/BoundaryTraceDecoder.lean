@@ -2,7 +2,7 @@ import GinibreProducts.Ribbon.BoundaryEnumeration
 import Mathlib.Logic.Equiv.Fin.Rotate
 import Mathlib.Data.Fintype.BigOperators
 import GinibreProducts.Ribbon.BoundaryExpansionLetters
-import GinibreProducts.Ribbon.BoundaryExpansionIntervals
+import GinibreProducts.Ribbon.BoundaryExpansionReturn
 import GinibreProducts.Ribbon.TraceWordReconstruction
 import GinibreProducts.Probability.TraceSlotLayers
 import Mathlib.Logic.Equiv.Basic
@@ -30,19 +30,15 @@ theorem phase_symm (p : Equiv.Perm α) (phase : α → ZMod (2 * K))
     (hstep : ∀ x, phase (p x) = phase x + 1) (x : α) :
     phase (p.symm x) = phase x - 1 := by
   apply (eq_sub_iff_add_eq).mpr
-  have h := hstep (p.symm x)
-  rw [p.apply_symm_apply] at h
-  exact h.symm
+  simpa only [p.apply_symm_apply] using (hstep (p.symm x)).symm
 
 omit [NeZero K] in
 theorem phase_symm_iterate (p : Equiv.Perm α) (phase : α → ZMod (2 * K))
     (hstep : ∀ x, phase (p x) = phase x + 1) (x : α) (n : ℕ) :
     phase ((p.symm^[n]) x) = phase x - (n : ZMod (2 * K)) := by
-  induction n with
-  | zero => simp only [Function.iterate_zero, id_eq, Nat.cast_zero, sub_zero]
-  | succ n ih =>
-      rw [Function.iterate_succ_apply', phase_symm p phase hstep, ih,
-        Nat.cast_add, Nat.cast_one, sub_add_eq_sub_sub]
+  apply eq_sub_iff_add_eq.mpr
+  exact (phase_iterate p phase hstep ((p.symm^[n]) x) n).symm.trans
+    (congrArg phase ((p.right_inv.iterate n) x))
 
 /-- A chosen top occurrence determines its own original zero-phase start. -/
 def markedStart (p : Equiv.Perm α) (distance : ℕ) (mark : α) : α :=
@@ -157,45 +153,6 @@ private theorem finCongr_rotate {m n : ℕ} (h : m = n) (i : Fin m) :
   subst n
   rfl
 
-section Circuit
-
-variable [Fintype α] [NeZero K]
-variable (p : Equiv.Perm α) (root : α) (phase : α → ZMod (2 * K))
-variable (hstep : ∀ x, phase (p x) = phase x + 1)
-variable (hcycle : ∀ x y : α, p.SameCycle x y) (hroot : phase root = 0)
-
-private def circuitOccurrenceEquiv :
-    Fin (traceLetters K (BoundaryPhaseWord.topCount phase)).length ≃ α :=
-  (finCongr ((length_traceLetters K _).trans
-    (BoundaryPhaseWord.card_eq_twice_mul_topCount p phase hstep).symm)).trans
-    (BoundaryPhaseWord.indexEquiv p root hcycle)
-
-private theorem circuitOccurrenceEquiv_apply
-    (i : Fin (traceLetters K (BoundaryPhaseWord.topCount phase)).length) :
-    circuitOccurrenceEquiv p root phase hstep hcycle i = (p^[i.val]) root := by
-  rw [circuitOccurrenceEquiv, Equiv.trans_apply, BoundaryPhaseWord.indexEquiv_apply]
-  rfl
-
-private theorem circuitOccurrenceEquiv_next
-    (i : Fin (traceLetters K (BoundaryPhaseWord.topCount phase)).length) :
-    circuitOccurrenceEquiv p root phase hstep hcycle
-        (finRotate (traceLetters K (BoundaryPhaseWord.topCount phase)).length i) =
-      p (circuitOccurrenceEquiv p root phase hstep hcycle i) := by
-  simp only [circuitOccurrenceEquiv, Equiv.trans_apply, finCongr_rotate,
-    BoundaryPhaseWord.indexEquiv_next]
-
-include hroot in
-private theorem circuitOccurrenceEquiv_letter
-    (letter : α → MatrixLetter K)
-    (hletter : ∀ x, letter x = ginibreLetter K (phase x))
-    (i : Fin (traceLetters K (BoundaryPhaseWord.topCount phase)).length) :
-    letter (circuitOccurrenceEquiv p root phase hstep hcycle i) =
-      (traceLetters K (BoundaryPhaseWord.topCount phase)).get i := by
-  rw [traceLetters_get_eq_ginibreLetter, hletter, circuitOccurrenceEquiv_apply,
-    BoundaryPhaseWord.phase_iterate p phase hstep, hroot, zero_add]
-
-end Circuit
-
 namespace Data
 
 variable {p : Equiv.Perm α} (D : Data p K s)
@@ -253,21 +210,21 @@ theorem card_face (j : Fin s) : Fintype.card (D.Face j) = 2 * K * D.powers j :=
 /-- Exact positions in this labelled face, starting at the inverse-shifted mark. -/
 def faceOccurrenceEquiv (j : Fin s) :
     Fin (traceLetters K (D.powers j)).length ≃ D.Face j :=
-  circuitOccurrenceEquiv (D.next j) (D.start j) (D.facePhase j)
-    (D.facePhase_next j) (D.cycle j)
+  (finCongr ((length_traceLetters K _).trans (D.card_face j).symm)).trans
+    (BoundaryPhaseWord.indexEquiv (D.next j) (D.start j) (D.cycle j))
 
 theorem faceOccurrenceEquiv_apply (j : Fin s)
     (i : Fin (traceLetters K (D.powers j)).length) :
-    D.faceOccurrenceEquiv j i = ((D.next j)^[i.val]) (D.start j) :=
-  circuitOccurrenceEquiv_apply (D.next j) (D.start j) (D.facePhase j)
-    (D.facePhase_next j) (D.cycle j) i
+    D.faceOccurrenceEquiv j i = ((D.next j)^[i.val]) (D.start j) := by
+  rw [faceOccurrenceEquiv, Equiv.trans_apply, BoundaryPhaseWord.indexEquiv_apply]
+  rfl
 
 theorem faceOccurrenceEquiv_next (j : Fin s)
     (i : Fin (traceLetters K (D.powers j)).length) :
     D.faceOccurrenceEquiv j (finRotate (traceLetters K (D.powers j)).length i) =
-      D.next j (D.faceOccurrenceEquiv j i) :=
-  circuitOccurrenceEquiv_next (D.next j) (D.start j) (D.facePhase j)
-    (D.facePhase_next j) (D.cycle j) i
+      D.next j (D.faceOccurrenceEquiv j i) := by
+  simp only [faceOccurrenceEquiv, Equiv.trans_apply, finCongr_rotate,
+    BoundaryPhaseWord.indexEquiv_next]
 
 /-- Combine the actual per-face charts without changing their labels. -/
 def occurrences : MixedTraceSlots K D.powers ≃ α :=
@@ -294,10 +251,11 @@ theorem occurrences_letter (P : SignedPairing α) (color : α → Fin K)
     (color (D.occurrences t), P.transpose (D.occurrences t)) =
       slotLetter K D.powers t := by
   rcases t with ⟨j, i⟩
-  exact circuitOccurrenceEquiv_letter (D.next j) (D.start j) (D.facePhase j)
-    (D.facePhase_next j) (D.cycle j) (D.phase_start j)
-      (fun x : D.Face j => (color x.val, P.transpose x.val))
-      (fun x => hletter x.val) i
+  change (color (D.faceOccurrenceEquiv j i).val, P.transpose (D.faceOccurrenceEquiv j i).val) =
+    (traceLetters K (D.powers j)).get i
+  rw [traceLetters_get_eq_ginibreLetter, hletter, faceOccurrenceEquiv_apply]
+  change ginibreLetter K (D.facePhase j (((D.next j)^[i.val]) (D.start j))) = _
+  rw [BoundaryPhaseWord.phase_iterate (D.next j) _ (D.facePhase_next j), D.phase_start, zero_add]
 
 /-- The chart is constructed from the literal orbit and local phase letters. -/
 def traceWordChart (P : SignedPairing α) (color : α → Fin K)
@@ -324,9 +282,9 @@ theorem slots_label (P : SignedPairing α) (color : α → Fin K)
   exact (D.faceOccurrenceEquiv j i).property.symm
 
 theorem mark_index_lt (j : Fin s) : K < (traceLetters K (D.powers j)).length := by
-  have hmul : K ≤ K * D.powers j := Nat.le_mul_of_pos_right K (D.powers_pos j)
-  have hK := NeZero.pos K
   rw [length_traceLetters, Nat.mul_assoc]
+  have hK := NeZero.pos K
+  have hmul := Nat.le_mul_of_pos_right K (D.powers_pos j)
   omega
 
 def markSlot (j : Fin s) : MixedTraceSlots K D.powers :=
@@ -373,21 +331,17 @@ theorem boundaryExpand_sameCycle_of_core_sameCycle [Finite α]
     (i : Fin (ℓ a + 1)) (j : Fin (ℓ b + 1)) :
     (boundaryExpandNext ℓ next).SameCycle (⟨a, i⟩ : BoundarySlots ℓ) ⟨b, j⟩ := by
   obtain ⟨n, hn⟩ := h.exists_nat_pow_eq
-  have hi : (next^[n]) a = b := by simpa only [Equiv.Perm.coe_pow] using hn
-  have main : ∀ m : ℕ, (boundaryExpandNext ℓ next).SameCycle
+  rw [Equiv.Perm.coe_pow] at hn
+  subst b
+  have reach (m : ℕ) : (boundaryExpandNext ℓ next).SameCycle
       (⟨a, 0⟩ : BoundarySlots ℓ) ⟨(next^[m]) a, 0⟩ := by
-    intro m
     induction m with
-    | zero => exact Equiv.Perm.SameCycle.refl _ _
+    | zero => exact .rfl
     | succ m ih =>
-        rw [Function.iterate_succ_apply']
-        exact ih.trans (decoder_first_sameCycle_next ℓ next ((next^[m]) a))
-  have hab : (boundaryExpandNext ℓ next).SameCycle
-      (⟨a, 0⟩ : BoundarySlots ℓ) ⟨b, 0⟩ := by
-    cases hi
-    exact main n
+      rw [Function.iterate_succ_apply']
+      exact ih.trans (decoder_first_sameCycle_next ℓ next ((next^[m]) a))
   exact (decoder_first_sameCycle_slot ℓ next a i).symm.trans
-    (hab.trans (decoder_first_sameCycle_slot ℓ next b j))
+    ((reach n).trans (decoder_first_sameCycle_slot ℓ next _ j))
 
 theorem boundaryExpand_label_next (ℓ : α → ℕ) (next : Equiv.Perm α)
     (label : α → Fin s) (hlabel : ∀ a, label (next a) = label a)
@@ -440,11 +394,6 @@ private theorem chart_ext {α : Type*} {K s : ℕ} {n : Fin s → ℕ}
 
 end TraceWordChart
 
-private theorem mixedTraceSlot_ext {K s : ℕ} {n : Fin s → ℕ}
-    {t u : MixedTraceSlots K n}
-    (hface : t.1 = u.1) (hval : t.2.val = u.2.val) : t = u :=
-  Sigma.ext hface ((Fin.heq_ext_iff (congrArg (fun j => (traceLetters K (n j)).length) hface)).mpr hval)
-
 namespace BoundaryTraceDecoder.Data
 
 variable {α : Type*} {K s : ℕ} [Fintype α] [NeZero K]
@@ -495,13 +444,8 @@ theorem traceWordChart_heq_of_chart {n : Fin s → ℕ}
     HEq (D.traceWordChart P color hletter) C := by
   have hpowers := D.powers_eq_of_chart C hlabel
   subst n
-  have hchart : D.traceWordChart P color hletter = C :=
-    D.traceWordChart_eq_of_marks hletter C (by
-      intro j
-      apply mixedTraceSlot_ext
-      · exact (hlabel (D.mark j)).trans (D.mark_label j)
-      · exact hmarks j)
-  exact heq_of_eq hchart
+  refine heq_of_eq (D.traceWordChart_eq_of_marks hletter C fun j => ?_)
+  exact mixedTraceSlots_ext ((hlabel (D.mark j)).trans (D.mark_label j)) (hmarks j)
 
 end BoundaryTraceDecoder.Data
 end

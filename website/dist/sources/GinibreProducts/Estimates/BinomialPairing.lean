@@ -1,10 +1,12 @@
-import GinibreProducts.Estimates.BinomialCDF
+import Mathlib.Probability.Distributions.Binomial
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.MeasureTheory.Measure.Real
 import Mathlib.Tactic
 
 /-!
-Finite comparisons between the two sides of the central binomial plateau in
-the one-face cycle law.  The trial count is `(K+1)n-1`, so the masses at
-`n-1` and `n` are exactly equal.
+The binomial law in the one-face cycle contribution. The trial count is
+`(K + 1) * n - 1`, so the two masses at `n - 1` and `n` are equal. The
+finite comparisons around these masses give the uniform binomial limit.
 -/
 
 set_option autoImplicit false
@@ -12,6 +14,75 @@ set_option autoImplicit false
 namespace GinibreProducts
 
 noncomputable section
+
+/-- Number of Bernoulli trials in the one-face cycle identity. -/
+def cycleTrials (K n : ℕ) : ℕ := (K + 1) * n - 1
+
+/-- Success probability for the one-face cycle binomial law. -/
+def cycleSuccessProb (K : ℕ) : unitInterval :=
+  ⟨(1 : ℝ) / (K + 1), by
+    constructor
+    · positivity
+    · apply (div_le_iff₀ (by positivity : (0 : ℝ) < K + 1)).2
+      have : (0 : ℝ) ≤ K := Nat.cast_nonneg K
+      linarith⟩
+
+/-- The actual binomial measure used by the one-face cycle identity. -/
+def cycleBinomialLaw (K n : ℕ) : MeasureTheory.Measure ℕ :=
+  ProbabilityTheory.binomial (cycleTrials K n) (cycleSuccessProb K)
+
+/-- The real mass of a singleton, as a finite algebraic expression. -/
+def cycleBinomialMass (K n j : ℕ) : ℝ :=
+  ((cycleTrials K n).choose j : ℝ) *
+    ((cycleSuccessProb K : unitInterval) : ℝ) ^ j *
+    (1 - ((cycleSuccessProb K : unitInterval) : ℝ)) ^ (cycleTrials K n - j)
+
+/-- The central CDF, including exactly the outcomes `0, …, n - 2`.
+For `n = 1` the event is empty. -/
+def cycleBinomialCDF (K n : ℕ) : ℝ :=
+  (cycleBinomialLaw K n).real (Set.Iio (n - 1))
+
+@[simp] lemma cycleSuccessProb_coe (K : ℕ) :
+    ((cycleSuccessProb K : unitInterval) : ℝ) = (1 : ℝ) / (K + 1) := rfl
+
+lemma cycleBinomialMass_eq_measureReal (K n j : ℕ) :
+    cycleBinomialMass K n j = (cycleBinomialLaw K n).real {j} := by
+  exact (ProbabilityTheory.binomial_real_singleton
+    (cycleTrials K n) j (cycleSuccessProb K)).symm
+
+lemma cycleBinomialMass_nonneg (K n j : ℕ) :
+    0 ≤ cycleBinomialMass K n j := by
+  rw [cycleBinomialMass_eq_measureReal]
+  exact MeasureTheory.measureReal_nonneg
+
+/-- The measured CDF is exactly the finite sum in the manuscript.  This also
+handles `n = 1`, when the sum and the event are both empty. -/
+lemma cycleBinomialCDF_eq_sum (K n : ℕ) :
+    cycleBinomialCDF K n =
+      ∑ j ∈ Finset.range (n - 1), cycleBinomialMass K n j := by
+  letI : MeasureTheory.IsProbabilityMeasure (cycleBinomialLaw K n) := by
+    unfold cycleBinomialLaw
+    infer_instance
+  have hset : (↑(Finset.range (n - 1)) : Set ℕ) = Set.Iio (n - 1) := by
+    ext j
+    simp
+  rw [cycleBinomialCDF, ← hset,
+    ← MeasureTheory.sum_measureReal_singleton (Finset.range (n - 1))]
+  exact Finset.sum_congr rfl fun j _ => (cycleBinomialMass_eq_measureReal K n j).symm
+
+/-- All the masses sum to one, with the support endpoint made explicit. -/
+lemma cycleBinomialMass_sum (K n : ℕ) :
+    (∑ j ∈ Finset.range (cycleTrials K n + 1), cycleBinomialMass K n j) = 1 := by
+  let p : ℝ := (cycleSuccessProb K : unitInterval)
+  let T := cycleTrials K n
+  simpa only [cycleBinomialMass, mul_assoc, mul_comm, mul_left_comm, add_sub_cancel, one_pow, p, T] using
+    (add_pow p (1 - p) T).symm
+
+/-- The exact uniform triangular-family target. -/
+def UniformCycleBinomialHalf : Prop :=
+  ∀ ε : ℝ, 0 < ε →
+    ∀ᶠ n : ℕ in Filter.atTop, ∀ K : ℕ, 0 < K →
+      |cycleBinomialCDF K n - (1 / 2 : ℝ)| < ε
 
 private lemma cycleTrials_eq {K n : ℕ} (hn : 0 < n) :
     cycleTrials K n = K * n + (n - 1) := by

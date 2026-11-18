@@ -3,6 +3,7 @@ import Mathlib.Logic.Relation
 import Mathlib.Data.Fintype.Card
 import Mathlib.Data.Fintype.Option
 import Mathlib.SetTheory.Cardinal.NatCard
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Lean.Elab.Tactic.Omega
 
 /-!
@@ -267,42 +268,27 @@ theorem alternatingCycleCount_insertAt (η π : PerfectMatching S) (x : S) :
       alternatingCycleCount η π :=
   (Nat.card_congr (insertAtComponentEquiv η π x)).symm
 
-/-- Choose two distinct flags in each alternating component: a representative
-and its partner in the first matching. -/
-def componentPairFlag (η π : PerfectMatching S)
-    (q : AlternatingComponent η π × Bool) : S :=
-  if q.2 then η.partner (Quotient.out q.1) else Quotient.out q.1
-
-theorem componentPairFlag_quotient (η π : PerfectMatching S)
-    (q : AlternatingComponent η π × Bool) :
-    Quotient.mk (alternatingSetoid η π) (componentPairFlag η π q) = q.1 := by
-  rcases q with ⟨q, b⟩
-  cases b
-  · exact Quotient.out_eq q
-  · exact (Quotient.sound (alternatingRelated_symm _ _
-      (alternatingRelated_left η π (Quotient.out q)))).trans (Quotient.out_eq q)
-
-theorem componentPairFlag_injective (η π : PerfectMatching S) :
-    Function.Injective (componentPairFlag η π) := by
-  rintro ⟨q, b⟩ ⟨r, c⟩ h
-  have hqr : q = r := by
-    change @Eq (Quotient (alternatingSetoid η π)) q r
-    simpa only [componentPairFlag_quotient] using
-      congrArg (Quotient.mk (alternatingSetoid η π)) h
-  subst r
-  cases b <;> cases c
-  · rfl
-  · exact (η.no_fixed (Quotient.out q) (by simpa [componentPairFlag] using h.symm)).elim
-  · exact (η.no_fixed (Quotient.out q) (by simpa [componentPairFlag] using h)).elim
-  · rfl
-
 /-- Every alternating component contains at least two slots. -/
 theorem two_mul_alternatingCycleCount_le_card (η π : PerfectMatching S)
     [Finite S] :
     2 * alternatingCycleCount η π ≤ Nat.card S := by
-  have h := Nat.card_le_card_of_injective (componentPairFlag η π)
-    (componentPairFlag_injective η π)
-  simpa [alternatingCycleCount, Nat.card_prod, Nat.mul_comm] using h
+  classical
+  letI := Fintype.ofFinite S
+  let q : S → AlternatingComponent η π := Quotient.mk _
+  letI : Fintype (AlternatingComponent η π) := Fintype.ofSurjective q Quotient.mk_surjective
+  have fiberCard (c : AlternatingComponent η π) :
+      2 ≤ Fintype.card {a // q a = c} := by
+    obtain ⟨a, rfl⟩ := Quotient.mk_surjective c
+    exact Fintype.one_lt_card_iff.mpr
+      ⟨⟨a, rfl⟩, ⟨η.partner a, (Quotient.sound (alternatingRelated_left η π a)).symm⟩,
+        fun h => η.no_fixed a (congrArg Subtype.val h).symm⟩
+  unfold alternatingCycleCount
+  rw [Nat.card_eq_fintype_card, Nat.card_eq_fintype_card]
+  calc
+    _ = ∑ _ : AlternatingComponent η π, 2 := by simp [Nat.mul_comm]
+    _ ≤ ∑ c : AlternatingComponent η π, Fintype.card {a // q a = c} :=
+      Finset.sum_le_sum fun c _ => fiberCard c
+    _ = _ := Fintype.card_sigma.symm.trans (Fintype.card_congr (Equiv.sigmaFiberEquiv q))
 
 theorem alternatingCycleCount_le_pairs (η π : PerfectMatching S)
     [Fintype S] (p : ℕ) (hcard : Fintype.card S = 2 * p) :

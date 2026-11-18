@@ -44,6 +44,16 @@ namespace RibbonPruningTransport
 
 variable {F H J : FiniteOrientedRibbon}
 
+private theorem on_deleted_flag {a : RibbonPruningTransport F H}
+    {b : RibbonPruningTransport H J} {P : F.Flag → Prop}
+    (old : ∀ f, (¬ ∃ g, a.inclusion g = f) → P f)
+    (later : ∀ g, (¬ ∃ j, b.inclusion j = g) → P (a.inclusion g))
+    (f : F.Flag) (hf : ¬ ∃ j, (a.trans b).inclusion j = f) : P f := by
+  by_cases h : ∃ g, a.inclusion g = f
+  · obtain ⟨g, rfl⟩ := h
+    exact later g (by rintro ⟨j, rfl⟩; exact hf ⟨j, rfl⟩)
+  · exact old f h
+
 /-- A deleted strip identifies its two incident original corner occurrences.
 This property concerns the actual transported corner map. -/
 def ContractsDeletedEdges (t : RibbonPruningTransport F H) : Prop :=
@@ -71,68 +81,22 @@ theorem contractsDeletedSides_refl (F : FiniteOrientedRibbon) :
 theorem ContractsDeletedEdges.trans {a : RibbonPruningTransport F H}
     {b : RibbonPruningTransport H J} (ha : a.ContractsDeletedEdges)
     (hb : b.ContractsDeletedEdges) : (a.trans b).ContractsDeletedEdges := by
-  classical
   intro f hf
-  by_cases hfa : ∃ g : H.Flag, a.inclusion g = f
-  · obtain ⟨g, rfl⟩ := hfa
-    have hg : ¬ ∃ h : J.Flag, b.inclusion h = g := by
-      rintro ⟨h, hh⟩
-      apply hf
-      refine ⟨h, ?_⟩
-      change a.inclusion (b.inclusion h) = a.inclusion g
-      rw [hh]
-    change b.corners (a.corners (Quotient.mk F.map.cornerSetoid (a.inclusion g))) =
-      b.corners (a.corners
-        (Quotient.mk F.map.cornerSetoid (F.map.r2 (a.inclusion g))))
-    rw [a.corner_inclusion, ← a.strip g, a.corner_inclusion]
-    exact hb g hg
-  · change b.corners (a.corners (Quotient.mk F.map.cornerSetoid f)) =
-      b.corners (a.corners (Quotient.mk F.map.cornerSetoid (F.map.r2 f)))
-    exact congrArg b.corners (ha f hfa)
+  refine on_deleted_flag (fun g hg => congrArg b.corners (ha g hg)) ?_ f hf
+  intro g hg
+  simpa only [RibbonPruningTransport.trans, Function.comp_apply, ← a.strip,
+    a.corner_inclusion] using hb g hg
 
 theorem ContractsDeletedSides.trans {a : RibbonPruningTransport F H}
     {b : RibbonPruningTransport H J} (ha : a.ContractsDeletedSides)
     (hb : b.ContractsDeletedSides) : (a.trans b).ContractsDeletedSides := by
-  classical
   intro f hf
-  by_cases hfa : ∃ g : H.Flag, a.inclusion g = f
-  · obtain ⟨g, rfl⟩ := hfa
-    have hg : ¬ ∃ h : J.Flag, b.inclusion h = g := by
-      rintro ⟨h, hh⟩
-      apply hf
-      refine ⟨h, ?_⟩
-      change a.inclusion (b.inclusion h) = a.inclusion g
-      rw [hh]
-    change b.corners (a.corners (Quotient.mk F.map.cornerSetoid (a.inclusion g))) =
-      b.corners (a.corners
-        (Quotient.mk F.map.cornerSetoid (F.map.r0 (a.inclusion g))))
-    rw [a.corner_inclusion, ← a.along g, a.corner_inclusion]
-    exact hb g hg
-  · change b.corners (a.corners (Quotient.mk F.map.cornerSetoid f)) =
-      b.corners (a.corners (Quotient.mk F.map.cornerSetoid (F.map.r0 f)))
-    exact congrArg b.corners (ha f hfa)
+  refine on_deleted_flag (fun g hg => congrArg b.corners (ha g hg)) ?_ f hf
+  intro g hg
+  simpa only [RibbonPruningTransport.trans, Function.comp_apply, ← a.along,
+    a.corner_inclusion] using hb g hg
 
 end RibbonPruningTransport
-
-namespace FiniteOrientedRibbon
-
-variable (F : FiniteOrientedRibbon) (D : F.map.LocalLeafData)
-
-theorem leafTransport_contractsDeletedEdges : (F.leafTransport D).ContractsDeletedEdges := by
-  intro f hf
-  have hremoved : D.removed f := by
-    by_contra halive
-    exact hf ⟨⟨f, halive⟩, rfl⟩
-  exact D.cornerFromOld_r2_of_removed hremoved
-
-theorem leafTransport_contractsDeletedSides : (F.leafTransport D).ContractsDeletedSides := by
-  intro f hf
-  have hremoved : D.removed f := by
-    by_contra halive
-    exact hf ⟨⟨f, halive⟩, rfl⟩
-  exact D.cornerFromOld_r0_of_removed hremoved
-
-end FiniteOrientedRibbon
 
 namespace FlagMap.LocalLeafData
 
@@ -143,17 +107,13 @@ theorem endpoint_r2_of_removed (O : FaceOrientation M) {f : α}
   have hc : O.endpoint D.tip = !(O.endpoint D.c) := by
     simpa only [D.r1_c] using O.corner D.c
   have ha : O.endpoint D.b = !(O.endpoint D.a) := by
-    calc
-      O.endpoint D.b = O.endpoint (M.r0 D.tip) := congrArg O.endpoint D.r0_tip.symm
-      _ = !(O.endpoint D.tip) := O.along D.tip
-      _ = !(!(O.endpoint D.c)) := congrArg Bool.not hc
-      _ = !(O.endpoint D.a) := congrArg Bool.not (O.along D.c).symm
+    rw [← D.r0_tip, O.along, hc, Bool.not_not]
+    simpa only [D.r0_a] using O.along D.a
   rcases hf with rfl | rfl | rfl | rfl
   · exact hc
   · simpa only [D.r1_tip, D.r2_tip] using O.corner D.tip
   · exact ha
-  · rw [D.r2_b]
-    simpa only [Bool.not_not] using (congrArg Bool.not ha).symm
+  · rw [D.r2_b, ha, Bool.not_not]
 
 end FlagMap.LocalLeafData
 
@@ -175,36 +135,30 @@ theorem deletedStripOrientation_refl (F : FiniteOrientedRibbon) :
 theorem DeletedStripOrientation.trans {a : RibbonPruningTransport F H}
     {b : RibbonPruningTransport H J} (ha : a.DeletedStripOrientation)
     (hb : b.DeletedStripOrientation) : (a.trans b).DeletedStripOrientation := by
-  classical
   intro f hf
-  by_cases hfa : ∃ g : H.Flag, a.inclusion g = f
-  · obtain ⟨g, rfl⟩ := hfa
-    have hg : ¬ ∃ h : J.Flag, b.inclusion h = g := by
-      rintro ⟨h, hh⟩
-      apply hf
-      refine ⟨h, ?_⟩
-      change a.inclusion (b.inclusion h) = a.inclusion g
-      rw [hh]
-    calc
-      F.orientation.endpoint (F.map.r2 (a.inclusion g)) =
-          F.orientation.endpoint (a.inclusion (H.map.r2 g)) :=
-        congrArg F.orientation.endpoint (a.strip g).symm
-      _ = H.orientation.endpoint (H.map.r2 g) := (a.orientation _).symm
-      _ = !(H.orientation.endpoint g) := hb g hg
-      _ = !(F.orientation.endpoint (a.inclusion g)) := congrArg Bool.not (a.orientation g)
-  · exact ha f hfa
+  refine on_deleted_flag ha ?_ f hf
+  intro g hg
+  simpa only [a.orientation, a.strip] using hb g hg
 
 end RibbonPruningTransport
 
 namespace FiniteOrientedRibbon
 
-theorem leafTransport_deletedStripOrientation (F : FiniteOrientedRibbon)
-    (D : F.map.LocalLeafData) : (F.leafTransport D).DeletedStripOrientation := by
-  intro f hf
-  have hremoved : D.removed f := by
-    by_contra halive
-    exact hf ⟨⟨f, halive⟩, rfl⟩
-  exact D.endpoint_r2_of_removed F.orientation hremoved
+variable (F : FiniteOrientedRibbon) (D : F.map.LocalLeafData)
+
+private theorem removed_of_not_surviving {f : F.Flag}
+    (h : ¬ ∃ g, (F.leafTransport D).inclusion g = f) : D.removed f := by
+  by_contra hs
+  exact h ⟨⟨f, hs⟩, rfl⟩
+
+theorem leafTransport_contractsDeletedEdges : (F.leafTransport D).ContractsDeletedEdges :=
+  fun _ h => D.cornerFromOld_r2_of_removed (F.removed_of_not_surviving D h)
+
+theorem leafTransport_contractsDeletedSides : (F.leafTransport D).ContractsDeletedSides :=
+  fun _ h => D.cornerFromOld_r0_of_removed (F.removed_of_not_surviving D h)
+
+theorem leafTransport_deletedStripOrientation : (F.leafTransport D).DeletedStripOrientation :=
+  fun _ h => D.endpoint_r2_of_removed F.orientation (F.removed_of_not_surviving D h)
 
 end FiniteOrientedRibbon
 

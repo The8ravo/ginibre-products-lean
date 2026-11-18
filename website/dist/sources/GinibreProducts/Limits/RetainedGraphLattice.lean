@@ -44,17 +44,15 @@ theorem integerLatticeQuadrature_box_eq_sum {ι P : Type*} [Fintype ι] [Decidab
       apply Nat.cast_injective (R := ℝ)
       exact (div_left_inj' hbR.ne').mp (congrArg (fun z : Lattice => z.1 q) h)
     · intro z
-      have hlat : ∀ q, ∃ k : ℤ, (k : ℝ) = (b : ℝ) * z.1 q :=
-        BoxIntegral.unitPartition.mem_smul_span_iff.mp z.2.2
-      choose k hk using hlat
-      have hnat (q : ι) : ((k q).toNat : ℝ) = (b : ℝ) * z.1 q := by
-        have hnonneg : 0 ≤ k q := Int.cast_nonneg_iff.mp <| by
-          rw [hk q]
-          exact mul_nonneg hbR.le (z.2.1.1 q)
-        rw [← hk q, ← Int.cast_natCast, Int.toNat_of_nonneg hnonneg]
-      have hle (q : ι) : (k q).toNat ≤ Nat.floor ((b : ℝ) * L) :=
-        Nat.le_floor <| (hnat q).trans_le (mul_le_mul_of_nonneg_left (z.2.1.2 q) hbR.le)
-      refine ⟨fun q => ⟨(k q).toNat, Nat.lt_succ_of_le (hle q)⟩, Subtype.ext ?_⟩
+      let toIndex (q : ι) := Nat.floor ((b : ℝ) * z.1 q)
+      have hnat (q : ι) : (toIndex q : ℝ) = (b : ℝ) * z.1 q := by
+        obtain ⟨k, hk⟩ := BoxIntegral.unitPartition.mem_smul_span_iff.mp z.2.2 q
+        change (k : ℝ) = (b : ℝ) * z.1 q at hk
+        change (Nat.floor ((b : ℝ) * z.1 q) : ℝ) = _
+        rw [natCast_floor_eq_intCast_floor (mul_nonneg hbR.le (z.2.1.1 q)), ← hk,
+          Int.floor_intCast]
+      refine ⟨fun q => ⟨toIndex q, Nat.lt_succ_of_le (Nat.floor_mono
+        (mul_le_mul_of_nonneg_left (z.2.1.2 q) hbR.le))⟩, Subtype.ext ?_⟩
       funext q
       exact (div_eq_iff hbR.ne').mpr ((hnat q).trans (mul_comm _ _))
   unfold integerLatticeQuadrature

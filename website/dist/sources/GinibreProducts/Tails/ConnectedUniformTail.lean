@@ -296,7 +296,6 @@ private theorem highDefect_weight_le_scaled {s : ℕ} (N K : ℕ) (n : Fin s →
     dsimp [m]
     exact_mod_cast Nat.mul_pos hK hp
   have hm0 : 0 < m := zero_lt_one.trans_le hm
-  have hc : 0 ≤ c := by dsimp [c]; positivity
   have hrho : rho K * m ≤ p := by
     rw [show rho K * m = (rho K * (K : ℝ)) * p by simp only [m, mul_assoc]]
     simpa using mul_le_mul_of_nonneg_right rho_mul_le_one (Nat.cast_nonneg (α := ℝ) p)
@@ -308,24 +307,20 @@ private theorem highDefect_weight_le_scaled {s : ℕ} (N K : ℕ) (n : Fin s →
     exact (matchingChainTiltedSum_le_exp p K (lowerBoundaryMatching (factorNext n))
       upperBoundaryMatching (by simp [p, Nat.mul_comm]) (inv_nonneg.mpr hm0.le)
       (inv_le_one_of_one_le₀ hm)).trans (le_of_eq (congrArg Real.exp hexp))
+  have hsubset : (∑ M ∈ S, (m⁻¹) ^ D (encode M)) ≤ (Real.exp 1) ^ p := by
+    have hsum : (∑ l ∈ S.map encode, (m⁻¹) ^ D l) ≤ (Real.exp 1) ^ p :=
+      (Finset.sum_le_univ_sum_of_nonneg (fun _ => by positivity)).trans hrow
+    simpa only [Finset.sum_map] using hsum
+  have hweight : (∑ M ∈ S, (N : ℝ) ^ (-d M)) ≤ c * ∑ M ∈ S, (m⁻¹) ^ D (encode M) := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_le_sum fun M hM => defectWeight_le_scaled (Nat.cast_pos.mpr hN) hm hmN
+      (chainDefect_eq_graphDefect K n M hK hn) (Finset.mem_filter.mp hM).2
   dsimp only
   rw [grouped_high_weight_eq_sum N K (6 * p) n]
   change rho K ^ p * (∑ M ∈ S, (N : ℝ) ^ (-d M)) ≤ _
   calc
-    _ ≤ rho K ^ p * (∑ M ∈ S, c * (m⁻¹) ^ D (encode M)) := by
-      apply mul_le_mul_of_nonneg_left _ (pow_nonneg (rho_pos hK).le _)
-      apply Finset.sum_le_sum
-      intro M hM
-      exact defectWeight_le_scaled (Nat.cast_pos.mpr hN) hm hmN
-        (chainDefect_eq_graphDefect K n M hK hn) (Finset.mem_filter.mp hM).2
-    _ = rho K ^ p * (c * ∑ l ∈ S.map encode, (m⁻¹) ^ D l) := by
-      rw [Finset.sum_map]
-      congr 1
-      exact (Finset.mul_sum S (fun M => (m⁻¹) ^ D (encode M)) c).symm
-    _ ≤ rho K ^ p * (c * (Real.exp 1) ^ p) := by
-      exact mul_le_mul_of_nonneg_left
-        (mul_le_mul_of_nonneg_left
-          ((Finset.sum_le_univ_sum_of_nonneg (fun _ => by positivity)).trans hrow) hc)
+    _ ≤ rho K ^ p * (c * (Real.exp 1) ^ p) :=
+      mul_le_mul_of_nonneg_left (hweight.trans (mul_le_mul_of_nonneg_left hsubset (by positivity)))
         (pow_nonneg (rho_pos hK).le _)
     _ = (Real.exp 1 * (rho K * m) * (m / N) ^ 6) ^ p := by
       dsimp [c]

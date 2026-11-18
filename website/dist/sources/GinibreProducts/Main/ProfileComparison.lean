@@ -61,7 +61,7 @@ theorem normalizedPowers_mem_timeBox {r N K : ℕ} {a b : ℝ} {n : Fin r → �
 
 theorem timeBox_mono {r : ℕ} {a b c d : ℝ} (hca : c ≤ a) (hbd : b ≤ d) :
     timeBox r a b ⊆ timeBox r c d :=
-  fun _ hx => ⟨fun j => hca.trans (hx.1 j), fun j => (hx.2 j).trans hbd⟩
+  Set.Icc_subset_Icc (fun _ => hca) (fun _ => hbd)
 
 /-- Continuity on a positive compact box gives one bound for every power in
 the corresponding moving discrete window. -/
@@ -100,11 +100,9 @@ theorem profile_matched_uniformlyCloseOn {K : ℕ → ℕ}
   obtain ⟨δ, hδ, hcontrol⟩ := Metric.uniformContinuousOn_iff.mp hu η hη
   filter_upwards [normalizedPowers_matched_eventually_dist_lt hK r hδ,
     matchedPowers_eventually_powerWindow hK hε] with N hdist hwindow n hn
-  have hsource : normalizedPowers N (K N) n ∈ timeBox r (ε / 2) (M + 1) :=
-    timeBox_mono (by linarith) (by linarith) (normalizedPowers_mem_timeBox hn)
-  have htarget := normalizedPowers_mem_timeBox (hwindow n hn)
   simpa only [Real.dist_eq, Real.norm_eq_abs] using
-    hcontrol _ hsource _ htarget (hdist n)
+    hcontrol _ (timeBox_mono (by linarith) (by linarith) (normalizedPowers_mem_timeBox hn))
+      _ (normalizedPowers_mem_timeBox (hwindow n hn)) (hdist n)
 
 /-- A shared continuous profile gives comparison on the matched window and a
 uniform bound on the original window. -/

@@ -13,29 +13,27 @@ private lemma shiftedMass_loss {K m j : ℕ} (hK : 0 < K) (hm : 0 < m)
     fussBinomialMass K m j - fussBinomialMass K m (j + 1) ≤
       fussBinomialMass K m 0 / ((K : ℝ) * m) := by
   have hk : (0 : ℝ) < K := Nat.cast_pos.mpr hK
-  have hmp : (0 : ℝ) < m := Nat.cast_pos.mpr hm
-  have hjR : (j : ℝ) ≤ K := Nat.cast_le.mpr hj
+  have hm' : (0 : ℝ) < m := Nat.cast_pos.mpr hm
+  have hj' : (j : ℝ) ≤ K := Nat.cast_le.mpr hj
   let den : ℝ := ((K : ℝ) + 1) * ((K : ℝ) * m + j + 1)
   have hd : 0 < den := by dsimp [den]; positivity
+  have hden : ((K : ℝ) * m) * ((j : ℝ) + 1) ≤ den := by
+    dsimp [den]
+    nlinarith [mul_nonneg (sub_nonneg.mpr hj') (mul_pos hk hm').le]
   have hstep := fussBinomialMass_succ_mul K m j
-  have heq : fussBinomialMass K m j - fussBinomialMass K m (j + 1) =
-      fussBinomialMass K m j * ((j : ℝ) + 1) / den := by
-    apply (eq_div_iff hd.ne').mpr
-    dsimp [den] at *
+  have heq : (fussBinomialMass K m j - fussBinomialMass K m (j + 1)) * den =
+      fussBinomialMass K m j * ((j : ℝ) + 1) := by
+    dsimp [den]
     linear_combination -hstep
   have hfrac : ((j : ℝ) + 1) / den ≤ 1 / ((K : ℝ) * m) := by
-    apply (div_le_div_iff₀ hd (mul_pos hk hmp)).mpr
-    dsimp [den]
-    nlinarith only [mul_nonneg (sub_nonneg.mpr hjR) (mul_pos hk hmp).le,
-      mul_nonneg (show 0 ≤ (K : ℝ) + 1 by positivity)
-        (show 0 ≤ (j : ℝ) + 1 by positivity)]
-  rw [heq, mul_div_assoc]
-  calc
-    _ ≤ fussBinomialMass K m j * (1 / ((K : ℝ) * m)) :=
-      mul_le_mul_of_nonneg_left hfrac (fussBinomialMass_nonneg K m j)
-    _ ≤ fussBinomialMass K m 0 * (1 / ((K : ℝ) * m)) :=
-      mul_le_mul_of_nonneg_right (fussBinomialMass_le_zero K m j hK) (by positivity)
-    _ = _ := by ring
+    apply (div_le_div_iff₀ hd (mul_pos hk hm')).mpr
+    simpa [mul_comm] using hden
+  rw [show fussBinomialMass K m j - fussBinomialMass K m (j + 1) =
+    fussBinomialMass K m j * ((j : ℝ) + 1) / den from (eq_div_iff hd.ne').mpr heq,
+    mul_div_assoc]
+  simpa only [div_eq_mul_inv, one_mul] using
+    mul_le_mul (fussBinomialMass_le_zero K m j hK) hfrac (by positivity)
+      (fussBinomialMass_nonneg K m 0)
 
 private lemma shiftedMass_loss_sum {K m d : ℕ} (hK : 0 < K) (hm : 0 < m)
     (hd : d ≤ K + 1) :
@@ -157,11 +155,9 @@ theorem marked_shifted_fuss_coefficient_relative_error {K d m : ℕ}
   have hmR : (m : ℝ) ≠ 0 := (Nat.cast_pos.mpr hm).ne'
   have hmt : (((m + t : ℕ) : ℝ)) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
   have hdR : (d : ℝ) ≠ 0 := (Nat.cast_pos.mpr hd).ne'
-  have hs : Real.sqrt (((K : ℝ) + 1) / (2 * Real.pi * K * m)) ≠ 0 := by
-    apply (Real.sqrt_pos.mpr _).ne'
-    have hk : (0 : ℝ) < K := Nat.cast_pos.mpr hK
-    have hmpos : (0 : ℝ) < m := Nat.cast_pos.mpr hm
-    positivity
+  have hk : (0 : ℝ) < K := Nat.cast_pos.mpr hK
+  have hmpos : (0 : ℝ) < m := Nat.cast_pos.mpr hm
+  have hs : Real.sqrt (((K : ℝ) + 1) / (2 * Real.pi * K * m)) ≠ 0 := by positivity
   have hcoef : rho K ^ (m + t) *
       coeff (m + t) (X ^ t * fussCatalanSeriesOver ℝ K ^ d) =
         (rho K ^ t * tau K ^ d) * normalizedFussPowerCoefficient K d m := by
@@ -190,35 +186,25 @@ private theorem shifted_leading_factor_bounds {m t : ℕ} (hm : 0 < m) (ht : t �
   let x : ℝ := (((m + t : ℕ) : ℝ)) / m
   have hm0 : (0 : ℝ) < m := Nat.cast_pos.mpr hm
   have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast hm
-  have ht0 : (0 : ℝ) ≤ t := Nat.cast_nonneg t
   have ht1 : (t : ℝ) ≤ 1 := by exact_mod_cast ht
   have hx : x = 1 + (t : ℝ) / m := by dsimp [x]; push_cast; field_simp
-  have hx1 : 1 ≤ x := by
-    rw [hx]
-    have hq0 : 0 ≤ (t : ℝ) / m := div_nonneg ht0 hm0.le
-    linarith
-  have hx2 : x ≤ 2 := by
-    rw [hx]
-    have htm : (t : ℝ) / m ≤ 1 := (div_le_one hm0).mpr (ht1.trans hm1)
-    linarith
-  have hs1 : 1 ≤ Real.sqrt x := by
-    have h := Real.sqrt_le_sqrt hx1
-    simpa using h
-  have hsx : Real.sqrt x ≤ x := by
-    apply (Real.sqrt_le_iff).mpr
-    exact ⟨by linarith, by nlinarith [mul_nonneg (sub_nonneg.mpr hx1) (by linarith : 0 ≤ x)]⟩
+  have hx1 : 1 ≤ x := by rw [hx]; exact le_add_of_nonneg_right (by positivity)
+  have hx2 : x ≤ 2 := by rw [hx]; linarith [(div_le_one hm0).mpr (ht1.trans hm1)]
+  have hs1 : 1 ≤ Real.sqrt x := by simpa using Real.sqrt_le_sqrt hx1
   have hlow : 1 ≤ x * Real.sqrt x := by
-    simpa only [one_mul] using mul_le_mul hx1 hs1 (by norm_num : (0 : ℝ) ≤ 1) (by linarith : 0 ≤ x)
-  have hupp : x * Real.sqrt x ≤ x ^ 2 := by
-    simpa only [pow_two] using mul_le_mul_of_nonneg_left hsx (by linarith : 0 ≤ x)
-  have hsq : x ^ 2 - 1 ≤ 3 / (m : ℝ) := by
-    rw [hx]
-    apply (le_div_iff₀ hm0).mpr
-    apply (mul_le_mul_iff_right₀ hm0).mp
-    field_simp
-    nlinarith [mul_self_le_mul_self ht0 ht1, mul_nonneg (sub_nonneg.mpr ht1) hm0.le]
+    simpa only [one_mul] using mul_le_mul hx1 hs1 (by norm_num : (0 : ℝ) ≤ 1) (by positivity)
+  have hupp : x * Real.sqrt x ≤ x * x :=
+    mul_le_mul_of_nonneg_left (Real.sqrt_le_self_iff.mpr (Or.inr hx1)) (by positivity)
+  have hsq : x * x - 1 ≤ 3 / (m : ℝ) := by
+    calc
+      _ = (x + 1) * (x - 1) := by ring
+      _ = (x + 1) * ((t : ℝ) / m) := by rw [show x - 1 = (t : ℝ) / m by rw [hx]; ring]
+      _ ≤ 3 * (1 / (m : ℝ)) :=
+        mul_le_mul (by linarith) (div_le_div_of_nonneg_right ht1 hm0.le)
+          (by positivity) (by norm_num)
+      _ = _ := by ring
   change 1 ≤ x * Real.sqrt x ∧ x * Real.sqrt x ≤ 4 ∧ _
-  refine ⟨hlow, by nlinarith, ?_⟩
+  refine ⟨hlow, hupp.trans (by nlinarith [mul_self_le_mul_self (by positivity : 0 ≤ x) hx2]), ?_⟩
   rw [abs_of_nonneg (sub_nonneg.mpr hlow)]
   linarith
 

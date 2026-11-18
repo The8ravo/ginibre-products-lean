@@ -234,11 +234,8 @@ def deletedStartSideFibreEquiv (s : H.map.Side) :
       (t.corners (F.orientation.cornerStartEquiv.symm
         (F.orientation.sideStartEquiv (F.orientation.sideStartEquiv.symm f)))) = s ↔ _
     rw [F.orientation.sideStartEquiv.apply_symm_apply,
-      F.orientation.cornerStartEquiv_symm_apply]
-    have hs := (H.orientation.cornerFollowingSideEquiv_start
-      (H.orientation.sideStartEquiv s)).trans (H.orientation.sideStartEquiv.symm_apply_apply s)
-    exact ⟨fun h => H.orientation.cornerFollowingSideEquiv.injective (h.trans hs.symm),
-      fun h => (congrArg H.orientation.cornerFollowingSideEquiv h).trans hs⟩
+      F.orientation.cornerStartEquiv_symm_apply, Equiv.apply_eq_iff_eq_symm_apply]
+    rfl
   exact and_congr hdeleted.symm howner.symm
 
 /-- The deleted sides at a corner are a literal finite substring of the

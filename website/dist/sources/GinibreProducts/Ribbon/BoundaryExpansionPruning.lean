@@ -1,4 +1,4 @@
-import GinibreProducts.Ribbon.BoundaryExpansionIntervals
+import GinibreProducts.Ribbon.BoundaryExpansionReturn
 import GinibreProducts.Ribbon.PruningFirstReturn
 import GinibreProducts.Ribbon.LinearLeafCoordinates
 import GinibreProducts.Ribbon.LeafPruningNaturality
@@ -40,32 +40,19 @@ private theorem nextHit_inside_block (ℓ : α → ℕ) (next : Equiv.Perm α)
     (hij : i < j) (hj : ⟨a, j⟩ ∈ S)
     (hgap : ∀ v : Fin (ℓ a + 1), i < v → v < j → ⟨a, v⟩ ∉ S) :
     NextHit (boundaryExpandNext ℓ next) S ⟨a, i⟩ ⟨a, j⟩ := by
-  let v : Fin (ℓ a) := ⟨i.val, by have := j.isLt; omega⟩
-  have hi : i = v.castSucc := Fin.ext rfl
-  have hstep : boundaryExpandNext ℓ next ⟨a, i⟩ = ⟨a, v.succ⟩ := by
-    rw [hi, boundaryExpandNext_apply_interior]
-  have hvval : v.succ.val = i.val + 1 := rfl
-  by_cases he : v.succ = j
-  · have heq : boundaryExpandNext ℓ next ⟨a, i⟩ = ⟨a, j⟩ := by rw [hstep, he]
-    have hh : NextHit (boundaryExpandNext ℓ next) S ⟨a, i⟩
-        (boundaryExpandNext ℓ next ⟨a, i⟩) := .step _ (heq.symm ▸ hj)
-    rwa [heq] at hh
-  · have hv : v.succ < j := by
-      have hn := fun h : v.succ.val = j.val => he (Fin.ext h)
-      change v.succ.val < j.val
-      change i.val < j.val at hij
-      omega
-    have hiv : i < v.succ := by change i.val < v.succ.val; omega
-    apply NextHit.skip _ (show boundaryExpandNext ℓ next ⟨a, i⟩ ∉ S by
-      rw [hstep]
-      exact hgap _ hiv hv)
-    rw [hstep]
-    exact nextHit_inside_block ℓ next S a v.succ j hv hj (fun z hz hjz =>
-      hgap z (lt_trans hiv hz) hjz)
-termination_by j.val - i.val
-decreasing_by
-  change j.val - (i.val + 1) < j.val - i.val
-  omega
+  let p := boundaryExpandNext ℓ next
+  have hjval : i.val + (j.val - i.val) = j.val := Nat.add_sub_of_le hij.le
+  have hend : (p^[j.val - i.val]) (⟨a, i⟩ : BoundarySlots ℓ) = ⟨a, j⟩ := by
+    rw [boundaryExpand_iterate_inside ℓ next a i _ (hjval.symm ▸ j.isLt)]
+    exact boundarySlot_ext_of_face_val rfl hjval
+  have hit : IsFirst p S (⟨a, i⟩ : BoundarySlots ℓ) (j.val - i.val) := by
+    refine ⟨Nat.sub_pos_of_lt hij, hend.symm ▸ hj, fun m hm hmk => ?_⟩
+    have hjlt := j.isLt
+    change i.val < j.val at hij
+    have hlt : i.val + m < j.val := by omega
+    rw [boundaryExpand_iterate_inside ℓ next a i m (hlt.trans hjlt)]
+    exact hgap _ (by change i.val < i.val + m; omega) hlt
+  exact hend ▸ hit.nextHit
 
 variable {β : Type} [Fintype β]
 
@@ -141,18 +128,11 @@ private theorem originalStart_nextHit (ht : t.FirstReturnCompatible)
       rw [boundaryStep_startFlag, E.symm_apply_apply, E.symm_apply_apply]
     rw [he]
     exact NextHit.step (e x) ⟨(boundaryRibbon ℓ (P.boundaryExpand ℓ Q) next).orientation.boundaryStep x, he⟩
-  have h := (ht f).map_induced e hstep
-  have hset : e '' Set.range t.startFlagEmbedding = Set.range (originalStart P next ℓ Q t) := by
-    ext a
-    constructor
-    · rintro ⟨_, ⟨b, rfl⟩, rfl⟩
-      exact ⟨b, rfl⟩
-    · rintro ⟨b, rfl⟩
-      exact ⟨t.startFlagEmbedding b, ⟨b, rfl⟩, rfl⟩
-  change NextHit (boundaryExpandNext ℓ next) (e '' Set.range t.startFlagEmbedding)
+  change NextHit (boundaryExpandNext ℓ next) (Set.range (e ∘ t.startFlagEmbedding))
     (originalStart P next ℓ Q t f)
-    (originalStart P next ℓ Q t (H.orientation.boundaryStep f)) at h
-  exact hset ▸ h
+    (originalStart P next ℓ Q t (H.orientation.boundaryStep f))
+  rw [Set.range_comp]
+  exact (ht f).map_induced e hstep
 
 private theorem laterSurvivor (ht : t.FirstReturnCompatible)
     (f : H.orientation.StartFlag) (a : β) (i : Fin (ℓ a))
@@ -276,76 +256,69 @@ private theorem terminalIso (ht : t.FirstReturnCompatible)
       · exact (hNo ⟨a, j, h⟩).elim
     · rintro ⟨a, rfl⟩
       exact hLast a
-  let z (a : β) : H.orientation.StartFlag := Classical.choose (hLast a)
-  have hz (a : β) : originalStart P next ℓ Q t (z a) = boundaryLastEmbedding ℓ a :=
-    Classical.choose_spec (hLast a)
-  let u (f : P.Flag) : H.Flag := if f.2 then H.map.r0 (z f.1).val else (z f.1).val
-  have hu (f : P.Flag) : t.inclusion (u f) = (boundaryLastEmbedding ℓ f.1, f.2) := by
-    have h (a : β) : t.inclusion (z a).val = (boundaryLastEmbedding ℓ a, false) :=
-      Prod.ext (hz a) ((t.orientation (z a).val).symm.trans (z a).property)
-    rcases f with ⟨a, b⟩
-    cases b
-    · exact h a
-    · change t.inclusion (H.map.r0 (z a).val) = _
-      rw [t.along, h]
-      rfl
-  have hu_step (a : β) : H.orientation.boundaryStep (z a) = z (next a) := by
-    apply originalStart_injective P next ℓ Q t
-    have h := originalStart_nextHit P next ℓ Q t ht (z a)
-    rw [hset, hz] at h
-    have lastHit := (boundaryExpand_firstReturn_previous ℓ next (next a)).nextHit
-    have lastPos := boundaryExpand_iterate_from_previous ℓ next (next a) (Fin.last (ℓ (next a)))
-    simp only [Fin.val_last, next.symm_apply_apply] at lastHit lastPos
-    rw [lastPos] at lastHit
-    exact (h.unique lastHit).trans (hz (next a)).symm
-  have h1 (a : β) : H.map.r1 (u (a, true)) = u (next a, false) :=
-    congrArg Subtype.val (hu_step a)
-  let e : FlagIso (P.flagMap next) H.map := {
-    equiv := Equiv.ofBijective u ⟨by
-      intro f g h
-      have hv := congrArg t.inclusion h
-      rw [hu, hu] at hv
-      exact congrArg (fun x : BoundarySlots ℓ × Bool => (x.1.1, x.2)) hv, by
-      intro f
-      have h := originalSlot_mem P next ℓ Q t f
-      rw [hset] at h
-      obtain ⟨a, ha⟩ := h
-      refine ⟨(a, (t.inclusion f).2), t.inclusion.injective ?_⟩
-      rw [hu]
-      exact Prod.ext ha rfl⟩
-    map0 f := by
-      change u ((P.flagMap next).r0 f) = H.map.r0 (u f)
-      apply t.inclusion.injective
-      rw [hu, t.along, hu]
-      rfl
+  let project (f : H.Flag) : P.Flag := ((t.inclusion f).1.1, (t.inclusion f).2)
+  have hinclusion (f : H.Flag) :
+      t.inclusion f = (boundaryLastEmbedding ℓ (project f).1, (project f).2) := by
+    have h := originalSlot_mem P next ℓ Q t f
+    rw [hset] at h
+    obtain ⟨a, ha⟩ := h
+    change boundaryLastEmbedding ℓ a = (t.inclusion f).1 at ha
+    change t.inclusion f = (boundaryLastEmbedding ℓ (t.inclusion f).1.1, _)
+    exact Prod.ext (by rw [← ha]; rfl) rfl
+  have hnext (f : H.orientation.StartFlag) :
+      (project (H.orientation.boundaryStep f).val).1 = next (project f.val).1 := by
+    have h := originalStart_nextHit P next ℓ Q t ht f
+    rw [hset] at h
+    change NextHit _ _ (t.inclusion f.val).1
+      (t.inclusion (H.orientation.boundaryStep f).val).1 at h
+    rw [hinclusion f.val] at h
+    exact congrArg Sigma.fst (h.unique (boundaryExpand_nextHit ℓ next (project f.val).1))
+  have hstart (f : H.orientation.StartFlag) : (project f.val).2 = false :=
+    (t.orientation f.val).symm.trans f.property
+  have halong (f : H.Flag) : project (H.map.r0 f) = (P.flagMap next).r0 (project f) := by
+    unfold project
+    rw [t.along]
+    rfl
+  have hcorner (f : H.orientation.StartFlag) :
+      project (H.map.r1 (H.map.r0 f.val)) = (P.flagMap next).r1 (project (H.map.r0 f.val)) := by
+    rw [halong]
+    change project (H.orientation.boundaryStep f).val = P.around next (P.along (project f.val))
+    rw [show project f.val = ((project f.val).1, false) from Prod.ext rfl (hstart f)]
+    exact Prod.ext (hnext f) (hstart (H.orientation.boundaryStep f))
+  let e : FlagIso H.map (P.flagMap next) := {
+    equiv := Equiv.ofBijective project ⟨
+      fun f g h => t.inclusion.injective (by rw [hinclusion f, hinclusion g, h]), by
+      rintro ⟨a, b⟩
+      obtain ⟨f, hf⟩ := hLast a
+      have hp : project f.val = (a, false) := Prod.ext (congrArg Sigma.fst hf) (hstart f)
+      cases b with
+      | false => exact ⟨f, hp⟩
+      | true => exact ⟨H.map.r0 f, by rw [halong, hp]; rfl⟩⟩
+    map0 := halong
     map1 f := by
-      rcases f with ⟨a, b⟩
-      cases b
-      · change u (next.symm a, true) = H.map.r1 (u (a, false))
-        have h := h1 (next.symm a)
-        rw [next.apply_symm_apply] at h
-        rw [← h, H.map.involutive1]
-      · exact (h1 a).symm
+      change project (H.map.r1 f) = (P.flagMap next).r1 (project f)
+      cases hf : H.orientation.endpoint f with
+      | false =>
+        let g : H.orientation.StartFlag := ⟨H.map.r0 (H.map.r1 f), by simp [H.orientation.along, H.orientation.corner, hf]⟩
+        have hg := hcorner g
+        change project (H.map.r1 (H.map.r0 (H.map.r0 (H.map.r1 f)))) =
+          (P.flagMap next).r1 (project (H.map.r0 (H.map.r0 (H.map.r1 f)))) at hg
+        rw [H.map.involutive0, H.map.involutive1] at hg
+        rw [hg, (P.flagMap next).involutive1]
+      | true =>
+        let g : H.orientation.StartFlag := ⟨H.map.r0 f, by simp [H.orientation.along, hf]⟩
+        have hg := hcorner g
+        change project (H.map.r1 (H.map.r0 (H.map.r0 f))) =
+          (P.flagMap next).r1 (project (H.map.r0 (H.map.r0 f))) at hg
+        rwa [H.map.involutive0] at hg
     map2 f := by
-      change u ((P.flagMap next).r2 f) = H.map.r2 (u f)
-      apply t.inclusion.injective
-      rw [hu, t.strip, hu]
-      rcases f with ⟨a, b⟩
-      change (boundaryLastEmbedding ℓ (P.partner a),
-        Bool.xor (Bool.xor b (P.transpose a)) (P.transpose (P.partner a))) =
-          (P.boundaryExpand ℓ Q).across (boundaryLastEmbedding ℓ a, b)
+      change project (H.map.r2 f) = (P.flagMap next).r2 (project f)
+      unfold project
+      rw [t.strip, hinclusion f]
+      change (let y := (P.boundaryExpand ℓ Q).across (boundaryLastEmbedding ℓ (project f).1, (project f).2)
+        (y.1.1, y.2)) = P.across (project f)
       simp [SignedPairing.across, boundaryLastEmbedding] }
-  refine ⟨e.symm, ?_, ?_⟩
-  · intro f
-    have h := congrArg Prod.snd (hu (e.equiv.symm f))
-    change (t.inclusion (e.equiv (e.equiv.symm f))).2 = (e.equiv.symm f).2 at h
-    rw [e.equiv.apply_symm_apply] at h
-    exact h.symm.trans (t.orientation f).symm
-  · intro f
-    have h := hu (e.equiv.symm f)
-    change t.inclusion (e.equiv (e.equiv.symm f)) = _ at h
-    rw [e.equiv.apply_symm_apply] at h
-    exact h
+  exact ⟨e, fun f => (t.orientation f).symm, hinclusion⟩
 
 /-- Select the next actual leaf without renumbering the original slots. -/
 private theorem finish (hnc : ∀ a, (Q a).LinearNoncrossing)

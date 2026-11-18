@@ -1,6 +1,6 @@
 import GinibreProducts.Ribbon.BivalentMarkedMaps
 import GinibreProducts.Series.RetainedCornerAbsorption
-import GinibreProducts.Ribbon.RetainedEndpointAbsorption
+import GinibreProducts.Ribbon.RetainedEndpointKernel
 import GinibreProducts.Ribbon.AnnulusEndpointCharts
 import GinibreProducts.Series.MarkedCycleTransfer
 import GinibreProducts.Series.CycleDiagonalSpecialization
@@ -83,6 +83,17 @@ attribute [local instance] Classical.propDecidable
 open ActualMapClass EdgeSubdivisionColors CornerFactors PowerSeries
 open GinibreProducts.Series.GradedFiniteProducts
 
+private theorem cornerMove_dart_ne {s : ℕ} (q : RetainedMapIndex s 0)
+    (f : (presentation q).Flag) : ((presentation q).flagMap.r1 f).1 ≠ f.1 := by
+  let e := presentationChart q
+  have h := (representative q).bivalent_degree (e.vertexEquiv.symm (Quotient.mk _ f))
+  rw [e.degree_eq, Equiv.apply_symm_apply] at h
+  intro hd
+  apply (presentation q).flagMap.r1_ne_r2_of_degree_two f h
+  refine Prod.ext hd ?_
+  obtain ⟨d, b⟩ := f
+  cases b <;> rfl
+
 variable (q : RetainedMapIndex 1 0) {K : ℕ}
 
 local notation "P" => presentation q
@@ -95,28 +106,12 @@ private theorem oneFace_oneEdge : q.1.val = 1 := by
   omega
 
 theorem oneFace_pair_subsingleton : Subsingleton (P).Pair := by
-  have h := (presentation_pair_natCard q).trans (oneFace_oneEdge q)
-  exact ⟨fun a b => (Finite.equivFinOfCardEq h).injective (Subsingleton.elim _ _)⟩
+  exact (Nat.card_eq_one_iff_unique.mp
+    ((presentation_pair_natCard q).trans (oneFace_oneEdge q))).1
 
 private theorem oneFace_rotation_subsingleton : Subsingleton (P).RotationOrbit := by
-  have h := (presentation_rotation_natCard q).trans
-    ((Nat.sub_zero q.1.val).trans (oneFace_oneEdge q))
-  exact ⟨fun a b => (Finite.equivFinOfCardEq h).injective (Subsingleton.elim _ _)⟩
-
-private theorem oneFace_degree_two (f : (P).Flag) :
-    (P).flagMap.toMultigraph.degree (Quotient.mk _ f) = 2 := by
-  let e := presentationChart q
-  have h := ((representative q).bivalent_degree)
-    (e.vertexEquiv.symm (Quotient.mk _ f))
-  rw [e.degree_eq, Equiv.apply_symm_apply] at h
-  exact h
-
-private theorem cornerMove_dart_ne (f : (P).Flag) : ((P).flagMap.r1 f).1 ≠ f.1 := by
-  intro h
-  apply (P).flagMap.r1_ne_r2_of_degree_two f (oneFace_degree_two q f)
-  refine Prod.ext h ?_
-  rcases f with ⟨d, b⟩
-  cases b <;> rfl
+  exact (Nat.card_eq_one_iff_unique.mp
+    ((presentation_rotation_natCard q).trans (by simp [oneFace_oneEdge q]))).1
 
 private theorem retainedCorner_edgeTransition_eq {s t : EdgeState K} :
     edgeTransitionCorner (reverseEdgeState t) s =
@@ -126,27 +121,19 @@ private theorem retainedCorner_edgeTransition_eq {s t : EdgeState K} :
   rcases t with ⟨j, c⟩
   cases b <;> cases c <;> rfl
 
-private theorem oneFace_endpoint_exhaust (e : (P).Pair) (d : (representative q).map.Halfedge) :
-    d = (P).pairEndpoint e false ∨ d = (P).pairEndpoint e true := by
+private def oneFaceDartChart (e : (P).Pair) : (representative q).map.Halfedge ≃ Bool := by
   letI := oneFace_pair_subsingleton q
-  obtain ⟨⟨a, b⟩, rfl⟩ := (P).pairEndpoint_surjective d
-  have ha : a = e := Subsingleton.elim _ _
-  subst a
-  cases b
-  · exact Or.inl rfl
-  · exact Or.inr rfl
+  letI := uniqueOfSubsingleton e
+  exact (P).pairEndpointEquiv.symm.trans (Equiv.uniqueProd Bool (P).Pair)
 
 theorem oneFace_rotation_swap (e : (P).Pair) (b : Bool) :
     (P).rotation ((P).pairEndpoint e b) = (P).pairEndpoint e (!b) := by
-  have hne : (P).rotation ((P).pairEndpoint e b) ≠ (P).pairEndpoint e b :=
-    cornerMove_dart_ne q ((P).pairEndpoint e b, true)
-  rcases oneFace_endpoint_exhaust q e ((P).rotation ((P).pairEndpoint e b)) with h | h
-  · cases b
-    · exact (hne h).elim
-    · exact h
-  · cases b
-    · exact h
-    · exact (hne h).elim
+  let chart := oneFaceDartChart q e
+  have h (c : Bool) : chart ((P).pairEndpoint e c) = c := chart.apply_symm_apply c
+  apply chart.injective
+  rw [h]
+  exact Bool.eq_not_of_ne (fun he => cornerMove_dart_ne q ((P).pairEndpoint e b, true)
+    (chart.injective (he.trans (h b).symm)))
 
 theorem oneFace_endpointCompatible (A : EndpointAssignment P K) (e : (P).Pair) :
     (reverseEdgeState (A.state ((P).pairEndpoint e true))).targetColor =
@@ -164,8 +151,9 @@ theorem oneFace_retainedCorner_eq (A : EndpointAssignment P K) (e : (P).Pair)
   let f := (pairSideRows q p).val
   let d₀ := (P).pairEndpoint e false
   let d₁ := (P).pairEndpoint e true
-  have h (d : (representative q).map.Halfedge) : d = d₀ ∨ d = d₁ :=
-    oneFace_endpoint_exhaust q e d
+  let chart := oneFaceDartChart q e
+  obtain ⟨b, hb⟩ := chart.symm.surjective f.1
+  change (P).pairEndpoint e b = f.1 at hb
   letI := oneFace_rotation_subsingleton q
   have hc : A.colors ((P).dartVertex f.1) = (A.state d₁).sourceColor :=
     (congrArg A.colors (Subsingleton.elim _ _)).trans (A.source_eq d₁).symm
@@ -173,22 +161,20 @@ theorem oneFace_retainedCorner_eq (A : EndpointAssignment P K) (e : (P).Pair)
       (!(A.state ((P).flagMap.r1 f).1).2) (!(A.state f.1).2) =
     edgeTransitionCorner (reverseEdgeState (A.state d₁)) (A.state d₀)
   rw [hc, retainedCorner_edgeTransition_eq]
-  rcases h f.1 with hf | hf <;> rcases h ((P).flagMap.r1 f).1 with hr | hr
-  · exact (cornerMove_dart_ne q f (hr.trans hf.symm)).elim
-  · rw [hr, hf]
-  · rw [hr, hf, fromOutward_symm]
-  · exact (cornerMove_dart_ne q f (hr.trans hf.symm)).elim
-
-private theorem map_derivative_nat (f : PowerSeries ℕ) :
-    PowerSeries.map (Nat.castRingHom ℝ) (derivative ℕ f) =
-      derivative ℝ (PowerSeries.map (Nat.castRingHom ℝ) f) := by
-  ext j
-  simp [coeff_derivative]
-
-private theorem map_sideFactor (c : Corner) :
-    PowerSeries.map (Nat.castRingHom ℝ) (sideFactor K X (fussCatalanSeries K) c) =
-      sideFactor K X (fussCatalanSeriesOver ℝ K) c := by
-  simp [sideFactor, fussCatalanSeriesOver]
+  have hturn : ((P).flagMap.r1 f).1 = (P).pairEndpoint e (!b) := by
+    rcases hf : f with ⟨d, c⟩
+    rw [hf] at hb
+    change (P).pairEndpoint e b = d at hb
+    cases c
+    · change (P).rotation.symm d = _
+      apply (P).rotation.injective
+      rw [Equiv.apply_symm_apply, oneFace_rotation_swap, Bool.not_not, hb]
+    · change (P).rotation d = _
+      rw [← hb, oneFace_rotation_swap]
+  rw [hturn, ← hb]
+  cases b
+  · rfl
+  · exact fromOutward_symm _ _ _
 
 theorem oneFace_endpointCornerSeries (A : EndpointAssignment P K) (e : (P).Pair)
     (p : (P).Pair × Bool) :
@@ -199,15 +185,10 @@ theorem oneFace_endpointCornerSeries (A : EndpointAssignment P K) (e : (P).Pair)
           (A.state ((P).pairEndpoint e false)))
       if p = diagramMark q 0 then X * derivative ℝ c else c := by
   classical
-  have hmark : p ∈ Set.range (diagramMark q) ↔ p = diagramMark q 0 := by
-    constructor
-    · rintro ⟨j, rfl⟩
-      rw [Subsingleton.elim j 0]
-    · rintro rfl
-      exact ⟨0, rfl⟩
-  simp only [endpointCornerSeries, retainedSeries, pointedFactors,
-    hmark, oneFace_retainedCorner_eq q A e]
-  split_ifs <;> simp only [map_mul, PowerSeries.map_X, map_derivative_nat, map_sideFactor]
+  have hrange : Set.range (diagramMark q) = {diagramMark q 0} :=
+    Set.range_eq_singleton (fun j => congrArg (diagramMark q) (Subsingleton.elim j 0))
+  simp only [endpointCornerSeries_eq_pointed_real q A p, oneFace_retainedCorner_eq q A e,
+    hrange, Set.mem_singleton_iff]
 
 end
 end GinibreProducts.Ribbon.RetainedTracePacket
@@ -268,14 +249,6 @@ private theorem oneFace_endpointDiagonal (A : EndpointAssignment P K) (e : (P).P
   cases hb : (diagramMark q 0).2 <;> simp only [hb] at hm <;> rw [hm] <;>
     simp <;> ac_rfl
 
-private def oneFaceDartChart (e : (P).Pair) : (representative q).map.Halfedge ≃ Bool := by
-  letI := oneFace_pair_subsingleton q
-  exact (P).pairEndpointEquiv.symm.trans
-    { toFun := Prod.snd
-      invFun := fun b => (e, b)
-      left_inv _ := Prod.ext (Subsingleton.elim _ _) rfl
-      right_inv _ := rfl }
-
 private def oneFaceStateChart (e : (P).Pair) : EndpointAssignment P K ≃ CycleStateJoin K := by
   let chart := oneFaceDartChart q e
   have hrot (d : (representative q).map.Halfedge) :
@@ -314,6 +287,61 @@ theorem endpointDiagramCount_oneFace_eq_trace (n : Fin 1 → ℕ) :
   intro A
   rw [oneFaceStateChart_apply]
   rfl
+
+end
+end GinibreProducts.Ribbon.RetainedTracePacket
+
+namespace GinibreProducts.Ribbon.RetainedTracePacket
+noncomputable section
+
+open ActualMapClass
+
+variable (q : RetainedMapIndex 2 0)
+local notation "P" => presentation q
+
+local instance loopChartHalfedgeFintype : Fintype (representative q).map.Halfedge :=
+  (representative q).map.toMultigraph.dartFintype
+
+set_option quotPrecheck false in
+/-- A one-edge annulus has two darts and one side of each face label. -/
+def loopEndpointChartOf_edge_eq_one (hE : q.1.val = 1) : LoopEndpointChart q := by
+  classical
+  letI : Fintype (P).Pair := Fintype.ofFinite _
+  let edges : (P).Pair ≃ PUnit := Fintype.equivOfCardEq (by
+    rw [← Nat.card_eq_fintype_card, presentation_pair_natCard q, hE]
+    simp)
+  let darts : (representative q).map.Halfedge ≃ Bool := Fintype.equivOfCardEq (by
+    rw [← Nat.card_eq_fintype_card, (representative q).halfedgeCount, hE]
+    decide)
+  let sides (e : (P).Pair) : Bool ≃ Bool := Equiv.ofBijective
+    (fun b => finTwoEquiv (endpointSideLabel q (e, b))) (by
+      apply (Fintype.bijective_iff_surjective_and_card _).mpr
+      refine ⟨?_, rfl⟩
+      intro b
+      let p := diagramMark q (finTwoEquiv.symm b)
+      refine ⟨p.2, ?_⟩
+      have hp : (e, p.2) = p := Prod.ext (edges.injective (Subsingleton.elim _ _)) rfl
+      change finTwoEquiv (endpointSideLabel q (e, p.2)) = b
+      rw [hp]
+      simp [p])
+  refine ⟨edges, darts, sides, ?_, ?_, ?_, ?_⟩
+  · intro d
+    apply Bool.eq_not_of_ne
+    intro he
+    exact cornerMove_dart_ne q (d, true) (darts.injective he)
+  · intro p
+    exact (finTwoEquiv.symm_apply_apply (endpointSideLabel q p)).symm
+  · intro e
+    apply Bool.eq_not_of_ne
+    intro he
+    have hd : (P).pairEndpointEquiv (e, true) = (P).pairEndpointEquiv (e, false) := by
+      simpa only [(P).pairEndpointEquiv_apply] using darts.injective he
+    exact (by decide : true ≠ false) (congrArg Prod.snd ((P).pairEndpointEquiv.injective hd))
+  · intro p
+    let a := (pairSideRows q p).val
+    apply Bool.eq_not_of_ne
+    intro he
+    exact cornerMove_dart_ne q a (darts.injective he)
 
 end
 end GinibreProducts.Ribbon.RetainedTracePacket

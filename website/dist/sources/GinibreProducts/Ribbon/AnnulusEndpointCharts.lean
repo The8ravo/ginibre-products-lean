@@ -1,5 +1,5 @@
 import GinibreProducts.Ribbon.EndpointAssignments
-import GinibreProducts.Ribbon.RetainedEndpointAbsorption
+import GinibreProducts.Ribbon.RetainedEndpointKernel
 import GinibreProducts.Series.MarkedCycleTransfer
 
 /-! Endpoint-state coordinates and the pointed corner weights for retained cycles. -/

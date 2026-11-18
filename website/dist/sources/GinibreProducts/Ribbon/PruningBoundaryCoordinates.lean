@@ -24,14 +24,8 @@ def ownedStart (f : F.orientation.StartFlag) : H.orientation.StartFlag :=
 theorem ownedStart_eq_iff (f : F.orientation.StartFlag) (h : H.orientation.StartFlag) :
     t.ownedStart f = h ↔
       t.corners (Quotient.mk F.map.cornerSetoid f.val) =
-        Quotient.mk H.map.cornerSetoid h.val := by
-  constructor
-  · intro heq
-    have hc := congrArg H.orientation.cornerStartEquiv.symm heq
-    exact (H.orientation.cornerStartEquiv.symm_apply_apply _).symm.trans hc
-  · intro hc
-    exact (congrArg H.orientation.cornerStartEquiv hc).trans
-      (H.orientation.cornerStartEquiv.apply_symm_apply h)
+        Quotient.mk H.map.cornerSetoid h.val :=
+  H.orientation.cornerStartEquiv.apply_eq_iff_eq_symm_apply
 
 def cornerOwnedFibreEquiv (h : H.orientation.StartFlag) :
     {f : F.orientation.StartFlag //
@@ -75,14 +69,10 @@ theorem induced_retainedStart (hreturn : t.FirstReturnCompatible)
 theorem previousRetained_retainedStart (hreturn : t.FirstReturnCompatible)
     (h : H.orientation.StartFlag) :
     FirstReturn.previousRetained F.orientation.boundaryStep (Set.range t.startFlagEmbedding)
-      (t.retainedStart (H.orientation.boundaryStep h)) = t.retainedStart h := by
-  apply (FirstReturn.induced F.orientation.boundaryStep
-    (Set.range t.startFlagEmbedding)).injective
-  change FirstReturn.induced F.orientation.boundaryStep (Set.range t.startFlagEmbedding)
-      ((FirstReturn.induced F.orientation.boundaryStep
-        (Set.range t.startFlagEmbedding)).symm
-          (t.retainedStart (H.orientation.boundaryStep h))) = _
-  rw [Equiv.apply_symm_apply, t.induced_retainedStart hreturn]
+      (t.retainedStart (H.orientation.boundaryStep h)) = t.retainedStart h :=
+  ((FirstReturn.induced F.orientation.boundaryStep
+    (Set.range t.startFlagEmbedding)).apply_eq_iff_eq_symm_apply.mp
+      (t.induced_retainedStart hreturn h)).symm
 
 
 end

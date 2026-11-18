@@ -1,4 +1,4 @@
-import GinibreProducts.Ribbon.RetainedEndpointAbsorption
+import GinibreProducts.Ribbon.RetainedEndpointKernel
 import GinibreProducts.Limits.RetainedGraphCoordinates
 import GinibreProducts.Estimates.EndpointKernel
 import Mathlib.Data.Fintype.Powerset

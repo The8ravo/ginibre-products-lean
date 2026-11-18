@@ -1,5 +1,5 @@
 import GinibreProducts.Ribbon.FlagSuppression
-import GinibreProducts.Ribbon.FlagConnectivity
+import GinibreProducts.Ribbon.FlagMultigraph
 import GinibreProducts.Ribbon.IncidenceEquiv
 
 /-! The surviving flag quotients identify the vertices and darts after a
@@ -14,49 +14,38 @@ variable {α : Type*} {M : FlagMap α} (D : M.LocalSuppressionData)
 
 theorem center_iff_of_old_vertex {f g : α} (h : M.vertexSetoid f g) :
     D.center f ↔ D.center g := by
-  have hequiv : Equivalence (fun f g : α => D.center f ↔ D.center g) :=
-    ⟨fun _ => Iff.rfl, Iff.symm, Iff.trans⟩
-  apply hequiv.eqvGen_iff.mp
-  apply Relation.EqvGen.mono (r := fun a b => M.r1 a = b ∨ M.r2 a = b) _ _ _ h
+  apply Iff.of_eq
+  refine Setoid.eqvGen_le (s := Setoid.ker D.center) ?_ h
   rintro a b (rfl | rfl)
-  · exact (D.stable1 a).symm
-  · exact (D.stable2 a).symm
+  · exact propext (D.stable1 a).symm
+  · exact propext (D.stable2 a).symm
 
 theorem old_vertex_of_new_vertex {f g : D.Alive}
     (h : D.map.vertexSetoid f g) : M.vertexSetoid f.val g.val := by
-  apply (M.vertexSetoid.comap Subtype.val).iseqv.eqvGen_iff.mp
-  apply Relation.EqvGen.mono
-    (r := fun a b : D.Alive => D.map.r1 a = b ∨ D.map.r2 a = b) _ _ _ h
+  refine Setoid.eqvGen_le (s := Setoid.comap Subtype.val M.vertexSetoid) ?_ h
   rintro a b (rfl | rfl)
   · exact M.vertex_r1 a.val
   · exact M.vertex_r2 a.val
 
 theorem new_vertex_of_old_vertex {f g : D.Alive}
     (h : M.vertexSetoid f.val g.val) : D.map.vertexSetoid f g := by
-  have aux : ∀ {a b : α}, M.vertexSetoid a b →
-      ∀ (ha : ¬ D.center a) (hb : ¬ D.center b),
-        D.map.vertexSetoid ⟨a, ha⟩ ⟨b, hb⟩ := by
-    intro a b hab
-    change Relation.EqvGen
-      (fun x y => M.r1 x = y ∨ M.r2 x = y) a b at hab
-    induction hab with
-    | rel a b hab =>
-        intro ha hb
-        rcases hab with rfl | rfl
-        · exact D.map.vertex_r1 ⟨a, ha⟩
-        · exact D.map.vertex_r2 ⟨a, ha⟩
-    | refl a =>
-        intro ha hb
-        exact D.map.vertexSetoid.refl _
-    | symm a b _ ih =>
-        intro ha hb
-        exact D.map.vertexSetoid.symm (ih hb ha)
-    | trans a b c hab hbc ihab ihbc =>
-        intro ha hc
-        have hb : ¬ D.center b :=
-          fun hb => ha ((D.center_iff_of_old_vertex hab).mpr hb)
-        exact D.map.vertexSetoid.trans (ihab ha hb) (ihbc hb hc)
-  exact aux h f.property g.property
+  classical
+  let extend (a : α) : D.Alive := if ha : ¬ D.center a then ⟨a, ha⟩ else f
+  have aux : D.map.vertexSetoid (extend f.val) (extend g.val) := by
+    refine Setoid.eqvGen_le (s := Setoid.comap extend D.map.vertexSetoid) ?_ h
+    rintro a b (rfl | rfl) <;> change D.map.vertexSetoid (extend a) (extend _) <;>
+      by_cases ha : ¬ D.center a
+    · have hb := (not_congr (D.stable1 a)).mpr ha
+      simp only [extend, dif_pos ha, dif_pos hb]
+      exact D.map.vertex_r1 ⟨a, ha⟩
+    · have hb := (not_congr (D.stable1 a)).not.mpr ha
+      simpa only [extend, dif_neg ha, dif_neg hb] using D.map.vertexSetoid.refl f
+    · have hb := (not_congr (D.stable2 a)).mpr ha
+      simp only [extend, dif_pos ha, dif_pos hb]
+      exact D.map.vertex_r2 ⟨a, ha⟩
+    · have hb := (not_congr (D.stable2 a)).not.mpr ha
+      simpa only [extend, dif_neg ha, dif_neg hb] using D.map.vertexSetoid.refl f
+  simpa only [extend, dif_pos f.property, dif_pos g.property] using aux
 
 theorem vertex_relation_iff (f g : D.Alive) :
     D.map.vertexSetoid f g ↔ M.vertexSetoid f.val g.val :=
@@ -181,26 +170,24 @@ theorem map_degree
     D.map.toMultigraph.degree w =
       M.toMultigraph.degree (D.graphVertexEquiv E hcenter w).val := by
   classical
+  letI : Fintype D.map.Halfedge := D.map.toMultigraph.dartFintype
+  letI : Fintype M.Halfedge := M.toMultigraph.dartFintype
   let e := D.halfedgeEquiv E.center hcenter
   let v := D.graphVertexEquiv E hcenter
-  have hincidence (d : D.map.Halfedge) :
+  have incidence (d : D.map.Halfedge) :
       D.map.halfedgeVertex d = w ↔ M.halfedgeVertex (e d).val = (v w).val := by
     rw [← D.incidence_compat E.center hcenter d]
-    exact ⟨fun h => congrArg (fun u => (v u).val) h,
-      fun h => v.injective (Subtype.ext h)⟩
-  unfold FiniteMultigraph.degree
-  refine Finset.card_bij (fun d _ => (e d).val) ?_ (fun _ _ _ _ h =>
-    e.injective (Subtype.ext h)) ?_
-  · intro d hd
-    exact Finset.mem_filter.mpr
-      ⟨Finset.mem_univ _, (hincidence d).mp (Finset.mem_filter.mp hd).2⟩
-  · intro d hd
-    have hv : M.halfedgeVertex d = (v w).val := (Finset.mem_filter.mp hd).2
-    let oldDart : {a : M.Halfedge // M.halfedgeVertex a ≠ E.center} :=
-      ⟨d, fun hc => (v w).property (hv.symm.trans hc)⟩
-    refine ⟨e.symm oldDart, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩,
-      congrArg Subtype.val (e.apply_symm_apply oldDart)⟩
-    exact (hincidence _).mpr (by simpa using hv)
+    exact (v.injective.eq_iff).symm.trans Subtype.ext_iff
+  let e' := (e.subtypeEquiv (q := fun d => M.halfedgeVertex d.val = (v w).val) incidence).trans
+    (Equiv.subtypeSubtypeEquivSubtype
+      (p := fun d : M.Halfedge => M.halfedgeVertex d ≠ E.center)
+      (q := fun d : M.Halfedge => M.halfedgeVertex d = (v w).val)
+      (fun h hz => (v w).property (h.symm.trans hz)))
+  have degree_card (G : FiniteMultigraph) (u : G.Vertex) :
+      G.degree u = Fintype.card {d : G.Dart // G.vertex d = u} :=
+    (Fintype.card_subtype _).symm
+  rw [degree_card, degree_card]
+  exact Fintype.card_congr e'
 
 theorem map_connected
     (E : FiniteMultigraph.SuppressionData M.toMultigraph)

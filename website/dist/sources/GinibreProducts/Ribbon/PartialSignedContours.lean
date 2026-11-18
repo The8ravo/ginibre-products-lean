@@ -57,14 +57,8 @@ def fromSignedPartialContour (T : SignedPartialContour K phase L) :
   intro i
   apply Prod.ext
   · exact (T.property.color_partner i).symm
-  · change (ginibreLetter K (phase + (i.val : ZMod (2 * K)))).2 =
-      !(ginibreLetter K (phase + ((T.val.partner i).val : ZMod (2 * K)))).2
-    have hne := T.property.opposite i
-    rw [T.property.transpose_eq i, T.property.transpose_eq (T.val.partner i)] at hne
-    cases ha : (ginibreLetter K (phase + (i.val : ZMod (2 * K)))).2 <;>
-      cases hb : (ginibreLetter K
-        (phase + ((T.val.partner i).val : ZMod (2 * K)))).2 <;>
-      simp_all
+  · apply Bool.eq_not_iff.mpr
+    simpa only [T.property.transpose_eq] using T.property.opposite i
 
 @[simp] theorem fromSignedPartialContour_partner (T : SignedPartialContour K phase L)
     (i : Fin L) :

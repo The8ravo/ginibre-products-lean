@@ -206,12 +206,9 @@ theorem componentPart_eq_iff (M : PerfectMatching (FaceSlots S t))
     {a b : ι} (ha : a ∈ t) (hb : b ∈ t) :
     (componentPartition M).part a = (componentPartition M).part b ↔
       FaceRelated M a b := by
-  constructor
-  · intro h
-    exact (mem_componentPart_iff M).1 (h.symm ▸ (componentPartition M).mem_part hb) |>.2.2
-  · intro h
-    exact ((componentPartition M).mem_part_iff_part_eq_part ha hb).1
-      ((mem_componentPart_iff M).2 ⟨hb, ha, Relation.EqvGen.symm _ _ h⟩)
+  rw [← (componentPartition M).mem_part_iff_part_eq_part ha hb, mem_componentPart_iff]
+  simp only [ha, hb, true_and]
+  exact ⟨fun h => h.symm _ _, fun h => h.symm _ _⟩
 
 theorem faceRelated_of_mem_component (M : PerfectMatching (FaceSlots S t))
     {B : Finset ι} (hB : B ∈ (componentPartition M).parts)
@@ -263,25 +260,16 @@ private theorem faceRelated_restrictMatching (P : Finpartition t)
     (M : PerfectMatching (FaceSlots S t)) (hP : Respects P M)
     (B : P.parts) {a b : ι} (ha : a ∈ B.1) (hb : b ∈ B.1)
     (h : FaceRelated M a b) : FaceRelated (restrictMatching P M hP B) a b := by
-  let N := restrictMatching P M hP B
-  let f (i : ι) := if i ∈ B.1 then i else a
-  let r := Setoid.comap f (faceSetoid N)
-  haveI : IsEquiv ι r.r := r.iseqv.isEquiv
-  have hmap : Subrelation (FaceAdjacent M) r.r := by
-    rintro _ _ ⟨⟨⟨i, hi⟩, x⟩, rfl, rfl⟩
-    let z : FaceSlots S t := ⟨⟨i, hi⟩, x⟩
-    have hj : (M.partner z).1.1 ∈ B.1 ↔ i ∈ B.1 := by
-      rw [← P.part_eq_iff_mem B.2, ← P.part_eq_iff_mem B.2, hP z]
-    change FaceRelated N (f i) (f (M.partner z).1.1)
-    by_cases hiB : i ∈ B.1
-    · simp only [f, if_pos hiB, if_pos (hj.mpr hiB)]
-      exact Relation.EqvGen.rel _ _ ⟨⟨⟨i, hiB⟩, x⟩, rfl, rfl⟩
-    · simp only [f, if_neg hiB, if_neg (mt hj.mp hiB)]
-      exact faceRelated_refl N a
-  change FaceRelated N a b
-  have h' : FaceRelated N (f a) (f b) :=
-    Relation.EqvGen.eqvGen_le (r := FaceAdjacent M) (r' := r.r) hmap h
-  simpa only [f, if_pos ha, if_pos hb] using h'
+  induction h with
+  | rel _ _ h =>
+    obtain ⟨⟨⟨i, _⟩, x⟩, rfl, rfl⟩ := h
+    exact .rel _ _ ⟨⟨⟨i, ha⟩, x⟩, rfl, rfl⟩
+  | refl a => exact .refl a
+  | symm _ _ _ ih => exact .symm _ _ (ih hb ha)
+  | trans a b c hab _ ih₁ ih₂ =>
+    have hb' := (P.part_eq_iff_mem B.2).1
+      ((part_eq_of_faceRelated P M hP hab).symm.trans ((P.part_eq_iff_mem B.2).2 ha))
+    exact .trans a b c (ih₁ ha hb') (ih₂ hb' hb)
 
 /-- The actual restriction to each component is connected. -/
 theorem connected_restrict_component (M : PerfectMatching (FaceSlots S t))
