@@ -1,6 +1,5 @@
 import GinibreProducts.Ribbon.BivalentOneFaceEndpoint
 import GinibreProducts.Ribbon.AnnulusEndpointEvaluation
-
 import GinibreProducts.Ribbon.TwoVertexEndpointTransport
 import GinibreProducts.Series.CycleEndpointCoefficients
 
@@ -62,10 +61,7 @@ theorem oneFaceCycleCount_eq_diagonalLog (K n : ℕ) (hK : 0 < K) (hn : 0 < n) :
   rw [oneFaceCycleCount K n hK hn, edgeTransfer_det, chainContinuant_map]
   simp only [bivariateFussLeft, bivariateFussRight,
     bivariateDiagonal_bivariateUMap, bivariateDiagonal_bivariateVMap]
-  change _ = (n : ℚ) / 2 * PowerSeries.coeff n
-    (-PowerSeries.logOf (chainContinuant K (cycleTreeSeries K) (cycleTreeSeries K)))
-  rw [chainContinuant_self, ← cycleDiagonal_chainDet]
-  exact (oneFaceCycleCoefficient_eq_diagonalLog K n hn).symm
+  exact (oneFaceCycleCoefficient_eq_diagonalLog K n).symm
 
 theorem twoFaceCycleCount_eq_determinantLog (K : ℕ) (n : Fin 2 → ℕ)
     (hK : 0 < K) (hn : ∀ j, 0 < n j) :
@@ -75,6 +71,25 @@ theorem twoFaceCycleCount_eq_determinantLog (K : ℕ) (n : Fin 2 → ℕ)
   rw [twoFaceCycleCount K n hK hn,
     twoFaceCycleCoefficient_eq_determinant_log K (n 0) (n 1) (hn 0) (hn 1),
     edgeTransfer_det, cycleBivariateDeterminant]
+
+/-- The Möbius count is the sum of the annular counts with the two markings
+removed and the single boundary marked. -/
+theorem oneFaceCycleCount_eq_annularSum (K n : ℕ) (hK : 0 < K) (hn : 0 < n) :
+    (Ribbon.connectedGraphDefectCount K (fun _ : Fin 1 => n) (0 : ℤ) : ℚ) =
+      (n : ℚ) / 4 * ∑ j ∈ Finset.Icc 1 (n - 1),
+        (Ribbon.connectedGraphDefectCount K (Fin.cases j (fun _ : Fin 1 => n - j))
+          (0 : ℤ) : ℚ) / ((j : ℚ) * (n - j : ℕ)) := by
+  rw [oneFaceCycleCount K n hK hn, oneFaceCycleCoefficient_eq_annularSum K n hK]
+  congr 1
+  refine Finset.sum_congr rfl fun j hj => ?_
+  have hh := Finset.mem_Icc.mp hj
+  have hq : 0 < n - j := by omega
+  have hpos (i : Fin 2) : 0 < Fin.cases j (fun _ : Fin 1 => n - j) i :=
+    Fin.cases hh.1 (fun _ => by simpa only [Fin.cases_succ] using hq) i
+  have h₁ : Fin.cases j (fun _ : Fin 1 => n - j) (1 : Fin 2) = n - j := by
+    rw [show (1 : Fin 2) = (0 : Fin 1).succ by decide, Fin.cases_succ]
+  simpa only [Fin.cases_zero, h₁] using congrArg (fun q : ℚ => q / ((j : ℚ) * (n - j : ℕ)))
+    (twoFaceCycleCount K _ hK hpos).symm
 
 end
 end GinibreProducts.ActualCycleCounts

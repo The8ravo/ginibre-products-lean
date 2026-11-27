@@ -1,19 +1,24 @@
 {
   "status": "passed",
-  "pages": 33,
-  "authorSourceSha256": "fbe91cd42a91c3ca656d7bb04a3c9bec1c3f55311386a3a9ee179d02a2e1945c",
-  "pdfSha256": "72a8462ec2b18dd8266c18d6c66a2765820d96cd7816867fe426caac3f0ddaef",
+  "pages": 30,
+  "authorSourceSha256": "fddb6af12f919b559f3b02c7a870fead5f66dccbf95a7486df8516fa750f44d8",
+  "pdfSha256": "d66aecd46357c845e9fe176f2699dc62ccf245f4a3837922c1a4d4acf340f514",
   "latexPdfCompile": "passed",
   "figures": {
-    "color-path.svg": "a4d92c53cab2f08bbd2001b3f74a9d6bf7f6c0d8c800a044910f4c3f8e1082ca",
+    "color-path.svg": "2af1c614e6d9f3770b39bf72fe56af381f0ba669734bcfb84b81af38a2c11a32",
     "corner-factors.svg": "1ba37c877754681abf79b8d7ed858c27551a16b1aca0c35bc36c8882334246fb",
-    "cycle-root-factors.svg": "74b1fcbbd59fd89dddef941fbbe61ec6649af7d461cc2950764b3f4c8ef548b8",
-    "first-path-full.svg": "aef60c105c6d28abcfa80eddbae6a1ede055a2999e26cf24d9e124dae4835693",
+    "cycle-root-factors.svg": "24cd39d88305fc28963b560c2a191b79c6533bd001bae249491b4ea4cb90139f",
+    "first-path-full.svg": "53eea3de48064601f38c0ecab44b04d8969b3566142d6c8c1e0b118215ffd406",
     "ft-polytope.svg": "7c5f5b7e67b94adddb1e7131444045d39fe2060661826e64cf0c5ac3f0755d88",
     "reduction.svg": "276554d01d3e7c743efb1bc247c53cd38cb1b395a9e69bfc5e894299e9ec7639",
     "ribbon-corners.svg": "1782cc0e44b54b4f5dcc7199bf218a7ca9a3b9c90596de9e446b8a7ebb6d16e5",
     "trace-word.svg": "ec629f79cff535bc30c1eb15a34b49d0f876bbaf0bea025e88c18638d969d63b",
     "vertex-matrix.svg": "487ca4a56ef63313f56f4dc71a4ad28e0b386d9fab6c8de8efb98140cc61561b",
     "wick-gluing.svg": "51828f8a4ee66536ee55d7c62b4a726a8add04972ee5b35368d32aa2f961b499"
-  }
+  },
+  "revisedFigures": [
+    "first-path-full",
+    "color-path",
+    "cycle-root-factors"
+  ]
 }

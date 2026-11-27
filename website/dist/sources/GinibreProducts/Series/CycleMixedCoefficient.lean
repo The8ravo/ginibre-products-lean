@@ -1,4 +1,5 @@
 import GinibreProducts.Series.BivariateEuler
+import GinibreProducts.Series.CycleDiagonalSpecialization
 import GinibreProducts.Series.CycleLog
 import GinibreProducts.Exceptional.CycleCoefficients
 import Mathlib.RingTheory.PowerSeries.Binomial
@@ -200,6 +201,9 @@ private theorem coeff_fussEulerRatio (K n : ℕ) (hn : 0 < n) :
   apply (eq_div_iff (by positivity : (K + 1 : ℚ) ≠ 0)).2
   linear_combination hh + hw
 
+private theorem coeff_zero_fussEulerRatio (K : ℕ) : coeff 0 (fussEulerRatio K) = 0 := by
+  simp [fussEulerRatio, coeff_zero_eq_constantCoeff]
+
 /-- The total Euler derivative removes the mixed logarithm's denominator
 `n+m`, leaving a product of the two scalar Euler ratios. -/
 private theorem cycleDeterminant_euler (K : ℕ) :
@@ -294,6 +298,121 @@ theorem twoFaceCycleCoefficient_eq_determinant_log (K n m : ℕ)
   rw [div_mul_eq_mul_div, div_mul_eq_mul_div]
   apply (div_eq_iff (mul_ne_zero hkq hnm)).2
   linear_combination -2 * (n : ℚ) * (m : ℚ) * h
+
+private theorem diagonal_totalEuler (f : BivariateSeries ℚ) :
+    bivariateDiagonal (totalEuler f) = euler (bivariateDiagonal f) := by
+  ext n
+  rw [coeff_bivariateDiagonal, coeff_euler, coeff_bivariateDiagonal, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun p hp => ?_
+  rw [bivariateCoeff_totalEuler, ← Nat.cast_add, Finset.mem_antidiagonal.mp hp]
+
+/-- The diagonal marking counts the same two-variable coefficients by their
+total degree. The logarithmic derivative supplies one common convolution. -/
+theorem oneFaceCycleCoefficient_eq_diagonalLog (K n : ℕ) :
+    (n : ℚ) / 2 * coeff n
+        (-logOf (chainContinuant K (fussCatalanSeriesOver ℚ K) (fussCatalanSeriesOver ℚ K))) =
+      oneFaceCycleCoefficient K n := by
+  let D := cycleBivariateDeterminant K
+  let d : BivariateSeries ℚ →+* PowerSeries ℚ := bivariateDiagonal
+  let F := fussCatalanSeriesOver ℚ K
+  have hdiag : d D = chainContinuant K F F := by
+    simp [d, D, F, cycleBivariateDeterminant, chainContinuant_map, bivariateFussLeft,
+      bivariateFussRight]
+  have hc : constantCoeff (d D) = 1 := by
+    rw [hdiag]
+    exact chainContinuant_map_eq_one_of_left F F K constantCoeff
+      (constantCoeff_fussCatalanSeriesOver K)
+  have hD : d D ≠ 0 := by intro e; simp [e] at hc
+  have hm := congrArg d (totalEuler_neg_log_mul D (cycleBivariateDeterminant_outerConstant K))
+  change d (totalEuler (-logOf D) * D) = d (-totalEuler D) at hm
+  simp only [map_mul, map_neg, show ∀ f, d (totalEuler f) = euler (d f) from diagonal_totalEuler] at hm
+  have hlog : euler (-logOf (d D)) * d D = -euler (d D) := by
+    simp only [euler, map_neg, mul_neg, neg_mul, mul_assoc,
+      Series.derivative_logOf_mul_self_general _ hc]
+  have he := mul_right_cancel₀ hD (hlog.trans hm.symm)
+  rw [← map_neg d, ← diagonal_totalEuler, cycleDeterminant_euler] at he
+  simp only [d, map_mul, map_add, map_natCast, map_one, bivariateDiagonal_bivariateUMap,
+    bivariateDiagonal_bivariateVMap] at he
+  rw [show bivariateDiagonal D = chainContinuant K F F from hdiag] at he
+  have hcoeff := congrArg (coeff n) he
+  rw [coeff_euler, show (K : PowerSeries ℚ) * ((K : PowerSeries ℚ) + 1) =
+      C ((K : ℚ) * (K + 1)) by simp only [map_mul, map_add, map_natCast, map_one],
+    coeff_C_mul, coeff_mul,
+    Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk] at hcoeff
+  have hs : Finset.Icc 1 (n - 1) ⊆ Finset.range (n + 1) := by
+    intro j hj
+    have := Finset.mem_Icc.mp hj
+    exact Finset.mem_range.mpr (by omega)
+  have hzero j (hj : j ∈ Finset.range (n + 1)) (hnot : j ∉ Finset.Icc 1 (n - 1)) :
+      coeff j (fussEulerRatio K) * coeff (n - j) (fussEulerRatio K) = 0 := by
+    have hjn := Finset.mem_range.mp hj
+    simp only [Finset.mem_Icc] at hnot
+    rcases (show j = 0 ∨ n - j = 0 by omega) with h | h <;>
+      simp [h, coeff_zero_fussEulerRatio]
+  rw [← Finset.sum_subset hs hzero] at hcoeff
+  rw [oneFaceCycleCoefficient, Finset.mul_sum]
+  calc
+    _ = ∑ j ∈ Finset.Icc 1 (n - 1),
+          ((K : ℚ) * (K + 1) / 2) *
+            (coeff j (fussEulerRatio K) * coeff (n - j) (fussEulerRatio K)) := by
+      rw [← Finset.mul_sum]
+      linear_combination hcoeff / 2
+    _ = _ := by
+      refine Finset.sum_congr rfl fun j hj => ?_
+      have hp := Finset.mem_Icc.mp hj
+      rw [coeff_fussEulerRatio K j (by omega), coeff_fussEulerRatio K (n - j) (by omega)]
+      field_simp
+
+/-- Squaring the central binomial series gives the geometric series.
+This supplies a reference convolution of mass one after normalization. -/
+theorem sum_centralBinomial_mul (n : ℕ) :
+    (∑ j ∈ Finset.range (n + 1), ((2 * j).choose j : ℚ) *
+      ((2 * (n - j)).choose (n - j) : ℚ)) = (4 : ℚ) ^ n := by
+  let F := fussCatalanSeriesOver ℚ 1
+  let P := fussEulerRatio 1
+  let B := 1 + C (2 : ℚ) * P
+  have hBP : (2 - F) * B = F := by
+    have hP := fussEulerRatio_mul 1
+    change (1 - (1 : PowerSeries ℚ) * (F - 1)) * P = F - 1 at hP
+    simp only [B, map_ofNat]
+    linear_combination 2 * hP
+  have htree := fussCatalanSeriesOver_equation ℚ 1
+  change F = 1 + X * F ^ 2 at htree
+  have hF : (1 - C 4 * X) * (F * F) = (2 - F) ^ 2 := by
+    rw [map_ofNat]
+    linear_combination 4 * htree
+  have hne : (2 - F) ≠ 0 := by
+    intro h
+    have hc := congrArg (constantCoeff : PowerSeries ℚ →+* ℚ) h
+    norm_num [F, map_ofNat] at hc
+  have hB : (1 - C 4 * X) * (B * B) = 1 := by
+    apply mul_left_cancel₀ (pow_ne_zero 2 hne)
+    calc
+      _ = (1 - C 4 * X) * ((2 - F) * B) ^ 2 := by ring
+      _ = _ := by rw [hBP, pow_two F, hF, mul_one]
+  have hcoeff (j : ℕ) : coeff j B = ((2 * j).choose j : ℚ) := by
+    change coeff j (1 + C (2 : ℚ) * P) = _
+    rw [map_add, coeff_C_mul]
+    cases j with
+    | zero => simp [P, coeff_zero_fussEulerRatio]
+    | succ j =>
+        have h := coeff_fussEulerRatio 1 (j + 1) (Nat.succ_pos j)
+        norm_num at h
+        rw [show coeff (j + 1) P = _ from h]
+        simp
+        ring
+  have hgeom (j : ℕ) : coeff j (B * B) = (4 : ℚ) ^ j := by
+    induction j with
+    | zero =>
+        rw [coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
+        simp [hcoeff]
+    | succ j ih =>
+        have h := congrArg (coeff (j + 1)) hB
+        rw [sub_mul, one_mul, mul_assoc, map_sub, coeff_C_mul, coeff_succ_X_mul] at h
+        rw [pow_succ', ← ih]
+        exact sub_eq_zero.mp (by simpa using h)
+  rw [← hgeom n, coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
+  simp only [hcoeff]
 
 end
 end GinibreProducts

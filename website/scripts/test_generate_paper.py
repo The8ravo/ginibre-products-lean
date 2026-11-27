@@ -447,9 +447,10 @@ class ActualManuscriptTests(unittest.TestCase):
             self.assertEqual(html.unescape(article).count(r"\begin{" + env + "}"), source_math.count(r"\begin{" + env + "}") + wrappers, env)
         start, end = self.parser.document_range
         prose = self.parser.text[start:end]
-        figures = [n for n in self.parser.nodes if n["kind"] == "figure"]
-        for figure in reversed(figures):
-            prose = prose[:figure["_start"] - start] + figure["caption"] + prose[figure["_end"] - start:]
+        # Displays are checked above. Math inside their text is part of the display.
+        blocks = [n for n in self.parser.nodes if n["kind"] in {"figure", "equation", "display"}]
+        for block in reversed(blocks):
+            prose = prose[:block["_start"] - start] + block.get("caption", " ") + prose[block["_end"] - start:]
         source_inline = len(re.findall(re.escape(r"\("), prose)) + len(re.findall(r"(?<!\\)\$", prose)) // 2
         self.assertEqual(article.count('<span class="math">'), source_inline)
 

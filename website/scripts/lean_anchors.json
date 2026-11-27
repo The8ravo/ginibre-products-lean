@@ -156,15 +156,15 @@
     "file": "GinibreProducts/Ribbon/TraceTreeCounting.lean",
     "name": "connectedGraphDefectCount_tree_formula",
     "labels": [
-      "prop:one-face-cycles"
+      "prop:tree-cycle-limits"
     ],
     "role": "component",
     "note": "Original connected tree count, with positivity and trace-count hypotheses explicit.",
     "statementLabels": [
-      "prop:one-face-cycles"
+      "prop:tree-cycle-limits"
     ],
     "statementNotes": {
-      "prop:one-face-cycles": "The exact tree and Möbius-cycle counts, generating-function coefficient and uniform limits are formalized separately."
+      "prop:tree-cycle-limits": "The exact tree and Möbius-cycle counts, generating-function coefficient and uniform limits are formalized separately."
     }
   },
   {
@@ -180,30 +180,30 @@
     "file": "GinibreProducts/Exceptional/CycleUniform.lean",
     "name": "oneFaceCycleTerm_uniform_on_window",
     "labels": [
-      "prop:one-face-cycles"
+      "prop:tree-cycle-limits"
     ],
     "role": "component",
     "note": "Uniform one-face cycle limit on the full moving window.",
     "statementLabels": [
-      "prop:one-face-cycles"
+      "prop:tree-cycle-limits"
     ],
     "statementNotes": {
-      "prop:one-face-cycles": "The exact tree and Möbius-cycle counts, generating-function coefficient and uniform limits are formalized separately."
+      "prop:tree-cycle-limits": "The exact tree and Möbius-cycle counts, generating-function coefficient and uniform limits are formalized separately."
     }
   },
   {
     "file": "GinibreProducts/Exceptional/CycleUniform.lean",
     "name": "twoFaceCycleTerm_uniform_on_window",
     "labels": [
-      "prop:annular-count"
+      "prop:tree-cycle-limits"
     ],
     "role": "component",
     "note": "Uniform two-face cycle asymptotic on the full moving window.",
     "statementLabels": [
-      "prop:annular-count"
+      "prop:tree-cycle-limits"
     ],
     "statementNotes": {
-      "prop:annular-count": "The exact annular matching count, binomial evaluation and uniform profile are formalized separately."
+      "prop:tree-cycle-limits": "The exact annular matching count, binomial evaluation and uniform profile are formalized separately."
     }
   },
   {
@@ -252,19 +252,6 @@
     ],
     "statementNotes": {
       "prop:wick": "These are the finite Wick sum, its quotient and the connected-cumulant identity. The formal moment retains the explicit spectral normalization. The dimension-weight result gives the exponent of N."
-    }
-  },
-  {
-    "file": "GinibreProducts/Ribbon/EndpointAssignments.lean",
-    "name": "EndpointAssignment",
-    "labels": [],
-    "role": "definition",
-    "note": "Vertex colors and outward states with source color agreement at each half-edge.",
-    "statementLabels": [
-      "definition:Endpoint assignments"
-    ],
-    "statementNotes": {
-      "definition:Endpoint assignments": "The Lean assignment stores one color per vertex and one outward state per half-edge. The source of each state agrees with its vertex color, and the destination is the first-neighbor color."
     }
   },
   {
@@ -391,51 +378,45 @@
     "file": "GinibreProducts/Exceptional/ActualCycleCounts.lean",
     "name": "oneFaceCycleCount",
     "labels": [
-      "lem:cycle-rooting",
-      "prop:one-face-cycles"
+      "prop:tree-cycle-limits"
     ],
     "role": "component",
     "note": "Original one-face zero-defect count, including the actual real multiplicity.",
     "statementLabels": [
-      "lem:cycle-rooting",
-      "prop:one-face-cycles"
+      "prop:tree-cycle-limits"
     ],
     "statementNotes": {
-      "lem:cycle-rooting": "The exact one- and two-face counts follow from the retained marked reconstruction. The determinant-log formulas give the Möbius and annular factors.",
-      "prop:one-face-cycles": "The exact tree and Möbius-cycle counts, generating-function coefficient and uniform limits are formalized separately."
+      "prop:tree-cycle-limits": "The exact tree and Möbius-cycle counts, generating-function coefficient and uniform limits are formalized separately."
     }
   },
   {
     "file": "GinibreProducts/Exceptional/TreeUniform.lean",
     "name": "oneFaceTreeTerm_uniform_on_window",
     "labels": [
-      "prop:one-face-cycles"
+      "prop:tree-cycle-limits"
     ],
     "role": "component",
     "note": "Uniform tree asymptotic on the full moving window.",
     "statementLabels": [
-      "prop:one-face-cycles"
+      "prop:tree-cycle-limits"
     ],
     "statementNotes": {
-      "prop:one-face-cycles": "The exact tree and Möbius-cycle counts, generating-function coefficient and uniform limits are formalized separately."
+      "prop:tree-cycle-limits": "The exact tree and Möbius-cycle counts, generating-function coefficient and uniform limits are formalized separately."
     }
   },
   {
     "file": "GinibreProducts/Exceptional/ActualCycleCounts.lean",
     "name": "twoFaceCycleCount",
     "labels": [
-      "lem:cycle-rooting",
-      "prop:annular-count"
+      "prop:tree-cycle-limits"
     ],
     "role": "component",
     "note": "Exact original two-face zero-defect count with the factor two already included.",
     "statementLabels": [
-      "lem:cycle-rooting",
-      "prop:annular-count"
+      "prop:tree-cycle-limits"
     ],
     "statementNotes": {
-      "lem:cycle-rooting": "The exact one- and two-face counts follow from the retained marked reconstruction. The determinant-log formulas give the Möbius and annular factors.",
-      "prop:annular-count": "The exact annular matching count, binomial evaluation and uniform profile are formalized separately."
+      "prop:tree-cycle-limits": "The exact annular matching count, binomial evaluation and uniform profile are formalized separately."
     }
   },
   {
@@ -454,26 +435,11 @@
     }
   },
   {
-    "file": "GinibreProducts/Series/CycleOneFaceBridge.lean",
-    "name": "oneFaceCycleCoefficient_eq_generatingFunction",
-    "labels": [
-      "prop:one-face-cycles"
-    ],
-    "role": "component",
-    "note": "Exact formal-series expression for the one-face cycle coefficient in degree n-2, stated for n >= 2.",
-    "statementLabels": [
-      "prop:one-face-cycles"
-    ],
-    "statementNotes": {
-      "prop:one-face-cycles": "The exact tree and Möbius-cycle counts, generating-function coefficient and uniform limits are formalized separately."
-    }
-  },
-  {
     "file": "GinibreProducts/Exceptional/CycleCoefficients.lean",
     "name": "oneFaceCycleCoefficient_one",
     "labels": [],
     "role": "component",
-    "note": "Covers the n=1 zero-coefficient convention separately from the n >= 2 generating function.",
+    "note": "At n = 1 the convolution has empty support.",
     "statementLabels": [],
     "statementNotes": {}
   },
@@ -481,30 +447,30 @@
     "file": "GinibreProducts/Exceptional/CycleCoefficients.lean",
     "name": "twoFaceCycleCoefficient_eq_closedForm",
     "labels": [
-      "prop:annular-count"
+      "prop:tree-cycle-limits"
     ],
     "role": "component",
     "note": "Exact closed binomial form of the two-face cycle coefficient; positive K and powers are explicit.",
     "statementLabels": [
-      "prop:annular-count"
+      "prop:tree-cycle-limits"
     ],
     "statementNotes": {
-      "prop:annular-count": "The exact annular matching count, binomial evaluation and uniform profile are formalized separately."
+      "prop:tree-cycle-limits": "The exact annular matching count, binomial evaluation and uniform profile are formalized separately."
     }
   },
   {
     "file": "GinibreProducts/Exceptional/CycleClosedAsymptotic.lean",
     "name": "twoFaceCycleClosedTerm_relative_error",
     "labels": [
-      "prop:annular-count"
+      "prop:tree-cycle-limits"
     ],
     "role": "component",
     "note": "Explicit relative error 1/(3n1)+1/(3n2)+1/(9n1n2), uniform for all positive K,n1,n2; this supplies the stated O(1/n1+1/n2) rate.",
     "statementLabels": [
-      "prop:annular-count"
+      "prop:tree-cycle-limits"
     ],
     "statementNotes": {
-      "prop:annular-count": "The exact annular matching count, binomial evaluation and uniform profile are formalized separately."
+      "prop:tree-cycle-limits": "The exact annular matching count, binomial evaluation and uniform profile are formalized separately."
     }
   },
   {
@@ -678,10 +644,16 @@
   {
     "file": "GinibreProducts/Series/FussCoefficients.lean",
     "name": "fussCatalanSeriesOver",
-    "labels": [],
+    "labels": [
+      "def:fuss-catalan",
+      "def:raney-numbers"
+    ],
     "role": "definition",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "statementLabels": [],
+    "note": "Powers of this series give the Raney coefficients.",
+    "statementLabels": [
+      "def:fuss-catalan",
+      "def:raney-numbers"
+    ],
     "statementNotes": {}
   },
   {
@@ -919,24 +891,6 @@
     "statementNotes": {}
   },
   {
-    "file": "GinibreProducts/Series/FussCoefficients.lean",
-    "name": "fussCatalanCoefficient_weighted",
-    "labels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Series/FussCoefficients.lean",
-    "name": "coeff_fussCatalanSeriesOver",
-    "labels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
     "file": "GinibreProducts/Ribbon/CornerFactors.lean",
     "name": "Admissible",
     "labels": [],
@@ -966,24 +920,6 @@
   {
     "file": "GinibreProducts/Ribbon/CornerFactors.lean",
     "name": "sideFactor_upper",
-    "labels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Ribbon/CornerFactors.lean",
-    "name": "pieceFactor_eq_counts",
-    "labels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Ribbon/CornerFactors.lean",
-    "name": "pieceFactor_eq_sidePieceFactors",
     "labels": [],
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
@@ -1081,15 +1017,6 @@
     "statementNotes": {}
   },
   {
-    "file": "GinibreProducts/Series/CycleOneFaceBridge.lean",
-    "name": "oneFaceCycleCoefficient_eq_diagonalLog",
-    "labels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
     "file": "GinibreProducts/Exceptional/TreeUniform.lean",
     "name": "oneFaceTreeTerm_window_error",
     "labels": [],
@@ -1101,24 +1028,6 @@
   {
     "file": "GinibreProducts/Exceptional/TreeUniform.lean",
     "name": "tree_prefactor_eq_critical_scale",
-    "labels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Estimates/BinomialUniform.lean",
-    "name": "uniform_cycle_binomial_half",
-    "labels": [],
-    "role": "component",
-    "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Main/ExceptionalComparisons.lean",
-    "name": "defectTerm_zero_uniformlyCloseOn_profile",
     "labels": [],
     "role": "component",
     "note": "Reviewed notation/equation source target; exact scope is stated in its correspondence note.",
@@ -1303,60 +1212,60 @@
     "file": "GinibreProducts/Series/ContourCounting.lean",
     "name": "contourSeries_equation",
     "labels": [
-      "lem:tree-full"
+      "def:fuss-catalan"
     ],
     "role": "component",
     "note": "Equation is proved from the actual root-cut equivalence.",
     "statementLabels": [
-      "lem:tree-full"
+      "def:fuss-catalan"
     ],
     "statementNotes": {
-      "lem:tree-full": "The contour series recursion, phase independence and closed coefficient give the Fuss–Catalan function G_K of the manuscript."
+      "def:fuss-catalan": "The contour series recursion, phase independence and closed coefficient give the Fuss–Catalan function G_K of the manuscript."
     }
   },
   {
     "file": "GinibreProducts/Series/TreeContour.lean",
     "name": "ginibreContour_card_phase_independent",
     "labels": [
-      "lem:tree-full"
+      "def:fuss-catalan"
     ],
     "role": "component",
     "note": "All phases have the same finite count, including size zero.",
     "statementLabels": [
-      "lem:tree-full"
+      "def:fuss-catalan"
     ],
     "statementNotes": {
-      "lem:tree-full": "The contour series recursion, phase independence and closed coefficient give the Fuss–Catalan function G_K of the manuscript."
+      "def:fuss-catalan": "The contour series recursion, phase independence and closed coefficient give the Fuss–Catalan function G_K of the manuscript."
     }
   },
   {
     "file": "GinibreProducts/Series/ContourCounting.lean",
     "name": "contourCount_closed",
     "labels": [
-      "lem:tree-full"
+      "def:fuss-catalan"
     ],
     "role": "component",
     "note": "Closed binomial count at every phase.",
     "statementLabels": [
-      "lem:tree-full"
+      "def:fuss-catalan"
     ],
     "statementNotes": {
-      "lem:tree-full": "The contour series recursion, phase independence and closed coefficient give the Fuss–Catalan function G_K of the manuscript."
+      "def:fuss-catalan": "The contour series recursion, phase independence and closed coefficient give the Fuss–Catalan function G_K of the manuscript."
     }
   },
   {
     "file": "GinibreProducts/Series/FussCoefficients.lean",
     "name": "fussCatalanSeries_equation_unique",
     "labels": [
-      "lem:tree-full"
+      "def:fuss-catalan"
     ],
     "role": "component",
     "note": "Uniqueness of a solution of the formal tree equation.",
     "statementLabels": [
-      "lem:tree-full"
+      "def:fuss-catalan"
     ],
     "statementNotes": {
-      "lem:tree-full": "The contour series recursion, phase independence and closed coefficient give the Fuss–Catalan function G_K of the manuscript."
+      "def:fuss-catalan": "The contour series recursion, phase independence and closed coefficient give the Fuss–Catalan function G_K of the manuscript."
     }
   },
   {
@@ -1421,45 +1330,17 @@
   },
   {
     "file": "GinibreProducts/Ribbon/RetainedEndpointKernel.lean",
-    "name": "planPartSeries_eq_internal",
-    "labels": [
-      "lem:chain-piece-full"
-    ],
-    "role": "component",
-    "note": "The series for a chain side is the product of the side factors of its internal corners.",
-    "statementLabels": [
-      "lem:chain-piece-full"
-    ],
-    "statementNotes": {
-      "lem:chain-piece-full": "For a prescribed chain, the formal side series is the product of its internal corner factors."
-    }
-  },
-  {
-    "file": "GinibreProducts/Ribbon/RetainedEndpointKernel.lean",
     "name": "sum_pathCoeff_eq_kernel",
     "labels": [
-      "rt-edge-exact"
+      "prop:raney-open"
     ],
     "role": "component",
     "note": "The product of the two side coefficients summed over bounded paths is the endpoint kernel coefficient.",
     "statementLabels": [
-      "rt-edge-exact"
+      "prop:raney-open"
     ],
     "statementNotes": {
-      "rt-edge-exact": "The kernel coefficient is a finite path sum. The endpoint count uses the actual product of the two side coefficients."
-    }
-  },
-  {
-    "file": "GinibreProducts/Series/EdgeTransfer.lean",
-    "name": "EdgeState",
-    "labels": [],
-    "role": "definition",
-    "note": "An outward step is encoded by the lower of its two colors and a direction bit.",
-    "statementLabels": [
-      "definition:Endpoint assignments"
-    ],
-    "statementNotes": {
-      "definition:Endpoint assignments": "The Lean assignment stores one color per vertex and one outward state per half-edge. The source of each state agrees with its vertex color, and the destination is the first-neighbor color."
+      "prop:raney-open": "The kernel coefficient is a finite path sum. The endpoint count uses the actual product of the two side coefficients."
     }
   },
   {
@@ -1736,18 +1617,15 @@
     "file": "GinibreProducts/Ribbon/BoundaryCornerSeries.lean",
     "name": "natCard_pointedCornerContourAtPeaks",
     "labels": [
-      "lem:local-marking",
-      "cor:raney-reconstruction"
+      "prop:reconstruction"
     ],
     "role": "component",
     "note": "Pointing an original occurrence multiplies the local contour coefficient by its degree.",
     "statementLabels": [
-      "lem:local-marking",
-      "cor:raney-reconstruction"
+      "prop:reconstruction"
     ],
     "statementNotes": {
-      "lem:local-marking": "Choosing an original color-K occurrence multiplies the local coefficient by its degree, which the marked series writes as X times the derivative.",
-      "cor:raney-reconstruction": "The unpointed Fuss–Catalan power coefficient and the local pointing count supply the Raney factors in the finite reconstruction sum."
+      "prop:reconstruction": "Choosing an original color-K occurrence multiplies the local coefficient by its degree, which the marked series writes as X times the derivative."
     }
   },
   {
@@ -1892,30 +1770,30 @@
     "file": "GinibreProducts/Limits/RetainedEndpointLocalCoefficients.lean",
     "name": "weightedMarkedCorner_eq_derivative",
     "labels": [
-      "lem:local-marking"
+      "prop:reconstruction"
     ],
     "role": "component",
     "note": "The normalized marked corner coefficient uses X times the derivative of its corner factor.",
     "statementLabels": [
-      "lem:local-marking"
+      "prop:reconstruction"
     ],
     "statementNotes": {
-      "lem:local-marking": "Choosing an original color-K occurrence multiplies the local coefficient by its degree, which the marked series writes as X times the derivative."
+      "prop:reconstruction": "Choosing an original color-K occurrence multiplies the local coefficient by its degree, which the marked series writes as X times the derivative."
     }
   },
   {
     "file": "GinibreProducts/Ribbon/RetainedCornerForestDecoder.lean",
     "name": "markPositionEquiv",
     "labels": [
-      "lem:local-marking"
+      "prop:reconstruction"
     ],
     "role": "component",
     "note": "The mark stays in its prescribed retained corner. The local cardinality is the coefficient of z times the derivative of that corner factor; independent prescribed corners multiply.",
     "statementLabels": [
-      "lem:local-marking"
+      "prop:reconstruction"
     ],
     "statementNotes": {
-      "lem:local-marking": "Choosing an original color-K occurrence multiplies the local coefficient by its degree, which the marked series writes as X times the derivative."
+      "prop:reconstruction": "Choosing an original color-K occurrence multiplies the local coefficient by its degree, which the marked series writes as X times the derivative."
     }
   },
   {
@@ -2000,18 +1878,15 @@
     "file": "GinibreProducts/Series/FussCoefficients.lean",
     "name": "coeff_fussCatalanSeriesOver_pow_closed",
     "labels": [
-      "lem:raney-powers",
-      "cor:raney-reconstruction"
+      "def:raney-numbers"
     ],
-    "role": "proof",
+    "role": "component",
     "note": "Closed coefficient formula for a positive power of the Fuss–Catalan series.",
     "statementLabels": [
-      "lem:raney-powers",
-      "cor:raney-reconstruction"
+      "def:raney-numbers"
     ],
     "statementNotes": {
-      "lem:raney-powers": "The closed power-series coefficient is the displayed Raney number. The Lean theorem is stated over an arbitrary characteristic-zero field.",
-      "cor:raney-reconstruction": "The unpointed Fuss–Catalan power coefficient and the local pointing count supply the Raney factors in the finite reconstruction sum."
+      "def:raney-numbers": "The closed power-series coefficient is the displayed Raney number. The Lean theorem is stated over an arbitrary characteristic-zero field."
     }
   },
   {
@@ -2163,73 +2038,56 @@
   },
   {
     "file": "GinibreProducts/Series/EdgeTransfer.lean",
-    "name": "edgeTransfer",
-    "labels": [],
-    "role": "definition",
-    "note": "Each nonzero entry is the product of the two corner factors at the middle color.",
-    "statementLabels": [
-      "definition:Edge kernel"
-    ],
-    "statementNotes": {
-      "definition:Edge kernel": "Lean uses Fin K × Bool for outward states. It defines the transfer matrix and takes the inverse with the second outward state reversed."
-    }
-  },
-  {
-    "file": "GinibreProducts/Series/EdgeTransfer.lean",
     "name": "edgeKernel",
     "labels": [],
     "role": "definition",
     "note": "Entry of the formal transfer inverse with its second outward state reversed.",
-    "statementLabels": [
-      "definition:Edge kernel"
-    ],
-    "statementNotes": {
-      "definition:Edge kernel": "Lean uses Fin K × Bool for outward states. It defines the transfer matrix and takes the inverse with the second outward state reversed."
-    }
+    "statementLabels": [],
+    "statementNotes": {}
   },
   {
     "file": "GinibreProducts/Series/EdgeTransfer.lean",
     "name": "edgeTransfer_det_isUnit",
     "labels": [
-      "rt-edge-exact"
+      "prop:raney-open"
     ],
-    "role": "proof",
+    "role": "component",
     "note": "The matrix determinant is a unit in the formal power-series ring.",
     "statementLabels": [
-      "rt-edge-exact"
+      "prop:raney-open"
     ],
     "statementNotes": {
-      "rt-edge-exact": "The kernel coefficient is a finite path sum. The endpoint count uses the actual product of the two side coefficients."
+      "prop:raney-open": "The kernel coefficient is a finite path sum. The endpoint count uses the actual product of the two side coefficients."
     }
   },
   {
     "file": "GinibreProducts/Series/EdgeTransfer.lean",
     "name": "edgeTransfer_constantCoeff_pow",
     "labels": [
-      "rt-edge-exact"
+      "prop:raney-open"
     ],
-    "role": "proof",
+    "role": "component",
     "note": "At zero first-variable degree, the transfer matrix is nilpotent.",
     "statementLabels": [
-      "rt-edge-exact"
+      "prop:raney-open"
     ],
     "statementNotes": {
-      "rt-edge-exact": "The kernel coefficient is a finite path sum. The endpoint count uses the actual product of the two side coefficients."
+      "prop:raney-open": "The kernel coefficient is a finite path sum. The endpoint count uses the actual product of the two side coefficients."
     }
   },
   {
     "file": "GinibreProducts/Series/EdgeTransfer.lean",
     "name": "bivariateCoeff_edgeKernel_eq_sum",
     "labels": [
-      "rt-edge-exact"
+      "prop:raney-open"
     ],
-    "role": "proof",
+    "role": "component",
     "note": "Each resolvent coefficient is a finite sum of transition-matrix powers.",
     "statementLabels": [
-      "rt-edge-exact"
+      "prop:raney-open"
     ],
     "statementNotes": {
-      "rt-edge-exact": "The kernel coefficient is a finite path sum. The endpoint count uses the actual product of the two side coefficients."
+      "prop:raney-open": "The kernel coefficient is a finite path sum. The endpoint count uses the actual product of the two side coefficients."
     }
   },
   {
@@ -2275,101 +2133,383 @@
     "statementNotes": {}
   },
   {
-    "file": "GinibreProducts/Exceptional/ActualCycleCounts.lean",
-    "name": "oneFaceCycleCount_eq_diagonalLog",
+    "file": "GinibreProducts/Series/TreeContour.lean",
+    "name": "GinibreContour",
     "labels": [
-      "lem:cycle-rooting"
+      "def:fuss-catalan"
     ],
-    "role": "proof",
-    "note": "The first theorem is the displayed exact count as n/2 times the diagonal logarithmic determinant coefficient of the unit-step transfer. The second computes the same count by retaining the marked bivalent vertex.",
+    "role": "definition",
+    "note": "The colored rooted contour at a prescribed phase is the tree carrier.",
     "statementLabels": [
-      "lem:cycle-rooting"
+      "def:fuss-catalan"
     ],
-    "statementNotes": {
-      "lem:cycle-rooting": "The exact one- and two-face counts follow from the retained marked reconstruction. The determinant-log formulas give the Möbius and annular factors."
-    }
-  },
-  {
-    "file": "GinibreProducts/Ribbon/BivalentOneFaceEndpoint.lean",
-    "name": "endpointDiagramCount_oneFace_eq_trace",
-    "labels": [],
-    "role": "component",
-    "note": "The first theorem is the displayed exact count as n/2 times the diagonal logarithmic determinant coefficient of the unit-step transfer. The second computes the same count by retaining the marked bivalent vertex.",
-    "statementLabels": [],
     "statementNotes": {}
   },
   {
     "file": "GinibreProducts/Exceptional/ActualCycleCounts.lean",
-    "name": "twoFaceCycleCount_eq_determinantLog",
+    "name": "oneFaceCycleCount_eq_annularSum",
     "labels": [
-      "lem:cycle-rooting"
+      "prop:tree-cycle-limits"
     ],
-    "role": "proof",
-    "note": "The first theorem is the displayed exact count as 2n₁n₂ times the logarithmic determinant coefficient of the unit-step transfer. The other two are the same-vertex and distinct-vertex marked cases.",
+    "role": "component",
+    "note": "The exact Möbius count is obtained from the annular counts with the two marking factors divided out.",
     "statementLabels": [
-      "lem:cycle-rooting"
+      "prop:tree-cycle-limits"
     ],
-    "statementNotes": {
-      "lem:cycle-rooting": "The exact one- and two-face counts follow from the retained marked reconstruction. The determinant-log formulas give the Möbius and annular factors."
-    }
-  },
-  {
-    "file": "GinibreProducts/Ribbon/AnnulusEndpointEvaluation.lean",
-    "name": "loopEndpointCount_eq_trace",
-    "labels": [],
-    "role": "component",
-    "note": "The first theorem is the displayed exact count as 2n₁n₂ times the logarithmic determinant coefficient of the unit-step transfer. The other two are the same-vertex and distinct-vertex marked cases.",
-    "statementLabels": [],
     "statementNotes": {}
   },
   {
-    "file": "GinibreProducts/Ribbon/AnnulusEndpointEvaluation.lean",
-    "name": "twoVertexEndpointCount_eq_trace",
-    "labels": [],
-    "role": "component",
-    "note": "The first theorem is the displayed exact count as 2n₁n₂ times the logarithmic determinant coefficient of the unit-step transfer. The other two are the same-vertex and distinct-vertex marked cases.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Ribbon/BivalentMarkedMaps.lean",
-    "name": "retainedMapIndexZeroOneEquiv",
-    "labels": [],
-    "role": "component",
-    "note": "The exact count proof uses retained marked reconstruction. It does not need the former auxiliary cut-packet type.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Ribbon/BivalentMarkedMaps.lean",
-    "name": "retainedMapIndexZeroTwoEquiv",
-    "labels": [],
-    "role": "component",
-    "note": "The exact count proof reindexes the four annular marked classes by two bits.",
-    "statementLabels": [],
-    "statementNotes": {}
-  },
-  {
-    "file": "GinibreProducts/Ribbon/BivalentMarkedMaps.lean",
-    "name": "isEmpty_retainedMapIndex_zero_of_three_le",
+    "file": "GinibreProducts/Exceptional/CycleUniform.lean",
+    "name": "oneFaceCycleTerm_error",
     "labels": [
-      "lem:cycle-rooting"
+      "prop:tree-cycle-limits"
     ],
     "role": "component",
-    "note": "There are no retained zero-defect diagrams with three or more faces.",
+    "note": "The uniform error from the quarter limit is at most 360 / sqrt(n+1), for every positive K and n.",
     "statementLabels": [
-      "lem:cycle-rooting"
+      "prop:tree-cycle-limits"
     ],
-    "statementNotes": {
-      "lem:cycle-rooting": "The exact one- and two-face counts follow from the retained marked reconstruction. The determinant-log formulas give the Möbius and annular factors."
-    }
+    "statementNotes": {}
   },
   {
-    "file": "GinibreProducts/Series/CycleEndpointCoefficients.lean",
-    "name": "coeff_edgeTransfer_neg_log_det_eq_trace_sum",
+    "file": "GinibreProducts/Exceptional/CycleCoefficients.lean",
+    "name": "oneFaceCycleCoefficient",
     "labels": [],
-    "role": "proof",
-    "note": "For each outer degree n, the coefficient of −log det(I − T) equals the sum of the coefficients of the trace powers of T, weighted by 1/r and cut off at 2Kn.",
+    "role": "definition",
+    "note": "The finite binomial convolution for the exact one-face cycle count.",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Estimates/Stirling.lean",
+    "name": "binomialStirlingMain_eq",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Estimates/Stirling.lean",
+    "name": "choose_eq_stirlingMain_mul_correction",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Estimates/Stirling.lean",
+    "name": "binomialStirlingCorrection_error",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Limits/RetainedModerateBound.lean",
+    "name": "retainedModerateDiagramSum_le",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Series/EdgePath.lean",
+    "name": "bivariateCoeff_edgeKernel_eq_sum_paths",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Ribbon/RetainedEndpointKernel.lean",
+    "name": "endpointDiagramCount",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Estimates/EndpointKernel.lean",
+    "name": "edgeEndpointFactor",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Estimates/EndpointKernel.lean",
+    "name": "edgeSingular",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Estimates/EndpointKernel.lean",
+    "name": "edgeRegular",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Estimates/EndpointKernelRegular.lean",
+    "name": "edgeRegular_finiteMultiplier",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Estimates/EndpointKernel.lean",
+    "name": "edgeKernel_split",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Estimates/EndpointKernelBounds.lean",
+    "name": "edgeSingular_mul_uniform",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Limits/RetainedEndpointDiagramLimit.lean",
+    "name": "endpointSectorDiagram_limit",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Limits/RetainedEndpointDiagramLimit.lean",
+    "name": "endpointDiagramProfile",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Limits/RetainedEndpointDiagramLimit.lean",
+    "name": "endpointLeadingCoefficient_eq",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Main/TrivalentScaling.lean",
+    "name": "trivalent_dimensional_cancellation_rpow",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Main/TrivalentScaling.lean",
+    "name": "edgeScale_threeHalves",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Estimates/EndpointKernelBounds.lean",
+    "name": "edgeEndpointMass_increasing_sum",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Estimates/EndpointKernelBounds.lean",
+    "name": "edgeEndpointMass_decreasing",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Estimates/EndpointKernelBounds.lean",
+    "name": "edgeEndpointMass_eq_endpointCriticalMass",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Limits/RetainedEndpointEnvelope.lean",
+    "name": "endpointSectorCoefficient_le",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Limits/RetainedEndpointEnvelope.lean",
+    "name": "sideKernelWeight_eq",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Estimates/FiniteFussMultiplier.lean",
+    "name": "coefficient_bound",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Estimates/MarkedCornerAsymptotic.lean",
+    "name": "pointedFussPowerCoefficient_relative_error",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Estimates/FussBounds.lean",
+    "name": "normalizedFussPowerCoefficient_bound",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Series/TreeContour.lean",
+    "name": "ginibreLetter",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Limits/RetainedEndpointSector.lean",
+    "name": "endpointSideAllocationEquiv",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Limits/RetainedGraphLattice.lean",
+    "name": "AdmissibleCounts",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Limits/RetainedGraphLattice.lean",
+    "name": "countAtCorner",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Estimates/SingularRegularStability.lean",
+    "name": "sideWeight_fractionalWeight_convolution_le",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Limits/RetainedGraphSideLimit.lean",
+    "name": "side_sum_limit",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Limits/RetainedGraphRiemann.lean",
+    "name": "normalizedMarkedGraphSum_limit_of_boundary",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Limits/RetainedGraphRiemann.lean",
+    "name": "normalizedBoundarySum_compact_bound",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Limits/RetainedModerateBound.lean",
+    "name": "normalizedMode_le_of_faceEnvelope",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Limits/RetainedFixedDiagramLimit.lean",
+    "name": "fixedDiagramLimit_of_local_coefficients",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Tails/MatchingInsertion.lean",
+    "name": "matchingInsertionEquiv",
+    "labels": [],
+    "role": "component",
+    "note": "",
+    "statementLabels": [],
+    "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Tails/ConnectedUniformTail.lean",
+    "name": "matchingChainTiltedSum_le_exp",
+    "labels": [],
+    "role": "component",
+    "note": "",
     "statementLabels": [],
     "statementNotes": {}
   }

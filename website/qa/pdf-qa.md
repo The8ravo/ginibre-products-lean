@@ -1,3 +1,3 @@
-# November 10 manuscript PDF
+# November 27 manuscript PDF
 
-The downloadable PDF and the repository PDF are byte-identical. The 33-page PDF was built from the exact author attachment in three pdfLaTeX passes. The final pass reported no warnings or unresolved references. The visual check covered the dedication on page 1 and the new least-singular-value discussion and AI disclosure on page 29. The manuscript's figure code is unchanged.
+The 30-page PDF was compiled from the November 27 manuscript with three missing bibliography entries supplied. The last pdfLaTeX pass reported no warnings. The visual check covered Figures 5, 7, and 10 on pages 9, 11, and 23. The repository and reader PDF files are byte-identical.

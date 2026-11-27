@@ -1,11 +1,11 @@
 {
   "version": "0.19.0",
-  "count": 1173,
-  "inlineCount": 1051,
-  "displayCount": 122,
+  "count": 875,
+  "inlineCount": 770,
+  "displayCount": 105,
   "errors": [],
   "status": "passed",
-  "articleHtmlSha256": "bbde9d8db76e65d889dafc834f7467bb7e5bc2dd9713c7b6f506f4767caf3e6e",
+  "articleHtmlSha256": "c9b5fa49b43d7f50682e195ec9e655d2d97a9eb7d5578215589095301fe1cd97",
   "katexSha256": "a1747100e4a8324e2ffcde63547fc46b21bb247ec08d4ef89e874823221f5d67",
   "options": {
     "throwOnError": true,

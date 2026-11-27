@@ -1,10 +1,18 @@
 {
   "status": "author-supplied-source-update",
-  "authorAttachmentId": "852f6d6b-2818-42c9-807c-8d62bc1573c8",
-  "approvedBaselineSha256": "fbe91cd42a91c3ca656d7bb04a3c9bec1c3f55311386a3a9ee179d02a2e1945c",
+  "authorAttachmentId": "e223a170-df18-41b0-b058-c5bee12048d4",
+  "authorAttachmentSha256": "4048290ac0fa6a8bf51641e7826deb1a6d6bd00ac0c03dcb2e55903eb50c370c",
+  "editorialAdditions": {
+    "bibliographyEntries": [
+      "buryak2017matrix",
+      "lando2004graphs",
+      "tessler2023combinatorial"
+    ]
+  },
+  "approvedBaselineSha256": "fddb6af12f919b559f3b02c7a870fead5f66dccbf95a7486df8516fa750f44d8",
   "baselinePath": "scripts/manuscript-baseline.tex",
   "mainTheoremLabel": "thm:main",
   "approvedCanonicalMainTheoremSha256": "20b58aaee5a00a95e4fcdc486f18255292a14faef4022b7535f11392ad4adf9b",
   "historicalMainTheoremUnchanged": false,
-  "scope": "November 10 manuscript with a dedication, a discussion of the least singular value, and updated references and AI disclosure. The theorem statements are unchanged from the previous author revision."
+  "scope": "November 27 manuscript. Sections 2–6 revise the exposition and proof. Both main theorem statements match the previous author revision."
 }
