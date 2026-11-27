@@ -132,52 +132,52 @@ private theorem chainTridiagonal_mul_of_endpoint_rows
     · simp only [if_neg hij, mul_zero, Matrix.diagonal_apply_ne _ hij] at hh ⊢
       linear_combination hd + hh
 
--- After clearing both divided differences, the two factors satisfy the same
--- second-order recurrence. Their Wronskian gives the inhomogeneous diagonal.
-private theorem scaledKernel_row (f g u v : A) (a b : ℕ) :
-    let T (n : ℕ) := f ^ n - g ^ n
-    let L (n : ℕ) := u * f ^ n - v * g ^ n
-    let C (i j : ℕ) := T (min i j) * L (max i j)
+-- The common recurrence for the two factors leaves a diagonal term given by
+-- their discrete Wronskian.
+private theorem decreasingKernel_row (f g c : A) (a b : ℕ) :
+    let D (n : ℕ) := thetaLower n f g
+    let B (n : ℕ) := f ^ n + D n * c
+    let C (i j : ℕ) := D (min i j) * B (max i j)
     (f + g) * C (a + 1) (b + 1) - f * g * C a (b + 1) - C (a + 2) (b + 1) =
-      if a = b then (f - g) * (u - v) * (f * g) ^ (a + 1) else 0 := by
-  let T (n : ℕ) := f ^ n - g ^ n
-  let L (n : ℕ) := u * f ^ n - v * g ^ n
-  let C (i j : ℕ) := T (min i j) * L (max i j)
+      if a = b then (f * g) ^ (a + 1) else 0 := by
+  let D (n : ℕ) := thetaLower n f g
+  let B (n : ℕ) := f ^ n + D n * c
+  let C (i j : ℕ) := D (min i j) * B (max i j)
   change (f + g) * C (a + 1) (b + 1) - f * g * C a (b + 1) - C (a + 2) (b + 1) = _
-  have hT : (f + g) * T (a + 1) - f * g * T a = T (a + 2) := by
-    simp only [T, show a + 2 = (a + 1) + 1 from rfl, pow_succ']
-    ring
-  have hL : (f + g) * L (a + 1) - f * g * L a = L (a + 2) := by
-    simp only [L, show a + 2 = (a + 1) + 1 from rfl, pow_succ']
-    ring
-  rcases lt_trichotomy a b with hab | hab | hba
-  · have h0 : a ≤ b + 1 := by omega
-    have h1 : a + 1 ≤ b + 1 := by omega
-    have h2 : a + 2 ≤ b + 1 := by omega
-    simp only [C, min_eq_left h0, max_eq_right h0, min_eq_left h1, max_eq_right h1,
-      min_eq_left h2, max_eq_right h2, if_neg hab.ne]
-    linear_combination L (b + 1) * hT
-  · subst b
-    have hW : T (a + 2) * L (a + 1) - T (a + 1) * L (a + 2) =
-        (f - g) * (u - v) * (f * g) ^ (a + 1) := by
-      simp only [T, L, mul_pow, show a + 2 = (a + 1) + 1 from rfl, pow_succ']
+  have hD : D (a + 2) = (f + g) * D (a + 1) - f * g * D a :=
+    thetaLower_recurrence f g a
+  rcases lt_trichotomy a b with hab | rfl | hba
+  · simp only [C, min_eq_left (show a ≤ b + 1 by omega),
+      max_eq_right (show a ≤ b + 1 by omega), min_eq_left (show a + 1 ≤ b + 1 by omega),
+      max_eq_right (show a + 1 ≤ b + 1 by omega), min_eq_left (show a + 2 ≤ b + 1 by omega),
+      max_eq_right (show a + 2 ≤ b + 1 by omega), if_neg hab.ne]
+    linear_combination -B (b + 1) * hD
+  · have hW : D (a + 2) * B (a + 1) - D (a + 1) * B (a + 2) =
+        (f * g) ^ (a + 1) := by
+      dsimp only [B]
+      rw [show D (a + 2) = g ^ (a + 1) + f * D (a + 1) from thetaLower_succ_left f g (a + 1),
+        show f ^ (a + 2) = f ^ (a + 1) * f from pow_succ f (a + 1), mul_pow]
       ring
     simp only [C, min_self, max_self, min_eq_left (show a ≤ a + 1 by omega),
       max_eq_right (show a ≤ a + 1 by omega), min_eq_right (show a + 1 ≤ a + 2 by omega),
       max_eq_left (show a + 1 ≤ a + 2 by omega), if_true]
-    linear_combination L (a + 1) * hT + hW
-  · have h0 : b + 1 ≤ a := by omega
-    have h1 : b + 1 ≤ a + 1 := by omega
-    have h2 : b + 1 ≤ a + 2 := by omega
-    simp only [C, min_eq_right h0, max_eq_left h0, min_eq_right h1, max_eq_left h1,
-      min_eq_right h2, max_eq_left h2, if_neg hba.ne.symm]
-    linear_combination T (b + 1) * hL
+    linear_combination hW - B (a + 1) * hD
+  · have hB : B (a + 2) = (f + g) * B (a + 1) - f * g * B a := by
+      dsimp only [B]
+      rw [hD]
+      simp only [show a + 2 = (a + 1) + 1 from rfl, pow_succ']
+      ring
+    simp only [C, min_eq_right (show b + 1 ≤ a by omega),
+      max_eq_left (show b + 1 ≤ a by omega), min_eq_right (show b + 1 ≤ a + 1 by omega),
+      max_eq_left (show b + 1 ≤ a + 1 by omega), min_eq_right (show b + 1 ≤ a + 2 by omega),
+      max_eq_left (show b + 1 ≤ a + 2 by omega), if_neg hba.ne.symm]
+    linear_combination -D (b + 1) * hB
 
 private theorem decreasingEdgeKernel_rows [IsDomain R] (K : ℕ) :
     let f := bivariateFussLeft (R := R) K
     let g := bivariateFussRight (R := R) K
-    let D : Matrix (Fin K) (Fin K) (BivariateSeries R) := decreasingEdgeKernel K
-    chainTridiagonal K f g * D =
+    let E : Matrix (Fin K) (Fin K) (BivariateSeries R) := decreasingEdgeKernel K
+    chainTridiagonal K f g * E =
       Matrix.diagonal (fun i : Fin K => (f * g) ^ (i.val + 1)) := by
   classical
   let f := bivariateFussLeft (R := R) K
@@ -185,85 +185,65 @@ private theorem decreasingEdgeKernel_rows [IsDomain R] (K : ℕ) :
   let u := bivariateU (R := R)
   let v := bivariateV (R := R)
   let w := f * g
-  let c := (f - g) * (u - v)
-  let T (n : ℕ) := f ^ n - g ^ n
-  let L (n : ℕ) := u * f ^ n - v * g ^ n
-  let C (i j : ℕ) := T (min i j) * L (max i j)
-  let D : Matrix (Fin K) (Fin K) (BivariateSeries R) := decreasingEdgeKernel K
-  let P : Matrix (Fin K) (Fin K) (BivariateSeries R) :=
-    fun i j => C (i.val + 1) (j.val + 1)
-  let Q := Matrix.diagonal (fun i : Fin K => w ^ (i.val + 1))
-  change chainTridiagonal K f g * D = Q
-  have hscale : c • D = P := by
-    apply Matrix.ext
-    intro i j
-    have hdiff (n : ℕ) :
-        (u - v) * bivariateDividedDifference
-          (PowerSeries.X * fussCatalanSeriesOver R K ^ n) = L n := by
-      have h := bivariateDividedDifference_identity (PowerSeries.X * fussCatalanSeriesOver R K ^ n)
-      rw [map_mul, map_mul, map_pow, map_pow, bivariateUMap_X, bivariateVMap_X] at h
-      exact h
-    let m := min i.val j.val + 1
-    let n := max i.val j.val + 1
-    let E := bivariateDividedDifference (PowerSeries.X * fussCatalanSeriesOver R K ^ n)
-    change c * (thetaLower m f g * E) = C (i.val + 1) (j.val + 1)
-    have hm : min (i.val + 1) (j.val + 1) = m := by dsimp [m]; omega
-    have hn : max (i.val + 1) (j.val + 1) = n := by dsimp [n]; omega
-    calc
-      _ = ((f - g) * thetaLower m f g) * ((u - v) * E) := by dsimp [c]; ring
-      _ = _ := by
-        rw [sub_mul_thetaLower, show (u - v) * E = L n from hdiff n]
-        simp only [C, T, hm, hn]
-  have hlast : L (K + 1) = w * L K := by
+  let c := v * bivariateDividedDifference (fussCatalanSeriesOver R K)
+  let D (n : ℕ) := thetaLower n f g
+  let B (n : ℕ) := f ^ n + D n * c
+  let C (i j : ℕ) := D (min i j) * B (max i j)
+  have hB (n : ℕ) :
+      bivariateDividedDifference (PowerSeries.X * fussCatalanSeriesOver R K ^ n) = B n := by
+    simp only [bivariateDividedDifference_X_mul, bivariateDividedDifference_pow, map_pow]
+    change f ^ n + v * (D n * bivariateDividedDifference (fussCatalanSeriesOver R K)) = _
+    dsimp only [B, c]
+    ac_rfl
+  have hdiff (n : ℕ) : (u - v) * B n = u * f ^ n - v * g ^ n := by
+    rw [← hB, bivariateDividedDifference_identity, map_mul, map_mul, map_pow, map_pow,
+      bivariateUMap_X, bivariateVMap_X]
+    rfl
+  have hlast : B (K + 1) = w * B K := by
+    apply mul_left_cancel₀ (bivariateU_sub_V_ne_zero (R := R))
+    change (u - v) * B (K + 1) = (u - v) * (w * B K)
+    rw [mul_left_comm (u - v), hdiff, hdiff]
     have hf := bivariateFussLeft_tree (R := R) K
     have hg := bivariateFussRight_tree (R := R) K
     change u * f ^ (K + 1) = f - 1 at hf
     change v * g ^ (K + 1) = g - 1 at hg
-    dsimp only [L, w]
+    dsimp only [w]
     simp only [pow_succ] at hf hg ⊢
     linear_combination (1 - g) * hf + (f - 1) * hg
-  have hP : chainTridiagonal K f g * P = c • Q := by
-    apply Matrix.ext
-    intro i j
-    have hi := i.isLt
-    have hj := j.isLt
-    rw [chainTridiagonal_mul_apply]
-    have hprev :
-        (if i.val = 0 then 0 else w * C (i.val - 1 + 1) (j.val + 1)) =
-          w * C i.val (j.val + 1) := by
-      by_cases h : i.val = 0
-      · simp [h, C, T]
-      · rw [if_neg h, show i.val - 1 + 1 = i.val by omega]
-    change chainDiagonal K i.val f g * C (i.val + 1) (j.val + 1) -
-      (if i.val = 0 then 0 else w * C (i.val - 1 + 1) (j.val + 1)) -
-      (if i.val + 1 < K then C (i.val + 1 + 1) (j.val + 1) else 0) =
-        c * Q i j
-    rw [hprev]
-    have hdiag : c * Q i j = if i.val = j.val then c * w ^ (i.val + 1) else 0 := by
-      simp only [Q, Matrix.diagonal_apply, Fin.ext_iff, mul_ite, mul_zero]
-    rw [hdiag]
-    have hrow := scaledKernel_row f g u v i.val j.val
-    change (f + g) * C (i.val + 1) (j.val + 1) - w * C i.val (j.val + 1) -
-      C (i.val + 2) (j.val + 1) =
-        if i.val = j.val then c * w ^ (i.val + 1) else 0 at hrow
-    by_cases h : i.val + 1 < K
-    · rw [if_pos h, chainDiagonal, if_neg (by omega)]
-      exact hrow
-    · have he : i.val + 1 = K := by omega
-      have hs : C (i.val + 2) (j.val + 1) = w * C (i.val + 1) (j.val + 1) := by
-        rw [show i.val + 2 = K + 1 by omega, he]
-        simp only [C, min_eq_right (show j.val + 1 ≤ K + 1 by omega),
-          max_eq_left (show j.val + 1 ≤ K + 1 by omega),
-          min_eq_right (show j.val + 1 ≤ K by omega),
-          max_eq_left (show j.val + 1 ≤ K by omega), hlast, mul_left_comm]
-      rw [hs] at hrow
-      rw [if_neg h, chainDiagonal, if_pos he]
-      linear_combination hrow
-  rw [← hscale, Matrix.mul_smul] at hP
+  have hC (i j : Fin K) : decreasingEdgeKernel K i j = C (i.val + 1) (j.val + 1) := by
+    simp only [decreasingEdgeKernel, C, D, hB,
+      show min (i.val + 1) (j.val + 1) = min i.val j.val + 1 by omega,
+      show max (i.val + 1) (j.val + 1) = max i.val j.val + 1 by omega]
+    rfl
   apply Matrix.ext
   intro i j
-  apply mul_left_cancel₀ (mul_ne_zero (bivariateFuss_sub_ne_zero K) bivariateU_sub_V_ne_zero)
-  exact congrFun (congrFun hP i) j
+  have hi := i.isLt
+  have hj := j.isLt
+  rw [chainTridiagonal_mul_apply, hC, Matrix.diagonal_apply]
+  simp only [Fin.ext_iff]
+  have hprev : (if i.val = 0 then 0 else w * decreasingEdgeKernel K ⟨i.val - 1, by omega⟩ j) =
+      w * C i.val (j.val + 1) := by
+    by_cases h : i.val = 0
+    · simp [h, C, D]
+    · rw [if_neg h, hC]
+      change w * C (i.val - 1 + 1) (j.val + 1) = _
+      rw [show i.val - 1 + 1 = i.val by omega]
+  rw [hprev]
+  have hrow := decreasingKernel_row f g c i.val j.val
+  change (f + g) * C (i.val + 1) (j.val + 1) - w * C i.val (j.val + 1) -
+    C (i.val + 2) (j.val + 1) = if i.val = j.val then w ^ (i.val + 1) else 0 at hrow
+  by_cases h : i.val + 1 < K
+  · rw [dif_pos h, hC, chainDiagonal, if_neg (by omega)]
+    exact hrow
+  · have he : i.val + 1 = K := by omega
+    have hs : C (i.val + 2) (j.val + 1) = w * C (i.val + 1) (j.val + 1) := by
+      rw [show i.val + 2 = K + 1 by omega, he]
+      simp only [C, min_eq_right (show j.val + 1 ≤ K + 1 by omega),
+        max_eq_left (show j.val + 1 ≤ K + 1 by omega), min_eq_right (show j.val + 1 ≤ K by omega),
+        max_eq_left (show j.val + 1 ≤ K by omega), hlast, mul_left_comm]
+    rw [hs] at hrow
+    rw [dif_neg h, chainDiagonal, if_pos he]
+    linear_combination hrow
 
 /-- The transfer inverse for two decreasing outward states is the divided
 difference kernel of the manuscript. -/

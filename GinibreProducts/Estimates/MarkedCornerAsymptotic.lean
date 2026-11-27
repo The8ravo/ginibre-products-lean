@@ -8,43 +8,34 @@ namespace GinibreProducts
 noncomputable section
 open PowerSeries
 
-private lemma shiftedMass_loss {K m j : ℕ} (hK : 0 < K) (hm : 0 < m)
-    (hj : j ≤ K) :
-    fussBinomialMass K m j - fussBinomialMass K m (j + 1) ≤
-      fussBinomialMass K m 0 / ((K : ℝ) * m) := by
-  have hk : (0 : ℝ) < K := Nat.cast_pos.mpr hK
-  have hm' : (0 : ℝ) < m := Nat.cast_pos.mpr hm
-  have hj' : (j : ℝ) ≤ K := Nat.cast_le.mpr hj
-  let den : ℝ := ((K : ℝ) + 1) * ((K : ℝ) * m + j + 1)
-  have hd : 0 < den := by dsimp [den]; positivity
-  have hden : ((K : ℝ) * m) * ((j : ℝ) + 1) ≤ den := by
-    dsimp [den]
-    nlinarith [mul_nonneg (sub_nonneg.mpr hj') (mul_pos hk hm').le]
-  have hstep := fussBinomialMass_succ_mul K m j
-  have heq : (fussBinomialMass K m j - fussBinomialMass K m (j + 1)) * den =
-      fussBinomialMass K m j * ((j : ℝ) + 1) := by
-    dsimp [den]
-    linear_combination -hstep
-  have hfrac : ((j : ℝ) + 1) / den ≤ 1 / ((K : ℝ) * m) := by
-    apply (div_le_div_iff₀ hd (mul_pos hk hm')).mpr
-    simpa [mul_comm] using hden
-  rw [show fussBinomialMass K m j - fussBinomialMass K m (j + 1) =
-    fussBinomialMass K m j * ((j : ℝ) + 1) / den from (eq_div_iff hd.ne').mpr heq,
-    mul_div_assoc]
-  simpa only [div_eq_mul_inv, one_mul] using
-    mul_le_mul (fussBinomialMass_le_zero K m j hK) hfrac (by positivity)
-      (fussBinomialMass_nonneg K m 0)
-
+/-- Sum the loss in the binomial atom as the trial count increases by `d`. -/
 private lemma shiftedMass_loss_sum {K m d : ℕ} (hK : 0 < K) (hm : 0 < m)
-    (hd : d ≤ K + 1) :
+    {C : ℝ} (hC : 0 ≤ C) (hd : (d : ℝ) ≤ C * (K + 1)) :
     fussBinomialMass K m 0 - fussBinomialMass K m d ≤
-      d * (fussBinomialMass K m 0 / ((K : ℝ) * m)) := by
+      d * (fussBinomialMass K m 0 * (C / ((K : ℝ) * m))) := by
+  have hKm : 0 < (K : ℝ) * m := by positivity
   induction d with
   | zero => simp
-  | succ d ih =>
-    have hi := ih (by omega)
-    have hs := shiftedMass_loss hK hm (show d ≤ K by omega)
-    push_cast
+  | succ j ih =>
+    push_cast at hd ⊢
+    have hi := ih (by linarith)
+    let den : ℝ := ((K : ℝ) + 1) * ((K : ℝ) * m + j + 1)
+    have hden : 0 < den := by dsimp [den]; positivity
+    have hfrac : ((j : ℝ) + 1) / den ≤ C / ((K : ℝ) * m) := by
+      apply (div_le_div_iff₀ hden hKm).mpr
+      calc
+        _ ≤ C * ((K : ℝ) + 1) * ((K : ℝ) * m) :=
+          mul_le_mul_of_nonneg_right hd hKm.le
+        _ = C * (((K : ℝ) + 1) * ((K : ℝ) * m)) := mul_assoc _ _ _
+        _ ≤ C * den := by dsimp [den]; gcongr; linarith [Nat.cast_nonneg (α := ℝ) j]
+    have heq : (fussBinomialMass K m j - fussBinomialMass K m (j + 1)) =
+        fussBinomialMass K m j * (((j : ℝ) + 1) / den) := by
+      rw [← mul_div_assoc, eq_div_iff hden.ne']
+      dsimp [den]
+      linear_combination -(fussBinomialMass_succ_mul K m j)
+    have hs := mul_le_mul (fussBinomialMass_le_zero K m j hK) hfrac (by positivity)
+      (fussBinomialMass_nonneg K m 0)
+    rw [← heq] at hs
     linarith only [hi, hs]
 
 private lemma centeredMass_exact {K m : ℕ} (hK : 0 < K) (hm : 0 < m) :
@@ -58,19 +49,19 @@ private lemma centeredMass_exact {K m : ℕ} (hK : 0 < K) (hm : 0 < m) :
   rw [inv_pow]
   field_simp
 
-/-- A pointed Fuss--Catalan coefficient has a relative error uniform in both
-the product length and the corner exponent. -/
-theorem pointedFussPowerCoefficient_relative_error {K d m : ℕ}
-    (hK : 0 < K) (hd : 0 < d) (hdK : d ≤ K + 1) (hm : 0 < m) :
+/-- Uniform relative error for Raney coefficients with `d ≤ C (K+1)`.
+Multiplying by `m` expresses the limit at the marked-corner scale. -/
+theorem pointedFussPowerCoefficient_relative_error_of_le {K d m : ℕ}
+    (hK : 0 < K) (hd : 0 < d) (hm : 0 < m)
+    {C : ℝ} (hC : 0 ≤ C) (hdK : (d : ℝ) ≤ C * (K + 1)) :
     |(m : ℝ) * normalizedFussPowerCoefficient K d m /
         ((d : ℝ) / ((K : ℝ) + 1) *
           Real.sqrt (((K : ℝ) + 1) / (2 * Real.pi * K * m))) - 1| ≤
-      4 / (m : ℝ) := by
+      (2 * C ^ 2 + C + 1) / (m : ℝ) := by
   have hk : (0 : ℝ) < K := Nat.cast_pos.mpr hK
   have hk1 : (1 : ℝ) ≤ K := by exact_mod_cast hK
   have hmp : (0 : ℝ) < m := Nat.cast_pos.mpr hm
   have hdR : (0 : ℝ) < d := Nat.cast_pos.mpr hd
-  have hdKR : (d : ℝ) ≤ (K : ℝ) + 1 := by exact_mod_cast hdK
   let a : ℝ := Real.sqrt (((K : ℝ) + 1) / (2 * Real.pi * K * m))
   let c : ℝ := binomialStirlingCorrection K m
   let q : ℝ := fussBinomialMass K m d / fussBinomialMass K m 0
@@ -81,25 +72,26 @@ theorem pointedFussPowerCoefficient_relative_error {K d m : ℕ}
   have hmass0pos : 0 < fussBinomialMass K m 0 := by rw [hmass0]; positivity
   have hq0 : 0 ≤ q := div_nonneg (fussBinomialMass_nonneg K m d) hmass0pos.le
   have hq1 : q ≤ 1 := (div_le_one hmass0pos).mpr (fussBinomialMass_le_zero K m d hK)
-  have hsum := shiftedMass_loss_sum hK hm hdK
-  have hdfrac : (d : ℝ) / ((K : ℝ) * m) ≤ 2 / (m : ℝ) := by
-    apply (div_le_div_iff₀ (mul_pos hk hmp) hmp).mpr
-    nlinarith only [mul_nonneg hmp.le (sub_nonneg.mpr hdKR),
-      mul_nonneg hmp.le (sub_nonneg.mpr hk1)]
-  have hqloss : 1 - q ≤ 2 / (m : ℝ) := by
+  have hqloss : 1 - q ≤ 2 * C ^ 2 / (m : ℝ) := by
     calc
       _ = (fussBinomialMass K m 0 - fussBinomialMass K m d) /
           fussBinomialMass K m 0 := by dsimp [q]; field_simp
-      _ ≤ (d * (fussBinomialMass K m 0 / ((K : ℝ) * m))) /
-          fussBinomialMass K m 0 := div_le_div_of_nonneg_right hsum hmass0pos.le
-      _ = (d : ℝ) / ((K : ℝ) * m) := by field_simp
-      _ ≤ _ := hdfrac
+      _ ≤ (d * (fussBinomialMass K m 0 * (C / ((K : ℝ) * m)))) /
+          fussBinomialMass K m 0 :=
+        div_le_div_of_nonneg_right (shiftedMass_loss_sum hK hm hC hdK) hmass0pos.le
+      _ = (d : ℝ) * C / ((K : ℝ) * m) := by field_simp
+      _ ≤ _ := by
+        rw [← div_div]
+        apply div_le_div_of_nonneg_right _ hmp.le
+        apply (div_le_iff₀ hk).mpr
+        nlinarith only [mul_le_mul_of_nonneg_right hdK hC,
+          mul_nonneg (sq_nonneg C) (sub_nonneg.mpr hk1)]
   have hr0 : 0 ≤ r := by dsimp [r]; positivity
   have hr1 : r ≤ 1 := by
     dsimp [r]
     apply (div_le_one (by positivity)).mpr
     nlinarith only [hdR]
-  have hrloss : 1 - r ≤ 1 / (m : ℝ) := by
+  have hrloss : 1 - r ≤ C / (m : ℝ) := by
     have hden : 0 < ((K : ℝ) + 1) * m + d := by positivity
     have heq : 1 - r = (d : ℝ) / (((K : ℝ) + 1) * m + d) := by
       dsimp [r]
@@ -107,15 +99,12 @@ theorem pointedFussPowerCoefficient_relative_error {K d m : ℕ}
       ring
     rw [heq]
     apply (div_le_div_iff₀ hden hmp).mpr
-    nlinarith only [mul_nonneg hmp.le (sub_nonneg.mpr hdKR), hdR]
+    nlinarith only [mul_le_mul_of_nonneg_right hdK hmp.le, mul_nonneg hC hdR.le]
   have hp0 : 0 ≤ r * q := mul_nonneg hr0 hq0
   have hp1 : r * q ≤ 1 := (mul_le_mul hr1 hq1 hq0 (by norm_num)).trans_eq (by ring)
-  have hploss : 1 - r * q ≤ 3 / (m : ℝ) := by
-    have hmul := mul_le_of_le_one_left (sub_nonneg.mpr hq1) hr1
-    calc
-      _ = (1 - r) + r * (1 - q) := by ring
-      _ ≤ 1 / (m : ℝ) + 2 / (m : ℝ) := by linarith only [hrloss, hmul, hqloss]
-      _ = _ := by ring
+  have hploss : 1 - r * q ≤ (2 * C ^ 2 + C) / (m : ℝ) := by
+    rw [add_div]
+    nlinarith only [hrloss, hqloss, mul_nonneg (sub_nonneg.mpr hr1) (sub_nonneg.mpr hq1)]
   have hexact : (m : ℝ) * normalizedFussPowerCoefficient K d m /
       ((d : ℝ) / ((K : ℝ) + 1) * a) = r * q * c := by
     rw [normalizedFussPowerCoefficient_eq_binomial hK hd]
@@ -132,13 +121,28 @@ theorem pointedFussPowerCoefficient_relative_error {K d m : ℕ}
     _ = (r * q) * |c - 1| + (1 - r * q) := by
       rw [abs_mul, abs_of_nonneg hp0, abs_of_nonpos (sub_nonpos.mpr hp1)]
       ring
-    _ ≤ 1 / (3 * (m : ℝ)) + 3 / (m : ℝ) := by
+    _ ≤ 1 / (3 * (m : ℝ)) + (2 * C ^ 2 + C) / (m : ℝ) := by
       gcongr
       exact (mul_le_mul_of_nonneg_left hcerror hp0).trans
         (mul_le_of_le_one_left (by positivity) hp1)
-    _ ≤ 4 / (m : ℝ) := by
-      field_simp [hmp.ne']
-      norm_num
+    _ ≤ _ := by
+      have hstep : 1 / (3 * (m : ℝ)) ≤ 1 / (m : ℝ) :=
+        one_div_le_one_div_of_le hmp (by linarith)
+      rw [add_div (2 * C ^ 2 + C) (1 : ℝ) (m : ℝ)]
+      linarith only [hstep]
+
+/-- The corner range `1 ≤ d ≤ K+1` uses the constant four. -/
+theorem pointedFussPowerCoefficient_relative_error {K d m : ℕ}
+    (hK : 0 < K) (hd : 0 < d) (hdK : d ≤ K + 1) (hm : 0 < m) :
+    |(m : ℝ) * normalizedFussPowerCoefficient K d m /
+        ((d : ℝ) / ((K : ℝ) + 1) *
+          Real.sqrt (((K : ℝ) + 1) / (2 * Real.pi * K * m))) - 1| ≤
+      4 / (m : ℝ) := by
+  have h : (d : ℝ) ≤ 1 * ((K : ℝ) + 1) := by simpa only [one_mul] using
+    (show (d : ℝ) ≤ (K : ℝ) + 1 by exact_mod_cast hdK)
+  have herr := pointedFussPowerCoefficient_relative_error_of_le hK hd hm (by norm_num) h
+  norm_num at herr
+  exact herr
 
 /-- The relative leading term includes the exact finite shift of the corner
 monomial. For the corner table, `t` is zero or one. -/

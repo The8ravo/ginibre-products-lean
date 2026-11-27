@@ -1,18 +1,13 @@
 Strict incremental Lean check of the current source closure.
 Pinned mathlib: 520045ab14e26149ee970e2e617ca04b09bde5d6
 Completed 236/236 local modules with warnings treated as errors.
-The final resume reused 225 hash-validated objects and compiled 11 modules.
-Completed GinibreProducts.Tails.ModerateTail [223/236; 222 reused]
-Completed GinibreProducts.Exceptional.CycleCoefficients [224/236; 222 reused]
-Completed GinibreProducts.Series.CycleMixedCoefficient [225/236; 222 reused]
-Completed GinibreProducts.Exceptional.CycleClosedAsymptotic [226/236; 222 reused]
-Completed GinibreProducts.Limits.RetainedModerateBound [227/236; 222 reused]
-Completed GinibreProducts.Series.CycleEndpointCoefficients [228/236; 222 reused]
-Completed GinibreProducts.Exceptional.CycleUniform [229/236; 222 reused]
-Completed GinibreProducts.Exceptional.ActualCycleCounts [230/236; 222 reused]
-Completed GinibreProducts.Main.ExceptionalComparisons [231/236; 222 reused]
-Completed GinibreProducts.Main.RetainedEndpointComparison [232/236; 222 reused]
-Completed GinibreProducts.Main.Theorem [233/236; 222 reused]
+The final resume reused 230 hash-validated objects and compiled 6 modules.
+Completed GinibreProducts.Ribbon.RetainedEndpointKernel [221/236; 220 reused]
+Completed GinibreProducts.Ribbon.AnnulusEndpointCharts [222/236; 220 reused]
+Completed GinibreProducts.Limits.RetainedEndpointSector [225/236; 222 reused]
+Completed GinibreProducts.Ribbon.BivalentOneFaceEndpoint [229/236; 225 reused]
+Completed GinibreProducts.Exceptional.ActualCycleCounts [230/236; 225 reused]
+Completed GinibreProducts.Main.RetainedEndpointComparison [232/236; 226 reused]
 Verified 236 local modules, including the root audit closure.
 Warnings: 0
 Compiler exit code: 0
