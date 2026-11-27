@@ -265,18 +265,12 @@ universe u
 namespace GinibreProducts.Estimates.FiniteFussMultiplier
 noncomputable section
 
-open Limits
+open Limits Decorations
 
-/-- The paper's relative `o(1)` is uniform over every positive `K`, every
-finite index type, and every allowed nonzero multiplier. The threshold is
-chosen before all of them, with only `c0` and `s0` fixed. -/
-theorem normalized_singular_convolution_uniform (c0 : ℝ) (s0 : ℕ)
-    (ε : ℝ) (hε : 0 < ε) :
-    ∃ T : ℕ, ∀ (K : ℕ) (ι : Type u) [Fintype ι]
-      (d : FiniteFussMultiplier K ι), 0 < K → d.Bounded c0 s0 → d.series ≠ 0 →
-      ∀ x y : ℕ, T ≤ min x y →
-        |d.normalizedSingularCoefficient x y / bCoefficientLeading K (x + y) - 1| ≤ ε := by
-  let C : ℝ := finiteFussMultiplierConstant c0 s0
+private theorem singularConvolution_cutoffs (C ε : ℝ) (hε : 0 < ε) :
+    ∃ L M : ℕ, 0 < L ∧ 2 * M ≤ L ∧
+      (44 + 6 * (M : ℝ)) / (L : ℝ) + 3 / (L : ℝ) +
+        25932 * C * ((M : ℝ) + 1) ^ (-1 / 2 : ℝ) ≤ ε := by
   have hTop : Tendsto (fun m : ℕ => (m : ℝ) + 1) atTop atTop :=
     tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop
   have hTail : Tendsto (fun m : ℕ => 25932 * C * ((m : ℝ) + 1) ^ (-1 / 2 : ℝ)) atTop (𝓝 0) := by
@@ -288,20 +282,52 @@ theorem normalized_singular_convolution_uniform (c0 : ℝ) (s0 : ℕ)
       (tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop).const_mul (47 + 6 * (M : ℝ))
   obtain ⟨L, hLM, hL⟩ := ((eventually_ge_atTop (2 * M + 1)).and
     (hCut.eventually (Iio_mem_nhds (half_pos hε)))).exists
+  have hSmall : (44 + 6 * (M : ℝ)) / (L : ℝ) + 3 / (L : ℝ) < ε / 2 := by
+    rw [← add_div, show (44 + 6 * (M : ℝ)) + 3 = 47 + 6 * (M : ℝ) by ring]
+    exact hL
+  exact ⟨L, M, by omega, by omega, by linarith only [hM, hSmall]⟩
+
+/-- Uniform form with the all-index envelope as the leading weight.
+The error keeps the full critical mass, including when that mass vanishes. -/
+theorem singular_convolution_uniform (c0 : ℝ) (s0 : ℕ) (ε : ℝ) (hε : 0 < ε) :
+    ∃ T : ℕ, ∀ (K : ℕ) (ι : Type u) [Fintype ι] (d : FiniteFussMultiplier K ι),
+      0 < K → d.Bounded c0 s0 → ∀ x y : ℕ, T ≤ min x y →
+        |bivariateWeightedTerm (rho K) (d.series * bivariateFussPsi K) (x, y) -
+          d.criticalMass * (bCoefficientPrefactor K * sideWeight (x + y))| ≤
+        ε * (d.criticalMass * (bCoefficientPrefactor K * sideWeight (x + y))) := by
+  obtain ⟨L, M, hL, hLM, hError⟩ :=
+    singularConvolution_cutoffs (finiteFussMultiplierConstant c0 s0) ε hε
+  refine ⟨L + M, ?_⟩
+  intro K ι _ d hK hbounded x y hxy
+  obtain ⟨hx, hy⟩ := le_min_iff.mp hxy
+  have hSmall : (44 + 6 * (M : ℝ)) / (L : ℝ) +
+      25932 * finiteFussMultiplierConstant c0 s0 * ((M : ℝ) + 1) ^ (-1 / 2 : ℝ) ≤ ε := by
+    linarith only [hError, show 0 ≤ 3 / (L : ℝ) by positivity]
+  have hMass := mul_nonneg (d.criticalMass_nonneg hK)
+    (mul_nonneg (bCoefficientPrefactor_pos hK).le (sideWeight_nonneg (x + y)))
+  simpa only [mul_comm ε, mul_assoc] using
+    (d.singular_coefficient_error hK hL hLM hx hy hbounded).trans
+      (mul_le_mul_of_nonneg_left hSmall hMass)
+
+/-- The paper's relative `o(1)` is uniform over every positive `K`, every
+finite index type, and every allowed nonzero multiplier. The threshold is
+chosen before all of them, with only `c0` and `s0` fixed. -/
+theorem normalized_singular_convolution_uniform (c0 : ℝ) (s0 : ℕ)
+    (ε : ℝ) (hε : 0 < ε) :
+    ∃ T : ℕ, ∀ (K : ℕ) (ι : Type u) [Fintype ι]
+      (d : FiniteFussMultiplier K ι), 0 < K → d.Bounded c0 s0 → d.series ≠ 0 →
+      ∀ x y : ℕ, T ≤ min x y →
+        |d.normalizedSingularCoefficient x y / bCoefficientLeading K (x + y) - 1| ≤ ε := by
+  obtain ⟨L, M, hL, hLM, hError⟩ :=
+    singularConvolution_cutoffs (finiteFussMultiplierConstant c0 s0) ε hε
   refine ⟨L + M, ?_⟩
   intro K ι _ d hK hbounded hne x y hxy
-  have hL0 : 0 < L := by omega
   obtain ⟨hx, hy⟩ := le_min_iff.mp hxy
   have hSum : L ≤ x + y := by omega
   have hExtra : 3 / ((x + y : ℕ) : ℝ) ≤ 3 / (L : ℝ) :=
     div_le_div_of_nonneg_left (by norm_num) (by positivity) (by exact_mod_cast hSum)
-  have h := d.normalized_singular_raw_relative_error hK hL0 (by omega) hx hy hbounded hne
-  have hCutSmall : (44 + 6 * (M : ℝ)) / (L : ℝ) + 3 / (L : ℝ) < ε / 2 := by
-    rw [← add_div, show (44 + 6 * (M : ℝ)) + 3 = 47 + 6 * (M : ℝ) by ring]
-    exact hL
-  change 25932 * C * ((M : ℝ) + 1) ^ (-1 / 2 : ℝ) < ε / 2 at hM
-  dsimp [C] at hM
-  linarith only [h, hExtra, hCutSmall, hM]
+  have h := d.normalized_singular_raw_relative_error hK hL hLM hx hy hbounded hne
+  linarith only [h, hExtra, hError]
 
 end
 end GinibreProducts.Estimates.FiniteFussMultiplier

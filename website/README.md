@@ -4,7 +4,7 @@ This private reader presents the manuscript by Dang-Zheng Liu and Guangyi Zou
 with its PDF, TeX, figures, and links to Lean declarations.
 
 Lean proves Theorem 1.1, including both uniform moment bounds. The verification
-panel records the warning-free incremental check of the 236-module proof.
+panel identifies the source commit from the last warning-free incremental build.
 Theorem 1.2 and its Tracy–Widom
 consequence are manuscript results. The Lean links distinguish exact
 statements from supporting results.
@@ -24,7 +24,7 @@ Open http://127.0.0.1:8766/. KaTeX and the figures are served locally.
 From the Lean project's `website` directory:
 
 ```powershell
-python scripts/build_proof_data.py --project .. --output dist --repository-commit 9bdb8a3ad30db0f3a79b872c2918f4c567b0f79b
+python scripts/build_proof_data.py --project .. --output dist --repository-commit 50ae21a50eb9b886b4eff32636958606c97450a3
 python scripts/annotate_manuscript.py --source scripts/manuscript-baseline.tex --lean-root .. --output scripts/annotated-product-RMT.tex
 python scripts/annotate_navigation.py --source scripts/annotated-product-RMT.tex --original scripts/manuscript-baseline.tex
 python scripts/generate_paper.py --source scripts/annotated-product-RMT.tex --lean-root ..

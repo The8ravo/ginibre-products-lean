@@ -251,51 +251,13 @@ theorem attachedSingularCoefficient_relative (ε : ℝ) (hε : 0 < ε) :
       (e : (P).Pair) (p r : ℕ), T ≤ min p r →
       |bivariateWeightedTerm (rho K) (attachedModeSeries q X false e) (p, r) -
         singularEndpointLeading q X e p r| ≤ ε * singularEndpointLeading q X e p r := by
-  obtain ⟨T, hT⟩ := edgeSingular_mul_uniform.{0} 1 1 (ε / 4) (by positivity)
-  obtain ⟨S, hS⟩ := exists_nat_ge (max 3 (6 / ε))
-  refine ⟨max T S, ?_⟩
+  obtain ⟨T, hT⟩ := edgeSingular_mul_uniform_succWeight.{0} 1 1 ε hε
+  refine ⟨T, ?_⟩
   intro K hK X e p r hpr
-  let n := p + r
-  have hp : S ≤ p := (le_max_right T S).trans (hpr.trans (min_le_left _ _))
-  have hcut : max 3 (6 / ε) ≤ (n : ℝ) :=
-    hS.trans (Nat.cast_le.mpr (by dsimp [n]; omega))
-  have h3 := (le_max_left (3 : ℝ) (6 / ε)).trans hcut
-  have hpos : (0 : ℝ) < n := by linarith
-  have hn : 0 < n := Nat.cast_pos.mp hpos
-  have hsmall : 3 / (n : ℝ) ≤ ε / 2 := by
-    apply (div_le_iff₀ hpos).mpr
-    linarith [(div_le_iff₀ hε).mp ((le_max_right (3 : ℝ) (6 / ε)).trans hcut)]
-  have hone : 3 / (n : ℝ) ≤ 1 := (div_le_one hpos).mpr h3
-  let d := attachedCornerMultiplier q X e
-  let u := X.state ((P).pairEndpoint e false)
-  let v := X.state ((P).pairEndpoint e true)
-  let W := d.criticalMass * (edgeEndpointMass K u * edgeEndpointMass K v)
-  let x := bivariateWeightedTerm (rho K) (attachedModeSeries q X false e) (p, r)
-  let a := W * bCoefficientLeading K n
-  let b := singularEndpointLeading q X e p r
-  have hraw : |x - a| ≤ (ε / 4) * a := by
-    simpa only [x, a, n, W, d, u, v, attachedModeSeries_eq_multiplier,
-      Bool.false_eq_true, if_false] using
-      hT K Unit d hK (attachedCornerMultiplier_bounded q X e) u v p r
-        ((le_max_left T S).trans hpr)
-  have hP : 0 ≤ W * bCoefficientPrefactor K := mul_nonneg
-    (mul_nonneg (d.criticalMass_nonneg hK)
-      (mul_nonneg (edgeEndpointMass_nonneg hK u) (edgeEndpointMass_nonneg hK v)))
-    (bCoefficientPrefactor_pos hK).le
-  have hshift : |a - b| ≤ (3 / (n : ℝ)) * b := by
-    change |W * bCoefficientLeading K n - W * (bCoefficientPrefactor K * sideWeight n)| ≤
-      (3 / (n : ℝ)) * (W * (bCoefficientPrefactor K * sideWeight n))
-    rw [bCoefficientLeading_eq_prefactor hK hn, ← mul_assoc, ← mul_assoc, ← mul_sub,
-      abs_mul, abs_of_nonneg hP]
-    simpa only [mul_assoc, mul_left_comm, mul_comm] using
-      mul_le_mul_of_nonneg_left (Limits.raw_singularWeight_error hn) hP
-  have hb : 0 ≤ b := singularEndpointLeading_nonneg q hK X e p r
-  have hcomp : a ≤ 2 * b := by
-    have hle := hshift.trans ((mul_le_mul_of_nonneg_right hone hb).trans_eq (one_mul _))
-    linarith [le_abs_self (a - b)]
-  change |x - b| ≤ ε * b
-  refine (abs_sub_le x a b).trans ?_
-  linear_combination hraw + (ε / 4) * hcomp + hshift + b * hsmall
+  simpa only [attachedModeSeries_eq_multiplier, Bool.false_eq_true, if_false,
+    singularEndpointLeading] using
+    hT K Unit (attachedCornerMultiplier q X e) hK (attachedCornerMultiplier_bounded q X e)
+      (X.state ((P).pairEndpoint e false)) (X.state ((P).pairEndpoint e true)) p r hpr
 
 end
 end GinibreProducts.Limits.RetainedGraphIntegral

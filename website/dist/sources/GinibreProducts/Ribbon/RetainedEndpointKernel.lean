@@ -15,7 +15,8 @@ open scoped BigOperators
 namespace GinibreProducts.Ribbon.RetainedTracePacket
 noncomputable section
 
-open ActualMapClass PowerSeries GinibreProducts.Series.GradedFiniteProducts
+open ActualMapClass PowerSeries EdgeSubdivisionColors
+open GinibreProducts.Series.GradedFiniteProducts
 
 attribute [local instance] Classical.propDecidable
 
@@ -29,139 +30,15 @@ local instance endpointReconstructionStartFintype (F : FiniteOrientedRibbon) :
 
 variable {s h K : ℕ} (q : RetainedMapIndex s h)
 
-/-- One retained corner precedes each oriented side, whether or not the side
-has internal corners. Both copies use the same face label. -/
+local notation "P" => presentation q
+
+/-- The two side occurrences of each edge each carry a retained corner
+and a chain interior, with both pieces on the same face. -/
 abbrev DiagramPart :=
-  ((presentation q).Pair × Bool) ⊕ ((presentation q).Pair × Bool)
+  ((P).Pair × Bool) ⊕ ((P).Pair × Bool)
 
 def partLabel : DiagramPart q → Fin s :=
   Sum.elim (sideLabel q ∘ pairSideRows q) (sideLabel q ∘ pairSideRows q)
-
-variable (D : EdgeSubdivisionColors.Plan (presentation q) K)
-
-abbrev DiagramRows :=
-  Σ p : (presentation q).Pair × Bool, Option (Fin (D.length p.1 - 1))
-
-def diagramPart : DiagramRows q D → DiagramPart q
-  | ⟨p, none⟩ => Sum.inl p
-  | ⟨p, some _⟩ => Sum.inr p
-
-def coordinateMark (j : Fin s) : DiagramRows q D :=
-  ⟨(pairSideRows q).symm (retainedMark q j), none⟩
-
-variable (hs : 0 < s)
-
-theorem diagramPart_label (a : DiagramRows q D) :
-    (frame hs q D).label (diagramRows q D a) = partLabel q (diagramPart q D a) := by
-  rcases a with ⟨p, (_ | i)⟩ <;> exact diagramRows_label q D hs p _
-
-theorem coordinateMark_mem_range (a : DiagramRows q D) :
-    a ∈ Set.range (coordinateMark q D) ↔
-      diagramRows q D a ∈ Set.range (frame hs q D).mark := by
-  simp only [Set.mem_range, diagramRows_mark q D hs, coordinateMark,
-    Equiv.apply_eq_iff_eq]
-
-def unpointedCornerSeries (a : (ribbon q D).orientation.StartFlag) : PowerSeries ℕ :=
-  CornerFactors.sideFactor K X (fussCatalanSeries K) ((levels q D).corner a)
-
-def coordinateSeries : DiagramRows q D → PowerSeries ℕ :=
-  pointedFactors (coordinateMark q D) (unpointedCornerSeries q D ∘ diagramRows q D)
-
-theorem coordinateSeries_eq (a : DiagramRows q D) :
-    coordinateSeries q D a =
-      pointedFactors (frame hs q D).mark (unpointedCornerSeries q D) (diagramRows q D a) := by
-  simp only [coordinateSeries, pointedFactors, coordinateMark_mem_range q D hs a,
-    Function.comp_apply]
-  split_ifs <;> rfl
-
-def planPartSeries (b : DiagramPart q) : PowerSeries ℕ :=
-  ∏ a : {a : DiagramRows q D // diagramPart q D a = b}, coordinateSeries q D a.val
-
-private def rowsByPart :
-    (Σ b : DiagramPart q, b.elim (fun _ => Unit) (fun p => Fin (D.length p.1 - 1))) ≃
-      DiagramRows q D where
-  toFun
-    | ⟨.inl p, _⟩ => ⟨p, none⟩
-    | ⟨.inr p, i⟩ => ⟨p, some i⟩
-  invFun
-    | ⟨p, none⟩ => ⟨.inl p, ()⟩
-    | ⟨p, some i⟩ => ⟨.inr p, i⟩
-  left_inv := by rintro ⟨p | p, i⟩ <;> rfl
-  right_inv := by rintro ⟨p, _ | i⟩ <;> rfl
-
-private def partRowsEquiv (b : DiagramPart q) :
-    b.elim (fun _ => Unit) (fun p => Fin (D.length p.1 - 1)) ≃
-      {a : DiagramRows q D // diagramPart q D a = b} :=
-  (Equiv.sigmaSubtype b).symm.trans
-    ((rowsByPart q D).subtypeEquiv (by rintro ⟨p | p, i⟩ <;> rfl))
-
-theorem planPartSeries_retained (p : (presentation q).Pair × Bool) :
-    planPartSeries q D (Sum.inl p) = coordinateSeries q D ⟨p, none⟩ := by
-  unfold planPartSeries
-  rw [← Fintype.prod_equiv (show Unit ≃ _ from partRowsEquiv q D (.inl p)) (fun _ => coordinateSeries q D ⟨p, none⟩)
-    (fun a => coordinateSeries q D a.val) (fun _ => rfl)]
-  simp
-
-theorem planPartSeries_internal (p : (presentation q).Pair × Bool) :
-    planPartSeries q D (Sum.inr p) =
-      ∏ i : Fin (D.length p.1 - 1),
-        CornerFactors.sideFactor K X (fussCatalanSeries K)
-          (CornerFactors.fromHeights (D.baseHeight p.1 i.val) (D.baseHeight p.1 (i.val + 1))
-            (D.baseHeight p.1 (i.val + 2))) := by
-  unfold planPartSeries
-  symm
-  apply Fintype.prod_equiv (show Fin (D.length p.1 - 1) ≃ _ from partRowsEquiv q D (.inr p))
-  intro i
-  change _ = coordinateSeries q D ⟨p, some i⟩
-  have hm : (⟨p, some i⟩ : DiagramRows q D) ∉ Set.range (coordinateMark q D) := by
-    rintro ⟨j, hj⟩
-    have ht := congrArg (diagramPart q D) hj
-    change (Sum.inl ((pairSideRows q).symm (retainedMark q j)) : DiagramPart q) =
-      Sum.inr p at ht
-    cases ht
-  simp only [coordinateSeries, pointedFactors, hm, if_false, Function.comp_apply,
-    unpointedCornerSeries, diagramRows_internal]
-
-variable [NeZero K]
-
-/-- The exact forest count for each plan is the convolution of the two
-independent internal side products and the retained corner factors. -/
-theorem natCard_plan_eq_parts (n : Fin s → ℕ) :
-    Nat.card (RetainedCornerForestDecoder.PacketAt (frame hs q D) (levels q D) n) =
-      ∑ x : FiberAllocation (partLabel q) n,
-        ∏ b : DiagramPart q, coeff (x.val b) (planPartSeries q D b) := by
-  let A := frame hs q D
-  let e := fiberAllocationCongr (diagramRows q D) (partLabel q ∘ diagramPart q D)
-    A.label (diagramPart_label q D hs) n
-  unfold planPartSeries
-  rw [RetainedCornerForestDecoder.natCard_packetAt,
-    ← sum_fiberAllocations_group (diagramPart q D) (partLabel q) n (coordinateSeries q D)]
-  apply Fintype.sum_equiv e.symm
-  intro m
-  refine (prod_coeff_pointedFactors A.mark (Function.LeftInverse.injective A.mark_label)
-    (unpointedCornerSeries q D) m.val).symm.trans ?_
-  symm
-  apply Fintype.prod_equiv (diagramRows q D)
-  intro a
-  rw [coordinateSeries_eq q D hs]
-  rfl
-
-end
-
-noncomputable section
-
-open ActualMapClass PowerSeries EdgeSubdivisionColors
-open GinibreProducts.Series.GradedFiniteProducts
-
-attribute [local instance] Classical.propDecidable
-
-local instance endpointKernelHalfedgeFintype {s h : ℕ} (q : RetainedMapIndex s h) :
-    Fintype (representative q).map.Halfedge :=
-  (representative q).map.toMultigraph.dartFintype
-
-variable {s h K : ℕ} (q : RetainedMapIndex s h)
-
-local notation "P" => presentation q
 
 def diagramMark (j : Fin s) : (P).Pair × Bool :=
   (pairSideRows q).symm (retainedMark q j)
@@ -182,23 +59,103 @@ def internalSeries (w : PositiveEdgeWord K) : PowerSeries ℕ :=
       (CornerFactors.fromHeights (w.2.val.extend i.val) (w.2.val.extend (i.val + 1))
         (w.2.val.extend (i.val + 2)))
 
-theorem planPartSeries_eq_retained (D : Plan P K) (p : (P).Pair × Bool) :
-    planPartSeries q D (Sum.inl p) = retainedSeries q D.endpointAssignment p := by
-  rw [planPartSeries_retained]
-  have hm : ((⟨p, none⟩ : DiagramRows q D) ∈ Set.range (coordinateMark q D)) ↔
-      p ∈ Set.range (diagramMark q) := by
-    constructor
-    · rintro ⟨j, hj⟩
-      exact ⟨j, congrArg Sigma.fst hj⟩
-    · rintro ⟨j, rfl⟩
-      exact ⟨j, rfl⟩
-  simp only [coordinateSeries, retainedSeries, pointedFactors, hm, Function.comp_apply,
-    unpointedCornerSeries, diagramRows_retained, Plan.outwardSign_eq_not_state,
-    Plan.endpointAssignment, retainedCorner]
+section
 
-theorem planPartSeries_eq_internal (D : Plan P K) (p : (P).Pair × Bool) :
-    planPartSeries q D (Sum.inr p) = internalSeries (D.edgeWord p.1) :=
-  planPartSeries_internal q D p
+variable (D : Plan (presentation q) K)
+
+def planPartSeries : DiagramPart q → PowerSeries ℕ :=
+  Sum.elim (retainedSeries q D.endpointAssignment) (fun p => internalSeries (D.edgeWord p.1))
+
+private abbrev PartRow : DiagramPart q → Type
+  | .inl _ => Unit
+  | .inr p => Fin (D.length p.1 - 1)
+
+private instance : (b : DiagramPart q) → Fintype (PartRow q D b)
+  | .inl _ => inferInstanceAs (Fintype Unit)
+  | .inr p => inferInstanceAs (Fintype (Fin (D.length p.1 - 1)))
+
+/-- Each actual corner belongs to a retained corner part or an interior side part. -/
+private def partRows : (Σ b : DiagramPart q, PartRow q D b) ≃
+    (Σ p : (P).Pair × Bool, Option (Fin (D.length p.1 - 1))) where
+  toFun
+    | ⟨.inl p, _⟩ => ⟨p, none⟩
+    | ⟨.inr p, i⟩ => ⟨p, some i⟩
+  invFun
+    | ⟨p, none⟩ => ⟨.inl p, ()⟩
+    | ⟨p, some i⟩ => ⟨.inr p, i⟩
+  left_inv := by rintro ⟨p | p, i⟩ <;> rfl
+  right_inv := by rintro ⟨p, _ | i⟩ <;> rfl
+
+private def actualRows : (Σ b : DiagramPart q, PartRow q D b) ≃
+    (ribbon q D).orientation.StartFlag :=
+  (partRows q D).trans (diagramRows q D)
+
+variable (hs : 0 < s)
+
+def unpointedCornerSeries (a : (ribbon q D).orientation.StartFlag) : PowerSeries ℕ :=
+  CornerFactors.sideFactor K X (fussCatalanSeries K) ((levels q D).corner a)
+
+private def actualPartRowSeries (a : Σ b : DiagramPart q, PartRow q D b) : PowerSeries ℕ :=
+  pointedFactors (frame hs q D).mark (unpointedCornerSeries q D) (actualRows q D a)
+
+private theorem actualRows_label (a : Σ b : DiagramPart q, PartRow q D b) :
+    (frame hs q D).label (actualRows q D a) = partLabel q a.1 := by
+  rcases a with ⟨p | p, i⟩ <;> exact diagramRows_label q D hs p _
+
+private theorem actualRows_mark_mem (p : (P).Pair × Bool) (i : Option (Fin (D.length p.1 - 1))) :
+    diagramRows q D ⟨p, i⟩ ∈ Set.range (frame hs q D).mark ↔
+      i = none ∧ p ∈ Set.range (diagramMark q) := by
+  constructor
+  · rintro ⟨j, hj⟩
+    rw [diagramRows_mark q D hs] at hj
+    have h := (diagramRows q D).injective hj
+    have hp : diagramMark q j = p := congrArg Sigma.fst h
+    subst p
+    exact ⟨(sigma_mk_injective h).symm, j, rfl⟩
+  · rintro ⟨rfl, j, rfl⟩
+    exact ⟨j, diagramRows_mark q D hs j⟩
+
+private theorem prod_partRowSeries (b : DiagramPart q) :
+    (∏ a : {a : Σ b : DiagramPart q, PartRow q D b // a.1 = b},
+      actualPartRowSeries q D hs a.val) = planPartSeries q D b := by
+  rw [← Fintype.prod_equiv (Equiv.sigmaSubtype b).symm (fun i => actualPartRowSeries q D hs ⟨b, i⟩) _ (fun _ => rfl)]
+  cases b with
+  | inl p =>
+    change (∏ _ : Unit,
+      pointedFactors (frame hs q D).mark (unpointedCornerSeries q D)
+        (diagramRows q D ⟨p, none⟩)) = retainedSeries q D.endpointAssignment p
+    simp only [Fintype.prod_unique, pointedFactors, actualRows_mark_mem q D hs, true_and,
+      retainedSeries, unpointedCornerSeries, diagramRows_retained, Plan.outwardSign_eq_not_state,
+      Plan.endpointAssignment, retainedCorner]
+  | inr p =>
+    change (∏ i : Fin (D.length p.1 - 1),
+      pointedFactors (frame hs q D).mark (unpointedCornerSeries q D)
+        (diagramRows q D ⟨p, some i⟩)) = internalSeries (D.edgeWord p.1)
+    simp only [pointedFactors, actualRows_mark_mem q D hs, Option.some_ne_none,
+      false_and, if_false, unpointedCornerSeries, diagramRows_internal, internalSeries]
+    rfl
+
+variable [NeZero K]
+
+/-- The exact forest count for each plan is the convolution of the two
+independent internal side products and the retained corner factors. -/
+theorem natCard_plan_eq_parts (n : Fin s → ℕ) :
+    Nat.card (RetainedCornerForestDecoder.PacketAt (frame hs q D) (levels q D) n) =
+      ∑ x : FiberAllocation (partLabel q) n,
+        ∏ b : DiagramPart q, coeff (x.val b) (planPartSeries q D b) := by
+  let A := frame hs q D
+  let e := fiberAllocationCongr (actualRows q D) (partLabel q ∘ Sigma.fst)
+    A.label (actualRows_label q D hs) n
+  have hgroup := sum_fiberAllocations_group Sigma.fst (partLabel q) n (actualPartRowSeries q D hs)
+  simp only [prod_partRowSeries q D hs] at hgroup
+  rw [RetainedCornerForestDecoder.natCard_packetAt, ← hgroup]
+  apply Fintype.sum_equiv e.symm
+  intro m
+  refine (prod_coeff_pointedFactors A.mark (Function.LeftInverse.injective A.mark_label)
+    (unpointedCornerSeries q D) m.val).symm.trans ?_
+  exact (Fintype.prod_equiv (actualRows q D) _ _ (fun _ => rfl)).symm
+
+end
 
 private theorem map_cornerFactor (c : CornerFactors.Corner) :
     PowerSeries.map (Nat.castRingHom ℝ)
@@ -308,8 +265,8 @@ private theorem forestCount_eq_boundedPaths (A : EndpointAssignment P K) (B : �
   apply Finset.sum_congr rfl
   intro x _
   rw [Fintype.prod_sum_type, Nat.cast_mul, Nat.cast_prod, Nat.cast_prod]
-  simp only [planPartSeries_eq_retained,
-    Plan.ofEndpointPaths_endpointAssignment, planPartSeries_eq_internal,
+  simp only [planPartSeries, Sum.elim_inl, Sum.elim_inr,
+    Plan.ofEndpointPaths_endpointAssignment,
     Plan.ofEndpointPaths_edgeWord]
   apply congrArg (fun w => cornerCoefficient q n A x * w)
   rw [Fintype.prod_prod_type]

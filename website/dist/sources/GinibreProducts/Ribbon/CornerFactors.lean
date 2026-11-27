@@ -3,13 +3,10 @@ import Mathlib.Data.List.Range
 import Lean.Elab.Tactic.Omega
 
 /-!
-# Literal corner lists and their two-side factors
+# Corner factors
 
-The lists below keep the occurrences at different chain vertices separate.
-Block interiors omit both lower endpoints.  End-chain lists omit the
-retained initial vertex and include their terminal lower turn.  The factor
-identities are obtained from these lists and the corner table, with two
-independent side variables throughout.
+The corner table assigns one tree-series factor per side, with independent
+variables on the two sides of an edge.
 -/
 
 set_option autoImplicit false
@@ -46,106 +43,6 @@ def upperIndicator (c : Corner) : ℕ :=
   | .upper => 1
   | _ => 0
 
-def exposedCount (K : ℕ) (cs : List Corner) : ℕ :=
-  (cs.map (exposed K)).sum
-
-def upperCount (cs : List Corner) : ℕ :=
-  (cs.map upperIndicator).sum
-
-@[simp] theorem exposedCount_nil (K : ℕ) : exposedCount K [] = 0 := rfl
-@[simp] theorem upperCount_nil : upperCount [] = 0 := rfl
-
-@[simp] theorem exposedCount_cons (K : ℕ) (c : Corner) (cs : List Corner) :
-    exposedCount K (c :: cs) = exposed K c + exposedCount K cs := rfl
-
-@[simp] theorem upperCount_cons (c : Corner) (cs : List Corner) :
-    upperCount (c :: cs) = upperIndicator c + upperCount cs := rfl
-
-@[simp] theorem exposedCount_append (K : ℕ) (a b : List Corner) :
-    exposedCount K (a ++ b) = exposedCount K a + exposedCount K b := by
-  simp [exposedCount]
-
-@[simp] theorem upperCount_append (a b : List Corner) :
-    upperCount (a ++ b) = upperCount a + upperCount b := by
-  simp [upperCount]
-
-@[simp] theorem exposedCount_reverse (K : ℕ) (cs : List Corner) :
-    exposedCount K cs.reverse = exposedCount K cs := by
-  simp [exposedCount]
-
-@[simp] theorem upperCount_reverse (cs : List Corner) :
-    upperCount cs.reverse = upperCount cs := by
-  simp [upperCount]
-
-/-- Consecutive monotonically passed colors `a, ..., a + length - 1`. -/
-def monotoneRun (a length : ℕ) : List Corner :=
-  (List.range length).map (fun t => ⟨a + t, .monotone⟩)
-
-@[simp] theorem exposedCount_monotoneRun (K a length : ℕ) :
-    exposedCount K (monotoneRun a length) = length := by
-  simp [monotoneRun, exposedCount, exposed, List.map_map, Function.comp_def]
-
-@[simp] theorem upperCount_monotoneRun (a length : ℕ) :
-    upperCount (monotoneRun a length) = 0 := by
-  simp [monotoneRun, upperCount, upperIndicator, List.map_map, Function.comp_def]
-
-theorem monotoneRun_admissible {K a length : ℕ} (ha : 0 < a)
-    (hK : a + length ≤ K) :
-    ∀ c ∈ monotoneRun a length, Admissible K c := by
-  intro c hc
-  rcases List.mem_map.mp hc with ⟨t, ht, rfl⟩
-  have ht' := List.mem_range.mp ht
-  change 0 < a + t ∧ a + t < K
-  omega
-
-/-- Interior of `i, i+1, ..., j, ..., k+1, k`, without either lower endpoint. -/
-def blockCorners (i j k : ℕ) : List Corner :=
-  (monotoneRun (i + 1) (j - i - 1) ++ [⟨j, .upper⟩]) ++
-    (monotoneRun (k + 1) (j - k - 1)).reverse
-
-@[simp] theorem block_upperCount (i j k : ℕ) :
-    upperCount (blockCorners i j k) = 1 := by
-  simp [blockCorners, upperIndicator]
-
-theorem block_exposedCount {K i j k : ℕ}
-    (hi : i < j) (hk : k < j) (hj : j ≤ K) :
-    exposedCount K (blockCorners i j k) = K + j - i - k - 1 := by
-  simp only [blockCorners, exposedCount_append, exposedCount_reverse,
-    exposedCount_monotoneRun, exposedCount_cons, exposedCount_nil, exposed,
-    Nat.add_zero]
-  omega
-
-theorem blockCorners_admissible {K i j k : ℕ}
-    (hi : i < j) (hk : k < j) (hj : j ≤ K) :
-    ∀ c ∈ blockCorners i j k, Admissible K c := by
-  intro c hc
-  simp only [blockCorners, List.mem_append, List.mem_singleton,
-    List.mem_reverse] at hc
-  rcases hc with (hc | hc) | hc
-  · exact monotoneRun_admissible (by omega) (by omega) c hc
-  · subst c
-    change 0 < j ∧ j ≤ K
-    omega
-  · exact monotoneRun_admissible (by omega) (by omega) c hc
-
-/-- A decreasing end chain omits `c` and includes its terminal lower turn `i`. -/
-def decreasingEndCorners (c i : ℕ) : List Corner :=
-  (monotoneRun (i + 1) (c - i - 1)).reverse ++ [⟨i, .lower⟩]
-
-@[simp] theorem decreasingEnd_upperCount (c i : ℕ) :
-    upperCount (decreasingEndCorners c i) = 0 := by
-  simp [decreasingEndCorners, upperIndicator]
-
-/-- An increasing end chain goes over the upper color `j`; it omits the
-retained color `c` and includes its terminal lower turn `i`. -/
-def increasingEndCorners (c j i : ℕ) : List Corner :=
-  ((monotoneRun (c + 1) (j - c - 1) ++ [⟨j, .upper⟩]) ++
-    (monotoneRun (i + 1) (j - i - 1)).reverse) ++ [⟨i, .lower⟩]
-
-@[simp] theorem increasingEnd_upperCount (c j i : ℕ) :
-    upperCount (increasingEndCorners c j i) = 1 := by
-  simp [increasingEndCorners, upperIndicator]
-
 section Factors
 
 variable {R : Type*} [CommMonoid R]
@@ -174,46 +71,6 @@ theorem pairFactor_eq_two_sides (K : ℕ) (u v f g : R) (c : Corner) :
     pairFactor K u v f g c = sideFactor K u f c * sideFactor K v g c := by
   simp only [pairFactor, sideFactor, mul_pow]
   exact mul_mul_mul_comm _ _ _ _
-
-/-- Product over the actual corner occurrences of one assigned chain piece. -/
-def pieceFactor (K : ℕ) (u v f g : R) (cs : List Corner) : R :=
-  (cs.map (pairFactor K u v f g)).prod
-
-def sidePieceFactor (K : ℕ) (z f : R) (cs : List Corner) : R :=
-  (cs.map (sideFactor K z f)).prod
-
-theorem sidePieceFactor_eq_counts (K : ℕ) (z f : R) (cs : List Corner) :
-    sidePieceFactor K z f cs = z ^ upperCount cs * f ^ exposedCount K cs := by
-  induction cs with
-  | nil => simp [sidePieceFactor]
-  | cons c cs ih =>
-      change sideFactor K z f c * sidePieceFactor K z f cs = _
-      rw [ih]
-      simp only [upperCount_cons, exposedCount_cons, sideFactor, pow_add]
-      exact mul_mul_mul_comm _ _ _ _
-
-theorem pieceFactor_eq_counts (K : ℕ) (u v f g : R) (cs : List Corner) :
-    pieceFactor K u v f g cs =
-      (u * v) ^ upperCount cs * (f * g) ^ exposedCount K cs :=
-  sidePieceFactor_eq_counts K (u * v) (f * g) cs
-
-/-- Both sides use the same corner occurrence list, with independent tree
-choices and independent variables. -/
-theorem pieceFactor_eq_sidePieceFactors (K : ℕ) (u v f g : R)
-    (cs : List Corner) :
-    pieceFactor K u v f g cs =
-      sidePieceFactor K u f cs * sidePieceFactor K v g cs := by
-  rw [pieceFactor_eq_counts, sidePieceFactor_eq_counts, sidePieceFactor_eq_counts]
-  simp only [mul_pow]
-  exact mul_mul_mul_comm _ _ _ _
-
-/-- The block weight follows from its explicitly listed interior corners. -/
-theorem block_factor {K i j k : ℕ} (hi : i < j) (hk : k < j) (hj : j ≤ K)
-    (u v f g : R) :
-    pieceFactor K u v f g (blockCorners i j k) =
-      u * v * (f * g) ^ (K + j - i - k - 1) := by
-  rw [pieceFactor_eq_counts, block_upperCount, block_exposedCount hi hk hj]
-  simp only [pow_one]
 
 end Factors
 

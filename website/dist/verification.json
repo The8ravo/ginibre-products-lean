@@ -1,6 +1,6 @@
 {
-  "status": "incrementally-verified",
-  "checkedUtc": "2026-11-27T11:54:19Z",
+  "status": "previously-verified",
+  "checkedUtc": "2026-11-27T12:24:18Z",
   "compilerExitCode": 0,
   "modulesVerified": 236,
   "auditedClosedTargets": 2,
@@ -11,10 +11,12 @@
   ],
   "mathlibRevision": "520045ab14e26149ee970e2e617ca04b09bde5d6",
   "sourceClosureFreshlyBuilt": false,
-  "modulesReused": 225,
+  "modulesReused": 230,
   "warningsAsErrors": true,
   "warningCount": 0,
   "literalStatementChecksPassed": true,
   "certificateUrl": "downloads/verification.json",
-  "buildLogUrl": "downloads/verification-build.log"
+  "buildLogUrl": "downloads/verification-build.log",
+  "sourceOnlyCleanup": true,
+  "previousSourceCommit": "df7c0870dfaefd9148568e6eb6b3d8f3f70de64c"
 }

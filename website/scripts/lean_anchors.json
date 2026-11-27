@@ -2389,7 +2389,7 @@
   },
   {
     "file": "GinibreProducts/Estimates/MarkedCornerAsymptotic.lean",
-    "name": "pointedFussPowerCoefficient_relative_error",
+    "name": "pointedFussPowerCoefficient_relative_error_of_le",
     "labels": [],
     "role": "component",
     "note": "",

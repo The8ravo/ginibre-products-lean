@@ -172,6 +172,19 @@ theorem edgeSingular_mul_nonneg {K : ℕ} (hK : 0 < K) {ι : Type*} [Fintype ι]
     mul_nonneg ((d.mul e).coefficient_nonneg hK (i, j))
       (Limits.normalizedPsiCoefficient_nonneg hK (p - i) (q - j))))
 
+universe u
+
+private theorem edgeSingularMultiplier_mul_exists {K : ℕ} {ι : Type u} [Fintype ι]
+    (d : FiniteFussMultiplier K ι) (hK : 0 < K) {c : ℝ} {m : ℕ} (hd : d.Bounded c m)
+    (s t : EdgeState K) :
+    ∃ (κ : Type u) (_ : Fintype κ) (f : FiniteFussMultiplier K κ),
+      f.series * bivariateFussPsi K = d.series * edgeSingular K s t ∧
+      f.Bounded (c + 5) (m + 2) ∧
+      f.criticalMass = d.criticalMass * (edgeEndpointMass K s * edgeEndpointMass K t) := by
+  obtain ⟨κ, _, e, he, hb, hm⟩ := edgeSingularMultiplier_exists hK s t
+  exact ⟨ι × κ, inferInstance, d.mul e, by rw [series_mul, mul_assoc, he],
+    d.bounded_mul e hd hb, by rw [criticalMass_mul, hm]⟩
+
 /-- The singular bound also allows a finite multiplier for the unmarked
 corners on the two sides. Its mass enters multiplicatively. -/
 theorem edgeSingular_mul_bound {K : ℕ} (hK : 0 < K) {ι : Type*} [Fintype ι]
@@ -181,15 +194,26 @@ theorem edgeSingular_mul_bound {K : ℕ} (hK : 0 < K) {ι : Type*} [Fintype ι]
       (12 * (24 : ℝ) ^ 2) * finiteFussMultiplierConstant (c + 5) (m + 2) *
         (d.criticalMass * (edgeEndpointMass K s * edgeEndpointMass K t)) /
           ((K : ℝ) + 1) * sideWeight (p + q) := by
-  obtain ⟨κ, _, e, he, hb, hm⟩ := edgeSingularMultiplier_exists hK s t
-  have hs : (d.mul e).series * bivariateFussPsi K = d.series * edgeSingular K s t := by
-    rw [series_mul, mul_assoc, he]
-  have hmass := d.criticalMass_mul e
-  rw [hm] at hmass
+  obtain ⟨κ, _, f, hs, hb, hmass⟩ := edgeSingularMultiplier_mul_exists d hK hd s t
   rw [← hs, ← hmass]
-  exact (d.mul e).singular_coefficient_bound hK (d.bounded_mul e hd hb) p q
+  exact f.singular_coefficient_bound hK hb p q
 
-universe u
+/-- The uniform singular estimate using the summable leading weight on the
+edge, with all endpoint and unmarked-corner masses included. -/
+theorem edgeSingular_mul_uniform_succWeight (c : ℝ) (m : ℕ) (ε : ℝ) (hε : 0 < ε) :
+    ∃ T : ℕ, ∀ (K : ℕ) (ι : Type u) [Fintype ι] (d : FiniteFussMultiplier K ι),
+      0 < K → d.Bounded c m → ∀ (s t : EdgeState K) (p q : ℕ), T ≤ min p q →
+      |bivariateWeightedTerm (rho K) (d.series * edgeSingular K s t) (p, q) -
+        (d.criticalMass * (edgeEndpointMass K s * edgeEndpointMass K t)) *
+          (bCoefficientPrefactor K * sideWeight (p + q))| ≤
+      ε * ((d.criticalMass * (edgeEndpointMass K s * edgeEndpointMass K t)) *
+        (bCoefficientPrefactor K * sideWeight (p + q))) := by
+  obtain ⟨T, hT⟩ := singular_convolution_uniform.{u} (c + 5) (m + 2) ε hε
+  refine ⟨T, ?_⟩
+  intro K ι _ d hK hd s t p q hpq
+  obtain ⟨κ, _, f, hs, hb, hmass⟩ := edgeSingularMultiplier_mul_exists d hK hd s t
+  rw [← hs, ← hmass]
+  exact hT K κ f hK hb p q hpq
 
 /-- The singular error is relative to the exact critical mass and is uniform
 in all outward states and in every allowed finite corner multiplier. -/
@@ -204,12 +228,7 @@ theorem edgeSingular_mul_uniform (c : ℝ) (m : ℕ) (ε : ℝ) (hε : 0 < ε) :
   obtain ⟨T, hT⟩ := normalized_singular_convolution_uniform.{u} (c + 5) (m + 2) ε hε
   refine ⟨max T 1, ?_⟩
   intro K ι _ d hK hd s t p q hpq
-  obtain ⟨κ, _, e, he, hb, hm⟩ := edgeSingularMultiplier_exists hK s t
-  let f := d.mul e
-  have hs : f.series * bivariateFussPsi K = d.series * edgeSingular K s t := by
-    rw [series_mul, mul_assoc, he]
-  have hmass : f.criticalMass = d.criticalMass * (edgeEndpointMass K s * edgeEndpointMass K t) := by
-    rw [criticalMass_mul, hm]
+  obtain ⟨κ, _, f, hs, hb, hmass⟩ := edgeSingularMultiplier_mul_exists d hK hd s t
   rw [← hs, ← hmass]
   by_cases hzero : f.series = 0
   · have hmass0 : f.criticalMass = 0 := by
@@ -220,7 +239,7 @@ theorem edgeSingular_mul_uniform (c : ℝ) (m : ℕ) (ε : ℝ) (hε : 0 < ε) :
     have hD : 0 < f.criticalMass * bCoefficientLeading K (p + q) :=
       mul_pos (f.criticalMass_pos_of_series_ne_zero hK hzero) (bCoefficientLeading_pos hK hqp)
     have ht : T ≤ min p q := (le_max_left _ _).trans hpq
-    have hh := hT K _ f hK (d.bounded_mul e hd hb) hzero p q ht
+    have hh := hT K κ f hK hb hzero p q ht
     have heq : f.normalizedSingularCoefficient p q / bCoefficientLeading K (p + q) - 1 =
       (bivariateWeightedTerm (rho K) (f.series * bivariateFussPsi K) (p, q) -
         f.criticalMass * bCoefficientLeading K (p + q)) /

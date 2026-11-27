@@ -883,7 +883,12 @@
       record.compilerExitCode === 0 && record.warningsAsErrors === true && record.warningCount === 0 &&
       record.literalStatementChecksPassed === true && record.modulesVerified === state.modules.length;
     const verified = fresh || incremental;
-    const previouslyVerified = record.status === 'previously-verified' && record.sourceClosureFreshlyBuilt === false && record.mainProofSourceClosureUnchanged === true;
+    const priorRecord = record.status === 'previously-verified' && record.sourceClosureFreshlyBuilt === false;
+    const unchangedClosure = priorRecord && record.mainProofSourceClosureUnchanged === true;
+    const sourceCleanup = priorRecord && record.sourceOnlyCleanup === true && record.compilerExitCode === 0 &&
+      /^[a-f0-9]{40}$/.test(record.previousSourceCommit || '') &&
+      record.previousSourceCommit !== state.proof?.repository?.commit;
+    const previouslyVerified = unchangedClosure || sourceCleanup;
     const statusClass = verified ? 'verified' : previouslyVerified ? 'prior' : 'pending';
     const host = $('verification-content');
     host.replaceChildren();
@@ -897,7 +902,8 @@
     description.append(node('p', '', incremental
       ? 'Lean checked the current source closure without warnings, reusing previously checked modules after matching their source, dependency, and compiled object hashes.'
       : fresh ? 'The published verification record reports a successful check of the current source closure.'
-      : previouslyVerified ? `${currentIndex}The ${mainClosure} for trace comparison is unchanged. New declarations were checked separately. The counts below refer to the previous full build.`
+      : sourceCleanup ? `${currentIndex}Unused declarations were removed after the check at commit ${record.previousSourceCommit.slice(0, 7)}. The build record refers to that commit.`
+      : unchangedClosure ? `${currentIndex}The ${mainClosure} for trace comparison is unchanged. New declarations were checked separately. The counts below refer to the previous full build.`
       : currentIndex + 'Fresh verification is pending. The build counts and check date below belong to a prior record.'));
     status.append(symbol, description);
     host.append(status);
@@ -905,7 +911,7 @@
     const buildLabel = (label) => verified ? label : 'Prior record · ' + label.toLowerCase();
     const rows = [
       ['Current modules indexed', number(state.modules.length)],
-      ...(previouslyVerified ? [['Main proof source closure unchanged', Number.isFinite(record.mainProofModules) ? `Yes (${number(record.mainProofModules)} modules)` : 'Yes']] : []),
+      ...(unchangedClosure ? [['Main proof source closure unchanged', Number.isFinite(record.mainProofModules) ? `Yes (${number(record.mainProofModules)} modules)` : 'Yes']] : []),
       [buildLabel('Compiler exit code'), record.compilerExitCode === null || record.compilerExitCode === undefined ? 'Not recorded' : String(record.compilerExitCode)],
       [buildLabel('Modules verified'), Number.isFinite(record.modulesVerified) ? number(record.modulesVerified) : 'Not recorded'],
       ...(incremental ? [['Modules reused in the final check', number(record.modulesReused)], ['Warnings', number(record.warningCount)]] : []),
@@ -941,8 +947,13 @@
     const availableDownloads = [['Manuscript source', 'downloads/product-RMT.tex']];
     if (verified) availableDownloads.unshift(['Download certificate', record.certificateUrl], ['Read build log', record.buildLogUrl]);
     else if (previouslyVerified) availableDownloads.unshift(['Previous verification certificate', record.priorCertificateUrl || record.certificateUrl], ['Previous verification build log', record.priorBuildLogUrl || record.buildLogUrl]);
-    for (const [label, url] of availableDownloads) {
-      const safe = safeUrl(url, true);
+    const repository = safeUrl(state.proof?.repository?.url);
+    if (sourceCleanup && repository) {
+      const base = repository.href.replace(/\/$/, '');
+      availableDownloads.unshift(['Checked source commit', `${base}/commit/${record.previousSourceCommit}`, false]);
+    }
+    for (const [label, url, localOnly = true] of availableDownloads) {
+      const safe = safeUrl(url, localOnly);
       if (!safe) continue;
       const link = node('a', '', label + ' ↗');
       link.href = safe.href;

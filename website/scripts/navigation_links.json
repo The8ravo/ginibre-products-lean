@@ -656,11 +656,11 @@
     {
       "label": "eq:raney-uniform-asym",
       "qualifiedNames": [
-        "GinibreProducts.pointedFussPowerCoefficient_relative_error",
+        "GinibreProducts.pointedFussPowerCoefficient_relative_error_of_le",
         "GinibreProducts.normalizedFussPowerCoefficient_bound"
       ],
       "role": "component",
-      "note": "The marked Fuss-power Stirling estimate and general power bound feed the uniform corner estimates."
+      "note": "The relative error is uniform for d ≤ c₀(K+1). The accompanying bound controls the normalized coefficients."
     },
     {
       "label": "eq:marked-bound",

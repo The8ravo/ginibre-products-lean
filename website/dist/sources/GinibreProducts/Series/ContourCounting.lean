@@ -139,13 +139,6 @@ abbrev LowerMarkedPartialContour (K i m : ℕ) [NeZero K] :=
 abbrev UpperMarkedPartialContour (K i m : ℕ) [NeZero K] :=
   UpperPartialContour K i m × UpperPartialCorner K i m
 
-/-- Include the retained seam as the separate position `L`, after all `L`
-side-start positions.  This is an occurrence coordinate, not a vertex name. -/
-def upperPartialCornerPosition (K i m : ℕ) [NeZero K] :
-    UpperPartialCorner K i m → Fin (2 * (K - i) + 2 * K * m + 1)
-  | .inl a => a.val.castSucc
-  | .inr _ => Fin.last (2 * (K - i) + 2 * K * m)
-
 private theorem card_residue_interval (M n t r : ℕ) (hM : 0 < M)
     (hr : r < M) (ht : t ≤ M) :
     Fintype.card {i : Fin (M * n + t) // i.val % M = r} =

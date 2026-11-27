@@ -271,51 +271,7 @@ theorem tsum_normalizedFussPowerCoefficient {K : ℕ} (hK : 0 < K) (ν : ℕ) :
   rw [hfun, tsum_mul_left, tsum_fussCatalanSeriesOver_pow_critical hK]
   exact inv_mul_cancel₀ (pow_ne_zero _ (tau_pos hK).ne')
 
-/-- The singular `z F_K^K` coefficient normalization separates a factor
-`1/(K+1)` exactly. -/
-theorem rho_shifted_FussK_coefficient {K : ℕ} (hK : 0 < K) (m : ℕ) :
-    rho K ^ (m + 1) * PowerSeries.coeff m (fussCatalanSeriesOver ℝ K ^ K) =
-      (1 / ((K : ℝ) + 1)) * normalizedFussPowerCoefficient K K m := by
-  have hp : tau K ^ K ≠ 0 := pow_ne_zero _ (tau_pos hK).ne'
-  calc
-    _ = (rho K * tau K ^ K) * normalizedFussPowerCoefficient K K m := by
-      unfold normalizedFussPowerCoefficient
-      rw [pow_succ]
-      field_simp
-    _ = _ := by rw [rho_mul_tau_pow_K hK]
 
-/-- The singular tree coefficient has the required uniform `1/(K+1)` factor. -/
-theorem rho_shifted_FussK_coefficient_bound {K : ℕ} (hK : 0 < K) (m : ℕ) :
-    rho K ^ (m + 1) * PowerSeries.coeff m (fussCatalanSeriesOver ℝ K ^ K) ≤
-      (fussPowerBoundConstant 1 / ((K : ℝ) + 1)) * sideWeight m := by
-  rw [rho_shifted_FussK_coefficient hK]
-  calc
-    _ ≤ (1 / ((K : ℝ) + 1)) * (fussPowerBoundConstant 1 * sideWeight m) :=
-      mul_le_mul_of_nonneg_left
-        (normalizedFussPowerCoefficient_bound 1 hK (by simp only [one_mul]; linarith)) (by positivity)
-    _ = _ := by ring
-private lemma fuss_sideWeight_le_succ (m : ℕ) :
-    sideWeight m ≤ (2 : ℝ) ^ ((3 : ℝ) / 2) * sideWeight (m + 1) := by
-  have harg : ((m + 1 : ℕ) : ℝ) + 1 ≤ 2 * ((m : ℝ) + 1) := by
-    push_cast
-    linarith [Nat.cast_nonneg (α := ℝ) m]
-  simpa only [sideWeight, neg_div, neg_neg] using
-    Estimates.rpow_le_scaled_of_mul_bound (p := -(3 : ℝ) / 2) (by norm_num) (by norm_num) harg
-
-/-- In the coefficient's own index, the singular factor has the manuscript's
-`(m+1)^(-3/2)/(K+1)` majorant. -/
-theorem rho_shifted_FussK_coefficient_bound_succWeight {K : ℕ}
-    (hK : 0 < K) (m : ℕ) :
-    rho K ^ (m + 1) * PowerSeries.coeff m (fussCatalanSeriesOver ℝ K ^ K) ≤
-      ((2 : ℝ) ^ ((3 : ℝ) / 2) * fussPowerBoundConstant 1 / ((K : ℝ) + 1)) *
-        sideWeight (m + 1) := by
-  apply (rho_shifted_FussK_coefficient_bound hK m).trans
-  calc
-    _ ≤ (fussPowerBoundConstant 1 / ((K : ℝ) + 1)) *
-        ((2 : ℝ) ^ ((3 : ℝ) / 2) * sideWeight (m + 1)) :=
-      mul_le_mul_of_nonneg_left (fuss_sideWeight_le_succ m)
-        (div_nonneg (fussPowerBoundConstant_pos 1).le (by positivity))
-    _ = _ := by ring
 end
 end GinibreProducts
 

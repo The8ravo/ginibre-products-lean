@@ -243,6 +243,21 @@ verifyPreviousRecord(undefined);
 verifyPreviousRecord(true, true);
 context.state.modules = indexedModules;
 
+const checkedCommit = 'b'.repeat(40);
+context.record = {
+  status: 'previously-verified', sourceClosureFreshlyBuilt: false,
+  sourceOnlyCleanup: true, compilerExitCode: 0, previousSourceCommit: checkedCommit,
+  certificateUrl: 'downloads/verification.json', buildLogUrl: 'downloads/verification-build.log',
+};
+vm.runInContext('renderVerification(record)', context);
+assert.ok(incrementalPanel.textContent.includes('Unused declarations were removed after the check'));
+assert.ok(!incrementalPanel.textContent.includes('main proof source closure is unchanged'));
+assert.ok(walk(incrementalPanel).some((element) => element.href?.endsWith(`/commit/${checkedCommit}`)));
+assert.ok(walk(incrementalPanel).some((element) => element.href?.endsWith('/downloads/verification.json')));
+context.record.previousSourceCommit = proof.repository.commit;
+vm.runInContext('renderVerification(record)', context);
+assert.ok(incrementalPanel.textContent.includes('Final verification pending'));
+
 // Deep links select their owning section immediately and keep it selected
 // while smooth scrolling crosses earlier headings, including stale IO delivery.
 const toc = node('nav');
