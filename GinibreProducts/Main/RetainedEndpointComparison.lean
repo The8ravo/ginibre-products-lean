@@ -54,7 +54,7 @@ def EventuallyModerateDominated (K : ℕ → ℕ) (s : ℕ) (ε M C : ℝ) : Pro
   ∀ᶠ N : ℕ in atTop, ∀ n : Fin s → ℕ,
     powerWindow N (K N) ε M n → ∀ h : ℤ,
       1 ≤ h → h ≤ ((6 * (∑ j, n j) : ℕ) : ℤ) →
-        defectTerm N (K N) n h ≤ moderateMajorant C s h.toNat
+        defectTerm N (K N) n h ≤ moderateMajorant C h.toNat
 
 /-- The actual high-defect theorem and a pointwise moderate bound give the
 literal uniform image-tail input needed by finite defect truncation.  The
@@ -65,7 +65,7 @@ theorem uniformImageTails_of_eventuallyModerateDominated
     (hmoderate : EventuallyModerateDominated K s ε M C) :
     UniformImageTails K s ε M := by
   intro η hη
-  obtain ⟨H, _, hsmall⟩ := moderateMajorant_finite_tail hC s (half_pos hη)
+  obtain ⟨H, _, hsmall⟩ := moderateMajorant_finite_tail hC (half_pos hη)
   have hhigh := connectedGraphDefectImage_high_tail_uniformly_small
     hK hs hε hεM (half_pos hη)
   refine ⟨H, fun J hHJ => ?_⟩
@@ -252,7 +252,7 @@ private theorem eventuallyModerateDominated_of_retainedDiagramBound {K : ℕ →
         diagramTerm hs hh q N (K N) n ≤ (C * (h : ℝ) ^ (-3 / 2 : ℝ)) ^ h) :
     ∃ C' : ℝ, 0 ≤ C' ∧ EventuallyModerateDominated K s ε M C' := by
   obtain ⟨A, hA⟩ := card_retainedMapIndex_le s hs
-  refine ⟨2 * (A : ℝ) * C, by positivity, ?_⟩
+  refine ⟨(A : ℝ) * C, by positivity, ?_⟩
   filter_upwards [hDiagram, eventually_gt_atTop 0] with N hbound hN
   intro n hn h hpos hmax
   have hh : 0 < h.toNat := by omega
@@ -265,7 +265,7 @@ private theorem eventuallyModerateDominated_of_retainedDiagramBound {K : ℕ →
         ∑ q : RetainedMapIndex s h.toNat, diagramTerm hs hh q N (K N) n := by
       simpa only [hcast] using defectTerm_eq_sum_diagramTerms (N := N) (n := n)
         hs hh (hK.1 N hN) (fun j => (hn j).1)
-    _ ≤ moderateMajorant (2 * (A : ℝ) * C) s h.toNat :=
+    _ ≤ moderateMajorant ((A : ℝ) * C) h.toNat :=
       retainedModerateDiagramSum_le hh hc _ hC (hbound n hn h.toNat hh hhmax)
 
 

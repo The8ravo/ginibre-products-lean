@@ -21,13 +21,12 @@ namespace GinibreProducts
 
 noncomputable section
 
-/-- The coefficient of `t^(n-2)` in
-`K(K+1)(1+t)^((K+1)n-1)/(2(1-Kt))`, expressed as a finite sum.
-The coefficient is zero for `n<2`. -/
+/-- The single-face cycle count is the convolution over the two sides of a cut. -/
 def oneFaceCycleCoefficient (K n : ℕ) : ℚ :=
-  (K : ℚ) * (K + 1 : ℚ) / 2 *
-    ∑ j ∈ Finset.range (n - 1),
-      (K : ℚ) ^ j * (Nat.choose ((K + 1) * n - 1) (n - 2 - j) : ℚ)
+  (K : ℚ) / (2 * (K + 1 : ℚ)) *
+    ∑ j ∈ Finset.Icc 1 (n - 1),
+      (Nat.choose ((K + 1) * j) j : ℚ) *
+        (Nat.choose ((K + 1) * (n - j)) (n - j) : ℚ)
 
 @[simp] theorem oneFaceCycleCoefficient_zero (K : ℕ) :
     oneFaceCycleCoefficient K 0 = 0 := by
@@ -39,7 +38,8 @@ def oneFaceCycleCoefficient (K n : ℕ) : ℚ :=
 
 @[simp] theorem oneFaceCycleCoefficient_two (K : ℕ) :
     oneFaceCycleCoefficient K 2 = (K : ℚ) * (K + 1 : ℚ) / 2 := by
-  simp [oneFaceCycleCoefficient]
+  simp [oneFaceCycleCoefficient, Finset.Icc_self]
+  field_simp
 
 /-- Each summand is supported on `1≤ℓ≤min(n₁,K n₂)`.
 The explicit cutoff is necessary because natural subtraction saturates to zero. -/
@@ -166,6 +166,23 @@ theorem twoFaceCycleCoefficient_eq_closedForm (K n₁ n₂ : ℕ)
   have h := twoFaceCycle_binomial_telescope K n₁ n₂
   push_cast at h
   linear_combination 2 * h
+
+/-- Removing the factors for the two annular marks and summing over their
+split gives the single-face count with its own marking factor. -/
+theorem oneFaceCycleCoefficient_eq_annularSum (K n : ℕ) (hK : 0 < K) :
+    oneFaceCycleCoefficient K n =
+      (n : ℚ) / 4 * ∑ j ∈ Finset.Icc 1 (n - 1),
+        twoFaceCycleCoefficient K j (n - j) / ((j : ℚ) * (n - j : ℕ)) := by
+  rw [oneFaceCycleCoefficient, Finset.mul_sum, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro j hj
+  have hp : 0 < j := (Finset.mem_Icc.mp hj).1
+  have hq : 0 < n - j := by have := (Finset.mem_Icc.mp hj).2; omega
+  have hadd : j + (n - j) = n := by omega
+  rw [twoFaceCycleCoefficient_eq_closedForm _ _ _ hK hp hq, twoFaceCycleClosedForm, hadd]
+  field_simp [Nat.cast_ne_zero.mpr hp.ne', Nat.cast_ne_zero.mpr hq.ne',
+    Nat.cast_ne_zero.mpr (by omega : n ≠ 0)]
+  ring
 
 end
 end GinibreProducts

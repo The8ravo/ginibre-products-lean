@@ -1,7 +1,6 @@
 import GinibreProducts.Series.BivariateEuler
 import GinibreProducts.Series.CycleDiagonalSpecialization
 import GinibreProducts.Series.CycleMixedCoefficient
-import GinibreProducts.Series.CycleOneFaceBridge
 import GinibreProducts.Series.EdgeTransferDeterminant
 import GinibreProducts.Series.ResolventLog
 import Mathlib.Algebra.BigOperators.Intervals
@@ -71,11 +70,6 @@ theorem twoFaceCycleCoefficient_eq_endpoint_traces (K n m : ℕ)
   push_cast
   ring
 
-private theorem map_cycleTreeSeries (R : Type*) [CommRing R] [Algebra ℚ R] (K : ℕ) :
-    PowerSeries.map (algebraMap ℚ R) (cycleTreeSeries K) = fussCatalanSeriesOver R K := by
-  ext n
-  simp [cycleTreeSeries]
-
 private theorem diagonal_trace_euler (R : Type*) [CommRing R] [Algebra ℚ R] (K : ℕ) :
     let T := edgeTransfer (R := R) K
     let F := fussCatalanSeriesOver R K
@@ -113,12 +107,12 @@ private theorem diagonal_trace_euler (R : Type*) [CommRing R] [Algebra ℚ R] (K
 
 /-- Diagonal coefficient of the one-face endpoint trace, in the same
 normalization as the binomial formula. -/
-theorem oneFaceCycleCoefficient_eq_endpoint_trace (K n : ℕ) (hn : 0 < n) :
+theorem oneFaceCycleCoefficient_eq_endpoint_trace (K n : ℕ) (_hn : 0 < n) :
     let T := edgeTransfer (R := ℝ) K
     coeff n (bivariateDiagonal (Matrix.trace ((1 - T)⁻¹ * ((bivariateU (R := ℝ)) • matrixCoeffDerivative T)))) =
       (oneFaceCycleCoefficient K n : ℝ) := by
   intro T
-  let F := cycleTreeSeries K
+  let F := fussCatalanSeriesOver ℚ K
   let f := fussCatalanSeriesOver ℝ K
   have hF0 : constantCoeff (chainContinuant K F F) = 1 :=
     chainContinuant_map_eq_one_of_left F F K constantCoeff
@@ -127,13 +121,13 @@ theorem oneFaceCycleCoefficient_eq_endpoint_trace (K n : ℕ) (hn : 0 < n) :
       algebraMap ℚ ℝ (coeff n (-PowerSeries.logOf (chainContinuant K F F))) := by
     have hm : PowerSeries.map (algebraMap ℚ ℝ) (chainContinuant K F F) =
         chainContinuant K f f := by
-      rw [chainContinuant_map]
-      simp [F, f, map_cycleTreeSeries]
+      have hmap : PowerSeries.map (algebraMap ℚ ℝ) F = f := by
+        ext j
+        simp [F, f]
+      rw [chainContinuant_map, hmap]
     rw [← hm, ← Series.map_logOf_general _ _ hF0, ← map_neg, coeff_map]
   have hq : (n : ℚ) / 2 * coeff n (-PowerSeries.logOf (chainContinuant K F F)) =
-      oneFaceCycleCoefficient K n := by
-    rw [chainContinuant_self, ← cycleDiagonal_chainDet K]
-    exact oneFaceCycleCoefficient_eq_diagonalLog K n hn
+      oneFaceCycleCoefficient K n := oneFaceCycleCoefficient_eq_diagonalLog K n
   have hqR : (n : ℝ) / 2 * coeff n (-PowerSeries.logOf (chainContinuant K f f)) =
       (oneFaceCycleCoefficient K n : ℝ) := by
     rw [hcoeff]

@@ -431,53 +431,29 @@ theorem retainedModerateDiagram_of_windowEnvelope {s : ℕ} (hs : 0 < s)
 
 /-- The retained-map cardinality bound and per-map estimate give the
 numerical summable majorant on the actual positive-defect sum. -/
-theorem retainedModerateDiagramSum_le {Γ : Type*} [Fintype Γ] {s h : ℕ}
+theorem retainedModerateDiagramSum_le {Γ : Type*} [Fintype Γ] {h : ℕ}
     (hh : 0 < h) {A : ℕ} (hcard : Fintype.card Γ ≤ (A * h) ^ h)
     (a : Γ → ℝ) {C : ℝ} (hC : 0 ≤ C)
     (ha : ∀ q, a q ≤ (C * (h : ℝ) ^ (-3 / 2 : ℝ)) ^ h) :
-    (∑ q, a q) ≤ Tails.moderateMajorant (2 * (A : ℝ) * C) s h := by
+    (∑ q, a q) ≤ Tails.moderateMajorant ((A : ℝ) * C) h := by
   have hhR : 0 < (h : ℝ) := by exact_mod_cast hh
-  have hOne : 1 ≤ (h : ℝ) := by exact_mod_cast hh
   have hcardR : (Fintype.card Γ : ℝ) ≤ ((A : ℝ) * h) ^ h := by exact_mod_cast hcard
   have hPower : (h : ℝ) * (h : ℝ) ^ (-3 / 2 : ℝ) = (h : ℝ) ^ (-1 / 2 : ℝ) := by
     calc
       _ = (h : ℝ) ^ (1 : ℝ) * (h : ℝ) ^ (-3 / 2 : ℝ) := by rw [Real.rpow_one]
       _ = _ := by rw [← Real.rpow_add hhR]; norm_num
-  have hShift : (h : ℝ) ^ (-1 / 2 : ℝ) ≤
-      2 * ((h : ℝ) + 1) ^ (-1 / 2 : ℝ) := by
-    calc
-      _ ≤ (((h : ℝ) + 1) / 2) ^ (-1 / 2 : ℝ) :=
-        Real.rpow_le_rpow_of_nonpos (by positivity) (by linarith) (by norm_num)
-      _ = (2 : ℝ) ^ (1 / 2 : ℝ) * ((h : ℝ) + 1) ^ (-1 / 2 : ℝ) := by
-        rw [Real.div_rpow (by positivity) (by norm_num), div_eq_mul_inv,
-          ← Real.rpow_neg (by norm_num : (0 : ℝ) ≤ 2), neg_div, neg_neg, mul_comm]
-      _ ≤ _ := by
-        apply mul_le_mul_of_nonneg_right _ (by positivity)
-        calc
-          _ ≤ (2 : ℝ) ^ (1 : ℝ) :=
-            Real.rpow_le_rpow_of_exponent_le (by norm_num) (by norm_num)
-          _ = _ := Real.rpow_one _
-  have hExp : -1 / 2 * (h : ℝ) ≤ -(h : ℝ) / 2 + 3 * (s : ℝ) / 2 + 2 := by
-    linarith [Nat.cast_nonneg (α := ℝ) s]
   calc
     _ ≤ (Fintype.card Γ : ℝ) * (C * (h : ℝ) ^ (-3 / 2 : ℝ)) ^ h := by
       simpa only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul] using
         Finset.sum_le_sum (s := Finset.univ) (fun q _ => ha q)
     _ ≤ ((A : ℝ) * h) ^ h * (C * (h : ℝ) ^ (-3 / 2 : ℝ)) ^ h :=
       mul_le_mul_of_nonneg_right hcardR (by positivity)
-    _ = ((A : ℝ) * C * ((h : ℝ) ^ (-1 / 2 : ℝ))) ^ h := by
-      rw [← mul_pow, ← hPower]
+    _ = Tails.moderateMajorant ((A : ℝ) * C) h := by
+      rw [Tails.moderateMajorant, Real.sqrt_eq_rpow,
+        div_eq_mul_inv ((A : ℝ) * C), ← Real.rpow_neg hhR.le,
+        show -(1 / 2 : ℝ) = -1 / 2 by norm_num, ← mul_pow, ← hPower]
       congr 1
       ring
-    _ ≤ ((A : ℝ) * C * (2 * ((h : ℝ) + 1) ^ (-1 / 2 : ℝ))) ^ h :=
-      pow_le_pow_left₀ (by positivity) (mul_le_mul_of_nonneg_left hShift (by positivity)) h
-    _ = (2 * (A : ℝ) * C) ^ h *
-        ((h : ℝ) + 1) ^ (-1 / 2 * (h : ℝ)) := by
-      rw [Real.rpow_mul (by positivity), Real.rpow_natCast, ← mul_pow]
-      congr 1
-      ring
-    _ ≤ _ := mul_le_mul_of_nonneg_left
-      (Real.rpow_le_rpow_of_exponent_le (by linarith) hExp) (by positivity)
 
 end
 end GinibreProducts.Limits
