@@ -66,9 +66,6 @@ variable (D : Plan (presentation q) K)
 def planPartSeries : DiagramPart q → PowerSeries ℕ :=
   Sum.elim (retainedSeries q D.endpointAssignment) (fun p => internalSeries (D.edgeWord p.1))
 
-theorem planPartSeries_eq_internal (p : (P).Pair × Bool) :
-    planPartSeries q D (Sum.inr p) = internalSeries (D.edgeWord p.1) := rfl
-
 private abbrev PartRow : DiagramPart q → Type
   | .inl _ => Unit
   | .inr p => Fin (D.length p.1 - 1)
