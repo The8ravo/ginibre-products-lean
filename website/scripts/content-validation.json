@@ -1,11 +1,11 @@
 {
   "status": "passed",
   "parserAndContentTests": 32,
-  "sourceSha256": "b4eba58d9d0a53375027eba5ab668520e6674f4baece78e2a92a7a7745ba7951",
-  "paperSha256": "825d71e138930077566160df17fda52d2c4b8cd060b99b2b3e850a589d31df56",
-  "labelCount": 129,
-  "statementCount": 37,
-  "mappedStatements": 36,
-  "formulaCount": 1165,
+  "sourceSha256": "3b2b5fbe1c907e69089b4e47413309feb86e5192fc66c5d0d5f4f38aa1d34da2",
+  "paperSha256": "dc10a451a5380617c0828ca418f0a189817fd14c4c2eb8c9c833975bd8aa0018",
+  "labelCount": 116,
+  "statementCount": 28,
+  "mappedStatements": 27,
+  "formulaCount": 932,
   "figureCount": 10
 }

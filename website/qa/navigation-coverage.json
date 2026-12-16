@@ -1,16 +1,16 @@
 {
   "status": "passed",
   "scope": "Exact navigation/source/document audit; not a Lean compilation certificate",
-  "sourceSha256": "9304d8061f758b3ae2bcc3cae0efbc91aec450aef8af39ad380364cc388bd5c8",
+  "sourceSha256": "3b2b5fbe1c907e69089b4e47413309feb86e5192fc66c5d0d5f4f38aa1d34da2",
   "originalRecoveredByteExactly": true,
-  "originalSha256": "fddb6af12f919b559f3b02c7a870fead5f66dccbf95a7486df8516fa750f44d8",
+  "originalSha256": "dceff9f96ca9c1b2e79200a06a14bfdd61e4854f899988aca95f3401ae75131a",
   "mathematicalContentChanged": false,
   "baselineScope": "Author manuscript; unchanged by the annotation step",
   "historicalMainTheoremUnchanged": false,
   "symbolCount": 23,
   "symbolsWithInlineLinks": 15,
   "glossaryOnlySymbols": 8,
-  "inlineSymbolLinkCount": 210,
+  "inlineSymbolLinkCount": 220,
   "equationCount": 64,
   "numberedEquationCount": 64,
   "unlabeledDisplayCount": 0,
@@ -92,22 +92,25 @@
       "leanAnchorIds": [
         "GinibreProducts.gramMatrix"
       ],
-      "occurrenceCount": 15,
+      "occurrenceCount": 20,
       "sourceLines": [
-        582,
-        584,
-        587,
-        593,
+        571,
+        572,
+        575,
+        581,
+        608,
+        613,
+        614,
+        625,
+        629,
         631,
-        633,
-        731,
-        744,
-        757,
-        809,
-        849,
-        850,
-        4324,
-        4749
+        649,
+        660,
+        692,
+        722,
+        723,
+        1664,
+        1755
       ]
     },
     {
@@ -130,18 +133,19 @@
       "leanAnchorIds": [
         "GinibreProducts.lambda"
       ],
-      "occurrenceCount": 13,
+      "occurrenceCount": 15,
       "sourceLines": [
-        584,
-        586,
-        587,
-        593,
+        572,
+        574,
+        575,
+        581,
+        612,
+        614,
+        627,
         629,
-        633,
-        652,
-        4224,
-        4727,
-        4761
+        1649,
+        1742,
+        1766
       ]
     },
     {
@@ -166,8 +170,8 @@
       ],
       "occurrenceCount": 3,
       "sourceLines": [
-        587,
-        597
+        575,
+        584
       ]
     },
     {
@@ -190,40 +194,40 @@
         "GinibreProducts.edgeScale",
         "GinibreProducts.factorRatio_edgeScale_bounds"
       ],
-      "occurrenceCount": 39,
+      "occurrenceCount": 45,
       "sourceLines": [
-        584,
-        587,
+        572,
+        575,
+        581,
+        589,
         593,
-        603,
-        609,
+        612,
+        614,
         629,
-        633,
-        692,
-        3465,
-        3477,
-        3481,
-        3483,
-        3510,
-        3520,
-        3528,
-        3529,
-        3563,
-        3574,
-        3607,
-        3621,
-        3699,
-        3713,
-        3721,
-        3809,
-        3903,
-        4188,
-        4193,
-        4459,
-        4707,
-        4727,
-        4735,
-        4747
+        638,
+        1467,
+        1472,
+        1475,
+        1476,
+        1491,
+        1493,
+        1494,
+        1501,
+        1503,
+        1510,
+        1512,
+        1539,
+        1548,
+        1554,
+        1582,
+        1602,
+        1629,
+        1630,
+        1694,
+        1732,
+        1742,
+        1748,
+        1754
       ]
     },
     {
@@ -246,13 +250,14 @@
       "leanAnchorIds": [
         "GinibreProducts.normalizedTrace"
       ],
-      "occurrenceCount": 6,
+      "occurrenceCount": 7,
       "sourceLines": [
-        587,
-        595,
-        1005,
-        1007,
-        4727
+        575,
+        581,
+        583,
+        824,
+        825,
+        1742
       ]
     },
     {
@@ -277,7 +282,7 @@
       ],
       "occurrenceCount": 2,
       "sourceLines": [
-        595
+        583
       ]
     },
     {
@@ -300,7 +305,7 @@
       ],
       "occurrenceCount": 1,
       "sourceLines": [
-        597
+        584
       ]
     },
     {
@@ -396,18 +401,18 @@
       ],
       "occurrenceCount": 12,
       "sourceLines": [
-        895,
-        973,
-        983,
-        990,
-        1007,
-        1554,
-        1643,
-        2747,
-        2806,
-        3481,
-        3483,
-        3701
+        761,
+        812,
+        813,
+        814,
+        825,
+        961,
+        988,
+        1274,
+        1280,
+        1475,
+        1476,
+        1540
       ]
     },
     {
@@ -436,13 +441,13 @@
       ],
       "occurrenceCount": 7,
       "sourceLines": [
-        980,
-        990,
-        1007,
-        1027,
-        1657,
-        3483,
-        3701
+        813,
+        814,
+        825,
+        840,
+        995,
+        1476,
+        1540
       ]
     },
     {
@@ -465,10 +470,10 @@
       ],
       "occurrenceCount": 4,
       "sourceLines": [
-        840,
-        850,
-        875,
-        1007
+        713,
+        723,
+        745,
+        825
       ]
     },
     {
@@ -496,17 +501,17 @@
       ],
       "occurrenceCount": 15,
       "sourceLines": [
-        1376,
-        1396,
-        1409,
-        1500,
-        1501,
-        1521,
-        1541,
-        1572,
-        1610,
-        1929,
-        2301
+        855,
+        868,
+        875,
+        928,
+        929,
+        943,
+        953,
+        967,
+        972,
+        1018,
+        1137
       ]
     },
     {
@@ -552,23 +557,22 @@
       ],
       "occurrenceCount": 18,
       "sourceLines": [
-        586,
-        1007,
-        1027,
-        2301,
-        2991,
-        3483,
-        3701,
-        3896,
-        3903,
-        3906,
-        4101,
-        4162,
-        4165,
-        4180,
-        4190,
-        4192,
-        4453
+        574,
+        825,
+        840,
+        1137,
+        1338,
+        1476,
+        1540,
+        1601,
+        1602,
+        1603,
+        1608,
+        1615,
+        1616,
+        1624,
+        1630,
+        1691
       ]
     },
     {
@@ -638,19 +642,15 @@
       "leanAnchorIds": [
         "GinibreProducts.productMatrix"
       ],
-      "occurrenceCount": 15,
+      "occurrenceCount": 11,
       "sourceLines": [
-        568,
-        575,
-        577,
-        582,
-        584,
-        627,
-        648,
-        652,
-        654,
-        4753,
-        4761
+        552,
+        571,
+        572,
+        611,
+        629,
+        1758,
+        1766
       ]
     },
     {
@@ -671,49 +671,36 @@
       ],
       "occurrenceCount": 52,
       "sourceLines": [
-        1584,
-        1592,
-        1648,
-        1931,
-        1936,
-        1975,
-        1977,
-        1996,
-        2028,
-        2035,
-        2036,
-        2058,
-        2059,
-        2061,
-        2062,
-        2063,
-        2071,
-        2079,
-        2080,
-        2096,
-        2104,
-        2105,
-        2118,
-        2135,
-        2137,
-        2139,
-        2140,
-        2219,
-        2220,
-        2229,
-        2231,
-        2244,
-        2245,
-        2246,
-        2275,
-        2276,
-        2277,
-        2294,
-        2446,
-        2467,
-        2616,
-        2633,
-        2657
+        969,
+        971,
+        989,
+        1018,
+        1042,
+        1043,
+        1051,
+        1072,
+        1073,
+        1078,
+        1079,
+        1081,
+        1082,
+        1087,
+        1088,
+        1089,
+        1094,
+        1095,
+        1111,
+        1118,
+        1119,
+        1123,
+        1124,
+        1131,
+        1135,
+        1184,
+        1192,
+        1233,
+        1239,
+        1249
       ]
     },
     {
@@ -738,14 +725,14 @@
       ],
       "occurrenceCount": 8,
       "sourceLines": [
-        1409,
-        1412,
-        1427,
-        1997,
-        2035,
-        2311,
-        2401,
-        2468
+        875,
+        876,
+        881,
+        1051,
+        1073,
+        1141,
+        1172,
+        1192
       ]
     }
   ],
@@ -770,7 +757,7 @@
         "GinibreProducts.normalizedTrace"
       ],
       "sourceKind": "equation",
-      "annotationLine": 590
+      "annotationLine": 578
     },
     {
       "label": "eq:power-matching",
@@ -786,7 +773,7 @@
         "GinibreProducts.matchRatio"
       ],
       "sourceKind": "equation",
-      "annotationLine": 600
+      "annotationLine": 586
     },
     {
       "label": "eq:main-comparison",
@@ -804,7 +791,7 @@
         "GinibreProducts.mainSupremum"
       ],
       "sourceKind": "equation",
-      "annotationLine": 612
+      "annotationLine": 595
     },
     {
       "label": "eq:polygon-word",
@@ -826,7 +813,7 @@
         "GinibreProducts.TraceExpansion.letterCoordinate"
       ],
       "sourceKind": "equation",
-      "annotationLine": 749
+      "annotationLine": 652
     },
     {
       "label": "eq:real-cov",
@@ -844,7 +831,7 @@
         "GinibreProducts.scaledMatrix"
       ],
       "sourceKind": "equation",
-      "annotationLine": 776
+      "annotationLine": 677
     },
     {
       "label": "eq:cumulant-definition",
@@ -862,7 +849,7 @@
         "GinibreProducts.Cumulants.jointCumulant_satisfies_relation"
       ],
       "sourceKind": "equation",
-      "annotationLine": 843
+      "annotationLine": 715
     },
     {
       "label": "eq:wick-moment",
@@ -882,7 +869,7 @@
         "GinibreProducts.Ribbon.traceGraph_vertexCount"
       ],
       "sourceKind": "equation",
-      "annotationLine": 853
+      "annotationLine": 726
     },
     {
       "label": "eq:wick-connected",
@@ -900,7 +887,7 @@
         "GinibreProducts.Ribbon.traceGraph_dimensionWeight_eq_zpow"
       ],
       "sourceKind": "equation",
-      "annotationLine": 854
+      "annotationLine": 727
     },
     {
       "label": "eq:moment-cumulant",
@@ -920,7 +907,7 @@
         "GinibreProducts.Cumulants.traceSubsetMoment_eq_partitionSum"
       ],
       "sourceKind": "equation",
-      "annotationLine": 878
+      "annotationLine": 747
     },
     {
       "label": "eq:connected-reduced",
@@ -939,7 +926,7 @@
         "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1010
+      "annotationLine": 827
     },
     {
       "label": "eq:tree-color-word",
@@ -957,7 +944,7 @@
         "GinibreProducts.Series.TreeContour.GinibreContour"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1368
+      "annotationLine": 850
     },
     {
       "label": "eq:tree-full-recursion",
@@ -979,7 +966,7 @@
         "GinibreProducts.fussCatalanSeriesOver_equation"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1399
+      "annotationLine": 870
     },
     {
       "label": "eq:raney",
@@ -996,7 +983,7 @@
         "GinibreProducts.coeff_fussCatalanSeriesOver_pow_closed"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1416
+      "annotationLine": 878
     },
     {
       "label": "eq:corner-full",
@@ -1020,7 +1007,7 @@
         "GinibreProducts.Ribbon.CornerFactors.sideFactor_upper"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1506
+      "annotationLine": 933
     },
     {
       "label": "eq:edge-path-sum",
@@ -1038,7 +1025,7 @@
         "GinibreProducts.bivariateCoeff_edgeKernel_eq_sum_paths"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1618
+      "annotationLine": 975
     },
     {
       "label": "rt-graph-series",
@@ -1056,7 +1043,7 @@
         "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre_eq_endpointDiagramCount"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1652
+      "annotationLine": 991
     },
     {
       "label": "rt-prop313",
@@ -1077,7 +1064,7 @@
         "GinibreProducts.Ribbon.natCard_pointedCornerContourAtPeaks"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1661
+      "annotationLine": 997
     },
     {
       "label": "eq:raney-open-kernel",
@@ -1098,7 +1085,7 @@
         "GinibreProducts.decreasingEdgeKernel_symm"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1981
+      "annotationLine": 1046
     },
     {
       "label": "eq:raney-open-split",
@@ -1119,7 +1106,7 @@
         "GinibreProducts.decreasingEdgeKernel_one_sub"
       ],
       "sourceKind": "equation",
-      "annotationLine": 1982
+      "annotationLine": 1047
     },
     {
       "label": "eq:raney-open-divided",
@@ -1142,7 +1129,7 @@
         "GinibreProducts.coeff_fussCatalanSeriesOver_pow_closed"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2001
+      "annotationLine": 1053
     },
     {
       "label": "equ:recurrence",
@@ -1158,7 +1145,7 @@
         "GinibreProducts.edgeKernel_decreasing_eq"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2085
+      "annotationLine": 1084
     },
     {
       "label": "eq:edge-one-increasing",
@@ -1175,7 +1162,7 @@
         "GinibreProducts.edgeKernel_increasing_decreasing"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2145
+      "annotationLine": 1098
     },
     {
       "label": "eq:edge-two-increasing",
@@ -1192,7 +1179,7 @@
         "GinibreProducts.edgeKernel_increasing_increasing"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2146
+      "annotationLine": 1099
     },
     {
       "label": "eq:edge-end-factors",
@@ -1208,7 +1195,7 @@
         "GinibreProducts.edgeEndpointFactor"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2182
+      "annotationLine": 1107
     },
     {
       "label": "eq:edge-singular-parts",
@@ -1224,7 +1211,7 @@
         "GinibreProducts.edgeSingular"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2223
+      "annotationLine": 1113
     },
     {
       "label": "eq:edge-regular-parts",
@@ -1244,25 +1231,25 @@
         "GinibreProducts.edgeKernel_split"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2261
+      "annotationLine": 1127
     },
     {
       "label": "eq:raney-uniform-asym",
       "qualifiedNames": [
-        "GinibreProducts.pointedFussPowerCoefficient_relative_error",
+        "GinibreProducts.pointedFussPowerCoefficient_relative_error_of_le",
         "GinibreProducts.normalizedFussPowerCoefficient_bound"
       ],
       "role": "component",
-      "note": "The marked Fuss-power Stirling estimate and general power bound feed the uniform corner estimates.",
+      "note": "The relative error is uniform for d ≤ c₀(K+1). The accompanying bound controls the normalized coefficients.",
       "id": "eq:raney-uniform-asym",
       "equationId": "eq:raney-uniform-asym",
       "number": "4.10",
       "leanAnchorIds": [
-        "GinibreProducts.pointedFussPowerCoefficient_relative_error",
+        "GinibreProducts.pointedFussPowerCoefficient_relative_error_of_le",
         "GinibreProducts.normalizedFussPowerCoefficient_bound"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2316
+      "annotationLine": 1143
     },
     {
       "label": "eq:marked-bound",
@@ -1280,7 +1267,7 @@
         "GinibreProducts.marked_sideFactor_coefficient_atom_bound"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2358
+      "annotationLine": 1151
     },
     {
       "label": "eq:marked-asym",
@@ -1298,7 +1285,7 @@
         "GinibreProducts.marked_sideFactor_coefficient_relative_error"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2373
+      "annotationLine": 1157
     },
     {
       "label": "eq:scalar-product",
@@ -1314,7 +1301,7 @@
         "GinibreProducts.Estimates.FiniteFussMultiplier.coefficient_bound"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2452
+      "annotationLine": 1187
     },
     {
       "label": "eq:scalar-bound",
@@ -1330,7 +1317,7 @@
         "GinibreProducts.Estimates.FiniteFussMultiplier.normalized_singular_coefficient_bound"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2453
+      "annotationLine": 1188
     },
     {
       "label": "eq:scalar-asym",
@@ -1346,7 +1333,7 @@
         "GinibreProducts.Estimates.FiniteFussMultiplier.normalized_singular_convolution_uniform"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2472
+      "annotationLine": 1194
     },
     {
       "label": "eq:agg-h-explicit",
@@ -1366,7 +1353,7 @@
         "GinibreProducts.Estimates.edgeEndpointMass_eq_endpointCriticalMass"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2593
+      "annotationLine": 1226
     },
     {
       "label": "eq:agg-sing-bound",
@@ -1382,7 +1369,7 @@
         "GinibreProducts.Estimates.edgeSingular_mul_bound"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2621
+      "annotationLine": 1235
     },
     {
       "label": "eq:agg-reg-bound",
@@ -1398,7 +1385,7 @@
         "GinibreProducts.Estimates.edgeRegular_coefficient_bound"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2643
+      "annotationLine": 1245
     },
     {
       "label": "eq:agg-sing-asymptotic",
@@ -1414,7 +1401,7 @@
         "GinibreProducts.Estimates.edgeSingular_mul_uniform"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2664
+      "annotationLine": 1251
     },
     {
       "label": "eq:agg-critical-color-sum",
@@ -1435,7 +1422,7 @@
         "GinibreProducts.Decorations.criticalVertexMatrix_sq"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2821
+      "annotationLine": 1283
     },
     {
       "label": "eq:agg-B",
@@ -1452,7 +1439,7 @@
         "GinibreProducts.Decorations.criticalVertexMatrix"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2868
+      "annotationLine": 1305
     },
     {
       "label": "eq:agg-marked-square",
@@ -1471,7 +1458,7 @@
         "GinibreProducts.Decorations.cornerSlotMatrix"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2891
+      "annotationLine": 1311
     },
     {
       "label": "eq:ft-face-constraints",
@@ -1491,7 +1478,7 @@
         "GinibreProducts.Limits.RetainedGraphIntegral.countAtCorner"
       ],
       "sourceKind": "equation",
-      "annotationLine": 2977
+      "annotationLine": 1333
     },
     {
       "label": "eq:agg-global-bound",
@@ -1509,7 +1496,7 @@
         "GinibreProducts.Limits.RetainedGraphIntegral.sideKernelWeight_eq"
       ],
       "sourceKind": "equation",
-      "annotationLine": 3001
+      "annotationLine": 1344
     },
     {
       "label": "eq:ft-split-side",
@@ -1527,7 +1514,7 @@
         "GinibreProducts.Limits.markedCornerFaceSum_le_binomial"
       ],
       "sourceKind": "equation",
-      "annotationLine": 3134
+      "annotationLine": 1374
     },
     {
       "label": "eq:ft-convolution-exact",
@@ -1545,7 +1532,7 @@
         "GinibreProducts.sideWeight_fractionalWeight_convolution_le"
       ],
       "sourceKind": "equation",
-      "annotationLine": 3154
+      "annotationLine": 1383
     },
     {
       "label": "eq:ft-graph-integral",
@@ -1565,7 +1552,7 @@
         "GinibreProducts.Limits.RetainedGraphIntegral.side_card"
       ],
       "sourceKind": "equation",
-      "annotationLine": 3244
+      "annotationLine": 1405
     },
     {
       "label": "eq:ft-riemann",
@@ -1583,7 +1570,7 @@
         "GinibreProducts.Limits.RetainedGraphIntegral.normalizedMarkedGraphSum_limit_of_boundary"
       ],
       "sourceKind": "equation",
-      "annotationLine": 3294
+      "annotationLine": 1434
     },
     {
       "label": "eq:ft-discrete-boundary",
@@ -1599,7 +1586,7 @@
         "GinibreProducts.Limits.RetainedGraphIntegral.normalizedBoundarySum_compact_bound"
       ],
       "sourceKind": "equation",
-      "annotationLine": 3312
+      "annotationLine": 1440
     },
     {
       "label": "eq:ft-scale-identity",
@@ -1615,7 +1602,7 @@
         "GinibreProducts.edgeScale_threeHalves"
       ],
       "sourceKind": "equation",
-      "annotationLine": 3470
+      "annotationLine": 1469
     },
     {
       "label": "eq:ft-fixed-limit",
@@ -1633,7 +1620,7 @@
         "GinibreProducts.Limits.RetainedGraphIntegral.endpointDiagramProfile"
       ],
       "sourceKind": "equation",
-      "annotationLine": 3486
+      "annotationLine": 1478
     },
     {
       "label": "eq:ft-defect-bound",
@@ -1651,7 +1638,7 @@
         "GinibreProducts.Limits.RetainedGraphIntegral.fixedDiagramLimit_of_local_coefficients"
       ],
       "sourceKind": "equation",
-      "annotationLine": 3533
+      "annotationLine": 1496
     },
     {
       "label": "eq:ft-constant-cancellation",
@@ -1669,7 +1656,7 @@
         "GinibreProducts.trivalent_dimensional_cancellation_rpow"
       ],
       "sourceKind": "equation",
-      "annotationLine": 3590
+      "annotationLine": 1507
     },
     {
       "label": "eq:ft-count",
@@ -1688,7 +1675,7 @@
         "GinibreProducts.Ribbon.ActualMapClass.RetainedMarkedMap.bivalentCount_le_marks"
       ],
       "sourceKind": "equation",
-      "annotationLine": 3645
+      "annotationLine": 1522
     },
     {
       "label": "eq:ft-moderate-tail",
@@ -1708,7 +1695,7 @@
         "GinibreProducts.Tails.moderateMajorant"
       ],
       "sourceKind": "equation",
-      "annotationLine": 3708
+      "annotationLine": 1544
     },
     {
       "label": "eq:ft-large-tail",
@@ -1730,7 +1717,7 @@
         "GinibreProducts.Ribbon.TraceRetainedClassFibre.connectedGraphDefectCount_eq_sum_classFibres"
       ],
       "sourceKind": "equation",
-      "annotationLine": 3716
+      "annotationLine": 1550
     },
     {
       "label": "eq:ft-summable-tail",
@@ -1752,7 +1739,7 @@
         "GinibreProducts.DefectTruncation.imageTail_eq_ge_succ"
       ],
       "sourceKind": "equation",
-      "annotationLine": 3724
+      "annotationLine": 1556
     },
     {
       "label": "eq:ft-distance-identity",
@@ -1772,7 +1759,7 @@
         "GinibreProducts.Ribbon.traceGraph_defect"
       ],
       "sourceKind": "equation",
-      "annotationLine": 3831
+      "annotationLine": 1589
     },
     {
       "label": "eq:ft-matching-count",
@@ -1790,7 +1777,7 @@
         "GinibreProducts.Tails.matchingChainTiltedSum_le_exp"
       ],
       "sourceKind": "equation",
-      "annotationLine": 3853
+      "annotationLine": 1597
     },
     {
       "label": "eq:tree-stirling-final",
@@ -1812,7 +1799,7 @@
         "GinibreProducts.tree_prefactor_eq_critical_scale"
       ],
       "sourceKind": "equation",
-      "annotationLine": 4170
+      "annotationLine": 1619
     },
     {
       "label": "eq:mobius-limit-final",
@@ -1832,7 +1819,7 @@
         "GinibreProducts.oneFaceCycleTerm_uniform_on_window"
       ],
       "sourceKind": "equation",
-      "annotationLine": 4171
+      "annotationLine": 1620
     },
     {
       "label": "eq:annular-asymptotic-final",
@@ -1852,7 +1839,7 @@
         "GinibreProducts.twoFaceCycleClosedTerm_relative_error"
       ],
       "sourceKind": "equation",
-      "annotationLine": 4185
+      "annotationLine": 1626
     },
     {
       "label": "eq:binomial-stirling-uniform",
@@ -1872,7 +1859,7 @@
         "GinibreProducts.binomialStirlingCorrection_error"
       ],
       "sourceKind": "equation",
-      "annotationLine": 4227
+      "annotationLine": 1651
     },
     {
       "label": "eq:tree-count-final",
@@ -1892,7 +1879,7 @@
         "GinibreProducts.fussCatalanCoefficient_closed"
       ],
       "sourceKind": "equation",
-      "annotationLine": 4265
+      "annotationLine": 1659
     },
     {
       "label": "eq:annular-exact-final",
@@ -1914,7 +1901,7 @@
         "GinibreProducts.twoFaceCycle_binomial_telescope"
       ],
       "sourceKind": "equation",
-      "annotationLine": 4331
+      "annotationLine": 1667
     },
     {
       "label": "eq:mobius-annulus-count",
@@ -1930,7 +1917,7 @@
         "GinibreProducts.ActualCycleCounts.oneFaceCycleCount_eq_annularSum"
       ],
       "sourceKind": "equation",
-      "annotationLine": 4356
+      "annotationLine": 1681
     },
     {
       "label": "eq:mobius-count-final",
@@ -1950,7 +1937,7 @@
         "GinibreProducts.oneFaceCycleCoefficient_one"
       ],
       "sourceKind": "equation",
-      "annotationLine": 4448
+      "annotationLine": 1687
     }
   ]
 }

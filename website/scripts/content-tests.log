@@ -3,10 +3,9 @@ test_all_manuscript_sections_statements_proofs_labels_and_references (__main__.A
 test_all_source_figures_have_one_local_asset_caption_and_real_reference_target (__main__.ActualManuscriptTests.test_all_source_figures_have_one_local_asset_caption_and_real_reference_target) ... ok
 test_annotations_preserve_approved_revised_manuscript_bytes (__main__.ActualManuscriptTests.test_annotations_preserve_approved_revised_manuscript_bytes) ... ok
 test_every_content_node_is_present_once_with_unique_real_anchors (__main__.ActualManuscriptTests.test_every_content_node_is_present_once_with_unique_real_anchors) ... ok
-test_every_numbered_statement_has_reviewed_explicit_correspondence (__main__.ActualManuscriptTests.test_every_numbered_statement_has_reviewed_explicit_correspondence) ... ok
 test_exact_shared_numbering (__main__.ActualManuscriptTests.test_exact_shared_numbering) ... ok
 test_final_main_proof_and_bibliography_are_retained (__main__.ActualManuscriptTests.test_final_main_proof_and_bibliography_are_retained) ... ok
-test_main_theorem_is_equivalent_to_the_historical_original (__main__.ActualManuscriptTests.test_main_theorem_is_equivalent_to_the_historical_original) ... ok
+test_numbered_statements_keep_their_reviewed_correspondences (__main__.ActualManuscriptTests.test_numbered_statements_keep_their_reviewed_correspondences) ... ok
 test_original_hash_and_every_lean_source_location (__main__.ActualManuscriptTests.test_original_hash_and_every_lean_source_location) ... ok
 test_crlf_signatures_and_definition_slices_preserve_verified_bytes (__main__.LeanSourceIndexTests.test_crlf_signatures_and_definition_slices_preserve_verified_bytes) ... ok
 test_local_let_in_result_type_does_not_truncate_signature (__main__.LeanSourceIndexTests.test_local_let_in_result_type_does_not_truncate_signature) ... ok
@@ -33,6 +32,22 @@ test_path_node_precedes_an_installed_bundle (__main__.ReproducibilityTests.test_
 test_repository_inputs_take_precedence_over_stage_and_desktop (__main__.ReproducibilityTests.test_repository_inputs_take_precedence_over_stage_and_desktop) ... ok
 
 ----------------------------------------------------------------------
-Ran 33 tests in 2.814s
+Ran 32 tests in 1.618s
+
+OK
+test_annotation_blocks_remove_without_touching_neighbors (__main__.AnnotationTests.test_annotation_blocks_remove_without_touching_neighbors) ... ok
+test_equation_annotation_does_not_attach_to_a_statement (__main__.AnnotationTests.test_equation_annotation_does_not_attach_to_a_statement) ... ok
+test_links_cannot_nest_or_supply_a_url_as_an_id (__main__.AnnotationTests.test_links_cannot_nest_or_supply_a_url_as_an_id) ... ok
+test_nested_math_groups_survive_byte_exactly (__main__.AnnotationTests.test_nested_math_groups_survive_byte_exactly) ... ok
+test_all_navigation_targets_are_real_source_anchors (__main__.PublishedNavigationTests.test_all_navigation_targets_are_real_source_anchors) ... ok
+test_every_symbol_href_has_a_reviewed_id (__main__.PublishedNavigationTests.test_every_symbol_href_has_a_reviewed_id) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.015s
+
+OK
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.069s
 
 OK

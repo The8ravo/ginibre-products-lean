@@ -652,8 +652,9 @@ class PaperParser:
                 continue
             if value[i] == "\\":
                 cmd, stop = command_at(value, i)
-                if cmd in {'"', "'", "`", "^", "~", "=", "."}:
-                    accent = {'"': "\u0308", "'": "\u0301", "`": "\u0300", "^": "\u0302", "~": "\u0303", "=": "\u0304", ".": "\u0307"}[cmd]
+                if cmd in {'"', "'", "`", "^", "~", "=", ".", "H"}:
+                    accent = {'"': "\u0308", "'": "\u0301", "`": "\u0300", "^": "\u0302", "~": "\u0303",
+                              "=": "\u0304", ".": "\u0307", "H": "\u030b"}[cmd]
                     stop = skip_space(value, stop)
                     if stop < len(value) and value[stop] == "{":
                         letter, stop, _ = group_at(value, stop)

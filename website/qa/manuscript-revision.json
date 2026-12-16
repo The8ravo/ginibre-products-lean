@@ -1,18 +1,12 @@
 {
   "status": "author-supplied-source-update",
-  "authorAttachmentId": "e223a170-df18-41b0-b058-c5bee12048d4",
-  "authorAttachmentSha256": "4048290ac0fa6a8bf51641e7826deb1a6d6bd00ac0c03dcb2e55903eb50c370c",
-  "editorialAdditions": {
-    "bibliographyEntries": [
-      "buryak2017matrix",
-      "lando2004graphs",
-      "tessler2023combinatorial"
-    ]
-  },
-  "approvedBaselineSha256": "fddb6af12f919b559f3b02c7a870fead5f66dccbf95a7486df8516fa750f44d8",
+  "authorAttachmentId": "5335bcd4-f258-4e4c-98e4-c6a4a7cbdfc9",
+  "authorAttachmentSha256": "dceff9f96ca9c1b2e79200a06a14bfdd61e4854f899988aca95f3401ae75131a",
+  "editorialAdditions": {},
+  "approvedBaselineSha256": "dceff9f96ca9c1b2e79200a06a14bfdd61e4854f899988aca95f3401ae75131a",
   "baselinePath": "scripts/manuscript-baseline.tex",
   "mainTheoremLabel": "thm:main",
   "approvedCanonicalMainTheoremSha256": "20b58aaee5a00a95e4fcdc486f18255292a14faef4022b7535f11392ad4adf9b",
   "historicalMainTheoremUnchanged": false,
-  "scope": "November 27 manuscript. Sections 2–6 revise the exposition and proof. Both main theorem statements match the previous author revision."
+  "scope": "December 16 author manuscript. Both main theorem statements agree with the previous version."
 }

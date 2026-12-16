@@ -3,7 +3,6 @@ import Mathlib.Logic.Equiv.Prod
 import Mathlib.SetTheory.Cardinal.NatCard
 import Mathlib.Data.Nat.Choose.Bounds
 import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.Combinatorics.Enumerative.Stirling
 import Mathlib.Tactic.Ring
 import Lean.Elab.Tactic.Omega
 import Mathlib.Logic.Relation
@@ -12,7 +11,7 @@ import Mathlib.Logic.Relation
 # Counting finite real ribbon-map descriptions
 
 We count labeled vertex rotations by their permutation cycles. The resulting
-Stirling bound and the factorial estimates combine with a pairing bound and
+factorial bound combines with a pairing bound and
 a free relabeling action to bound the number of marked maps.
 -/
 
@@ -21,41 +20,6 @@ set_option autoImplicit false
 namespace GinibreProducts.Tails
 
 open Equiv
-
-/-- An exponential bound for permutations with a prescribed number of cycles.
-It holds without a minimum-cycle-length hypothesis, so also bounds the
-vertex permutations of reduced maps. This follows from the unsigned Stirling
-recurrence and supplies the `4 ^ E` in the manuscript's count. -/
-theorem stirlingFirst_mul_factorial_le_two_pow_factorial (n k : ℕ) :
-    Nat.stirlingFirst n k * k.factorial ≤ 2 ^ n * n.factorial := by
-  induction n generalizing k with
-  | zero => cases k <;> simp
-  | succ n ih =>
-    cases k with
-    | zero => simp
-    | succ k =>
-      have hsecond : (k + 1) * (Nat.stirlingFirst n k * k.factorial) ≤
-          (n + 1) * (2 ^ n * n.factorial) := by
-        by_cases hk : k ≤ n
-        · exact Nat.mul_le_mul (Nat.succ_le_succ hk) (ih k)
-        · simp [Nat.stirlingFirst_eq_zero_of_lt (lt_of_not_ge hk)]
-      rw [Nat.stirlingFirst_succ_succ]
-      calc
-        _ = n * (Nat.stirlingFirst n (k + 1) * (k + 1).factorial) +
-            (k + 1) * (Nat.stirlingFirst n k * k.factorial) := by
-          rw [Nat.add_mul, Nat.mul_assoc, Nat.factorial_succ k]
-          ac_rfl
-        _ ≤ (n + 1) * (2 ^ n * n.factorial) + (n + 1) * (2 ^ n * n.factorial) :=
-          add_le_add (Nat.mul_le_mul (Nat.le_succ n) (ih (k + 1))) hsecond
-        _ = _ := by rw [pow_succ, Nat.factorial_succ]; ring
-
-/-- At `2 E` labels the universal Stirling bound has the exact exponential
-form needed for real vertex-cycle descriptions. -/
-theorem stirlingFirst_two_mul_bound (E V : ℕ) :
-    Nat.stirlingFirst (2 * E) V * V.factorial ≤
-      4 ^ E * (2 * E).factorial := by
-  convert stirlingFirst_mul_factorial_le_two_pow_factorial (2 * E) V using 1
-  rw [show (4 : ℕ) = 2 ^ 2 by decide, pow_mul]
 
 private def cycleSetoid {α : Type*} (σ : Perm α) : Setoid α :=
   Relation.EqvGen.setoid (fun x y => σ x = y)
@@ -185,8 +149,8 @@ private theorem cycleCount_fin_zero (σ : Perm (Fin 0)) : cycleCount σ = 0 := b
   letI : IsEmpty (Cycles σ) := ⟨fun q => Quotient.inductionOn q Fin.elim0⟩
   exact (Finite.card_eq_zero_iff).mpr inferInstance
 
-private theorem card_cycleFiber_eq_stirlingFirst (n V : ℕ) :
-    Nat.card (CycleFiber (Fin n) V) = Nat.stirlingFirst n V := by
+private theorem card_cycleFiber_mul_factorial_le (n V : ℕ) :
+    Nat.card (CycleFiber (Fin n) V) * V.factorial ≤ 2 ^ n * n.factorial := by
   induction n generalizing V with
   | zero =>
     cases V with
@@ -203,7 +167,25 @@ private theorem card_cycleFiber_eq_stirlingFirst (n V : ℕ) :
       letI : IsEmpty (CycleFiber (Fin (n + 1)) 0) :=
         ⟨fun σ => (Finite.card_pos_iff.mpr ⟨cycle σ.val 0⟩).ne' σ.property⟩
       simp
-    | succ k => rw [card_cycleFiber_succ_succ, ih, ih, Nat.stirlingFirst_succ_succ]
+    | succ k =>
+      have hsecond : (k + 1) * (Nat.card (CycleFiber (Fin n) k) * k.factorial) ≤
+          (n + 1) * (2 ^ n * n.factorial) := by
+        by_cases hk : k ≤ n
+        · exact Nat.mul_le_mul (Nat.succ_le_succ hk) (ih k)
+        · letI : IsEmpty (CycleFiber (Fin n) k) := ⟨fun σ => hk (by
+            have hsurj : Function.Surjective (cycle σ.val) := Quotient.mk_surjective
+            rw [← σ.property, cycleCount]
+            simpa using Nat.card_le_card_of_surjective (cycle σ.val) hsurj)⟩
+          simp
+      rw [card_cycleFiber_succ_succ]
+      calc
+        _ = n * (Nat.card (CycleFiber (Fin n) (k + 1)) * (k + 1).factorial) +
+            (k + 1) * (Nat.card (CycleFiber (Fin n) k) * k.factorial) := by
+          rw [Nat.add_mul, Nat.mul_assoc, Nat.factorial_succ k]
+          ac_rfl
+        _ ≤ (n + 1) * (2 ^ n * n.factorial) + (n + 1) * (2 ^ n * n.factorial) :=
+          add_le_add (Nat.mul_le_mul (Nat.le_succ n) (ih (k + 1))) hsecond
+        _ = _ := by rw [pow_succ, Nat.factorial_succ]; ring
 
 /-- Rotations of the labeled half-edges with `V` vertex cycles. -/
 noncomputable def rotationSet (n V : ℕ) : Finset (Perm (Fin n)) := by
@@ -215,17 +197,14 @@ noncomputable def rotationSet (n V : ℕ) : Finset (Perm (Fin n)) := by
   classical
   simp [rotationSet]
 
-theorem card_rotationSet_eq_stirlingFirst (n V : ℕ) :
-    (rotationSet n V).card = Nat.stirlingFirst n V := by
-  classical
-  rw [← card_cycleFiber_eq_stirlingFirst]
-  simp [rotationSet, CycleFiber, Nat.card_eq_fintype_card, Fintype.card_subtype]
-
 /-- The prescribed vertex-cycle count has the factorial bound used for signed maps. -/
 theorem rotationSet_two_mul_bound (E V : ℕ) :
     (rotationSet (2 * E) V).card * V.factorial ≤ 4 ^ E * (2 * E).factorial := by
-  rw [card_rotationSet_eq_stirlingFirst]
-  exact stirlingFirst_two_mul_bound E V
+  classical
+  have hcard : (rotationSet (2 * E) V).card = Nat.card (CycleFiber (Fin (2 * E)) V) := by
+    simp [rotationSet, CycleFiber, Nat.card_eq_fintype_card, Fintype.card_subtype]
+  rw [hcard, show (4 : ℕ) = 2 ^ 2 by decide, ← pow_mul]
+  exact card_cycleFiber_mul_factorial_le (2 * E) V
 
 /-- The last `h` factors in `E!` are bounded by `E ^ h` when `V+h=E`. -/
 theorem factorial_ratio_le_pow {E V h : ℕ} (hEV : V + h = E) :

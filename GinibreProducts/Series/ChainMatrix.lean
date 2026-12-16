@@ -6,9 +6,8 @@ import Mathlib.Tactic.NoncommRing
 /-!
 # The tridiagonal chain operator
 
-This file treats the polynomial tridiagonal operator in the chain-matrix
-calculation. Index `a` is zero-based and corresponds to the reversed
-one-based index `a+1` and lower color `K-a-1`.
+The tridiagonal operator gives the recurrence for the edge kernel.
+Index `a` corresponds to the decreasing endpoint state `(a + 1, a)`.
 -/
 
 namespace GinibreProducts
@@ -21,7 +20,7 @@ variable {R : Type*} [CommRing R]
 def chainDiagonal (K a : ℕ) (f g : R) : R :=
   if a + 1 = K then f + g - f * g else f + g
 
-/-- The tridiagonal operator displayed as `H` in the manuscript. -/
+/-- The tridiagonal operator for the edge-kernel recurrence. -/
 def chainTridiagonal (K : ℕ) (f g : R) : Matrix (Fin K) (Fin K) R :=
   fun i j => (if i = j then chainDiagonal K i.val f g else 0) -
     (if j.val + 1 = i.val then f * g else 0) -
@@ -53,120 +52,7 @@ theorem chainTridiagonal_mul_apply (K : ℕ) (f g : R)
     simp only [hnext, dif_neg hn, if_false]
     by_cases hz : i.val = 0 <;> simp [hz]
 
-/-- Reversed block entries, with scalar variables `q=uv` and `p=fg`. -/
-def chainBlockEntry (a b : ℕ) (q p : R) : R :=
-  q * p ^ (max a b + 1) * thetaLower (min a b + 1) p 1
-
-def chainBlockMatrix (K : ℕ) (q p : R) : Matrix (Fin K) (Fin K) R :=
-  fun a b => chainBlockEntry a.val b.val q p
-
-def chainScaleMatrix (K : ℕ) (q p : R) : Matrix (Fin K) (Fin K) R :=
-  Matrix.diagonal fun a => q * p ^ (a.val + 1)
-
-def chainTurningMatrix (K : ℕ) (p : R) : Matrix (Fin K) (Fin K) R :=
-  Matrix.diagonal fun a => p ^ (K - a.val)
-
-@[simp] theorem chainBlockEntry_zero (b : ℕ) (q p : R) :
-    chainBlockEntry 0 b q p = q * p ^ (b + 1) := by
-  simp [chainBlockEntry]
-
-/-- Consecutive weighted differences turn the block kernel into a step function. -/
-theorem chainBlockEntry_difference (a b : ℕ) (q p : R) :
-    chainBlockEntry (a + 1) b q p - p * chainBlockEntry a b q p =
-      if a < b then q * p ^ (b + 1) else 0 := by
-  by_cases hab : a < b
-  · have hle : a ≤ b := by omega
-    have hn : a + 1 ≤ b := by omega
-    simp only [chainBlockEntry, max_eq_right hle, min_eq_left hle,
-      max_eq_right hn, min_eq_left hn, if_pos hab]
-    rw [thetaLower_succ_left]
-    simp only [one_pow]
-    ring
-  · have hle : b ≤ a := by omega
-    have hn : b ≤ a + 1 := by omega
-    simp only [chainBlockEntry, max_eq_left hle, min_eq_right hle,
-      max_eq_left hn, min_eq_right hn, if_neg hab]
-    rw [show a + 1 + 1 = (a + 1) + 1 by rfl, pow_succ]
-    ring
-
-theorem chainBlockEntry_backward_difference (a b : ℕ) (q p : R) :
-    chainBlockEntry a b q p -
-      (if a = 0 then 0 else p * chainBlockEntry (a - 1) b q p) =
-      if a ≤ b then q * p ^ (b + 1) else 0 := by
-  by_cases hz : a = 0
-  · simp [hz]
-  · rw [if_neg hz]
-    have h := chainBlockEntry_difference (a - 1) b q p
-    simpa only [show a - 1 + 1 = a by omega,
-      show a - 1 < b ↔ a ≤ b by omega] using h
-
-/-- The block kernel is the Green kernel for the elementary difference operator. -/
-theorem chainBlock_row (K a b : ℕ) (q p : R) (ha : a < K) (hb : b < K) :
-    (if a + 1 = K then (1 : R) else p + 1) * chainBlockEntry a b q p -
-      (if a = 0 then 0 else p * chainBlockEntry (a - 1) b q p) -
-      (if a + 1 < K then chainBlockEntry (a + 1) b q p else 0) =
-      if a = b then q * p ^ (a + 1) else 0 := by
-  have hprev := chainBlockEntry_backward_difference a b q p
-  have hnext := chainBlockEntry_difference a b q p
-  by_cases hlast : a + 1 = K
-  · simp only [hlast, if_true, Nat.lt_irrefl, if_false, one_mul, sub_zero]
-    rw [hprev]
-    by_cases heq : a = b
-    · simp [heq, ← hlast]
-    · have hnot : ¬ a ≤ b := by omega
-      simp [hnot, heq]
-  · have hlt : a + 1 < K := by omega
-    simp only [hlast, if_false, hlt, if_true]
-    rcases lt_trichotomy a b with hab | rfl | hba
-    · simp only [hab.le, hab, hab.ne, if_true, if_false] at hprev hnext ⊢
-      linear_combination hprev - hnext
-    · simp only [le_rfl, lt_irrefl, if_true, if_false] at hprev hnext ⊢
-      linear_combination hprev - hnext
-    · simp only [hba.not_ge, hba.le.not_gt, hba.ne', if_false] at hprev hnext ⊢
-      linear_combination hprev - hnext
-
-/-- The two diagonal block factors multiply to a scalar matrix. -/
-theorem chainScale_mul_turning (K : ℕ) (q p : R) :
-    chainScaleMatrix K q p * chainTurningMatrix K p =
-      (q * p ^ (K + 1)) • (1 : Matrix (Fin K) (Fin K) R) := by
-  classical
-  rw [chainScaleMatrix, chainTurningMatrix, Matrix.diagonal_mul_diagonal]
-  ext a b
-  have he : (a.val + 1) + (K - a.val) = K + 1 := by omega
-  have hp : (q * p ^ (a.val + 1)) * p ^ (K - a.val) = q * p ^ (K + 1) := by
-    rw [mul_assoc, ← pow_add, he]
-  simp only [Matrix.diagonal_apply, Matrix.smul_apply, Matrix.one_apply,
-    smul_eq_mul, mul_ite, mul_one, mul_zero, hp]
-
-/-- The elementary difference operator has determinant one and sends the block
-matrix to the diagonal scale matrix. No scalar nonzero hypothesis is needed. -/
-theorem chainTridiagonal_one_mul_block (K : ℕ) (q p : R) :
-    chainTridiagonal K 1 p * chainBlockMatrix K q p = chainScaleMatrix K q p := by
-  classical
-  ext a b
-  rw [chainTridiagonal_mul_apply]
-  have h := chainBlock_row K a.val b.val q p a.isLt b.isLt
-  have hd : chainDiagonal K a.val (1 : R) p =
-      if a.val + 1 = K then 1 else p + 1 := by
-    unfold chainDiagonal
-    split_ifs <;> ring
-  simpa only [chainBlockMatrix, chainScaleMatrix, Matrix.diagonal_apply,
-    hd, one_mul, Fin.ext_iff, dite_eq_ite] using h
-
-private theorem chainTridiagonal_shift (K : ℕ) (f g q : R)
-    (hq : q * (f * g) ^ (K + 1) = f * g - (f + g) + 1) :
-    chainTridiagonal K f g = chainTridiagonal K 1 (f * g) -
-      (q * (f * g) ^ (K + 1)) • (1 : Matrix (Fin K) (Fin K) R) := by
-  classical
-  ext a b
-  simp only [chainTridiagonal, Matrix.sub_apply, Matrix.smul_apply,
-    Matrix.one_apply, smul_eq_mul, mul_ite, mul_one, mul_zero, one_mul]
-  by_cases h : a = b
-  · simp only [h, if_true, hq, chainDiagonal, one_mul]
-    split_ifs <;> ring
-  · simp only [if_neg h, sub_zero]
-
-/-- The tree equations supply exactly the scalar identity in the block bridge. -/
+/-- The tree equations give the scalar identity for the edge kernel. -/
 theorem chainBlock_scalar_of_tree_equations (K : ℕ) (f g u v : R)
     (hf : u * f ^ (K + 1) = f - 1)
     (hg : v * g ^ (K + 1) = g - 1) :
@@ -246,26 +132,6 @@ theorem chainTridiagonal_det (K : ℕ) (f g : R) :
   | more n h₀ h₁ =>
     rw [chainTridiagonal_det_recurrence, h₀, h₁, chainContinuant_recurrence]
 
-/-- The block determinant is the tridiagonal continuant. Exchange the two
-block factors and multiply by the elementary difference matrix of determinant one. -/
-theorem chainResolvent_det (K : ℕ) (f g q : R)
-    (hq : q * (f * g) ^ (K + 1) = f * g - (f + g) + 1) :
-    (1 - chainTurningMatrix K (f * g) * chainBlockMatrix K q (f * g)).det =
-      chainContinuant K f g := by
-  let E := chainTridiagonal K 1 (f * g)
-  let B := chainBlockMatrix K q (f * g)
-  let D := chainTurningMatrix K (f * g)
-  have hE : E.det = 1 := by
-    change (chainTridiagonal K 1 (f * g)).det = 1
-    rw [chainTridiagonal_det, chainContinuant_one_left]
-  have hH : chainTridiagonal K f g = E * (1 - B * D) := by
-    rw [chainTridiagonal_shift K f g q hq]
-    simp only [E, B, D, mul_sub, mul_one, ← mul_assoc,
-      chainTridiagonal_one_mul_block, chainScale_mul_turning]
-  calc
-    _ = (1 - B * D).det := Matrix.det_one_sub_mul_comm D B
-    _ = (E * (1 - B * D)).det := by rw [Matrix.det_mul, hE, one_mul]
-    _ = _ := by rw [← hH, chainTridiagonal_det]
 
 end
 

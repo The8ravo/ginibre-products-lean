@@ -345,7 +345,7 @@ See Figure~\ref{fig:graph} and \eqref{eq-a}.
     def test_safe_html_accents_and_unknown_constructs(self):
         p = PaperParser(small_paper(r"""
 \section{A}
-<script>alert('x')</script> M\"obius and \emph{safe <text>}. \mystery{retained payload}
+<script>alert('x')</script> M\"obius, Erd\H{o}s, and \emph{safe <text>}. \mystery{retained payload}
 
 \begin{unhandled}Every word remains.\end{unhandled}
 """))
@@ -354,6 +354,7 @@ See Figure~\ref{fig:graph} and \eqref{eq-a}.
         self.assertIn("&lt;script&gt;", rendered)
         self.assertNotIn("<script>", rendered)
         self.assertIn("Möbius", rendered)
+        self.assertIn("Erdős", rendered)
         self.assertIn("retained payload", rendered)
         self.assertIn("Every word remains.", rendered)
         self.assertTrue(any(x["code"] == "unsupported-text-command" for x in p.diagnostics))

@@ -4,18 +4,18 @@
   "scope": "All numbered manuscript correspondences checked against exact source declarations, lines, signatures and hashes; formal compilation evidence is separate",
   "manuscript": {
     "fileName": "annotated-product-RMT.tex",
-    "sha256": "9304d8061f758b3ae2bcc3cae0efbc91aec450aef8af39ad380364cc388bd5c8",
-    "lineCount": 4908,
-    "byteSize": 331706,
-    "originalSha256": "fddb6af12f919b559f3b02c7a870fead5f66dccbf95a7486df8516fa750f44d8",
-    "recoveredOriginalSha256": "fddb6af12f919b559f3b02c7a870fead5f66dccbf95a7486df8516fa750f44d8",
+    "sha256": "3b2b5fbe1c907e69089b4e47413309feb86e5192fc66c5d0d5f4f38aa1d34da2",
+    "lineCount": 1948,
+    "byteSize": 151506,
+    "originalSha256": "dceff9f96ca9c1b2e79200a06a14bfdd61e4854f899988aca95f3401ae75131a",
+    "recoveredOriginalSha256": "dceff9f96ca9c1b2e79200a06a14bfdd61e4854f899988aca95f3401ae75131a",
     "originalRecoveredByteExactly": true,
     "mathematicalContentChanged": false,
     "baselineScope": "Author manuscript; unchanged by the navigation annotation step",
     "historicalMainTheoremUnchanged": false
   },
-  "paperSha256": "8f57f3a289626c5053cbfe928edcc215d14e8b405abcac66668def7f34c3ea92",
-  "proofDataSha256": "f34d0a5876bbf6a0e559142b07e1d5636a34153635a81a28a23d6273de710594",
+  "paperSha256": "dc10a451a5380617c0828ca418f0a189817fd14c4c2eb8c9c833975bd8aa0018",
+  "proofDataSha256": "49660b10e01be90b816b4847be83892e7dd160be75add102c59eaee9176e451a",
   "statementCount": 28,
   "mappedStatementCount": 27,
   "unmappedStatements": [
@@ -38,8 +38,8 @@
       ],
       "sectionId": "sec:introduction",
       "source": {
-        "line": 605,
-        "endLine": 617
+        "line": 591,
+        "endLine": 599
       },
       "uses": [
         "eq:power-matching",
@@ -62,7 +62,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-508"
+        "paper-proof-497"
       ],
       "correspondenceStatus": "direct-proof-and-specification",
       "anchors": [
@@ -211,8 +211,8 @@
       ],
       "sectionId": "sec:introduction",
       "source": {
-        "line": 626,
-        "endLine": 636
+        "line": 610,
+        "endLine": 616
       },
       "uses": [
         "eq:power-matching",
@@ -227,7 +227,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-513"
+        "paper-proof-502"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -278,8 +278,8 @@
       ],
       "sectionId": "sec:wick",
       "source": {
-        "line": 761,
-        "endLine": 763
+        "line": 664,
+        "endLine": 666
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -410,8 +410,8 @@
       ],
       "sectionId": "sec:wick",
       "source": {
-        "line": 801,
-        "endLine": 811
+        "line": 689,
+        "endLine": 693
       },
       "uses": [
         "fig:ribbon-corners"
@@ -649,8 +649,8 @@
       ],
       "sectionId": "sec:wick",
       "source": {
-        "line": 846,
-        "endLine": 857
+        "line": 719,
+        "endLine": 730
       },
       "uses": [
         "eq:real-cov",
@@ -668,7 +668,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-078"
+        "paper-proof-079"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -820,8 +820,8 @@
       ],
       "sectionId": "sec:wick",
       "source": {
-        "line": 884,
-        "endLine": 897
+        "line": 754,
+        "endLine": 762
       },
       "uses": [
         "fig:reduction"
@@ -953,8 +953,8 @@
       ],
       "sectionId": "sec:wick",
       "source": {
-        "line": 906,
-        "endLine": 923
+        "line": 771,
+        "endLine": 775
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -1093,8 +1093,8 @@
       ],
       "sectionId": "sec:wick",
       "source": {
-        "line": 937,
-        "endLine": 939
+        "line": 784,
+        "endLine": 786
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -1110,7 +1110,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-101"
+        "paper-proof-102"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -1304,8 +1304,8 @@
       ],
       "sectionId": "sec:wick",
       "source": {
-        "line": 972,
-        "endLine": 992
+        "line": 811,
+        "endLine": 815
       },
       "uses": [
         "def:reduction"
@@ -1437,8 +1437,8 @@
       ],
       "sectionId": "sec:wick",
       "source": {
-        "line": 1004,
-        "endLine": 1018
+        "line": 823,
+        "endLine": 830
       },
       "uses": [
         "eq:normalization",
@@ -1456,7 +1456,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-117"
+        "paper-proof-118"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -1611,8 +1611,8 @@
       ],
       "sectionId": "sec:reconstruction",
       "source": {
-        "line": 1375,
-        "endLine": 1377
+        "line": 854,
+        "endLine": 856
       },
       "uses": [
         "eq:tree-color-word"
@@ -1677,7 +1677,7 @@
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Series.TreeContour.contourSeries_equation",
           "file": "GinibreProducts/Series/ContourCounting.lean",
-          "sourceSha256": "53ece035d3a43fa00d4917a7f5b63928a2eed5dc8eea1e87d74509205a322450",
+          "sourceSha256": "dac7638c847bbc44a26dc6ef84aedd962dcb6ebdc0066e65735d5ce38b2338da",
           "manuscriptLabels": [
             "def:fuss-catalan"
           ],
@@ -1743,7 +1743,7 @@
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Series.TreeContour.contourCount_closed",
           "file": "GinibreProducts/Series/ContourCounting.lean",
-          "sourceSha256": "53ece035d3a43fa00d4917a7f5b63928a2eed5dc8eea1e87d74509205a322450",
+          "sourceSha256": "dac7638c847bbc44a26dc6ef84aedd962dcb6ebdc0066e65735d5ce38b2338da",
           "manuscriptLabels": [
             "def:fuss-catalan"
           ],
@@ -1844,8 +1844,8 @@
       ],
       "sectionId": "sec:reconstruction",
       "source": {
-        "line": 1407,
-        "endLine": 1429
+        "line": 874,
+        "endLine": 882
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -1940,8 +1940,8 @@
       ],
       "sectionId": "sec:reconstruction",
       "source": {
-        "line": 1475,
-        "endLine": 1477
+        "line": 913,
+        "endLine": 915
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -1961,14 +1961,14 @@
           "name": "Passage",
           "qualifiedName": "GinibreProducts.Ribbon.CornerFactors.Passage",
           "kind": "inductive",
-          "line": 19,
+          "line": 16,
           "signature": "inductive Passage where",
-          "sourceEndLine": 19,
+          "sourceEndLine": 16,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "definitionSource": "inductive Passage where\n  | monotone\n  | lower\n  | upper\n  deriving DecidableEq",
           "id": "GinibreProducts.Ribbon.CornerFactors.Passage",
           "file": "GinibreProducts/Ribbon/CornerFactors.lean",
-          "sourceSha256": "5210efea2a09c317820ca028459f5f565ce87b3d9809768d53063c8fe0f8d736",
+          "sourceSha256": "62d078992bad002b27ef6acdcf8e6f1e0fe6840a27d7d4e72120fb74f242d018",
           "manuscriptLabels": [
             "def:corner-full"
           ],
@@ -2070,8 +2070,8 @@
       ],
       "sectionId": "sec:reconstruction",
       "source": {
-        "line": 1490,
-        "endLine": 1509
+        "line": 924,
+        "endLine": 936
       },
       "uses": [
         "fig:corner-slots-full"
@@ -2085,7 +2085,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-144"
+        "paper-proof-145"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -2135,8 +2135,8 @@
       ],
       "sectionId": "sec:reconstruction",
       "source": {
-        "line": 1553,
-        "endLine": 1566
+        "line": 960,
+        "endLine": 965
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -2158,8 +2158,8 @@
       ],
       "sectionId": "sec:reconstruction",
       "source": {
-        "line": 1642,
-        "endLine": 1668
+        "line": 987,
+        "endLine": 1000
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -2223,7 +2223,7 @@
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Limits.RetainedGraphIntegral.weightedMarkedCorner_eq_derivative",
           "file": "GinibreProducts/Limits/RetainedEndpointLocalCoefficients.lean",
-          "sourceSha256": "574c257920107365ab89c1c81a0ac8b7fa8d38778a1534fe7b9e55e4000d535b",
+          "sourceSha256": "0337b51b897e477fac562e5b57af74c547d09c6ec29e6e9f566512817566599c",
           "manuscriptLabels": [
             "prop:reconstruction"
           ],
@@ -2318,13 +2318,13 @@
           "name": "natCard_fibre_eq_endpointDiagramCount",
           "qualifiedName": "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre_eq_endpointDiagramCount",
           "kind": "theorem",
-          "line": 324,
+          "line": 281,
           "signature": "theorem natCard_fibre_eq_endpointDiagramCount (hK : 0 < K) (hn : ∀ j, 0 < n j) :\n    (Nat.card (TraceRetainedClassFibre.Fibre hs hK hn q) : ℝ) =\n      endpointDiagramCount (K := K) q n",
-          "sourceEndLine": 326,
+          "sourceEndLine": 283,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Ribbon.RetainedTracePacket.natCard_fibre_eq_endpointDiagramCount",
           "file": "GinibreProducts/Ribbon/RetainedEndpointKernel.lean",
-          "sourceSha256": "87a19535be40d58f9456fc045064a3597d50404a64418fcf87d6dfbabd05595e",
+          "sourceSha256": "1d73104c75abb1b78aa8fe2a5c0cfe2768a7cfe86d8556d098a9d3ea9e396245",
           "manuscriptLabels": [
             "prop:reconstruction"
           ],
@@ -2360,8 +2360,8 @@
       ],
       "sectionId": "sec:coefficients",
       "source": {
-        "line": 1967,
-        "endLine": 2004
+        "line": 1039,
+        "endLine": 1056
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -2383,7 +2383,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-191"
+        "paper-proof-189"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -2391,13 +2391,13 @@
           "name": "sum_pathCoeff_eq_kernel",
           "qualifiedName": "GinibreProducts.Ribbon.RetainedTracePacket.sum_pathCoeff_eq_kernel",
           "kind": "theorem",
-          "line": 258,
+          "line": 215,
           "signature": "theorem sum_pathCoeff_eq_kernel (B x y : ℕ) (u v : EdgeState K)\n    (hB : (K + K) * (x + 1) ≤ B) :\n    (∑ w : BoundedEndpointPath K B u v, pathCoeff w x y) =\n      bivariateCoeff x y (edgeKernel (R := ℝ) K u v)",
-          "sourceEndLine": 261,
+          "sourceEndLine": 218,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Ribbon.RetainedTracePacket.sum_pathCoeff_eq_kernel",
           "file": "GinibreProducts/Ribbon/RetainedEndpointKernel.lean",
-          "sourceSha256": "87a19535be40d58f9456fc045064a3597d50404a64418fcf87d6dfbabd05595e",
+          "sourceSha256": "1d73104c75abb1b78aa8fe2a5c0cfe2768a7cfe86d8556d098a9d3ea9e396245",
           "manuscriptLabels": [
             "prop:raney-open"
           ],
@@ -2431,7 +2431,7 @@
           "definitionSource": "def decreasingEdgeKernel (K : ℕ) (a b : Fin K) : BivariateSeries R :=\n  thetaLower (min a.val b.val + 1) (bivariateFussLeft K) (bivariateFussRight K) *\n    bivariateDividedDifference\n      (PowerSeries.X * fussCatalanSeriesOver R K ^ (max a.val b.val + 1))",
           "id": "GinibreProducts.decreasingEdgeKernel",
           "file": "GinibreProducts/Series/EdgeKernel.lean",
-          "sourceSha256": "f014606571a2a7f5baaa4d23e76b02109b686918f8e6ef84bc294944a61689c9",
+          "sourceSha256": "c0b16e7f7e41677d87e145bcff8e475afba8e296f89d8d5644790eba9240563b",
           "manuscriptLabels": [
             "prop:raney-open"
           ],
@@ -2464,7 +2464,7 @@
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.decreasingEdgeKernel_split",
           "file": "GinibreProducts/Series/EdgeKernel.lean",
-          "sourceSha256": "f014606571a2a7f5baaa4d23e76b02109b686918f8e6ef84bc294944a61689c9",
+          "sourceSha256": "c0b16e7f7e41677d87e145bcff8e475afba8e296f89d8d5644790eba9240563b",
           "manuscriptLabels": [
             "prop:raney-open"
           ],
@@ -2497,7 +2497,7 @@
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.bivariateCoeff_edgeKernel_singular",
           "file": "GinibreProducts/Series/EdgeKernel.lean",
-          "sourceSha256": "f014606571a2a7f5baaa4d23e76b02109b686918f8e6ef84bc294944a61689c9",
+          "sourceSha256": "c0b16e7f7e41677d87e145bcff8e475afba8e296f89d8d5644790eba9240563b",
           "manuscriptLabels": [
             "prop:raney-open"
           ],
@@ -2530,7 +2530,7 @@
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.decreasingEdgeKernel_one_sub",
           "file": "GinibreProducts/Series/EdgeKernel.lean",
-          "sourceSha256": "f014606571a2a7f5baaa4d23e76b02109b686918f8e6ef84bc294944a61689c9",
+          "sourceSha256": "c0b16e7f7e41677d87e145bcff8e475afba8e296f89d8d5644790eba9240563b",
           "manuscriptLabels": [
             "prop:raney-open"
           ],
@@ -2563,7 +2563,7 @@
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.decreasingEdgeKernel_nonnegative",
           "file": "GinibreProducts/Series/EdgeKernel.lean",
-          "sourceSha256": "f014606571a2a7f5baaa4d23e76b02109b686918f8e6ef84bc294944a61689c9",
+          "sourceSha256": "c0b16e7f7e41677d87e145bcff8e475afba8e296f89d8d5644790eba9240563b",
           "manuscriptLabels": [
             "prop:raney-open"
           ],
@@ -2689,13 +2689,13 @@
           "name": "edgeKernel_decreasing_eq",
           "qualifiedName": "GinibreProducts.edgeKernel_decreasing_eq",
           "kind": "theorem",
-          "line": 270,
+          "line": 250,
           "signature": "theorem edgeKernel_decreasing_eq [IsDomain R] (K : ℕ) (i j : Fin K) :\n    edgeKernel (R := R) K (i, false) (j, false) = decreasingEdgeKernel K i j",
-          "sourceEndLine": 271,
+          "sourceEndLine": 251,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.edgeKernel_decreasing_eq",
           "file": "GinibreProducts/Series/EdgeKernel.lean",
-          "sourceSha256": "f014606571a2a7f5baaa4d23e76b02109b686918f8e6ef84bc294944a61689c9",
+          "sourceSha256": "c0b16e7f7e41677d87e145bcff8e475afba8e296f89d8d5644790eba9240563b",
           "manuscriptLabels": [
             "prop:raney-open"
           ],
@@ -2732,8 +2732,8 @@
       ],
       "sectionId": "sec:coefficients",
       "source": {
-        "line": 2308,
-        "endLine": 2376
+        "line": 1139,
+        "endLine": 1160
       },
       "uses": [
         "eq:raney"
@@ -2752,7 +2752,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-239"
+        "paper-proof-237"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -2766,7 +2766,7 @@
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.uniform_fuss_power_estimates",
           "file": "GinibreProducts/Estimates/FussBounds.lean",
-          "sourceSha256": "391f24365e6b3cb456b8ef6756c8e345182c34bcb39b3251d1e1400273d397a2",
+          "sourceSha256": "4eeae214cf9216112267e94c1e1143ed8c514c14c1948dbf824429e622e33611",
           "manuscriptLabels": [
             "lem:uniform-raney"
           ],
@@ -2799,7 +2799,7 @@
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.normalizedFussPowerCoefficient_eq_binomial",
           "file": "GinibreProducts/Estimates/FussBounds.lean",
-          "sourceSha256": "391f24365e6b3cb456b8ef6756c8e345182c34bcb39b3251d1e1400273d397a2",
+          "sourceSha256": "4eeae214cf9216112267e94c1e1143ed8c514c14c1948dbf824429e622e33611",
           "manuscriptLabels": [
             "lem:uniform-raney"
           ],
@@ -2859,13 +2859,13 @@
           "name": "marked_shifted_fuss_coefficient_relative_error_own_index",
           "qualifiedName": "GinibreProducts.marked_shifted_fuss_coefficient_relative_error_own_index",
           "kind": "theorem",
-          "line": 213,
+          "line": 217,
           "signature": "theorem marked_shifted_fuss_coefficient_relative_error_own_index {K d m t : ℕ}\r\n    (hK : 0 < K) (hd : 0 < d) (hdK : d ≤ K + 1) (hm : 0 < m) (ht : t ≤ 1) :\r\n    |(((m + t : ℕ) : ℝ) * rho K ^ (m + t) *\r\n          coeff (m + t) (X ^ t * fussCatalanSeriesOver ℝ K ^ d)) /\r\n        ((rho K ^ t * tau K ^ d) *\r\n          ((d : ℝ) / ((K : ℝ) + 1) *\r\n            Real.sqrt (((K : ℝ) + 1) /\r\n              (2 * Real.pi * K * (((m + t : ℕ) : ℝ)))))) - 1| ≤\r\n      40 / (((m + t : ℕ) : ℝ))",
-          "sourceEndLine": 221,
+          "sourceEndLine": 225,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.marked_shifted_fuss_coefficient_relative_error_own_index",
           "file": "GinibreProducts/Estimates/MarkedCornerAsymptotic.lean",
-          "sourceSha256": "f51891f6173d6fad80fbbb8070d7f40d5ca94828a079b59995b3a099fa27a9f7",
+          "sourceSha256": "dfd8766c2a99ac4067f4545ee769b79b718b3d3d15db5d6f9d290b5074d76c11",
           "manuscriptLabels": [
             "lem:marked-coefficients"
           ],
@@ -2892,13 +2892,13 @@
           "name": "marked_sideFactor_coefficient_relative_error",
           "qualifiedName": "GinibreProducts.marked_sideFactor_coefficient_relative_error",
           "kind": "theorem",
-          "line": 279,
+          "line": 283,
           "signature": "theorem marked_sideFactor_coefficient_relative_error {K : ℕ} (hK : 0 < K)\r\n    (c : Ribbon.CornerFactors.Corner) (hc : Ribbon.CornerFactors.Admissible K c)\r\n    (n : ℕ) (hn : 2 ≤ n) :\r\n    |(rho K ^ n * coeff n\r\n        (X * derivative ℝ\r\n          (Ribbon.CornerFactors.sideFactor K X (fussCatalanSeriesOver ℝ K) c))) /\r\n        (Ribbon.CornerFactors.sideFactor K (rho K) (tau K) c *\r\n          ((Ribbon.CornerFactors.exposed K c : ℝ) / ((K : ℝ) + 1) *\r\n            Real.sqrt (((K : ℝ) + 1) / (2 * Real.pi * K * n)))) - 1| ≤\r\n      40 / (n : ℝ)",
-          "sourceEndLine": 288,
+          "sourceEndLine": 292,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.marked_sideFactor_coefficient_relative_error",
           "file": "GinibreProducts/Estimates/MarkedCornerAsymptotic.lean",
-          "sourceSha256": "f51891f6173d6fad80fbbb8070d7f40d5ca94828a079b59995b3a099fa27a9f7",
+          "sourceSha256": "dfd8766c2a99ac4067f4545ee769b79b718b3d3d15db5d6f9d290b5074d76c11",
           "manuscriptLabels": [
             "lem:marked-coefficients"
           ],
@@ -2934,8 +2934,8 @@
       ],
       "sectionId": "sec:coefficients",
       "source": {
-        "line": 2429,
-        "endLine": 2475
+        "line": 1180,
+        "endLine": 1197
       },
       "uses": [
         "lem:uniform-raney",
@@ -2952,7 +2952,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-257"
+        "paper-proof-254"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -2966,7 +2966,7 @@
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Estimates.FiniteFussMultiplier.normalized_singular_coefficient_bound",
           "file": "GinibreProducts/Limits/FiniteMultiplierConvolution.lean",
-          "sourceSha256": "92fa9c5977cf081cc4342645e54bba61deb3b153716c04cb5601b65ab39d23ed",
+          "sourceSha256": "5832f86945c3434b899c2435e8add9c1783ae7ba9a1cc5635e9402f9ab7643de",
           "manuscriptLabels": [
             "lem:scalar-convolution"
           ],
@@ -2993,13 +2993,13 @@
           "name": "normalized_singular_convolution_uniform",
           "qualifiedName": "GinibreProducts.Estimates.FiniteFussMultiplier.normalized_singular_convolution_uniform",
           "kind": "theorem",
-          "line": 273,
+          "line": 315,
           "signature": "theorem normalized_singular_convolution_uniform (c0 : ℝ) (s0 : ℕ)\r\n    (ε : ℝ) (hε : 0 < ε) :\r\n    ∃ T : ℕ, ∀ (K : ℕ) (ι : Type u) [Fintype ι]\r\n      (d : FiniteFussMultiplier K ι), 0 < K → d.Bounded c0 s0 → d.series ≠ 0 →\r\n      ∀ x y : ℕ, T ≤ min x y →\r\n        |d.normalizedSingularCoefficient x y / bCoefficientLeading K (x + y) - 1| ≤ ε",
-          "sourceEndLine": 278,
+          "sourceEndLine": 320,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Estimates.FiniteFussMultiplier.normalized_singular_convolution_uniform",
           "file": "GinibreProducts/Limits/FiniteMultiplierConvolution.lean",
-          "sourceSha256": "92fa9c5977cf081cc4342645e54bba61deb3b153716c04cb5601b65ab39d23ed",
+          "sourceSha256": "5832f86945c3434b899c2435e8add9c1783ae7ba9a1cc5635e9402f9ab7643de",
           "manuscriptLabels": [
             "lem:scalar-convolution"
           ],
@@ -3035,8 +3035,8 @@
       ],
       "sectionId": "sec:coefficients",
       "source": {
-        "line": 2604,
-        "endLine": 2673
+        "line": 1231,
+        "endLine": 1255
       },
       "uses": [
         "eq:scalar-bound",
@@ -3057,7 +3057,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-290"
+        "paper-proof-287"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -3098,13 +3098,13 @@
           "name": "edgeSingular_mul_bound",
           "qualifiedName": "GinibreProducts.Estimates.edgeSingular_mul_bound",
           "kind": "theorem",
-          "line": 177,
+          "line": 190,
           "signature": "theorem edgeSingular_mul_bound {K : ℕ} (hK : 0 < K) {ι : Type*} [Fintype ι]\n    (d : FiniteFussMultiplier K ι) {c : ℝ} {m : ℕ} (hd : d.Bounded c m)\n    (s t : EdgeState K) (p q : ℕ) :\n    bivariateWeightedTerm (rho K) (d.series * edgeSingular K s t) (p, q) ≤\n      (12 * (24 : ℝ) ^ 2) * finiteFussMultiplierConstant (c + 5) (m + 2) *\n        (d.criticalMass * (edgeEndpointMass K s * edgeEndpointMass K t)) /\n          ((K : ℝ) + 1) * sideWeight (p + q)",
-          "sourceEndLine": 183,
+          "sourceEndLine": 196,
           "signatureScope": "Exact source declaration; section variables and typeclass context are in the linked module",
           "id": "GinibreProducts.Estimates.edgeSingular_mul_bound",
           "file": "GinibreProducts/Estimates/EndpointKernelBounds.lean",
-          "sourceSha256": "a5637a366e3bbcd4b3bf3ba0c3ab6e2a68ea7d5034bad08603af5b82bea3353f",
+          "sourceSha256": "2ced4ea9efd0c6c79415ff1db7bdfe13657683ed3b06714046bf588ee4536434",
           "manuscriptLabels": [
             "lem:aggregated-edge-estimates"
           ],
@@ -3173,8 +3173,8 @@
       ],
       "sectionId": "section-5",
       "source": {
-        "line": 2801,
-        "endLine": 2829
+        "line": 1279,
+        "endLine": 1286
       },
       "uses": [
         "eq:corner-full",
@@ -3197,7 +3197,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-306"
+        "paper-proof-302"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -3448,8 +3448,8 @@
       ],
       "sectionId": "section-5",
       "source": {
-        "line": 2981,
-        "endLine": 3006
+        "line": 1337,
+        "endLine": 1348
       },
       "uses": [
         "eq:ft-face-constraints",
@@ -3466,7 +3466,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-328"
+        "paper-proof-324"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -3549,8 +3549,8 @@
       ],
       "sectionId": "section-5",
       "source": {
-        "line": 3140,
-        "endLine": 3165
+        "line": 1379,
+        "endLine": 1387
       },
       "uses": [],
       "usesKind": "manuscript-cross-references",
@@ -3562,7 +3562,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-348"
+        "paper-proof-344"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -3612,8 +3612,8 @@
       ],
       "sectionId": "section-5",
       "source": {
-        "line": 3269,
-        "endLine": 3320
+        "line": 1430,
+        "endLine": 1444
       },
       "uses": [
         "eq:ft-graph-integral",
@@ -3634,7 +3634,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-372"
+        "paper-proof-366"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -3787,8 +3787,8 @@
       ],
       "sectionId": "section-5",
       "source": {
-        "line": 3480,
-        "endLine": 3489
+        "line": 1474,
+        "endLine": 1481
       },
       "uses": [
         "eq:ft-split-side",
@@ -3815,7 +3815,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-393"
+        "paper-proof-385"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -3976,8 +3976,8 @@
       ],
       "sectionId": "section-5",
       "source": {
-        "line": 3634,
-        "endLine": 3649
+        "line": 1518,
+        "endLine": 1526
       },
       "uses": [
         "lem:diagram-size"
@@ -3993,7 +3993,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-412"
+        "paper-proof-403"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -4119,8 +4119,8 @@
       ],
       "sectionId": "section-5",
       "source": {
-        "line": 3698,
-        "endLine": 3727
+        "line": 1538,
+        "endLine": 1559
       },
       "uses": [
         "eq:connected-reduced",
@@ -4143,7 +4143,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-427"
+        "paper-proof-418"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [
@@ -4328,8 +4328,8 @@
       ],
       "sectionId": "sec:cycles-comparison",
       "source": {
-        "line": 4147,
-        "endLine": 4197
+        "line": 1612,
+        "endLine": 1632
       },
       "uses": [
         "fig:cycle-root-factors",
@@ -4354,7 +4354,7 @@
       ],
       "annotationSource": "tex",
       "proofIds": [
-        "paper-proof-473"
+        "paper-proof-464"
       ],
       "correspondenceStatus": "composed-formal-components",
       "anchors": [

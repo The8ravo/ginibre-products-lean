@@ -1,15 +1,16 @@
 {
   "status": "passed",
-  "pages": 30,
-  "authorSourceSha256": "fddb6af12f919b559f3b02c7a870fead5f66dccbf95a7486df8516fa750f44d8",
-  "pdfSha256": "d66aecd46357c845e9fe176f2699dc62ccf245f4a3837922c1a4d4acf340f514",
+  "pages": 31,
+  "authorSourceSha256": "dceff9f96ca9c1b2e79200a06a14bfdd61e4854f899988aca95f3401ae75131a",
+  "pdfSha256": "4dca7ec2bc93cd85c0ec3d3130122786ee5df240d267cb8bf37efbf8330aa7b1",
   "latexPdfCompile": "passed",
+  "figureCount": 10,
   "figures": {
-    "color-path.svg": "2af1c614e6d9f3770b39bf72fe56af381f0ba669734bcfb84b81af38a2c11a32",
-    "corner-factors.svg": "1ba37c877754681abf79b8d7ed858c27551a16b1aca0c35bc36c8882334246fb",
+    "color-path.svg": "fed9c851286b5c88ccabc73f1ac84244ee2fc34e4f2d427dd8803136cf8d1a80",
+    "corner-factors.svg": "51dfa2df8ee8e3f22ebcd19c23ef1d72ae95dde964a58a26ca5cf437d4251b4b",
     "cycle-root-factors.svg": "24cd39d88305fc28963b560c2a191b79c6533bd001bae249491b4ea4cb90139f",
     "first-path-full.svg": "53eea3de48064601f38c0ecab44b04d8969b3566142d6c8c1e0b118215ffd406",
-    "ft-polytope.svg": "7c5f5b7e67b94adddb1e7131444045d39fe2060661826e64cf0c5ac3f0755d88",
+    "ft-polytope.svg": "3facb3f4a9010ab0105ad2bbe4c9992f156a31c74da820b9e5e6ee64c7cae949",
     "reduction.svg": "276554d01d3e7c743efb1bc247c53cd38cb1b395a9e69bfc5e894299e9ec7639",
     "ribbon-corners.svg": "1782cc0e44b54b4f5dcc7199bf218a7ca9a3b9c90596de9e446b8a7ebb6d16e5",
     "trace-word.svg": "ec629f79cff535bc30c1eb15a34b49d0f876bbaf0bea025e88c18638d969d63b",
@@ -17,8 +18,8 @@
     "wick-gluing.svg": "51828f8a4ee66536ee55d7c62b4a726a8add04972ee5b35368d32aa2f961b499"
   },
   "revisedFigures": [
-    "first-path-full",
+    "corner-factors",
     "color-path",
-    "cycle-root-factors"
+    "ft-polytope"
   ]
 }

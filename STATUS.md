@@ -12,12 +12,10 @@ the moderate-defect bound. The one-face cycle uses the annular convolution and a
 square-root error. The moderate-defect sum is bounded by
 `(C / sqrt h)^h`. The tree and high-defect estimates complete the comparison.
 
-The 236-module proof at `df7c087` passed the warning-free incremental build.
-The current source removes unused declarations checked against source
-references and cached proof dependencies.
+The current 236-module proof passed the warning-free incremental build.
 The trace comparison, both uniform moment bounds, and the two original closed
 formulations retain their statements. The axiom audits list `propext`,
-`Classical.choice` and `Quot.sound`. The build checkpoint for the checked commit is
+`Classical.choice` and `Quot.sound`. The current build checkpoint is
 `verification/parallel-checkpoint.json`. The earlier fresh build of the
 395-module revision is recorded in `verification/main-completion-verified.json`. The joint singular-value
 limit and its Tracy–Widom consequence are proved in the manuscript.

@@ -5,10 +5,8 @@ import Mathlib.Tactic.LinearCombination
 /-!
 # Finite divided-difference polynomials
 
-`thetaLower n f g` is the polynomial called `Theta_(n-1)` in the manuscript.
-The shifted index includes the boundary value `thetaLower 0 = 0` without
-introducing a negative natural-number index.  Every identity is polynomial;
-in particular no division by `f-g` is used.
+`thetaLower n f g` represents the divided difference polynomial `D_n`
+in the edge-kernel formulas, including `D_0 = 0`.
 -/
 
 namespace GinibreProducts
@@ -116,16 +114,6 @@ theorem chainContinuant_map {S : Type*} [CommRing S] (φ : R →+* S) :
   rw [chainContinuant, thetaLower_succ_left]
   simp
 
-/-- The diagonal continuant used in the one-variable cycle generating series. -/
-theorem chainContinuant_self :
-    chainContinuant n f f = f ^ n * (((n + 1 : ℕ) : R) - (n : R) * f) := by
-  cases n with
-  | zero => simp
-  | succ n =>
-    simp only [chainContinuant, thetaLower_self, Nat.succ_sub_one,
-      Nat.cast_succ, pow_succ]
-    ring
-
 theorem chainContinuant_map_eq_one_of_left {S : Type*} [CommRing S]
     (φ : R →+* S) (hf : φ f = 1) : φ (chainContinuant n f g) = 1 := by
   rw [chainContinuant_map, hf, chainContinuant_one_left]
@@ -137,29 +125,6 @@ theorem chainContinuant_recurrence :
   rw [show n + 2 + 1 = (n + 1) + 2 by omega,
     thetaLower_recurrence f g (n + 1), thetaLower_recurrence f g n]
   ring
-
-/-- The addition identity needed at the diagonal of the tridiagonal Green matrix. -/
-theorem chainContinuant_add (m : ℕ) :
-    chainContinuant (m + n + 1) f g =
-      thetaLower (m + 1) f g * chainContinuant (n + 1) f g -
-        f * g * thetaLower m f g * chainContinuant n f g := by
-  induction m using Nat.twoStepInduction with
-  | zero => simp
-  | one =>
-    simpa only [show 1 + 1 = 2 from rfl, thetaLower_two, thetaLower_one, mul_one,
-      show 1 + n + 1 = n + 2 by omega] using chainContinuant_recurrence f g n
-  | more m h₀ h₁ =>
-    have ht₂ : thetaLower (m + 1 + 1) f g =
-        (f + g) * thetaLower (m + 1) f g - f * g * thetaLower m f g := by
-      simpa only [Nat.add_assoc] using thetaLower_recurrence f g m
-    have ht₃ : thetaLower (m + 2 + 1) f g =
-        (f + g) * thetaLower (m + 1 + 1) f g - f * g * thetaLower (m + 1) f g := by
-      simpa only [Nat.add_assoc] using thetaLower_recurrence f g (m + 1)
-    rw [show m + 2 + n + 1 = (m + n + 1) + 2 by omega,
-      chainContinuant_recurrence, show m + n + 1 + 1 = m + 1 + n + 1 by omega,
-      h₁, h₀]
-    simp only [ht₃, ht₂]
-    ring
 
 /-- Divided-difference identity for the determinant polynomial. -/
 theorem sub_mul_chainContinuant :

@@ -444,19 +444,6 @@ theorem tree_iff_contour_conditions {N : ℕ} [NeZero N] (P : SignedPairing (ZMo
 termination_by N
 decreasing_by omega
 
-theorem contour_conditions_of_tree {N : ℕ} [NeZero N] (P : SignedPairing (ZMod N))
-    (_hconn : (P.flagMap (cyclicNext N)).toMultigraph.Connected)
-    (hdefect : (P.flagMap (cyclicNext N)).toMultigraph.defect = -1) :
-    (∀ a, P.transpose a ≠ P.transpose (P.partner a)) ∧
-      (∀ a c, ¬ Crossing a (P.partner a) c (P.partner c)) :=
-  P.tree_iff_contour_conditions.mp hdefect
-
-theorem defect_eq_neg_one_of_contour_conditions {N : ℕ} [NeZero N]
-    (P : SignedPairing (ZMod N))
-    (hsign : ∀ a, P.transpose a ≠ P.transpose (P.partner a))
-    (hn : ∀ a c, ¬ Crossing a (P.partner a) c (P.partner c)) :
-    (P.flagMap (cyclicNext N)).toMultigraph.defect = -1 :=
-  P.tree_iff_contour_conditions.mpr ⟨hsign, hn⟩
 
 end
 end GinibreProducts.Ribbon.SignedPairing
