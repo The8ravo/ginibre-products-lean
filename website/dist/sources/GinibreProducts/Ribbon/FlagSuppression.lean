@@ -74,17 +74,6 @@ theorem exists_suppressionData_of_degree_two (G : FiniteMultigraph)
     left_external := hexternal a ((hi a).mpr (Or.inl rfl))
     right_external := hexternal b ((hi b).mpr (Or.inr rfl)) }, rfl⟩
 
-/-- Any degree-two vertex in a connected graph with a vertex of degree at
-least three admits the faithful suppression operation above. -/
-theorem exists_suppressionData_of_degree_two_connected_high
-    (G : FiniteMultigraph) (v : G.Vertex) (hdegree : G.degree v = 2)
-    (hconn : G.Connected) (hhigh : ∃ w : G.Vertex, 3 ≤ G.degree w) :
-    ∃ D : SuppressionData G, D.center = v := by
-  refine G.exists_suppressionData_of_degree_two v hdegree
-    (G.external_of_degree_two_connected v hdegree hconn ?_)
-  obtain ⟨w, hw⟩ := hhigh
-  exact ⟨w, fun h => by simp [h, hdegree] at hw⟩
-
 /-- Removing the chosen vertex removes exactly one vertex. -/
 theorem card_vertex_ne_add_one (G : FiniteMultigraph) (v : G.Vertex) :
     Fintype.card {w : G.Vertex // w ≠ v} + 1 = Fintype.card G.Vertex := by
@@ -423,23 +412,7 @@ theorem commute12_of_degree_two (c : α)
     · exact (M.free2 c (M.r1.injective h)).elim
     · exact M.involutive2.eq_iff.mp h
 
-/-- Connectivity and a surviving high-degree vertex rule out center loops,
-so every center flag leaves the vertex under `r0`. -/
-theorem flag_exit_of_degree_two_connected_high (v : M.Vertex)
-    (hdegree : M.toMultigraph.degree v = 2)
-    (hconn : M.toMultigraph.Connected)
-    (hhigh : ∃ w : M.toMultigraph.Vertex, 3 ≤ M.toMultigraph.degree w) :
-    ∀ f : α, (Quotient.mk M.vertexSetoid f : M.Vertex) = v →
-      (Quotient.mk M.vertexSetoid (M.r0 f) : M.Vertex) ≠ v := by
-  obtain ⟨w, hw⟩ := hhigh
-  have hother : ∃ w : M.toMultigraph.Vertex, w ≠ v :=
-    ⟨w, fun h => by simp [h, hdegree] at hw⟩
-  intro f hf
-  exact M.toMultigraph.external_of_degree_two_connected v hdegree hconn hother
-    (Quotient.mk M.halfedgeSetoid f) hf
-
-/-- Pointwise degree-two algebra supplies all local splice hypotheses.  The
-externality premise is exactly the conclusion of the previous theorem. -/
+/-- The degree-two condition and externality supply the local splice data. -/
 noncomputable def localSuppressionDataOfDegreeTwo (v : M.Vertex)
     (hdegree : M.toMultigraph.degree v = 2)
     (hexternal : ∀ f : α,
@@ -452,14 +425,6 @@ noncomputable def localSuppressionDataOfDegreeTwo (v : M.Vertex)
   external := hexternal
   commute12 f hf := M.commute12_of_degree_two f (hf.symm ▸ hdegree)
   separated12 f hf := M.r1_ne_r2_of_degree_two f (hf.symm ▸ hdegree)
-
-noncomputable def localSuppressionDataOfDegreeTwoConnectedHigh (v : M.Vertex)
-    (hdegree : M.toMultigraph.degree v = 2)
-    (hconn : M.toMultigraph.Connected)
-    (hhigh : ∃ w : M.toMultigraph.Vertex, 3 ≤ M.toMultigraph.degree w) :
-    M.LocalSuppressionData :=
-  M.localSuppressionDataOfDegreeTwo v hdegree
-    (M.flag_exit_of_degree_two_connected_high v hdegree hconn hhigh)
 
 end GinibreProducts.Ribbon.FlagMap
 

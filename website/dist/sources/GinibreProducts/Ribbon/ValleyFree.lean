@@ -4,11 +4,7 @@ import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Finite.Defs
 import Lean.Elab.Tactic.Omega
 
-/-! Finite colour chains between successive lower turns.  A unit chain takes
-steps of size one in the integer interval `0,...,K`.  The absence of an internal
-lower turn forces one increasing run followed by one decreasing run.  In
-particular it has at most `2*K` edges.  Allowing one lower turn gives at most
-`4*K` edges.  These statements concern the actual local turn condition. -/
+/-! Finite colour words, their unit steps, and extension at the final endpoint. -/
 
 set_option autoImplicit false
 
@@ -18,29 +14,12 @@ namespace GinibreProducts.Ribbon.ColorChain
 def UnitSteps (c : ℕ → ℕ) (L : ℕ) : Prop :=
   ∀ i, i < L → c (i + 1) = c i + 1 ∨ c i = c (i + 1) + 1
 
-/-- Both neighbours of the middle colour are one larger. -/
-def LowerTurn (c : ℕ → ℕ) (i : ℕ) : Prop :=
-  c i = c (i + 1) + 1 ∧ c (i + 2) = c (i + 1) + 1
-
-/-- No internal local minimum in the first `L` edges. -/
-def ValleyFree (c : ℕ → ℕ) (L : ℕ) : Prop :=
-  ∀ i, i + 2 ≤ L → ¬ LowerTurn c i
-
-/-- At most one internal local minimum in the first `L` edges. -/
-def AtMostOneLowerTurn (c : ℕ → ℕ) (L : ℕ) : Prop :=
-  ∀ i j, i + 2 ≤ L → j + 2 ≤ L → LowerTurn c i → LowerTurn c j → i = j
-
 /-- Colours stay in the finite interval `0,...,K`. -/
 def BoundedColors (c : ℕ → ℕ) (K L : ℕ) : Prop :=
   ∀ i, i ≤ L → c i ≤ K
 
 theorem UnitSteps.prefix {c : ℕ → ℕ} {a b : ℕ}
     (h : UnitSteps c b) (hab : a ≤ b) : UnitSteps c a := by
-  intro i hi
-  exact h i (by omega)
-
-theorem ValleyFree.prefix {c : ℕ → ℕ} {a b : ℕ}
-    (h : ValleyFree c b) (hab : a ≤ b) : ValleyFree c a := by
   intro i hi
   exact h i (by omega)
 
@@ -60,162 +39,6 @@ theorem BoundedColors.segment {c : ℕ → ℕ} {K L a b : ℕ}
     BoundedColors (fun i => c (a + i)) K b := by
   intro i hi
   exact h (a + i) (by omega)
-
-/-- Every chain without lower turns has exactly one upper peak.  The first
-formula describes its increasing run, and the second its decreasing run. -/
-theorem exists_peak {c : ℕ → ℕ} {L : ℕ}
-    (hstep : UnitSteps c L) (hfree : ValleyFree c L) :
-    ∃ p, p ≤ L ∧
-      (∀ i, i ≤ p → c i = c 0 + i) ∧
-      (∀ i, p ≤ i → i ≤ L → c i + (i - p) = c p) := by
-  induction L with
-  | zero => exact ⟨0, le_rfl, by simp, by simp⟩
-  | succ L ih =>
-      obtain ⟨p, hp, hup, hdown⟩ :=
-        ih (hstep.prefix (by omega)) (hfree.prefix (by omega))
-      rcases hstep L (by omega) with hlast | hlast
-      · have hpL : p = L := by
-          by_contra hpL
-          have hprev := hdown (L - 1) (by omega) (by omega)
-          have hend := hdown L hp le_rfl
-          apply hfree (L - 1) (by omega)
-          rw [LowerTurn, show L - 1 + 1 = L by omega, show L - 1 + 2 = L + 1 by omega]
-          exact ⟨by omega, hlast⟩
-        refine ⟨L + 1, le_rfl, ?_, ?_⟩
-        · intro i hi
-          by_cases hiL : i ≤ L
-          · exact hup i (by omega)
-          · have hiEq : i = L + 1 := by omega
-            have hend := hup L (by omega)
-            rw [hiEq]
-            omega
-        · intro i hi hi'
-          simp [show i = L + 1 by omega]
-      · refine ⟨p, by omega, hup, ?_⟩
-        intro i hpi hi
-        by_cases hiL : i ≤ L
-        · exact hdown i hpi hiL
-        · have hiEq : i = L + 1 := by omega
-          have hend := hdown L hp le_rfl
-          rw [hiEq]
-          omega
-
-/-- The upper peak is attained only once. -/
-theorem exists_unique_maximum {c : ℕ → ℕ} {L : ℕ}
-    (hstep : UnitSteps c L) (hfree : ValleyFree c L) :
-    ∃ p, p ≤ L ∧ ∀ i, i ≤ L → (c i ≤ c p ∧ (c i = c p ↔ i = p)) := by
-  obtain ⟨p, hp, hup, hdown⟩ := exists_peak hstep hfree
-  refine ⟨p, hp, ?_⟩
-  intro i hi
-  by_cases hip : i ≤ p
-  · have hiEq := hup i hip
-    have hpEq := hup p le_rfl
-    omega
-  · have hiEq := hdown i (by omega) hi
-    omega
-
-/-- The two endpoint colours and the length determine twice the peak colour. -/
-theorem exists_peak_length_identity {c : ℕ → ℕ} {L : ℕ}
-    (hstep : UnitSteps c L) (hfree : ValleyFree c L) :
-    ∃ p, p ≤ L ∧ L + c 0 + c L = 2 * c p := by
-  obtain ⟨p, hp, hup, hdown⟩ := exists_peak hstep hfree
-  have hstart := hup p le_rfl
-  have hend := hdown L hp le_rfl
-  exact ⟨p, hp, by omega⟩
-
-/-- A chain between two lower turns has at most `2*K` edges. -/
-theorem length_le_two_mul {c : ℕ → ℕ} {K L : ℕ}
-    (hstep : UnitSteps c L) (hbound : BoundedColors c K L)
-    (hfree : ValleyFree c L) : L ≤ 2 * K := by
-  obtain ⟨p, hp, hlen⟩ := exists_peak_length_identity hstep hfree
-  have hpeak := hbound p hp
-  omega
-
-/-- A colour is the attained maximum of the finite chain. -/
-def HasPeakColor (c : ℕ → ℕ) (L m : ℕ) : Prop :=
-  (∃ p, p ≤ L ∧ c p = m) ∧ ∀ i, i ≤ L → c i ≤ m
-
-theorem exists_peak_color {c : ℕ → ℕ} {L : ℕ}
-    (hstep : UnitSteps c L) (hfree : ValleyFree c L) :
-    ∃ m, HasPeakColor c L m := by
-  obtain ⟨p, hp, hmax⟩ := exists_unique_maximum hstep hfree
-  exact ⟨c p, ⟨p, hp, rfl⟩, fun i hi => (hmax i hi).1⟩
-
-private theorem attained_peak_eq {c : ℕ → ℕ} {L m p : ℕ} (hp : p ≤ L)
-    (hup : ∀ i, i ≤ p → c i = c 0 + i)
-    (hdown : ∀ i, p ≤ i → i ≤ L → c i + (i - p) = c p)
-    (hpeak : HasPeakColor c L m) : c p = m := by
-  obtain ⟨⟨q, hq, hqm⟩, hbound⟩ := hpeak
-  have hple := hbound p hp
-  by_cases hqp : q ≤ p
-  · have hqEq := hup q hqp
-    have hpEq := hup p le_rfl
-    omega
-  · have hqEq := hdown q (by omega) hq
-    omega
-
-/-- With its upper colour specified, the chain has a literal canonical shape.
-Its increasing run ends at index `m-c 0`; the remaining colours decrease. -/
-theorem color_eq_canonical {c : ℕ → ℕ} {L m i : ℕ}
-    (hstep : UnitSteps c L) (hfree : ValleyFree c L)
-    (hpeak : HasPeakColor c L m) (hi : i ≤ L) :
-    c i = if i ≤ m - c 0 then c 0 + i else 2 * m - c 0 - i := by
-  obtain ⟨p, hp, hup, hdown⟩ := exists_peak hstep hfree
-  have hpm := attained_peak_eq hp hup hdown hpeak
-  have hpEq := hup p le_rfl
-  have hpIndex : p = m - c 0 := by omega
-  by_cases hip : i ≤ m - c 0
-  · rw [if_pos hip]
-    exact hup i (by omega)
-  · rw [if_neg hip]
-    have hiEq := hdown i (by omega) hi
-    omega
-
-/-- The length is fixed by the two endpoint colours and the upper colour. -/
-theorem length_identity_of_peak_color {c : ℕ → ℕ} {L m : ℕ}
-    (hstep : UnitSteps c L) (hfree : ValleyFree c L)
-    (hpeak : HasPeakColor c L m) : L + c 0 + c L = 2 * m := by
-  obtain ⟨p, hp, hup, hdown⟩ := exists_peak hstep hfree
-  have hpm := attained_peak_eq hp hup hdown hpeak
-  have hstart := hup p le_rfl
-  have hend := hdown L hp le_rfl
-  omega
-
-/-- Split a chain with one specified lower turn into two valley-free chains. -/
-theorem split_at_only_lower_turn {c : ℕ → ℕ} {L i : ℕ}
-    (hone : AtMostOneLowerTurn c L) (hi : i + 2 ≤ L)
-    (hturn : LowerTurn c i) :
-    ValleyFree c (i + 1) ∧
-      ValleyFree (fun j => c (i + 1 + j)) (L - (i + 1)) := by
-  constructor
-  · intro j hj hturn'
-    have hji := hone j i (by omega) hi hturn' hturn
-    omega
-  · intro j hj hturn'
-    have hturn'' : LowerTurn c (i + 1 + j) := by
-      simpa only [LowerTurn, Nat.add_assoc] using hturn'
-    have hji := hone (i + 1 + j) i (by omega) hi hturn'' hturn
-    omega
-
-/-- A direct chain with at most one lower turn has at most `4*K` edges. -/
-theorem length_le_four_mul {c : ℕ → ℕ} {K L : ℕ}
-    (hstep : UnitSteps c L) (hbound : BoundedColors c K L)
-    (hone : AtMostOneLowerTurn c L) : L ≤ 4 * K := by
-  classical
-  by_cases hturn : ∃ i, i + 2 ≤ L ∧ LowerTurn c i
-  · obtain ⟨i, hi, hturn⟩ := hturn
-    obtain ⟨hleft, hright⟩ := split_at_only_lower_turn hone hi hturn
-    have hleftBound := length_le_two_mul
-      (hstep.prefix (by omega)) (hbound.prefix (by omega)) hleft
-    have hrightBound := length_le_two_mul
-      (hstep.segment (a := i + 1) (b := L - (i + 1)) (by omega))
-      (hbound.segment (a := i + 1) (b := L - (i + 1)) (by omega)) hright
-    omega
-  · have hfree : ValleyFree c L := by
-      intro i hi hti
-      exact hturn ⟨i, hi, hti⟩
-    have h := length_le_two_mul hstep hbound hfree
-    omega
 
 /-- The actual finite word of colours, including its two endpoints. -/
 abbrev Word (K L : ℕ) := Fin (L + 1) → Fin (K + 1)
@@ -243,70 +66,6 @@ theorem Word.extend_bounded {K L : ℕ} (w : Word K L) :
   intro i _
   have h := (w ⟨min i L, by omega⟩).isLt
   exact Nat.le_of_lt_succ h
-
-theorem Word.length_le_two_mul {K L : ℕ} (w : Word K L)
-    (hstep : UnitSteps w.extend L) (hfree : ValleyFree w.extend L) :
-    L ≤ 2 * K :=
-  GinibreProducts.Ribbon.ColorChain.length_le_two_mul hstep w.extend_bounded hfree
-
-theorem Word.length_le_four_mul {K L : ℕ} (w : Word K L)
-    (hstep : UnitSteps w.extend L) (hone : AtMostOneLowerTurn w.extend L) :
-    L ≤ 4 * K :=
-  GinibreProducts.Ribbon.ColorChain.length_le_four_mul hstep w.extend_bounded hone
-
-/-- All words with a fixed upper bound on their edge lengths. -/
-def BoundedWords (K B : ℕ) := {q : Σ L : ℕ, Word K L // q.1 ≤ B}
-
-instance boundedWords_finite (K B : ℕ) : Finite (BoundedWords K B) := by
-  let encode (q : BoundedWords K B) : Σ k : Fin (B + 1), Word K k :=
-    ⟨⟨q.val.1, Nat.lt_succ_of_le q.property⟩, q.val.2⟩
-  refine Finite.of_injective encode (fun x y h => Subtype.ext ?_)
-  exact congrArg (fun z : Σ k : Fin (B + 1), Word K k => (⟨z.1.val, z.2⟩ : Σ L, Word K L)) h
-
-/-- All finite unit chains with no lower turn; the length is not bounded in
-this definition.  Its finiteness follows from the proved length bound. -/
-def ValleyFreeWords (K : ℕ) :=
-  {q : Σ L : ℕ, Word K L // UnitSteps q.2.extend q.1 ∧ ValleyFree q.2.extend q.1}
-
-/-- The unique upper colour selected from its existence theorem. -/
-noncomputable def ValleyFreeWords.peakColor {K : ℕ} (q : ValleyFreeWords K) : ℕ :=
-  Classical.choose (exists_peak_color q.property.1 q.property.2)
-
-theorem ValleyFreeWords.has_peakColor {K : ℕ} (q : ValleyFreeWords K) :
-    HasPeakColor q.val.2.extend q.val.1 q.peakColor :=
-  Classical.choose_spec (exists_peak_color q.property.1 q.property.2)
-
-theorem ValleyFreeWords.peakColor_le {K : ℕ} (q : ValleyFreeWords K) :
-    q.peakColor ≤ K := by
-  obtain ⟨⟨p, hp, hpeak⟩, _⟩ := q.has_peakColor
-  have hb := q.val.2.extend_bounded p hp
-  omega
-
-/-- The two endpoint colours and one upper colour encode a whole block. -/
-noncomputable def ValleyFreeWords.endpointPeakCode {K : ℕ} (q : ValleyFreeWords K) :
-    Fin (K + 1) × Fin (K + 1) × Fin (K + 1) :=
-  (q.val.2 0, q.val.2 (Fin.last q.val.1), ⟨q.peakColor, by have h := q.peakColor_le; omega⟩)
-
-/-- All finite unit chains with at most one lower turn. -/
-def OneLowerTurnWords (K : ℕ) :=
-  {q : Σ L : ℕ, Word K L //
-    UnitSteps q.2.extend q.1 ∧ AtMostOneLowerTurn q.2.extend q.1}
-
-instance valleyFreeWords_finite (K : ℕ) : Finite (ValleyFreeWords K) := by
-  let f : ValleyFreeWords K → BoundedWords K (2 * K) := fun q =>
-    ⟨q.val, q.val.2.length_le_two_mul q.property.1 q.property.2⟩
-  apply Finite.of_injective f
-  intro x y h
-  apply Subtype.ext
-  exact congrArg (fun q : BoundedWords K (2 * K) => q.val) h
-
-instance oneLowerTurnWords_finite (K : ℕ) : Finite (OneLowerTurnWords K) := by
-  let f : OneLowerTurnWords K → BoundedWords K (4 * K) := fun q =>
-    ⟨q.val, q.val.2.length_le_four_mul q.property.1 q.property.2⟩
-  apply Finite.of_injective f
-  intro x y h
-  apply Subtype.ext
-  exact congrArg (fun q : BoundedWords K (4 * K) => q.val) h
 
 end GinibreProducts.Ribbon.ColorChain
 
