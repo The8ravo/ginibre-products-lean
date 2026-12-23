@@ -20,5 +20,5 @@ formulations retain their statements. The axiom audits list `propext`,
 395-module revision is recorded in `verification/main-completion-verified.json`. The joint singular-value
 limit and its Tracy–Widom consequence are proved in the manuscript.
 
-- Private reader: https://ginibre-products-paper.zouguangyi2001.chatgpt.site/
+- Private reader: https://the8ravo.github.io/ginibre-products-lean/
 - Private source repository: https://github.com/The8ravo/ginibre-products-lean

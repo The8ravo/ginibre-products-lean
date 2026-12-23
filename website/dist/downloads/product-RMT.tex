@@ -63,8 +63,14 @@
 
 % BEGIN LEAN REFERENCE MACRO (annotation only)
 \providecommand{\leanref}[1]{%
-  \par\noindent{\footnotesize\textsf{Lean: }\nolinkurl{#1}}\par}
+  \par\noindent{\footnotesize\textsf{Lean: }\href{https://the8ravo.github.io/ginibre-products-lean/\#lean/decl/#1}{\nolinkurl{#1}}}\par}
 % END LEAN REFERENCE MACRO
+
+% BEGIN LEAN NAVIGATION MACROS (annotation only)
+\providecommand{\leansymbol}[2]{\href{https://the8ravo.github.io/ginibre-products-lean/\#symbol-#1}{#2}}
+\providecommand{\leanequation}[1]{%
+  \par\noindent{\scriptsize\hfill\href{https://the8ravo.github.io/ginibre-products-lean/\#equation-#1}{Lean correspondence\ifcsname r@#1\endcsname\ (\ref*{#1})\fi}}\par}
+% END LEAN NAVIGATION MACROS
 \begin{document}
 \maketitle
 
@@ -92,7 +98,7 @@ Lyapunov exponents.
 
 These two lines meet in the study of a random matrix product
 \(
-  P_N=X_1\cdots X_K,
+  \leansymbol{model-product-matrix}{P_N}=X_1\cdots X_K,
 \)
 where \(X_1,\ldots,X_K\) are independent \(N\times N\) random matrices. Such
 products interpolate between three classical regimes: limit theorems in
@@ -133,7 +139,7 @@ exponents are known explicitly \cite{CN84,Forrester13,Newman86}.
 A different line of work fixes the number of factors \(K\) and lets the matrix
 size \(N\to\infty\). The limiting
 distribution of the squared singular values is the Fuss--Catalan law, whose right endpoint is
-\(\lambda_K=(K+1)^{K+1}/K^K\) \cite{PZ11,FL15}. For complex Ginibre products,
+\(\leansymbol{model-lambda}{\lambda_K}=(K+1)^{K+1}/K^K\) \cite{PZ11,FL15}. For complex Ginibre products,
 the squared singular values form a determinantal point process whose
 correlation kernel admits an exact double contour integral
 \cite{AKW13,AIK13,KZ14}. Based on this formula, for fixed \(K\), Liu, Wang and
@@ -199,27 +205,35 @@ For an integer \(K=K_N\ge1\), let \(X_1,\ldots,X_K\) be independent
 \(N\times N\) real Ginibre matrices, each with independent centered Gaussian
 entries of variance \(1/N\). Set
 \begin{equation*}
-  P_N=X_1\cdots X_K.
+  \leansymbol{model-product-matrix}{P_N}=X_1\cdots X_K.
 \end{equation*}
 \end{quote}
 
-For the largest eigenvalue of \(P_N P_N^\top\), we define the centering and scaling parameters
+For the largest eigenvalue of \(\leansymbol{model-gram-matrix}{P_N P_N^\top}\), we define the centering and scaling parameters
 \begin{equation}\label{eq:normalization}
-  \lambda_K=\frac{(K+1)^{K+1}}{K^K},\qquad
-  c_K=\frac{1}{K}\left(\frac{K+1}{2}\right)^{\frac{1}{3}}.
+  \leansymbol{model-lambda}{\lambda_K}=\frac{(K+1)^{K+1}}{K^K},\qquad
+  \leansymbol{model-match-ratio}{c_K}=\frac{1}{K}\left(\frac{K+1}{2}\right)^{\frac{1}{3}}.
 \end{equation}
-For fixed \(K\), \(\lambda_K\) is the right endpoint of the Fuss--Catalan law~\cite{PZ11,FL15}.
+% BEGIN LEAN EQUATION LINKS paper-math-033
+\leanequation{eq:normalization}
+% END LEAN EQUATION LINKS
+
+For fixed \(K\), \(\leansymbol{model-lambda}{\lambda_K}\) is the right endpoint of the Fuss--Catalan law~\cite{PZ11,FL15}.
 Write \(\Tr\) for the unnormalized trace. Our first theorem compares the
-mixed trace moments of \(P_N P_N^\top\) with those of \(X_1X_1^\top\).
+mixed trace moments of \(\leansymbol{model-gram-matrix}{P_N P_N^\top}\) with those of \(X_1X_1^\top\).
 
 \begin{theorem}[Mixed trace moment comparison]\label{thm:main}
 For any fixed integer $s\ge1$ and constants $0<\tau_1<\tau_2<\infty$, if 
-  $K/N \to 0$ as $N\to \infty$, then, uniformly over all integers $n_1,\ldots,n_s \in [c_K N^{2/3} \tau_1,c_K N^{2/3} \tau_2]$,  
+  $K/N \to 0$ as $N\to \infty$, then, uniformly over all integers $n_1,\ldots,n_s \in [\leansymbol{model-match-ratio}{c_K} N^{2/3} \tau_1,\leansymbol{model-match-ratio}{c_K} N^{2/3} \tau_2]$,  
 
  \begin{equation}\label{eq:main-comparison}
-   \E\!\left[\prod_{j=1}^s\Tr \left(\frac{P_N P_N^{\top}}{\lambda_K}\right)^{n_j}\right] - \E\!\left[\prod_{j=1}^s\Tr \left(\frac{X_1X_1^{\top}}{\lambda_1}\right)^{\lfloor n_j/c_K\rfloor}\right]
+   \E\!\left[\prod_{j=1}^s\Tr \left(\frac{\leansymbol{model-product-matrix}{P_N} \leansymbol{model-product-matrix}{P_N}^{\top}}{\leansymbol{model-lambda}{\lambda_K}}\right)^{n_j}\right] - \E\!\left[\prod_{j=1}^s\Tr \left(\frac{X_1X_1^{\top}}{\leansymbol{model-lambda}{\lambda_1}}\right)^{\lfloor n_j/\leansymbol{model-match-ratio}{c_K}\rfloor}\right]
 \longrightarrow 0.
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-038
+\leanequation{eq:main-comparison}
+% END LEAN EQUATION LINKS
+
 \end{theorem}
 % BEGIN LEAN REFERENCES thm:main
 \leanref{GinibreProducts.traceComparisonWithWishart}
@@ -229,16 +243,16 @@ For any fixed integer $s\ge1$ and constants $0<\tau_1<\tau_2<\infty$, if
 % END LEAN REFERENCES
 
 
-Theorem~\ref{thm:main} gives the joint limit of the $k$ largest squared singular values of $P_N$ after centering and scaling.
+Theorem~\ref{thm:main} gives the joint limit of the $k$ largest squared singular values of $\leansymbol{model-product-matrix}{P_N}$ after centering and scaling.
 
 \begin{theorem}[GOE Airy point process]
 \label{thm:leading-singular-values}
-Let \(s_1\ge\cdots\ge s_N\) be the singular values of \(P_N\).
+Let \(s_1\ge\cdots\ge s_N\) be the singular values of \(\leansymbol{model-product-matrix}{P_N}\).
 If \(K/N\to0\) as \(N\to\infty\), then for every fixed \(k\ge1\),
 the vector
 \[
   \left(\frac{2(K+1)}{K}\right)^{\frac{1}{3}}\left(\frac{N}{K}\right)^{\frac{2}{3}}
-  \left(\frac{s_1^2}{\lambda_K}-1,\ldots,\frac{s_k^2}{\lambda_K}-1\right)
+  \left(\frac{s_1^2}{\leansymbol{model-lambda}{\lambda_K}}-1,\ldots,\frac{s_k^2}{\leansymbol{model-lambda}{\lambda_K}}-1\right)
 \]
 converges in distribution to the \(k\) largest points of the GOE Airy point process.
 \end{theorem}
@@ -261,7 +275,7 @@ point-process limit remains valid.
 \cite{Peche09,SS98,Sos99,Sos02} and non-backtracking expansions
 \cite{FS10,LZ24,LZ25,LZ26,Sodin10} to study the largest singular values. Here,
 we apply Wick's formula to the independent factors in
-\(\operatorname{Tr}\bigl((P_NP_N^\top)^n\bigr)\), whose associated word has
+\(\operatorname{Tr}\bigl((\leansymbol{model-gram-matrix}{P_NP_N^\top})^n\bigr)\), whose associated word has
 length \(2Kn\). Since both \(K\) and \(n\) may grow, we require uniform
 estimates going beyond the fixed-word counts of \cite{DP21}.
 
@@ -295,13 +309,17 @@ connected graph obtained by deleting almost all vertices of degree one or two (D
 
 We start from the mixed trace moment
 \begin{equation}\label{eq:polygon-product}
- \E\!\left[\prod_{r=1}^s\Tr (P_N P_N^\top)^{n_r}\right].
+ \E\!\left[\prod_{r=1}^s\Tr (\leansymbol{model-gram-matrix}{P_N P_N^\top})^{n_r}\right].
 \end{equation}
-In the $r$th trace, let $t$ run from $1+\sum_{j<r}n_j$ to $\sum_{j\le r}n_j$. For each $t$, we label the entries of $P_N P_N^\top$ in trace order by
+In the $r$th trace, let $t$ run from $1+\sum_{j<r}n_j$ to $\sum_{j\le r}n_j$. For each $t$, we label the entries of $\leansymbol{model-gram-matrix}{P_N P_N^\top}$ in trace order by
 \begin{equation}\label{eq:polygon-word}
  (t,1,+),\ldots,(t,K,+),(t,K,-),\ldots,(t,1,-),
 \end{equation}
-where $(t,a,+)$ stands for an entry of $X_a$ and $(t,a,-)$ for an entry of $X_a^\top$.
+% BEGIN LEAN EQUATION LINKS paper-math-061
+\leanequation{eq:polygon-word}
+% END LEAN EQUATION LINKS
+
+where $(t,a,+)$ stands for an entry of $\leansymbol{model-scaled-matrix}{X_a}$ and $(t,a,-)$ for an entry of $\leansymbol{model-scaled-matrix}{X_a}^\top$.
 
 Consecutive entries share a summation index. For each $t$ the indices run in the order
 \[
@@ -309,25 +327,29 @@ Consecutive entries share a summation index. For each $t$ the indices run in the
 \]
 If $t'$ follows $t$ in cyclic order in the same trace, then $i^-_{t,0}=i^+_{t',0}$. These are the only identifications before we take the expectation. Since
 \[
- (X_a^\top)_{i^-_{t,a},\,i^-_{t,a-1}}=(X_a)_{i^-_{t,a-1},\,i^-_{t,a}},
+ (\leansymbol{model-scaled-matrix}{X_a}^\top)_{i^-_{t,a},\,i^-_{t,a-1}}=(\leansymbol{model-scaled-matrix}{X_a})_{i^-_{t,a-1},\,i^-_{t,a}},
 \]
-the entry at $(t,a,\epsilon)$ is $(X_a)_{i^\epsilon_{t,a-1},\,i^\epsilon_{t,a}}$ for either sign. Thus
+the entry at $(t,a,\epsilon)$ is $(\leansymbol{model-scaled-matrix}{X_a})_{i^\epsilon_{t,a-1},\,i^\epsilon_{t,a}}$ for either sign. Thus
 \begin{equation}\label{eq:trace-indices}
- \E\!\left[\prod_{r=1}^s\Tr (P_N P_N^\top)^{n_r}\right]
+ \E\!\left[\prod_{r=1}^s\Tr (\leansymbol{model-gram-matrix}{P_N P_N^\top})^{n_r}\right]
  =\sum_{\boldsymbol i}\E\!\left[\prod_{t=1}^p\prod_{a=1}^K\prod_{\epsilon\in\{+,-\}}
- (X_a)_{i^\epsilon_{t,a-1},\,i^\epsilon_{t,a}}\right],
+ (\leansymbol{model-scaled-matrix}{X_a})_{i^\epsilon_{t,a-1},\,i^\epsilon_{t,a}}\right],
 \end{equation}
 where each of the $2Kp$ free indices in $\boldsymbol i$ runs from $1$ to $N$.
 
 The covariance structure is
 \begin{equation}\label{eq:real-cov}
- \E[(X_a)_{ij}(X_b)_{k\ell}]=N^{-1}\delta_{ab}\delta_{ik}\delta_{j\ell},
+ \E[(\leansymbol{model-scaled-matrix}{X_a})_{ij}(X_b)_{k\ell}]=N^{-1}\delta_{ab}\delta_{ik}\delta_{j\ell},
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-075
+\leanequation{eq:real-cov}
+% END LEAN EQUATION LINKS
+
 where the factor $\delta_{ab}$ allows only pairs from the same matrix.
- For each $a\in[K]$, let $\eta_a$ run over pairings of the $2p$ occurrences $(t,+),(t,-)$ of $X_a$, $1\le t\le p$.  Each of the $Kp$ pairs in $\eta=(\eta_1,\ldots,\eta_K)$ contributes $N^{-1}$. Wick's formula \cite{Isserlis18,Wick50} thus gives 
+ For each $a\in[K]$, let $\eta_a$ run over pairings of the $2p$ occurrences $(t,+),(t,-)$ of $\leansymbol{model-scaled-matrix}{X_a}$, $1\le t\le p$.  Each of the $Kp$ pairs in $\eta=(\eta_1,\ldots,\eta_K)$ contributes $N^{-1}$. Wick's formula \cite{Isserlis18,Wick50} thus gives 
 
 \begin{equation}\label{eq:wick-deltas}
- \E\!\left[\prod_{r=1}^s\Tr (P_N P_N^\top)^{n_r}\right]
+ \E\!\left[\prod_{r=1}^s\Tr (\leansymbol{model-gram-matrix}{P_N P_N^\top})^{n_r}\right]
  =N^{-Kp}\sum_\eta\sum_{\boldsymbol i}
  \prod_{a=1}^K\prod_{\{(t,\epsilon),(u,\epsilon')\}\in\eta_a}
  \delta_{i^\epsilon_{t,a-1},\,i^{\epsilon'}_{u,a-1}}
@@ -338,7 +360,7 @@ The two Kronecker deltas in \eqref{eq:wick-deltas} equate the row indices and th
 \[
  0,1,\ldots,K-1,K,K-1,\ldots,1,0,
 \]
-where the final $0$ for $t$ is the initial $0$ for $t'$. The side $(t,a,\epsilon)$ has color $a$. Its \emph{matrix arrow} points from the row index of $X_a$ to its column index, hence from color $a-1$ to color $a$.
+where the final $0$ for $t$ is the initial $0$ for $t'$. The side $(t,a,\epsilon)$ has color $a$. Its \emph{matrix arrow} points from the row index of $\leansymbol{model-scaled-matrix}{X_a}$ to its column index, hence from color $a-1$ to color $a$.
 
 \begin{figure}[htbp]
 \centering
@@ -368,7 +390,7 @@ where the final $0$ for $t$ is the initial $0$ for $t'$. The side $(t,a,\epsilon
 \label{fig:trace-word}
 \end{figure}
 
-The two Kronecker deltas tell us how to glue paired sides. Identify the two tails of the matrix arrows and the two heads. Pairing $(X_a)_{ij}$ with $(X_a^\top)_{k\ell}$ gives $i=\ell$ and $j=k$, whereas pairing it with $(X_a)_{k\ell}$ gives $i=k$ and $j=\ell$ (Figure~\ref{fig:wick-data}).
+The two Kronecker deltas tell us how to glue paired sides. Identify the two tails of the matrix arrows and the two heads. Pairing $(\leansymbol{model-scaled-matrix}{X_a})_{ij}$ with $(\leansymbol{model-scaled-matrix}{X_a}^\top)_{k\ell}$ gives $i=\ell$ and $j=k$, whereas pairing it with $(\leansymbol{model-scaled-matrix}{X_a})_{k\ell}$ gives $i=k$ and $j=\ell$ (Figure~\ref{fig:wick-data}).
 
 \begin{figure}[htbp]
 \centering
@@ -427,6 +449,12 @@ Let \(\mathcal R_K(\boldsymbol n)\) be the set of all such ribbon graphs, and
 let \(\mathcal R_K^{\mathrm{conn}}(\boldsymbol n)\) be the subset consisting of
 connected graphs.
 \end{definition}
+% BEGIN LEAN REFERENCES def:real-ginibre-ribbon
+\leanref{GinibreProducts.Ribbon.FlagMap}
+\leanref{GinibreProducts.Ribbon.traceFiniteOrientedRibbon}
+\leanref{GinibreProducts.Ribbon.traceVertexLevel}
+% END LEAN REFERENCES
+
 
 Figure~\ref{fig:wick-example} shows a Wick pairing of the polygon in Figure~\ref{fig:trace-word}. Gluing the two sides labeled $A$, namely $(1,1,+)$ and $(2,1,-)$, identifies the two vertices of color $1$ on the left. Gluing the sides labeled $D$ does the same on the right. The pair $B$ then identifies the two resulting vertices, giving the central vertex in (b).
 
@@ -558,26 +586,39 @@ separately even when they lie on the same face
 \end{figure}
 
 Let $\Pi_s$ be the set of partitions of $[s]$. The joint cumulant of random variables $Z_1,\ldots,Z_s$ with the required moments is
-\begin{equation}\label{eq:cumulant-definition} \kappa\big(Z_1,\ldots,Z_s\big) =\sum_{\pi\in\Pi_s}(-1)^{|\pi|-1}(|\pi|-1)! \prod_{B\in\pi}\E\!\left[\prod_{r\in B}Z_r\right]. \end{equation}
+\begin{equation}\label{eq:cumulant-definition} \leansymbol{ribbon-joint-cumulant}{\kappa}\big(Z_1,\ldots,Z_s\big) =\sum_{\pi\in\Pi_s}(-1)^{|\pi|-1}(|\pi|-1)! \prod_{B\in\pi}\E\!\left[\prod_{r\in B}Z_r\right]. \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-102
+\leanequation{eq:cumulant-definition}
+% END LEAN EQUATION LINKS
+
 For later use, recall
 also the inverse moment--cumulant relation
 \begin{equation}\label{eq:moment-cumulant}
   \mathbb E\!\left[\prod_{r=1}^s Z_r\right]
   =\sum_{\pi\in\Pi_s}\prod_{B\in\pi}
-    \kappa(Z_r:r\in B).
+    \leansymbol{ribbon-joint-cumulant}{\kappa}(Z_r:r\in B).
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-105
+\leanequation{eq:moment-cumulant}
+% END LEAN EQUATION LINKS
+
 
 \begin{proposition}[Wick expansion]\label{prop:wick}
 The mixed moments and joint cumulants have the following expansions.
 \begin{align}
- \mathbb E\!\left[\prod_{r=1}^s\Tr (P_N P_N^{\top})^{n_r}\right]
+ \mathbb E\!\left[\prod_{r=1}^s\Tr (\leansymbol{model-product-matrix}{P_N} \leansymbol{model-product-matrix}{P_N}^{\top})^{n_r}\right]
    &=\sum_{\Upsilon\in\mathcal R_K(\boldsymbol n)}
      N^{|V(\Upsilon)|-K\sum_{r=1}^s n_r},\label{eq:wick-moment}\\
- \kappa\!\left(\Tr (P_N P_N^{\top})^{n_1},\ldots,
-   \Tr (P_N P_N^{\top})^{n_s}\right)
+ \leansymbol{ribbon-joint-cumulant}{\kappa}\!\left(\Tr (\leansymbol{model-product-matrix}{P_N} \leansymbol{model-product-matrix}{P_N}^{\top})^{n_1},\ldots,
+   \Tr (\leansymbol{model-product-matrix}{P_N} \leansymbol{model-product-matrix}{P_N}^{\top})^{n_s}\right)
    &=\sum_{\Upsilon\in\mathcal R_K^{\mathrm{conn}}(\boldsymbol n)}
      N^{|V(\Upsilon)|-K\sum_{r=1}^s n_r}.\label{eq:wick-connected}
 \end{align}
+% BEGIN LEAN EQUATION LINKS paper-math-109
+\leanequation{eq:wick-moment}
+\leanequation{eq:wick-connected}
+% END LEAN EQUATION LINKS
+
 \end{proposition}
 % BEGIN LEAN REFERENCES prop:wick
 \leanref{GinibreProducts.TraceExpansion.mixedTraceMoment_eq_sum_matchings}
@@ -612,7 +653,7 @@ Reduce a connected ribbon graph as follows.
 \item Set aside graphs whose core has no edges or is a single cycle.
 \item In every other core, suppress each unmarked degree-two vertex by joining its two incident edges.
 \end{enumerate}
-The \emph{chain} of a resulting edge is the sequence of core edges it replaces. In Figure~\ref{fig:reduction}, the mark on the top path splits that path into two chains. We then forget the colors and retain the ribbon structure, face labels, directions, and marks. Denote this diagram by $(\Gamma,\zeta)$, where $\zeta=(\zeta_1,\ldots,\zeta_s)$ records its marked corners.
+The \emph{chain} of a resulting edge is the sequence of core edges it replaces. In Figure~\ref{fig:reduction}, the mark on the top path splits that path into two chains. We then forget the colors and retain the ribbon structure, face labels, directions, and marks. Denote this diagram by $\leansymbol{ribbon-marked-reduced-class}{(\Gamma,\zeta)}$, where $\zeta=(\zeta_1,\ldots,\zeta_s)$ records its marked corners.
 \end{definition}
 % BEGIN LEAN REFERENCES def:reduction
 \leanref{GinibreProducts.Ribbon.TraceRetainedMarkedCore}
@@ -698,9 +739,9 @@ Hence $e=h+|V(\Gamma)|\le3h+b\le3h+s$. Equality holds precisely when $b=s$ and a
 \subsection{The diagram function}
 
 \begin{definition}[Diagram function]\label{def:diagram-function}
-For a connected graph $\Upsilon$ of positive excess, write $\operatorname{red}(\Upsilon)$ for its reduction in Definition \ref{def:reduction}. For $(\Gamma,\zeta)\in\mathcal D_{s,h}$, let
-\[ F_{K,\Gamma,\zeta}(\boldsymbol n) =\#\{\Upsilon\in\mathcal R_K^{\rm conn}(\boldsymbol n): |E(\Upsilon)|-|V(\Upsilon)|=h,\ \operatorname{red}(\Upsilon)=(\Gamma,\zeta)\}, \]
-which   counts the graphs that reduce to $(\Gamma,\zeta)$. Let $\mathcal T_K(\boldsymbol n)$ and $\mathcal C_K(\boldsymbol n)$ denote the trees and cycles in $\mathcal R_K^{\rm conn}(\boldsymbol n)$, respectively.
+For a connected graph $\Upsilon$ of positive excess, write $\operatorname{red}(\Upsilon)$ for its reduction in Definition \ref{def:reduction}. For $\leansymbol{ribbon-marked-reduced-class}{(\Gamma,\zeta)}\in\mathcal D_{s,h}$, let
+\[ \leansymbol{ribbon-reconstruction-fibre}{F_{K,\Gamma,\zeta}}(\boldsymbol n) =\#\{\Upsilon\in\mathcal R_K^{\rm conn}(\boldsymbol n): |E(\Upsilon)|-|V(\Upsilon)|=h,\ \operatorname{red}(\Upsilon)=\leansymbol{ribbon-marked-reduced-class}{(\Gamma,\zeta)}\}, \]
+which   counts the graphs that reduce to $\leansymbol{ribbon-marked-reduced-class}{(\Gamma,\zeta)}$. Let $\mathcal T_K(\boldsymbol n)$ and $\mathcal C_K(\boldsymbol n)$ denote the trees and cycles in $\mathcal R_K^{\rm conn}(\boldsymbol n)$, respectively.
 \end{definition}
 % BEGIN LEAN REFERENCES def:diagram-function
 \leanref{GinibreProducts.Ribbon.TraceRetainedClassFibre.classIndex}
@@ -712,9 +753,13 @@ which   counts the graphs that reduce to $(\Gamma,\zeta)$. Let $\mathcal T_K(\bo
 \begin{proposition}[Diagram expansion]\label{prop:reduced-expansion}
 \begin{equation}\label{eq:connected-reduced} 
 \begin{aligned}
- & \kappa\!\left(\Tr (P_N P_N^{\top})^{n_1},\ldots,\Tr (P_N P_N^{\top})^{n_s}\right)\\
- &\qquad = N\,\#\mathcal T_K(\boldsymbol n) +\#\mathcal C_K(\boldsymbol n)+\sum_{h\ge 1}N^{-h}\!\sum_{(\Gamma,\zeta)\in\mathcal{D}_{s,h}} F_{K,\Gamma,\zeta}(\boldsymbol n). \end{aligned} 
+ & \leansymbol{ribbon-joint-cumulant}{\kappa}\!\left(\Tr (\leansymbol{model-product-matrix}{P_N} \leansymbol{model-product-matrix}{P_N}^{\top})^{n_1},\ldots,\Tr (\leansymbol{model-product-matrix}{P_N} \leansymbol{model-product-matrix}{P_N}^{\top})^{n_s}\right)\\
+ &\qquad = N\,\#\mathcal T_K(\boldsymbol n) +\#\mathcal C_K(\boldsymbol n)+\sum_{h\ge 1}N^{-h}\!\sum_{\leansymbol{ribbon-marked-reduced-class}{(\Gamma,\zeta)}\in\mathcal{D}_{s,h}} \leansymbol{ribbon-reconstruction-fibre}{F_{K,\Gamma,\zeta}}(\boldsymbol n). \end{aligned} 
  \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-148
+\leanequation{eq:connected-reduced}
+% END LEAN EQUATION LINKS
+
 \end{proposition}
 % BEGIN LEAN REFERENCES prop:reduced-expansion
 \leanref{GinibreProducts.Ribbon.jointCumulant_eq_connected_graph_defect_sum}
@@ -725,7 +770,7 @@ which   counts the graphs that reduce to $(\Gamma,\zeta)$. Let $\mathcal T_K(\bo
 
 
 \begin{proof}
-Group the connected graphs in Proposition~\ref{prop:wick} by their reductions. Trees have weight $N$ and cycles have weight one. For $h>0$, the graphs that reduce to a given diagram contribute $N^{-h}F_{K,\Gamma,\zeta}(\boldsymbol n)$.
+Group the connected graphs in Proposition~\ref{prop:wick} by their reductions. Trees have weight $N$ and cycles have weight one. For $h>0$, the graphs that reduce to a given diagram contribute $N^{-h}\leansymbol{ribbon-reconstruction-fibre}{F_{K,\Gamma,\zeta}}(\boldsymbol n)$.
 \end{proof}
 
 \FloatBarrier
@@ -742,6 +787,10 @@ Before pruning, the vertex colors along a face follow the periodic walk
 \begin{equation}\label{eq:tree-color-word}
   0\to1\to\cdots\to K\to\cdots\to1\to0.
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-156
+\leanequation{eq:tree-color-word}
+% END LEAN EQUATION LINKS
+
 This leads to the notion of Fuss--Catalan trees.
 
 \begin{definition}[Fuss--Catalan trees and generating function]\label{def:fuss-catalan}
@@ -757,7 +806,7 @@ Let \(T\) be a Fuss--Catalan tree with \(|E(T)|=mK\) edges, where
 \]
 The \emph{Fuss--Catalan generating function} is
 \[
-  G_K(z)=\sum_T z^{|E(T)|/K},
+  \leansymbol{trees-fuss-series}{G_K(z)}=\sum_T z^{|E(T)|/K},
 \]
 where the sum runs over all Fuss--Catalan trees, including the empty tree with
 no edges, which has weight \(z^0=1\).
@@ -780,8 +829,12 @@ trees, each following complete color periods from its starting position
 (Figure~\ref{fig:first-path-full}). Thus the Fuss--Catalan generating function satisfies the well-known algebraic
 equation
 \begin{equation}\label{eq:tree-full-recursion}
-  G_K(z)=1+zG_K(z)^{K+1},\qquad G_K(0)=1.
+  \leansymbol{trees-fuss-series}{G_K(z)}=1+zG_K(z)^{K+1},\qquad \leansymbol{trees-fuss-series}{G_K}(0)=1.
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-169
+\leanequation{eq:tree-full-recursion}
+% END LEAN EQUATION LINKS
+
 See, e.g., \cite{Raney1960,PZ11,FL15}.
 
 \begin{figure}[htbp]
@@ -813,15 +866,19 @@ The Fuss--Catalan generating function also yields the Raney numbers; the formula
 in \eqref{eq:raney} below is taken from \cite[equation~(3.3.3)]{Gessel16}.
 \begin{definition}[Raney numbers]\label{def:raney-numbers}
 For integers \(m,d\ge0\), the \emph{Raney number}
-\(R_K(m,d):=[z^m]G_K(z)^d\) counts ordered \(d\)-tuples of Fuss--Catalan trees
+\(\leansymbol{series-raney-number}{R_K(m,d)}:=[z^m]\leansymbol{trees-fuss-series}{G_K(z)}^d\) counts ordered \(d\)-tuples of Fuss--Catalan trees
 with \(Km\) edges in total, with   the explicit formula
 \begin{equation}\label{eq:raney}
-  R_K(m,d)=\frac{d}{(K+1)m+d}\binom{(K+1)m+d}{m}
+  \leansymbol{series-raney-number}{R_K(m,d)}=\frac{d}{(K+1)m+d}\binom{(K+1)m+d}{m}
   \quad(d\ge1),
   \qquad
   R_K(m,0)=\one_{\{m=0\}}.
 \end{equation}
-We set \(R_K(m,d)=0\) for \(m<0\).
+% BEGIN LEAN EQUATION LINKS paper-math-176
+\leanequation{eq:raney}
+% END LEAN EQUATION LINKS
+
+We set \(\leansymbol{series-raney-number}{R_K(m,d)}=0\) for \(m<0\).
 \end{definition}
 % BEGIN LEAN REFERENCES def:raney-numbers
 \leanref{GinibreProducts.fussCatalanSeriesOver}
@@ -844,13 +901,17 @@ At a corner of color $i$ with neighboring colors $a,b$, the passage is \emph{mon
 At a turn, we first restore the path needed to complete the color period. We call it the \emph{forced path}. In Figure~\ref{fig:corner-slots-full}(c), for example, inserting this path changes $0\to1\to0$ into $0\to1\to2\to3\to2\to1\to0$. The table below counts the visits to $K$ before we attach independent rooted trees along this path.
 
 \begin{lemma}[Corner factors]\label{lem:corner-full}
-At a corner $\sigma$, let $d$ count the tree attachment sites, and let $t$ count the forced color-$K$ corners, including the original corner when it has color $K$. The \emph{corner factor} $C_\sigma(z)=z^tG_K(z)^d$ is the generating function for the trees attached at $\sigma$. Here $z$ counts color-$K$ corners in the restored piece, and $t,d$ are given by
+At a corner $\sigma$, let $d$ count the tree attachment sites, and let $t$ count the forced color-$K$ corners, including the original corner when it has color $K$. The \emph{corner factor} $\leansymbol{local-corner-factor}{C_\sigma(z)}=z^tG_K(z)^d$ is the generating function for the trees attached at $\sigma$. Here $z$ counts color-$K$ corners in the restored piece, and $t,d$ are given by
 \begin{equation}\label{eq:corner-full} \begin{array}{c|c|c|c|c}
- \text{passage at }i&\text{range}&t&d&\text{corner factor $C_\sigma(z)$}\\ \hline
- \text{monotone}&1\le i<K&0&1&G_K(z)\\
- \text{lower turn}&0\le i<K&0&i+1&G_K(z)^{i+1}\\
+ \text{passage at }i&\text{range}&t&d&\text{corner factor $\leansymbol{local-corner-factor}{C_\sigma(z)}$}\\ \hline
+ \text{monotone}&1\le i<K&0&1&\leansymbol{trees-fuss-series}{G_K(z)}\\
+ \text{lower turn}&0\le i<K&0&i+1&\leansymbol{trees-fuss-series}{G_K(z)}^{i+1}\\
  \text{upper turn}&1\le i\le K&1&K-i+1&zG_K(z)^{K-i+1}.
  \end{array} \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-185
+\leanequation{eq:corner-full}
+% END LEAN EQUATION LINKS
+
 \end{lemma}
 % BEGIN LEAN REFERENCES lem:corner-full
 \leanref{GinibreProducts.Ribbon.natCard_cornerContourAtPeaks}
@@ -858,7 +919,7 @@ At a corner $\sigma$, let $d$ count the tree attachment sites, and let $t$ count
 
 
 \begin{proof}
-See Figure~\ref{fig:corner-slots-full}. At a monotone passage, the walk through the attached tree follows complete color periods, so the tree contributes one factor $G_K$.
+See Figure~\ref{fig:corner-slots-full}. At a monotone passage, the walk through the attached tree follows complete color periods, so the tree contributes one factor $\leansymbol{trees-fuss-series}{G_K}$.
 
 At a lower turn, the walk must reach $0$ before returning to $i$. Cutting the forced path leaves one rooted tree at each color $0,\ldots,i$. We read these trees on the way back.
 
@@ -907,7 +968,7 @@ At an upper turn, the walk must reach $K$ before returning to $i$. Cutting the p
 \label{rt-reconstruction}
 
 \begin{definition}[Endpoint assignments]\label{def:endpoint-assignment}
-Fix a diagram \((\Gamma,\zeta)\in\mathcal D_s\). Choose a color
+Fix a diagram \(\leansymbol{ribbon-marked-reduced-class}{(\Gamma,\zeta)}\in\mathcal D_s\). Choose a color
 \(c_v\in\{0,\ldots,K\}\) for each vertex \(v\). At each half-edge \(h\)
 incident to \(v\), choose an endpoint condition
 \[
@@ -928,12 +989,12 @@ path} is a sequence \((c_0,\ldots,c_L)\) with \(L\ge1\),
 \end{definition}
 
 Replace each edge by a chain carrying the chosen color path. For every corner
-\(\sigma\) of the resulting graph, the corner factor \(C_\sigma(z)\) and the
+\(\sigma\) of the resulting graph, the corner factor \(\leansymbol{local-corner-factor}{C_\sigma(z)}\) and the
 number \(d_\sigma\) of tree-attachment sites are read from
 \eqref{eq:corner-full}.
 
 \begin{definition}
-The \emph{edge kernel} \(\mathcal E_{\alpha\beta}(z_1,z_2)\) is the generating
+The \emph{edge kernel} \(\leansymbol{local-edge-kernel}{\mathcal E}_{\alpha\beta}(z_1,z_2)\) is the generating
 function of nonempty chains with endpoint conditions \(\alpha,\beta\), including
 the trees attached at their internal corners. The variables \(z_1,z_2\) count
 color-\(K\) corners on the two sides of the chain. For an internal vertex \(v\),
@@ -941,7 +1002,7 @@ let \(\sigma_1(v),\sigma_2(v)\) be its two corners on the two sides.   Let \(V_{
 internal vertices of the color path \(P\). Summing over compatible color paths \(P\) gives
 \begin{equation}\label{eq:edge-path-sum}
  \begin{aligned}
- \mathcal E_{\alpha\beta}(z_1,z_2)
+ \leansymbol{local-edge-kernel}{\mathcal E}_{\alpha\beta}(z_1,z_2)
  &:=
  \sum_{\substack{P\text{ with endpoint}\\
               \text{conditions }\alpha,\beta}}
@@ -952,9 +1013,13 @@ internal vertices of the color path \(P\). Summing over compatible color paths \
               \text{conditions }\alpha,\beta}}
  \prod_{v\in V_{\mathrm{int}}(P)}
  (z_1z_2)^{t_v}
- \bigl(G_K(z_1)G_K(z_2)\bigr)^{d_v}.
+ \bigl(\leansymbol{trees-fuss-series}{G_K}(z_1)\leansymbol{trees-fuss-series}{G_K}(z_2)\bigr)^{d_v}.
  \end{aligned}
 \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-204
+\leanequation{eq:edge-path-sum}
+% END LEAN EQUATION LINKS
+
 The product over an empty index set is \(1\) for  a single-edge chain.
 \end{definition}
 
@@ -974,8 +1039,8 @@ For a corner \(\sigma\) of the diagram, define
 \[
   C_\sigma^\zeta(z)=
   \begin{cases}
-    z\partial_z C_\sigma(z), & \sigma=\zeta_r\text{ for some }r,\\
-    C_\sigma(z), & \text{otherwise}.
+    z\partial_z \leansymbol{local-corner-factor}{C_\sigma(z)}, & \sigma=\zeta_r\text{ for some }r,\\
+    \leansymbol{local-corner-factor}{C_\sigma(z)}, & \text{otherwise}.
   \end{cases}
 \]
 The operator \(z\partial_z\) counts visits to color \(K\). Two distinct visits
@@ -1015,8 +1080,12 @@ two sides; these faces may coincide.
 \end{figure}
 
 \begin{proposition}[Reconstruction]\label{prop:reconstruction}
-For $(\Gamma,\zeta)\in\mathcal D_s$ and $\boldsymbol n\in\mathbb Z_{>0}^s$,
-\begin{equation}\label{rt-graph-series} F_{K,\Gamma,\zeta}(\boldsymbol n) =\big[\boldsymbol z^{\boldsymbol n}\big]\sum_{\mathfrak a\in\mathcal A_K(\Gamma)} \prod_{\sigma}C_\sigma^\zeta(z_{r(\sigma)}) \prod_{e=\{h,h'\}}\mathcal E_{\alpha_h\alpha_{h'}} (z_{r_1(e)},z_{r_2(e)}), \end{equation}
+For $\leansymbol{ribbon-marked-reduced-class}{(\Gamma,\zeta)}\in\mathcal D_s$ and $\boldsymbol n\in\mathbb Z_{>0}^s$,
+\begin{equation}\label{rt-graph-series} \leansymbol{ribbon-reconstruction-fibre}{F_{K,\Gamma,\zeta}}(\boldsymbol n) =\big[\boldsymbol z^{\boldsymbol n}\big]\sum_{\mathfrak a\in\mathcal A_K(\Gamma)} \prod_{\sigma}C_\sigma^\zeta(z_{r(\sigma)}) \prod_{e=\{h,h'\}}\leansymbol{local-edge-kernel}{\mathcal E}_{\alpha_h\alpha_{h'}} (z_{r_1(e)},z_{r_2(e)}), \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-216
+\leanequation{rt-graph-series}
+% END LEAN EQUATION LINKS
+
 where $\sigma$ runs over the corners of $\Gamma$ and $z_r$ counts color-$K$ corners on face $r$.
 \end{proposition}
 % BEGIN LEAN REFERENCES prop:reconstruction
@@ -1048,7 +1117,7 @@ extracting \([\boldsymbol z^{\boldsymbol n}]\) gives
 We compute the edge kernels in \eqref{eq:edge-path-sum} and estimate their coefficients. The leading terms give the limit of the normalized diagram function for each fixed diagram, while the upper bounds control the sum over diagrams.
 
 \subsection{Explicit edge kernels}\label{rt-edge-transfer}
-Write $f=G_K(z_1)$ and $g=G_K(z_2)$. Reversing a path or exchanging its sides gives $\mathcal E_{\alpha\beta}(z_1,z_2)=\mathcal E_{\beta\alpha}(z_1,z_2)=\mathcal E_{\alpha\beta}(z_2,z_1)$. The sign at an endpoint records the first step into the path. In Figure~\ref{fig:color-path}, the last step is $(0,1)$, so the condition read from the right is $(1,0)$. Write $c\pm$ for $(c,c\pm1)$ when both colors are allowed. We refer to $c+$ as a plus endpoint and to $c-$ as a minus endpoint. In a kernel subscript, a bare color $i$ denotes $i-$; in particular, $\mathcal E_{ij}=\mathcal E_{i-,j-}$. Set
+Write $f=\leansymbol{trees-fuss-series}{G_K}(z_1)$ and $g=\leansymbol{trees-fuss-series}{G_K}(z_2)$. Reversing a path or exchanging its sides gives $\leansymbol{local-edge-kernel}{\mathcal E}_{\alpha\beta}(z_1,z_2)=\leansymbol{local-edge-kernel}{\mathcal E}_{\beta\alpha}(z_1,z_2)=\leansymbol{local-edge-kernel}{\mathcal E}_{\alpha\beta}(z_2,z_1)$. The sign at an endpoint records the first step into the path. In Figure~\ref{fig:color-path}, the last step is $(0,1)$, so the condition read from the right is $(1,0)$. Write $c\pm$ for $(c,c\pm1)$ when both colors are allowed. We refer to $c+$ as a plus endpoint and to $c-$ as a minus endpoint. In a kernel subscript, a bare color $i$ denotes $i-$; in particular, $\leansymbol{local-edge-kernel}{\mathcal E}_{ij}=\leansymbol{local-edge-kernel}{\mathcal E}_{i-,j-}$. Set
 \[ D_0=0,\qquad D_c=\sum_{a=0}^{c-1}f^{c-1-a}g^a=\frac{f^c-g^c}{f-g} \quad(1\le c\le K). \]
 
 \begin{figure}[htbp]
@@ -1072,18 +1141,27 @@ Write $f=G_K(z_1)$ and $g=G_K(z_2)$. Reversing a path or exchanging its sides gi
 \node[anchor=west] at (-.32,1.82) {$\alpha=(1,0)$};
 \node[anchor=east] at (13.36,1.82) {$\beta=(1,0)$};
 \end{tikzpicture}
-\caption{For $K=2$ each internal vertex contributes two corner factors. Multiplying the seven weights gives the contribution $(z_1z_2)^2(fg)^8$ to $\mathcal E_{11}$.}
+\caption{For $K=2$ each internal vertex contributes two corner factors. Multiplying the seven weights gives the contribution $(z_1z_2)^2(fg)^8$ to $\leansymbol{local-edge-kernel}{\mathcal E}_{11}$.}
 \label{fig:color-path}
 \end{figure}
 
 \begin{proposition}[Edge kernel]\label{prop:raney-open}
 For $1\le i\le j\le K$,
 \begin{align}
- \mathcal E_{ij}=\mathcal E_{ji} &=D_i\frac{z_1f^j-z_2g^j}{z_1-z_2}\label{eq:raney-open-kernel}\\
- &=f^jD_i+D_iD_j(\mathcal E_{11}-f).\label{eq:raney-open-split}
+ \leansymbol{local-edge-kernel}{\mathcal E}_{ij}=\leansymbol{local-edge-kernel}{\mathcal E}_{ji} &=D_i\frac{z_1f^j-z_2g^j}{z_1-z_2}\label{eq:raney-open-kernel}\\
+ &=f^jD_i+D_iD_j(\leansymbol{local-edge-kernel}{\mathcal E}_{11}-f).\label{eq:raney-open-split}
 \end{align}
+% BEGIN LEAN EQUATION LINKS paper-math-230
+\leanequation{eq:raney-open-kernel}
+\leanequation{eq:raney-open-split}
+% END LEAN EQUATION LINKS
+
 Both terms in \eqref{eq:raney-open-split} have nonnegative coefficients, and
-\begin{equation}\label{eq:raney-open-divided} [z_1^pz_2^q](\mathcal E_{11}-f) =\one_{\{q\ge1\}}R_K(p+q,1),\qquad p,q\ge0. \end{equation}
+\begin{equation}\label{eq:raney-open-divided} [z_1^pz_2^q](\leansymbol{local-edge-kernel}{\mathcal E}_{11}-f) =\one_{\{q\ge1\}}\leansymbol{series-raney-number}{R_K(p+q,1)},\qquad p,q\ge0. \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-234
+\leanequation{eq:raney-open-divided}
+% END LEAN EQUATION LINKS
+
 \end{proposition}
 % BEGIN LEAN REFERENCES prop:raney-open
 \leanref{GinibreProducts.Ribbon.RetainedTracePacket.sum_pathCoeff_eq_kernel}
@@ -1100,8 +1178,8 @@ Both terms in \eqref{eq:raney-open-split} have nonnegative coefficients, and
 
 
 \begin{proof}
-For $\mathcal E_{11}$, start with a Fuss--Catalan tree with $K(p+q)$ edges rooted at color $0$. Insert a leaf of color $1$ at the root corner and another at the corner reached after $2Kp$ steps of the boundary walk. The path between the leaves is the chain. The two arcs of the original boundary have lengths $2Kp$ and $2Kq$ (Figure~\ref{fig:leaf-chain}). Conversely, remove the leaves and root the tree at the gap left by the first. Thus
-\[ [z_1^pz_2^q]\mathcal E_{11}=R_K(p+q,1),\qquad \mathcal E_{11}=\frac{z_1f-z_2g}{z_1-z_2}. \]
+For $\leansymbol{local-edge-kernel}{\mathcal E}_{11}$, start with a Fuss--Catalan tree with $K(p+q)$ edges rooted at color $0$. Insert a leaf of color $1$ at the root corner and another at the corner reached after $2Kp$ steps of the boundary walk. The path between the leaves is the chain. The two arcs of the original boundary have lengths $2Kp$ and $2Kq$ (Figure~\ref{fig:leaf-chain}). Conversely, remove the leaves and root the tree at the gap left by the first. Thus
+\[ [z_1^pz_2^q]\leansymbol{local-edge-kernel}{\mathcal E}_{11}=\leansymbol{series-raney-number}{R_K(p+q,1)},\qquad \leansymbol{local-edge-kernel}{\mathcal E}_{11}=\frac{z_1f-z_2g}{z_1-z_2}. \]
 The terms with $q=0$ sum to $f$, which proves \eqref{eq:raney-open-divided}.
 
 \begin{figure}[htbp]
@@ -1132,86 +1210,135 @@ The terms with $q=0$ sum to $f$, which proves \eqref{eq:raney-open-divided}.
  \node[text=gpBlue] at (2.94,.54) {chain between the leaves};
 \end{scope}
 \end{tikzpicture}
-\caption{For $K=2$ the walk in (a) takes four steps from $A$ to $B$ and eight back, including the excursion to the right of $B$. In (b) the two new leaves determine a chain contributing to $[z_1z_2^2]\mathcal E_{11}$.}
+\caption{For $K=2$ the walk in (a) takes four steps from $A$ to $B$ and eight back, including the excursion to the right of $B$. In (b) the two new leaves determine a chain contributing to $[z_1z_2^2]\leansymbol{local-edge-kernel}{\mathcal E}_{11}$.}
 \label{fig:leaf-chain}
 \end{figure}
 
 After one step a chain can end, continue in the same direction, or turn. Thus
 \begin{align*}
- \mathcal E_{ij} &=fg\mathcal E_{i-1,j}+(fg)^i\mathcal E_{(i-1)+,j}, &&1\le i\le K,\\
- \mathcal E_{(i-1)+,j} &=\one_{\{i=j\}}+fg\mathcal E_{i+,j} +z_1z_2(fg)^{K-i+1}\mathcal E_{ij}, &&1\le i<K.
+ \leansymbol{local-edge-kernel}{\mathcal E}_{ij} &=fg\leansymbol{local-edge-kernel}{\mathcal E}_{i-1,j}+(fg)^i\leansymbol{local-edge-kernel}{\mathcal E}_{(i-1)+,j}, &&1\le i\le K,\\
+ \leansymbol{local-edge-kernel}{\mathcal E}_{(i-1)+,j} &=\one_{\{i=j\}}+fg\leansymbol{local-edge-kernel}{\mathcal E}_{i+,j} +z_1z_2(fg)^{K-i+1}\leansymbol{local-edge-kernel}{\mathcal E}_{ij}, &&1\le i<K.
 \end{align*}
-Here $\mathcal E_{0j}=0$, and the indicator counts the single-edge chain. Use the first line at two consecutive indices to eliminate both kernels with a plus endpoint. Since $z_1z_2(fg)^{K+1}=(f-1)(g-1)$, we get
-\begin{equation}\label{equ:recurrence} \mathcal E_{i+1,j} =(f+g)\mathcal E_{ij}-fg\mathcal E_{i-1,j} -(fg)^i\one_{\{i=j\}},\qquad 1\le i<K. \end{equation}
-Since $D_1=1$ and $D_{i+1}=(f+g)D_i-fgD_{i-1}$, induction gives $\mathcal E_{ij}=D_i\mathcal E_{1j}$ for $i\le j$. For $j=1$, only the first step can have a nonzero indicator. By path reversal and the recurrence,
-\[ \mathcal E_{1j}=\mathcal E_{j1} =D_j\mathcal E_{11}-fgD_{j-1} =\frac{z_1f^j-z_2g^j}{z_1-z_2}. \]
-In the last step we used $fD_j-fgD_{j-1}=f^j$ and the same identity for $g$. This proves \eqref{eq:raney-open-kernel}. The identity $D_j\mathcal E_{11}-fgD_{j-1}=f^j+D_j(\mathcal E_{11}-f)$ gives \eqref{eq:raney-open-split}; its coefficients are nonnegative by the definition of $D_i$ and \eqref{eq:raney-open-divided}.
+Here $\leansymbol{local-edge-kernel}{\mathcal E}_{0j}=0$, and the indicator counts the single-edge chain. Use the first line at two consecutive indices to eliminate both kernels with a plus endpoint. Since $z_1z_2(fg)^{K+1}=(f-1)(g-1)$, we get
+\begin{equation}\label{equ:recurrence} \leansymbol{local-edge-kernel}{\mathcal E}_{i+1,j} =(f+g)\leansymbol{local-edge-kernel}{\mathcal E}_{ij}-fg\leansymbol{local-edge-kernel}{\mathcal E}_{i-1,j} -(fg)^i\one_{\{i=j\}},\qquad 1\le i<K. \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-247
+\leanequation{equ:recurrence}
+% END LEAN EQUATION LINKS
+
+Since $D_1=1$ and $D_{i+1}=(f+g)D_i-fgD_{i-1}$, induction gives $\leansymbol{local-edge-kernel}{\mathcal E}_{ij}=D_i\leansymbol{local-edge-kernel}{\mathcal E}_{1j}$ for $i\le j$. For $j=1$, only the first step can have a nonzero indicator. By path reversal and the recurrence,
+\[ \leansymbol{local-edge-kernel}{\mathcal E}_{1j}=\leansymbol{local-edge-kernel}{\mathcal E}_{j1} =D_j\leansymbol{local-edge-kernel}{\mathcal E}_{11}-fgD_{j-1} =\frac{z_1f^j-z_2g^j}{z_1-z_2}. \]
+In the last step we used $fD_j-fgD_{j-1}=f^j$ and the same identity for $g$. This proves \eqref{eq:raney-open-kernel}. The identity $D_j\leansymbol{local-edge-kernel}{\mathcal E}_{11}-fgD_{j-1}=f^j+D_j(\leansymbol{local-edge-kernel}{\mathcal E}_{11}-f)$ gives \eqref{eq:raney-open-split}; its coefficients are nonnegative by the definition of $D_i$ and \eqref{eq:raney-open-divided}.
 \end{proof}
 
 For a plus endpoint $c+$, split at the first upper turn, of color $i>c$. The preceding monotone vertices and this turn have total weight $z_1z_2(fg)^{K-c}$. A path with no upper turn can end at $d-$ only when $d>c$. Thus
 \begin{align}
- \mathcal E_{c+,d} &=\one_{\{d>c\}}(fg)^{d-c-1} +z_1z_2(fg)^{K-c}\sum_{i=c+1}^{K}\mathcal E_{id}, \label{eq:edge-one-increasing}\\
- \mathcal E_{c+,d+} &=z_1z_2(fg)^{K-c}\sum_{i=c+1}^{K}\mathcal E_{d+,i}. \label{eq:edge-two-increasing}
+ \leansymbol{local-edge-kernel}{\mathcal E}_{c+,d} &=\one_{\{d>c\}}(fg)^{d-c-1} +z_1z_2(fg)^{K-c}\sum_{i=c+1}^{K}\leansymbol{local-edge-kernel}{\mathcal E}_{id}, \label{eq:edge-one-increasing}\\
+ \leansymbol{local-edge-kernel}{\mathcal E}_{c+,d+} &=z_1z_2(fg)^{K-c}\sum_{i=c+1}^{K}\leansymbol{local-edge-kernel}{\mathcal E}_{d+,i}. \label{eq:edge-two-increasing}
 \end{align}
+% BEGIN LEAN EQUATION LINKS paper-math-254
+\leanequation{eq:edge-one-increasing}
+\leanequation{eq:edge-two-increasing}
+% END LEAN EQUATION LINKS
+
 The second line reads the remaining path from the other end.
 
 We define the \emph{endpoint factors} $D_\alpha$ for both signs by
 \begin{equation}\label{eq:edge-end-factors} D_{c-}=D_c\quad(1\le c\le K),\qquad D_{c+}=z_1z_2(fg)^{K-c}\sum_{i=c+1}^{K}D_i \quad(0\le c<K). \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-259
+\leanequation{eq:edge-end-factors}
+% END LEAN EQUATION LINKS
+
 The singular parts are
-\begin{equation}\label{eq:edge-singular-parts} \mathcal E^{\rm sing}_{\alpha\beta} =D_\alpha D_\beta(\mathcal E_{11}-f). \end{equation}
+\begin{equation}\label{eq:edge-singular-parts} \leansymbol{local-edge-kernel}{\mathcal E}^{\rm sing}_{\alpha\beta} =D_\alpha D_\beta(\leansymbol{local-edge-kernel}{\mathcal E}_{11}-f). \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-262
+\leanequation{eq:edge-singular-parts}
+% END LEAN EQUATION LINKS
+
 Define the regular parts by
 \begin{equation}\label{eq:edge-regular-parts} \begin{aligned}
- \mathcal E^{\rm reg}_{c-,d-} &=f^{\max(c,d)}D_{\min(c,d)},\\[3pt]
- \mathcal E^{\rm reg}_{c+,d-} &=\begin{cases}
+ \leansymbol{local-edge-kernel}{\mathcal E}^{\rm reg}_{c-,d-} &=f^{\max(c,d)}D_{\min(c,d)},\\[3pt]
+ \leansymbol{local-edge-kernel}{\mathcal E}^{\rm reg}_{c+,d-} &=\begin{cases}
  (fg)^{d-c-1},&d>c,\\
  0,&d\le c,
  \end{cases} +z_1z_2(fg)^{K-c}\sum_{i=c+1}^{K}f^{\max(i,d)}D_{\min(i,d)},\\[3pt]
- \mathcal E^{\rm reg}_{c-,d+} &=\mathcal E^{\rm reg}_{d+,c-},\\[3pt]
- \mathcal E^{\rm reg}_{c+,d+} &=z_1z_2\sum_{i=\max(c,d)+1}^{K}(fg)^{K-c-d+i-1} +(z_1z_2)^2(fg)^{2K-c-d} \sum_{\substack{c<i\le K\\d<j\le K}}f^{\max(i,j)}D_{\min(i,j)}.
+ \leansymbol{local-edge-kernel}{\mathcal E}^{\rm reg}_{c-,d+} &=\leansymbol{local-edge-kernel}{\mathcal E}^{\rm reg}_{d+,c-},\\[3pt]
+ \leansymbol{local-edge-kernel}{\mathcal E}^{\rm reg}_{c+,d+} &=z_1z_2\sum_{i=\max(c,d)+1}^{K}(fg)^{K-c-d+i-1} +(z_1z_2)^2(fg)^{2K-c-d} \sum_{\substack{c<i\le K\\d<j\le K}}f^{\max(i,j)}D_{\min(i,j)}.
 \end{aligned} \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-265
+\leanequation{eq:edge-regular-parts}
+% END LEAN EQUATION LINKS
+
 Here the endpoint colors are in their allowed ranges, and empty sums are zero. Substituting \eqref{eq:raney-open-split} into \eqref{eq:edge-one-increasing}--\eqref{eq:edge-two-increasing} gives
-\[ \mathcal E_{\alpha\beta} =\mathcal E^{\rm reg}_{\alpha\beta} +\mathcal E^{\rm sing}_{\alpha\beta}. \]
+\[ \leansymbol{local-edge-kernel}{\mathcal E}_{\alpha\beta} =\leansymbol{local-edge-kernel}{\mathcal E}^{\rm reg}_{\alpha\beta} +\leansymbol{local-edge-kernel}{\mathcal E}^{\rm sing}_{\alpha\beta}. \]
 Every regular part and endpoint factor is a polynomial in $z_1,z_2,f,g$ with nonnegative coefficients. The singular parts have nonnegative coefficients by \eqref{eq:raney-open-divided}.
 
 \subsection{Raney numbers and their convolution}\label{sec:scalar-coefficients}
-The singular part of each edge kernel is a polynomial times $\mathcal E_{11}-f$. We first estimate the Raney numbers in \eqref{eq:raney-open-divided} and then convolve them with the coefficients of the polynomial.
+The singular part of each edge kernel is a polynomial times $\leansymbol{local-edge-kernel}{\mathcal E}_{11}-f$. We first estimate the Raney numbers in \eqref{eq:raney-open-divided} and then convolve them with the coefficients of the polynomial.
 
-Write $\tau=1+1/K$. In terms of $y=G_K(z)-1$, the tree equation reads $z=y/(1+y)^{K+1}$. The right side increases from $0$ to $\lambda_K^{-1}$ as $y$ increases from $0$ to $1/K$. Since \eqref{eq:raney} gives the radius of convergence $\lambda_K^{-1}$, monotone convergence yields $G_K(\lambda_K^{-1})=\tau$.
+Write $\tau=1+1/K$. In terms of $y=\leansymbol{trees-fuss-series}{G_K(z)}-1$, the tree equation reads $z=y/(1+y)^{K+1}$. The right side increases from $0$ to $\leansymbol{model-lambda}{\lambda_K}^{-1}$ as $y$ increases from $0$ to $1/K$. Since \eqref{eq:raney} gives the radius of convergence $\leansymbol{model-lambda}{\lambda_K}^{-1}$, monotone convergence yields $\leansymbol{trees-fuss-series}{G_K}(\leansymbol{model-lambda}{\lambda_K}^{-1})=\tau$.
 
 \begin{lemma}[Uniform estimates for Raney numbers]\label{lem:uniform-raney}
 For every fixed $c_0>0$, uniformly in $K\ge1$ and $1\le d\le c_0(K+1)$,
-\begin{equation}\label{eq:raney-uniform-asym} \tau^{-d}\lambda_K^{-m} R_K(m,d) =\frac{d}{\sqrt{2\pi K(K+1)}\,m^{3/2}} \bigl(1+O_{c_0}(m^{-1})\bigr),\qquad m\to\infty. \end{equation}
+\begin{equation}\label{eq:raney-uniform-asym} \tau^{-d}\leansymbol{model-lambda}{\lambda_K}^{-m} \leansymbol{series-raney-number}{R_K(m,d)} =\frac{d}{\sqrt{2\pi K(K+1)}\,m^{3/2}} \bigl(1+O_{c_0}(m^{-1})\bigr),\qquad m\to\infty. \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-276
+\leanequation{eq:raney-uniform-asym}
+% END LEAN EQUATION LINKS
+
 For every $m\ge1$, the left side is at most $C_{c_0}dK^{-1}(m+1)^{-3/2}$. At $m=0$, it equals $\tau^{-d}$; for $d=0$, $R_K(m,0)=\one_{\{m=0\}}$.
 
 For a marked corner, let $t\in\{0,1\}$ and $1\le d\le K$. For every $m\ge0$,
-\begin{equation}\label{eq:marked-bound} \lambda_K^{-m}[z^m]z\partial_z(z^tG_K^d) \le C\lambda_K^{-t}\tau^d \left(t\one_{\{m=1\}}+\frac dK(m+1)^{-1/2}\right). \end{equation}
+\begin{equation}\label{eq:marked-bound} \leansymbol{model-lambda}{\lambda_K}^{-m}[z^m]z\partial_z(z^tG_K^d) \le C\leansymbol{model-lambda}{\lambda_K}^{-t}\tau^d \left(t\one_{\{m=1\}}+\frac dK(m+1)^{-1/2}\right). \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-280
+\leanequation{eq:marked-bound}
+% END LEAN EQUATION LINKS
+
 Uniformly in $K,t,d$ as $m\to\infty$,
-\begin{equation}\label{eq:marked-asym} \lambda_K^{-m}[z^m]z\partial_z(z^tG_K^d) =\frac{d\lambda_K^{-t}\tau^d}{\sqrt{2\pi K(K+1)}} m^{-1/2}(1+O(m^{-1})). \end{equation}
+\begin{equation}\label{eq:marked-asym} \leansymbol{model-lambda}{\lambda_K}^{-m}[z^m]z\partial_z(z^tG_K^d) =\frac{d\leansymbol{model-lambda}{\lambda_K}^{-t}\tau^d}{\sqrt{2\pi K(K+1)}} m^{-1/2}(1+O(m^{-1})). \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-283
+\leanequation{eq:marked-asym}
+% END LEAN EQUATION LINKS
+
 \end{lemma}
 % BEGIN LEAN REFERENCES lem:uniform-raney
 \leanref{GinibreProducts.uniform_fuss_power_estimates}
 \leanref{GinibreProducts.normalizedFussPowerCoefficient_eq_binomial}
+\leanref{GinibreProducts.marked_corner_coefficient_atom_bound}
+\leanref{GinibreProducts.marked_shifted_fuss_coefficient_relative_error_own_index}
+\leanref{GinibreProducts.marked_sideFactor_coefficient_relative_error}
 % END LEAN REFERENCES
 
 
 \begin{proof}
 For $m,d\ge1$, formula \eqref{eq:raney} gives
-\[ \tau^{-d}\lambda_K^{-m} R_K(m,d) =\frac{d}{(K+1)m+d}\, \lambda_K^{-m}\binom{(K+1)m}{m} \prod_{j=1}^d \frac{1+j/((K+1)m)}{1+j/(Km)}. \]
+\[ \tau^{-d}\leansymbol{model-lambda}{\lambda_K}^{-m} \leansymbol{series-raney-number}{R_K(m,d)} =\frac{d}{(K+1)m+d}\, \leansymbol{model-lambda}{\lambda_K}^{-m}\binom{(K+1)m}{m} \prod_{j=1}^d \frac{1+j/((K+1)m)}{1+j/(Km)}. \]
 The product is at most one, and the absolute value of its logarithm is at most $\frac{d(d+1)}{2K(K+1)m}=O_{c_0}(m^{-1})$. Robbins's Stirling bounds~\cite[equations~(1)--(2)]{Robbins55} give, uniformly in $K$,
-\begin{equation}\label{eq:binomial-stirling-uniform} \lambda_K^{-m}\binom{(K+1)m}{m} =\sqrt{\frac{\tau}{2\pi m}}\bigl(1+O(m^{-1})\bigr). \end{equation}
+\begin{equation}\label{eq:binomial-stirling-uniform} \leansymbol{model-lambda}{\lambda_K}^{-m}\binom{(K+1)m}{m} =\sqrt{\frac{\tau}{2\pi m}}\bigl(1+O(m^{-1})\bigr). \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-290
+\leanequation{eq:binomial-stirling-uniform}
+% END LEAN EQUATION LINKS
+
 This proves \eqref{eq:raney-uniform-asym} and the bound for every $m\ge1$.
 
-For a marked corner, $[z^m]z\partial_z(z^tG_K^d)=mR_K(m-t,d)$. For $m>t$, the first part with $c_0=1$ gives \eqref{eq:marked-bound} and \eqref{eq:marked-asym}. The normalized coefficient is $\lambda_K^{-1}$ when $m=t=1$ and vanishes when $m=0$.
+For a marked corner, $[z^m]z\partial_z(z^tG_K^d)=mR_K(m-t,d)$. For $m>t$, the first part with $c_0=1$ gives \eqref{eq:marked-bound} and \eqref{eq:marked-asym}. The normalized coefficient is $\leansymbol{model-lambda}{\lambda_K}^{-1}$ when $m=t=1$ and vanishes when $m=0$.
 \end{proof}
 
 \begin{lemma}\label{lem:scalar-convolution}
-Fix $0<c_0<\infty$. Let $A$ be a nonzero polynomial in $z_1,z_2,f,g$ with nonnegative coefficients. Suppose each monomial $z_1^a z_2^b f^\mu g^\nu$ satisfies $0\le a,b\le c_0$ and $0\le\mu,\nu\le c_0(K+1)$. Write $A(\lambda_K^{-1},\lambda_K^{-1})$ for its value at $z_1=z_2=\lambda_K^{-1}$ and $f=g=\tau$. For $p,q\ge0$ and $n=p+q$,
+Fix $0<c_0<\infty$. Let $A$ be a nonzero polynomial in $z_1,z_2,f,g$ with nonnegative coefficients. Suppose each monomial $z_1^a z_2^b f^\mu g^\nu$ satisfies $0\le a,b\le c_0$ and $0\le\mu,\nu\le c_0(K+1)$. Write $A(\leansymbol{model-lambda}{\lambda_K}^{-1},\leansymbol{model-lambda}{\lambda_K}^{-1})$ for its value at $z_1=z_2=\leansymbol{model-lambda}{\lambda_K}^{-1}$ and $f=g=\tau$. For $p,q\ge0$ and $n=p+q$,
 \begin{align}
- \frac{\lambda_K^{-n}[z_1^pz_2^q]A}{A(\lambda_K^{-1},\lambda_K^{-1})} &\le C(p+1)^{-3/2}(q+1)^{-3/2},\label{eq:scalar-product}\\
- \frac{\lambda_K^{-n}[z_1^pz_2^q]\bigl(A(\mathcal E_{11}-f)\bigr)} {A(\lambda_K^{-1},\lambda_K^{-1})} &\le\frac{C}{K(n+1)^{3/2}}.\label{eq:scalar-bound}
+ \frac{\leansymbol{model-lambda}{\lambda_K}^{-n}[z_1^pz_2^q]A}{A(\leansymbol{model-lambda}{\lambda_K}^{-1},\leansymbol{model-lambda}{\lambda_K}^{-1})} &\le C(p+1)^{-3/2}(q+1)^{-3/2},\label{eq:scalar-product}\\
+ \frac{\leansymbol{model-lambda}{\lambda_K}^{-n}[z_1^pz_2^q]\bigl(A(\leansymbol{local-edge-kernel}{\mathcal E}_{11}-f)\bigr)} {A(\leansymbol{model-lambda}{\lambda_K}^{-1},\leansymbol{model-lambda}{\lambda_K}^{-1})} &\le\frac{C}{K(n+1)^{3/2}}.\label{eq:scalar-bound}
 \end{align}
+% BEGIN LEAN EQUATION LINKS paper-math-296
+\leanequation{eq:scalar-product}
+\leanequation{eq:scalar-bound}
+% END LEAN EQUATION LINKS
+
 The constant $C$ depends only on $c_0$. As $\min(p,q)\to\infty$, uniformly in $A,K$,
-\begin{equation}\label{eq:scalar-asym} [z_1^pz_2^q]\bigl(A(\mathcal E_{11}-f)\bigr) =A(\lambda_K^{-1},\lambda_K^{-1})R_K(p+q,1)(1+o(1)). \end{equation}
+\begin{equation}\label{eq:scalar-asym} [z_1^pz_2^q]\bigl(A(\leansymbol{local-edge-kernel}{\mathcal E}_{11}-f)\bigr) =A(\leansymbol{model-lambda}{\lambda_K}^{-1},\leansymbol{model-lambda}{\lambda_K}^{-1})\leansymbol{series-raney-number}{R_K(p+q,1)}(1+o(1)). \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-300
+\leanequation{eq:scalar-asym}
+% END LEAN EQUATION LINKS
+
 \end{lemma}
 % BEGIN LEAN REFERENCES lem:scalar-convolution
 \leanref{GinibreProducts.Estimates.FiniteFussMultiplier.normalized_singular_coefficient_bound}
@@ -1220,9 +1347,9 @@ The constant $C$ depends only on $c_0$. As $\min(p,q)\to\infty$, uniformly in $A
 
 
 \begin{proof}
-Set $a_{ij}=\lambda_K^{-(i+j)}[z_1^iz_2^j]A/A(\lambda_K^{-1},\lambda_K^{-1})$, so these coefficients sum to one. For a monomial we have a product of two normalized Raney numbers with bounded shifts. Hence Lemma~\ref{lem:uniform-raney} gives $a_{ij}\le C(i+1)^{-3/2}(j+1)^{-3/2}$. Taking convex combinations gives \eqref{eq:scalar-product} for the whole polynomial.
+Set $a_{ij}=\leansymbol{model-lambda}{\lambda_K}^{-(i+j)}[z_1^iz_2^j]A/A(\leansymbol{model-lambda}{\lambda_K}^{-1},\leansymbol{model-lambda}{\lambda_K}^{-1})$, so these coefficients sum to one. For a monomial we have a product of two normalized Raney numbers with bounded shifts. Hence Lemma~\ref{lem:uniform-raney} gives $a_{ij}\le C(i+1)^{-3/2}(j+1)^{-3/2}$. Taking convex combinations gives \eqref{eq:scalar-product} for the whole polynomial.
 
-Set $r_\ell=\lambda_K^{-\ell} R_K(\ell,1)$. By \eqref{eq:raney-open-divided}, the normalized coefficient in \eqref{eq:scalar-bound} is
+Set $r_\ell=\leansymbol{model-lambda}{\lambda_K}^{-\ell} R_K(\ell,1)$. By \eqref{eq:raney-open-divided}, the normalized coefficient in \eqref{eq:scalar-bound} is
 \[ \sum_{i=0}^p\sum_{j=0}^{q-1}a_{ij}r_{n-i-j}, \]
 where $n-i-j\ge1$. For positive indices we have $r_\ell\le CK^{-1}(\ell+1)^{-3/2}$. Applying the inequality
 \[ \sum_{j=0}^m(j+1)^{-3/2}(m-j+1)^{-3/2} \le C(m+1)^{-3/2} \]
@@ -1238,22 +1365,38 @@ Here we summed the tail of $(\ell+1)^{-3/2}$ and split the sum over $i$ at $p/2$
 \end{proof}
 
 \subsection{Endpoint factors and coefficient estimates}\label{subsec:aggregated-endpoints}
-Set $h_\alpha=\tau D_\alpha(\lambda_K^{-1},\lambda_K^{-1})$. Substitution in \eqref{eq:edge-end-factors} gives
+Set $h_\alpha=\tau D_\alpha(\leansymbol{model-lambda}{\lambda_K}^{-1},\leansymbol{model-lambda}{\lambda_K}^{-1})$. Substitution in \eqref{eq:edge-end-factors} gives
 \begin{equation}\label{eq:agg-h-explicit} h_{c-}=c\tau^c,\qquad h_{c+}=\frac{K-c}{K}\tau^{-c-1}. \end{equation}
-For the second identity, use $\lambda_K^{-1}\tau^K=1/(K+1)$ and $\sum_{i=c+1}^K i\tau^i=K(K-c)\tau^{c+1}$.
+% BEGIN LEAN EQUATION LINKS paper-math-321
+\leanequation{eq:agg-h-explicit}
+% END LEAN EQUATION LINKS
+
+For the second identity, use $\leansymbol{model-lambda}{\lambda_K}^{-1}\tau^K=1/(K+1)$ and $\sum_{i=c+1}^K i\tau^i=K(K-c)\tau^{c+1}$.
 
 \begin{lemma}[Uniform estimates for the edge kernel]\label{lem:aggregated-edge-estimates}
 For all endpoint conditions $\alpha,\beta$ and integers $p,q\ge0$,
-\begin{equation}\label{eq:agg-sing-bound} \lambda_K^{-(p+q)}[z_1^pz_2^q]\mathcal E^{\rm sing}_{\alpha\beta} \le\frac{Ch_\alpha h_\beta}{K(p+q+1)^{3/2}}. \end{equation}
+\begin{equation}\label{eq:agg-sing-bound} \leansymbol{model-lambda}{\lambda_K}^{-(p+q)}[z_1^pz_2^q]\leansymbol{local-edge-kernel}{\mathcal E}^{\rm sing}_{\alpha\beta} \le\frac{Ch_\alpha h_\beta}{K(p+q+1)^{3/2}}. \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-326
+\leanequation{eq:agg-sing-bound}
+% END LEAN EQUATION LINKS
+
 For the regular part,
-\begin{equation}\label{eq:agg-reg-bound} \lambda_K^{-(p+q)}[z_1^pz_2^q]\mathcal E^{\rm reg}_{\alpha\beta} \le\frac{C}{(p+1)^{3/2}(q+1)^{3/2}} \begin{cases}
+\begin{equation}\label{eq:agg-reg-bound} \leansymbol{model-lambda}{\lambda_K}^{-(p+q)}[z_1^pz_2^q]\leansymbol{local-edge-kernel}{\mathcal E}^{\rm reg}_{\alpha\beta} \le\frac{C}{(p+1)^{3/2}(q+1)^{3/2}} \begin{cases}
  K^{-1},&(\alpha,\beta)=(c+,d+),\\
  1,&(\alpha,\beta)=(c+,d-)\text{ or }(c-,d+),\\
  K,&(\alpha,\beta)=(c-,d-).
  \end{cases} \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-329
+\leanequation{eq:agg-reg-bound}
+% END LEAN EQUATION LINKS
+
 Moreover, $h_{c+}\le1$ and $h_{c-}\le\mathrm e K$. Uniformly as $\min(p,q)\to\infty$,
-\begin{equation}\label{eq:agg-sing-asymptotic} \lambda_K^{-(p+q)}[z_1^pz_2^q]\mathcal E^{\rm sing}_{\alpha\beta} =h_\alpha h_\beta \frac{\sqrt K}{\sqrt{2\pi}(K+1)^{3/2}} (p+q)^{-3/2}(1+o(1)). \end{equation}
-The constants are uniform in $K$ and the endpoint conditions. These statements also apply if we multiply by at most one unmarked corner factor in each variable. Each such corner adds a factor $C_\sigma(\lambda_K^{-1})$ on the right.
+\begin{equation}\label{eq:agg-sing-asymptotic} \leansymbol{model-lambda}{\lambda_K}^{-(p+q)}[z_1^pz_2^q]\leansymbol{local-edge-kernel}{\mathcal E}^{\rm sing}_{\alpha\beta} =h_\alpha h_\beta \frac{\sqrt K}{\sqrt{2\pi}(K+1)^{3/2}} (p+q)^{-3/2}(1+o(1)). \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-332
+\leanequation{eq:agg-sing-asymptotic}
+% END LEAN EQUATION LINKS
+
+The constants are uniform in $K$ and the endpoint conditions. These statements also apply if we multiply by at most one unmarked corner factor in each variable. Each such corner adds a factor $C_\sigma(\leansymbol{model-lambda}{\lambda_K}^{-1})$ on the right.
 \end{lemma}
 % BEGIN LEAN REFERENCES lem:aggregated-edge-estimates
 \leanref{GinibreProducts.Estimates.edgeRegular_coefficient_bound}
@@ -1263,25 +1406,29 @@ The constants are uniform in $K$ and the endpoint conditions. These statements a
 
 
 \begin{proof}
-In $D_\alpha D_\beta$, the $z_1,z_2$ exponents are bounded and the $f,g$ exponents are $O(K)$. Its value at $(\lambda_K^{-1},\lambda_K^{-1})$ is $h_\alpha h_\beta/\tau^2$. The bound for the singular part follows from \eqref{eq:scalar-bound}. In \eqref{eq:scalar-asym}, use
-\[ \tau^{-2}\lambda_K^{-n}R_K(n,1) =\frac{\sqrt K}{\sqrt{2\pi}(K+1)^{3/2}n^{3/2}} (1+O(n^{-1})) \]
+In $D_\alpha D_\beta$, the $z_1,z_2$ exponents are bounded and the $f,g$ exponents are $O(K)$. Its value at $(\leansymbol{model-lambda}{\lambda_K}^{-1},\leansymbol{model-lambda}{\lambda_K}^{-1})$ is $h_\alpha h_\beta/\tau^2$. The bound for the singular part follows from \eqref{eq:scalar-bound}. In \eqref{eq:scalar-asym}, use
+\[ \tau^{-2}\leansymbol{model-lambda}{\lambda_K}^{-n}R_K(n,1) =\frac{\sqrt K}{\sqrt{2\pi}(K+1)^{3/2}n^{3/2}} (1+O(n^{-1})) \]
 to obtain the stated asymptotic.
 
-The regular parts in \eqref{eq:edge-regular-parts} satisfy the same exponent bounds. By \eqref{eq:scalar-product}, we need only bound their values at $(\lambda_K^{-1},\lambda_K^{-1})$. There $D_c=c\tau^{c-1}=O(K)$, $\tau^K\le\mathrm e$ and $\lambda_K^{-1}\le K^{-1}$. Thus two minus endpoints give $O(K)$. For opposite endpoint signs, the monotone term is $O(1)$, and the prefactor times the sum is $O(K^{-2})\,O(K^2)=O(1)$. For two plus endpoints, the single sum has at most $K$ terms of size $O(K^{-2})$ and the double sum at most $K^2$ terms of size $O(K^{-3})$, including the prefactors. Both sums are $O(K^{-1})$. This proves \eqref{eq:agg-reg-bound}. The bounds on $h_\alpha$ follow from \eqref{eq:agg-h-explicit}.
+The regular parts in \eqref{eq:edge-regular-parts} satisfy the same exponent bounds. By \eqref{eq:scalar-product}, we need only bound their values at $(\leansymbol{model-lambda}{\lambda_K}^{-1},\leansymbol{model-lambda}{\lambda_K}^{-1})$. There $D_c=c\tau^{c-1}=O(K)$, $\tau^K\le\mathrm e$ and $\leansymbol{model-lambda}{\lambda_K}^{-1}\le K^{-1}$. Thus two minus endpoints give $O(K)$. For opposite endpoint signs, the monotone term is $O(1)$, and the prefactor times the sum is $O(K^{-2})\,O(K^2)=O(1)$. For two plus endpoints, the single sum has at most $K$ terms of size $O(K^{-2})$ and the double sum at most $K^2$ terms of size $O(K^{-3})$, including the prefactors. Both sums are $O(K^{-1})$. This proves \eqref{eq:agg-reg-bound}. The bounds on $h_\alpha$ follow from \eqref{eq:agg-h-explicit}.
 
-An unmarked corner factor raises the corresponding $z$-degree by at most one and the tree exponent by at most $K$. Lemma~\ref{lem:scalar-convolution} still applies, with a factor $C_\sigma(\lambda_K^{-1})$ in the value at $(\lambda_K^{-1},\lambda_K^{-1})$.
+An unmarked corner factor raises the corresponding $z$-degree by at most one and the tree exponent by at most $K$. Lemma~\ref{lem:scalar-convolution} still applies, with a factor $C_\sigma(\leansymbol{model-lambda}{\lambda_K}^{-1})$ in the value at $(\leansymbol{model-lambda}{\lambda_K}^{-1},\leansymbol{model-lambda}{\lambda_K}^{-1})$.
 \end{proof}
 
 \FloatBarrier
 \section{Limits and bounds for diagram functions}\label{sec:sec5}
-Fix $(\Gamma,\zeta)\in\mathcal D_{s,h}$ and write $e=|E(\Gamma)|$ and $p=\sum_r n_r$. We sum first over the endpoint assignments and then over the ways to divide each face length among its sides and its mark. This gives the limit for a fixed diagram and a bound summable over all diagrams.
+Fix $\leansymbol{ribbon-marked-reduced-class}{(\Gamma,\zeta)}\in\mathcal D_{s,h}$ and write $e=|E(\Gamma)|$ and $p=\sum_r n_r$. We sum first over the endpoint assignments and then over the ways to divide each face length among its sides and its mark. This gives the limit for a fixed diagram and a bound summable over all diagrams.
 
 \subsection{The leading color sum and a uniform bound}\label{subsec:two-state-color-sum}
 In \eqref{eq:agg-sing-asymptotic}, each endpoint condition $\alpha$ contributes a factor $h_\alpha$ to the leading term. We can therefore sum over endpoint assignments one vertex at a time.
 
 \begin{lemma}[Color sum for a typical diagram]\label{lem:agg-color-identity}
-For $(\Gamma,\zeta)\in\mathcal D_s^*$,
-\begin{equation}\label{eq:agg-critical-color-sum} \sum_{\mathfrak a\in\mathcal A_K(\Gamma)} \left(\prod_{r=1}^s d_{\zeta_r}\right) \left(\prod_\sigma C_\sigma(\lambda_K^{-1})\right) \prod_{u\text{ a half-edge of }\Gamma}h_{\alpha_u} =\left(\frac{(K+1)^2}{2}\right)^{|V(\Gamma)|}. \end{equation}
+For $\leansymbol{ribbon-marked-reduced-class}{(\Gamma,\zeta)}\in\mathcal D_s^*$,
+\begin{equation}\label{eq:agg-critical-color-sum} \sum_{\mathfrak a\in\mathcal A_K(\Gamma)} \left(\prod_{r=1}^s d_{\zeta_r}\right) \left(\prod_\sigma C_\sigma(\leansymbol{model-lambda}{\lambda_K}^{-1})\right) \prod_{u\text{ a half-edge of }\Gamma}h_{\alpha_u} =\left(\frac{(K+1)^2}{2}\right)^{|V(\Gamma)|}. \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-348
+\leanequation{eq:agg-critical-color-sum}
+% END LEAN EQUATION LINKS
+
 \end{lemma}
 % BEGIN LEAN REFERENCES lem:agg-color-identity
 \leanref{GinibreProducts.Decorations.trivalent_endpointColorSum}
@@ -1295,13 +1442,21 @@ For $(\Gamma,\zeta)\in\mathcal D_s^*$,
 
 
 \begin{proof}
-At a vertex of color $c$, give a factor $\sqrt{h_\alpha}$ to each of the two corners next to endpoint $\alpha$. A corner between endpoints $\alpha,\beta$ now has weight $\sqrt{h_\alpha h_\beta}C_\sigma(\lambda_K^{-1})$. By \eqref{eq:corner-full} and \eqref{eq:agg-h-explicit}, these weights are the entries of
+At a vertex of color $c$, give a factor $\sqrt{h_\alpha}$ to each of the two corners next to endpoint $\alpha$. A corner between endpoints $\alpha,\beta$ now has weight $\sqrt{h_\alpha h_\beta}C_\sigma(\leansymbol{model-lambda}{\lambda_K}^{-1})$. By \eqref{eq:corner-full} and \eqref{eq:agg-h-explicit}, these weights are the entries of
 \begin{equation}\label{eq:agg-B} B_c=\frac1K\begin{pmatrix}
  c&\sqrt{(K+1)c(K-c)}\\
  \sqrt{(K+1)c(K-c)}&K-c
  \end{pmatrix}, \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-352
+\leanequation{eq:agg-B}
+% END LEAN EQUATION LINKS
+
 with rows and columns indexed by the endpoint signs $(-,+)$. At $c=0,K$, the forbidden sign gives a zero row and column. For a marked corner $\sigma$ with signs $\epsilon,\eta$, the extra factor $d_\sigma$ amounts to squaring the matrix,
 \begin{equation}\label{eq:agg-marked-square} d_\sigma(B_c)_{\epsilon,\eta}=(B_c^2)_{\epsilon,\eta}. \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-355
+\leanequation{eq:agg-marked-square}
+% END LEAN EQUATION LINKS
+
 Indeed, squaring $B_c$ multiplies its diagonal entries by $K-c+1$ and $c+1$ and leaves its off-diagonal entries unchanged. These are the three values of $d_\sigma$ in \eqref{eq:corner-full}.
 
 Summing over the signs in cyclic order gives $\Tr B_c^3$ at an unmarked vertex of degree three and $\Tr(B_c^2B_c)$ at a degree-two vertex with one mark. By Lemma~\ref{lem:diagram-size}, these are the only two cases for a typical diagram (see Figure~\ref{fig:vertex-matrix}). Since $\Tr B_c=1$ and $\det B_c=-c(K-c)/K$, both contribute
@@ -1343,13 +1498,21 @@ For the uniform bound, expand the edge kernels in \eqref{rt-graph-series} into r
 
 Assign each unmarked corner to the side following it along its directed face. Let $m_{b,i}$ count the color-$K$ corners on side $i$ of edge $b$, including those contributed by the unmarked corner factor assigned to that side, if any. Let $q_r$ count the color-$K$ corners contributed by the marked corner factor on face $r$. We call $m_{b,i}$ the length of the side and $q_r$ the length at the mark. If side $i$ of $b$ belongs to face $r_i(b)$, then
 \begin{equation}\label{eq:ft-face-constraints} q_r+\sum_{b,i:\,r_i(b)=r}m_{b,i}=n_r, \qquad m_{b,i},q_r\ge0,\qquad 1\le r\le s. \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-365
+\leanequation{eq:ft-face-constraints}
+% END LEAN EQUATION LINKS
+
 
 \begin{lemma}[Uniform bound for the color sum]\label{lem:agg-uniform-colors}
-The contribution to $\lambda_K^{-p}F_{K,\Gamma,\zeta}(\boldsymbol n)$ with regular parts on $J$ and singular parts elsewhere is at most
+The contribution to $\leansymbol{model-lambda}{\lambda_K}^{-p}\leansymbol{ribbon-reconstruction-fibre}{F_{K,\Gamma,\zeta}}(\boldsymbol n)$ with regular parts on $J$ and singular parts elsewhere is at most
 \begin{equation}\label{eq:agg-global-bound} \begin{aligned}
  C_s^e K^h\sum_{\eqref{eq:ft-face-constraints}} &\prod_{r=1}^s(q_r+1)^{-1/2} \prod_{b\notin J}(m_{b,1}+m_{b,2}+1)^{-3/2}\\
  &\times\prod_{b\in J}(m_{b,1}+1)^{-3/2}(m_{b,2}+1)^{-3/2}.
 \end{aligned} \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-369
+\leanequation{eq:agg-global-bound}
+% END LEAN EQUATION LINKS
+
 The same bound holds when both the contribution and the sum are restricted to any set of allocations in \eqref{eq:ft-face-constraints}. The constant $C_s$ is independent of $K$ and the diagram.
 \end{lemma}
 % BEGIN LEAN REFERENCES lem:agg-uniform-colors
@@ -1359,9 +1522,9 @@ The same bound holds when both the contribution and the sum are restricted to an
 
 
 \begin{proof}
-Fix an allocation in \eqref{eq:ft-face-constraints} and an endpoint assignment. After we remove the length factors in \eqref{eq:agg-global-bound}, Lemma~\ref{lem:aggregated-edge-estimates} and \eqref{eq:marked-bound} bound the remaining weights by $C/K$ per edge, $K$ per minus endpoint, and $C C_\sigma(\lambda_K^{-1})$ per corner. A monotone marked corner has $t=0,d=1$, so it gives an extra factor $K^{-1}$.
+Fix an allocation in \eqref{eq:ft-face-constraints} and an endpoint assignment. After we remove the length factors in \eqref{eq:agg-global-bound}, Lemma~\ref{lem:aggregated-edge-estimates} and \eqref{eq:marked-bound} bound the remaining weights by $C/K$ per edge, $K$ per minus endpoint, and $C C_\sigma(\leansymbol{model-lambda}{\lambda_K}^{-1})$ per corner. A monotone marked corner has $t=0,d=1$, so it gives an extra factor $K^{-1}$.
 
-At a vertex of degree $d$, every corner between two minus endpoints is an upper turn. Its weight is at most $\lambda_K^{-1}\tau^K=1/(K+1)\le 1/K$, which cancels one endpoint factor. If all signs agree, every factor of $K$ cancels. Otherwise each run of minus signs in cyclic order leaves one factor uncanceled. Each run is followed by a plus sign, so there are at most $\lfloor d/2\rfloor$ runs. The other corner weights are at most $\tau^K\le\mathrm e$. For $d\ge3$, the sum over the $2^d$ sign patterns and $K+1$ colors is therefore at most $C^d K^{d-1}$, since $K+1\le2K$ and $\lfloor d/2\rfloor\le d-2$.
+At a vertex of degree $d$, every corner between two minus endpoints is an upper turn. Its weight is at most $\leansymbol{model-lambda}{\lambda_K}^{-1}\tau^K=1/(K+1)\le 1/K$, which cancels one endpoint factor. If all signs agree, every factor of $K$ cancels. Otherwise each run of minus signs in cyclic order leaves one factor uncanceled. Each run is followed by a plus sign, so there are at most $\lfloor d/2\rfloor$ runs. The other corner weights are at most $\tau^K\le\mathrm e$. For $d\ge3$, the sum over the $2^d$ sign patterns and $K+1$ colors is therefore at most $C^d K^{d-1}$, since $K+1\le2K$ and $\lfloor d/2\rfloor\le d-2$.
 
 For $d=2$, at least one corner is marked. We need only consider the case of opposite signs. Both corners are then monotone, so the extra factor $K^{-1}$ at a mark cancels the remaining endpoint factor. This gives the same bound for the vertex.
 
@@ -1376,11 +1539,19 @@ We first estimate the sum over the length allocations in \eqref{eq:ft-face-const
 \subsubsection{Face convolutions}
 To sum over the faces separately, we use the inequality
 \begin{equation}\label{eq:ft-split-side} (m_1+m_2+1)^{-3/2} \le(m_1+1)^{-3/4}(m_2+1)^{-3/4}, \qquad m_1,m_2\ge0. \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-384
+\leanequation{eq:ft-split-side}
+% END LEAN EQUATION LINKS
+
 In the sum for each face, the exponent is $-3/4$ for a singular side, $-3/2$ for a regular side, and $-1/2$ for the mark.
 
 \begin{lemma}[Face convolution]\label{lem:ft-convolution}
 Let $d$ be the number of sides, $\ell$ the number of singular sides, and $\beta=1/2+\ell/4$. For every integer $n\ge0$,
 \begin{equation}\label{eq:ft-convolution-exact} \sum_{q+x_1+\cdots+x_d=n}(q+1)^{-1/2} \prod_{i=1}^{\ell}(x_i+1)^{-3/4} \prod_{i=\ell+1}^d(x_i+1)^{-3/2} \le C^{d+1}\binom{n+\beta-1}{n}, \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-389
+\leanequation{eq:ft-convolution-exact}
+% END LEAN EQUATION LINKS
+
 where the lengths $q,x_1,\ldots,x_d$ are nonnegative integers and $\binom{n+\beta-1}{n}=\Gamma(n+\beta)/(\Gamma(\beta)\Gamma(n+1))$. For fixed $\beta$, this binomial coefficient is $O_\beta((n+1)^{\beta-1})$.
 \end{lemma}
 % BEGIN LEAN REFERENCES lem:ft-convolution
@@ -1398,7 +1569,11 @@ The parameters add to $1/2+\ell/4$.
 
 \subsubsection{The limiting integral}
 Let $\boldsymbol x\in(0,\infty)^s$ be the rescaled face lengths, and let $y_{b,i}$ be the side lengths. Within the integral, write $q_r=x_r-\sum_{b,i:\,r_i(b)=r}y_{b,i}$ for the length at the mark. Set
-\begin{equation}\label{eq:ft-graph-integral} I_\Gamma(\boldsymbol x) =\frac1{(4\pi)^s} \int_{\substack{y_{b,i}>0\ \text{for all }b,i\\q_r>0\ \text{for all }r}} \prod_{r=1}^sq_r^{-1/2} \prod_{b\in E(\Gamma)}(y_{b,1}+y_{b,2})^{-3/2}\,d\boldsymbol y. \end{equation}
+\begin{equation}\label{eq:ft-graph-integral} \leansymbol{limits-graph-integral}{I_\Gamma}(\boldsymbol x) =\frac1{(4\pi)^s} \int_{\substack{y_{b,i}>0\ \text{for all }b,i\\q_r>0\ \text{for all }r}} \prod_{r=1}^sq_r^{-1/2} \prod_{b\in E(\Gamma)}(y_{b,1}+y_{b,2})^{-3/2}\,d\boldsymbol y. \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-402
+\leanequation{eq:ft-graph-integral}
+% END LEAN EQUATION LINKS
+
 The domain is a product of simplices, one for each face (Figure~\ref{fig:ft-polytope}).
 
 \begin{figure}[htbp]
@@ -1437,8 +1612,16 @@ The domain is a product of simplices, one for each face (Figure~\ref{fig:ft-poly
 \begin{lemma}[Riemann sum and boundary estimates]\label{lem:ft-side-limit}
 For a fixed diagram, the integral \eqref{eq:ft-graph-integral} is finite and continuous on $(0,\infty)^s$. As $a\to\infty$, uniformly for $\boldsymbol n/a$ in a compact set $U\subset(0,\infty)^s$,
 \begin{equation}\label{eq:ft-riemann} a^{-(e-s)/2}\sum_{\eqref{eq:ft-face-constraints}} \prod_{r=1}^s(q_r+1)^{-1/2} \prod_{b\in E(\Gamma)}(m_{b,1}+m_{b,2}+1)^{-3/2} =(4\pi)^sI_\Gamma(\boldsymbol n/a)+o(1). \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-408
+\leanequation{eq:ft-riemann}
+% END LEAN EQUATION LINKS
+
 For all sufficiently small $\eta>0$ depending only on $U$, the part of the normalized sum with some $m_{b,i}\le\eta a$ or $q_r\le\eta a$ is at most
 \begin{equation}\label{eq:ft-discrete-boundary} C_{\Gamma,U}(\eta+a^{-1})^{1/4}. \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-411
+\leanequation{eq:ft-discrete-boundary}
+% END LEAN EQUATION LINKS
+
 The part of the integral with some $y_{b,i}\le\eta$ or $q_r\le\eta$ is at most $C_{\Gamma,U}\eta^{1/4}$.
 \end{lemma}
 % BEGIN LEAN REFERENCES lem:ft-side-limit
@@ -1464,11 +1647,19 @@ The inequality $(y_1+y_2)^{-3/2}\le y_1^{-3/4}y_2^{-3/4}$ bounds the integral by
 \subsubsection{The fixed-diagram limit}
 By \eqref{eq:normalization},
 \begin{equation}\label{eq:ft-scale-identity} Kc_K^{3/2}=\sqrt{\tau/2}\in[1/\sqrt{2},1]. \end{equation}
-Thus $c_K N^{2/3}\asymp(N/K)^{2/3}$, which tends to infinity exactly when $K=o(N)$.
+% BEGIN LEAN EQUATION LINKS paper-math-426
+\leanequation{eq:ft-scale-identity}
+% END LEAN EQUATION LINKS
+
+Thus $\leansymbol{model-match-ratio}{c_K} N^{2/3}\asymp(N/K)^{2/3}$, which tends to infinity exactly when $K=o(N)$.
 
 \begin{theorem}[Limit for a fixed diagram]\label{thm:ft-fixed-limit}
-Fix $(\Gamma,\zeta)\in\mathcal{D}_{s,h}$. If $K=o(N)$, then uniformly for $\boldsymbol n/(c_K N^{2/3})$ in any compact subset of $(0,\infty)^s$,
-\begin{equation}\label{eq:ft-fixed-limit} N^{-h}\lambda_K^{-p} F_{K,\Gamma,\zeta}(\boldsymbol n) =\one_{\{e=3h+s\}} \frac{I_\Gamma(\boldsymbol n/(c_K N^{2/3}))}{(16\pi^{3/2})^h} +o(1). \end{equation}
+Fix $\leansymbol{ribbon-marked-reduced-class}{(\Gamma,\zeta)}\in\mathcal{D}_{s,h}$. If $K=o(N)$, then uniformly for $\boldsymbol n/(\leansymbol{model-match-ratio}{c_K} N^{2/3})$ in any compact subset of $(0,\infty)^s$,
+\begin{equation}\label{eq:ft-fixed-limit} N^{-h}\leansymbol{model-lambda}{\lambda_K}^{-p} \leansymbol{ribbon-reconstruction-fibre}{F_{K,\Gamma,\zeta}}(\boldsymbol n) =\one_{\{e=3h+s\}} \frac{\leansymbol{limits-graph-integral}{I_\Gamma}(\boldsymbol n/(\leansymbol{model-match-ratio}{c_K} N^{2/3}))}{(16\pi^{3/2})^h} +o(1). \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-431
+\leanequation{eq:ft-fixed-limit}
+% END LEAN EQUATION LINKS
+
 \end{theorem}
 % BEGIN LEAN REFERENCES thm:ft-fixed-limit
 \leanref{GinibreProducts.RetainedDiagramComparison.diagramTerm_uniformlyCloseOn_endpointProfile}
@@ -1479,20 +1670,28 @@ Fix $(\Gamma,\zeta)\in\mathcal{D}_{s,h}$. If $K=o(N)$, then uniformly for $\bold
 
 
 \begin{proof}
-Fix a compact set $U\subset(0,\infty)^s$ containing $\boldsymbol n/(c_K N^{2/3})$.
+Fix a compact set $U\subset(0,\infty)^s$ containing $\boldsymbol n/(\leansymbol{model-match-ratio}{c_K} N^{2/3})$.
 
-\emph{Lower-order terms.} Fix the set $J$ of regular edges. For a face $r$ with $\ell_r$ singular sides, \eqref{eq:ft-split-side} and Lemma~\ref{lem:ft-convolution} give the bound $O_{\Gamma,U}((c_K N^{2/3})^{\ell_r/4-1/2})$ for the sum on that face. Since $\sum_r\ell_r=2(e-|J|)$, \eqref{eq:agg-global-bound} and \eqref{eq:ft-scale-identity} bound the normalized contribution by
-\begin{equation}\label{eq:ft-defect-bound} C_{\Gamma,U}\left(\frac{K}{N}\right)^h (c_K N^{2/3})^{(e-|J|-s)/2} \le C_{\Gamma,U}(c_K N^{2/3})^{-(3h+s-e+|J|)/2}. \end{equation}
+\emph{Lower-order terms.} Fix the set $J$ of regular edges. For a face $r$ with $\ell_r$ singular sides, \eqref{eq:ft-split-side} and Lemma~\ref{lem:ft-convolution} give the bound $O_{\Gamma,U}((\leansymbol{model-match-ratio}{c_K} N^{2/3})^{\ell_r/4-1/2})$ for the sum on that face. Since $\sum_r\ell_r=2(e-|J|)$, \eqref{eq:agg-global-bound} and \eqref{eq:ft-scale-identity} bound the normalized contribution by
+\begin{equation}\label{eq:ft-defect-bound} C_{\Gamma,U}\left(\frac{K}{N}\right)^h (\leansymbol{model-match-ratio}{c_K} N^{2/3})^{(e-|J|-s)/2} \le C_{\Gamma,U}(\leansymbol{model-match-ratio}{c_K} N^{2/3})^{-(3h+s-e+|J|)/2}. \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-436
+\leanequation{eq:ft-defect-bound}
+% END LEAN EQUATION LINKS
+
 This bound tends to zero unless $e=3h+s$ and $J=\varnothing$. In the remaining case we have $|V(\Gamma)|=2h+s$.
 
-\emph{The leading term.} First restrict to $m_{b,i},q_r\ge\eta c_K N^{2/3}$ for a fixed small $\eta>0$. On this set, \eqref{eq:agg-sing-asymptotic} and \eqref{eq:marked-asym} hold uniformly in $K$ and the endpoint assignment. Since all terms are nonnegative, the same relative error bounds hold after summing over endpoint assignments. By \eqref{eq:agg-critical-color-sum}, the edge, mark, and vertex factors combine with the normalization to give
+\emph{The leading term.} First restrict to $m_{b,i},q_r\ge\eta \leansymbol{model-match-ratio}{c_K} N^{2/3}$ for a fixed small $\eta>0$. On this set, \eqref{eq:agg-sing-asymptotic} and \eqref{eq:marked-asym} hold uniformly in $K$ and the endpoint assignment. Since all terms are nonnegative, the same relative error bounds hold after summing over endpoint assignments. By \eqref{eq:agg-critical-color-sum}, the edge, mark, and vertex factors combine with the normalization to give
 \begin{equation}\label{eq:ft-constant-cancellation} \begin{aligned}
- &c_K^{3h/2} \left(\frac{\sqrt K}{\sqrt{2\pi}(K+1)^{3/2}}\right)^e \left(\frac1{\sqrt{2\pi K(K+1)}}\right)^s \left(\frac{(K+1)^2}{2}\right)^{|V(\Gamma)|}\\
+ &\leansymbol{model-match-ratio}{c_K}^{3h/2} \left(\frac{\sqrt K}{\sqrt{2\pi}(K+1)^{3/2}}\right)^e \left(\frac1{\sqrt{2\pi K(K+1)}}\right)^s \left(\frac{(K+1)^2}{2}\right)^{|V(\Gamma)|}\\
  &\hspace{35mm}=\frac1{(4\pi)^s(16\pi^{3/2})^h}.
 \end{aligned} \end{equation}
-Here $e=3h+s$ gives $N^{-h}(c_K N^{2/3})^{(e-s)/2}=c_K^{3h/2}$, and we used $|V(\Gamma)|=2h+s$ and \eqref{eq:normalization}. On this region, inserting the unit shifts in \eqref{eq:ft-riemann} multiplies the product by $1+O_\Gamma((\eta c_K N^{2/3})^{-1})$. Lemma~\ref{lem:ft-side-limit} now gives the stated limit with all rescaled lengths at least $\eta$.
+% BEGIN LEAN EQUATION LINKS paper-math-440
+\leanequation{eq:ft-constant-cancellation}
+% END LEAN EQUATION LINKS
 
-\emph{Removing the restriction.} Equations \eqref{eq:agg-global-bound}, \eqref{eq:ft-discrete-boundary}, and \eqref{eq:ft-scale-identity} bound the omitted contribution by $C_{\Gamma,U}(\eta+(c_K N^{2/3})^{-1})^{1/4}$. The integral has the same boundary bound. Let $N\to\infty$ and then $\eta\downarrow0$. This proves \eqref{eq:ft-fixed-limit}, uniformly on $U$.
+Here $e=3h+s$ gives $N^{-h}(\leansymbol{model-match-ratio}{c_K} N^{2/3})^{(e-s)/2}=\leansymbol{model-match-ratio}{c_K}^{3h/2}$, and we used $|V(\Gamma)|=2h+s$ and \eqref{eq:normalization}. On this region, inserting the unit shifts in \eqref{eq:ft-riemann} multiplies the product by $1+O_\Gamma((\eta \leansymbol{model-match-ratio}{c_K} N^{2/3})^{-1})$. Lemma~\ref{lem:ft-side-limit} now gives the stated limit with all rescaled lengths at least $\eta$.
+
+\emph{Removing the restriction.} Equations \eqref{eq:agg-global-bound}, \eqref{eq:ft-discrete-boundary}, and \eqref{eq:ft-scale-identity} bound the omitted contribution by $C_{\Gamma,U}(\eta+(\leansymbol{model-match-ratio}{c_K} N^{2/3})^{-1})^{1/4}$. The integral has the same boundary bound. Let $N\to\infty$ and then $\eta\downarrow0$. This proves \eqref{eq:ft-fixed-limit}, uniformly on $U$.
 \end{proof}
 
 \subsection{A bound summable over diagrams}\label{sec:ft-tail}
@@ -1501,6 +1700,10 @@ We sum the diagram bounds for $h\le6p$ and count Wick pairings directly for $h>6
 \begin{lemma}[Counting diagrams]\label{lem:ft-count}
 For $e,h\ge1$, the number of diagrams in $\mathcal D_{s,h}$ with $e$ edges is at most
 \begin{equation}\label{eq:ft-count} C_s^e e^{h+s}. \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-448
+\leanequation{eq:ft-count}
+% END LEAN EQUATION LINKS
+
 The count is zero unless $h+1\le e\le3h+s$.
 \end{lemma}
 % BEGIN LEAN REFERENCES lem:ft-count
@@ -1515,14 +1718,26 @@ Apply \cite[Lemmas~4.2 and~4.3]{LZ25} in the real case. Choosing a corner for ea
 \end{proof}
 
 \begin{theorem}[A uniform summable bound]\label{thm:ft-uniform-tail}
-Let $K=o(N)$ and fix a compact set $U\subset(0,\infty)^s$. For $\boldsymbol n/(c_K N^{2/3})\in U$, let $A_{N,h}(\boldsymbol n)$ be the contribution of excess $h\ge1$ to \eqref{eq:connected-reduced},
-\[ A_{N,h}(\boldsymbol n) =N^{-h}\lambda_K^{-p} \sum_{(\Gamma,\zeta)\in\mathcal{D}_{s,h}} F_{K,\Gamma,\zeta}(\boldsymbol n). \]
+Let $K=o(N)$ and fix a compact set $U\subset(0,\infty)^s$. For $\boldsymbol n/(\leansymbol{model-match-ratio}{c_K} N^{2/3})\in U$, let $A_{N,h}(\boldsymbol n)$ be the contribution of excess $h\ge1$ to \eqref{eq:connected-reduced},
+\[ A_{N,h}(\boldsymbol n) =N^{-h}\leansymbol{model-lambda}{\lambda_K}^{-p} \sum_{\leansymbol{ribbon-marked-reduced-class}{(\Gamma,\zeta)}\in\mathcal{D}_{s,h}} \leansymbol{ribbon-reconstruction-fibre}{F_{K,\Gamma,\zeta}}(\boldsymbol n). \]
 There is $C=C(s,U)$ such that
 \begin{equation}\label{eq:ft-moderate-tail} A_{N,h}(\boldsymbol n) \le \left(C/\sqrt h\right)^h,\qquad1\le h\le6p. \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-458
+\leanequation{eq:ft-moderate-tail}
+% END LEAN EQUATION LINKS
+
 Also
-\begin{equation}\label{eq:ft-large-tail} \sup_{\boldsymbol n/(c_K N^{2/3})\in U}\sum_{h>6p} A_{N,h}(\boldsymbol n)\longrightarrow0. \end{equation}
+\begin{equation}\label{eq:ft-large-tail} \sup_{\boldsymbol n/(\leansymbol{model-match-ratio}{c_K} N^{2/3})\in U}\sum_{h>6p} A_{N,h}(\boldsymbol n)\longrightarrow0. \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-461
+\leanequation{eq:ft-large-tail}
+% END LEAN EQUATION LINKS
+
 In particular,
-\begin{equation}\label{eq:ft-summable-tail} \lim_{H\to\infty}\limsup_{N\to\infty} \sup_{\boldsymbol n/(c_K N^{2/3})\in U} \sum_{h\ge H}A_{N,h}(\boldsymbol n)=0. \end{equation}
+\begin{equation}\label{eq:ft-summable-tail} \lim_{H\to\infty}\limsup_{N\to\infty} \sup_{\boldsymbol n/(\leansymbol{model-match-ratio}{c_K} N^{2/3})\in U} \sum_{h\ge H}A_{N,h}(\boldsymbol n)=0. \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-464
+\leanequation{eq:ft-summable-tail}
+% END LEAN EQUATION LINKS
+
 \end{theorem}
 % BEGIN LEAN REFERENCES thm:ft-uniform-tail
 \leanref{GinibreProducts.RetainedDiagramComparison.defectTerm_eq_sum_endpointDiagramCounts}
@@ -1546,12 +1761,16 @@ where the last inequality follows from the monotonicity of $x\log(1+p/x)$ and th
 \[ \prod_{r=1}^s\binom{n_r+\beta_r-1}{n_r} \le C_{s,U}^h p^{-s}(1+p/h)^{3h/2+s} \le C_{s,U}^h p^{3h/2}h^{-3h/2-s}, \]
 where the last inequality uses $h\le6p$.
 
-By \eqref{eq:ft-scale-identity} and $p\asymp_U c_K N^{2/3}$, the normalization contributes at most $C_U^hp^{-3h/2}$. Summing over the $2^e$ choices of $J$ gives a bound of $(C_{s,U}h^{-3/2})^h$ for each diagram. Summing \eqref{eq:ft-count} over $h+1\le e\le3h+s$ gives $\#\mathcal D_{s,h}\le(C_sh)^h$. Multiplying these two bounds proves \eqref{eq:ft-moderate-tail}.
+By \eqref{eq:ft-scale-identity} and $p\asymp_U \leansymbol{model-match-ratio}{c_K} N^{2/3}$, the normalization contributes at most $C_U^hp^{-3h/2}$. Summing over the $2^e$ choices of $J$ gives a bound of $(C_{s,U}h^{-3/2})^h$ for each diagram. Summing \eqref{eq:ft-count} over $h+1\le e\le3h+s$ gives $\#\mathcal D_{s,h}\le(C_sh)^h$. Multiplying these two bounds proves \eqref{eq:ft-moderate-tail}.
 
-\emph{The range $h>6p$.} For each $a\in[K]$, index the $2p$ occurrences of $X_a$ by $(t,+),(t,-)$, $1\le t\le p$, and denote their Wick pairing by $\eta_a$. The order in \eqref{eq:polygon-word} and the cyclic order in each trace determine two more pairings. In $\eta_0$ we pair $(t,-)$ with $(t',+)$, where $t'$ follows $t$ in cyclic order in the same trace. In $\eta_{K+1}$ we pair $(t,+)$ with $(t,-)$.
+\emph{The range $h>6p$.} For each $a\in[K]$, index the $2p$ occurrences of $\leansymbol{model-scaled-matrix}{X_a}$ by $(t,+),(t,-)$, $1\le t\le p$, and denote their Wick pairing by $\eta_a$. The order in \eqref{eq:polygon-word} and the cyclic order in each trace determine two more pairings. In $\eta_0$ we pair $(t,-)$ with $(t',+)$, where $t'$ follows $t$ in cyclic order in the same trace. In $\eta_{K+1}$ we pair $(t,+)$ with $(t,-)$.
 
 For two pairings $\eta,\pi$, define $d(\eta,\pi)$ to be $p$ minus the number of alternating cycles in their union, counting a common pair as a cycle of length two. The vertices of color $a$ correspond to the cycles of $\eta_a\cup\eta_{a+1}$. Since the graph has $Kp$ edges,
 \begin{equation}\label{eq:ft-distance-identity} \sum_{a=0}^Kd(\eta_a,\eta_{a+1}) =(K+1)p-|V(\Upsilon)|=p+h. \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-484
+\leanequation{eq:ft-distance-identity}
+% END LEAN EQUATION LINKS
+
 Fix $\eta$. Construct $\pi$ by adding the pairs of $\eta$ in a fixed order. At stage $i+1$, pairing the two new points leaves the distance unchanged. Otherwise, we split one of the $i$ pairs already in $\pi$ and pair its endpoints with the new points in either order. This lengthens one alternating cycle without changing the number of cycles, so the distance increases by one (Figure~\ref{fig:matching-insertion}). Deleting the new points and rejoining their partners if necessary recovers the previous pairing. Thus each nontrivial insertion has $2i$ choices, independently of $\eta$.
 
 \begin{figure}[htbp]
@@ -1591,29 +1810,42 @@ Fix $\eta$. Construct $\pi$ by adding the pairs of $\eta$ in a fixed order. At s
 \FloatBarrier
 Allow disconnected pairings and leave $\eta_{K+1}$ free. Over the $K+1$ transitions, a total distance of $m$ means exactly $m$ nontrivial insertions. Fixing their positions gives a count equal to the product of their weights. These weights are $2,4,\ldots,2(p-1)$ at each transition, with a total sum of $(K+1)p(p-1)$. Therefore
 \begin{equation}\label{eq:ft-matching-count} \#\{\text{sequences of pairings with total distance }m\}\le\frac{((K+1)p^2)^m}{m!}. \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-489
+\leanequation{eq:ft-matching-count}
+% END LEAN EQUATION LINKS
+
 Indeed, each set of $m$ distinct insertion positions contributes its product of weights in $m!$ orders to the $m$th power of the sum, even when some weights coincide. Taking $m=p+h$ in \eqref{eq:ft-distance-identity} gives
-\[ A_{N,h}(\boldsymbol n) \le\lambda_K^{-p}N^{-h}\frac{((K+1)p^2)^{p+h}}{(p+h)!}. \]
-For $h\ge6p$, the ratio of successive upper bounds is at most $(K+1)p/(7N)=O_U(p^{-1/2})$, by \eqref{eq:ft-scale-identity}. Since $p\asymp_U c_K N^{2/3}\to\infty$, the tail is at most twice the bound at $h=6p$ for large $N$. Applying the bounds $\lambda_K^{-1}\le(K+1)^{-1}$ and $(7p)!\ge(7p/\mathrm e)^{7p}$, we get
-\[ \sum_{h>6p}A_{N,h}(\boldsymbol n) \le2\lambda_K^{-p}N^{-6p}\frac{((K+1)p^2)^{7p}}{(7p)!} \le(C_U/p^2)^p\longrightarrow0. \]
+\[ A_{N,h}(\boldsymbol n) \le\leansymbol{model-lambda}{\lambda_K}^{-p}N^{-h}\frac{((K+1)p^2)^{p+h}}{(p+h)!}. \]
+For $h\ge6p$, the ratio of successive upper bounds is at most $(K+1)p/(7N)=O_U(p^{-1/2})$, by \eqref{eq:ft-scale-identity}. Since $p\asymp_U \leansymbol{model-match-ratio}{c_K} N^{2/3}\to\infty$, the tail is at most twice the bound at $h=6p$ for large $N$. Applying the bounds $\leansymbol{model-lambda}{\lambda_K}^{-1}\le(K+1)^{-1}$ and $(7p)!\ge(7p/\mathrm e)^{7p}$, we get
+\[ \sum_{h>6p}A_{N,h}(\boldsymbol n) \le2\leansymbol{model-lambda}{\lambda_K}^{-p}N^{-6p}\frac{((K+1)p^2)^{7p}}{(7p)!} \le(C_U/p^2)^p\longrightarrow0. \]
 This proves \eqref{eq:ft-large-tail}. Combining it with the summable estimate \eqref{eq:ft-moderate-tail} gives \eqref{eq:ft-summable-tail}.
 \end{proof}
 
 \FloatBarrier
 \section{Tree and cycle contributions and proofs of the main theorems}\label{sec:cycles-comparison}
-In \eqref{eq:connected-reduced}, the contribution of trees is $N\lambda_K^{-p}\,\#\mathcal T_K(\boldsymbol n)$ and that of cycles is $\lambda_K^{-p}\,\#\mathcal C_K(\boldsymbol n)$. A tree has one face. Attaching trees to a cycle does not change its number of faces. Thus there are two faces if the cycle has an annular neighborhood and one if it has a M\"obius neighborhood.
+In \eqref{eq:connected-reduced}, the contribution of trees is $N\leansymbol{model-lambda}{\lambda_K}^{-p}\,\#\mathcal T_K(\boldsymbol n)$ and that of cycles is $\leansymbol{model-lambda}{\lambda_K}^{-p}\,\#\mathcal C_K(\boldsymbol n)$. A tree has one face. Attaching trees to a cycle does not change its number of faces. Thus there are two faces if the cycle has an annular neighborhood and one if it has a M\"obius neighborhood.
 
 \subsection{Tree and cycle limits}
 
 \begin{proposition}[Tree and cycle limits]\label{prop:tree-cycle-limits}
 Uniformly in $K\ge1$, as $n\to\infty$,
 \begin{align}
- \lambda_K^{-n}\,\#\mathcal T_K(n) &=\frac{1}{\sqrt{\pi}}\left(\frac{c_K}{n}\right)^{3/2} (1+O(n^{-1})),\label{eq:tree-stirling-final}\\
- \lambda_K^{-n}\,\#\mathcal C_K(n) &=\frac14+O(n^{-1/2}).\label{eq:mobius-limit-final}
+ \leansymbol{model-lambda}{\lambda_K}^{-n}\,\#\mathcal T_K(n) &=\frac{1}{\sqrt{\pi}}\left(\frac{\leansymbol{model-match-ratio}{c_K}}{n}\right)^{3/2} (1+O(n^{-1})),\label{eq:tree-stirling-final}\\
+ \leansymbol{model-lambda}{\lambda_K}^{-n}\,\#\mathcal C_K(n) &=\frac14+O(n^{-1/2}).\label{eq:mobius-limit-final}
 \end{align}
+% BEGIN LEAN EQUATION LINKS paper-math-503
+\leanequation{eq:tree-stirling-final}
+\leanequation{eq:mobius-limit-final}
+% END LEAN EQUATION LINKS
+
 Uniformly in $K\ge1$, as $\min(n_1,n_2)\to\infty$,
-\begin{equation}\label{eq:annular-asymptotic-final} \lambda_K^{-(n_1+n_2)}\,\#\mathcal C_K(n_1,n_2) =\frac{\sqrt{n_1n_2}}{\pi(n_1+n_2)} \bigl(1+O(n_1^{-1}+n_2^{-1})\bigr). \end{equation}
-If $K=o(N)$ and $x_j=n_j/(c_K N^{2/3})$, then
-\[ N\lambda_K^{-n}\,\#\mathcal T_K(n) =\frac1{\sqrt\pi\,x^{3/2}}+o(1),\qquad \lambda_K^{-n}\,\#\mathcal C_K(n)=\frac14+o(1), \qquad x=n/(c_K N^{2/3}), \]
+\begin{equation}\label{eq:annular-asymptotic-final} \leansymbol{model-lambda}{\lambda_K}^{-(n_1+n_2)}\,\#\mathcal C_K(n_1,n_2) =\frac{\sqrt{n_1n_2}}{\pi(n_1+n_2)} \bigl(1+O(n_1^{-1}+n_2^{-1})\bigr). \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-507
+\leanequation{eq:annular-asymptotic-final}
+% END LEAN EQUATION LINKS
+
+If $K=o(N)$ and $x_j=n_j/(\leansymbol{model-match-ratio}{c_K} N^{2/3})$, then
+\[ N\leansymbol{model-lambda}{\lambda_K}^{-n}\,\#\mathcal T_K(n) =\frac1{\sqrt\pi\,x^{3/2}}+o(1),\qquad \leansymbol{model-lambda}{\lambda_K}^{-n}\,\#\mathcal C_K(n)=\frac14+o(1), \qquad x=n/(\leansymbol{model-match-ratio}{c_K} N^{2/3}), \]
 and the two-face limit is $\sqrt{x_1x_2}/(\pi(x_1+x_2))$. These limits are uniform when the rescaled arguments lie in compact subsets of $(0,\infty)$.
 \end{proposition}
 % BEGIN LEAN REFERENCES prop:tree-cycle-limits
@@ -1631,10 +1863,14 @@ and the two-face limit is $\sqrt{x_1x_2}/(\pi(x_1+x_2))$. These limits are unifo
 
 
 \begin{proof}
-\emph{Trees.} Root the tree at the corner of color $0$ that lies $K$ steps after the mark along the boundary walk. This gives a Fuss--Catalan tree. Conversely, the mark lies $K$ steps before the root. Thus $\#\mathcal T_K(n)=R_K(n,1)$ by Definition~\ref{def:raney-numbers}. Taking $d=1$ in \eqref{eq:raney-uniform-asym} gives \eqref{eq:tree-stirling-final}, since $\tau/\sqrt{2\pi K(K+1)}=c_K^{3/2}/\sqrt{\pi}$.
+\emph{Trees.} Root the tree at the corner of color $0$ that lies $K$ steps after the mark along the boundary walk. This gives a Fuss--Catalan tree. Conversely, the mark lies $K$ steps before the root. Thus $\#\mathcal T_K(n)=R_K(n,1)$ by Definition~\ref{def:raney-numbers}. Taking $d=1$ in \eqref{eq:raney-uniform-asym} gives \eqref{eq:tree-stirling-final}, since $\tau/\sqrt{2\pi K(K+1)}=\leansymbol{model-match-ratio}{c_K}^{3/2}/\sqrt{\pi}$.
 
-\smallskip\noindent\emph{Annular graphs.} For fixed $K,n_1,n_2$, consider the complex Gaussian analogue of $P_N P_N^{\top}$, with the same normalization of its factors. Arizmendi and Mingo~\cite[Remark~8.13, equation~(8.6)]{AM25} give its annular count. The real case allows both directions~\cite{Redelmeier14}, so doubling gives
+\smallskip\noindent\emph{Annular graphs.} For fixed $K,n_1,n_2$, consider the complex Gaussian analogue of $\leansymbol{model-product-matrix}{P_N} \leansymbol{model-product-matrix}{P_N}^{\top}$, with the same normalization of its factors. Arizmendi and Mingo~\cite[Remark~8.13, equation~(8.6)]{AM25} give its annular count. The real case allows both directions~\cite{Redelmeier14}, so doubling gives
 \begin{equation}\label{eq:annular-exact-final} \#\mathcal C_K(n_1,n_2) =\frac{2n_1n_2}{\tau(n_1+n_2)} \binom{(K+1)n_1}{n_1}\binom{(K+1)n_2}{n_2}. \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-516
+\leanequation{eq:annular-exact-final}
+% END LEAN EQUATION LINKS
+
 Applying the uniform Stirling estimate \eqref{eq:binomial-stirling-uniform} to both binomial coefficients proves \eqref{eq:annular-asymptotic-final}.
 
 \smallskip\noindent\emph{M\"obius graphs.} Cut across one of the $\ell$ edges around the cycle (Figure~\ref{fig:cycle-root-factors}). On the resulting strip specify the first side and its boundary direction. Let $S_\ell(p,q)$ count such strips with $p,q$ corners of color $K$ on the two sides, respectively. We keep all the attached trees and omit the face marks. Each side has an upper turn and hence reaches color $K$, so $p,q\ge1$. Let $\mathcal C_{K,\ell}(\boldsymbol n)$ be the subset of $\mathcal C_K(\boldsymbol n)$ with core length $\ell$.
@@ -1675,13 +1911,21 @@ For M\"obius closure, the single boundary follows the core twice, giving $2\ell$
 \[ 2\ell\,\#\mathcal C_{K,\ell}(n)=n\sum_{p+q=n}S_\ell(p,q). \]
 These identities count objects with a specified cut, including when the unmarked cycle is periodic. Eliminating $S_\ell$ and summing over $\ell$ gives
 \begin{equation}\label{eq:mobius-annulus-count} \#\mathcal C_K(n) =\frac n4\sum_{j=1}^{n-1} \frac{\#\mathcal C_K(j,n-j)}{j(n-j)}. \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-528
+\leanequation{eq:mobius-annulus-count}
+% END LEAN EQUATION LINKS
+
 Substituting \eqref{eq:annular-exact-final} gives
 \begin{equation}\label{eq:mobius-count-final} \#\mathcal C_K(n) =\frac{1}{2\tau}\sum_{j=1}^{n-1} \binom{(K+1)j}{j}\binom{(K+1)(n-j)}{n-j}. \end{equation}
+% BEGIN LEAN EQUATION LINKS paper-math-531
+\leanequation{eq:mobius-count-final}
+% END LEAN EQUATION LINKS
+
 This is zero for $n=1$. By \eqref{eq:binomial-stirling-uniform},
-\[ \lambda_K^{-n}\,\#\mathcal C_K(n) =\frac1{4\pi}\sum_{j=1}^{n-1} \frac{1+O(j^{-1}+(n-j)^{-1})}{\sqrt{j(n-j)}}. \]
+\[ \leansymbol{model-lambda}{\lambda_K}^{-n}\,\#\mathcal C_K(n) =\frac1{4\pi}\sum_{j=1}^{n-1} \frac{1+O(j^{-1}+(n-j)^{-1})}{\sqrt{j(n-j)}}. \]
 Splitting at $n/2$ gives $\sum_{j=1}^{n-1}j^{-3/2}(n-j)^{-1/2}=O(n^{-1/2})$. The integrand $[x(1-x)]^{-1/2}$ is monotone on each half of $(0,1)$, and its integral over either end interval of width $1/n$ is $O(n^{-1/2})$. Hence the sum of $1/\sqrt{j(n-j)}$ differs from $\int_0^1[x(1-x)]^{-1/2}\,\dd x=\pi$ by $O(n^{-1/2})$. This proves \eqref{eq:mobius-limit-final}.
 
-For $K=o(N)$, \eqref{eq:normalization} gives $c_K N^{2/3}\to\infty$. The three rescaled limits follow by substitution, uniformly on compact subsets.
+For $K=o(N)$, \eqref{eq:normalization} gives $\leansymbol{model-match-ratio}{c_K} N^{2/3}\to\infty$. The three rescaled limits follow by substitution, uniformly on compact subsets.
 \end{proof}
 
 \FloatBarrier
@@ -1699,14 +1943,14 @@ Apply \eqref{eq:moment-cumulant} and replace the cumulants in each product one a
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:leading-singular-values}]
-We compare the Laplace transforms of the factorial moment measures at the edge. Write $y_i=c_K(2N)^{2/3}\log(s_i^2/\lambda_K)$ and $Z_N(t)=\sum_i e^{ty_i}$, taking $K=1$ for Wishart. Then $Z_N(m/[c_K(2N)^{2/3}])=\lambda_K^{-m}\Tr (P_N P_N^{\top})^m$. For $t>0$, take $m=\lfloor t c_K(2N)^{2/3}\rfloor$. Since $c_K N^{2/3}\to\infty$, the argument of $Z_N$ tends to $t$, as does $\lfloor m/c_K\rfloor/(2N)^{2/3}$ for Wishart. Replacing either exponent by $t$ changes each mixed moment by $o(1)$. Indeed, for $u$ near $t>0$ we have $|y|e^{uy}\le C_t(e^{ty/2}+e^{2ty})$, and each real power is bounded by the sum of the adjacent integer powers. Thus Theorem~\ref{thm:main} compares the expectations of products of $Z_N(t_j)$ for all fixed $t_j>0$. In the expansion of such a product, the exponents add whenever indices coincide. Inclusion--exclusion restricts the sum to distinct indices and gives the desired comparison of Laplace transforms.
+We compare the Laplace transforms of the factorial moment measures at the edge. Write $y_i=\leansymbol{model-match-ratio}{c_K}(2N)^{2/3}\log(s_i^2/\leansymbol{model-lambda}{\lambda_K})$ and $Z_N(t)=\sum_i e^{ty_i}$, taking $K=1$ for Wishart. Then $Z_N(m/[\leansymbol{model-match-ratio}{c_K}(2N)^{2/3}])=\leansymbol{model-lambda}{\lambda_K}^{-m}\Tr (\leansymbol{model-product-matrix}{P_N} \leansymbol{model-product-matrix}{P_N}^{\top})^m$. For $t>0$, take $m=\lfloor t \leansymbol{model-match-ratio}{c_K}(2N)^{2/3}\rfloor$. Since $\leansymbol{model-match-ratio}{c_K} N^{2/3}\to\infty$, the argument of $Z_N$ tends to $t$, as does $\lfloor m/\leansymbol{model-match-ratio}{c_K}\rfloor/(2N)^{2/3}$ for Wishart. Replacing either exponent by $t$ changes each mixed moment by $o(1)$. Indeed, for $u$ near $t>0$ we have $|y|e^{uy}\le C_t(e^{ty/2}+e^{2ty})$, and each real power is bounded by the sum of the adjacent integer powers. Thus Theorem~\ref{thm:main} compares the expectations of products of $Z_N(t_j)$ for all fixed $t_j>0$. In the expansion of such a product, the exponents add whenever indices coincide. Inclusion--exclusion restricts the sum to distinct indices and gives the desired comparison of Laplace transforms.
 
 If $t,R>0$, then
 \[ \sum_{y_i<-R}e^{ty_i}\le e^{-tR/2}Z_N(t/2),\qquad \sum_{y_i>R}e^{ty_i}\le e^{-tR}Z_N(2t). \]
 For a transform of order $\ell$, apply these estimates to coordinate $j$, multiply by $\prod_{b\ne j}Z_N(t_b)$, and sum over $j$. By Theorem~\ref{thm:main}, the contribution from outside $[-R,R]^\ell$ is $O_{\boldsymbol t}(e^{-R\min_j t_j/2})$ uniformly in $N$.
 
 On bounded intervals the logarithmic and affine Wishart coordinates differ by $o(1)$. Thus Soshnikov's Wishart limit~\cite[Theorem~1]{Sos02} also holds in logarithmic coordinates on these intervals. Since $\#\{i:|y_i|\le R\}\le e^R Z_N(1)$, the higher moment bounds give uniform integrability of products of point counts. Hence the Wishart factorial moment measures converge on bounded intervals. By the tail estimate, we may let $R\to\infty$. The full Wishart transforms therefore converge to those of the GOE Airy point process, and the comparison above gives the same limit for the product. Soshnikov's criterion~\cite[Lemma~2]{Sos02} now implies that $(y_1,\ldots,y_k)$ converges in distribution to the $k$ largest points of the GOE Airy point process in decreasing order. For fixed $j$, we have $y_j=O_{\mathbb P}(1)$. Taylor's formula therefore gives
-\[ c_K(2N)^{2/3}\left(\lambda_K^{-1}s_j^2-1\right)=y_j+o_{\mathbb P}(1). \]
+\[ \leansymbol{model-match-ratio}{c_K}(2N)^{2/3}\left(\leansymbol{model-lambda}{\lambda_K}^{-1}s_j^2-1\right)=y_j+o_{\mathbb P}(1). \]
 This proves Theorem~\ref{thm:leading-singular-values}.
 \end{proof}
 
@@ -1741,16 +1985,16 @@ moments, all other word-product models interpolate between them.
 
 Introduce
 \begin{align}
-  T_{N,w}({\bf{n}})=\prod_{j=1}^s \Tr \Big(\frac{P_w P_{w}^\top }{\lambda_K}\Big)^{n_j},
+  T_{N,w}({\bf{n}})=\prod_{j=1}^s \Tr \Big(\frac{P_w P_{w}^\top }{\leansymbol{model-lambda}{\lambda_K}}\Big)^{n_j},
   \quad
-  \lambda_K=\frac{(K+1)^{K+1}}{K^K}.
+  \leansymbol{model-lambda}{\lambda_K}=\frac{(K+1)^{K+1}}{K^K}.
 \end{align}
 Our primary goal in this
  secttion is to establish  some  comparison theorem  between different word-product models.
 
 \subsection{Single GinOE power}\label{sec:power-ind-comparison}
 
- We first compare the two product models $X_1^K$ and  $P_N=X_1\cdots X_K$. 
+ We first compare the two product models $X_1^K$ and  $\leansymbol{model-product-matrix}{P_N}=X_1\cdots X_K$. 
 
 \begin{theorem}[Single power comparison  
 ]\label{prop:power-comparison}  Consider the independent-product model \(w=12\cdots K\) and the single-power model \(w'=1^K\).  For every   fixed integer $s\ge1$ and  every  fixed constants $0<\tau_1<\tau_2<\infty$, if  $K\log(K+1)=o(\log\log N)$
@@ -1758,20 +2002,20 @@ Our primary goal in this
 \begin{equation}\label{eq:word-comparison-power}
  0\le  \E\!\left[T_{N,w'}({\bf{n}})\right] - \E\!\left[T_{N,w}({\bf{n}})\right]  =o(1),
 \end{equation}
-uniformly over all integers $n_r\in[c_K N^{2/3}\tau_1,c_K N^{2/3}\tau_2]$,
-where \(c_K\) is defined in \eqref{eq:normalization}.
+uniformly over all integers $n_r\in[\leansymbol{model-match-ratio}{c_K} N^{2/3}\tau_1,\leansymbol{model-match-ratio}{c_K} N^{2/3}\tau_2]$,
+where \(\leansymbol{model-match-ratio}{c_K}\) is defined in \eqref{eq:normalization}.
 \end{theorem}
 
 \begin{proof}[Sketched proof]
-Keep the positions $(t,a,\epsilon)$ in \eqref{eq:polygon-word}. For $X_1^K$ we may pair positions with different values of $a$. Each pairing still has weight $\lambda_K^{-p}N^{-h}$, where $h=Kp-|V(\Upsilon)|$ and $p=\sum_{j=1}^s n_j$. By Proposition~\ref{prop:wick} and its proof, the difference of the normalized cumulants is the sum of these weights over the additional connected pairings.
+Keep the positions $(t,a,\epsilon)$ in \eqref{eq:polygon-word}. For $X_1^K$ we may pair positions with different values of $a$. Each pairing still has weight $\leansymbol{model-lambda}{\lambda_K}^{-p}N^{-h}$, where $h=Kp-|V(\Upsilon)|$ and $p=\sum_{j=1}^s n_j$. By Proposition~\ref{prop:wick} and its proof, the difference of the normalized cumulants is the sum of these weights over the additional connected pairings.
 
 \emph{Comparison for a fixed diagram.} In the index expansion \eqref{eq:trace-indices}, call the second subscript of $i_{t,a}^\epsilon$ its height. The heights along each face run through $0,1,\ldots,K,K-1,\ldots,0$ in each period. A side at position $a$ has row end at height $a-1$ and column end at height $a$. Different visits to a vertex may now have different heights. At a leaf, the two successive steps retrace each other. Pruning the leaf thus removes a pair with equal values of $a$ and leaves the height unchanged. In particular, the tree contributions agree.
 
-Fix a diagram $(\Gamma,\zeta)$ with $e$ edges and excess $h$. Here we include cycles by retaining just the vertices carrying marks after pruning, so $e\le s$ when $h=0$. Read both sides of a chain from the same end, irrespective of the face directions. Since rows are glued to rows and columns to columns, the corresponding steps have equal increments. The two height paths are therefore
+Fix a diagram $\leansymbol{ribbon-marked-reduced-class}{(\Gamma,\zeta)}$ with $e$ edges and excess $h$. Here we include cycles by retaining just the vertices carrying marks after pruning, so $e\le s$ when $h=0$. Read both sides of a chain from the same end, irrespective of the face directions. Since rows are glued to rows and columns to columns, the corresponding steps have equal increments. The two height paths are therefore
 \[ x_0,\ldots,x_L \qquad\text{and}\qquad x_0+d,\ldots,x_L+d. \]
 For $d=0$ we recover the edge kernel in \eqref{eq:edge-path-sum}. If $d\ne0$, each path misses at least one of $0,K$. This gives the extra decay needed below.
 
-Fix the first and last steps on both sides of each chain. The steps on the two sides are paired in order, even when both sides belong to the same face. Thus the paths and corner trees recover the pairing as in Proposition~\ref{prop:reconstruction}. Each corner factor in \eqref{eq:corner-full} depends only on the two steps at that corner. We use $z_r\partial_{z_r}C_\sigma$ at the mark on face $r$ and assign each unmarked diagram corner to the side following it as in Section~\ref{sec:sec5}. For side lengths $u,v$ the chain coefficient, multiplied by $\lambda_K^{-(u+v)}$, is bounded by
+Fix the first and last steps on both sides of each chain. The steps on the two sides are paired in order, even when both sides belong to the same face. Thus the paths and corner trees recover the pairing as in Proposition~\ref{prop:reconstruction}. Each corner factor in \eqref{eq:corner-full} depends only on the two steps at that corner. We use $z_r\partial_{z_r}C_\sigma$ at the mark on face $r$ and assign each unmarked diagram corner to the side following it as in Section~\ref{sec:sec5}. For side lengths $u,v$ the chain coefficient, multiplied by $\leansymbol{model-lambda}{\lambda_K}^{-(u+v)}$, is bounded by
 \begin{equation}\label{eq:power-chain}
 \begin{cases}
 CK(u+v+1)^{-3/2},&d=0,\\
@@ -1779,10 +2023,10 @@ CK(u+v+1)^{-3/2},&d=0,\\
 \end{cases}
 \end{equation} for some constant $C>0$. 
 The first bound follows from Lemma~\ref{lem:aggregated-edge-estimates}. To see the second, consider the walk on directed unit steps in $[0,K]$ with transition probabilities
-\[ P_{\alpha\beta}=C_\sigma(\lambda_K^{-1})^2 h_\beta/h_\alpha,\qquad \alpha=(i,j),\quad\beta=(j,k), \]
+\[ P_{\alpha\beta}=C_\sigma(\leansymbol{model-lambda}{\lambda_K}^{-1})^2 h_\beta/h_\alpha,\qquad \alpha=(i,j),\quad\beta=(j,k), \]
 where $\sigma$ is the passage $i,j,k$ and $h_{(i,i\pm1)}=h_{i\pm}$ in \eqref{eq:agg-h-explicit}. All other entries are zero. The row sums are one by \eqref{eq:corner-full}. Starting with $i\to i+1$ or $i\to i-1$, the probability of continuing straight to $K$ or $0$ is respectively $\tau^{K-i-1}/(K-i)$ or $\tau^{i-1}/i$. Both are at least $1/K$. Since the walk turns at the endpoints, it reaches either prescribed endpoint within $2K$ steps with probability at least $K^{-2}$.
 
-Thus the probability of missing that endpoint for $L$ steps is at most $C\exp(-cL/K^3)$. Since $\max h_\alpha/\min h_\alpha\le CK^2$, telescoping gives the bound $CK^2\exp(-cL/K^3)$ for the sum of the squared weights of such paths at $\lambda_K^{-1}$ with a fixed first step. Either path determines the other. Cauchy--Schwarz inequality therefore gives the same bound for the sum of the products of their weights. For each corner, Lemma~\ref{lem:uniform-raney} bounds the probability mass $\lambda_K^{-m}[z^m]C_\sigma(z)/C_\sigma(\lambda_K^{-1})$ by $C(m+1)^{-3/2}$. In a convolution of at most $L$ such factors at $m>0$, one index is at least $m/L$. Thus the convolution is bounded by $CL^{5/2}(m+1)^{-3/2}$, also for $m=0$. Applying this on both sides and summing over $L$ proves \eqref{eq:power-chain}.
+Thus the probability of missing that endpoint for $L$ steps is at most $C\exp(-cL/K^3)$. Since $\max h_\alpha/\min h_\alpha\le CK^2$, telescoping gives the bound $CK^2\exp(-cL/K^3)$ for the sum of the squared weights of such paths at $\leansymbol{model-lambda}{\lambda_K}^{-1}$ with a fixed first step. Either path determines the other. Cauchy--Schwarz inequality therefore gives the same bound for the sum of the products of their weights. For each corner, Lemma~\ref{lem:uniform-raney} bounds the probability mass $\leansymbol{model-lambda}{\lambda_K}^{-m}[z^m]\leansymbol{local-corner-factor}{C_\sigma(z)}/C_\sigma(\leansymbol{model-lambda}{\lambda_K}^{-1})$ by $C(m+1)^{-3/2}$. In a convolution of at most $L$ such factors at $m>0$, one index is at least $m/L$. Thus the convolution is bounded by $CL^{5/2}(m+1)^{-3/2}$, also for $m=0$. Applying this on both sides and summing over $L$ proves \eqref{eq:power-chain}.
 
 Let $J$ be the set of chains with $d\ne0$. In every additional pairing $|J|\ge1$. By \eqref{eq:power-chain} these chains have the same decay as the regular edges in Section~\ref{sec:sec5}. Hence \eqref{eq:marked-bound}, \eqref{eq:ft-split-side} and Lemma~\ref{lem:ft-convolution} bound the additional contribution for fixed $J$ by
 \[ (CK)^{C(e+s)}N^{-h}\prod_{r=1}^s\binom{n_r+\beta_r-1}{n_r},\qquad
@@ -1795,7 +2039,7 @@ Thus for fixed $K$ the additional contribution is $O_{\Gamma,s,K}(p^{-1/2})$. Fo
 \emph{Summation over diagrams.} For $1\le h\le Kp$, the binomial estimate in the proof of Theorem~\ref{thm:ft-uniform-tail} bounds the product of binomial coefficients by $C^h p^{-s}(1+p/h)^{3h/2+s-1/2}$. Using $1+p/h\le(K+1)p/h$, $e\le3h+s$ and Lemma~\ref{lem:ft-count}, we bound the sum over all diagrams and nonempty $J$, including cycles, by
 \[ \frac{(CK)^C}{\sqrt p}\left(1+\sum_{h\ge1}\Big(\frac{(CK)^C}{\sqrt h}\Big)^h\right)
 \le \frac{\exp\{(CK)^C\}}{\sqrt p}=o(1). \]
-Here $C$ depends only on $s,\tau_1,\tau_2$, and we used $\sum_{h\ge0}A^h/\sqrt{h!}\le\sqrt2\exp(A^2)$ and $K=(\log N)^{o(1)}$. The same argument applies to every subset of the traces. The normalized cumulants for $P_N$ are uniformly bounded by the proof of Theorem~\ref{thm:main}, so \eqref{eq:moment-cumulant} gives the result.
+Here $C$ depends only on $s,\tau_1,\tau_2$, and we used $\sum_{h\ge0}A^h/\sqrt{h!}\le\sqrt2\exp(A^2)$ and $K=(\log N)^{o(1)}$. The same argument applies to every subset of the traces. The normalized cumulants for $\leansymbol{model-product-matrix}{P_N}$ are uniformly bounded by the proof of Theorem~\ref{thm:main}, so \eqref{eq:moment-cumulant} gives the result.
 \end{proof}
 
 \subsection{Mixed products associated with a single word}\label{sec:single-word}
@@ -1811,7 +2055,7 @@ If    \(K\) is fixed, or
 \]
 Further, for  $s_1\ge\cdots\ge s_N$ as  the singular values of $P_w$,
 \[ \left(\frac{2(K+1)}{K}\right)^{1/3}\left(\frac NK\right)^{2/3}
-\left(\frac{s_1^2}{\lambda_K}-1,\ldots,\frac{s_k^2}{\lambda_K}-1\right) \]
+\left(\frac{s_1^2}{\leansymbol{model-lambda}{\lambda_K}}-1,\ldots,\frac{s_k^2}{\leansymbol{model-lambda}{\lambda_K}}-1\right) \]
 converges in distribution to the $k$ largest points of the GOE Airy point process in decreasing order. 
 \end{theorem}
 
@@ -1863,7 +2107,7 @@ At that stage, ChatGPT-5.6 was unable to extend the proof to real  Gaussian case
 The authors isolated the transfer-matrix method from the complex proof and rewrote the argument using polygon gluings and diagram functions from the moment method used in~\cite{LZ25,LZ26}. This led to the proof for products of real Gaussian matrices. The authors also proposed using Raney numbers to count the attached trees and estimate the coefficients of the edge kernel. 
 The authors take full responsibility for the proofs and all mathematical content of this paper.
 
-The author also uses AI to generate Lean verification of this paper. The website is available at \url{https://ginibre-products-paper.zouguangyi2001.chatgpt.site/}.
+The author also uses AI to generate Lean verification of this paper. The website is available at \url{https://the8ravo.github.io/ginibre-products-lean/}.
 
 \section*{Acknowledgments}
 We thank Xiuning Chen, Ruohan Geng, Yandong Gu, Hui Xiao, and Yuanyuan Xu for

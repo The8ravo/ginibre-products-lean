@@ -1045,6 +1045,51 @@
   },
   {
     "file": "GinibreProducts/Ribbon/Flags.lean",
+    "name": "FlagMap",
+    "labels": [
+      "def:real-ginibre-ribbon"
+    ],
+    "role": "definition",
+    "note": "The manuscript uses the graph embedded in a surface definition in LZ25, Definition 2.1. FlagMap is the three-involution combinatorial representation of vertex, edge and face incidence and edge gluing data, including twists. traceFiniteOrientedRibbon records the original face boundary directions, and traceVertexLevel gives the vertex colors in Fin (K + 1). These are definition-level combinatorial counterparts; the listed declarations do not classify arbitrary surface embeddings or prove a topological equivalence. The surface may be disconnected or nonorientable. Distinct face sides and corner visits remain distinct even when they lie on the same face or vertex.",
+    "statementLabels": [
+      "def:real-ginibre-ribbon"
+    ],
+    "statementNotes": {
+      "def:real-ginibre-ribbon": "The flag presentation records incidence, edge twists and the face data. The trace graph supplies the oriented flag map and vertex levels."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TracePruning.lean",
+    "name": "traceFiniteOrientedRibbon",
+    "labels": [
+      "def:real-ginibre-ribbon"
+    ],
+    "role": "definition",
+    "note": "The manuscript uses the graph embedded in a surface definition in LZ25, Definition 2.1. FlagMap is the three-involution combinatorial representation of vertex, edge and face incidence and edge gluing data, including twists. traceFiniteOrientedRibbon records the original face boundary directions, and traceVertexLevel gives the vertex colors in Fin (K + 1). These are definition-level combinatorial counterparts; the listed declarations do not classify arbitrary surface embeddings or prove a topological equivalence. The surface may be disconnected or nonorientable. Distinct face sides and corner visits remain distinct even when they lie on the same face or vertex.",
+    "statementLabels": [
+      "def:real-ginibre-ribbon"
+    ],
+    "statementNotes": {
+      "def:real-ginibre-ribbon": "The flag presentation records incidence, edge twists and the face data. The trace graph supplies the oriented flag map and vertex levels."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/TraceLevels.lean",
+    "name": "traceVertexLevel",
+    "labels": [
+      "def:real-ginibre-ribbon"
+    ],
+    "role": "definition",
+    "note": "The manuscript uses the graph embedded in a surface definition in LZ25, Definition 2.1. FlagMap is the three-involution combinatorial representation of vertex, edge and face incidence and edge gluing data, including twists. traceFiniteOrientedRibbon records the original face boundary directions, and traceVertexLevel gives the vertex colors in Fin (K + 1). These are definition-level combinatorial counterparts; the listed declarations do not classify arbitrary surface embeddings or prove a topological equivalence. The surface may be disconnected or nonorientable. Distinct face sides and corner visits remain distinct even when they lie on the same face or vertex.",
+    "statementLabels": [
+      "def:real-ginibre-ribbon"
+    ],
+    "statementNotes": {
+      "def:real-ginibre-ribbon": "The flag presentation records incidence, edge twists and the face data. The trace graph supplies the oriented flag map and vertex levels."
+    }
+  },
+  {
+    "file": "GinibreProducts/Ribbon/Flags.lean",
     "name": "halfedgeSetoid",
     "labels": [
       "def:corners"
@@ -1585,12 +1630,57 @@
   },
   {
     "file": "GinibreProducts/Estimates/MarkedCornerCoefficients.lean",
+    "name": "marked_corner_coefficient_atom_bound",
+    "labels": [
+      "lem:uniform-raney"
+    ],
+    "role": "component",
+    "note": "Uniform marked-corner coefficients: the upper bound includes its possible degree-one atom and keeps d/(K+1); the asymptotic has explicit relative error at most 40/m for m>=2, uniformly in K, shift and corner exponent.",
+    "statementLabels": [
+      "lem:uniform-raney"
+    ],
+    "statementNotes": {
+      "lem:uniform-raney": "The formal marked-side/corner estimates include the coefficient at zero and the positive-degree relative asymptotic, in their own normalization."
+    }
+  },
+  {
+    "file": "GinibreProducts/Estimates/MarkedCornerCoefficients.lean",
     "name": "marked_sideFactor_coefficient_atom_bound",
     "labels": [],
     "role": "component",
     "note": "Uniform marked-corner coefficients: the upper bound includes its possible degree-one atom and keeps d/(K+1); the asymptotic has explicit relative error at most 40/m for m>=2, uniformly in K, shift and corner exponent.",
     "statementLabels": [],
     "statementNotes": {}
+  },
+  {
+    "file": "GinibreProducts/Estimates/MarkedCornerAsymptotic.lean",
+    "name": "marked_shifted_fuss_coefficient_relative_error_own_index",
+    "labels": [
+      "lem:uniform-raney"
+    ],
+    "role": "component",
+    "note": "Uniform marked-corner coefficients: the upper bound includes its possible degree-one atom and keeps d/(K+1); the asymptotic has explicit relative error at most 40/m for m>=2, uniformly in K, shift and corner exponent.",
+    "statementLabels": [
+      "lem:uniform-raney"
+    ],
+    "statementNotes": {
+      "lem:uniform-raney": "The formal marked-side/corner estimates include the coefficient at zero and the positive-degree relative asymptotic, in their own normalization."
+    }
+  },
+  {
+    "file": "GinibreProducts/Estimates/MarkedCornerAsymptotic.lean",
+    "name": "marked_sideFactor_coefficient_relative_error",
+    "labels": [
+      "lem:uniform-raney"
+    ],
+    "role": "component",
+    "note": "Uniform marked-corner coefficients: the upper bound includes its possible degree-one atom and keeps d/(K+1); the asymptotic has explicit relative error at most 40/m for m>=2, uniformly in K, shift and corner exponent.",
+    "statementLabels": [
+      "lem:uniform-raney"
+    ],
+    "statementNotes": {
+      "lem:uniform-raney": "The formal marked-side/corner estimates include the coefficient at zero and the positive-degree relative asymptotic, in their own normalization."
+    }
   },
   {
     "file": "GinibreProducts/Decorations/CriticalCornerMatrix.lean",

@@ -1,13 +1,13 @@
 {
   "status": "passed",
-  "originalSha256": "42be285ab967e051c6ca508e7d2b9dd7a0646a5a6975f2a5099ad39403544336",
-  "annotatedSha256": "6e49fc7508342878cb2d2d9c78dd066b1ffd4bf20c281fae0dba694df5aaea35",
-  "recoveredOriginalSha256": "42be285ab967e051c6ca508e7d2b9dd7a0646a5a6975f2a5099ad39403544336",
+  "originalSha256": "769f74769c48ea94c11a185c21fb59c6f0edba7db576439c6c7a62ca871e26bf",
+  "annotatedSha256": "24609bd91cce34f3504e143236b087bbb732145f7ffeada99cc597ef1d2d76b4",
+  "recoveredOriginalSha256": "769f74769c48ea94c11a185c21fb59c6f0edba7db576439c6c7a62ca871e26bf",
   "originalRecoveredExactly": true,
   "byteExactRecovery": true,
   "mathematicalContentChanged": false,
   "statementCount": 31,
-  "annotationCount": 103,
+  "annotationCount": 109,
   "statements": [
     {
       "id": "thm:main",
@@ -29,7 +29,11 @@
     {
       "id": "def:real-ginibre-ribbon",
       "number": "2.1",
-      "references": []
+      "references": [
+        "GinibreProducts.Ribbon.FlagMap",
+        "GinibreProducts.Ribbon.traceFiniteOrientedRibbon",
+        "GinibreProducts.Ribbon.traceVertexLevel"
+      ]
     },
     {
       "id": "def:corners",
@@ -179,7 +183,10 @@
       "number": "4.2",
       "references": [
         "GinibreProducts.uniform_fuss_power_estimates",
-        "GinibreProducts.normalizedFussPowerCoefficient_eq_binomial"
+        "GinibreProducts.normalizedFussPowerCoefficient_eq_binomial",
+        "GinibreProducts.marked_corner_coefficient_atom_bound",
+        "GinibreProducts.marked_shifted_fuss_coefficient_relative_error_own_index",
+        "GinibreProducts.marked_sideFactor_coefficient_relative_error"
       ]
     },
     {

@@ -15,12 +15,12 @@ from generate_paper import PaperParser, SCRIPT_DIR, SITE_DIR
 from navigation_links import load_navigation, strip_navigation_annotations, symbol_calls
 from annotate_manuscript import remove_annotations
 
-SITE_URL = "https://ginibre-products-paper.zouguangyi2001.chatgpt.site/"
+SITE_URL = "https://the8ravo.github.io/ginibre-products-lean/"
 PREAMBLE = r"""
 % BEGIN LEAN NAVIGATION MACROS (annotation only)
-\providecommand{\leansymbol}[2]{\href{https://ginibre-products-paper.zouguangyi2001.chatgpt.site/\#symbol-#1}{#2}}
+\providecommand{\leansymbol}[2]{\href{https://the8ravo.github.io/ginibre-products-lean/\#symbol-#1}{#2}}
 \providecommand{\leanequation}[1]{%
-  \par\noindent{\scriptsize\hfill\href{https://ginibre-products-paper.zouguangyi2001.chatgpt.site/\#equation-#1}{Lean correspondence\ifcsname r@#1\endcsname\ (\ref*{#1})\fi}}\par}
+  \par\noindent{\scriptsize\hfill\href{https://the8ravo.github.io/ginibre-products-lean/\#equation-#1}{Lean correspondence\ifcsname r@#1\endcsname\ (\ref*{#1})\fi}}\par}
 % END LEAN NAVIGATION MACROS
 """
 

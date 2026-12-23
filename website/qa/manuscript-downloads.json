@@ -1,13 +1,12 @@
 {
   "status": "passed",
-  "texSha256": "6e49fc7508342878cb2d2d9c78dd066b1ffd4bf20c281fae0dba694df5aaea35",
-  "archiveSha256": "5c36244c382187032871463a9f357bbeee2e216023c4ae3c57bca0f2e1a4d111",
+  "texSha256": "3844f4efdf2ae871588645aab64b4065b49b15793260f0b72b65d2dd805e90a8",
+  "archiveSha256": "0680b0b6bd0a12b0d60c7a852db189e353362a5e99444f982ed84bbbedb8d8c3",
   "members": {
-    "product RMT.tex": "6e49fc7508342878cb2d2d9c78dd066b1ffd4bf20c281fae0dba694df5aaea35",
+    "product RMT.tex": "3844f4efdf2ae871588645aab64b4065b49b15793260f0b72b65d2dd805e90a8",
     "figures/color-path.pdf": "42f389cc738619f1d87229814f27551b2cc60732b1033a19c2b5825680736ffe",
     "figures/color-path.svg": "39b9994878c054f4c3de7c4283e629463492cc54f59e23ac0812237a3514bb50",
     "figures/corner-factors.pdf": "4bbbc2a6ed85c9349c17de5434fcd9c018146c1d29db635e8f58ba218c25a5ae",
-    "figures/corner-factors.svg": "51dfa2df8ee8e3f22ebcd19c23ef1d72ae95dde964a58a26ca5cf437d4251b4b",
     "figures/corner-slots-full.svg": "1cd4e672cf004d8d03bc37620503c20b38ca920974d0bb59c8069b87a0fabf9c",
     "figures/cycle-root-factors.pdf": "106ae8f86beaf223357aac6823dc2e417c307bd332f18ddc5dbadfbc18a1965d",
     "figures/cycle-root-factors.svg": "80baba3cab37e0c5c8ca0e1603458da314028388e4f33520dc0719ba9903cf21",
@@ -29,7 +28,6 @@
     "figures/wick-data.svg": "fdf7e56023d28a28738ba66ca695179c4874ab7b7689424677485614e21eb558",
     "figures/wick-example.svg": "8c6ea60ba1145b38b2fea0ebfe2f8d5695c1a9a1ab520c1ff550135afff65519",
     "figures/wick-gluing.pdf": "bc86451b906650c19759bf08501d764125074bc8a68210facc3e6baa356710e0",
-    "figures/wick-gluing.svg": "51828f8a4ee66536ee55d7c62b4a726a8add04972ee5b35368d32aa2f961b499",
     "README.txt": "74d69b3f662775abc0fbbeb0a30772ceb63227577c1b145bb5b3b20ce76c0a10"
   },
   "requiredTexInputs": [],
