@@ -574,7 +574,7 @@ class PaperParser:
                                      _candidateStatementUid=(self.latest_statement or {}).get("_uid"))
                     node["children"] = self.parse_flow(body_start, body_end)
                     nodes.append(node)
-                elif env == "samepage":
+                elif env in {"samepage", "quote"}:
                     nodes.extend(self.parse_flow(body_start, body_end))
                 elif env == "abstract":
                     node = self.node("abstract", i, stop, children=self.parse_flow(body_start, body_end))

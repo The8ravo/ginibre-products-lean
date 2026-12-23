@@ -32,6 +32,9 @@
 \definecolor{gpGray}{HTML}{576D7C}
 \definecolor{gpPale}{HTML}{E1EFF5}
 \definecolor{gpSand}{HTML}{FBEBD9}
+\definecolor{traceX1}{HTML}{165DAB}
+\definecolor{traceX2}{HTML}{BD4F10}
+\definecolor{traceX3}{HTML}{007C57}
 \tikzset{
   gp/.style={x=1cm,y=1cm,font=\small,text=gpInk,draw=gpInk,line cap=round,line join=round,line width=.8pt,>=Stealth,
     every node/.style={inner sep=1.5pt,outer sep=0pt}},
@@ -111,7 +114,7 @@ and in free probability \cite{MS17,TV04}.
 
 \textbf{Many factors with fixed matrix size.}
 The study of products of random matrices begins with Bellman \cite{Bellman54}
-and the classical paper of Furstenberg and Kesten \cite{FK60}. For i.i.d.\
+and the classical paper of Furstenberg and Kesten \cite{FK60}. For i.i.d.
 random matrices of fixed size \(N\), the Furstenberg--Kesten law of large
 numbers shows that the largest Lyapunov exponent exists almost surely as the
 number of factors \(K\to\infty\). Oseledets' multiplicative ergodic theorem
@@ -166,7 +169,7 @@ fluctuations for products of invariant random matrices \cite{GS22}; limit
 shapes, Gaussian global fluctuations, and critical local limits interpolating
 between Airy and deterministic configurations in \(\beta\)-Jacobi product
 processes \cite{Ahn22,AP23}; and non-asymptotic and Lyapunov
-estimates for real Ginibre and i.i.d.\ products \cite{HP21,HJ25}. These results point to a common phase transition in random matrix products and other probabilistic models.
+estimates for real Ginibre and i.i.d. products \cite{HP21,HJ25}. These results point to a common phase transition in random matrix products and other probabilistic models.
 
 Less is known about local statistics for products of real random matrices, even for real Ginibre products.
 Liu, Wang and Wang \cite[Section~3.5, Question~2]{LWW23} asked whether real
@@ -320,10 +323,6 @@ The two Kronecker deltas in \eqref{eq:wick-deltas} equate the row indices and th
  0,1,\ldots,K-1,K,K-1,\ldots,1,0,
 \]
 where the final $0$ for $t$ is the initial $0$ for $t'$. The side $(t,a,\epsilon)$ has color $a$. Its \emph{matrix arrow} points from the row index of $X_a$ to its column index, hence from color $a-1$ to color $a$.
-
-\definecolor{traceX1}{HTML}{165DAB}
-\definecolor{traceX2}{HTML}{BD4F10}
-\definecolor{traceX3}{HTML}{007C57}
 
 \begin{figure}[htbp]
 \centering
@@ -1559,7 +1558,6 @@ Introduce
   T_{N,w}({\bf{n}})=\prod_{j=1}^s \Tr \Big(\frac{P_w P_{w}^\top }{\lambda_K}\Big)^{n_j},
   \quad
   \lambda_K=\frac{(K+1)^{K+1}}{K^K}.
-  \label{eq:normalization}
 \end{align}
 Our primary goal in this
  secttion is to establish  some  comparison theorem  between different word-product models.
@@ -1662,13 +1660,13 @@ in essentially the same way as in the independent-product model.
 For the word-product model in \eqref{wordproduct}, in both the complex and
 quaternionic cases, our main theorems  remain valid.
 
-\subsection{Products of i.i.d.\ random matrices with symmetric subgaussian entries}
+\subsection{Products of i.i.d. random matrices with symmetric subgaussian entries}
 
-For fixed \(K\), the mixed moments of the i.i.d.\ model are bounded above by
+For fixed \(K\), the mixed moments of the i.i.d. model are bounded above by
 those of a larger Wishart matrix \cite{Sos02}, an argument arising from
 extensive discussions between Yandong Gu and Liu. Combining this bound with the
 Tracy--Widom law already established for the word-product model yields the same
-conclusion in the i.i.d.\ case. The same approach should work when \(K\) grows
+conclusion in the i.i.d. case. The same approach should work when \(K\) grows
 slowly, as in the present paper.
 
 \section*{AI disclosure}
@@ -1679,13 +1677,14 @@ At that stage, ChatGPT-5.6 was unable to extend the proof to real  Gaussian case
 The authors isolated the transfer-matrix method from the complex proof and rewrote the argument using polygon gluings and diagram functions from the moment method used in~\cite{LZ25,LZ26}. This led to the proof for products of real Gaussian matrices. The authors also proposed using Raney numbers to count the attached trees and estimate the coefficients of the edge kernel.
 The authors take full responsibility for the proofs and all mathematical content of this paper.
 
+The author also uses AI to generate Lean verification of this paper. The website is available at \url{https://ginibre-products-paper.zouguangyi2001.chatgpt.site/}.
+
 \section*{Acknowledgments}
 We thank Xiuning Chen, Ruohan Geng, Yandong Gu, Hui Xiao, and Yuanyuan Xu for
 valuable discussions. We especially cherish the memory of Y. Gu. This work was
 supported by the National Natural Science Foundation of China under Grant
 No.~ \#12371157.
 
-\small
 \begin{thebibliography}{99}
 \setlength{\itemsep}{2pt plus 1pt minus .5pt}
 

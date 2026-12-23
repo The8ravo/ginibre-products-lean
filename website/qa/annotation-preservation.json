@@ -1,13 +1,13 @@
 {
   "status": "passed",
-  "originalSha256": "dceff9f96ca9c1b2e79200a06a14bfdd61e4854f899988aca95f3401ae75131a",
-  "annotatedSha256": "5337e304ba7ca38bce6913608aad662a8780b546fb5e813c8eed213024579bc4",
-  "recoveredOriginalSha256": "dceff9f96ca9c1b2e79200a06a14bfdd61e4854f899988aca95f3401ae75131a",
+  "originalSha256": "42be285ab967e051c6ca508e7d2b9dd7a0646a5a6975f2a5099ad39403544336",
+  "annotatedSha256": "6e49fc7508342878cb2d2d9c78dd066b1ffd4bf20c281fae0dba694df5aaea35",
+  "recoveredOriginalSha256": "42be285ab967e051c6ca508e7d2b9dd7a0646a5a6975f2a5099ad39403544336",
   "originalRecoveredExactly": true,
   "byteExactRecovery": true,
   "mathematicalContentChanged": false,
-  "statementCount": 28,
-  "annotationCount": 109,
+  "statementCount": 31,
+  "annotationCount": 103,
   "statements": [
     {
       "id": "thm:main",
@@ -27,13 +27,9 @@
       ]
     },
     {
-      "id": "def:ribbon",
+      "id": "def:real-ginibre-ribbon",
       "number": "2.1",
-      "references": [
-        "GinibreProducts.Ribbon.FlagMap",
-        "GinibreProducts.Ribbon.traceFiniteOrientedRibbon",
-        "GinibreProducts.Ribbon.traceVertexLevel"
-      ]
+      "references": []
     },
     {
       "id": "def:corners",
@@ -147,8 +143,13 @@
       "references": []
     },
     {
-      "id": "prop:reconstruction",
+      "id": "paper-statement-202",
       "number": "3.6",
+      "references": []
+    },
+    {
+      "id": "prop:reconstruction",
+      "number": "3.7",
       "references": [
         "GinibreProducts.Ribbon.natCard_pointedCornerContourAtPeaks",
         "GinibreProducts.Limits.RetainedGraphIntegral.weightedMarkedCorner_eq_derivative",
@@ -178,10 +179,7 @@
       "number": "4.2",
       "references": [
         "GinibreProducts.uniform_fuss_power_estimates",
-        "GinibreProducts.normalizedFussPowerCoefficient_eq_binomial",
-        "GinibreProducts.marked_corner_coefficient_atom_bound",
-        "GinibreProducts.marked_shifted_fuss_coefficient_relative_error_own_index",
-        "GinibreProducts.marked_sideFactor_coefficient_relative_error"
+        "GinibreProducts.normalizedFussPowerCoefficient_eq_binomial"
       ]
     },
     {
@@ -284,6 +282,16 @@
         "GinibreProducts.ActualCycleCounts.oneFaceCycleCount_eq_annularSum",
         "GinibreProducts.oneFaceCycleTerm_error"
       ]
+    },
+    {
+      "id": "prop:power-comparison",
+      "number": "7.1",
+      "references": []
+    },
+    {
+      "id": "thm:single-word",
+      "number": "7.2",
+      "references": []
     }
   ]
 }

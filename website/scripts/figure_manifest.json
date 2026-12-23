@@ -2,43 +2,59 @@
   "figures": {
     "trace-word": {
       "src": "figures/trace-word.svg",
-      "alt": "The twelve sides of a trace polygon for Q_N squared follow the vertex colors zero, one, two, three, two, one twice. Matrix arrows point toward the higher color. The first color-three corner is starred."
+      "alt": "A trace polygon for K = 3 and n_1 = 2. The solid arrows are the matrix arrows and the dashed arrows show the boundary walk. The star marks the corner between the sides (1,3,+) and (1,3,-)."
     },
-    "wick-gluing": {
-      "src": "figures/wick-gluing.svg",
-      "alt": "Three panels distinguish blue matrix arrows from black face arrows. The arrows agree on a plus edge and disagree on a minus edge. Opposite-sign and same-sign gluings align matrix arrows and identify endpoints of the same color."
+    "wick-data": {
+      "src": "figures/wick-data.svg",
+      "alt": "Wick gluing for two sides of color a. The matrix arrows must agree after gluing. The two boundary walks run in opposite directions in (a) and in the same direction in (b)."
+    },
+    "wick-example": {
+      "src": "figures/wick-example.svg",
+      "alt": "In (a) dashed curves join paired sides. Each pair gives the edge with the same letter in (b). From the star, the clockwise boundary walk in (b) reads C B D D E F F E A A B C, as in (a). The seven free indices and six covariance factors give N to the seventh minus sixth power, equal to N."
     },
     "ribbon-corners": {
       "src": "figures/ribbon-corners.svg",
-      "alt": "A three-valent ribbon vertex shows its three half-edges and three corners. A separate tree with three arms has one face whose boundary visits its central vertex three times."
+      "alt": "The corners c1, c2, c3 lie between consecutive half-edges. In (b) the boundary of a single face visits the vertex of color 2 three times, once at each corner."
     },
     "reduction": {
       "src": "figures/reduction.svg",
-      "alt": "Three drawings show the original graph, the graph after pruning its trees, and the diagram after suppressing the unmarked degree-two vertices. The orange mark moves to its root corner and the marked degree-two vertex survives."
+      "alt": "Pruning moves the mark on the upper tree to its root corner. The other two marks stay at the vertices of degree three. Of the nine degree-two vertices in (b), only the marked one survives. Throughout, h equals the number of edges minus vertices, equal to one."
     },
     "first-path-full": {
       "src": "figures/first-path-full.svg",
-      "alt": "A path ascends from color zero to color three. Four dashed tree slots lie on the return side, and the color-three corner contributes a factor z."
+      "alt": "Cutting the three edges of the first ascent leaves four rooted trees. Each dashed triangle contributes G_3 of z, so the nonempty trees contribute z times G_3 of z to the fourth power."
     },
-    "corner-factors": {
-      "src": "figures/corner-factors.svg",
-      "alt": "Three panels show a monotone passage with one tree slot, a lower turn with a path to color zero, and an upper turn with a path to color K. Each slot contributes G_K of z, and the color-K corner contributes an additional z."
+    "corner-slots-full": {
+      "src": "figures/corner-slots-full.svg",
+      "alt": "The three passages for K = 3. Arrows follow the boundary walk. Each triangle contributes G_3 of z. The forced path in (c) reaches color 3, giving the extra factor z."
+    },
+    "mark-visits": {
+      "src": "figures/mark-visits.svg",
+      "alt": "For K = 2 the walk 0,1,2,1,0,1,2,1,0 visits the same vertex of color 2 twice. Both choices of mark give the same corner after pruning."
     },
     "color-path": {
       "src": "figures/color-path.svg",
-      "alt": "The colors along a chain for K equals two are one, zero, one, two, one, zero, one, zero, one. Both outward endpoint states are one to zero. Labeled internal turns show the weights from their two corners."
+      "alt": "For K = 2 each internal vertex contributes two corner factors. Multiplying the seven weights gives the contribution (z1 z2) squared times (f g) to the eighth power to E_11."
+    },
+    "leaf-chain": {
+      "src": "figures/leaf-chain.svg",
+      "alt": "For K = 2 the walk in (a) takes four steps from A to B and eight back, including the excursion to the right of B. In (b) the two new leaves determine a chain contributing to the coefficient of z1 z2 squared in E_11."
     },
     "vertex-matrix": {
       "src": "figures/vertex-matrix.svg",
-      "alt": "An unmarked degree-three vertex has three factors B_c. A degree-two vertex has one marked corner contributing B_c squared and one unmarked corner contributing B_c."
+      "alt": "Summing over the endpoint signs in cyclic order gives the same trace in both cases. At the marked corner, B_c squared replaces B_c."
     },
     "ft-polytope": {
       "src": "figures/ft-polytope.svg",
-      "alt": "A triangle shows the nonnegative lengths y_1, y_2 and q_r equals x_r minus y_1 minus y_2. Its darker inset has all three lengths at least eta."
+      "alt": "For a face with two sides of lengths y1 and y2, the mark accounts for q_r equal to x_r minus y1 minus y2. The darker triangle is the region where y1, y2 and q_r are all at least eta."
+    },
+    "matching-insertion": {
+      "src": "figures/matching-insertion.svg",
+      "alt": "The solid edges belong to one pairing and the dashed edges to another. In (b) the common pair {5,6} forms a second cycle. In (c) splitting {4,1} lengthens the original cycle from four to six points."
     },
     "cycle-root-factors": {
       "src": "figures/cycle-root-factors.svg",
-      "alt": "An annular neighborhood has two boundary circuits, each going around the cycle once. A Möbius neighborhood has one boundary circuit, going around the cycle twice."
+      "alt": "Identify endpoints with the same letter. In (a) the top boundary goes around the core once, and the bottom boundary has two possible directions. In (b) the top side continues along the bottom side, so one boundary goes around the core twice."
     }
   }
 }
