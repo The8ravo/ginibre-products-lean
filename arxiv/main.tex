@@ -64,152 +64,149 @@
 \maketitle
 
 \begin{abstract}
-Consider a product of $K$ independent $N\times N$ real Ginibre matrices. For $K=o(N)$, we prove that after centering and scaling the $k$ largest squared singular values converge jointly to the $k$ largest points of the GOE Airy point process.
-In particular, the largest singular value exhibits GOE
-Tracy--Widom fluctuations.
-The proof compares mixed trace moments of high powers for general \(K\) with those for \(K=1\).
+Consider a product of $K$ independent $N\times N$ real Ginibre matrices. For $K=o(N)$, we
+prove that after centering and scaling the $k$ largest squared singular values converge
+jointly to the $k$ largest points of the GOE Airy point process. In particular, the
+largest singular value exhibits GOE Tracy--Widom fluctuations. The proof compares mixed
+trace moments of high powers for general \(K\) with those for \(K=1\).
 \end{abstract}
 
-\noindent\textbf{Keywords.} Products of random matrices; real Ginibre matrices; singular values; GOE edge statistics; Tracy--Widom law; high moments; ribbon graphs.
+\noindent\textbf{Keywords.} Products of random matrices; real Ginibre matrices;
+Tracy--Widom law; high moments; ribbon graphs.
 \par\noindent\textbf{2020 Mathematics Subject Classification.} 60B20; 05C30; 60F05.
 
 \section{Introduction and main results}\label{sec:introduction}
 
- Limit theorems for random matrices have developed largely along two separate
-lines of research since the 1950s, reflecting different underlying questions.
-The \emph{Wigner line} \cite{wigner1955characteristic,wigner1958distribution}
-concerns the global and local spectral statistics of a single large random
-matrix in the limit \(N\to\infty\). The
-\emph{Furstenberg--Kesten line} \cite{Bellman54,FK60} concerns the asymptotic
-growth of products of random matrices as the number of factors \(K\to\infty\),
-with emphasis on laws of large numbers and central limit theorems for norms and
-Lyapunov exponents.
+Limit theorems for random matrices have developed largely along two separate lines of
+research since the 1950s, reflecting different underlying questions. The \emph{Wigner
+line} \cite{wigner1955characteristic,wigner1958distribution} concerns the global and local
+spectral statistics of a single large random matrix in the limit \(N\to\infty\). The
+\emph{Furstenberg--Kesten line} \cite{Bellman54,FK60} concerns the asymptotic growth of
+products of random matrices as the number of factors \(K\to\infty\), with emphasis on laws
+of large numbers and central limit theorems for norms and Lyapunov exponents.
 
-These two lines meet in the study of a random matrix product
-\(
-  P_N=X_1\cdots X_K,
-\)
-where \(X_1,\ldots,X_K\) are independent \(N\times N\) random matrices. Such
-products interpolate between three classical regimes: limit theorems in
-probability theory (\(N=1\), \(K\to\infty\)), Lyapunov exponents in dynamical
-systems (fixed \(N\), \(K\to\infty\)), and random-matrix universality (fixed
-\(K\), \(N\to\infty\)). Depending on the regime, local singular-value
-statistics exhibit either Gaussian or random-matrix universality.
+These two lines meet in the study of a random matrix product \( P_N=X_1\cdots X_K, \)
+where \(X_1,\ldots,X_K\) are independent \(N\times N\) random matrices. Such products
+interpolate between three classical regimes: limit theorems in probability theory
+(\(N=1\), \(K\to\infty\)), Lyapunov exponents in dynamical systems (fixed \(N\),
+\(K\to\infty\)), and random-matrix universality (fixed \(K\), \(N\to\infty\)). Depending
+on the regime, local singular-value statistics exhibit either Gaussian or random-matrix
+universality.
 
-Recent progress unifies the Wigner and Furstenberg--Kesten lines through the
-double limit \(N\to\infty\), \(K\to\infty\), and raises new questions
-concerning double-scaling limits, critical transitions and local spectral statistics.
+Recent progress unifies the Wigner and Furstenberg--Kesten lines through the double limit
+\(N\to\infty\), \(K\to\infty\), and raises new questions concerning double-scaling limits,
+critical transitions and local spectral statistics.
 
 \subsection{Three regimes of random matrix products}\label{sec:introduction1-1}
-Products of random matrices arise naturally in several areas. Both in dynamical systems and in random neural networks, by the chain rule, the derivative of a composition of \(K\) smooth
-random maps is a product of \(K\) random Jacobian matrices
-\cite{Oseledets68}, \cite{DHSSY26,PS23}. In Schr\"odinger operator theory and the
-one-dimensional Anderson model, iterating the eigenvalue equation yields a
-product of random transfer matrices \cite{BL85,Bucaj19,Ducatez19}; related
-models also appear in statistical physics, including disordered and chaotic
-dynamical systems \cite{CPV93}. Random walks on matrix groups form another
-natural source \cite{BQ16-2,BQ16,LP82}. Products of random
-matrices also serve as models in wireless communication such as MIMO networks
-and in free probability \cite{MS17,TV04}.
+Products of random matrices arise naturally in several areas. Both in dynamical systems
+and in random neural networks, by the chain rule, the derivative of a composition of \(K\)
+smooth random maps is a product of \(K\) random Jacobian matrices \cite{Oseledets68},
+\cite{DHSSY26,PS23}. In Schr\"odinger operator theory and the one-dimensional Anderson
+model, iterating the eigenvalue equation yields a product of random transfer matrices
+\cite{BL85,Bucaj19,Ducatez19}; related models also appear in statistical physics,
+including disordered and chaotic dynamical systems \cite{CPV93}. Random walks on matrix
+groups form another natural source \cite{BQ16-2,BQ16,LP82}. Products of random matrices
+also serve as models in wireless communication such as MIMO networks and in free
+probability \cite{MS17,TV04}.
 
-\textbf{Many factors with fixed matrix size.}
-The study of products of random matrices begins with Bellman \cite{Bellman54}
-and the classical paper of Furstenberg and Kesten \cite{FK60}. For i.i.d.
-random matrices of fixed size \(N\), the Furstenberg--Kesten law of large
-numbers shows that the largest Lyapunov exponent exists almost surely as the
-number of factors \(K\to\infty\). Oseledets' multiplicative ergodic theorem
-then gives the full Lyapunov spectrum \cite{Oseledets68}. Under suitable
-proximality assumptions, a local limit theorem is due to Le Page
-\cite{LP82}; see Benoist--Quint \cite{BQ16} and Grama--Quint--Xiao
-\cite{GramaQuintXiao26} for recent results and further references. For real and complex Gaussian matrix products, the Lyapunov
-exponents are known explicitly \cite{CN84,Forrester13,Newman86}.
+\textbf{Many factors with fixed matrix size.} The study of products of random matrices
+begins with Bellman \cite{Bellman54} and the classical paper of Furstenberg and Kesten
+\cite{FK60}. For i.i.d. random matrices of fixed size \(N\), the Furstenberg--Kesten law
+of large numbers shows that the largest Lyapunov exponent exists almost surely as the
+number of factors \(K\to\infty\). Oseledets' multiplicative ergodic theorem then gives the
+full Lyapunov spectrum \cite{Oseledets68}. Under suitable proximality assumptions, a local
+limit theorem is due to Le Page \cite{LP82}; see Benoist--Quint \cite{BQ16} and
+Grama--Quint--Xiao \cite{GramaQuintXiao26} for recent results and further references. For
+real and complex Gaussian matrix products, the Lyapunov exponents are known explicitly
+\cite{CN84,Forrester13,Newman86}.
 
-\textbf{Fixed number of factors and large matrix size.}
-A different line of work fixes the number of factors \(K\) and lets the matrix
-size \(N\to\infty\). The limiting
-distribution of the squared singular values is the Fuss--Catalan law, whose right endpoint is
-\(\lambda_K=(K+1)^{K+1}/K^K\) \cite{PZ11,FL15}. For complex Ginibre products,
-the squared singular values form a determinantal point process whose
-correlation kernel admits an exact double contour integral
-\cite{AKW13,AIK13,KZ14}. Based on this formula, for fixed \(K\), Liu, Wang and
-Zhang established the GUE Tracy--Widom law \cite{LWZ16}. For further results on products of a fixed number of large random matrices, see
+\textbf{Fixed number of factors and large matrix size.} A different line of work fixes the
+number of factors \(K\) and lets the matrix size \(N\to\infty\). The limiting distribution
+of the squared singular values is the Fuss--Catalan law, whose right endpoint is
+\(\lambda_K=(K+1)^{K+1}/K^K\) \cite{PZ11,FL15}. For complex Ginibre products, the squared
+singular values form a determinantal point process whose correlation kernel admits an
+exact double contour integral \cite{AKW13,AIK13,KZ14}. Based on this formula, for fixed
+\(K\), Liu, Wang and Zhang established the GUE Tracy--Widom law \cite{LWZ16}. For further
+results on products of a fixed number of large random matrices, see
 \cite{AIK13,AKW13,Alexeev10,FL16,KKS16,KS14,KZ14,PS23}.
 
-\textbf{Both number of factors and matrix size grow.}
-Akemann, Burda and Kieburg \cite[Section~5]{ABK14} and Deift \cite{Deift17} asked about products of random matrices in the double limit \(N,K\to\infty\). The two limits do not commute at the level of fluctuations: sending
-\(K\to\infty\) first leads to the Gaussian law, while sending
-\(N\to\infty\) first leads to the Tracy--Widom law. One expects that the
-largest Lyapunov exponent changes from a Gaussian law to a
-Tracy--Widom law \cite{TW94} when \(K\) and \(N\) are scaled
-appropriately.
-This double-limit question has several motivations:
+\textbf{Both number of factors and matrix size grow.} Akemann, Burda and Kieburg
+\cite[Section~5]{ABK14} and Deift \cite{Deift17} asked about products of random matrices
+in the double limit \(N,K\to\infty\). The two limits do not commute at the level of
+fluctuations: sending \(K\to\infty\) first leads to the Gaussian law, while sending
+\(N\to\infty\) first leads to the Tracy--Widom law. One expects that the largest Lyapunov
+exponent changes from a Gaussian law to a Tracy--Widom law \cite{TW94} when \(K\) and
+\(N\) are scaled appropriately. This double-limit question has several motivations:
 \begin{itemize}
   \item[(1)] high-dimensional dynamical systems
-        \cite[Chapters~10 and~11]{PikovskyPoliti16};
+\cite[Chapters~10 and~11]{PikovskyPoliti16};
   \item[(2)] random walks on large matrix groups \cite{BQ16-2};
   \item[(3)] transfer matrices of random band matrices \cite{Drogin25};
   \item[(4)] deep neural networks \cite{Hanin26}.
 \end{itemize}
 
-This double-limit question was first solved in the complex Ginibre case by two
-independent works \cite{ABK19,ABK20,LWW23}, via the determinantal structure
-\cite{AKW13,KZ14}. The ratio \(K/N\) determines three regimes:
+This double-limit question was first solved in the complex Ginibre case by two independent
+works \cite{ABK19,ABK20,LWW23}, via the determinantal structure \cite{AKW13,KZ14}. The
+ratio \(K/N\) determines three regimes:
 \begin{itemize}
   \item[(I)] weakly correlated regime: \(K/N\to\infty\), Gaussian fluctuations;
   \item[(II)] intermediate regime: \(K/N\to\gamma\in(0,\infty)\), critical
-        statistics;
+statistics;
   \item[(III)] strongly correlated regime: \(K/N\to0\), GUE statistics.
 \end{itemize}
 
-Related double-limit phenomena include: a phase transition between Ginibre and
-Gaussian local statistics for products of non-Hermitian matrices
-\cite{LW24}; a Gumbel-to-Gaussian transition for spectral radii of complex
-Ginibre and truncated unitary products \cite{JQ17}; Gaussian global
-fluctuations for products of invariant random matrices \cite{GS22}; limit
-shapes, Gaussian global fluctuations, and critical local limits interpolating
-between Airy and deterministic configurations in \(\beta\)-Jacobi product
-processes \cite{Ahn22,AP23}; and non-asymptotic and Lyapunov
-estimates for real Ginibre and i.i.d. products \cite{HP21,HJ25}. These results point to a common phase transition in random matrix products and other probabilistic models.
+Related double-limit phenomena include: a phase transition between Ginibre and Gaussian
+local statistics for products of non-Hermitian matrices \cite{LW24}; a Gumbel-to-Gaussian
+transition for spectral radii of complex Ginibre and truncated unitary products
+\cite{JQ17}; Gaussian global fluctuations for products of invariant random matrices
+\cite{GS22}; limit shapes, Gaussian global fluctuations, and critical local limits
+interpolating between Airy and deterministic configurations in \(\beta\)-Jacobi product
+processes \cite{Ahn22,AP23}; and non-asymptotic and Lyapunov estimates for real Ginibre
+and i.i.d. products \cite{HP21,HJ25}. These results point to a common phase transition in
+random matrix products and other probabilistic models.
 
-Less is known about local statistics for products of real random matrices, even for real Ginibre products.
-Liu, Wang and Wang \cite[Section~3.5, Question~2]{LWW23} asked whether real
-Ginibre products exhibit a transition from GOE to Gaussian statistics. We
-divide the problem into three regimes according to the ratio \(K/N\). In the
-weakly correlated regime \(K/N\to\infty\), a joint Gaussian approximation has
-been established by Hanin and Paouris \cite{HP21} in the Gaussian case and by
-Dong \cite{Dong26} in the truncated orthogonal case. In the intermediate
-regime \(K/N\to\gamma\in(0,\infty)\), limiting mixed trace moments at fixed
-integer powers were computed in \cite{GKGLT26} and \cite{Ahn22}.
+Less is known about local statistics for products of real random matrices, even for real
+Ginibre products. Liu, Wang and Wang \cite[Section~3.5, Question~2]{LWW23} asked whether
+real Ginibre products exhibit a transition from GOE to Gaussian statistics. We divide the
+problem into three regimes according to the ratio \(K/N\). In the weakly correlated regime
+\(K/N\to\infty\), a joint Gaussian approximation has been established by Hanin and Paouris
+\cite{HP21} in the Gaussian case and by Dong \cite{Dong26} in the truncated orthogonal
+case. In the intermediate regime \(K/N\to\gamma\in(0,\infty)\), limiting mixed trace
+moments at fixed integer powers were computed in \cite{GKGLT26} and \cite{Ahn22}.
 
-The case of real Ginibre products in the strongly correlated regime \(K=o(N)\) has remained open. We prove that, after centering and scaling, the \(k\) largest squared singular values converge jointly to the \(k\) largest points of the GOE Airy point process. In particular, the largest singular value has GOE Tracy--Widom
-fluctuations. In the intermediate regime, mixed trace moments are known, but little is known about the edge fluctuations.
+The case of real Ginibre products in the strongly correlated regime \(K=o(N)\) has
+remained open. We prove that, after centering and scaling, the \(k\) largest squared
+singular values converge jointly to the \(k\) largest points of the GOE Airy point
+process. In particular, the largest singular value has GOE Tracy--Widom fluctuations. In
+the intermediate regime, mixed trace moments are known, but little is known about the edge
+fluctuations. See Section~7 for several applications.
 
 \subsection{Model and main results}
-Our primary object is the product of real Ginibre matrices, defined as
-follows.
+Our primary object is the product of real Ginibre matrices, defined as follows.
 
 \begin{quote}
-\noindent\textbf{Real Ginibre Matrix Product Model.}
-For an integer \(K=K_N\ge1\), let \(X_1,\ldots,X_K\) be independent
-\(N\times N\) real Ginibre matrices, each with independent centered Gaussian
-entries of variance \(1/N\). Set
+\noindent\textbf{Real Ginibre Matrix Product Model.} For an integer \(K=K_N\ge1\), let
+\(X_1,\ldots,X_K\) be independent \(N\times N\) real Ginibre matrices, each with
+independent centered Gaussian entries of variance \(1/N\). Set
 \begin{equation*}
   P_N=X_1\cdots X_K.
 \end{equation*}
 \end{quote}
 
-For the largest eigenvalue of \(P_N P_N^\top\), we define the centering and scaling parameters
+For the largest eigenvalue of \(P_N P_N^\top\), we define the centering and scaling
+parameters
 \begin{equation}\label{eq:normalization}
   \lambda_K=\frac{(K+1)^{K+1}}{K^K},\qquad
   c_K=\frac{1}{K}\left(\frac{K+1}{2}\right)^{\frac{1}{3}}.
 \end{equation}
-For fixed \(K\), \(\lambda_K\) is the right endpoint of the Fuss--Catalan law~\cite{PZ11,FL15}.
-Write \(\Tr\) for the unnormalized trace. Our first theorem compares the
-mixed trace moments of \(P_N P_N^\top\) with those of \(X_1X_1^\top\).
+For fixed \(K\), \(\lambda_K\) is the right endpoint of the Fuss--Catalan
+law~\cite{PZ11,FL15}. Write \(\Tr\) for the unnormalized trace. Our first theorem compares
+the mixed trace moments of \(P_N P_N^\top\) with those of \(X_1X_1^\top\).
 
 \begin{theorem}[Mixed trace moment comparison]\label{thm:main}
-For any fixed integer $s\ge1$ and constants $0<\tau_1<\tau_2<\infty$, if
-  $K/N \to 0$ as $N\to \infty$, then, uniformly over all integers $n_1,\ldots,n_s \in [c_K N^{2/3} \tau_1,c_K N^{2/3} \tau_2]$,
+For any fixed integer $s\ge1$ and constants $0<\tau_1<\tau_2<\infty$, if $K/N \to 0$ as
+$N\to \infty$, then, uniformly over all integers $n_1,\ldots,n_s \in [c_K N^{2/3}
+\tau_1,c_K N^{2/3} \tau_2]$,
 
  \begin{equation}\label{eq:main-comparison}
    \E\!\left[\prod_{j=1}^s\Tr \left(\frac{P_N P_N^{\top}}{\lambda_K}\right)^{n_j}\right] - \E\!\left[\prod_{j=1}^s\Tr \left(\frac{X_1X_1^{\top}}{\lambda_1}\right)^{\lfloor n_j/c_K\rfloor}\right]
@@ -217,13 +214,13 @@ For any fixed integer $s\ge1$ and constants $0<\tau_1<\tau_2<\infty$, if
 \end{equation}
 \end{theorem}
 
-Theorem~\ref{thm:main} gives the joint limit of the $k$ largest squared singular values of $P_N$ after centering and scaling.
+Theorem~\ref{thm:main} gives the joint limit of the $k$ largest squared singular values of
+$P_N$ after centering and scaling.
 
 \begin{theorem}[GOE Airy point process]
 \label{thm:leading-singular-values}
-Let \(s_1\ge\cdots\ge s_N\) be the singular values of \(P_N\).
-If \(K/N\to0\) as \(N\to\infty\), then for every fixed \(k\ge1\),
-the vector
+Let \(s_1\ge\cdots\ge s_N\) be the singular values of \(P_N\). If \(K/N\to0\) as
+\(N\to\infty\), then for every fixed \(k\ge1\), the vector
 \[
   \left(\frac{2(K+1)}{K}\right)^{\frac{1}{3}}\left(\frac{N}{K}\right)^{\frac{2}{3}}
   \left(\frac{s_1^2}{\lambda_K}-1,\ldots,\frac{s_k^2}{\lambda_K}-1\right)
@@ -231,49 +228,51 @@ the vector
 converges in distribution to the \(k\) largest points of the GOE Airy point process.
 \end{theorem}
 
-The very-high-moment method in this paper has many applications to several
-classes of random matrix product models. Given any word $w=w_1\cdots w_K\in[K]^K$,
-the word-product model
-$P_w=X_{w_1}\cdots X_{w_K}$
-includes important special cases such as the single-power model \(w=1^K\) and
-the repeatedly independent product model
-\(w=1^{i_1}2^{i_2}\cdots q^{i_q}\). When \(K\) grows slowly, the GOE edge
-point-process limit remains valid.
+The very-high-moment method in this paper has many applications to several classes of
+random matrix product models. Given any word $w=w_1\cdots w_K\in[K]^K$, the word-product
+model $P_w=X_{w_1}\cdots X_{w_K}$ includes important special cases such as the
+single-power model \(w=1^K\) and the repeatedly independent product model
+\(w=1^{i_1}2^{i_2}\cdots q^{i_q}\). When \(K\) grows slowly, the GOE edge point-process
+limit remains valid.
 
 \subsection{Proof strategy }
-  Earlier work on edge fluctuations used high moments
-\cite{Peche09,SS98,Sos99,Sos02} and non-backtracking expansions
-\cite{FS10,LZ24,LZ25,LZ26,Sodin10} to study the largest singular values. Here,
-we apply Wick's formula to the independent factors in
-\(\operatorname{Tr}\bigl((P_NP_N^\top)^n\bigr)\), whose associated word has
-length \(2Kn\). Since both \(K\) and \(n\) may grow, we require uniform
-estimates going beyond the fixed-word counts of \cite{DP21}.
+Earlier work on edge fluctuations used high moments \cite{Peche09,SS98,Sos99,Sos02} and
+non-backtracking expansions \cite{FS10,LZ24,LZ25,LZ26,Sodin10} to study the largest
+singular values. Here, we apply Wick's formula to the independent factors in
+\(\operatorname{Tr}\bigl((P_NP_N^\top)^n\bigr)\), whose associated word has length
+\(2Kn\). Since both \(K\) and \(n\) may grow, we require uniform estimates going beyond
+the fixed-word counts of \cite{DP21}.
 
-For symmetric Gaussian matrices with a doubly stochastic variance profile, a
-Chebyshev moment identity removes tree contributions
-\cite{FS10,LZ25,Sodin07}. Here the number of trees that can be attached at a corner depends on the colors of the vertex and its two neighbors. The same cancellation therefore fails. We therefore use monomials and express the corner factors in terms of the Fuss--Catalan generating function. We use a transfer-matrix representation to compare the limits of the diagram functions with those in the real Wishart case.
+For symmetric Gaussian matrices with a doubly stochastic variance profile, a Chebyshev
+moment identity removes tree contributions \cite{FS10,LZ25,Sodin07}. Here the number of
+trees that can be attached at a corner depends on the colors of the vertex and its two
+neighbors. The same cancellation therefore fails. We therefore use monomials and express
+the corner factors in terms of the Fuss--Catalan generating function. We use a
+transfer-matrix representation to compare the limits of the diagram functions with those
+in the real Wishart case.
 
 \subsection{Organization of the paper}
-In Section~\ref{sec:wick} we express the mixed trace moments and joint
-cumulants as sums over (connected) ribbon graphs. Two basic concepts, graph
-reduction and the diagram function, are introduced. Section~\ref{sec:reconstruction}
-focuses on the reconstruction of diagram functions. Section~\ref{sec:coefficients}
-is devoted to edge kernels and coefficient estimates. In Section~\ref{sec:sec5}
-we determine the limits of the diagram functions; for typical diagrams, these
-limits are independent of \(K\) after rescaling. In
+In Section~\ref{sec:wick} we express the mixed trace moments and joint cumulants as sums
+over (connected) ribbon graphs. Two basic concepts, graph reduction and the diagram
+function, are introduced. Section~\ref{sec:reconstruction} focuses on the reconstruction
+of diagram functions. Section~\ref{sec:coefficients} is devoted to edge kernels and
+coefficient estimates. In Section~\ref{sec:sec5} we determine the limits of the diagram
+functions; for typical diagrams, these limits are independent of \(K\) after rescaling. In
 Section~\ref{sec:cycles-comparison} we return to trees and cycles and prove
-Theorems~\ref{thm:main} and~\ref{thm:leading-singular-values}. The last section
-is devoted to several applications and extensions.
+Theorems~\ref{thm:main} and~\ref{thm:leading-singular-values}. The last section is devoted
+to several applications and extensions.
 
 \paragraph{Notation.}
-Write $[s]=\{1,\ldots,s\}$. For a generating function $G(z_1,\ldots,z_s)$, let $[\boldsymbol z^{\boldsymbol n}]G$ denote the coefficient of $z_1^{n_1}\cdots z_s^{n_s}$ in $G$. All identities between generating functions are understood coefficientwise. The constants $C,c>0$ may vary from line to line.
+Write $[s]=\{1,\ldots,s\}$. For a generating function $G(z_1,\ldots,z_s)$, let
+$[\boldsymbol z^{\boldsymbol n}]G$ denote the coefficient of $z_1^{n_1}\cdots z_s^{n_s}$
+in $G$. All identities between generating functions are understood coefficientwise. The
+constants $C,c>0$ may vary from line to line.
 
 \section{Ribbon graphs and diagram functions}\label{sec:wick}
-Fix an integer \(s\ge1\), write
-\(\boldsymbol n=(n_1,\ldots,n_s)\in\Z_{>0}^s\), and set
-\(p=\sum_{r=1}^s n_r\). We use \emph{graph} to mean the ribbon graph
-associated with a Wick pairing, and \emph{diagram} to mean the reduction of a
-connected graph obtained by deleting almost all vertices of degree one or two (Definition~\ref{def:reduction}).
+Fix an integer \(s\ge1\), write \(\boldsymbol n=(n_1,\ldots,n_s)\in\Z_{>0}^s\), and set
+\(p=\sum_{r=1}^s n_r\). We use \emph{graph} to mean the ribbon graph associated with a
+Wick pairing, and \emph{diagram} to mean the reduction of a connected graph obtained by
+deleting almost all vertices of degree one or two (Definition~\ref{def:reduction}).
 
 \subsection{Trace polygons and Wick pairings}
 
@@ -281,7 +280,8 @@ We start from the mixed trace moment
 \begin{equation}\label{eq:polygon-product}
  \E\!\left[\prod_{r=1}^s\Tr (P_N P_N^\top)^{n_r}\right].
 \end{equation}
-In the $r$th trace, let $t$ run from $1+\sum_{j<r}n_j$ to $\sum_{j\le r}n_j$. For each $t$, we label the entries of $P_N P_N^\top$ in trace order by
+In the $r$th trace, let $t$ run from $1+\sum_{j<r}n_j$ to $\sum_{j\le r}n_j$. For each
+$t$, we label the entries of $P_N P_N^\top$ in trace order by
 \begin{equation}\label{eq:polygon-word}
  (t,1,+),\ldots,(t,K,+),(t,K,-),\ldots,(t,1,-),
 \end{equation}
@@ -291,11 +291,13 @@ Consecutive entries share a summation index. For each $t$ the indices run in the
 \[
  i^+_{t,0},\,i^+_{t,1},\,\ldots,\,i^+_{t,K}=i^-_{t,K},\,i^-_{t,K-1},\,\ldots,\,i^-_{t,0}.
 \]
-If $t'$ follows $t$ in cyclic order in the same trace, then $i^-_{t,0}=i^+_{t',0}$. These are the only identifications before we take the expectation. Since
+If $t'$ follows $t$ in cyclic order in the same trace, then $i^-_{t,0}=i^+_{t',0}$. These
+are the only identifications before we take the expectation. Since
 \[
  (X_a^\top)_{i^-_{t,a},\,i^-_{t,a-1}}=(X_a)_{i^-_{t,a-1},\,i^-_{t,a}},
 \]
-the entry at $(t,a,\epsilon)$ is $(X_a)_{i^\epsilon_{t,a-1},\,i^\epsilon_{t,a}}$ for either sign. Thus
+the entry at $(t,a,\epsilon)$ is $(X_a)_{i^\epsilon_{t,a-1},\,i^\epsilon_{t,a}}$ for
+either sign. Thus
 \begin{equation}\label{eq:trace-indices}
  \E\!\left[\prod_{r=1}^s\Tr (P_N P_N^\top)^{n_r}\right]
  =\sum_{\boldsymbol i}\E\!\left[\prod_{t=1}^p\prod_{a=1}^K\prod_{\epsilon\in\{+,-\}}
@@ -307,8 +309,10 @@ The covariance structure is
 \begin{equation}\label{eq:real-cov}
  \E[(X_a)_{ij}(X_b)_{k\ell}]=N^{-1}\delta_{ab}\delta_{ik}\delta_{j\ell},
 \end{equation}
-where the factor $\delta_{ab}$ allows only pairs from the same matrix.
- For each $a\in[K]$, let $\eta_a$ run over pairings of the $2p$ occurrences $(t,+),(t,-)$ of $X_a$, $1\le t\le p$.  Each of the $Kp$ pairs in $\eta=(\eta_1,\ldots,\eta_K)$ contributes $N^{-1}$. Wick's formula \cite{Isserlis18,Wick50} thus gives
+where the factor $\delta_{ab}$ allows only pairs from the same matrix. For each $a\in[K]$,
+let $\eta_a$ run over pairings of the $2p$ occurrences $(t,+),(t,-)$ of $X_a$, $1\le t\le
+p$. Each of the $Kp$ pairs in $\eta=(\eta_1,\ldots,\eta_K)$ contributes $N^{-1}$. Wick's
+formula \cite{Isserlis18,Wick50} thus gives
 
 \begin{equation}\label{eq:wick-deltas}
  \E\!\left[\prod_{r=1}^s\Tr (P_N P_N^\top)^{n_r}\right]
@@ -318,11 +322,16 @@ where the factor $\delta_{ab}$ allows only pairs from the same matrix.
  \delta_{i^\epsilon_{t,a},\,i^{\epsilon'}_{u,a}}.
 \end{equation}
 
-The two Kronecker deltas in \eqref{eq:wick-deltas} equate the row indices and the column indices of each pair. Give $i^\epsilon_{t,a}$ the \emph{color} $a$. Place the $2Kn_r$ index positions of trace $r$ around a polygon in cyclic order. For each $t$, the vertex colors follow
+The two Kronecker deltas in \eqref{eq:wick-deltas} equate the row indices and the column
+indices of each pair. Give $i^\epsilon_{t,a}$ the \emph{color} $a$. Place the $2Kn_r$
+index positions of trace $r$ around a polygon in cyclic order. For each $t$, the vertex
+colors follow
 \[
  0,1,\ldots,K-1,K,K-1,\ldots,1,0,
 \]
-where the final $0$ for $t$ is the initial $0$ for $t'$. The side $(t,a,\epsilon)$ has color $a$. Its \emph{matrix arrow} points from the row index of $X_a$ to its column index, hence from color $a-1$ to color $a$.
+where the final $0$ for $t$ is the initial $0$ for $t'$. The side $(t,a,\epsilon)$ has
+color $a$. Its \emph{matrix arrow} points from the row index of $X_a$ to its column index,
+hence from color $a-1$ to color $a$.
 
 \begin{figure}[htbp]
 \centering
@@ -352,7 +361,10 @@ where the final $0$ for $t$ is the initial $0$ for $t'$. The side $(t,a,\epsilon
 \label{fig:trace-word}
 \end{figure}
 
-The two Kronecker deltas tell us how to glue paired sides. Identify the two tails of the matrix arrows and the two heads. Pairing $(X_a)_{ij}$ with $(X_a^\top)_{k\ell}$ gives $i=\ell$ and $j=k$, whereas pairing it with $(X_a)_{k\ell}$ gives $i=k$ and $j=\ell$ (Figure~\ref{fig:wick-data}).
+The two Kronecker deltas tell us how to glue paired sides. Identify the two tails of the
+matrix arrows and the two heads. Pairing $(X_a)_{ij}$ with $(X_a^\top)_{k\ell}$ gives
+$i=\ell$ and $j=k$, whereas pairing it with $(X_a)_{k\ell}$ gives $i=k$ and $j=\ell$
+(Figure~\ref{fig:wick-data}).
 
 \begin{figure}[htbp]
 \centering
@@ -391,28 +403,30 @@ The two Kronecker deltas tell us how to glue paired sides. Identify the two tail
 \end{figure}
 
 \begin{definition}[Real Ginibre product ribbon graphs]\label{def:real-ginibre-ribbon}
-For the colored polygons associated with the traces in \eqref{eq:polygon-product}, glue paired sides
-according to a Wick pairing \(\eta\). The resulting \emph{ribbon graph}
-\(\Upsilon\) has one edge for each glued pair of sides and one vertex for each
-equivalence class of polygon vertices; it inherits the vertex and edge colors.
-Each polygon yields a face with its original label \(r\), boundary orientation,
-and cyclic ordering of sides.
+For the colored polygons associated with the traces in \eqref{eq:polygon-product}, glue
+paired sides according to a Wick pairing \(\eta\). The resulting \emph{ribbon graph}
+\(\Upsilon\) has one edge for each glued pair of sides and one vertex for each equivalence
+class of polygon vertices; it inherits the vertex and edge colors. Each polygon yields a
+face with its original label \(r\), boundary orientation, and cyclic ordering of sides.
 
-On face \(r\), set \(t=1+\sum_{j=1}^{r-1}n_j\) and mark the color-\(K\) corner
-between the sides \((t,K,+)\) and \((t,K,-)\). This mark records a specific
-vertex visit, along the
+On face \(r\), set \(t=1+\sum_{j=1}^{r-1}n_j\) and mark the color-\(K\) corner between the
+sides \((t,K,+)\) and \((t,K,-)\). This mark records a specific vertex visit, along the
 boundary walk starting at the mark, one reads
 \[
   (K,-),\ldots,(1,-),(1,+),\ldots,(K,+)
 \]
 repeated \(n_r\) times; equivalently, the trace starts \(K\) steps before the mark.
 
-Let \(\mathcal R_K(\boldsymbol n)\) be the set of all such ribbon graphs, and
-let \(\mathcal R_K^{\mathrm{conn}}(\boldsymbol n)\) be the subset consisting of
-connected graphs.
+Let \(\mathcal R_K(\boldsymbol n)\) be the set of all such ribbon graphs, and let
+\(\mathcal R_K^{\mathrm{conn}}(\boldsymbol n)\) be the subset consisting of connected
+graphs.
 \end{definition}
 
-Figure~\ref{fig:wick-example} shows a Wick pairing of the polygon in Figure~\ref{fig:trace-word}. Gluing the two sides labeled $A$, namely $(1,1,+)$ and $(2,1,-)$, identifies the two vertices of color $1$ on the left. Gluing the sides labeled $D$ does the same on the right. The pair $B$ then identifies the two resulting vertices, giving the central vertex in (b).
+Figure~\ref{fig:wick-example} shows a Wick pairing of the polygon in
+Figure~\ref{fig:trace-word}. Gluing the two sides labeled $A$, namely $(1,1,+)$ and
+$(2,1,-)$, identifies the two vertices of color $1$ on the left. Gluing the sides labeled
+$D$ does the same on the right. The pair $B$ then identifies the two resulting vertices,
+giving the central vertex in (b).
 
 \begin{figure}[htbp]
 \centering
@@ -473,23 +487,23 @@ Figure~\ref{fig:wick-example} shows a Wick pairing of the polygon in Figure~\ref
 \label{fig:wick-example}
 \end{figure}
 
-Two sides with opposite signs are glued so as to traverse their common edge in
-opposite directions; two sides with equal signs traverse it in the same
-direction. The latter gluing is permitted in the real case, so the resulting
-ribbon graph need not be orientable. For the polygon construction in matrix
-models, see \cite{Bessis,Harer,Hooft,lando2004graphs}; for gluings that allow
-twists, see \cite{Bryc,buryak2017matrix,Mulase}. Recently, Dartois and Rahman
-\cite{DR26} used colored polygons for Hermitised and antisymmetrised matrix
-product models.
+Two sides with opposite signs are glued so as to traverse their common edge in opposite
+directions; two sides with equal signs traverse it in the same direction. The latter
+gluing is permitted in the real case, so the resulting ribbon graph need not be
+orientable. For the polygon construction in matrix models, see
+\cite{Bessis,Harer,Hooft,lando2004graphs}; for gluings that allow twists, see
+\cite{Bryc,buryak2017matrix,Mulase}. Recently, Dartois and Rahman \cite{DR26} used colored
+polygons for Hermitised and antisymmetrised matrix product models.
 
 Below we define half-edges and corners.
 \begin{definition}[Half-edges and corners]\label{def:corners}
-Each edge is split at its midpoint into two \emph{half-edges}; each half-edge consists of one endpoint of the edge together with the half-segment joining it
-to the midpoint, and the two half-edges carry the two orientations of the edge. Each edge also has two sides lying along the face boundaries. A
-\emph{corner} is an occurrence of a vertex between two consecutive sides along
-a face boundary. A vertex of degree \(d\) has \(d\) corners. The two half-edges of a loop are counted separately, and the two sides of an edge are counted
-separately even when they lie on the same face
-(Figure~\ref{fig:ribbon-corners}).
+Each edge is split at its midpoint into two \emph{half-edges}; each half-edge consists of
+one endpoint of the edge together with the half-segment joining it to the midpoint, and
+the two half-edges carry the two orientations of the edge. Each edge also has two sides
+lying along the face boundaries. A \emph{corner} is an occurrence of a vertex between two
+consecutive sides along a face boundary. A vertex of degree \(d\) has \(d\) corners. The
+two half-edges of a loop are counted separately, and the two sides of an edge are counted
+separately even when they lie on the same face (Figure~\ref{fig:ribbon-corners}).
 \end{definition}
 
 \begin{figure}[htbp]
@@ -532,7 +546,8 @@ separately even when they lie on the same face
 \label{fig:ribbon-corners}
 \end{figure}
 
-Let $\Pi_s$ be the set of partitions of $[s]$. The joint cumulant of random variables $Z_1,\ldots,Z_s$ with the required moments is
+Let $\Pi_s$ be the set of partitions of $[s]$. The joint cumulant of random variables
+$Z_1,\ldots,Z_s$ with the required moments is
 \begin{equation}\label{eq:cumulant-definition} \kappa\big(Z_1,\ldots,Z_s\big) =\sum_{\pi\in\Pi_s}(-1)^{|\pi|-1}(|\pi|-1)! \prod_{B\in\pi}\E\!\left[\prod_{r\in B}Z_r\right]. \end{equation}
 For later use, recall
 also the inverse moment--cumulant relation
@@ -1567,7 +1582,7 @@ Our primary goal in this
  We first compare the two product models $X_1^K$ and  $P_N=X_1\cdots X_K$.
 
 \begin{theorem}[Single power comparison
-]\label{prop:power-comparison}  Consider the independent-product model \(w=12\cdots K\) and the single-power model \(w'=1^K\).  For every   fixed integer $s\ge1$ and  every  fixed constants $0<\tau_1<\tau_2<\infty$, if  $K=(\log N)^{o(1)}$
+]\label{prop:power-comparison}  Consider the independent-product model \(w=12\cdots K\) and the single-power model \(w'=1^K\).  For every   fixed integer $s\ge1$ and  every  fixed constants $0<\tau_1<\tau_2<\infty$, if  $K=o(\log\log N)$
  as $N\to \infty$, then
 \begin{equation}\label{eq:word-comparison-power}
  0\le  \E\!\left[T_{N,w'}({\bf{n}})\right] - \E\!\left[T_{N,w}({\bf{n}})\right]  =o(1),
@@ -1616,9 +1631,7 @@ Here $C$ depends only on $s,\tau_1,\tau_2$, and we used $\sum_{h\ge0}A^h/\sqrt{h
 \begin{theorem}[Products associated with a single word]\label{thm:single-word}
 
 If    \(K\) is fixed, or
-\(
-  K=(\log N)^{o(1)}(N\to\infty),
-\)
+\(K=o(\log\log N)\) as \(N\to\infty\)
  then
 \[
   \mathbb E[T_{N,w}(\boldsymbol n)]=(1+o(1)) \,\mathbb E[T_{N,12\cdots K}(\boldsymbol n)].
